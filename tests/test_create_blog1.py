@@ -2490,6 +2490,77 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         self.assertTrue(any("(t:TherapeuticTarget)" in ln for ln in wrapped_gql))
         self.assertNotIn("&…", cb1._fit_clean_sentence("Cloud KMS Keyring — Dual Asymmetric EC_SIGN_P256_SHA256 Signing & Symmetric CMEK Vault", 70))
 
+    def test_28_scientific_formula_cards_domain_visuals_and_vertical_empathy_ratchet(self) -> None:
+        """Verifies CSP-safe LaTeX formula card DOM renderer, hero/section domain visuals, .docx math/visual embedding, and Rule 9."""
+        import tempfile
+        import zipfile
+        from scripts import create_blog1_pipeline_v2 as pv2
+
+        repo_root = Path(__file__).resolve().parent.parent
+        js_src = (repo_root / "js" / "create_blog1.js").read_text(encoding="utf-8")
+        html_src = (repo_root / "templates" / "create_blog1_page.html").read_text(encoding="utf-8")
+        self.assertIn("function renderLatexMathDom(", js_src)
+        self.assertIn("function buildScientificFormulaCardDom(", js_src)
+        self.assertIn("'\\\\eta': 'η'", js_src)
+        self.assertIn("grp.replace(/\\\\([_{}%&#$])/g, '$1')", js_src)
+        self.assertIn("(?![0-9])", js_src)
+        self.assertIn("isStaticVisual: true", js_src)
+        self.assertIn(".sci-formula-card", html_src)
+        self.assertNotIn("display: flex;\n      align-items: center;\n      flex-wrap: wrap;\n      gap: 4px;", html_src)
+        self.assertIn(".sci-formula-eq sup, .math-inline sup", html_src)
+        self.assertIn(".math-frac", html_src)
+        self.assertIn("Healthcare & Life Sciences · Biopharma", html_src)
+
+        sys_p = pv2.prose_stage_system_prompt()
+        self.assertIn("INDUSTRY-VERTICAL EMPATHY, SCIENTIFIC FORMULAS & HUMAN/PATIENT/BUSINESS IMPACT MANDATE", sys_p)
+
+        raw_bp = _sample_blueprint()
+        raw_bp["heroVisual"] = {
+            "relPath": "visuals/hero_pocket.svg",
+            "caption": "KRAS-G12D Switch-II Pocket Pharmacophore",
+        }
+        raw_bp["sections"][0]["visuals"] = [
+            {"relPath": "visuals/funnel.svg", "caption": "5-Stage Biophysical Funnel"},
+            {"relPath": "../evil.svg", "caption": "Blocked Traversal"},
+        ]
+        raw_bp["sections"][0]["codeBlocks"] = [
+            {
+                "language": "formula",
+                "caption": "Ligand Efficiency Law",
+                "code": r"\Delta G^\circ = R T \ln K_i, \qquad SI_{\text{hERG}} = \frac{IC_{50,\text{hERG}}}{IC_{50,\text{target}}} \ge 1{,}000\times"
+                + "\nWhere: RT = 0.616 kcal/mol at physiological T = 310 K.",
+            }
+        ]
+        bp = cb1.normalize_blueprint(
+            raw_bp,
+            "KRAS-G12D DMTA Discovery",
+            "Healthcare & Life Sciences · Biopharma Drug Discovery",
+            "Biopharma R&D Leaders & Medicinal Chemists",
+        )
+        self.assertEqual(bp["heroVisual"]["relPath"], "visuals/hero_pocket.svg")
+        self.assertEqual(len(bp["sections"][0]["visuals"]), 1)
+        self.assertEqual(bp["sections"][0]["visuals"][0]["relPath"], "visuals/funnel.svg")
+
+        md_txt = cb1.compile_blog_markdown(bp, "test-biopharma", "", "", [])
+        self.assertIn("![KRAS-G12D Switch-II Pocket Pharmacophore](visuals/hero_pocket.svg)", md_txt)
+        self.assertIn("![5-Stage Biophysical Funnel](visuals/funnel.svg)", md_txt)
+        self.assertIn("```formula", md_txt)
+
+        # Valid 640x360 PNG bytes (>= 320x180 parse_image_header floor) for .docx visual embedding verification
+        png_640x360 = _make_valid_png(640, 360)
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            (td_p / "visuals").mkdir(parents=True, exist_ok=True)
+            (td_p / "visuals" / "hero_pocket.png").write_bytes(png_640x360)
+            (td_p / "visuals" / "funnel.png").write_bytes(png_640x360)
+            docx_b = cb1.compile_docx_bytes(bp, "test-biopharma", "", "", [], td_p)
+            with zipfile.ZipFile(__import__("io").BytesIO(docx_b), "r") as zf:
+                names = set(zf.namelist())
+                self.assertIn("word/media/domain_visual_1.png", names)
+                self.assertIn("word/media/domain_visual_2.png", names)
+                doc_xml = zf.read("word/document.xml").decode("utf-8")
+                self.assertIn("SCIENTIFIC FORMULA &amp; QUANTITATIVE LAW", doc_xml)
+                self.assertIn("Cambria Math", doc_xml)
 
 
 if __name__ == "__main__":

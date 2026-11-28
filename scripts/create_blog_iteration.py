@@ -832,7 +832,13 @@ def apply_manual_edit_patch(
     drift_hints: List[str] = []
 
     if target == "blog":
-        for fld, max_l, strip_m in (("title", 140, True), ("subtitle", 260, True), ("summary", 2000, False)):
+        for fld, max_l, strip_m in (
+            ("title", 140, True),
+            ("subtitle", 260, True),
+            ("summary", 2400, False),
+            ("domain", 90, True),
+            ("audience", 100, True),
+        ):
             if fld in payload and isinstance(payload[fld], str):
                 nv = sanitize_fn(payload[fld]).strip()[:max_l]
                 if strip_m:
@@ -842,6 +848,15 @@ def apply_manual_edit_patch(
                     manifest[fld] = nv
                     changes.append(f"Edited {fld}.")
                     affected.update(["blog.md", "docx", "slides"])
+        if isinstance(payload.get("heroVisual"), dict) and payload["heroVisual"].get("relPath"):
+            hv_rel = str(payload["heroVisual"]["relPath"]).strip().lstrip("/")
+            if ".." not in hv_rel.split("/"):
+                bp["heroVisual"] = {
+                    "relPath": hv_rel,
+                    "caption": strip_emoji_fn(sanitize_fn(str(payload["heroVisual"].get("caption") or bp.get("title") or "")))[:240],
+                }
+                changes.append("Updated hero visual.")
+                affected.update(["blog.md", "docx"])
         if isinstance(payload.get("keyTakeaways"), list):
             kts = [strip_emoji_fn(sanitize_fn(str(x))).strip() for x in payload["keyTakeaways"] if str(x).strip()][:6]
             if kts != bp.get("keyTakeaways"):
@@ -868,13 +883,24 @@ def apply_manual_edit_patch(
                     buls_l = [sanitize_fn(str(b)).strip() for b in buls if str(b).strip()]
                 else:
                     buls_l = list(old_sec.get("bullets") or [])
-                new_secs.append({
+                new_sec_obj: Dict[str, Any] = {
                     "heading": strip_emoji_fn(sanitize_fn(str(rs.get("heading") or old_sec.get("heading") or f"Section {idx + 1}"))).strip()[:140],
-                    "paragraphs": paras_l[:12],
-                    "bullets": buls_l[:12],
-                    "codeBlocks": old_sec.get("codeBlocks") or [],
-                    "table": old_sec.get("table"),
-                })
+                    "paragraphs": paras_l[:14],
+                    "bullets": buls_l[:14],
+                    "codeBlocks": rs.get("codeBlocks") if isinstance(rs.get("codeBlocks"), list) else (old_sec.get("codeBlocks") or []),
+                    "table": rs.get("table") if isinstance(rs.get("table"), dict) else old_sec.get("table"),
+                }
+                vis_in = rs.get("visuals") if isinstance(rs.get("visuals"), list) else old_sec.get("visuals")
+                if isinstance(vis_in, list) and vis_in:
+                    new_sec_obj["visuals"] = [
+                        {
+                            "relPath": str(v.get("relPath") or "").strip().lstrip("/"),
+                            "caption": strip_emoji_fn(sanitize_fn(str(v.get("caption") or "Domain Visual"))).strip()[:240],
+                        }
+                        for v in vis_in[:4]
+                        if isinstance(v, dict) and str(v.get("relPath") or "").strip() and ".." not in str(v.get("relPath") or "").split("/")
+                    ]
+                new_secs.append(new_sec_obj)
             if new_secs:
                 bp["sections"] = new_secs
                 changes.append(f"Edited {len(new_secs)} blog section(s).")
@@ -892,9 +918,27 @@ def apply_manual_edit_patch(
             bp["faq"] = new_faq
             changes.append(f"Edited FAQ ({len(new_faq)} entries).")
             affected.update(["blog.md", "docx"])
+        if isinstance(payload.get("references"), list):
+            new_refs = []
+            seen_u = set()
+            for rr in payload["references"][:18]:
+                if not isinstance(rr, dict):
+                    continue
+                u = str(rr.get("url") or "").strip()
+                if not u.startswith("https://") or u in seen_u:
+                    continue
+                seen_u.add(u)
+                new_refs.append({
+                    "title": strip_emoji_fn(sanitize_fn(str(rr.get("title") or u))).strip()[:160],
+                    "url": u,
+                })
+            if new_refs:
+                bp["references"] = new_refs
+                changes.append(f"Edited References ({len(new_refs)} entries).")
+                affected.update(["blog.md", "docx"])
         if isinstance(payload.get("claimLedger"), list):
             new_cl = []
-            for ci, rc in enumerate(payload["claimLedger"][:18], 1):
+            for ci, rc in enumerate(payload["claimLedger"][:32], 1):
                 if not isinstance(rc, dict):
                     continue
                 prov = str(rc.get("provenance") or "EXAMPLE_TARGET").strip().upper()

@@ -471,11 +471,117 @@
     .panel.hidden { display: none; }
 
     /* Markdown article reader */
-    .article-body { max-width: min(920px, 100%); min-width: 0; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.7; color: #1e293b; }
+    .article-body { max-width: 100%; min-width: 0; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.72; color: #1e293b; }
     .article-body h1 { font-size: 26px; font-weight: 800; margin: 0 0 12px; color: var(--text); }
-    .article-body h2 { font-size: 19px; font-weight: 800; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--blue-border); color: var(--text); }
+    .article-body h2 { font-size: 19px; font-weight: 800; margin: 28px 0 11px; padding-bottom: 6px; border-bottom: 2px solid var(--blue-border); color: var(--text); }
     .article-body h3 { font-size: 15.5px; font-weight: 800; margin: 18px 0 6px; color: #174ea6; }
-    .article-body p { margin: 0 0 11px; }
+    .article-body p { margin: 0 0 12px; }
+    .sci-formula-card {
+      margin: 16px 0;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1a73e8;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.06);
+      overflow: hidden;
+    }
+    .sci-formula-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #e8f0fe;
+      border-bottom: 1px solid #bfdbfe;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #174ea6;
+      text-transform: uppercase;
+    }
+    .sci-formula-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .sci-formula-eq {
+      font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif;
+      font-size: 18.5px;
+      line-height: 2.05;
+      color: #0f172a;
+      display: block;
+    }
+    .sci-formula-eq sup, .math-inline sup {
+      font-size: 0.72em;
+      vertical-align: super;
+      line-height: 0;
+    }
+    .sci-formula-eq sub, .math-inline sub {
+      font-size: 0.72em;
+      vertical-align: sub;
+      line-height: 0;
+    }
+    .sci-formula-eq sup:has(.math-frac), .sci-formula-eq sup:has(.math-op-stack) {
+      vertical-align: top;
+      font-size: 0.68em;
+      line-height: 1.05;
+      position: relative;
+      top: -0.45em;
+    }
+    .math-quad { display: inline-block; width: 1.8em; }
+    .math-quad-sm { display: inline-block; width: 0.9em; }
+    .sci-formula-legend {
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-family: inherit;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .math-inline {
+      font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', Georgia, 'Times New Roman', serif;
+      font-size: 1.05em;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 0 5px;
+      display: inline;
+      white-space: nowrap;
+    }
+    .math-var { font-style: italic; }
+    .math-rm { font-style: normal; font-family: 'Google Sans', Inter, Arial, sans-serif; font-size: 0.86em; font-weight: 600; color: #1e293b; }
+    .math-cal { font-style: italic; font-weight: 700; color: #174ea6; }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.18;
+      font-size: 0.92em;
+    }
+    .math-num { border-bottom: 1.4px solid #0f172a; padding: 0 5px 2px; text-align: center; }
+    .math-den { padding: 2px 5px 0; text-align: center; }
+    .math-op-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.0;
+    }
+    .math-op-lim { font-size: 0.62em; color: #334155; }
+    .math-op-sym { font-size: 1.32em; font-weight: 500; }
+    .math-sqrt {
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .math-sqrt-rad { font-size: 1.15em; margin-right: 1px; }
+    .math-sqrt-body { border-top: 1.3px solid #0f172a; padding: 1px 3px 0; }
     .article-body blockquote {
       background: var(--blue-soft);
       border-left: 4px solid var(--blue);
@@ -1009,6 +1115,8 @@
                 <label for="inp-domain">Domain / Pillar</label>
                 <select id="inp-domain">
                   <option value="Multi-Tenant Agentic AI">Multi-Tenant Agentic AI</option>
+                  <option value="Healthcare & Life Sciences · Biopharma">Healthcare &amp; Life Sciences · Biopharma</option>
+                  <option value="Financial Services & Quantitative Risk">Financial Services &amp; Quantitative Risk</option>
                   <option value="Cloud Security & Zero Trust">Cloud Security &amp; Zero Trust</option>
                   <option value="Data & Analytics / RAG">Data &amp; Analytics / RAG</option>
                   <option value="Serverless & Platform Eng">Serverless &amp; Platform Eng</option>
@@ -1020,6 +1128,7 @@
                 <label for="inp-audience">Primary Audience</label>
                 <select id="inp-audience">
                   <option value="Solutions Architects & Platform Engineers">Solutions Architects &amp; Platform Engineers</option>
+                  <option value="Biopharma R&D, Medicinal Chemists & Cloud Architects">Biopharma R&amp;D, Medicinal Chemists &amp; Cloud Architects</option>
                   <option value="CISOs & Security Architects">CISOs &amp; Security Architects</option>
                   <option value="Cloud Infrastructure & SRE">Cloud Infrastructure &amp; SRE</option>
                   <option value="Engineering Executives (VP / CTO)">Engineering Executives (VP / CTO)</option>
