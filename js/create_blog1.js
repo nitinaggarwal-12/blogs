@@ -637,34 +637,236 @@
     }
   }
 
+  const _LATEX_SYMBOLS = {
+    '\\Delta': 'Δ', '\\delta': 'δ', '\\mu': 'μ', '\\sigma': 'σ', '\\Sigma': 'Σ',
+    '\\Phi': 'Φ', '\\phi': 'φ', '\\xi': 'ξ', '\\epsilon': 'ε', '\\varepsilon': 'ε',
+    '\\lambda': 'λ', '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ', '\\theta': 'θ',
+    '\\eta': 'η', '\\nu': 'ν', '\\kappa': 'κ', '\\rho': 'ρ', '\\chi': 'χ',
+    '\\psi': 'ψ', '\\Psi': 'Ψ', '\\Gamma': 'Γ',
+    '\\pi': 'π', '\\tau': 'τ', '\\omega': 'ω', '\\Omega': 'Ω',
+    '\\approx': ' ≈ ', '\\ge': ' ≥ ', '\\geq': ' ≥ ', '\\le': ' ≤ ', '\\leq': ' ≤ ',
+    '\\neq': ' ≠ ', '\\ne': ' ≠ ', '\\times': ' × ', '\\cdot': ' · ', '\\pm': ' ± ',
+    '\\cap': ' ∩ ', '\\cup': ' ∪ ', '\\in': ' ∈ ', '\\notin': ' ∉ ',
+    '\\star': '★', '\\circ': '°', '\\infty': '∞', '\\partial': '∂',
+    '\\rightarrow': ' → ', '\\to': ' → ', '\\leftarrow': ' ← ', '\\leftrightarrow': ' ↔ ',
+    '\\Rightarrow': ' ⇒ ', '\\qquad': '     ', '\\quad': '   ', '\\,': '\u2009', '\\!': '',
+    '\\ln': 'ln', '\\log': 'log', '\\exp': 'exp', '\\min': 'min', '\\max': 'max',
+  };
+
+  function _readBraceGroup(s, idx) {
+    if (idx >= s.length) return ['', idx];
+    if (s[idx] !== '{') {
+      if (s[idx] === '\\') {
+        const cm = /^\\[A-Za-z]+/.exec(s.slice(idx));
+        if (cm) return [cm[0], idx + cm[0].length];
+        if (idx + 1 < s.length) return [s.slice(idx, idx + 2), idx + 2];
+      }
+      const dm = /^\d+/.exec(s.slice(idx));
+      if (dm && idx > 0 && (s[idx - 1] === '_' || s[idx - 1] === '^')) {
+        return [dm[0], idx + dm[0].length];
+      }
+      return [s[idx], idx + 1];
+    }
+    let depth = 0;
+    let i = idx;
+    while (i < s.length) {
+      if (s[i] === '{' && s[i - 1] !== '\\') depth += 1;
+      else if (s[i] === '}' && s[i - 1] !== '\\') {
+        depth -= 1;
+        if (depth === 0) return [s.slice(idx + 1, i), i + 1];
+      }
+      i += 1;
+    }
+    return [s.slice(idx + 1), s.length];
+  }
+
+  function renderLatexMathDom(container, expr) {
+    let s = String(expr || '')
+      .replace(/\\(?:left|right)\s*(?:\\[{}]|[()[\]|.])/g, (m) => m.replace(/^\\(?:left|right)\s*/, ''))
+      .replace(/\{,\}/g, ',');
+    let i = 0;
+    while (i < s.length) {
+      if (s.startsWith('\\frac', i)) {
+        i += 5;
+        while (i < s.length && s[i] === ' ') i += 1;
+        const [numStr, nNext] = _readBraceGroup(s, i);
+        i = nNext;
+        while (i < s.length && s[i] === ' ') i += 1;
+        const [denStr, dNext] = _readBraceGroup(s, i);
+        i = dNext;
+        const numEl = el('span', { className: 'math-num' });
+        const denEl = el('span', { className: 'math-den' });
+        renderLatexMathDom(numEl, numStr);
+        renderLatexMathDom(denEl, denStr);
+        container.appendChild(el('span', { className: 'math-frac' }, numEl, denEl));
+        continue;
+      }
+      if (s.startsWith('\\sum', i) || s.startsWith('\\prod', i)) {
+        const isSum = s.startsWith('\\sum', i);
+        i += isSum ? 4 : 5;
+        let subStr = '';
+        let supStr = '';
+        for (let k = 0; k < 2; k += 1) {
+          while (i < s.length && s[i] === ' ') i += 1;
+          if (s[i] === '_') {
+            const [g, nx] = _readBraceGroup(s, i + 1);
+            subStr = g; i = nx;
+          } else if (s[i] === '^') {
+            const [g, nx] = _readBraceGroup(s, i + 1);
+            supStr = g; i = nx;
+          }
+        }
+        const topLim = el('span', { className: 'math-op-lim' });
+        const botLim = el('span', { className: 'math-op-lim' });
+        if (supStr) renderLatexMathDom(topLim, supStr);
+        if (subStr) renderLatexMathDom(botLim, subStr);
+        container.appendChild(el('span', { className: 'math-op-stack' },
+          supStr ? topLim : null,
+          el('span', { className: 'math-op-sym' }, isSum ? '∑' : '∏'),
+          subStr ? botLim : null
+        ));
+        continue;
+      }
+      if (s.startsWith('\\sqrt', i)) {
+        i += 5;
+        while (i < s.length && s[i] === ' ') i += 1;
+        const [radStr, nx] = _readBraceGroup(s, i);
+        i = nx;
+        const bodyEl = el('span', { className: 'math-sqrt-body' });
+        renderLatexMathDom(bodyEl, radStr);
+        container.appendChild(el('span', { className: 'math-sqrt' }, el('span', { className: 'math-sqrt-rad' }, '√'), bodyEl));
+        continue;
+      }
+      if (s.startsWith('\\text', i) || s.startsWith('\\mathrm', i) || s.startsWith('\\mathbf', i) || s.startsWith('\\mathcal', i)) {
+        const cmdMatch = /^\\(text|mathrm|mathbf|mathcal)/.exec(s.slice(i));
+        const cmd = cmdMatch[1];
+        i += cmd.length + 1;
+        while (i < s.length && s[i] === ' ') i += 1;
+        const [grp, nx] = _readBraceGroup(s, i);
+        i = nx;
+        const cls = cmd === 'mathcal' ? 'math-cal' : 'math-rm';
+        const cleanGrp = grp.replace(/\\([_{}%&#$])/g, '$1');
+        const sp = el('span', { className: cls, style: cmd === 'mathbf' ? { fontWeight: '800' } : null }, cleanGrp);
+        container.appendChild(sp);
+        continue;
+      }
+      if (s[i] === '_' || s[i] === '^') {
+        const tag = s[i] === '_' ? 'sub' : 'sup';
+        const [grp, nx] = _readBraceGroup(s, i + 1);
+        i = nx;
+        const node = el(tag);
+        renderLatexMathDom(node, grp);
+        container.appendChild(node);
+        continue;
+      }
+      if (s[i] === '\\') {
+        const symM = /^\\[a-zA-Z,!]+/.exec(s.slice(i));
+        if (symM) {
+          const tok = symM[0];
+          i += tok.length;
+          if (tok === '\\qquad' || tok === '\\quad') {
+            container.appendChild(el('span', { className: tok === '\\qquad' ? 'math-quad' : 'math-quad-sm' }));
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(_LATEX_SYMBOLS, tok)) {
+            const mapped = _LATEX_SYMBOLS[tok];
+            if (/^[a-z]+$/.test(mapped)) {
+              container.appendChild(el('span', { className: 'math-rm' }, mapped));
+            } else {
+              container.appendChild(document.createTextNode(mapped));
+            }
+          } else {
+            container.appendChild(document.createTextNode(tok.slice(1)));
+          }
+          continue;
+        }
+        if (i + 1 < s.length) {
+          container.appendChild(document.createTextNode(s[i + 1]));
+          i += 2;
+          continue;
+        }
+      }
+      if (/[A-Za-z]/.test(s[i])) {
+        let j = i;
+        while (j < s.length && /[A-Za-z]/.test(s[j])) j += 1;
+        const word = s.slice(i, j);
+        const uprightFn = /^(ln|log|exp|sin|cos|tan|min|max|lim|SALI|QED|LLE|LE|EI|MPO|IC|EC|Ki|Kd|Km|MW|SA|pKa|hERG|KRAS)$/.test(word);
+        container.appendChild(el('span', { className: uprightFn ? 'math-rm' : 'math-var' }, word));
+        i = j;
+        continue;
+      }
+      container.appendChild(document.createTextNode(s[i]));
+      i += 1;
+    }
+  }
+
+  function buildScientificFormulaCardDom(rawLines, titleHint) {
+    const eqLines = [];
+    const legendLines = [];
+    let inLegend = false;
+    (rawLines || []).forEach((raw) => {
+      const t = String(raw || '').trim();
+      if (!t || t === '$$') return;
+      if (/^(where\b|legend\b|•|-\s)/i.test(t)) inLegend = true;
+      if (inLegend) legendLines.push(t.replace(/^[-•]\s*/, ''));
+      else eqLines.push(t.replace(/^\$\$|\$\$$/g, '').trim());
+    });
+    const bodyEl = el('div', { className: 'sci-formula-body' });
+    eqLines.forEach((eq) => {
+      const row = el('div', { className: 'sci-formula-eq' });
+      renderLatexMathDom(row, eq);
+      bodyEl.appendChild(row);
+    });
+    if (legendLines.length) {
+      const legBox = el('div', { className: 'sci-formula-legend' });
+      legendLines.forEach((lg, idx) => {
+        const lineDiv = el('div', { style: idx > 0 ? { marginTop: '3px' } : null });
+        renderInlineMarkdown(lineDiv, (idx === 0 && /^where/i.test(lg)) ? lg : ('• ' + lg));
+        legBox.appendChild(lineDiv);
+      });
+      bodyEl.appendChild(legBox);
+    }
+    return el('div', { className: 'sci-formula-card' },
+      el('div', { className: 'sci-formula-hdr' },
+        el('span', null, titleHint || 'BIOPHYSICAL & QUANTITATIVE EQUATION'),
+        el('span', { style: { fontWeight: '600', color: '#3b82f6' } }, 'Scientific Formula')
+      ),
+      bodyEl
+    );
+  }
+
   function renderInlineMarkdown(container, text) {
-    const raw = String(text || '');
-    const tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+    const raw = String(text || '').replace(/\\\$/g, '\uE000');
+    const tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\$(?!\s)[^$\n]+?(?<!\s)\$(?![0-9]))/g;
     let last = 0;
     let match;
     while ((match = tokenRe.exec(raw)) !== null) {
       if (match.index > last) {
-        container.appendChild(document.createTextNode(raw.slice(last, match.index)));
+        container.appendChild(document.createTextNode(raw.slice(last, match.index).replace(/\uE000/g, '$')));
       }
       const tok = match[0];
       if (tok.startsWith('**') && tok.endsWith('**')) {
         const strongEl = el('strong');
-        renderInlineMarkdown(strongEl, tok.slice(2, -2));
+        renderInlineMarkdown(strongEl, tok.slice(2, -2).replace(/\uE000/g, '\\$'));
         container.appendChild(strongEl);
       } else if (tok.startsWith('`') && tok.endsWith('`')) {
-        container.appendChild(el('code', null, tok.slice(1, -1)));
+        container.appendChild(el('code', null, tok.slice(1, -1).replace(/\uE000/g, '$')));
+      } else if (tok.startsWith('$') && tok.endsWith('$') && tok.length > 2) {
+        const mSpan = el('span', { className: 'math-inline' });
+        renderLatexMathDom(mSpan, tok.slice(1, -1).replace(/\uE000/g, '$'));
+        container.appendChild(mSpan);
       } else if (tok.startsWith('[')) {
         const lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
         if (lm && isSafeHref(lm[2])) {
-          container.appendChild(el('a', { href: lm[2], target: '_blank', rel: 'noopener noreferrer', style: { color: '#1a73e8', fontWeight: '600' } }, lm[1]));
+          container.appendChild(el('a', { href: lm[2], target: '_blank', rel: 'noopener noreferrer', style: { color: '#1a73e8', fontWeight: '600' } }, lm[1].replace(/\uE000/g, '$')));
         } else {
-          container.appendChild(document.createTextNode(tok));
+          container.appendChild(document.createTextNode(tok.replace(/\uE000/g, '$')));
         }
       }
       last = match.index + tok.length;
     }
     if (last < raw.length) {
-      container.appendChild(document.createTextNode(raw.slice(last)));
+      container.appendChild(document.createTextNode(raw.slice(last).replace(/\uE000/g, '$')));
     }
   }
 
@@ -676,18 +878,25 @@
     const diag = (kind && dmap[kind]) || Object.values(dmap).find((d) => d && (d.svgPath === relPath || d.drawioPath === relPath)) || null;
     const svgRel = (diag && diag.svgPath) ? diag.svgPath : String(relPath || '');
     const label = (diag && diag.title) || fallbackCaption || 'Architecture Figure';
+    const zoomTarget = diag || { svgPath: svgRel, isStaticVisual: true };
     const imgNode = el('img', {
       src: slug ? assetUrl(slug, svgRel) : svgRel,
       alt: label,
-      title: diag ? 'Click to maximize full-size diagram' : label,
-      onClick: diag ? () => openDiagramLightbox(slug, label, diag) : null,
+      title: 'Click to maximize full-resolution visual',
+      style: { cursor: 'zoom-in' },
+      onClick: () => openDiagramLightbox(slug, label, zoomTarget),
     });
-    const actBtns = [];
+    const actBtns = [
+      el('button', { type: 'button', className: 'btn btn-sm', onClick: () => openDiagramLightbox(slug, label, zoomTarget) }, 'Maximize'),
+    ];
     if (diag) {
       actBtns.push(
-        el('button', { type: 'button', className: 'btn btn-sm', onClick: () => openDiagramLightbox(slug, label, diag) }, 'Maximize'),
         el('a', { className: 'btn btn-sm', href: diag.viewerUrl, target: '_blank', rel: 'noopener noreferrer' }, 'viewer.diagrams.net ->'),
         el('a', { className: 'btn btn-sm', href: diag.studioUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Edit in Studio')
+      );
+    } else if (slug) {
+      actBtns.push(
+        el('a', { className: 'btn btn-sm', href: assetUrl(slug, svgRel, true) }, 'Download High-Res')
       );
     }
     return el('figure', { className: 'inline-blog-figure' },
@@ -706,7 +915,7 @@
     while (i < lines.length) {
       const ln = lines[i];
       if (!ln.trim()) { i += 1; continue; }
-      const imgMatch = /^!\[([^\]]*)\]\(([^)]+)\)\s*$/.exec(ln.trim());
+      const imgMatch = /^!\[(.*)\]\(([^()\s]+)\)\s*$/.exec(ln.trim());
       if (imgMatch) {
         const altTxt = imgMatch[1].trim();
         const relP = imgMatch[2].trim();
@@ -718,6 +927,27 @@
         root.appendChild(buildInlineFigureDom(blog, relP, altTxt));
         continue;
       }
+      if (ln.trim().startsWith('$$')) {
+        const mathLines = [];
+        if (ln.trim() !== '$$' && ln.trim().endsWith('$$') && ln.trim().length > 4) {
+          mathLines.push(ln.trim().slice(2, -2).trim());
+          i += 1;
+        } else {
+          if (ln.trim().slice(2).trim()) mathLines.push(ln.trim().slice(2).trim());
+          i += 1;
+          while (i < lines.length && !lines[i].trim().endsWith('$$')) {
+            mathLines.push(lines[i]);
+            i += 1;
+          }
+          if (i < lines.length) {
+            const tailM = lines[i].trim().slice(0, -2).trim();
+            if (tailM) mathLines.push(tailM);
+            i += 1;
+          }
+        }
+        root.appendChild(buildScientificFormulaCardDom(mathLines, 'SCIENTIFIC & BIOPHYSICAL EQUATION'));
+        continue;
+      }
       if (ln.startsWith('```')) {
         const langTag = ln.slice(3).trim().toUpperCase() || 'CODE';
         const codeLines = [];
@@ -727,6 +957,10 @@
           i += 1;
         }
         i += 1;
+        if (langTag === 'FORMULA' || langTag === 'MATH' || langTag === 'LATEX') {
+          root.appendChild(buildScientificFormulaCardDom(codeLines, 'QUANTITATIVE & BIOPHYSICAL EQUATION'));
+          continue;
+        }
         const wrap = el('div', { style: { margin: '12px 0', borderRadius: '8px', overflow: 'hidden', border: '1px solid #334155' } },
           el('div', { style: { background: '#1e293b', color: '#93c5fd', fontFamily: 'var(--mono)', fontSize: '10.5px', fontWeight: '700', padding: '5px 12px', letterSpacing: '0.04em' } }, langTag),
           el('pre', { className: 'code-viewer', style: { margin: '0', borderRadius: '0', border: 'none' } }, codeLines.join('\n'))
@@ -990,10 +1224,15 @@
     const revNum = Number(blog.revision || 1);
     const badges = [
       makePill(catInfo ? catInfo.shortName : (blog.domain || 'Architecture'), 'pill-blue', false),
+    ];
+    if (blog.domain && (!catInfo || blog.domain !== catInfo.shortName)) {
+      badges.push(makePill(blog.domain, 'pill-green', false));
+    }
+    badges.push(
       makePill('v' + revNum, 'pill-purple', false),
       makePill((blog.generation ? blog.generation.model : 'gemini'), 'pill-blue', false),
-      makePill('Gate ' + (det.passed || 0) + '/' + (det.total || 13), det.allPassed ? 'pill-green' : 'pill-amber', false),
-    ];
+      makePill('Gate ' + (det.passed || 0) + '/' + (det.total || 13), det.allPassed ? 'pill-green' : 'pill-amber', false)
+    );
     if (judge && judge.verdict && judge.verdict !== 'SKIPPED') {
       badges.push(makePill(
         'Judge ' + (judge.score !== null && judge.score !== undefined ? judge.score + '/100' : judge.verdict),
@@ -1673,15 +1912,22 @@
     const body = document.getElementById('diag-lightbox-body');
     if (t) t.textContent = label;
     if (acts) {
-      const dlDrawio = diag.publicId ? ('/api/drawio/download/' + encodeURIComponent(diag.publicId) + '?fmt=drawio') : assetUrl(slug, diag.drawioPath, true);
-      const dlSvg = diag.publicId ? ('/api/drawio/download/' + encodeURIComponent(diag.publicId) + '?fmt=svg') : assetUrl(slug, diag.svgPath, true);
-      acts.replaceChildren(
-        el('a', { className: 'btn btn-primary btn-sm', href: diag.viewerUrl, target: '_blank', rel: 'noopener noreferrer' }, 'viewer.diagrams.net ->'),
-        el('a', { className: 'btn btn-sm', href: diag.studioUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Edit in Studio'),
-        el('a', { className: 'btn btn-sm', href: dlDrawio }, 'Download .drawio'),
-        el('a', { className: 'btn btn-sm', href: dlSvg }, 'Download .svg'),
-        el('button', { type: 'button', className: 'btn btn-sm', onClick: closeDiagramLightbox }, 'Close (Esc)')
-      );
+      if (diag && diag.isStaticVisual) {
+        acts.replaceChildren(
+          el('a', { className: 'btn btn-primary btn-sm', href: assetUrl(slug, diag.svgPath, true) }, 'Download High-Res'),
+          el('button', { type: 'button', className: 'btn btn-sm', onClick: closeDiagramLightbox }, 'Close (Esc)')
+        );
+      } else {
+        const dlDrawio = diag.publicId ? ('/api/drawio/download/' + encodeURIComponent(diag.publicId) + '?fmt=drawio') : assetUrl(slug, diag.drawioPath, true);
+        const dlSvg = diag.publicId ? ('/api/drawio/download/' + encodeURIComponent(diag.publicId) + '?fmt=svg') : assetUrl(slug, diag.svgPath, true);
+        acts.replaceChildren(
+          el('a', { className: 'btn btn-primary btn-sm', href: diag.viewerUrl, target: '_blank', rel: 'noopener noreferrer' }, 'viewer.diagrams.net ->'),
+          el('a', { className: 'btn btn-sm', href: diag.studioUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Edit in Studio'),
+          el('a', { className: 'btn btn-sm', href: dlDrawio }, 'Download .drawio'),
+          el('a', { className: 'btn btn-sm', href: dlSvg }, 'Download .svg'),
+          el('button', { type: 'button', className: 'btn btn-sm', onClick: closeDiagramLightbox }, 'Close (Esc)')
+        );
+      }
     }
     if (body) body.replaceChildren(el('img', { src: assetUrl(slug, diag.svgPath), alt: label }));
     modal.classList.remove('hidden');

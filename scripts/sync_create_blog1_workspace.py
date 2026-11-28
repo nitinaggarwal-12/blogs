@@ -198,7 +198,7 @@ def sync_slug(bucket: str, slug: str, force: bool = False) -> Dict[str, Any]:
         diagram_pngs = _rasterize_svgs_to_pngs(svg_paths, diag_dir)
         docx_rebuilt = False
         if diagram_pngs and isinstance(manifest.get("blueprint"), dict):
-            # Download any attached proofs so they stay embedded
+            # Download any attached proofs and domain visuals so they stay embedded
             proofs = manifest.get("proofs") or []
             for pf in proofs:
                 rel_p = str(pf.get("relPath") or "")
@@ -206,6 +206,24 @@ def sync_slug(bucket: str, slug: str, force: bool = False) -> Dict[str, Any]:
                     dst_pf = td_p / rel_p
                     dst_pf.parent.mkdir(parents=True, exist_ok=True)
                     subprocess.run(["gcloud", "storage", "cp", f"{base}/{slug}/{rel_p}", str(dst_pf)], capture_output=True)
+            bp_vis_objs = []
+            bp_dict = manifest.get("blueprint") or {}
+            if isinstance(bp_dict.get("heroVisual"), dict):
+                bp_vis_objs.append(bp_dict["heroVisual"])
+            for sec_d in (bp_dict.get("sections") or []):
+                if isinstance(sec_d, dict):
+                    bp_vis_objs.extend([v for v in (sec_d.get("visuals") or []) if isinstance(v, dict)])
+            for vo in bp_vis_objs:
+                vrel = str(vo.get("relPath") or "").lstrip("/")
+                if not vrel or ".." in vrel.split("/"):
+                    continue
+                cand_rels = [vrel]
+                if vrel.endswith(".svg"):
+                    cand_rels.insert(0, vrel[:-4] + ".png")
+                for cr in cand_rels:
+                    dst_v = td_p / cr
+                    dst_v.parent.mkdir(parents=True, exist_ok=True)
+                    subprocess.run(["gcloud", "storage", "cp", f"{base}/{slug}/{cr}", str(dst_v)], capture_output=True)
             extra_urls = {k: str(d_meta[k].get("viewerUrl") or "") for k in ("concept", "cloudarch", "security", "wire", "async") if k in d_meta}
             docx_bytes = _cb1.compile_docx_bytes(
                 manifest["blueprint"],

@@ -337,7 +337,11 @@ def prose_stage_system_prompt() -> str:
         "   - Cloud Run ingress describe MUST check top-level `metadata.annotations['run.googleapis.com/ingress']` (NEVER `spec.template.metadata.annotations`).\n"
         "   - IAP JWTs expire in 600s (10 min), verify via `google.oauth2.id_token.verify_token(..., certs_url='https://www.gstatic.com/iap/verify/public_key-jwk')`, and extract identity via `email`/`sub`/`hd` or `gcip.firebase.tenant`.\n"
         "   - NEVER reference services (like Memorystore) in diagrams unless provisioned in Terraform and costed in FinOps.\n"
-        "8. Zero emojis in headings, bullets, tables, or labels. Real public https://cloud.google.com/ URLs matching each exact topic (use `/spanner/docs/find-approximate-nearest-neighbors` for ANN vector indexes, NOT `/find-k-nearest-neighbors`)."
+        "8. Zero emojis in headings, bullets, tables, or labels. Real public https://cloud.google.com/ URLs matching each exact topic (use `/spanner/docs/find-approximate-nearest-neighbors` for ANN vector indexes, NOT `/find-k-nearest-neighbors`).\n"
+        "9. INDUSTRY-VERTICAL EMPATHY, SCIENTIFIC FORMULAS & HUMAN/PATIENT/BUSINESS IMPACT MANDATE:\n"
+        "   - Whenever the user's prompt addresses an industry vertical (e.g., Biopharma & Drug Discovery, Clinical Healthcare, Quantitative Finance, Manufacturing Robotics, Retail Supply Chain, Energy), NEVER write dry generic IT/cloud-plumbing prose that ignores why domain practitioners care!\n"
+        "   - Open the Executive Summary and Section 1 with the real human, clinical, or industry mission (e.g., in Biopharma: patient survival urgency, preclinical valley-of-death attrition, hERG/CYP3A4 safety pharmacology, activity cliffs, medicinal chemistry SAR, wet-lab CRO synthesis cycle times) BEFORE introducing IAM/VPC/Cloud Run mechanics as the enabling architecture.\n"
+        "   - Include authentic, domain-native LaTeX scientific/quantitative equations inside `formula` `codeBlocks` (using real LaTeX notation like `\\Delta G^\\circ = R T \\ln K_d`, `\\frac{...}{...}`, `\\sum`, `\\prod`, subscripts `IC_{50}`, and variable `where:` legends) so domain scientists, quants, and engineers immediately recognize rigorous first-principles mastery."
     )
 
 

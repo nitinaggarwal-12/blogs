@@ -1555,7 +1555,7 @@ def normalize_blueprint(
             if str(b).strip()
         ][:16]
         code_blocks = []
-        for cb in (rs.get("codeBlocks") or [])[:4]:
+        for cb in (rs.get("codeBlocks") or [])[:6]:
             if isinstance(cb, dict) and str(cb.get("code") or "").strip():
                 lang = re.sub(r"[^a-zA-Z0-9_-]", "", str(cb.get("language") or "sql").lower())[:16] or "text"
                 code_blocks.append({
@@ -1563,6 +1563,15 @@ def normalize_blueprint(
                     "caption": strip_inline_md(_sanitize_for_public_output(str(cb.get("caption") or ""))).strip(),
                     "code": _sanitize_for_public_output(str(cb.get("code") or "").rstrip()),
                 })
+        sec_visuals = []
+        for rv in (rs.get("visuals") or [])[:4]:
+            if isinstance(rv, dict) and str(rv.get("relPath") or "").strip():
+                vrel = str(rv.get("relPath") or "").strip().lstrip("/")
+                if ".." not in vrel.split("/"):
+                    sec_visuals.append({
+                        "relPath": vrel,
+                        "caption": strip_inline_md(_sanitize_for_public_output(str(rv.get("caption") or "Domain Visual"))).strip()[:220],
+                    })
         tbl_out = None
         rt = rs.get("table")
         if isinstance(rt, dict) and isinstance(rt.get("headers"), list) and rt["headers"]:
@@ -1576,7 +1585,10 @@ def normalize_blueprint(
                     rows.append(row)
             if rows:
                 tbl_out = {"headers": hdrs, "rows": rows}
-        sections.append({"heading": heading, "paragraphs": paras, "bullets": bullets, "codeBlocks": code_blocks, "table": tbl_out})
+        sec_entry: Dict[str, Any] = {"heading": heading, "paragraphs": paras, "bullets": bullets, "codeBlocks": code_blocks, "table": tbl_out}
+        if sec_visuals:
+            sec_entry["visuals"] = sec_visuals
+        sections.append(sec_entry)
 
     raw_slides = raw.get("slides") if isinstance(raw.get("slides"), list) else []
     if isinstance(slide_plan, dict) and isinstance(slide_plan.get("totalSlides"), int):
@@ -1676,7 +1688,7 @@ def normalize_blueprint(
 
     raw_claims = raw.get("claimLedger") if isinstance(raw.get("claimLedger"), list) else []
     claims: List[Dict[str, str]] = []
-    for ci, rc in enumerate(raw_claims[:18], 1):
+    for ci, rc in enumerate(raw_claims[:32], 1):
         if not isinstance(rc, dict):
             continue
         prov = str(rc.get("provenance") or "EXAMPLE_TARGET").strip().upper()
@@ -1702,7 +1714,7 @@ def normalize_blueprint(
     raw_refs = raw.get("references") if isinstance(raw.get("references"), list) else []
     refs: List[Dict[str, str]] = []
     seen_urls = set()
-    for rr in raw_refs[:14]:
+    for rr in raw_refs[:18]:
         if not isinstance(rr, dict):
             continue
         safe_url = validate_safe_https_url(str(rr.get("url") or ""))
@@ -1759,6 +1771,13 @@ def normalize_blueprint(
         "references": refs,
         "codeStarter": code_starter,
     }
+    if isinstance(raw.get("heroVisual"), dict) and str(raw["heroVisual"].get("relPath") or "").strip():
+        hv_rel = str(raw["heroVisual"]["relPath"]).strip().lstrip("/")
+        if ".." not in hv_rel.split("/"):
+            bp_out["heroVisual"] = {
+                "relPath": hv_rel,
+                "caption": strip_inline_md(_sanitize_for_public_output(str(raw["heroVisual"].get("caption") or title)))[:240],
+            }
     if outline is not None:
         bp_out["outline"] = outline
     if slide_plan is not None:
@@ -2001,11 +2020,13 @@ def compile_slide_preview_svgs(
         ]
 
         if num == 1:
+            dom_pill_txt = _fit_clean_sentence(strip_inline_md(bp["domain"]), 46).upper()
+            dom_pill_w = max(330, min(620, int(len(dom_pill_txt) * 9.2 + 44)))
             parts.extend([
                 '<rect x="0" y="8" width="1600" height="892" fill="#F8FAFC"/>',
                 '<rect x="76" y="130" width="10" height="390" rx="5" fill="#1A73E8"/>',
-                '<rect x="116" y="130" width="330" height="36" rx="18" fill="#E8F0FE" stroke="#BFDBFE" stroke-width="1"/>',
-                f'<text x="136" y="154" font-family="Google Sans, Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#174EA6">{xml_esc(strip_inline_md(bp["domain"]).upper()[:30])}</text>',
+                f'<rect x="116" y="130" width="{dom_pill_w}" height="36" rx="18" fill="#E8F0FE" stroke="#BFDBFE" stroke-width="1"/>',
+                f'<text x="136" y="154" font-family="Google Sans, Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#174EA6">{xml_esc(dom_pill_txt)}</text>',
             ])
             tlines = _wrap_text(strip_inline_md(bp["title"]), 38, 3)
             for li, ln in enumerate(tlines):
@@ -2025,12 +2046,12 @@ def compile_slide_preview_svgs(
                 bar_c = ("#1A73E8", "#137333", "#EA8600")[ci % 3]
                 parts.append(f'<rect x="{cx}" y="558" width="440" height="7" rx="3" fill="{bar_c}"/>')
                 parts.append(f'<text x="{cx + 22}" y="594" font-family="Google Sans, Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="{bar_c}">KEY TAKEAWAY {ci+1}</text>')
-                fit_txt = _fit_clean_sentence(ctxt, 235)
-                wrap_c = 47 if len(fit_txt) > 155 else 43
-                f_sz = 14.0 if len(fit_txt) > 155 else 15.0
-                lh = 20 if len(fit_txt) > 155 else 22
-                for li, ln in enumerate(_wrap_text(fit_txt, wrap_c, 6)):
-                    parts.append(f'<text x="{cx + 22}" y="{622 + li * lh}" font-family="Google Sans, Inter, Arial, sans-serif" font-size="{f_sz}" font-weight="600" fill="#0F172A">{xml_esc(ln)}</text>')
+                fit_txt = _fit_clean_sentence(ctxt, 310)
+                wrap_c = 50 if len(fit_txt) > 195 else (47 if len(fit_txt) > 155 else 43)
+                f_sz = 13.0 if len(fit_txt) > 195 else (14.0 if len(fit_txt) > 155 else 15.0)
+                lh = 18.5 if len(fit_txt) > 195 else (20 if len(fit_txt) > 155 else 22)
+                for li, ln in enumerate(_wrap_text(fit_txt, wrap_c, 8)):
+                    parts.append(f'<text x="{cx + 22}" y="{618 + li * lh:.1f}" font-family="Google Sans, Inter, Arial, sans-serif" font-size="{f_sz}" font-weight="600" fill="#0F172A">{xml_esc(ln)}</text>')
         else:
             clean_s_title = _fit_clean_sentence(title, 86)
             clean_s_sub = _fit_clean_sentence(subtitle, 160)
@@ -2366,10 +2387,12 @@ def compile_pptx_bytes(
                 sid += 1
                 shapes.append(_pptx_rect(sid, "accent", 76, 130, 10, 360, fill_hex="1A73E8", rounded=True))
                 sid += 1
+                dom_pptx_txt = _fit_clean_sentence(strip_inline_md(bp["domain"]), 46).upper()
+                dom_pptx_w = max(360, min(660, int(len(dom_pptx_txt) * 10.5 + 48)))
                 shapes.append(
                     _pptx_rect(
-                        sid, "domain_pill", 116, 130, 360, 42, fill_hex="E8F0FE", line_hex="BFDBFE", rounded=True,
-                        text_runs=[{"text": bp["domain"].upper()[:32], "pt": 11, "bold": True, "color": "174EA6"}],
+                        sid, "domain_pill", 116, 130, dom_pptx_w, 42, fill_hex="E8F0FE", line_hex="BFDBFE", rounded=True,
+                        text_runs=[{"text": dom_pptx_txt, "pt": 11, "bold": True, "color": "174EA6"}],
                         valign="ctr",
                     )
                 )
@@ -2392,8 +2415,8 @@ def compile_pptx_bytes(
                 for ci, ctxt in enumerate(cards[:3]):
                     cx = 116 + ci * 468
                     col_hex = ("1A73E8", "137333", "EA8600")[ci % 3]
-                    clean_kt = _fit_clean_sentence(str(ctxt), 240)
-                    kt_pt = 10.5 if len(clean_kt) > 155 else 11.5
+                    clean_kt = _fit_clean_sentence(str(ctxt), 310)
+                    kt_pt = 9.8 if len(clean_kt) > 195 else (10.5 if len(clean_kt) > 155 else 11.5)
                     shapes.append(
                         _pptx_rect(
                             sid, f"takeaway_{ci}", cx, 554, 440, 232,
@@ -3146,6 +3169,43 @@ def compile_docx_bytes(
         for tk in bp["keyTakeaways"]:
             body.append(_docx_p(f"• {tk}", size_hp=20, sp_before=20, sp_after=40))
 
+    vis_counter = 0
+
+    def _append_docx_visual_obj(vis_obj: Dict[str, Any]) -> None:
+        nonlocal has_png, has_jpg, vis_counter
+        if not isinstance(vis_obj, dict) or not vis_obj.get("relPath"):
+            return
+        vrel = str(vis_obj["relPath"]).lstrip("/")
+        vcap = str(vis_obj.get("caption") or "Domain Visual")
+        cand_files = []
+        if vrel.endswith(".svg"):
+            cand_files.append(blog_dir / (vrel[:-4] + ".png"))
+        cand_files.append(blog_dir / vrel)
+        chosen = next((p for p in cand_files if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg")), None)
+        if not chosen:
+            return
+        try:
+            raw_v = chosen.read_bytes()
+            ext_v, vw, vh, _ = parse_image_header(raw_v)
+            if ext_v == "png":
+                has_png = True
+            else:
+                has_jpg = True
+            vis_counter += 1
+            v_rid = f"rId{300 + vis_counter}"
+            mname = f"domain_visual_{vis_counter}.{ext_v}"
+            media_files[f"word/media/{mname}"] = raw_v
+            doc_rels.append(
+                f'<Relationship Id="{v_rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{mname}"/>'
+            )
+            body.append(_docx_p(vcap, bold=True, size_hp=18, color="174EA6", sp_before=90, sp_after=30, rich=False))
+            body.append(_docx_inline_image(v_rid, 300 + vis_counter, mname, int(vw), int(vh)))
+        except Exception:
+            pass
+
+    if isinstance(bp.get("heroVisual"), dict):
+        _append_docx_visual_obj(bp["heroVisual"])
+
     fig_idx_lookup: Dict[str, Tuple[int, str, str]] = {
         f_key: (fi, f_label, f_url) for fi, (f_key, f_label, f_url) in enumerate(ordered_figs, 1)
     }
@@ -3181,12 +3241,50 @@ def compile_docx_bytes(
             body.append(_docx_p(p, size_hp=20, sp_after=90))
         for b in sec.get("bullets") or []:
             body.append(_docx_p(f"• {b}", size_hp=19, sp_before=15, sp_after=40))
+        for v_item in (sec.get("visuals") or []):
+            _append_docx_visual_obj(v_item)
         for cb in (sec.get("codeBlocks") or []):
-            cap = cb.get("caption") or f"Code ({cb.get('language', 'text')})"
-            body.append(_docx_p(f"[{str(cb.get('language', 'code')).upper()}] {cap}", bold=True, size_hp=17, color="1E40AF", shade="EFF6FF", sp_before=60, sp_after=10, rich=False))
-            for ln in str(cb.get("code") or "").splitlines():
-                body.append(_docx_p(ln, size_hp=16, font="Courier New", color="0F172A", shade="F1F5F9", sp_before=0, sp_after=0, rich=False))
-            body.append(_docx_p("", sp_after=40, rich=False))
+            lang_l = str(cb.get("language") or "code").lower()
+            cap = cb.get("caption") or f"Code ({lang_l})"
+            if lang_l in ("formula", "math", "latex", "equation"):
+                body.append(_docx_p(f"SCIENTIFIC FORMULA & QUANTITATIVE LAW — {cap}", bold=True, size_hp=18, color="174EA6", shade="E8F0FE", sp_before=70, sp_after=15, rich=False))
+                for ln in str(cb.get("code") or "").splitlines():
+                    s_ln = ln.strip()
+                    if not s_ln:
+                        continue
+                    is_leg = bool(re.match(r"^(?:where|with|target|clinical|gate|here)\b", s_ln, flags=re.IGNORECASE))
+                    s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal)\{([^{}]*)\}", r"\1", s_ln)
+                    for _ in range(3):
+                        s_clean = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1) / (\2)", s_clean)
+                    for k_tex, v_uni in (
+                        ("\\Delta", "Δ"), ("\\delta", "δ"), ("\\mu", "μ"), ("\\sigma", "σ"),
+                        ("\\eta", "η"), ("\\xi", "ξ"), ("\\_", "_"),
+                        ("\\Phi", "Φ"), ("\\phi", "φ"), ("\\prod", "∏"), ("\\sum", "∑"),
+                        ("\\ge", " ≥ "), ("\\geq", " ≥ "), ("\\le", " ≤ "), ("\\leq", " ≤ "),
+                        ("\\times", " × "), ("\\cdot", " · "), ("\\pm", " ± "), ("\\approx", " ≈ "),
+                        ("\\circ", "°"), ("\\star", "★"), ("\\rightarrow", " → "), ("\\to", " → "),
+                        ("\\qquad", "    "), ("\\quad", "  "), ("{,}", ","), ("\\left", ""), ("\\right", ""),
+                        ("\\ln", "ln"), ("\\log", "log"), ("\\exp", "exp"),
+                    ):
+                        s_clean = s_clean.replace(k_tex, v_uni)
+                    s_clean = re.sub(r"_\{([^{}]*)\}", r"_\1", s_clean)
+                    s_clean = re.sub(r"\^\{([^{}]*)\}", r"^\1", s_clean)
+                    body.append(_docx_p(
+                        s_clean,
+                        size_hp=18 if is_leg else 21,
+                        font="Arial" if is_leg else "Cambria Math",
+                        color="334155" if is_leg else "0F172A",
+                        shade="F8FBFF",
+                        sp_before=10,
+                        sp_after=15,
+                        rich=False,
+                    ))
+                body.append(_docx_p("", sp_after=40, rich=False))
+            else:
+                body.append(_docx_p(f"[{lang_l.upper()}] {cap}", bold=True, size_hp=17, color="1E40AF", shade="EFF6FF", sp_before=60, sp_after=10, rich=False))
+                for ln in str(cb.get("code") or "").splitlines():
+                    body.append(_docx_p(ln, size_hp=16, font="Courier New", color="0F172A", shade="F1F5F9", sp_before=0, sp_after=0, rich=False))
+                body.append(_docx_p("", sp_after=40, rich=False))
         if sec.get("table"):
             body.append(_docx_table(sec["table"]["headers"], sec["table"]["rows"]))
             body.append(_docx_p("", sp_after=80, rich=False))
@@ -3365,6 +3463,11 @@ def compile_blog_markdown(
             lines.append(f"- {tk}")
         lines.append("")
 
+    if isinstance(bp.get("heroVisual"), dict) and bp["heroVisual"].get("relPath"):
+        hv = bp["heroVisual"]
+        lines.append(f"![{hv.get('caption') or bp['title']}]({hv['relPath']})")
+        lines.append("")
+
     def _sid(k: str) -> str:
         return _diag_v2._cc.make_diagram_public_id(slug, k)
 
@@ -3437,6 +3540,11 @@ def compile_blog_markdown(
             lines.append(f"- {b}")
         if sec.get("bullets"):
             lines.append("")
+        for v_item in (sec.get("visuals") or []):
+            if isinstance(v_item, dict) and v_item.get("relPath"):
+                vcap = v_item.get("caption") or "Domain Illustration"
+                lines.append(f"![{vcap}]({v_item['relPath']})")
+                lines.append("")
         for cb in (sec.get("codeBlocks") or []):
             lang = cb.get("language") or "text"
             cap = cb.get("caption") or ""
@@ -6025,6 +6133,9 @@ def get_blog_asset_file(slug: str, rel_path: str) -> Tuple[Path, str]:
     fp = _ensure_rel_hydrated(clean, norm_rel)
     if fp is None or not fp.is_file():
         raise CreateBlog1Error(f"Asset '{norm_rel}' not found for '{clean}'.", 404, "ASSET_NOT_FOUND")
+    slug_root = (get_storage_root() / clean).resolve()
+    if fp.is_symlink() or not fp.resolve().is_relative_to(slug_root):
+        raise CreateBlog1Error("Invalid asset boundary.", 400, "INVALID_PATH")
     return fp, _guess_mime(norm_rel)
 
 
@@ -6785,6 +6896,10 @@ def _recompile_full_blog_state(
     manifest["title"] = bp["title"]
     manifest["subtitle"] = bp["subtitle"]
     manifest["summary"] = bp["summary"]
+    if bp.get("domain"):
+        manifest["domain"] = bp["domain"]
+    if bp.get("audience"):
+        manifest["audience"] = bp["audience"]
     manifest.setdefault("generation", {})["slideCount"] = slide_n
     manifest["generation"]["diagramCount"] = len(diagrams_manifest)
     manifest["generation"]["totalEmbeddedIcons"] = sum(int(d.get("iconCount") or 0) for d in diagrams_manifest.values())
