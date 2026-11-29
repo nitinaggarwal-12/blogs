@@ -2820,6 +2820,62 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
             self.assertIn("extra-files-test-starter/adk_dmta_agent.py", zf.namelist())
             self.assertIn("extra-files-test-starter/batch_txgemma_a100.json", zf.namelist())
 
+    def test_32_empirical_spanner_storing_atropisomer_and_docx_latex_ratchet(self) -> None:
+        """Verifies SPANNER-VEC-STORING-01, RDKIT-ATROP-02, and DOCX \\left( / nested \\frac rendering without '≤ ft(' corruption."""
+        from scripts import create_blog_hardening as cbh
+
+        bad_starter = {
+            "schema.sql": (
+                "CREATE TABLE MolecularScaffold (program_id STRING(64), scaffold_id STRING(64), atropisomer_id STRING(8), "
+                "embedding ARRAY<FLOAT32>(vector_length=>768)) PRIMARY KEY (program_id, scaffold_id);\n"
+                "CREATE VECTOR INDEX ScaffoldEmbeddingIdx ON MolecularScaffold(embedding) STORING (program_id, atropisomer_id) "
+                "WHERE embedding IS NOT NULL OPTIONS (distance_type='COSINE');\n"
+            ),
+            "app.py": (
+                "def assign_biaryl_atropisomer_from_3d_sdf(mol_3d, dihedral_atoms):\n"
+                "    i, j, k, l = dihedral_atoms\n"
+                "    ortho_bond = mol_3d.GetBondBetweenAtoms(j, k)\n"
+                "    ortho_bond.SetBondDir(Chem.BondDir.BEGINWEDGE)\n"
+            ),
+        }
+        hits = {f["id"] for f in cbh.scan_cross_artifact_first_principles({}, "", bad_starter)}
+        self.assertEqual(hits, {"SPANNER-VEC-STORING-01", "RDKIT-ATROP-02"})
+
+        good_starter = {
+            "schema.sql": (
+                "CREATE TABLE MolecularScaffold (program_id STRING(64), scaffold_id STRING(64), atropisomer_id STRING(8), "
+                "embedding ARRAY<FLOAT32>(vector_length=>768)) PRIMARY KEY (program_id, scaffold_id);\n"
+                "CREATE VECTOR INDEX ScaffoldEmbeddingIdx ON MolecularScaffold(embedding) PARTITION BY program_id STORING (atropisomer_id) "
+                "WHERE embedding IS NOT NULL OPTIONS (distance_type='COSINE', tree_depth=2);\n"
+            ),
+            "app.py": (
+                "def assign_biaryl_atropisomer_from_3d_sdf(mol_3d, dihedral_atoms):\n"
+                "    axis_bond.SetStereo(Chem.BondStereo.STEREOATROPCCW)\n"
+                "    Chem.AssignCIPLabels(mol_work)\n"
+            ),
+        }
+        self.assertEqual(cbh.scan_cross_artifact_first_principles({}, "", good_starter), [])
+
+        # Verify DOCX formula conversion turns \left( and nested \frac{IC_{50}}{[L]} into clean math with 0 '≤ ft(' or raw \frac!
+        bp_math = _sample_blueprint()
+        bp_math["sections"][0]["codeBlocks"] = [{
+            "language": "formula",
+            "caption": "Nested Fraction, Subscripted Greek, & Left-Right Delimiter Test",
+            "code": (
+                "\\mathcal{J}(m) = \\left( \\prod_{j=1}^{6} d_j(m)^{w_j} \\right)^{\\frac{1}{\\sum_{j=1}^{6} w_j}} \\le 1{,}000\\times, \\qquad "
+                "E([L]) = E_{\\min} + \\frac{E_{\\max} - E_{\\min}}{1 + \\left( \\frac{IC_{50}}{[L]} \\right)} \\text{ kcal}\\cdot\\text{mol}^{-1}, \\qquad "
+                "\\hat{u}_j = \\hat{\\mu}_j + \\hat{\\sigma}_j + \\eta_{\\text{token}}"
+            ),
+        }]
+        with tempfile.TemporaryDirectory() as td:
+            docx_b = cb1.compile_docx_bytes(bp_math, "docx-latex-test", blog_dir=Path(td))
+        with zipfile.ZipFile(__import__("io").BytesIO(docx_b), "r") as zf:
+            xml_s = zf.read("word/document.xml").decode("utf-8")
+        self.assertNotIn("≤ ft(", xml_s)
+        self.assertNotIn("\\frac", xml_s)
+        self.assertNotIn("\\left", xml_s)
+        self.assertIsNone(__import__("re").search(r"\\[A-Za-z]+", xml_s), f"Raw TeX control word leaked into DOCX: {xml_s}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
