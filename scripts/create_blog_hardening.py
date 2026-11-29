@@ -1661,6 +1661,42 @@ def scan_cross_artifact_first_principles(
             "detail": "Biopharma R&D services querying MolecularSARGraph must isolate by therapeutic program_id / cro_vendor_id rather than SaaS customer login claim gcip.firebase.tenant.",
         })
 
+    # 12. Cloud Spanner CREATE VECTOR INDEX cannot include base-table PRIMARY KEY columns inside STORING (...)
+    if schema_sql and "CREATE VECTOR INDEX" in schema_sql.upper():
+        pk_by_table: Dict[str, set[str]] = {}
+        for tm in re.finditer(
+            r"CREATE\s+TABLE\s+(\w+)\s*\([\s\S]*?\)\s*PRIMARY\s+KEY\s*\(([^)]+)\)",
+            schema_sql,
+            re.IGNORECASE,
+        ):
+            tname = tm.group(1).lower()
+            pks = {c.strip().split()[0].lower() for c in tm.group(2).split(",") if c.strip()}
+            pk_by_table[tname] = pks
+        for vm in re.finditer(
+            r"CREATE\s+VECTOR\s+INDEX\s+\w+\s+ON\s+(\w+)\s*\([^)]+\)(?:[\s\S]*?)\bSTORING\s*\(([^)]+)\)",
+            schema_sql,
+            re.IGNORECASE,
+        ):
+            vtbl = vm.group(1).lower()
+            stored_cols = {c.strip().lower() for c in vm.group(2).split(",") if c.strip()}
+            overlap_pk = stored_cols & pk_by_table.get(vtbl, set())
+            if overlap_pk:
+                findings.append({
+                    "id": "SPANNER-VEC-STORING-01",
+                    "severity": "P1",
+                    "detail": f"CREATE VECTOR INDEX on {vtbl} lists base-table PRIMARY KEY column(s) {sorted(overlap_pk)} in STORING (...), which Cloud Spanner rejects with IndexRefsTableKeyAsStoredColumn; use PARTITION BY or omit PK columns from STORING.",
+                })
+
+    # 13. RDKit biaryl atropisomer assignment must set STEREOATROPCW/CCW + wedge an ortho bond (not central axis j-k alone)
+    if py_app and "def assign_biaryl_atropisomer_from_3d_sdf" in py_app:
+        atrop_fn = py_app.split("def assign_biaryl_atropisomer_from_3d_sdf", 1)[1].split("\ndef ", 1)[0]
+        if "GetBondBetweenAtoms(j, k)" in atrop_fn and "STEREOATROP" not in atrop_fn:
+            findings.append({
+                "id": "RDKIT-ATROP-02",
+                "severity": "P1",
+                "detail": "Wedging central biaryl bond (j, k) alone is silently stripped by RDKit MolToCXSmiles; set BondStereo.STEREOATROPCW/CCW on the axis bond and wedge an ortho ring bond + AssignCIPLabels.",
+            })
+
     return findings
 
 

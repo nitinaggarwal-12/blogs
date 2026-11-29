@@ -3381,27 +3381,37 @@ def compile_docx_bytes(
                     )
                     s_clean = re.sub(r"\\mathbb\{R\}", "ℝ", s_clean)
                     s_clean = re.sub(r"\\mathbb\{E\}", "𝔼", s_clean)
-                    s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal|operatorname|mathbin|mathrel)\{([^{}]*)\}", r"\1", s_clean)
-                    s_clean = s_clean.replace("\\&", "&")
-                    s_clean = re.sub(r"\\(?:overline|bar|hat|widehat|tilde|vec)\{([^{}]*)\}", r"\1", s_clean)
-                    s_clean = re.sub(r"\\binom\{([^{}]*)\}\{([^{}]*)\}", r"C(\1, \2)", s_clean)
-                    for _ in range(3):
-                        s_clean = re.sub(r"\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1) / (\2)", s_clean)
-                    for k_tex, v_uni in (
-                        ("\\Delta", "Δ"), ("\\delta", "δ"), ("\\mu", "μ"), ("\\sigma", "σ"),
-                        ("\\eta", "η"), ("\\xi", "ξ"), ("\\lambda", "λ"), ("\\_", "_"),
-                        ("\\Phi", "Φ"), ("\\phi", "φ"), ("\\prod", "∏"), ("\\sum", "∑"), ("\\int", "∫"),
-                        ("\\ge", " ≥ "), ("\\geq", " ≥ "), ("\\le", " ≤ "), ("\\leq", " ≤ "),
-                        ("\\ll", " ≪ "), ("\\gg", " ≫ "), ("\\sim", " ∼ "), ("\\equiv", " ≡ "),
-                        ("\\times", " × "), ("\\cdot", " · "), ("\\pm", " ± "), ("\\approx", " ≈ "),
-                        ("\\in", " ∈ "), ("\\top", "ᵀ"),
-                        ("\\circ", "°"), ("\\star", "★"), ("\\rightarrow", " → "), ("\\to", " → "),
-                        ("\\qquad", "    "), ("\\quad", "  "), ("{,}", ","), ("\\left", ""), ("\\right", ""),
-                        ("\\ln", "ln"), ("\\log", "log"), ("\\exp", "exp"),
+                    s_clean = s_clean.replace("\\&", "&").replace("{,}", ",").replace("\\,", " ").replace("\\%", "%")
+                    for k_pat, v_uni in (
+                        (r"\\qquad(?![A-Za-z])", "    "), (r"\\quad(?![A-Za-z])", "  "),
+                        (r"\\left(?![A-Za-z])", ""), (r"\\right(?![A-Za-z])", ""),
+                        (r"\\rightarrow(?![A-Za-z])", " → "), (r"\\to(?![A-Za-z])", " → "),
+                        (r"\\varepsilon(?![A-Za-z])", "ε"), (r"\\epsilon(?![A-Za-z])", "ε"),
+                        (r"\\Delta(?![A-Za-z])", "Δ"), (r"\\delta(?![A-Za-z])", "δ"), (r"\\alpha(?![A-Za-z])", "α"),
+                        (r"\\beta(?![A-Za-z])", "β"), (r"\\gamma(?![A-Za-z])", "γ"), (r"\\tau(?![A-Za-z])", "τ"),
+                        (r"\\mu(?![A-Za-z])", "μ"), (r"\\sigma(?![A-Za-z])", "σ"), (r"\\eta(?![A-Za-z])", "η"),
+                        (r"\\xi(?![A-Za-z])", "ξ"), (r"\\lambda(?![A-Za-z])", "λ"),
+                        (r"\\Phi(?![A-Za-z])", "Φ"), (r"\\phi(?![A-Za-z])", "φ"),
+                        (r"\\prod(?![A-Za-z])", "∏"), (r"\\sum(?![A-Za-z])", "∑"), (r"\\int(?![A-Za-z])", "∫"),
+                        (r"\\geq(?![A-Za-z])", " ≥ "), (r"\\ge(?![A-Za-z])", " ≥ "),
+                        (r"\\leq(?![A-Za-z])", " ≤ "), (r"\\le(?![A-Za-z])", " ≤ "),
+                        (r"\\ll(?![A-Za-z])", " ≪ "), (r"\\gg(?![A-Za-z])", " ≫ "),
+                        (r"\\approx(?![A-Za-z])", " ≈ "), (r"\\equiv(?![A-Za-z])", " ≡ "), (r"\\sim(?![A-Za-z])", " ∼ "),
+                        (r"\\times(?![A-Za-z])", " × "), (r"\\cdot(?![A-Za-z])", " · "), (r"\\pm(?![A-Za-z])", " ± "),
+                        (r"\\in(?![A-Za-z])", " ∈ "), (r"\\top(?![A-Za-z])", "ᵀ"),
+                        (r"\\circ(?![A-Za-z])", "°"), (r"\\star(?![A-Za-z])", "★"),
+                        (r"\\min(?![A-Za-z])", "min"), (r"\\max(?![A-Za-z])", "max"),
+                        (r"\\ln(?![A-Za-z])", "ln"), (r"\\log(?![A-Za-z])", "log"), (r"\\exp(?![A-Za-z])", "exp"),
                     ):
-                        s_clean = s_clean.replace(k_tex, v_uni)
-                    s_clean = re.sub(r"_\{([^{}]*)\}", r"_\1", s_clean)
-                    s_clean = re.sub(r"\^\{([^{}]*)\}", r"^\1", s_clean)
+                        s_clean = re.sub(k_pat, v_uni, s_clean)
+                    s_clean = re.sub(r"\\binom\{([^{}]*)\}\{([^{}]*)\}", r"C(\1, \2)", s_clean)
+                    for _ in range(5):
+                        s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal|operatorname|mathbin|mathrel)\{([^{}]*)\}", r"\1", s_clean)
+                        s_clean = re.sub(r"\\(?:overline|bar|hat|widehat|tilde|vec)\{([^{}]*)\}", r"\1", s_clean)
+                        s_clean = re.sub(r"\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1) / (\2)", s_clean)
+                        s_clean = re.sub(r"_\{([^{}]*)\}", r"_\1", s_clean)
+                        s_clean = re.sub(r"\^\{([^{}]*)\}", r"^\1", s_clean)
+                    s_clean = s_clean.replace("\\_", "_")
                     body.append(_docx_p(
                         s_clean,
                         size_hp=18 if is_leg else 21,
@@ -3456,10 +3466,14 @@ def compile_docx_bytes(
     if inc_code:
         has_sql = bool(str(cs.get("schemaSql") or "").strip())
         sql_note = "`schema.sql` (database DDL & access policies), " if has_sql else ""
+        docx_ef = cs.get("extraFiles") if isinstance(cs.get("extraFiles"), dict) else {}
+        docx_ef_keys = [f"`{k}`" for k in docx_ef.keys() if str(k).strip()]
         body.append(_docx_p("Conclusion: Deploy and Test the Architecture", bold=True, size_hp=26, color="0F172A", sp_before=200, sp_after=60, border_bottom="CBD5E1", rich=False))
         body.append(_docx_p("The companion reference starter archive (`starter.zip`) packages the complete infrastructure and verification scaffold matching this guide:", size_hp=20, sp_after=60))
         body.append(_docx_p("• Infrastructure & Guardrails: `main.tf` and `variables.tf` provision zero-trust Cloud Run v2, IAM bindings, and network controls (review and run `terraform plan` in a sandbox project before applying).", size_hp=19, sp_before=15, sp_after=40))
         body.append(_docx_p(f"• Runtime & Data Contracts: {sql_note}`app.py`, `Dockerfile`, and `requirements.txt` implement the hardened Python 3.11 service container.", size_hp=19, sp_before=15, sp_after=40))
+        if docx_ef_keys:
+            body.append(_docx_p(f"• Orchestration & Cloud Batch Specs: {', '.join(docx_ef_keys)} provide the agent workflow state machine and declarative multi-GPU batch job templates.", size_hp=19, sp_before=15, sp_after=40))
         body.append(_docx_p("• Automated Smoke Verification: `deploy.sh` and `verify.sh` validate internal ingress annotations, IAM bindings, and end-to-end policy enforcement.", size_hp=19, sp_before=15, sp_after=80))
 
     if proofs:
@@ -4434,6 +4448,7 @@ def run_deterministic_quality_gate(
             missing_figs = [f"Figure {fi}" for fi in range(1, expected_fig_n + 1) if f"Figure {fi}" not in docx_xml_str]
             ns_w = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
             backtick_leaks = 0
+            docx_tex_leaks = 0
             for p_el in root_doc.findall(".//w:p", ns_w):
                 is_code_p = any(
                     (rf.attrib.get("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ascii") == "Courier New")
@@ -4445,10 +4460,19 @@ def run_deterministic_quality_gate(
                 p_txt = "".join(t.text or "" for t in p_el.findall(".//w:t", ns_w))
                 if "`" in p_txt:
                     backtick_leaks += 1
-            d6_ok = (not missing_figs) and (backtick_leaks == 0)
+                if (
+                    "≤ ft(" in p_txt
+                    or re.search(
+                        r"\\(?:frac|dfrac|tfrac|begin|end|left|right|cdot|times|mu|sigma|eta|prod|sum|min|max|alpha|beta|gamma|delta|Delta|tau|Phi|phi|geq|ge|leq|le|approx|text|mathbf|mathrm|mathcal)(?![A-Za-z])",
+                        p_txt,
+                    )
+                    or re.search(r"\$[^$\n]*\\[A-Za-z]+[^$\n]*\$", p_txt)
+                ):
+                    docx_tex_leaks += 1
+            d6_ok = (not missing_figs) and (backtick_leaks == 0) and (docx_tex_leaks == 0)
             d6_detail = (
                 f"Valid word/document.xml ({len(doc_xml):,} bytes, {len(zf.namelist())} parts, "
-                f"{expected_fig_n - len(missing_figs)}/{expected_fig_n} figures, {backtick_leaks} prose backtick leaks)."
+                f"{expected_fig_n - len(missing_figs)}/{expected_fig_n} figures, {backtick_leaks} prose backtick leaks, {docx_tex_leaks} TeX formula leaks)."
             )
             if missing_figs:
                 d6_detail += f" MISSING={missing_figs}"
