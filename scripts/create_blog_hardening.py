@@ -1505,3 +1505,104 @@ def extract_compiled_pptx_digest(pptx_bytes: bytes, expected_slides: int) -> Dic
     except Exception as exc:
         return {"compiled": False, "error": str(exc)[:160], "slides": slides_out}
 
+
+def scan_cross_artifact_first_principles(
+    bp: Dict[str, Any],
+    md_text: str,
+    starter_files: Dict[str, str],
+) -> List[Dict[str, str]]:
+    """
+    Deterministic cross-artifact & first-principles physics/code consistency scanner (part of D-11).
+    Blocks prose-vs.-code/diagram contradictions and hardware/cheminformatics impossibilities:
+      1. TF-KMS-HSM-01: Prose claims hardware-backed / Cloud HSM signing while main.tf omits protection_level = "HSM".
+      2. SQL-SALI-01: Prose claims GRAPH_TABLE SQL computes matched-pair SALI cliffs while SQL only selects single-node ic50_nm.
+      3. PY-ATROP-01: Prose claims axial biaryl atropisomer stereo preservation via standard SMILES without CXSMILES / V3000.
+      4. BQ-CHEM-01: Prose claims BigQuery SQL runs ECFP4/MW/TPSA directly on raw SMILES without pre-indexed BYTES/BIT_COUNT or Remote Function.
+      5. GPU-VRAM-01: Prose/slides pair >=27B BF16 model (54 GB weights) on a single 24 GB NVIDIA L4 or claim 10k 27B inferences in <=60s on L4.
+      6. DIAG-TERRAFORM-01: Diagrams include Cloud Dataflow while prose says Eventarc and main.tf provisions zero Dataflow resources.
+    """
+    findings: List[Dict[str, str]] = []
+    md = str(md_text or "")
+    md_low = md.lower()
+    tf = str((starter_files or {}).get("main.tf") or "")
+    py_app = str((starter_files or {}).get("app.py") or "")
+    slides_blob = json.dumps((bp or {}).get("slides") or []).lower()
+    diags_blob = json.dumps({
+        "cloudArchDiagram": (bp or {}).get("cloudArchDiagram"),
+        "asyncDiagram": (bp or {}).get("asyncDiagram"),
+    }).lower()
+
+    # 1. Hardware-backed / Cloud HSM KMS signing claim vs main.tf protection_level = "HSM"
+    if tf and re.search(r"\b(hardware-backed|cloud\s+hsm)\b", md_low) and "asymmetric_sign" in tf.lower():
+        if not re.search(r'protection_level\s*=\s*"HSM"', tf):
+            findings.append({
+                "id": "TF-KMS-HSM-01",
+                "severity": "P1",
+                "detail": "Prose claims hardware-backed / Cloud HSM asymmetric signing, but main.tf omits protection_level = \"HSM\" inside version_template.",
+            })
+
+    # 2. Matched-pair SALI cliff claim vs GRAPH_TABLE SQL projection
+    sql_blocks = [
+        m.group(1)
+        for m in re.finditer(r"```sql\s*\n([\s\S]*?)```", md, re.IGNORECASE)
+    ]
+    if "sali" in md_low and re.search(r"matched[- ]pair.*cliff|computes\s+matched[- ]pair", md_low) and sql_blocks:
+        has_pair_sali_sql = any(
+            ("sali" in sb.lower() or "bit_count" in sb.lower() or "abs(" in sb.lower())
+            for sb in sql_blocks
+        )
+        if not has_pair_sali_sql:
+            findings.append({
+                "id": "SQL-SALI-01",
+                "severity": "P1",
+                "detail": "Prose claims Spanner GRAPH_TABLE SQL computes matched-pair SALI cliffs, but inline SQL returns single-node assay rows without pair traversal or SALI calculation.",
+            })
+
+    # 3. Axial biaryl atropisomer stereochemistry claim vs RDKit MolToCXSmiles / V3000
+    if "atropisomer" in md_low and py_app:
+        has_cx_or_v3000 = (
+            "MolToCXSmiles" in py_app
+            or "forceV3000" in py_app
+            or "V3000" in py_app
+            or "cxsmiles" in md_low
+        )
+        if not has_cx_or_v3000:
+            findings.append({
+                "id": "PY-ATROP-01",
+                "severity": "P1",
+                "detail": "Prose claims preservation of hindered biaryl axial atropisomer stereochemistry, which standard SMILES drops; use Chem.MolToCXSmiles (wU/wD) or V3000 MolBlock.",
+            })
+
+    # 4. BigQuery raw SMILES ECFP4 claim without pre-indexed BYTES / BIT_COUNT or Remote Function
+    if "bigquery" in md_low and "ecfp4" in md_low and "tanimoto" in md_low:
+        has_valid_bq_chem = bool(
+            re.search(r"\b(bit_count|pre-computed|pre-indexed|bytes\s*\(|remote\s+function)\b", md_low)
+        )
+        if not has_valid_bq_chem:
+            findings.append({
+                "id": "BQ-CHEM-01",
+                "severity": "P1",
+                "detail": "BigQuery has no native SMILES parser or ECFP4 function; specify pre-indexed BYTES fingerprints with BIT_COUNT(& / |) or a Cloud Run RDKit Remote Function.",
+            })
+
+    # 5. 27B LLM VRAM & single-L4 latency physics check
+    combined_txt = md_low + " " + slides_blob
+    if re.search(r"txgemma\s*27b\s*\(\s*l4\s*\)|l4\s+txgemma\s*27b", combined_txt):
+        findings.append({
+            "id": "GPU-VRAM-01",
+            "severity": "P1",
+            "detail": "TxGemma 27B in BF16 requires ~54 GB VRAM (exceeding a 24 GB NVIDIA L4) and cannot score 10,000 molecules in 45s on one L4; size on a2-ultragpu-1g (A100 80GB) or multi-GPU Spot batch.",
+        })
+
+    # 6. Phantom Cloud Dataflow in diagrams when Terraform uses Eventarc / omits Dataflow
+    if tf and "cloud dataflow" in diags_blob and "eventarc" in md_low:
+        if "google_dataflow" not in tf:
+            findings.append({
+                "id": "DIAG-TERRAFORM-01",
+                "severity": "P1",
+                "detail": "Diagrams depict Cloud Dataflow while prose specifies Eventarc and main.tf provisions zero google_dataflow_* resources.",
+            })
+
+    return findings
+
+

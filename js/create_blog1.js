@@ -909,18 +909,19 @@
           renderLatexMathDom(ovEl, grp);
           container.appendChild(ovEl);
         } else {
-          const markMap = { hat: '^', widehat: '^', tilde: '~', widetilde: '~', vec: '→', dot: '˙' };
+          const markMap = { hat: 'ˆ', widehat: 'ˆ', tilde: '˜', widetilde: '˜', vec: '→', dot: '˙' };
+          const isWide = acCmd === 'widehat' || acCmd === 'widetilde';
           const innerEl = el('span');
           renderLatexMathDom(innerEl, grp);
           container.appendChild(el('span', { className: 'math-accent-wrap' },
-            el('span', { className: 'math-accent-mark' }, markMap[acCmd] || '^'),
+            el('span', { className: isWide ? 'math-accent-mark math-accent-wide' : 'math-accent-mark' }, markMap[acCmd] || 'ˆ'),
             innerEl
           ));
         }
         continue;
       }
-      if (/^\\(text|mathrm|mathbf|mathcal|mathbb|operatorname)(?![A-Za-z])/.test(s.slice(i))) {
-        const cmdMatch = /^\\(text|mathrm|mathbf|mathcal|mathbb|operatorname)/.exec(s.slice(i));
+      if (/^\\(text|mathrm|mathbf|mathcal|mathbb|operatorname|mathbin|mathrel)(?![A-Za-z])/.test(s.slice(i))) {
+        const cmdMatch = /^\\(text|mathrm|mathbf|mathcal|mathbb|operatorname|mathbin|mathrel)/.exec(s.slice(i));
         const cmd = cmdMatch[1];
         i += cmd.length + 1;
         while (i < s.length && s[i] === ' ') i += 1;

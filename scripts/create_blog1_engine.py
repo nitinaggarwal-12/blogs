@@ -3381,7 +3381,8 @@ def compile_docx_bytes(
                     )
                     s_clean = re.sub(r"\\mathbb\{R\}", "ℝ", s_clean)
                     s_clean = re.sub(r"\\mathbb\{E\}", "𝔼", s_clean)
-                    s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal|operatorname)\{([^{}]*)\}", r"\1", s_clean)
+                    s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal|operatorname|mathbin|mathrel)\{([^{}]*)\}", r"\1", s_clean)
+                    s_clean = s_clean.replace("\\&", "&")
                     s_clean = re.sub(r"\\(?:overline|bar|hat|widehat|tilde|vec)\{([^{}]*)\}", r"\1", s_clean)
                     s_clean = re.sub(r"\\binom\{([^{}]*)\}\{([^{}]*)\}", r"C(\1, \2)", s_clean)
                     for _ in range(3):
@@ -4506,6 +4507,7 @@ def run_deterministic_quality_gate(
             tf_findings.append({"id": "MD-SH-BUG-01", "severity": "P1", "detail": "blog.md inline bash/code inspects spec.template.metadata.annotations['run.googleapis.com/ingress'] instead of top-level metadata.annotations."})
         if "--allow-unauthenticated" in blk:
             tf_findings.append({"id": "MD-SH-SEC-01", "severity": "P0", "detail": "blog.md inline bash contains --allow-unauthenticated."})
+    tf_findings.extend(_hardening.scan_cross_artifact_first_principles(bp, md_text, starter_files))
     hcl_res_cnt = int(hcl_report.get("resourceCount") or 0)
     _add(
         "D-11",
@@ -4703,6 +4705,7 @@ def run_orthogonal_llm_judge(
         "- Spanner Editions: Enterprise is regional-only (99.99% SLA, $1.23/hr per 1,000 PUs us-central1 list); Enterprise Plus is required for multi-region 99.999% SLA. "
         "- Model Armor & Context Caching: Model Armor requires regional API endpoint (`modelarmor.<region>.rep.googleapis.com` via `ClientOptions`) and regional template path (`locations/<region>/templates/...`), never `locations/global/templates/...`; Gemini Context Caching minimum prefix is `4,096` tokens (never claim sub-32k throws INVALID_ARGUMENT); external B2B SaaS multi-tenancy uses Identity Platform + Workload Identity Federation, NEVER Workforce Identity Federation (which is workforce/employee-only). "
         "- Security & Code: IAP `X-Goog-IAP-JWT-Assertion` MUST be cryptographically verified (`verify_token`); Cloud Run ingress annotation is top-level `metadata.annotations['run.googleapis.com/ingress']` (NOT `spec.template.metadata.annotations`); `os.environ` vars in `app.py` must match `main.tf`; inline code blocks & slides MUST match `starter.zip` (when starter code is enabled) with zero contradictory graph/table/env names or broken syntax; zero `acme` placeholder names. "
+        "- First-Principles Chronology, Hardware Physics & Domain Truth: (a) Domain workflows (e.g., Design -> Screen/Dock -> Make -> Test -> Analyze) must flow chronologically without circular dependencies (never pass docked `.sdf` outputs before screening or require wet-lab `IC50` before surrogate prediction); (b) Verify GPU VRAM & throughput physics (`27B` BF16 = `~54 GB` weights requiring `80 GB` `A100`/`H100` `a2-ultragpu-1g`, never a `24 GB` `L4` claiming `10,000` inferences in `45s`); (c) BigQuery has no native SMILES/`ECFP4`/`MW`/`TPSA` functions (must use pre-indexed `BYTES` + `BIT_COUNT` or a Cloud Run RDKit Remote Function); standard SMILES drops axial biaryl atropisomers (requires `CXSMILES` `MolToCXSmiles` or `V3000`); prose claims about `SALI` pair SQL, `HSM` KMS `protection_level = \"HSM\"`, or `Eventarc` vs `Dataflow` must match SQL/HCL/diagrams `1:1`. "
     )
 
     sys_editorial = (
