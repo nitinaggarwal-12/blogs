@@ -2721,6 +2721,56 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
                 self.assertIn("k_11 , k_12 ;", doc_xml)
                 self.assertIn("0,  y  ≤  L  |", doc_xml)
 
+    def test_30_first_principles_domain_and_hardware_ratchet(self) -> None:
+        """Verifies negative-control detection & positive-control clearance for all 6 cross-artifact physics/code rules."""
+        from scripts import create_blog_hardening as cbh
+
+        bad_bp = {
+            "slides": [{"title": "Vertex AI TxGemma 27B (L4)"}],
+            "cloudArchDiagram": {"spokeB": {"nodes": [{"title": "Cloud Dataflow"}]}},
+            "asyncDiagram": {"stages": [{"service": "Cloud Dataflow + Spanner"}]},
+        }
+        bad_md = (
+            "Hardware-backed Cloud KMS signing protects the key.\n"
+            "BigQuery runs vectorized ECFP4 Tanimoto similarity over 1,000,000 SMILES.\n"
+            "The query computes matched-pair potency cliffs (SALI) across assays.\n"
+            "Canonical SMILES preserves biaryl atropisomer stereochemistry.\n"
+            "Eventarc-triggered LIMS ingestion writes to Spanner.\n"
+            "```sql\nSELECT scaffold_id, ic50_nm FROM GRAPH_TABLE (MolecularSARGraph MATCH (s));\n```\n"
+        )
+        bad_starter = {
+            "main.tf": 'resource "google_kms_crypto_key" "s" { purpose = "ASYMMETRIC_SIGN" version_template { algorithm = "EC_SIGN_P256_SHA256" } }',
+            "app.py": "from rdkit import Chem\nsmi = Chem.MolToSmiles(mol, canonical=True, isomericSmiles=True)\n",
+        }
+        neg_hits = cbh.scan_cross_artifact_first_principles(bad_bp, bad_md, bad_starter)
+        self.assertEqual(
+            {f["id"] for f in neg_hits},
+            {"TF-KMS-HSM-01", "SQL-SALI-01", "PY-ATROP-01", "BQ-CHEM-01", "GPU-VRAM-01", "DIAG-TERRAFORM-01"},
+        )
+
+        good_bp = {
+            "slides": [{"title": "4x a2-ultragpu-1g (A100 80GB) TxGemma 27B"}],
+            "cloudArchDiagram": {"spokeB": {"nodes": [{"title": "Eventarc + Run LIMS QC"}]}},
+            "asyncDiagram": {"stages": [{"service": "Eventarc + Run + Spanner"}]},
+        }
+        good_md = (
+            "Hardware-backed Cloud HSM signing protects the key.\n"
+            "BigQuery evaluates BIT_COUNT(ecfp4_bytes & @seed_fp) over pre-indexed BYTES(256) ECFP4 Tanimoto rows.\n"
+            "The query computes matched-pair potency cliffs (SALI) across assays.\n"
+            "RDKit CXSMILES preserves biaryl atropisomer stereochemistry.\n"
+            "Eventarc-triggered LIMS ingestion writes to Spanner.\n"
+            "```sql\nSELECT ABS(a1.pic50 - a2.pic50) / (1.0 - BIT_COUNT(s.ecfp4_bytes & n.ecfp4_bytes)) AS sali_score FROM GRAPH_TABLE (MolecularSARGraph MATCH (s)-[:MMP_PAIR]->(n));\n```\n"
+        )
+        good_starter = {
+            "main.tf": (
+                'resource "google_kms_crypto_key" "s" { purpose = "ASYMMETRIC_SIGN" version_template { algorithm = "EC_SIGN_P256_SHA256" protection_level = "HSM" } }\n'
+                'resource "google_eventarc_trigger" "t" {}\n'
+            ),
+            "app.py": "from rdkit import Chem\ncxsmi = Chem.MolToCXSmiles(mol)\n",
+        }
+        pos_hits = cbh.scan_cross_artifact_first_principles(good_bp, good_md, good_starter)
+        self.assertEqual(pos_hits, [])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

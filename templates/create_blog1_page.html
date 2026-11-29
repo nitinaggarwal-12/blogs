@@ -584,8 +584,10 @@
     .math-sqrt-rad { font-size: 1.15em; margin-right: 1px; }
     .math-sqrt-body { border-top: 1.3px solid #0f172a; padding: 1px 3px 0; }
     .math-overline { border-top: 1.3px solid #0f172a; padding-top: 1px; display: inline-block; line-height: 1.1; }
-    .math-accent-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: baseline; line-height: 1.0; margin: 0 1px; }
-    .math-accent-mark { font-size: 0.68em; line-height: 0.55; margin-bottom: 1px; font-style: normal; }
+    .sci-formula-eq sup, .sci-formula-eq sub { line-height: 1.1; }
+    .math-accent-wrap { position: relative; display: inline-block; line-height: 1.05; padding-top: 0.34em; margin: 0 1px; }
+    .math-accent-mark { position: absolute; left: 50%; transform: translateX(-50%); top: -0.06em; font-size: 0.78em; line-height: 1; font-style: normal; pointer-events: none; }
+    .math-accent-wide { transform: translateX(-50%) scaleX(1.45); }
     .math-bb { font-weight: 700; font-style: normal; color: #0f172a; }
     .math-binom {
       display: inline-flex;
