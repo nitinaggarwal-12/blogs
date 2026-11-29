@@ -241,6 +241,7 @@ ALLOWED_VOICES = (
 )
 ALLOWED_PROVENANCE_TAGS = (
     "GCP_DOCUMENTED",
+    "PEER_REVIEWED_PUBLISHED",
     "DERIVED_MODEL",
     "EXAMPLE_TARGET",
     "USER_SUPPLIED",
@@ -1223,7 +1224,7 @@ def call_gemini_json(
 
 
 _PROVENANCE_ENUM_SUFFIX_RE = re.compile(
-    r"\s*(?:\(\s*(?:GCP_DOCUMENTED|DERIVED_MODEL|EXAMPLE_TARGET|USER_SUPPLIED)\s*\)|\[\s*(?:GCP_DOCUMENTED|DERIVED_MODEL|EXAMPLE_TARGET|USER_SUPPLIED)\s*\]|\b(?:GCP_DOCUMENTED|DERIVED_MODEL|EXAMPLE_TARGET|USER_SUPPLIED)\b)\s*$",
+    r"\s*(?:\(\s*(?:GCP_DOCUMENTED|PEER_REVIEWED_PUBLISHED|DERIVED_MODEL|EXAMPLE_TARGET|USER_SUPPLIED)\s*\)|\[\s*(?:GCP_DOCUMENTED|PEER_REVIEWED_PUBLISHED|DERIVED_MODEL|EXAMPLE_TARGET|USER_SUPPLIED)\s*\]|\b(?:GCP_DOCUMENTED|PEER_REVIEWED_PUBLISHED|DERIVED_MODEL|EXAMPLE_TARGET|USER_SUPPLIED)\b)\s*$",
     re.IGNORECASE,
 )
 
@@ -1570,7 +1571,10 @@ def normalize_blueprint(
                 if ".." not in vrel.split("/"):
                     sec_visuals.append({
                         "relPath": vrel,
-                        "caption": strip_inline_md(_sanitize_for_public_output(str(rv.get("caption") or "Domain Visual"))).strip()[:220],
+                        "caption": _fit_clean_sentence(
+                            strip_inline_md(_sanitize_for_public_output(str(rv.get("caption") or "Domain Visual"))).strip(),
+                            340,
+                        ),
                     })
         tbl_out = None
         rt = rs.get("table")
@@ -1591,13 +1595,31 @@ def normalize_blueprint(
         sections.append(sec_entry)
 
     raw_slides = raw.get("slides") if isinstance(raw.get("slides"), list) else []
+    vis_by_snum_norm: Dict[int, str] = {}
     if isinstance(slide_plan, dict) and isinstance(slide_plan.get("totalSlides"), int):
-        n_slides = max(6, min(14, int(slide_plan["totalSlides"])))
+        n_slides = max(6, min(24, int(slide_plan["totalSlides"])))
         default_kickers_l: List[str] = ["EXECUTIVE BRIEF", "PROBLEM & TARGETS"]
         default_titles_l: List[str] = [title[:72], "Architectural Challenge & Design Goals"]
+        mid_items: List[Tuple[int, str, str]] = []
         for ed in (slide_plan.get("enabledDiagrams") or []):
-            default_kickers_l.append(str(ed.get("layer") or "ARCHITECTURE DIAGRAM")[:44].upper())
-            default_titles_l.append(str(ed.get("title") or "Architecture Blueprint")[:72])
+            mid_items.append((
+                int(ed.get("slideNumber") or 99),
+                str(ed.get("layer") or "ARCHITECTURE DIAGRAM")[:44].upper(),
+                str(ed.get("title") or "Architecture Blueprint")[:72],
+            ))
+        for ev in (slide_plan.get("enabledVisuals") or []):
+            s_ev = int(ev.get("slideNumber") or 99)
+            if ev.get("relPath"):
+                vis_by_snum_norm[s_ev] = str(ev["relPath"]).strip().lstrip("/")
+            mid_items.append((
+                s_ev,
+                str(ev.get("kicker") or "DOMAIN SCIENCE & EVIDENCE")[:44].upper(),
+                str(ev.get("title") or "Domain Evidence Visual")[:72],
+            ))
+        mid_items.sort(key=lambda x: x[0])
+        for _, mk, mt in mid_items:
+            default_kickers_l.append(mk)
+            default_titles_l.append(mt)
         if slide_plan.get("codeSlide"):
             default_kickers_l.append("IMPLEMENTATION & GUARDRAILS")
             default_titles_l.append("Implementation Guardrails & Starter Code")
@@ -1673,7 +1695,7 @@ def normalize_blueprint(
         notes = strip_inline_md(_sanitize_for_public_output(str(rs.get("speakerNotes") or ""))).strip()
         if not notes:
             notes = f"{default_titles[i]}. " + (" ".join(bullets[:3]) if bullets else _fit_clean_sentence(summary, 240))
-        slides.append({
+        s_entry: Dict[str, Any] = {
             "number": i + 1,
             "kicker": strip_inline_md(_sanitize_for_public_output(str(rs.get("kicker") or default_kickers[i])))[:44].upper(),
             "title": strip_inline_md(_sanitize_for_public_output(str(rs.get("title") or default_titles[i])))[:88],
@@ -1684,7 +1706,11 @@ def normalize_blueprint(
             "table": tbl_s,
             "codeSnippet": _sanitize_for_public_output(str(rs.get("codeSnippet") or "")),
             "speakerNotes": notes,
-        })
+        }
+        vrel_s = str(rs.get("visualRelPath") or vis_by_snum_norm.get(i + 1) or "").strip().lstrip("/")
+        if vrel_s and ".." not in vrel_s.split("/"):
+            s_entry["visualRelPath"] = vrel_s
+        slides.append(s_entry)
 
     raw_claims = raw.get("claimLedger") if isinstance(raw.get("claimLedger"), list) else []
     claims: List[Dict[str, str]] = []
@@ -1776,7 +1802,10 @@ def normalize_blueprint(
         if ".." not in hv_rel.split("/"):
             bp_out["heroVisual"] = {
                 "relPath": hv_rel,
-                "caption": strip_inline_md(_sanitize_for_public_output(str(raw["heroVisual"].get("caption") or title)))[:240],
+                "caption": _fit_clean_sentence(
+                    strip_inline_md(_sanitize_for_public_output(str(raw["heroVisual"].get("caption") or title))),
+                    340,
+                ),
             }
     if outline is not None:
         bp_out["outline"] = outline
@@ -2003,6 +2032,18 @@ def compile_slide_preview_svgs(
                 hdr, col = _DIAGRAM_RAIL_META.get(dk, ("ARCHITECTURE NOTES", "#1A73E8"))
                 diag_slides[s_num] = (_svg_data_uri(svg_by_kind[dk].encode("utf-8"), "image/svg+xml"), hdr, col)
 
+    vis_slides_svg: Dict[int, str] = {}
+    if plan and isinstance(plan.get("enabledVisuals"), list):
+        for ev in plan["enabledVisuals"]:
+            s_ev = int(ev.get("slideNumber") or 0)
+            vrel = str(ev.get("relPath") or "").strip().lstrip("/")
+            if s_ev and vrel and ".." not in vrel.split("/"):
+                vis_slides_svg[s_ev] = vrel
+    for idx_vs, sl_vs in enumerate(slides[:total], 1):
+        vrel_sl = str(sl_vs.get("visualRelPath") or "").strip().lstrip("/")
+        if vrel_sl and ".." not in vrel_sl.split("/") and idx_vs not in diag_slides:
+            vis_slides_svg.setdefault(idx_vs, vrel_sl)
+
     for i, sl in enumerate(slides[:total]):
         num = i + 1
         kicker = strip_inline_md(sl.get("kicker") or f"SLIDE {num}").upper()
@@ -2077,6 +2118,25 @@ def compile_slide_preview_svgs(
                     for li, ln in enumerate(_wrap_text(_fit_clean_sentence(b, 118), 29, 4)):
                         parts.append(f'<text x="1262" y="{by + 26 + li * 20}" font-family="Google Sans, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#0F172A">{xml_esc(ln)}</text>')
                 parts.append(f'<text x="1250" y="794" font-family="Google Sans, Inter, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="{rail_col}">Edit in Draw.io ↗</text>')
+            elif num in vis_slides_svg:
+                vrel_cur = vis_slides_svg[num]
+                v_uri = ""
+                for cand_vp in (blog_dir / vrel_cur, blog_dir / (vrel_cur[:-4] + ".png" if vrel_cur.endswith(".svg") else vrel_cur)):
+                    if cand_vp.is_file():
+                        v_uri = _svg_data_uri(cand_vp.read_bytes(), _guess_mime(cand_vp.name))
+                        break
+                parts.extend([
+                    '<rect x="64" y="178" width="1140" height="638" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>',
+                    (f'<image href="{v_uri}" x="72" y="186" width="1124" height="622" preserveAspectRatio="xMidYMid meet"/>' if v_uri else ''),
+                    '<rect x="1228" y="178" width="308" height="638" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>',
+                    '<text x="1250" y="214" font-family="Google Sans, Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#065F46">CLINICAL &amp; SAR EVIDENCE</text>',
+                ])
+                for bi, b in enumerate(bullets[:4]):
+                    by = 238 + bi * 134
+                    parts.append(f'<rect x="1248" y="{by}" width="268" height="118" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>')
+                    for li, ln in enumerate(_wrap_text(_fit_clean_sentence(b, 132), 29, 5)):
+                        parts.append(f'<text x="1262" y="{by + 25 + li * 19}" font-family="Google Sans, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#0F172A">{xml_esc(ln)}</text>')
+                parts.append('<text x="1250" y="794" font-family="Google Sans, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#065F46">Verified Biopharma Figure · 2x Retina</text>')
             elif num == code_slide_num:
                 code_raw = sl.get("codeSnippet") or bp["codeStarter"].get("schemaSql") or bp["codeStarter"].get("pythonApp", "")
                 code_lines = _wrap_code_lines(code_raw, max_cols=86, max_lines=21)
@@ -2355,6 +2415,17 @@ def compile_pptx_bytes(
             )
         slides_data = raw_slides_list[:total_slides]
         slide_rels_extra: Dict[int, List[str]] = {i: [] for i in range(1, total_slides + 1)}
+        vis_idx_map: Dict[int, str] = {}
+        if plan and isinstance(plan.get("enabledVisuals"), list):
+            for ev in plan["enabledVisuals"]:
+                s_ev = int(ev.get("slideNumber") or 0)
+                vrel = str(ev.get("relPath") or "").strip().lstrip("/")
+                if s_ev and vrel and ".." not in vrel.split("/"):
+                    vis_idx_map[s_ev] = vrel
+        for idx_v, sl_v in enumerate(slides_data, 1):
+            vrel_sl = str(sl_v.get("visualRelPath") or "").strip().lstrip("/")
+            if vrel_sl and ".." not in vrel_sl.split("/") and idx_v not in req_diag_map:
+                vis_idx_map.setdefault(idx_v, vrel_sl)
 
         # Always guarantee canonical WS1 DrawingML XML with native multi-color <a:custGeom> icons on diagram slides
         resolved_native: Dict[int, Tuple[str, str]] = dict(native_slide_xmls or {})
@@ -2457,7 +2528,47 @@ def compile_pptx_bytes(
                 shapes.append(_pptx_rect(sid, "hdr_rule", 64, 154, 1472, 2, fill_hex="E2E8F0"))
                 sid += 1
 
-                if idx == code_idx:
+                if idx in vis_idx_map:
+                    vrel_p = vis_idx_map[idx]
+                    cand_vfiles = []
+                    if vrel_p.endswith(".svg"):
+                        cand_vfiles.append(blog_dir / (vrel_p[:-4] + ".png"))
+                    cand_vfiles.append(blog_dir / vrel_p)
+                    chosen_vp = next((p for p in cand_vfiles if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg")), None)
+                    shapes.append(
+                        _pptx_rect(sid, f"vis_frame_{idx}", 64, 178, 1140, 638, fill_hex="FFFFFF", line_hex="CBD5E1", rounded=True)
+                    )
+                    sid += 1
+                    if chosen_vp is not None:
+                        raw_vb = chosen_vp.read_bytes()
+                        ext_vb, vw_p, vh_p, _ = parse_image_header(raw_vb)
+                        if ext_vb == "png":
+                            has_png = True
+                        else:
+                            has_jpg = True
+                        mname_v = f"domain_vis_{idx}.{ext_vb}"
+                        media_entries[f"ppt/media/{mname_v}"] = raw_vb
+                        rid_v = f"rId{50 + idx}"
+                        slide_rels_extra[idx].append(
+                            f'<Relationship Id="{rid_v}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/{mname_v}"/>'
+                        )
+                        avail_vx, avail_vy = _emu_x(1120), _emu_y(618)
+                        scale_v = min(avail_vx / max(1, vw_p), avail_vy / max(1, vh_p))
+                        dvx, dvy = int(vw_p * scale_v), int(vh_p * scale_v)
+                        off_vx = _emu_x(74) + (avail_vx - dvx) // 2
+                        off_vy = _emu_y(188) + (avail_vy - dvy) // 2
+                        shapes.append(_pptx_pic(sid, f"vis_img_{idx}", rid_v, off_vx, off_vy, dvx, dvy))
+                        sid += 1
+                    shapes.append(
+                        _pptx_rect(
+                            sid, f"vis_rail_{idx}", 1228, 178, 308, 638, fill_hex="F8FAFC", line_hex="CBD5E1", rounded=True,
+                            text_runs=[{"text": "CLINICAL & SAR EVIDENCE", "pt": 10.5, "bold": True, "color": "065F46", "spcAft": 100}]
+                            + [{"text": f"• {_fit_clean_sentence(b, 132)}", "pt": 10.2, "color": "0F172A", "spcAft": 120} for b in bullets[:4]],
+                            pad_lr=135000, pad_tb=115000,
+                        )
+                    )
+                    sid += 1
+                elif idx == code_idx:
                     code_raw = sl.get("codeSnippet") or bp["codeStarter"].get("schemaSql") or bp["codeStarter"].get("pythonApp", "")
                     runs = []
                     for ln in _wrap_code_lines(code_raw, max_cols=84, max_lines=21):
@@ -3253,15 +3364,36 @@ def compile_docx_bytes(
                     if not s_ln:
                         continue
                     is_leg = bool(re.match(r"^(?:where|with|target|clinical|gate|here)\b", s_ln, flags=re.IGNORECASE))
-                    s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal)\{([^{}]*)\}", r"\1", s_ln)
+                    s_clean = re.sub(
+                        r"\\begin\{bmatrix\}(.*?)\\end\{bmatrix\}",
+                        lambda m: "[ " + " ;  ".join(" , ".join(c.strip() for c in r.split("&")) for r in m.group(1).split("\\\\")) + " ]",
+                        s_ln,
+                    )
+                    s_clean = re.sub(
+                        r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}",
+                        lambda m: "( " + " ;  ".join(" , ".join(c.strip() for c in r.split("&")) for r in m.group(1).split("\\\\")) + " )",
+                        s_clean,
+                    )
+                    s_clean = re.sub(
+                        r"\\begin\{cases\}(.*?)\\end\{cases\}",
+                        lambda m: "{ " + "  |  ".join("  ".join(c.strip() for c in r.split("&")) for r in m.group(1).split("\\\\")) + " }",
+                        s_clean,
+                    )
+                    s_clean = re.sub(r"\\mathbb\{R\}", "ℝ", s_clean)
+                    s_clean = re.sub(r"\\mathbb\{E\}", "𝔼", s_clean)
+                    s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal|operatorname)\{([^{}]*)\}", r"\1", s_clean)
+                    s_clean = re.sub(r"\\(?:overline|bar|hat|widehat|tilde|vec)\{([^{}]*)\}", r"\1", s_clean)
+                    s_clean = re.sub(r"\\binom\{([^{}]*)\}\{([^{}]*)\}", r"C(\1, \2)", s_clean)
                     for _ in range(3):
-                        s_clean = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1) / (\2)", s_clean)
+                        s_clean = re.sub(r"\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1) / (\2)", s_clean)
                     for k_tex, v_uni in (
                         ("\\Delta", "Δ"), ("\\delta", "δ"), ("\\mu", "μ"), ("\\sigma", "σ"),
-                        ("\\eta", "η"), ("\\xi", "ξ"), ("\\_", "_"),
-                        ("\\Phi", "Φ"), ("\\phi", "φ"), ("\\prod", "∏"), ("\\sum", "∑"),
+                        ("\\eta", "η"), ("\\xi", "ξ"), ("\\lambda", "λ"), ("\\_", "_"),
+                        ("\\Phi", "Φ"), ("\\phi", "φ"), ("\\prod", "∏"), ("\\sum", "∑"), ("\\int", "∫"),
                         ("\\ge", " ≥ "), ("\\geq", " ≥ "), ("\\le", " ≤ "), ("\\leq", " ≤ "),
+                        ("\\ll", " ≪ "), ("\\gg", " ≫ "), ("\\sim", " ∼ "), ("\\equiv", " ≡ "),
                         ("\\times", " × "), ("\\cdot", " · "), ("\\pm", " ± "), ("\\approx", " ≈ "),
+                        ("\\in", " ∈ "), ("\\top", "ᵀ"),
                         ("\\circ", "°"), ("\\star", "★"), ("\\rightarrow", " → "), ("\\to", " → "),
                         ("\\qquad", "    "), ("\\quad", "  "), ("{,}", ","), ("\\left", ""), ("\\right", ""),
                         ("\\ln", "ln"), ("\\log", "log"), ("\\exp", "exp"),
@@ -4176,12 +4308,14 @@ def run_deterministic_quality_gate(
     if plan and isinstance(plan.get("totalSlides"), int):
         expected_slides = int(plan["totalSlides"])
         req_links = tuple(int(s) for s in (plan.get("diagramSlides") or []))
+        req_visuals = tuple(int(s) for s in (plan.get("visualSlides") or []))
         code_slide_num = plan.get("codeSlide")
         proof_slide_num = int(plan.get("proofSlide") or max(4, expected_slides - 2))
         expected_fig_n = len(plan.get("enabledDiagrams") or []) or len(enabled_kinds)
     else:
         expected_slides = 12 if len(bp.get("slides") or []) >= 12 else len((bp.get("slides") or [])[:9]) or 9
         req_links = ((3, 4, 5, 6, 7, 8) if (extra_diagrams and "cloudarch" in extra_diagrams) else (3, 5, 6, 7, 8)) if (expected_slides == 12 and extra_diagrams) else (3, 5)
+        req_visuals = ()
         code_slide_num = 9 if expected_slides == 12 else 6
         proof_slide_num = 10 if expected_slides == 12 else 7
         expected_fig_n = 6 if (extra_diagrams and "cloudarch" in extra_diagrams) else (len(enabled_kinds) if enabled_kinds else 5)
@@ -4195,6 +4329,7 @@ def run_deterministic_quality_gate(
             missing_n = [i for i in range(1, expected_slides + 1) if f"ppt/notesSlides/notesSlide{i}.xml" not in names]
             zero_rows = 0
             icon_missing_slides: List[int] = []
+            visual_missing_slides: List[int] = []
             text_badge_hits: List[str] = []
             total_ooxml_icons = 0
             slide_xml_chunks: List[str] = []
@@ -4205,6 +4340,8 @@ def run_deterministic_quality_gate(
                 slide_xml_chunks.append(s_str)
                 if re.search(rb'<a:tr\s+h="0"', xml_b):
                     zero_rows += 1
+                if i in req_visuals and "<p:pic>" not in s_str:
+                    visual_missing_slides.append(i)
                 if i in req_links:
                     ico_cnt = s_str.count('name="ico_')
                     total_ooxml_icons += ico_cnt
@@ -4218,14 +4355,25 @@ def run_deterministic_quality_gate(
                 "viewer.diagrams.net" in zf.read(f"ppt/slides/_rels/slide{si}.xml.rels").decode("utf-8")
                 for si in req_links
             )
-            d5_ok = (not missing_s) and (not missing_n) and (zero_rows == 0) and links_ok and (not icon_missing_slides) and (not text_badge_hits)
+            d5_ok = (
+                (not missing_s)
+                and (not missing_n)
+                and (zero_rows == 0)
+                and links_ok
+                and (not icon_missing_slides)
+                and (not visual_missing_slides)
+                and (not text_badge_hits)
+            )
+            vis_note = f", {len(req_visuals)}/{len(req_visuals)} custom visual <p:pic> slides" if req_visuals else ""
             d5_detail = (
                 f"{expected_slides}/{expected_slides} slides, {expected_slides}/{expected_slides} notesSlides, "
-                f"{total_ooxml_icons} native <a:custGeom> icon shapes across {len(req_links)} diagram slides, "
+                f"{total_ooxml_icons} native <a:custGeom> icon shapes across {len(req_links)} diagram slides{vis_note}, "
                 f"0 text-box badge fallbacks, {len(req_links)} Draw.io #R links={'OK' if links_ok else 'MISSING'}."
             )
             if icon_missing_slides:
                 d5_detail += f" MISSING_ICONS_SLIDES={icon_missing_slides}"
+            if visual_missing_slides:
+                d5_detail += f" MISSING_VISUAL_PIC_SLIDES={visual_missing_slides}"
             if text_badge_hits:
                 d5_detail += f" TEXT_BADGE_FALLBACK={text_badge_hits}"
     except Exception as exc:

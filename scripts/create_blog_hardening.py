@@ -1496,6 +1496,7 @@ def extract_compiled_pptx_digest(pptx_bytes: bytes, expected_slides: int) -> Dic
                 slides_out.append({
                     "slide": i,
                     "vectorIcons": ico_cnt,
+                    "hasEmbeddedImage": "<p:pic>" in s_raw,
                     "hasDrawioLink": has_drawio_rel,
                     "speakerNotesChars": notes_len,
                     "compiledTextExcerpt": joined_t,

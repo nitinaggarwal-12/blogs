@@ -649,7 +649,7 @@ def apply_scoped_iteration_patch(
 
     if clean_scope in ("all", "slides"):
         slides = bp.get("slides") or []
-        for sp in (patch.get("slidePatches") or [])[:14]:
+        for sp in (patch.get("slidePatches") or [])[:24]:
             if not isinstance(sp, dict):
                 continue
             num = sp.get("number")
@@ -776,20 +776,44 @@ def reconcile_slides_for_new_plan(
         }
 
     old_dmap = (old_plan or {}).get("diagramSlideMap") or {}
+    old_vmap = (old_plan or {}).get("visualSlideMap") or {}
+    for idx_os, os_obj in enumerate(old_slides, 1):
+        if isinstance(os_obj, dict) and os_obj.get("visualRelPath") and os_obj["visualRelPath"] not in old_vmap:
+            old_vmap[str(os_obj["visualRelPath"])] = idx_os
     rebuilt: List[Dict[str, Any]] = [
         _get_old(1, str(bp.get("title") or "Executive Architecture Brief"), "EXECUTIVE BRIEF"),
         _get_old(2, "Architectural Challenge & Design Goals", "PROBLEM & TARGETS"),
     ]
+    combined_middle: List[Tuple[int, str, Dict[str, Any]]] = []
     for ed in (new_plan.get("enabledDiagrams") or []):
-        dk = str(ed.get("kind") or "")
-        d_title = str(ed.get("title") or dk.title())
-        d_layer = str(ed.get("layer") or "ARCHITECTURE DIAGRAM")
-        old_snum = int(old_dmap[dk]) if dk in old_dmap else None
-        sl_d = _get_old(old_snum, d_title, d_layer)
-        if old_snum is None:
-            sl_d["kicker"] = d_layer[:44].upper()
-            sl_d["title"] = d_title[:88]
-        rebuilt.append(sl_d)
+        combined_middle.append((int(ed.get("slideNumber") or 99), "diagram", ed))
+    for ev in (new_plan.get("enabledVisuals") or []):
+        combined_middle.append((int(ev.get("slideNumber") or 99), "visual", ev))
+    combined_middle.sort(key=lambda t: t[0])
+
+    for _, mkind, mobj in combined_middle:
+        if mkind == "diagram":
+            dk = str(mobj.get("kind") or "")
+            d_title = str(mobj.get("title") or dk.title())
+            d_layer = str(mobj.get("layer") or "ARCHITECTURE DIAGRAM")
+            old_snum = int(old_dmap[dk]) if dk in old_dmap else None
+            sl_d = _get_old(old_snum, d_title, d_layer)
+            sl_d.pop("visualRelPath", None)
+            if old_snum is None:
+                sl_d["kicker"] = d_layer[:44].upper()
+                sl_d["title"] = d_title[:88]
+            rebuilt.append(sl_d)
+        else:
+            vrel = str(mobj.get("relPath") or "")
+            v_title = str(mobj.get("title") or "Domain Evidence Visual")
+            v_kicker = str(mobj.get("kicker") or "DOMAIN SCIENCE & EVIDENCE")
+            old_vnum = int(old_vmap[vrel]) if vrel in old_vmap else None
+            sl_v = _get_old(old_vnum, v_title, v_kicker)
+            sl_v["visualRelPath"] = vrel
+            if old_vnum is None:
+                sl_v["kicker"] = v_kicker[:44].upper()
+                sl_v["title"] = v_title[:88]
+            rebuilt.append(sl_v)
 
     if new_plan.get("codeSlide"):
         old_cs = (old_plan or {}).get("codeSlide")
@@ -853,7 +877,7 @@ def apply_manual_edit_patch(
             if ".." not in hv_rel.split("/"):
                 bp["heroVisual"] = {
                     "relPath": hv_rel,
-                    "caption": strip_emoji_fn(sanitize_fn(str(payload["heroVisual"].get("caption") or bp.get("title") or "")))[:240],
+                    "caption": strip_emoji_fn(sanitize_fn(str(payload["heroVisual"].get("caption") or bp.get("title") or ""))).strip()[:340],
                 }
                 changes.append("Updated hero visual.")
                 affected.update(["blog.md", "docx"])
@@ -895,7 +919,7 @@ def apply_manual_edit_patch(
                     new_sec_obj["visuals"] = [
                         {
                             "relPath": str(v.get("relPath") or "").strip().lstrip("/"),
-                            "caption": strip_emoji_fn(sanitize_fn(str(v.get("caption") or "Domain Visual"))).strip()[:240],
+                            "caption": strip_emoji_fn(sanitize_fn(str(v.get("caption") or "Domain Visual"))).strip()[:340],
                         }
                         for v in vis_in[:4]
                         if isinstance(v, dict) and str(v.get("relPath") or "").strip() and ".." not in str(v.get("relPath") or "").split("/")
@@ -970,6 +994,10 @@ def apply_manual_edit_patch(
                 if sf in ed and isinstance(ed[sf], str):
                     nv = strip_emoji_fn(sanitize_fn(ed[sf])).strip()[:max_l]
                     sl[sf] = nv.upper() if sf == "kicker" else nv
+            if "visualRelPath" in ed and isinstance(ed["visualRelPath"], str):
+                vr = ed["visualRelPath"].strip().lstrip("/")
+                if vr and ".." not in vr.split("/"):
+                    sl["visualRelPath"] = vr
             if "bullets" in ed:
                 raw_b = ed["bullets"]
                 if isinstance(raw_b, str):
@@ -983,6 +1011,13 @@ def apply_manual_edit_patch(
                     affected.add("audio")
             if "codeSnippet" in ed and isinstance(ed["codeSnippet"], str):
                 sl["codeSnippet"] = sanitize_fn(ed["codeSnippet"])
+            if "table" in ed and isinstance(ed["table"], dict):
+                rt = ed["table"]
+                if isinstance(rt.get("headers"), list) and isinstance(rt.get("rows"), list) and rt["headers"] and rt["rows"]:
+                    hdrs = [strip_emoji_fn(sanitize_fn(str(h))).strip() for h in rt["headers"][:6]]
+                    rows = [[strip_emoji_fn(sanitize_fn(str(c))).strip() for c in rr[:len(hdrs)]] for rr in rt["rows"][:10] if isinstance(rr, list)]
+                    if rows:
+                        sl["table"] = {"headers": hdrs, "rows": rows}
             changes.append(f"Edited Slide {num}.")
             affected.add("slides")
         if changes:
