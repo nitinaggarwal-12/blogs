@@ -1063,13 +1063,15 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         "fill": "#EEF2F6", "stroke": "#CBD5E1", "strokeWidth": 1.2, "rx": 14,
         "isContainer": True, "lines": [],
     })
+    is_prog = "program_id" in str(((bp.get("codeStarter") or {}).get("schemaSql") or ""))
+    part_param = "@program_id" if is_prog else "@tenant_id"
     p2_items = [
         (
             "sec_p2_0", 174, "#1A73E8", "#E8F0FE", "#8AB4F8",
-            _cc.resolve_icon_key("cloud_run", "Verified Tenant Context", "cloud_run"),
+            _cc.resolve_icon_key("cloud_run", "Verified Program Context" if is_prog else "Verified Tenant Context", "cloud_run"),
             "CLAIM EXTRACTION & BINDING",
-            "Verified Tenant Context Bind",
-            "Cryptographically binds verified @tenant_id from ES256 assertion; drops raw caller headers.",
+            "Verified Program Context Bind" if is_prog else "Verified Tenant Context Bind",
+            f"Cryptographically binds verified {part_param} from ES256 assertion; drops raw caller headers.",
         ),
         (
             "sec_p2_1", 380, "#C5221F", "#FCE8E6", "#F28B82",
@@ -1107,7 +1109,7 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
     # Outbound bus arrow Pillar 2 -> Pillar 3
     edges.append({"id": "sec_p2_to_p3", "rawPoints": [(1016, 458), (1142, 458)], "stroke": "#0F766E", "strokeWidth": 2.2})
     labels.extend([
-        {"id": "sec_lbl_2a", "x": 1022, "y": 392, "w": 114, "h": 18, "text": "@tenant_id", "size": 11.2, "color": "#0F172A", "align": "center", "bold": True},
+        {"id": "sec_lbl_2a", "x": 1022, "y": 392, "w": 114, "h": 18, "text": part_param, "size": 11.2, "color": "#0F172A", "align": "center", "bold": True},
         {"id": "sec_lbl_2b", "x": 1022, "y": 412, "w": 114, "h": 18, "text": "+ FGAC Role", "size": 10.4, "color": "#475569", "align": "center", "bold": False},
         {"id": "sec_lbl_2c", "x": 1022, "y": 476, "w": 114, "h": 18, "text": "VPC-SC Lock", "size": 10.6, "color": "#0F766E", "align": "center", "bold": True},
         {"id": "sec_lbl_2d", "x": 1022, "y": 496, "w": 114, "h": 18, "text": "+ KMS CMEK", "size": 10.2, "color": "#64748B", "align": "center", "bold": False},
@@ -1190,8 +1192,8 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         "edges": edges,
         "pills": pills,
         "planeLegend": [
-            {"id": "sl_1", "plane": "CONTROL", "x": 34, "y": 838, "w": 756, "h": 24, "text": "3-Layer Trust Flow: Edge WAF + IAP JWT -> FGAC Role & KMS CMEK -> Threat Vault"},
-            {"id": "sl_2", "plane": "SECURITY", "x": 810, "y": 838, "w": 756, "h": 24, "text": "Fail-closed default: zero public allUsers, zero raw header pass-through, HTTP 401/403/422/429"},
+            {"id": "sl_1", "plane": "CONTROL", "x": 34, "y": 838, "w": 756, "h": 24, "text": f"3-Layer Trust Flow: Edge WAF + IAP JWT -> FGAC Role & {'Part 11 HSM' if is_prog else 'KMS CMEK'} -> Threat Vault"},
+            {"id": "sl_2", "plane": "SECURITY", "x": 810, "y": 838, "w": 756, "h": 24, "text": "Fail-closed default: zero public allUsers, zero raw header pass-through, HTTP 400/401/403 & 200-DLQ" if is_prog else "Fail-closed default: zero public allUsers, zero raw header pass-through, HTTP 401/403/422/429"},
         ],
     }
 
@@ -1473,7 +1475,7 @@ def build_wire_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         "planeLegend": [
             {"id": "wl_1", "plane": "CONTROL", "x": 34, "y": 838, "w": 496, "h": 24, "text": "Edge ALB + IAP strips client headers & verifies ES256 assertion"},
             {"id": "wl_2", "plane": "COMPUTE", "x": 552, "y": 838, "w": 496, "h": 24, "text": "Cloud Run embeds query & binds parameterized variables (0 string concat)"},
-            {"id": "wl_3", "plane": "DATA", "x": 1070, "y": 838, "w": 496, "h": 24, "text": "FGAC role + @tenant_id + KMS DEK audit enforce strict isolation"},
+            {"id": "wl_3", "plane": "DATA", "x": 1070, "y": 838, "w": 496, "h": 24, "text": "FGAC role + @program_id + Part 11 HSM/WORM audit enforce strict isolation" if "program_id" in str(((bp.get("codeStarter") or {}).get("schemaSql") or "")) else "FGAC role + @tenant_id + KMS DEK audit enforce strict isolation"},
         ],
     }
 
@@ -1633,8 +1635,9 @@ def build_async_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
             ),
         ]
     else:
+        _is_prog_as = "program_id" in str(((bp.get("codeStarter") or {}).get("schemaSql") or ""))
         gov_cards = [
-            ("cloud_kms", "Cloud KMS Cryptographic & Tenant Guard", f"Enforces Cloud KMS cryptographic controls and verified tenant isolation across {s0_svc} & {s2_svc}.", "#FFFBEB", "#FCD34D", "#92400E"),
+            ("cloud_kms", "Cloud KMS Cryptographic & Program Guard" if _is_prog_as else "Cloud KMS Cryptographic & Tenant Guard", f"Enforces Cloud KMS cryptographic controls and verified {'program' if _is_prog_as else 'tenant'} isolation across {s0_svc} & {s2_svc}.", "#FFFBEB", "#FCD34D", "#92400E"),
             ("cloud_monitoring", "End-to-End Lag & Parity SLO", f"Tracks {s0_svc} -> {s1_svc} -> {s2_svc} freshness lag and reconciles replayed DLQ events.", "#ECFDF5", "#6EE7B7", "#065F46"),
         ]
     for gi, (gic, gt, gd, gbg, gbd, gfg) in enumerate(gov_cards):

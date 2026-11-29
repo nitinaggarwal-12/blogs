@@ -3752,6 +3752,8 @@ def compile_blog_markdown(
         cs = bp.get("codeStarter") or {}
         has_sql = bool(str(cs.get("schemaSql") or "").strip())
         sql_part = "`schema.sql`, " if has_sql else ""
+        extra_ef = cs.get("extraFiles") if isinstance(cs.get("extraFiles"), dict) else {}
+        extra_keys = [f"`{k}`" for k in extra_ef.keys() if str(k).strip()]
         lines.extend([
             "## Conclusion: Deploy and Test the Architecture",
             "",
@@ -3759,6 +3761,11 @@ def compile_blog_markdown(
             "",
             "- **Terraform Infrastructure** (`main.tf`, `variables.tf`): Declarative Google Cloud v2 service, least-privilege IAM, and network perimeter resources (review variables and run `terraform plan` in a sandbox project before applying).",
             f"- **Application & Schema** ({sql_part}`app.py`, `Dockerfile`, `requirements.txt`): Hardened non-root Python 3.11 container and data/auth contracts.",
+            *(
+                [f"- **Orchestration & Cloud Batch Specs** ({', '.join(extra_keys)}): Agent workflow state machine and declarative multi-GPU batch job templates."]
+                if extra_keys
+                else []
+            ),
             "- **Automated Verification** (`deploy.sh`, `verify.sh`): Smoke-test checks verifying internal ingress annotations, zero public IAM bindings, and fail-closed enforcement.",
             "",
         ])
@@ -3963,21 +3970,57 @@ def compile_starter_zip(bp: Dict[str, Any], slug: str, *, include_starter_code: 
             f"-- Generated for slug '{slug}' at {_now_iso()}.\n\n"
             + schema_sql + "\n"
         )
+    extra_files_in = cs.get("extraFiles") if isinstance(cs.get("extraFiles"), dict) else {}
+    extra_file_order: List[str] = []
+    for raw_fn, raw_val in extra_files_in.items():
+        efn = str(raw_fn or "").strip()
+        if not re.match(r"^[A-Za-z0-9_.-]{1,64}$", efn) or efn in files or not isinstance(raw_val, str):
+            continue
+        ebody = raw_val.strip()
+        if not ebody:
+            continue
+        if efn.endswith(".py"):
+            efull = banner_hash + ebody + "\n"
+            e_ok, e_err = _hardening.validate_generated_python_ast_safe(efull)
+            if not e_ok and py_ast_ok:
+                py_ast_ok, py_ast_err = False, f"{efn}: {e_err}"
+            files[efn] = efull
+        elif efn.endswith(".json"):
+            try:
+                parsed_j = json.loads(ebody)
+                files[efn] = json.dumps(parsed_j, indent=2) + "\n"
+            except Exception as exc:
+                if py_ast_ok:
+                    py_ast_ok, py_ast_err = False, f"{efn} JSON error: {exc}"
+                files[efn] = ebody + "\n"
+        elif efn.endswith((".tf", ".sh", ".yaml", ".yml")):
+            files[efn] = banner_hash + ebody + "\n"
+        else:
+            files[efn] = ebody + "\n"
+        extra_file_order.append(efn)
+
     file_descs = {
         "main.tf": "Core Terraform resource scaffold",
         "variables.tf": "Input variable declarations",
         "schema.sql": "Database DDL, indexes, and graph/schema definitions",
         "app.py": "Reference Python 3.11 service scaffold (AST-verified)",
+        "adk_dmta_agent.py": "Google ADK orchestration & 14-day wet-lab suspend/resume state machine",
+        "batch_txgemma_a100.json": "Cloud Batch a2-ultragpu-4g (4x NVIDIA A100 80GB) DWS job template",
+        "batch_docking_l4.json": "Cloud Batch Spot g2-standard-8 (L4) docking & RBFE job template",
         "Dockerfile": "Hardened non-root Python 3.11 container image",
         "requirements.txt": "Pinned Python runtime dependencies",
         "deploy.sh": "Deployment wrapper script",
         "verify.sh": "Post-deploy verification script",
         "PROVENANCE.txt": "Generation & safety attestation",
     }
+    ordered_manifest_fns = [
+        fn for fn in ("main.tf", "variables.tf", "schema.sql", "app.py") if fn in files
+    ] + extra_file_order + [
+        fn for fn in ("Dockerfile", "requirements.txt", "deploy.sh", "verify.sh", "PROVENANCE.txt") if fn in files
+    ]
     included_lines = [
         f"- `{fn}` — {file_descs.get(fn, 'Starter kit artifact')}"
-        for fn in ("main.tf", "variables.tf", "schema.sql", "app.py", "Dockerfile", "requirements.txt", "deploy.sh", "verify.sh", "PROVENANCE.txt")
-        if fn in files
+        for fn in ordered_manifest_fns
     ]
     readme_summary_clean = re.sub(r"\bmain\.py\b", "app.py", str(cs.get("readmeSummary") or ""))
     files["README.md"] = (
