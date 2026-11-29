@@ -2771,6 +2771,55 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         pos_hits = cbh.scan_cross_artifact_first_principles(good_bp, good_md, good_starter)
         self.assertEqual(pos_hits, [])
 
+    def test_31_principal_scientist_and_architect_ratchet(self) -> None:
+        """Verifies rules 7-11 (assay-matched SALI, Part 11 HSM/WORM, Eventarc DLQ, per-item sanitize, program_id) + extraFiles."""
+        from scripts import create_blog_hardening as cbh
+
+        bad_md = (
+            "FDA 21 CFR Part 11 electronic signature writes WORM audit log.\n"
+            "```sql\n"
+            "SELECT * FROM GRAPH_TABLE (MolecularSARGraph MATCH (s)-[:MMP_PAIR]->(n), "
+            "(s)-[:MEASURED_IN]->(a1), (n)-[:MEASURED_IN]->(a2) RETURN a1.pic50, a2.pic50);\n"
+            "```\n"
+        )
+        bad_starter = {
+            "schema.sql": "CREATE TABLE BindingAssay (assay_id STRING(64)); CREATE PROPERTY GRAPH MolecularSARGraph EDGE TABLES (E LABEL MMP_PAIR);",
+            "main.tf": (
+                'resource "google_kms_crypto_key" "hitl_signer" { purpose = "ASYMMETRIC_SIGN" version_template { algorithm = "EC_SIGN_P256_SHA256" protection_level = "HSM" } }\n'
+                'resource "google_pubsub_topic" "lims_dlq" { name = "dmta-assay-dlq" }\n'
+            ),
+            "app.py": (
+                "# MolecularSARGraph\n"
+                "t = claims.get('gcip', {}).get('firebase', {}).get('tenant')\n"
+                "def sanitize_smiles_batch(req):\n"
+                "    for smi in req.smiles_list:\n"
+                "        raise HTTPException(status_code=422, detail='bad')\n"
+                "\n@app.post('/v1/lims/ingest')\n"
+                "def ingest(item):\n"
+                "    raise HTTPException(status_code=422, detail='hill')\n"
+            ),
+        }
+        hits = {f["id"] for f in cbh.scan_cross_artifact_first_principles({}, bad_md, bad_starter)}
+        self.assertEqual(
+            hits,
+            {"SQL-ASSAY-MATCH-01", "PART11-SIGN-01", "EVENTARC-DLQ-01", "PY-BATCH-SANITIZE-01", "PHARMA-TENANT-01"},
+        )
+
+        # Verify extraFiles packaging (AST + JSON validation) in compile_starter_zip
+        bp_ex = _sample_blueprint()
+        bp_ex.setdefault("codeStarter", {})["extraFiles"] = {
+            "adk_dmta_agent.py": "def run_cycle(cycle_id: str) -> dict:\n    return {'cycle_id': cycle_id, 'state': 'SUSPENDED_CRO_WETLAB'}\n",
+            "batch_txgemma_a100.json": '{"taskGroups":[{"taskSpec":{"computeResource":{"cpuMilli":12000}}}]}',
+        }
+        zbytes, sfiles, ast_ok, ast_err = cb1.compile_starter_zip(bp_ex, "extra-files-test", include_starter_code=True)
+        self.assertTrue(ast_ok, ast_err)
+        self.assertIn("adk_dmta_agent.py", sfiles)
+        self.assertIn("batch_txgemma_a100.json", sfiles)
+        self.assertIn("adk_dmta_agent.py", sfiles["README.md"])
+        with zipfile.ZipFile(__import__("io").BytesIO(zbytes), "r") as zf:
+            self.assertIn("extra-files-test-starter/adk_dmta_agent.py", zf.namelist())
+            self.assertIn("extra-files-test-starter/batch_txgemma_a100.json", zf.namelist())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

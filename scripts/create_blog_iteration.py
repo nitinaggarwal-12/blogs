@@ -1043,6 +1043,11 @@ def apply_manual_edit_patch(
                 cs[key] = sanitize_fn(content)
                 changes.append(f"Edited starter file '{fname}'.")
                 affected.update(["starter.zip", "blog.md", "docx", "slides"])
+            elif re.match(r"^[A-Za-z0-9_.-]{1,64}$", str(fname)) and isinstance(content, str):
+                extra_f = cs.setdefault("extraFiles", {})
+                extra_f[str(fname)] = sanitize_fn(content)
+                changes.append(f"Edited extra starter file '{fname}'.")
+                affected.update(["starter.zip", "blog.md", "docx", "slides"])
 
     elif target == "outline":
         cat_id = str(manifest.get("category") or "reference_architecture")

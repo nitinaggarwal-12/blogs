@@ -1603,6 +1603,64 @@ def scan_cross_artifact_first_principles(
                 "detail": "Diagrams depict Cloud Dataflow while prose specifies Eventarc and main.tf provisions zero google_dataflow_* resources.",
             })
 
+    schema_sql = str((starter_files or {}).get("schema.sql") or "")
+
+    # 7. Assay-matched SALI GQL join & qualifier hygiene (prevents biochemical HTRF vs cellular pERK cross-joins)
+    if schema_sql and "CREATE TABLE BindingAssay" in schema_sql and "MMP_PAIR" in schema_sql:
+        has_assay_col = "assay_type" in schema_sql.lower() and "qualifier" in schema_sql.lower()
+        pair_gqls = [sb for sb in sql_blocks if "mmp_pair" in sb.lower() and "measured_in" in sb.lower()]
+        has_matched_join = (not pair_gqls) or all("a1.assay_type = a2.assay_type" in sb.lower() for sb in pair_gqls)
+        if not has_assay_col or not has_matched_join:
+            findings.append({
+                "id": "SQL-ASSAY-MATCH-01",
+                "severity": "P1",
+                "detail": "BindingAssay must declare assay_type and qualifier, and [:MMP_PAIR] SALI GQL queries joining two [:MEASURED_IN] nodes must enforce a1.assay_type = a2.assay_type to prevent biochemical-vs-cellular cross-join cliffs.",
+            })
+
+    # 8. FDA 21 CFR Part 11 non-repudiation (dedicated human signer SA + approver_email/meaning + WORM retention_policy)
+    if tf and py_app and "21 cfr part 11" in md_low and "hitl_signer" in tf:
+        has_dedicated_signer_iam = "roles/cloudkms.signerVerifier" in tf and not re.search(
+            r'roles/cloudkms\.signerVerifier[\s\S]{0,160}adk_agent', tf
+        )
+        has_part11_envelope = "approver_email" in py_app and "signature_meaning" in py_app
+        needs_worm = "worm" in md_low and "retention_policy" not in tf
+        if not has_dedicated_signer_iam or not has_part11_envelope or needs_worm:
+            findings.append({
+                "id": "PART11-SIGN-01",
+                "severity": "P1",
+                "detail": "21 CFR Part 11 Cloud HSM signing requires dedicated human workbench signerVerifier IAM (withheld from adk_agent), canonical approver_email + signature_meaning verification in app.py, and GCS retention_policy when WORM is claimed.",
+            })
+
+    # 9. Eventarc / Pub/Sub DLQ wiring & zero 422 infinite-retry storms on /v1/lims/ingest
+    if tf and py_app and "lims_dlq" in tf and "/v1/lims/ingest" in py_app:
+        has_dlq_policy = "dead_letter_policy" in tf
+        lims_block = py_app.split("/v1/lims/ingest", 1)[1]
+        has_422_retry_storm = bool(re.search(r"HTTPException\(\s*status_code\s*=\s*422", lims_block))
+        if not has_dlq_policy or has_422_retry_storm:
+            findings.append({
+                "id": "EVENTARC-DLQ-01",
+                "severity": "P1",
+                "detail": "main.tf must attach dead_letter_policy to google_pubsub_topic.lims_dlq, and /v1/lims/ingest must route deterministic QC quarantines to DLQ + return 2xx ACK instead of raising HTTP 422 into an Eventarc retry loop.",
+            })
+
+    # 10. Batch chemical sanitization must return per-item {passed, rejected} instead of aborting batch on first 422
+    if py_app and "def sanitize_smiles_batch" in py_app and "for smi in req.smiles_list" in py_app:
+        san_block = py_app.split("def sanitize_smiles_batch", 1)[1].split("\n@app.", 1)[0]
+        if re.search(r"HTTPException\(\s*status_code\s*=\s*422", san_block):
+            findings.append({
+                "id": "PY-BATCH-SANITIZE-01",
+                "severity": "P1",
+                "detail": "sanitize_smiles_batch raises HTTP 422 inside the smiles_list loop, aborting 1,000-molecule batches on the first PAINS/QED failure instead of returning per-molecule {passed, rejected}.",
+            })
+
+    # 11. Single-pharma R&D deployments must not carry over SaaS Firebase tenant claims (gcip.firebase.tenant)
+    if py_app and "MolecularSARGraph" in py_app and "firebase" in py_app:
+        findings.append({
+            "id": "PHARMA-TENANT-01",
+            "severity": "P1",
+            "detail": "Biopharma R&D services querying MolecularSARGraph must isolate by therapeutic program_id / cro_vendor_id rather than SaaS customer login claim gcip.firebase.tenant.",
+        })
+
     return findings
 
 
