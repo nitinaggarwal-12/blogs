@@ -639,19 +639,112 @@
 
   const _LATEX_SYMBOLS = {
     '\\Delta': 'Δ', '\\delta': 'δ', '\\mu': 'μ', '\\sigma': 'σ', '\\Sigma': 'Σ',
-    '\\Phi': 'Φ', '\\phi': 'φ', '\\xi': 'ξ', '\\epsilon': 'ε', '\\varepsilon': 'ε',
-    '\\lambda': 'λ', '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ', '\\theta': 'θ',
+    '\\Phi': 'Φ', '\\phi': 'φ', '\\xi': 'ξ', '\\Xi': 'Ξ', '\\epsilon': 'ε', '\\varepsilon': 'ε',
+    '\\lambda': 'λ', '\\Lambda': 'Λ', '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ', '\\theta': 'θ', '\\Theta': 'Θ',
     '\\eta': 'η', '\\nu': 'ν', '\\kappa': 'κ', '\\rho': 'ρ', '\\chi': 'χ',
-    '\\psi': 'ψ', '\\Psi': 'Ψ', '\\Gamma': 'Γ',
-    '\\pi': 'π', '\\tau': 'τ', '\\omega': 'ω', '\\Omega': 'Ω',
-    '\\approx': ' ≈ ', '\\ge': ' ≥ ', '\\geq': ' ≥ ', '\\le': ' ≤ ', '\\leq': ' ≤ ',
-    '\\neq': ' ≠ ', '\\ne': ' ≠ ', '\\times': ' × ', '\\cdot': ' · ', '\\pm': ' ± ',
-    '\\cap': ' ∩ ', '\\cup': ' ∪ ', '\\in': ' ∈ ', '\\notin': ' ∉ ',
-    '\\star': '★', '\\circ': '°', '\\infty': '∞', '\\partial': '∂',
+    '\\psi': 'ψ', '\\Psi': 'Ψ', '\\Gamma': 'Γ', '\\zeta': 'ζ', '\\iota': 'ι',
+    '\\pi': 'π', '\\Pi': 'Π', '\\tau': 'τ', '\\omega': 'ω', '\\Omega': 'Ω',
+    '\\approx': ' ≈ ', '\\simeq': ' ≃ ', '\\sim': ' ∼ ', '\\equiv': ' ≡ ', '\\propto': ' ∝ ',
+    '\\ge': ' ≥ ', '\\geq': ' ≥ ', '\\le': ' ≤ ', '\\leq': ' ≤ ', '\\ll': ' ≪ ', '\\gg': ' ≫ ',
+    '\\neq': ' ≠ ', '\\ne': ' ≠ ', '\\times': ' × ', '\\cdot': ' · ', '\\pm': ' ± ', '\\mp': ' ∓ ',
+    '\\oplus': ' ⊕ ', '\\otimes': ' ⊗ ', '\\cap': ' ∩ ', '\\cup': ' ∪ ',
+    '\\in': ' ∈ ', '\\notin': ' ∉ ', '\\subset': ' ⊂ ', '\\subseteq': ' ⊆ ',
+    '\\forall': '∀', '\\exists': '∃', '\\nabla': '∇', '\\top': '⊤', '\\perp': '⊥',
+    '\\ell': 'ℓ', '\\hbar': 'ℏ', '\\star': '★', '\\circ': '°', '\\infty': '∞', '\\partial': '∂',
     '\\rightarrow': ' → ', '\\to': ' → ', '\\leftarrow': ' ← ', '\\leftrightarrow': ' ↔ ',
-    '\\Rightarrow': ' ⇒ ', '\\qquad': '     ', '\\quad': '   ', '\\,': '\u2009', '\\!': '',
+    '\\Rightarrow': ' ⇒ ', '\\Leftrightarrow': ' ⇔ ', '\\mapsto': ' ↦ ',
+    '\\qquad': '     ', '\\quad': '   ', '\\,': '\u2009', '\\;': '\u2005', '\\!': '',
     '\\ln': 'ln', '\\log': 'log', '\\exp': 'exp', '\\min': 'min', '\\max': 'max',
+    '\\sin': 'sin', '\\cos': 'cos', '\\tan': 'tan', '\\sup': 'sup', '\\inf': 'inf',
+    '\\det': 'det', '\\dim': 'dim', '\\arg': 'arg', '\\erf': 'erf',
   };
+
+  const _MATHBB_MAP = {
+    R: 'ℝ', E: '𝔼', P: 'ℙ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ', I: '𝕀', H: 'ℍ', '1': '𝟙',
+  };
+
+  function _findMatchingEndEnv(s, bodyStartIdx, envName) {
+    const begTok = '\\begin{' + envName + '}';
+    const endTok = '\\end{' + envName + '}';
+    let depth = 1;
+    let k = bodyStartIdx;
+    while (k < s.length) {
+      if (s.startsWith(begTok, k)) {
+        depth += 1;
+        k += begTok.length;
+        continue;
+      }
+      if (s.startsWith(endTok, k)) {
+        depth -= 1;
+        if (depth === 0) return [s.slice(bodyStartIdx, k), k + endTok.length];
+        k += endTok.length;
+        continue;
+      }
+      k += 1;
+    }
+    return [s.slice(bodyStartIdx), s.length];
+  }
+
+  function _splitTexEnvGrid(bodyStr) {
+    const rows = [];
+    let curRow = [];
+    let buf = '';
+    let braceDepth = 0;
+    let envDepth = 0;
+    let i = 0;
+    while (i < bodyStr.length) {
+      if (bodyStr.startsWith('\\begin{', i)) {
+        envDepth += 1;
+        buf += '\\begin{';
+        i += 7;
+        continue;
+      }
+      if (bodyStr.startsWith('\\end{', i)) {
+        envDepth = Math.max(0, envDepth - 1);
+        buf += '\\end{';
+        i += 5;
+        continue;
+      }
+      if (bodyStr[i] === '{' && bodyStr[i - 1] !== '\\') braceDepth += 1;
+      else if (bodyStr[i] === '}' && bodyStr[i - 1] !== '\\') braceDepth = Math.max(0, braceDepth - 1);
+
+      if (braceDepth === 0 && envDepth === 0 && bodyStr.startsWith('\\\\', i)) {
+        curRow.push(buf.trim());
+        rows.push(curRow);
+        curRow = [];
+        buf = '';
+        i += 2;
+        if (bodyStr[i] === '[') {
+          const rb = bodyStr.indexOf(']', i);
+          if (rb !== -1) i = rb + 1;
+        }
+        continue;
+      }
+      if (braceDepth === 0 && envDepth === 0 && bodyStr[i] === '&') {
+        curRow.push(buf.trim());
+        buf = '';
+        i += 1;
+        continue;
+      }
+      buf += bodyStr[i];
+      i += 1;
+    }
+    if (buf.trim() || curRow.length > 0) {
+      curRow.push(buf.trim());
+      rows.push(curRow);
+    }
+    return rows.filter((r) => r.some((c) => c.length > 0));
+  }
+
+  function _makeEnvDelim(kind, side) {
+    if (kind === 'bmatrix') return el('span', { className: side === 'l' ? 'math-delim-b-l' : 'math-delim-b-r' });
+    if (kind === 'pmatrix') return el('span', { className: side === 'l' ? 'math-delim-p-l' : 'math-delim-p-r' });
+    if (kind === 'vmatrix') return el('span', { className: 'math-delim-v' });
+    if (kind === 'Vmatrix') return el('span', { className: 'math-delim-vv' });
+    if (kind === 'Bmatrix') return el('span', { className: side === 'l' ? 'math-delim-brace-l' : 'math-delim-brace-r' }, side === 'l' ? '{' : '}');
+    if (kind === 'cases' && side === 'l') return el('span', { className: 'math-delim-brace-l' }, '{');
+    return null;
+  }
 
   function _readBraceGroup(s, idx) {
     if (idx >= s.length) return ['', idx];
@@ -686,8 +779,44 @@
       .replace(/\{,\}/g, ',');
     let i = 0;
     while (i < s.length) {
-      if (s.startsWith('\\frac', i)) {
-        i += 5;
+      if (s.startsWith('\\begin{', i)) {
+        const em = /^\\begin\{([A-Za-z*]+)\}/.exec(s.slice(i));
+        if (em) {
+          const envName = em[1];
+          let bodyStart = i + em[0].length;
+          if (envName === 'array') {
+            while (bodyStart < s.length && s[bodyStart] === ' ') bodyStart += 1;
+            if (s[bodyStart] === '{') {
+              const [, afterColSpec] = _readBraceGroup(s, bodyStart);
+              bodyStart = afterColSpec;
+            }
+          }
+          const [envBody, afterEnv] = _findMatchingEndEnv(s, bodyStart, envName);
+          i = afterEnv;
+          const rows = _splitTexEnvGrid(envBody);
+          const maxCols = rows.reduce((acc, r) => Math.max(acc, r.length), 1);
+          const isLeftAligned = envName === 'cases' || envName === 'aligned' || envName === 'align' || envName === 'align*';
+          const gridEl = el('span', {
+            className: isLeftAligned ? 'math-cases-grid' : 'math-matrix-grid',
+            style: { gridTemplateColumns: 'repeat(' + maxCols + ', auto)' },
+          });
+          rows.forEach((r) => {
+            for (let cIdx = 0; cIdx < maxCols; cIdx += 1) {
+              const cellSpan = el('span');
+              if (r[cIdx]) renderLatexMathDom(cellSpan, r[cIdx]);
+              gridEl.appendChild(cellSpan);
+            }
+          });
+          container.appendChild(el('span', { className: 'math-env' },
+            _makeEnvDelim(envName, 'l'),
+            gridEl,
+            _makeEnvDelim(envName, 'r')
+          ));
+          continue;
+        }
+      }
+      if (s.startsWith('\\frac', i) || s.startsWith('\\dfrac', i) || s.startsWith('\\tfrac', i)) {
+        i += s.startsWith('\\frac', i) ? 5 : 6;
         while (i < s.length && s[i] === ' ') i += 1;
         const [numStr, nNext] = _readBraceGroup(s, i);
         i = nNext;
@@ -701,9 +830,30 @@
         container.appendChild(el('span', { className: 'math-frac' }, numEl, denEl));
         continue;
       }
-      if (s.startsWith('\\sum', i) || s.startsWith('\\prod', i)) {
-        const isSum = s.startsWith('\\sum', i);
-        i += isSum ? 4 : 5;
+      if (s.startsWith('\\binom', i)) {
+        i += 6;
+        while (i < s.length && s[i] === ' ') i += 1;
+        const [topStr, tNext] = _readBraceGroup(s, i);
+        i = tNext;
+        while (i < s.length && s[i] === ' ') i += 1;
+        const [botStr, bNext] = _readBraceGroup(s, i);
+        i = bNext;
+        const topEl = el('span');
+        const botEl = el('span');
+        renderLatexMathDom(topEl, topStr);
+        renderLatexMathDom(botEl, botStr);
+        container.appendChild(el('span', { className: 'math-binom' },
+          el('span', { className: 'math-delim-p-l' }),
+          el('span', { className: 'math-binom-stack' }, topEl, botEl),
+          el('span', { className: 'math-delim-p-r' })
+        ));
+        continue;
+      }
+      if (/^\\(sum|prod|iint|oint|int|lim)(?![A-Za-z])/.test(s.slice(i))) {
+        const opMatch = /^\\(sum|prod|iint|oint|int|lim)/.exec(s.slice(i));
+        const opKey = opMatch[1];
+        i += opKey.length + 1;
+        const opSymMap = { sum: '∑', prod: '∏', int: '∫', iint: '∬', oint: '∮', lim: 'lim' };
         let subStr = '';
         let supStr = '';
         for (let k = 0; k < 2; k += 1) {
@@ -722,7 +872,7 @@
         if (subStr) renderLatexMathDom(botLim, subStr);
         container.appendChild(el('span', { className: 'math-op-stack' },
           supStr ? topLim : null,
-          el('span', { className: 'math-op-sym' }, isSum ? '∑' : '∏'),
+          el('span', { className: opKey === 'lim' ? 'math-rm' : 'math-op-sym' }, opSymMap[opKey]),
           subStr ? botLim : null
         ));
         continue;
@@ -730,22 +880,59 @@
       if (s.startsWith('\\sqrt', i)) {
         i += 5;
         while (i < s.length && s[i] === ' ') i += 1;
+        let idxEl = null;
+        if (s[i] === '[') {
+          const rb = s.indexOf(']', i + 1);
+          if (rb !== -1) {
+            idxEl = el('span', { className: 'math-sqrt-idx' });
+            renderLatexMathDom(idxEl, s.slice(i + 1, rb));
+            i = rb + 1;
+            while (i < s.length && s[i] === ' ') i += 1;
+          }
+        }
         const [radStr, nx] = _readBraceGroup(s, i);
         i = nx;
         const bodyEl = el('span', { className: 'math-sqrt-body' });
         renderLatexMathDom(bodyEl, radStr);
-        container.appendChild(el('span', { className: 'math-sqrt' }, el('span', { className: 'math-sqrt-rad' }, '√'), bodyEl));
+        container.appendChild(el('span', { className: 'math-sqrt' }, idxEl, el('span', { className: 'math-sqrt-rad' }, '√'), bodyEl));
         continue;
       }
-      if (s.startsWith('\\text', i) || s.startsWith('\\mathrm', i) || s.startsWith('\\mathbf', i) || s.startsWith('\\mathcal', i)) {
-        const cmdMatch = /^\\(text|mathrm|mathbf|mathcal)/.exec(s.slice(i));
+      if (/^\\(overline|bar|hat|widehat|tilde|widetilde|vec|dot)(?![A-Za-z])/.test(s.slice(i))) {
+        const acMatch = /^\\(overline|bar|hat|widehat|tilde|widetilde|vec|dot)/.exec(s.slice(i));
+        const acCmd = acMatch[1];
+        i += acCmd.length + 1;
+        while (i < s.length && s[i] === ' ') i += 1;
+        const [grp, nx] = _readBraceGroup(s, i);
+        i = nx;
+        if (acCmd === 'overline' || acCmd === 'bar') {
+          const ovEl = el('span', { className: 'math-overline' });
+          renderLatexMathDom(ovEl, grp);
+          container.appendChild(ovEl);
+        } else {
+          const markMap = { hat: '^', widehat: '^', tilde: '~', widetilde: '~', vec: '→', dot: '˙' };
+          const innerEl = el('span');
+          renderLatexMathDom(innerEl, grp);
+          container.appendChild(el('span', { className: 'math-accent-wrap' },
+            el('span', { className: 'math-accent-mark' }, markMap[acCmd] || '^'),
+            innerEl
+          ));
+        }
+        continue;
+      }
+      if (/^\\(text|mathrm|mathbf|mathcal|mathbb|operatorname)(?![A-Za-z])/.test(s.slice(i))) {
+        const cmdMatch = /^\\(text|mathrm|mathbf|mathcal|mathbb|operatorname)/.exec(s.slice(i));
         const cmd = cmdMatch[1];
         i += cmd.length + 1;
         while (i < s.length && s[i] === ' ') i += 1;
         const [grp, nx] = _readBraceGroup(s, i);
         i = nx;
-        const cls = cmd === 'mathcal' ? 'math-cal' : 'math-rm';
         const cleanGrp = grp.replace(/\\([_{}%&#$])/g, '$1');
+        if (cmd === 'mathbb') {
+          const bbTxt = cleanGrp.split('').map((ch) => _MATHBB_MAP[ch] || ch).join('');
+          container.appendChild(el('span', { className: 'math-bb' }, bbTxt));
+          continue;
+        }
+        const cls = cmd === 'mathcal' ? 'math-cal' : 'math-rm';
         const sp = el('span', { className: cls, style: cmd === 'mathbf' ? { fontWeight: '800' } : null }, cleanGrp);
         container.appendChild(sp);
         continue;
@@ -760,7 +947,7 @@
         continue;
       }
       if (s[i] === '\\') {
-        const symM = /^\\[a-zA-Z,!]+/.exec(s.slice(i));
+        const symM = /^\\(?:[a-zA-Z]+|[,;!_{}%&#$])/.exec(s.slice(i));
         if (symM) {
           const tok = symM[0];
           i += tok.length;
@@ -804,13 +991,31 @@
     const eqLines = [];
     const legendLines = [];
     let inLegend = false;
+    let envBuf = '';
+    let envDepth = 0;
     (rawLines || []).forEach((raw) => {
       const t = String(raw || '').trim();
       if (!t || t === '$$') return;
-      if (/^(where\b|legend\b|•|-\s)/i.test(t)) inLegend = true;
-      if (inLegend) legendLines.push(t.replace(/^[-•]\s*/, ''));
-      else eqLines.push(t.replace(/^\$\$|\$\$$/g, '').trim());
+      if (envDepth === 0 && /^(where\b|legend\b|•|-\s)/i.test(t)) inLegend = true;
+      if (inLegend) {
+        legendLines.push(t.replace(/^[-•]\s*/, ''));
+        return;
+      }
+      const cleanT = t.replace(/^\$\$|\$\$$/g, '').trim();
+      const opens = (cleanT.match(/\\begin\{[A-Za-z*]+\}/g) || []).length;
+      const closes = (cleanT.match(/\\end\{[A-Za-z*]+\}/g) || []).length;
+      if (envDepth > 0 || opens > closes) {
+        envBuf = envBuf ? (envBuf + ' ' + cleanT) : cleanT;
+        envDepth = Math.max(0, envDepth + opens - closes);
+        if (envDepth === 0 && envBuf) {
+          eqLines.push(envBuf);
+          envBuf = '';
+        }
+      } else {
+        eqLines.push(cleanT);
+      }
     });
+    if (envBuf) eqLines.push(envBuf);
     const bodyEl = el('div', { className: 'sci-formula-body' });
     eqLines.forEach((eq) => {
       const row = el('div', { className: 'sci-formula-eq' });

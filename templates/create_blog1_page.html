@@ -580,8 +580,62 @@
       display: inline-flex;
       align-items: baseline;
     }
+    .math-sqrt-idx { font-size: 0.6em; vertical-align: super; margin-right: -2px; color: #334155; }
     .math-sqrt-rad { font-size: 1.15em; margin-right: 1px; }
     .math-sqrt-body { border-top: 1.3px solid #0f172a; padding: 1px 3px 0; }
+    .math-overline { border-top: 1.3px solid #0f172a; padding-top: 1px; display: inline-block; line-height: 1.1; }
+    .math-accent-wrap { display: inline-flex; flex-direction: column; align-items: center; vertical-align: baseline; line-height: 1.0; margin: 0 1px; }
+    .math-accent-mark { font-size: 0.68em; line-height: 0.55; margin-bottom: 1px; font-style: normal; }
+    .math-bb { font-weight: 700; font-style: normal; color: #0f172a; }
+    .math-binom {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 3px;
+    }
+    .math-binom-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      line-height: 1.12;
+      font-size: 0.88em;
+    }
+    .math-env {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 3px 5px;
+    }
+    .math-delim-b-l { width: 6px; border-left: 1.8px solid #0f172a; border-top: 1.8px solid #0f172a; border-bottom: 1.8px solid #0f172a; margin-right: 4px; }
+    .math-delim-b-r { width: 6px; border-right: 1.8px solid #0f172a; border-top: 1.8px solid #0f172a; border-bottom: 1.8px solid #0f172a; margin-left: 4px; }
+    .math-delim-p-l { width: 7px; border-left: 1.8px solid #0f172a; border-top-left-radius: 7px 50%; border-bottom-left-radius: 7px 50%; margin-right: 3px; }
+    .math-delim-p-r { width: 7px; border-right: 1.8px solid #0f172a; border-top-right-radius: 7px 50%; border-bottom-right-radius: 7px 50%; margin-left: 3px; }
+    .math-delim-v { width: 2px; background: #0f172a; margin: 0 5px; }
+    .math-delim-vv { width: 5px; border-left: 1.6px solid #0f172a; border-right: 1.6px solid #0f172a; margin: 0 5px; }
+    .math-delim-brace-l { display: inline-flex; align-items: center; font-size: 2.1em; font-weight: 300; line-height: 1; margin-right: 5px; color: #0f172a; }
+    .math-delim-brace-r { display: inline-flex; align-items: center; font-size: 2.1em; font-weight: 300; line-height: 1; margin-left: 5px; color: #0f172a; }
+    .math-matrix-grid {
+      display: inline-grid;
+      column-gap: 14px;
+      row-gap: 4px;
+      align-items: center;
+      justify-items: center;
+      padding: 2px 3px;
+      line-height: 1.35;
+      font-size: 0.92em;
+    }
+    .math-cases-grid {
+      display: inline-grid;
+      column-gap: 14px;
+      row-gap: 5px;
+      align-items: center;
+      justify-items: start;
+      padding: 2px 3px;
+      line-height: 1.4;
+      font-size: 0.92em;
+    }
     .article-body blockquote {
       background: var(--blue-soft);
       border-left: 4px solid var(--blue);

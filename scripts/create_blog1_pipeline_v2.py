@@ -323,7 +323,7 @@ def prose_stage_system_prompt() -> str:
         "3. NEVER invent real customer emails, employee names, synthetic tenant placeholders ('acme', 'PolicyGraph', 'FinVault', 'RetailStream', 'MedCore', 'Globex', 'Cymbal Bank'), internal shortlinks (go/...), issue IDs (b/...), or fake benchmarks. Anchor the technical narrative strictly in ONE continuous, realistic enterprise workload scenario derived from the user's prompt domain so every control is grounded in a concrete request path.\n"
         "4. Write DEEP, publication-clean Google Cloud blog prose — keep inline `codeBlocks` surgical and concise (`8` to `22` lines proving ONE architectural invariant, policy, SQL/GQL query, or FinOps equation; give inline snippets descriptive architectural captions rather than filenames like `main.tf` or `app.py`, leaving full multi-resource files to `codeStarter`). Use exact language tags (`sql`, `hcl` for Terraform NEVER `yaml`, `python`, `bash`, `formula`), crisp comparative tables, failure modes, and compensating controls.\n"
         "5. Tag EVERY numeric claim/SLA/latency/cost assumption in `claimLedger` strictly as one of: "
-        "GCP_DOCUMENTED | DERIVED_MODEL | EXAMPLE_TARGET | USER_SUPPLIED.\n"
+        "GCP_DOCUMENTED | PEER_REVIEWED_PUBLISHED | DERIVED_MODEL | EXAMPLE_TARGET | USER_SUPPLIED.\n"
         "6. Use current live Vertex AI model names (Gemini 4: gemini-4-neon / carbon / argon / hydrogen with location='global'; Gemini 3.x: gemini-3.8-flash; Gemini 2.5: gemini-2.5-pro / flash; Gemini Live API native audio/video: gemini-2.5-flash or gemini-3.8-flash via `client.aio.live.connect`; embeddings: prefer gemini-embedding-001, or explicitly note text-embedding-005 retirement April 1, 2027) — NEVER invent non-existent model IDs like `gemini-4.0-flash`, `gemini-4-pro`, `gemini-3.8-live`, or `gemini-3.8-live-extended-thinking`, and NEVER reference retired Gemini 1.0/1.5 checkpoints.\n"
         "7. STRICT GCP ENGINEERING ACCURACY:\n"
         "   - External B2B SaaS Identity: ALWAYS use Identity Platform multi-tenancy + Workload Identity Federation (WIF) for external B2B SaaS customer tenants; NEVER recommend Workforce Identity Federation for external B2B SaaS users (Workforce WIF is strictly for an organization's own workforce/employees).\n"
@@ -393,7 +393,7 @@ def prose_stage_user_prompt(
                 "id": "CLM-01",
                 "claim": "Specific quantitative SLA, quota, or modeled target",
                 "value": "Exact figure + units",
-                "provenance": "GCP_DOCUMENTED | DERIVED_MODEL | EXAMPLE_TARGET | USER_SUPPLIED",
+                "provenance": "GCP_DOCUMENTED | PEER_REVIEWED_PUBLISHED | DERIVED_MODEL | EXAMPLE_TARGET | USER_SUPPLIED",
                 "basis": "Exact scoping & source basis (never fabricate benchmarks)",
             }
         ],

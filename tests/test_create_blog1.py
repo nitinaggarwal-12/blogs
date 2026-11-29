@@ -2562,6 +2562,165 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
                 self.assertIn("SCIENTIFIC FORMULA &amp; QUANTITATIVE LAW", doc_xml)
                 self.assertIn("Cambria Math", doc_xml)
 
+    def test_29_full_tex_matrices_piecewise_cases_peer_reviewed_and_17_slide_visual_deck(self) -> None:
+        """Verifies full TeX matrices/cases/binom/integrals/mathbb, PEER_REVIEWED_PUBLISHED provenance, and 17-slide visual .pptx/SVG compilation."""
+        import shutil
+        import subprocess
+        import tempfile
+        import zipfile
+
+        repo_root = Path(__file__).resolve().parent.parent
+        js_src = (repo_root / "js" / "create_blog1.js").read_text(encoding="utf-8")
+        html_src = (repo_root / "templates" / "create_blog1_page.html").read_text(encoding="utf-8")
+        self.assertIn("function _findMatchingEndEnv(", js_src)
+        self.assertIn("function _splitTexEnvGrid(", js_src)
+        self.assertIn(".math-matrix-grid", html_src)
+        self.assertIn(".math-cases-grid", html_src)
+        self.assertIn(".math-binom", html_src)
+        self.assertIn(".math-bb", html_src)
+
+        # 1. Provenance tag PEER_REVIEWED_PUBLISHED accepted & stripped from slide callout badges
+        self.assertIn("PEER_REVIEWED_PUBLISHED", cb1.ALLOWED_PROVENANCE_TAGS)
+        self.assertEqual(cb1._strip_provenance_enum_suffix("0.2 pM (PEER_REVIEWED_PUBLISHED)"), "0.2 pM")
+
+        # 2. Execute renderLatexMathDom in Node VM (when node is available) on bmatrix, cases, binom, sqrt[n], overline, int, mathbb, \times,
+        if shutil.which("node"):
+            el_start = js_src.index("function el(tag, attrs, ...children)")
+            el_end = js_src.index("function setChildren(", el_start)
+            start_i = js_src.index("const _LATEX_SYMBOLS = {")
+            end_i = js_src.index("function buildScientificFormulaCardDom(")
+            end_card_i = js_src.index("function buildInlineFigureDom(", end_i)
+            math_js_slice = js_src[el_start:el_end] + "\n" + js_src[start_i:end_card_i]
+            node_check = f"""
+function makeEl(tag) {{
+  return {{
+    tag, className: '', textContent: '', children: [], attrs: {{}}, style: {{}},
+    appendChild(c) {{ if (c) this.children.push(c); return c; }},
+    setAttribute(k, v) {{ this.attrs[k] = v; }},
+    addEventListener() {{}},
+    dataset: {{}},
+    get allClasses() {{
+      const out = this.className ? this.className.split(/\\s+/) : [];
+      for (const ch of this.children) out.push(...(ch.allClasses || []));
+      return out;
+    }},
+    get flatText() {{
+      return (this.textContent || '') + this.children.map(c => c.flatText || '').join('');
+    }}
+  }};
+}}
+globalThis.document = {{
+  createElement: (t) => makeEl(t),
+  createTextNode: (txt) => ({{ tag: '#text', textContent: String(txt), children: [], allClasses: [], flatText: String(txt) }}),
+  createDocumentFragment: () => makeEl('#frag'),
+}};
+{math_js_slice}
+const card = buildScientificFormulaCardDom(
+  [
+    String.raw`d_j(m) = \\begin{{cases}} 0, & y \\le L \\\\ 1, & y \\ge T \\end{{cases}}, \\quad SI \\ge 1{{,}}000\\times, \\quad K = \\begin{{bmatrix}} a_{{11}} & a_{{12}} \\\\ a_{{21}} & a_{{22}} \\end{{bmatrix}} \\in \\mathbb{{R}}^{{2N \\times 2N}}`,
+    String.raw`C = \\binom{{N}}{{2}} + \\sqrt[3]{{x}} + \\overline{{d}}_k + \\int_{{0}}^{{\\infty}} f(t)\\,dt`,
+  ],
+  "Matrix & Piecewise Test"
+);
+console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}));
+"""
+            proc = subprocess.run(["node", "-e", node_check], check=True, capture_output=True, text=True, timeout=15)
+            parsed_dom = json.loads(proc.stdout.strip())
+            cls_set = set(parsed_dom["classes"])
+            self.assertIn("math-cases-grid", cls_set)
+            self.assertIn("math-matrix-grid", cls_set)
+            self.assertIn("math-delim-b-l", cls_set)
+            self.assertIn("math-delim-brace-l", cls_set)
+            self.assertIn("math-binom", cls_set)
+            self.assertIn("math-sqrt-idx", cls_set)
+            self.assertIn("math-overline", cls_set)
+            self.assertIn("math-bb", cls_set)
+            self.assertIn("ℝ", parsed_dom["text"])
+            self.assertIn("∫", parsed_dom["text"])
+            self.assertIn("1,000 × ,", parsed_dom["text"])
+            self.assertNotIn("times", parsed_dom["text"])
+            self.assertNotIn("\\begin", parsed_dom["text"])
+            self.assertNotIn("\\end", parsed_dom["text"])
+
+        # 3. Verify 17-slide outline (7 diagrams + 4 custom visuals) -> slidePlan, SVG previews, and .pptx <p:pic> slides
+        outline_17 = [
+            {"id": "s1", "type": "section", "title": "1. Intro", "enabled": True},
+            {"id": "d-arch", "type": "diagram", "kind": "architecture", "title": "Ref Arch", "enabled": True},
+            {"id": "v-1", "type": "visual", "relPath": "visuals/v1.svg", "title": "Hero Pocket", "enabled": True},
+            {"id": "v-2", "type": "visual", "relPath": "visuals/v2.svg", "title": "Funnel", "enabled": True},
+            {"id": "d-con", "type": "diagram", "kind": "concept", "title": "Concept", "enabled": True},
+            {"id": "v-3", "type": "visual", "relPath": "visuals/v3.svg", "title": "SAR Cliffs", "enabled": True},
+            {"id": "d-ca", "type": "diagram", "kind": "cloudarch", "title": "Cloud Arch", "enabled": True},
+            {"id": "d-sec", "type": "diagram", "kind": "security", "title": "Security", "enabled": True},
+            {"id": "d-seq", "type": "diagram", "kind": "sequence", "title": "Sequence", "enabled": True},
+            {"id": "d-wire", "type": "diagram", "kind": "wire", "title": "Wire", "enabled": True},
+            {"id": "v-4", "type": "visual", "relPath": "visuals/v4.svg", "title": "Hill Curves", "enabled": True},
+            {"id": "d-async", "type": "diagram", "kind": "async", "title": "Async", "enabled": True},
+        ]
+        norm_o = cb1.normalize_blog_outline(outline_17, category_id="reference_architecture")
+        plan_17 = cb1.compute_dynamic_slide_plan(norm_o, include_starter_code=True)
+        self.assertEqual(plan_17["totalSlides"], 17)
+        self.assertEqual(plan_17["diagramSlides"], [3, 6, 8, 9, 10, 11, 13])
+        self.assertEqual(plan_17["visualSlides"], [4, 5, 7, 12])
+
+        raw_bp = _sample_blueprint()
+        raw_bp["sections"][0]["codeBlocks"] = [
+            {
+                "language": "formula",
+                "caption": "Matrix & Cases",
+                "code": r"d(y) = \begin{cases} 0, & y \le L \\ 1, & y \ge T \end{cases}, \quad K = \begin{bmatrix} k_{11} & k_{12} \\ k_{21} & k_{22} \end{bmatrix} \in \mathbb{R}^{2 \times 2}",
+            }
+        ]
+        raw_bp["heroVisual"] = {
+            "relPath": "visuals/hero_pocket.svg",
+            "caption": "Translational Oncology Target: Non-Covalent KRAS-G12D + MRTX1133 Co-Crystal (PDB 7RPZ · Ligand 6IC, Wang et al., J. Med. Chem. 2022) — SPR KD = 0.2 pM (dG = -17.3 kcal/mol at 298 K), Cellular pERK IC50 = 2 nM, >1,000x WT Selectivity, and the Oral F% < 3% / hERG Multiparameter Challenge",
+        }
+        bp_17 = cb1.normalize_blueprint(raw_bp, "17-Slide Test", "Biopharma", "Chemists", slide_plan=plan_17)
+        self.assertTrue(bp_17["heroVisual"]["caption"].endswith("Multiparameter Challenge"))
+        from scripts import create_blog_iteration as cbi
+        bp_17["slides"] = cbi.reconcile_slides_for_new_plan(bp_17, None, plan_17)
+        self.assertEqual(len(bp_17["slides"]), 17)
+
+        png_640x360 = _make_valid_png(640, 360)
+        mini_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><rect width="800" height="450" fill="#eef"/></svg>'
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            (td_p / "visuals").mkdir(parents=True, exist_ok=True)
+            for vi in range(1, 5):
+                (td_p / "visuals" / f"v{vi}.svg").write_text(mini_svg, encoding="utf-8")
+                (td_p / "visuals" / f"v{vi}.png").write_bytes(png_640x360)
+
+            svgs_17 = cb1.compile_slide_preview_svgs(bp_17, "test-17", mini_svg, mini_svg, [], blog_dir=td_p, slide_plan=plan_17)
+            self.assertEqual(len(svgs_17), 17)
+            for vs_num in (4, 5, 7, 12):
+                self.assertIn("CLINICAL &amp; SAR EVIDENCE", svgs_17[vs_num - 1])
+                self.assertIn("data:image/svg+xml; charset=utf-8;base64,", svgs_17[vs_num - 1])
+
+            diags_dummy = {k: {"xml": "<mxfile><diagram><mxGraphModel><root><mxCell id='0'/><mxCell id='1' parent='0'/></root></mxGraphModel></diagram></mxfile>", "viewerUrl": "https://viewer.diagrams.net/#Rabc"} for k in plan_17["enabledDiagramKinds"]}
+            pptx_17 = cb1.compile_pptx_bytes(
+                bp=bp_17,
+                slug="test-17",
+                arch_url="https://viewer.diagrams.net/#Rabc",
+                seq_url="https://viewer.diagrams.net/#Rabc",
+                proofs=[],
+                blog_dir=td_p,
+                diags_map=diags_dummy,
+                slide_plan=plan_17,
+            )
+            with zipfile.ZipFile(__import__("io").BytesIO(pptx_17), "r") as zf:
+                names = set(zf.namelist())
+                self.assertIn("ppt/slides/slide17.xml", names)
+                self.assertIn("ppt/notesSlides/notesSlide17.xml", names)
+                for vs_num in (4, 5, 7, 12):
+                    self.assertIn("<p:pic>", zf.read(f"ppt/slides/slide{vs_num}.xml").decode("utf-8"))
+
+            docx_17 = cb1.compile_docx_bytes(bp_17, "test-17", "", "", [], td_p, slide_plan=plan_17, outline=norm_o)
+            with zipfile.ZipFile(__import__("io").BytesIO(docx_17), "r") as zf:
+                doc_xml = zf.read("word/document.xml").decode("utf-8")
+                self.assertIn("ℝ", doc_xml)
+                self.assertIn("k_11 , k_12 ;", doc_xml)
+                self.assertIn("0,  y  ≤  L  |", doc_xml)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

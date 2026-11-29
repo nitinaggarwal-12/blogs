@@ -285,8 +285,9 @@ def normalize_blog_outline(
     cleaned: List[Dict[str, Any]] = []
     seen_diag_kinds: set[str] = set()
     sec_counter = 0
+    vis_counter = 0
 
-    for idx, item in enumerate(raw_outline[:24]):
+    for idx, item in enumerate(raw_outline[:32]):
         if not isinstance(item, dict):
             continue
         itype = str(item.get("type") or "").strip().lower()
@@ -313,6 +314,20 @@ def normalize_blog_outline(
                 "type": "diagram",
                 "kind": kind,
                 "title": title,
+                "enabled": enabled,
+            })
+        elif itype == "visual":
+            vrel = str(item.get("relPath") or "").strip().lstrip("/")
+            if not vrel or ".." in vrel.split("/"):
+                continue
+            vis_counter += 1
+            vid = re.sub(r"[^a-zA-Z0-9_-]", "", str(item.get("id") or f"vis-{vis_counter}"))[:40] or f"vis-{vis_counter}"
+            cleaned.append({
+                "id": vid,
+                "type": "visual",
+                "relPath": vrel,
+                "title": str(item.get("title") or f"Domain Visual {vis_counter}").strip()[:110],
+                "kicker": str(item.get("kicker") or "DOMAIN SCIENCE & EVIDENCE").strip()[:44].upper(),
                 "enabled": enabled,
             })
 
@@ -365,34 +380,61 @@ def compute_dynamic_slide_plan(
     For reference_architecture (6 diagrams + starter code), produces the exact canonical 12-slide layout:
       Slide 1: Cover | Slide 2: BLUF | Slides 3..8: 6 Diagrams | Slide 9: Code | Slide 10: Proofs | Slide 11: Table | Slide 12: Next Steps
     """
-    enabled_diags = [
-        {
-            "kind": item["kind"],
-            "title": item.get("title") or DIAGRAM_KIND_META[item["kind"]]["defaultTitle"],
-            "layer": DIAGRAM_KIND_META[item["kind"]]["layer"],
-            "figureNum": idx,
-        }
-        for idx, item in enumerate(
-            [x for x in outline if x.get("type") == "diagram" and x.get("enabled") and x.get("kind") in VALID_DIAGRAM_KINDS],
-            1,
-        )
-    ]
-    if not enabled_diags:
-        enabled_diags = [{
+    ordered_media_items: List[Dict[str, Any]] = []
+    fig_counter = 0
+    vis_idx_counter = 0
+    for item in outline:
+        if not isinstance(item, dict) or not item.get("enabled"):
+            continue
+        if item.get("type") == "diagram" and item.get("kind") in VALID_DIAGRAM_KINDS:
+            fig_counter += 1
+            ordered_media_items.append({
+                "_mtype": "diagram",
+                "kind": item["kind"],
+                "title": item.get("title") or DIAGRAM_KIND_META[item["kind"]]["defaultTitle"],
+                "layer": DIAGRAM_KIND_META[item["kind"]]["layer"],
+                "figureNum": fig_counter,
+            })
+        elif item.get("type") == "visual" and str(item.get("relPath") or "").strip():
+            vis_idx_counter += 1
+            ordered_media_items.append({
+                "_mtype": "visual",
+                "id": str(item.get("id") or f"vis-{vis_idx_counter}"),
+                "relPath": str(item["relPath"]).strip().lstrip("/"),
+                "title": str(item.get("title") or f"Domain Visual {vis_idx_counter}"),
+                "kicker": str(item.get("kicker") or "DOMAIN SCIENCE & EVIDENCE").upper(),
+                "visualNum": vis_idx_counter,
+            })
+
+    if fig_counter == 0:
+        ordered_media_items.insert(0, {
+            "_mtype": "diagram",
             "kind": "architecture",
             "title": DIAGRAM_KIND_META["architecture"]["defaultTitle"],
             "layer": DIAGRAM_KIND_META["architecture"]["layer"],
             "figureNum": 1,
-        }]
+        })
 
+    enabled_diags: List[Dict[str, Any]] = []
+    enabled_visuals: List[Dict[str, Any]] = []
     diagram_slide_map: Dict[str, int] = {}
     slide_to_diagram: Dict[int, str] = {}
+    visual_slide_map: Dict[str, int] = {}
     cur = 3
-    for d in enabled_diags:
-        diagram_slide_map[d["kind"]] = cur
-        slide_to_diagram[cur] = d["kind"]
-        d["slideNumber"] = cur
-        cur += 1
+    for m_item in ordered_media_items:
+        if m_item["_mtype"] == "diagram":
+            d = {k: v for k, v in m_item.items() if k != "_mtype"}
+            diagram_slide_map[d["kind"]] = cur
+            slide_to_diagram[cur] = d["kind"]
+            d["slideNumber"] = cur
+            enabled_diags.append(d)
+            cur += 1
+        else:
+            v = {k: v for k, v in m_item.items() if k != "_mtype"}
+            v["slideNumber"] = cur
+            visual_slide_map[v["relPath"]] = cur
+            enabled_visuals.append(v)
+            cur += 1
 
     code_slide: Optional[int] = None
     if include_starter_code:
@@ -405,7 +447,7 @@ def compute_dynamic_slide_plan(
     cur += 1
     closing_slide = cur
 
-    return {
+    plan_out: Dict[str, Any] = {
         "totalSlides": closing_slide,
         "coverSlide": 1,
         "blufSlide": 2,
@@ -420,6 +462,11 @@ def compute_dynamic_slide_plan(
         "tableSlide": table_slide,
         "closingSlide": closing_slide,
     }
+    if enabled_visuals:
+        plan_out["enabledVisuals"] = enabled_visuals
+        plan_out["visualSlides"] = [v["slideNumber"] for v in enabled_visuals]
+        plan_out["visualSlideMap"] = visual_slide_map
+    return plan_out
 
 
 def hydrate_legacy_manifest_plan(manifest: Dict[str, Any]) -> Dict[str, Any]:
