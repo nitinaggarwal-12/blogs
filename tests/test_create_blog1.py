@@ -3027,6 +3027,35 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         self.assertIn("```go", cleaned_md)
         self.assertGreaterEqual(cleaned_md.count("$$"), 2)
 
+    def test_35_humanized_ssml_phonetics_contractions_and_greeting_signoff(self) -> None:
+        """Enforces humanized conversational narration, SSML <sub alias> phonetics ('cache'->'cash', 'KRAS-G12D'), currency grouping, and warm open/close."""
+        raw_s1 = (
+            "Slide 1 of 10 — Welcome to Blog one, over 180,000 patients develop KRAS-G12D and P-gp efflux "
+            "at 3,657 dollars per month with 89% cache savings. It is fast and um does not leak."
+        )
+        ssml_s1 = cb1.build_humanized_tts_ssml(raw_s1, slide_number=1, total_slides=10)
+        self.assertTrue(ssml_s1.startswith("<speak>") and ssml_s1.endswith("</speak>"))
+        self.assertNotIn("Slide 1 of 10", ssml_s1)
+        self.assertNotIn("Blog one", ssml_s1)
+        self.assertNotIn(" um ", ssml_s1.lower())
+        self.assertIn("Hi everyone — let's walk through", ssml_s1)
+        self.assertIn("It's fast and doesn't leak.", ssml_s1)
+        self.assertIn("$3,657", ssml_s1)
+        self.assertIn('<sub alias="kay-rass G twelve D">KRAS-G12D</sub>', ssml_s1)
+        self.assertIn('<sub alias="P-glycoprotein">P-gp</sub>', ssml_s1)
+        self.assertIn('<sub alias="cash">cache</sub>', ssml_s1)
+        self.assertIn('<break time="200ms"/>', ssml_s1)
+
+        slides_deck = [
+            {"title": "Cover", "speakerNotes": "Welcome. We are building governed agents on Cloud Run Gen2."},
+            {"title": "Closing", "speakerNotes": "That is how our VPC-SC perimeter protects every tenant."},
+        ]
+        cb1.humanize_slide_speaker_notes(slides_deck)
+        self.assertIn("Hi everyone", slides_deck[0]["speakerNotes"])
+        self.assertIn("We're", slides_deck[0]["speakerNotes"])
+        self.assertIn("That's", slides_deck[1]["speakerNotes"])
+        self.assertTrue(slides_deck[1]["speakerNotes"].endswith("Thanks for watching."))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
