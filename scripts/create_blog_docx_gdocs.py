@@ -1612,6 +1612,10 @@ def sync_gdoc_via_bluedoc_cli(
                 [GDRIVE_BIN, "mutate", "rename", doc_id, docs_name, "--ignore-sharing-checks"],
                 check=False, capture_output=True, text=True, timeout=30,
             )
+            subprocess.run(
+                [GDRIVE_BIN, "mutate", "share", doc_id, "--type", "domain", "--email", "google.com", "--role", "reader", "--notify=false"],
+                check=False, capture_output=True, text=True, timeout=30,
+            )
 
         # Prepend 1-Row, 2-Column Google Cloud Architecture Center Executive Header Banner (145pt + 352pt = 497pt flush with 0.8in-margin body & tables!)
         insert_ops = [

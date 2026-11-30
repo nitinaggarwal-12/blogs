@@ -378,7 +378,7 @@ function buildSlide01() {
     x: 1.1, y: 5.25, w: 4.0, h: 0.22,
     fontSize: 8, bold: true, color: G_BLUE, fontFace: FONT_TITLE
   });
-  slide.addText('• Workstream 5 of 5 • Agentic Triad: Dedicated Decision Guide & Agentic Triad\n• 100% Native DrawingML Vectors • Zero Flattened Images\n• Verified Standards: OCC Bulletin 2013-29, EU DORA, HIPAA, FedRAMP High\n• Author: Google Cloud FDE & AI Platform Architecture Team', {
+  slide.addText('• Workstream 5 of 5 • Agentic Triad: Dedicated Decision Guide & Agentic Triad\n• 100% Native DrawingML Vectors • Live Console & SaaS Proofs\n• Verified Standards: OCC Bulletin 2013-29, EU DORA, HIPAA, FedRAMP High\n• Author: Google Cloud FDE & AI Platform Architecture Team', {
     x: 1.1, y: 5.5, w: 4.0, h: 1.0,
     fontSize: 8.5, color: 'E2E8F0', fontFace: FONT_BODY, lineSpacingMultiple: 1.2
   });

@@ -548,6 +548,139 @@ try {
             summary_payload = json.loads(proc.stdout.strip().splitlines()[-1])
             self.assertEqual(summary_payload.get("diagramsVerified"), 14)
 
+    def test_04_all_pptx_speaker_notes_humanized_and_ws3_blog_parity(self) -> None:
+        """Fail-closed ratchet: humanized speaker notes across all .pptx decks, 1:1 Lean Twin script sync, WS3 blog<->slide alignment, and GDocs domain-reader share guard."""
+        ns = {
+            "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+            "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+        }
+        contraction_re = re.compile(
+            r"\b(?:I'm|we're|we'll|we've|you'll|you're|let's|here's|that's|it's|don't|doesn't|can't|won't|isn't|aren't)\b",
+            re.I,
+        )
+        robotic_hdr_re = re.compile(r"\[Slide\s+\d+\s+of\s+\d+|^\s*Slide\s+\d+\s+of\s+\d+\s*[—–\-:]", re.I)
+        robotic_struct_re = re.compile(
+            r"\b(?:welcome\s+to\s+(?:blog|workstream|part)\s+(?:one|two|three|four|five|\d+)|slide\s+\d+|chapter\s+\d+|section\s+\d+|view\s+\d+|table\s+\d+)\b",
+            re.I,
+        )
+
+        pptx_files = sorted((ROOT_DIR / "slides").glob("*.pptx"))
+        self.assertGreaterEqual(len(pptx_files), 20, "Expected >= 20 .pptx files under slides/")
+
+        for pptx_p in pptx_files:
+            with zipfile.ZipFile(pptx_p) as zf:
+                slide_xmls = sorted(
+                    [n for n in zf.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)],
+                    key=lambda s: int(re.search(r"(\d+)", s).group(1)),
+                )
+                note_xmls = sorted(
+                    [n for n in zf.namelist() if re.match(r"ppt/notesSlides/notesSlide\d+\.xml$", n)],
+                    key=lambda s: int(re.search(r"(\d+)", s).group(1)),
+                )
+                self.assertEqual(len(note_xmls), len(slide_xmls), f"{pptx_p.name} missing notesSlide XMLs")
+
+                has_pic = any("<p:pic" in zf.read(s).decode("utf-8", "ignore") for s in slide_xmls)
+                all_slide_text = "\n".join(
+                    " ".join(ET.fromstring(zf.read(s)).itertext()) for s in slide_xmls
+                )
+                if has_pic:
+                    self.assertNotIn(
+                        "Zero Flattened Images",
+                        all_slide_text,
+                        f"{pptx_p.name} embeds <p:pic> screenshots yet falsely claims 'Zero Flattened Images'",
+                    )
+
+                notes_texts: list[str] = []
+                for nxml in note_xmls:
+                    nroot = ET.fromstring(zf.read(nxml))
+                    body_txt = ""
+                    for sp in nroot.findall(".//p:sp", ns):
+                        ph = sp.find(".//p:nvSpPr/p:nvPr/p:ph", ns)
+                        if ph is not None and ph.attrib.get("type") == "body":
+                            body_txt = "\n".join(
+                                "".join((t.text or "") for t in p_el.findall(".//a:t", ns)).strip()
+                                for p_el in sp.findall(".//p:txBody/a:p", ns)
+                            ).strip()
+                            break
+                    self.assertTrue(body_txt, f"{pptx_p.name} {nxml} has empty speaker notes")
+                    self.assertFalse(
+                        robotic_hdr_re.search(body_txt),
+                        f"{pptx_p.name} {nxml} has robotic '[Slide X of Y]' prefix: {body_txt[:120]!r}",
+                    )
+                    self.assertFalse(
+                        robotic_struct_re.search(body_txt),
+                        f"{pptx_p.name} {nxml} contains robotic structural reference: {body_txt[:140]!r}",
+                    )
+                    notes_texts.append(body_txt)
+
+                total_contractions = sum(len(contraction_re.findall(t)) for t in notes_texts)
+                self.assertGreaterEqual(
+                    total_contractions,
+                    4,
+                    f"{pptx_p.name} has only {total_contractions} contractions across speaker notes",
+                )
+                self.assertRegex(
+                    notes_texts[0],
+                    re.compile(r"\b(?:hi|hello)\b", re.I),
+                    f"{pptx_p.name} Slide 1 note missing warm human greeting",
+                )
+                self.assertRegex(
+                    notes_texts[-1],
+                    re.compile(r"\b(?:thanks for|thank you)\b", re.I),
+                    f"{pptx_p.name} final slide note missing thank-you closing",
+                )
+
+                # Verify 1:1 lead-script parity with Digital Twin Slide Presentation manifests on WS1..WS5 Lean decks
+                m_ws = re.match(r"^(ws[1-5])-12slide-visual-deck\.pptx$", pptx_p.name)
+                if m_ws:
+                    ws_slug = m_ws.group(1)
+                    sm_p = ROOT_DIR / "recordings" / ws_slug / "slide_deck_delivery_manifest.json"
+                    if sm_p.is_file():
+                        sm = json.loads(sm_p.read_text(encoding="utf-8"))
+                        for ch_idx, ch in enumerate(sm.get("chapters") or []):
+                            expected_lead = re.sub(
+                                r"\s*Thanks for watching\.?\s*$",
+                                "",
+                                str(ch.get("script") or "").strip(),
+                                flags=re.I,
+                            ).strip()
+                            norm_lead = re.sub(r"\s+", " ", expected_lead)
+                            norm_note = re.sub(r"\s+", " ", notes_texts[ch_idx])
+                            self.assertIn(
+                                norm_lead,
+                                norm_note,
+                                f"{pptx_p.name} slide {ch_idx+1} speaker note out of sync with {ws_slug} Digital Twin script",
+                            )
+
+                if pptx_p.name == "ws3-12slide-visual-deck.pptx":
+                    for req_tok in (
+                        "21 CFR Part 11",
+                        "europe-west4",
+                        "--key=finvault-silo-cmek",
+                        "cymbal-multi-tenant-kr",
+                        "60s KMS liveness heartbeat",
+                        "unlink_valkey_l1(tid)",
+                        "CmekLockedError",
+                        '"error": "CMEK_LOCKED"',
+                    ):
+                        self.assertIn(req_tok, all_slide_text, f"WS3 Lean deck missing aligned blog token {req_tok!r}")
+                    for stale_tok in ("--key=finvault-cmek-hsm", "--keyring=cymbal-mt-kr", '"error": "CRYPTO_SHREDDED"', "CryptoShredded"):
+                        self.assertNotIn(stale_tok, all_slide_text, f"WS3 Lean deck still contains stale token {stale_tok!r}")
+
+        # Verify WS3 blog has zero duplicate ws3-12slide-visual-deck.pptx links under What's next
+        ws3_md = (ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md").read_text(encoding="utf-8")
+        whats_next = ws3_md.split("## What's next", 1)[-1]
+        self.assertEqual(
+            whats_next.count("ws3-12slide-visual-deck.pptx"),
+            1,
+            "Duplicate ws3-12slide-visual-deck.pptx link under What's next in ws3-pattern-b-sovereign-silos.md",
+        )
+
+        # Verify create_blog_docx_gdocs.py shares generated Google Docs with google.com reader access
+        gdocs_src = (ROOT_DIR / "scripts/create_blog_docx_gdocs.py").read_text(encoding="utf-8")
+        self.assertIn('"share"', gdocs_src)
+        self.assertIn('"google.com"', gdocs_src)
+
 
 if __name__ == "__main__":
     unittest.main()

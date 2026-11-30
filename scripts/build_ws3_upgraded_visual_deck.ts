@@ -378,7 +378,7 @@ function buildSlide01() {
     x: 1.1, y: 5.25, w: 4.0, h: 0.22,
     fontSize: 8, bold: true, color: G_BLUE, fontFace: FONT_TITLE
   });
-  slide.addText('• Workstream 3 of 5 • Pattern B: Dedicated Sovereign Silos\n• 100% Native DrawingML Vectors • Zero Flattened Images\n• Verified Standards: OCC Bulletin 2013-29, EU DORA, HIPAA, FedRAMP High\n• Author: Google Cloud FDE & AI Platform Architecture Team', {
+  slide.addText('• Workstream 3 of 5 • Pattern B: Dedicated Sovereign Silos\n• 100% Native DrawingML Vectors • 2 Live Console Proofs\n• Verified Standards: OCC 2013-29, EU DORA, HIPAA, 21 CFR Part 11, FedRAMP\n• Author: Google Cloud FDE & AI Platform Architecture Team', {
     x: 1.1, y: 5.5, w: 4.0, h: 1.0,
     fontSize: 8.5, color: 'E2E8F0', fontFace: FONT_BODY, lineSpacingMultiple: 1.2
   });
@@ -666,11 +666,11 @@ function buildSlide04_ComplianceMatrix() {
       color: G_GREEN_DEEP,
       tint: G_GREEN_LIGHT,
       mandate: 'Requires sovereign cloud residency, zero extraterritorial data transfers, and instantaneous customer-controlled data shredding.',
-      patternBProof: 'All services pinned to europe-west3 (Frankfurt); Cloud KMS CMEK key hosted on customer-owned HSM with instant revocation.',
+      patternBProof: 'Services pinned to sovereign EU regions (europe-west4 / europe-west3); Cloud HSM CMEK with <60s (41.2s) revocation.',
       auditArtifact: 'DORA Article 28 Compliance Attestation + Instant Crypto-Shredding Verification Log (<60s / 41.2s Verified).'
     },
     {
-      reg: 'HIPAA & HITECH',
+      reg: 'HIPAA & 21 CFR Part 11',
       sector: 'Healthcare & Life Sciences',
       color: G_AMBER_DEEP,
       tint: G_YELLOW_LIGHT,
@@ -1340,28 +1340,28 @@ function buildSlide17_Hop4CryptoShredding() {
       num: 'STEP 1',
       title: 'Tenant KMS Key Custody',
       desc: 'Customer Key Custodian holds master key in Cloud KMS HSM or on-premises via Cloud EKM.',
-      code: 'gcloud kms keys versions disable 1 \\\n  --key=finvault-cmek-hsm \\\n  --keyring=finvault-kr',
+      code: 'gcloud kms keys versions disable 1 \\\n  --key=finvault-silo-cmek \\\n  --keyring=cymbal-multi-tenant-kr',
       color: G_BLUE_DARK
     },
     {
       num: 'STEP 2',
       title: 'KMS Precondition Failure',
-      desc: 'On the very next agent turn, Vertex AI attempts to decrypt the Data Encryption Key (DEK).',
+      desc: 'Within the 60s KMS liveness heartbeat (or next turn), Cloud KMS denies DEK unwrap in 0.5s.',
       code: 'STATUS: FAILED_PRECONDITION\nERROR: Key version is disabled.\nCannot decrypt tenant state.',
       color: G_AMBER_DEEP
     },
     {
       num: 'STEP 3',
-      title: 'Hop 4 Interceptor Traps',
-      desc: 'The Hop 4 safety interceptor catches the crypto failure before LLM model dispatch.',
-      code: 'try:\n  decrypt_with_cmek(context)\nexcept KmsKeyDisabledError:\n  raise CryptoShreddedError()',
+      title: 'Hop 4 & Heartbeat Trap',
+      desc: 'Sovereign runtime + Hop 4 trap KMS failure, purging Valkey L1 (<5s SCAN+UNLINK) & halting GKE.',
+      code: 'try:\n  decrypt_with_cmek(context)\nexcept KmsKeyDisabledError:\n  unlink_valkey_l1(tid) # <5s\n  raise CmekLockedError()',
       color: G_RED_DEEP
     },
     {
       num: 'STEP 4',
       title: 'HTTP 423 Locked Output',
       desc: 'Execution terminates immediately in <60s (41.2s verified). Zero plaintext remains in RAM or disk.',
-      code: 'HTTP/1.1 423 Locked\n{\n  "error": "CRYPTO_SHREDDED",\n  "tenant_id": "finvault"\n}',
+      code: 'HTTP/1.1 423 Locked\n{\n  "error": "CMEK_LOCKED",\n  "tenant_id": "finvault"\n}',
       color: G_RED_DEEP
     }
   ];
