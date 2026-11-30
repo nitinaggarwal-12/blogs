@@ -4750,6 +4750,20 @@ def run_orthogonal_llm_judge(
     )
     full_ledger_json = json.dumps(bp.get("claimLedger") or [], indent=2)
 
+    diag_slides_list = [int(x) for x in ((slide_plan or {}).get("diagramSlides") or [])]
+    vis_slides_list = [int(x) for x in ((slide_plan or {}).get("visualSlides") or [])]
+    first_diag_slide_n = diag_slides_list[0] if diag_slides_list else 3
+    if vis_slides_list:
+        ref_anchor_label = f"`Figure 1` / `Section 1` / First Diagram Slide `Slide {first_diag_slide_n}`"
+        ref_slide_clause = (
+            f"the first architecture diagram slide (`Slide {first_diag_slide_n}`, preceded only by Cover, BLUF, and any opening domain-context visual on `Slide 3`)"
+        )
+        pptx_seq_clause = f"`.pptx` architecture diagram slides `{diag_slides_list}` (interleaved with domain visuals `{vis_slides_list}`)"
+    else:
+        ref_anchor_label = f"`Figure 1` / `Section 1` / `Slide {first_diag_slide_n}`"
+        ref_slide_clause = f"`Slide {first_diag_slide_n}` in the deck"
+        pptx_seq_clause = "`.pptx` `Slides 3..2+D`"
+
     common_grounding_rules = (
         f"Today is {today_str}. "
         "GROUNDING FACTS (mandatory): "
@@ -4762,10 +4776,10 @@ def run_orthogonal_llm_judge(
         f"4. CATEGORY & DIAGRAM SCOPE: This blog uses category `{cat_id}` with {len(enabled_kinds)} enabled diagram(s) ({', '.join(enabled_diag_names)}), {total_slides_n} slide(s), and starter code {'ENABLED' if inc_code else 'DISABLED (intentionally omitted by category)'}. "
         "Do not penalize optional L3/L4 sub-diagrams or starter code intentionally disabled by a lean category, EXCEPT DO audit and flag P1 for any violation of the PEDAGOGICAL & PROGRESSIVE-DISCLOSURE ARCHITECTURE RUBRIC below! "
         "PEDAGOGICAL & PROGRESSIVE-DISCLOSURE ARCHITECTURE RUBRIC (flag P0/P1 and set verdict=NEEDS_REVISION on `diagrams`/`blogContent`/`slides` for ANY violation): "
-        "- Reference-First Anchor (`Figure 1` / `Section 1` / `Slide 3`): Multi-diagram architecture posts MUST establish the end-to-end Reference Platform Architecture & Plane Ownership (`architecture` / `platformDiagram` showing Caller Tiers, Hops, and Control/Compute/Data planes) FIRST as `Figure 1` under `Section 1` (and `Slide 3` in the deck) before zooming into sub-views; flag P1 if `architecture` is missing from a multi-diagram post or buried at the end after L3/L4 views. "
+        f"- Reference-First Anchor ({ref_anchor_label}): Multi-diagram architecture posts MUST establish the end-to-end Reference Platform Architecture & Plane Ownership (`architecture` / `platformDiagram` showing Caller Tiers, Hops, and Control/Compute/Data planes) FIRST as `Figure 1` under `Section 1` (and {ref_slide_clause}) before zooming into sub-views; flag P1 if `architecture` is missing from a multi-diagram post or buried at the end after L3/L4 views. "
         "- Top-Down C4 Progressive Zoom (`L100/L200 -> L300 -> L400`): Diagrams MUST progress from system/platform context (`architecture` -> `concept` / `cloudarch` -> `security`) down to runtime execution & wire internals (`sequence` -> `wire` / `async`); flag P1 if low-level `wire` or `async` diagrams appear before broad platform/topology context. "
         "- 1:1 Section-Prose-to-Diagram Semantic Match: Inspect `SECTION_AND_FIGURE_PROGRESSION_MAP` — every diagram MUST sit immediately under the section whose heading and prose genuinely explain that exact diagram (flag P1 if a Platform Architecture diagram is parked under a FinOps/Kill-Switch section, or if two diagrams are stacked back-to-back without explanatory section prose). "
-        "- Cross-Surface Sequence Parity: `blog.md` `Figure 1..D`, `.pptx` `Slides 3..2+D`, and `.docx` `Figure 1..D` MUST follow the exact same ordered diagram sequence. "
+        f"- Cross-Surface Sequence Parity: `blog.md` `Figure 1..D`, {pptx_seq_clause}, and `.docx` `Figure 1..D` MUST follow the exact same ordered diagram sequence. "
         "STRICT AUDIT CHECKLIST (flag P0/P1 for ANY violation): "
         "- Spanner Graph ANN: `APPROX_COSINE_DISTANCE` inside single-stage `MATCH (src)-[rel]->(dst)` silently defeats the vector index (must use 2-stage `MATCH (@{FORCE_INDEX=...} src) ... ORDER BY distance LIMIT @k NEXT MATCH ...`). "
         "- Spanner FGAC: hard limit is 100 database roles per database; never grant `roles/spanner.databaseUser` to an FGAC-restricted service account. "
