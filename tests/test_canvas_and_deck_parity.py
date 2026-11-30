@@ -549,19 +549,31 @@ try {
             self.assertEqual(summary_payload.get("diagramsVerified"), 14)
 
     def test_04_all_pptx_speaker_notes_humanized_and_ws3_blog_parity(self) -> None:
-        """Fail-closed ratchet: humanized speaker notes across all .pptx decks, 1:1 Lean Twin script sync, WS3 blog<->slide alignment, and GDocs domain-reader share guard."""
-        ns = {
-            "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
-            "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
-        }
+        """Fail-closed ratchet: idempotent humanized speaker notes across all .pptx decks, 1:1 Lean Twin script sync, per-slide WS3 blog<->slide alignment, series-wide What's next dedup, and AST-verified GDocs domain-reader share guard."""
+        import ast
+        from scripts import sync_ws_slides_and_notes_360 as sync360
+
         contraction_re = re.compile(
             r"\b(?:I'm|we're|we'll|we've|you'll|you're|let's|here's|that's|it's|don't|doesn't|can't|won't|isn't|aren't)\b",
             re.I,
         )
-        robotic_hdr_re = re.compile(r"\[Slide\s+\d+\s+of\s+\d+|^\s*Slide\s+\d+\s+of\s+\d+\s*[—–\-:]", re.I)
+        robotic_hdr_re = re.compile(r"\[Slide\s+\d+\s+of\s+\d+|^\s*Slide\s+\d+\s+of\s+\d+\s*[—–\-:]", re.I | re.M)
         robotic_struct_re = re.compile(
-            r"\b(?:welcome\s+to\s+(?:blog|workstream|part)\s+(?:one|two|three|four|five|\d+)|slide\s+\d+|chapter\s+\d+|section\s+\d+|view\s+\d+|table\s+\d+)\b",
+            r"\b(?:welcome\s+to\s+(?:blog|workstream|part|this)\b|slide\s+\d+|chapter\s+\d+|section\s+\d+|view\s+\d+|table\s+\d+|pillar\s+\d+|appendix\s+[a-z]|workstream\s+\d+|blog\s+\d+|(?<!cfr\s)part\s+\d+|this\s+architecture\s+stage)\b|\bWS\d+\s+-\s+",
             re.I,
+        )
+        filler_re = re.compile(
+            r"\b(?:um|uh|basically|essentially|actually|literally|sort\s+of|kind\s+of|you\s+know|i\s+mean|like\s+i\s+said)\b",
+            re.I,
+        )
+        stale_tokens = (
+            "HIPAA/HITECH",
+            "HIPAA & HITECH",
+            "finvault-cmek-hsm",
+            "cymbal-mt-kr",
+            "CRYPTO_SHREDDED",
+            "CryptoShredded",
+            "CMEK_DENIED",
         )
 
         pptx_files = sorted((ROOT_DIR / "slides").glob("*.pptx"))
@@ -579,39 +591,77 @@ try {
                 )
                 self.assertEqual(len(note_xmls), len(slide_xmls), f"{pptx_p.name} missing notesSlide XMLs")
 
-                has_pic = any("<p:pic" in zf.read(s).decode("utf-8", "ignore") for s in slide_xmls)
-                all_slide_text = "\n".join(
-                    " ".join(ET.fromstring(zf.read(s)).itertext()) for s in slide_xmls
+                has_pic = any(
+                    ("<p:pic" in zf.read(s).decode("utf-8", "ignore") or "<a:blip" in zf.read(s).decode("utf-8", "ignore"))
+                    for s in slide_xmls
                 )
+                slide_texts = [" ".join(ET.fromstring(zf.read(s)).itertext()) for s in slide_xmls]
+                all_slide_text = "\n".join(slide_texts)
                 if has_pic:
                     self.assertNotIn(
                         "Zero Flattened Images",
                         all_slide_text,
-                        f"{pptx_p.name} embeds <p:pic> screenshots yet falsely claims 'Zero Flattened Images'",
+                        f"{pptx_p.name} embeds raster images yet falsely claims 'Zero Flattened Images'",
                     )
+                for st_idx, s_txt in enumerate(slide_texts, 1):
+                    for stale_tok in stale_tokens:
+                        self.assertNotIn(
+                            stale_tok,
+                            s_txt,
+                            f"{pptx_p.name} slide{st_idx}.xml contains stale token {stale_tok!r}",
+                        )
 
                 notes_texts: list[str] = []
-                for nxml in note_xmls:
-                    nroot = ET.fromstring(zf.read(nxml))
-                    body_txt = ""
-                    for sp in nroot.findall(".//p:sp", ns):
-                        ph = sp.find(".//p:nvSpPr/p:nvPr/p:ph", ns)
-                        if ph is not None and ph.attrib.get("type") == "body":
-                            body_txt = "\n".join(
-                                "".join((t.text or "") for t in p_el.findall(".//a:t", ns)).strip()
-                                for p_el in sp.findall(".//p:txBody/a:p", ns)
-                            ).strip()
-                            break
-                    self.assertTrue(body_txt, f"{pptx_p.name} {nxml} has empty speaker notes")
+                for n_idx, nxml in enumerate(note_xmls, 1):
+                    body_txt = sync360._extract_pptx_note_text(zf.read(nxml)).strip()
+                    self.assertGreaterEqual(
+                        len(body_txt),
+                        400,
+                        f"{pptx_p.name} {nxml} speaker note < 400 chars ({len(body_txt)})",
+                    )
+                    paras = [p.strip() for p in body_txt.split("\n\n") if p.strip()]
+                    self.assertGreaterEqual(
+                        len(paras),
+                        3,
+                        f"{pptx_p.name} {nxml} has < 3 distinct paragraphs ({len(paras)})",
+                    )
+                    seen_paras: set[str] = set()
+                    for pa in paras:
+                        pkey = re.sub(r"\W+", " ", pa.lower()).strip()
+                        self.assertNotIn(
+                            pkey,
+                            seen_paras,
+                            f"{pptx_p.name} {nxml} contains duplicate paragraph: {pa[:100]!r}",
+                        )
+                        seen_paras.add(pkey)
+
                     self.assertFalse(
                         robotic_hdr_re.search(body_txt),
                         f"{pptx_p.name} {nxml} has robotic '[Slide X of Y]' prefix: {body_txt[:120]!r}",
                     )
                     self.assertFalse(
                         robotic_struct_re.search(body_txt),
-                        f"{pptx_p.name} {nxml} contains robotic structural reference: {body_txt[:140]!r}",
+                        f"{pptx_p.name} {nxml} contains robotic structural/mangled reference ({robotic_struct_re.findall(body_txt)}): {body_txt[:160]!r}",
                     )
+                    self.assertFalse(
+                        filler_re.search(body_txt),
+                        f"{pptx_p.name} {nxml} contains banned filler word ({filler_re.findall(body_txt)})",
+                    )
+                    for stale_tok in stale_tokens:
+                        self.assertNotIn(
+                            stale_tok,
+                            body_txt,
+                            f"{pptx_p.name} note {n_idx} contains stale token {stale_tok!r}",
+                        )
                     notes_texts.append(body_txt)
+
+                # Verify strict idempotency of build_humanized_deck_notes on stored notes
+                rerun_notes = sync360.build_humanized_deck_notes(pptx_p.name, notes_texts)
+                self.assertEqual(
+                    rerun_notes,
+                    notes_texts,
+                    f"build_humanized_deck_notes is non-idempotent on {pptx_p.name}",
+                )
 
                 total_contractions = sum(len(contraction_re.findall(t)) for t in notes_texts)
                 self.assertGreaterEqual(
@@ -621,13 +671,13 @@ try {
                 )
                 self.assertRegex(
                     notes_texts[0],
-                    re.compile(r"\b(?:hi|hello)\b", re.I),
-                    f"{pptx_p.name} Slide 1 note missing warm human greeting",
+                    re.compile(r"^\s*(?:hi|hello)\b", re.I),
+                    f"{pptx_p.name} Slide 1 note missing anchored opening greeting",
                 )
                 self.assertRegex(
                     notes_texts[-1],
-                    re.compile(r"\b(?:thanks for|thank you)\b", re.I),
-                    f"{pptx_p.name} final slide note missing thank-you closing",
+                    re.compile(r"(?:thanks for watching|thank you[^.\n]*)\.?\s*$", re.I),
+                    f"{pptx_p.name} final slide note missing anchored thank-you closing",
                 )
 
                 # Verify 1:1 lead-script parity with Digital Twin Slide Presentation manifests on WS1..WS5 Lean decks
@@ -644,42 +694,85 @@ try {
                                 str(ch.get("script") or "").strip(),
                                 flags=re.I,
                             ).strip()
-                            norm_lead = re.sub(r"\s+", " ", expected_lead)
-                            norm_note = re.sub(r"\s+", " ", notes_texts[ch_idx])
-                            self.assertIn(
-                                norm_lead,
-                                norm_note,
-                                f"{pptx_p.name} slide {ch_idx+1} speaker note out of sync with {ws_slug} Digital Twin script",
+                            first_para = notes_texts[ch_idx].split("\n\n", 1)[0].strip()
+                            self.assertEqual(
+                                re.sub(r"\s+", " ", first_para),
+                                re.sub(r"\s+", " ", expected_lead),
+                                f"{pptx_p.name} slide {ch_idx+1} lead paragraph out of sync with {ws_slug} Digital Twin script",
                             )
 
                 if pptx_p.name == "ws3-12slide-visual-deck.pptx":
-                    for req_tok in (
-                        "21 CFR Part 11",
-                        "europe-west4",
+                    for tok in ("2 Live Console Proofs", "21 CFR Part 11"):
+                        self.assertIn(tok, slide_texts[0], f"WS3 slide1.xml missing {tok!r}")
+                    for tok in ("HIPAA & 21 CFR Part 11", "europe-west4 / europe-west3"):
+                        self.assertIn(tok, slide_texts[1], f"WS3 slide2.xml missing {tok!r}")
+                    for tok in (
                         "--key=finvault-silo-cmek",
                         "cymbal-multi-tenant-kr",
                         "60s KMS liveness heartbeat",
-                        "unlink_valkey_l1(tid)",
-                        "CmekLockedError",
+                        "unlink_valkey_l1(tid) # <5s",
+                        "CmekLockedError()",
                         '"error": "CMEK_LOCKED"',
                     ):
-                        self.assertIn(req_tok, all_slide_text, f"WS3 Lean deck missing aligned blog token {req_tok!r}")
-                    for stale_tok in ("--key=finvault-cmek-hsm", "--keyring=cymbal-mt-kr", '"error": "CRYPTO_SHREDDED"', "CryptoShredded"):
-                        self.assertNotIn(stale_tok, all_slide_text, f"WS3 Lean deck still contains stale token {stale_tok!r}")
+                        self.assertIn(tok, slide_texts[4], f"WS3 slide5.xml missing {tok!r}")
+                    self.assertIn("HIPAA and 21 CFR Part 11", notes_texts[1])
+                    self.assertIn(
+                        "'Cloud KMS Error: ... is not enabled, current state is: DISABLED'",
+                        notes_texts[5],
+                        "WS3 slide 6 speaker note mutated verbatim quoted Cloud KMS error string",
+                    )
 
-        # Verify WS3 blog has zero duplicate ws3-12slide-visual-deck.pptx links under What's next
-        ws3_md = (ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md").read_text(encoding="utf-8")
-        whats_next = ws3_md.split("## What's next", 1)[-1]
-        self.assertEqual(
-            whats_next.count("ws3-12slide-visual-deck.pptx"),
-            1,
-            "Duplicate ws3-12slide-visual-deck.pptx link under What's next in ws3-pattern-b-sovereign-silos.md",
-        )
+        # Verify zero duplicate .pptx links under What's next across ALL blogs/*.md
+        checked_blogs = 0
+        for md_p in sorted((ROOT_DIR / "blogs").glob("*.md")):
+            md_txt = md_p.read_text(encoding="utf-8")
+            if "## What's next" in md_txt:
+                checked_blogs += 1
+                whats_next = md_txt.split("## What's next", 1)[-1]
+                pptx_refs = re.findall(r"slides/[a-zA-Z0-9._-]+\.pptx", whats_next)
+                dups = {ref: pptx_refs.count(ref) for ref in set(pptx_refs) if pptx_refs.count(ref) > 1}
+                self.assertFalse(
+                    dups,
+                    f"Duplicate .pptx links under What's next in {md_p.name}: {dups}",
+                )
+        self.assertGreaterEqual(checked_blogs, 5)
 
-        # Verify create_blog_docx_gdocs.py shares generated Google Docs with google.com reader access
-        gdocs_src = (ROOT_DIR / "scripts/create_blog_docx_gdocs.py").read_text(encoding="utf-8")
-        self.assertIn('"share"', gdocs_src)
-        self.assertIn('"google.com"', gdocs_src)
+        # AST-verify fail-closed `gdrive mutate share --type domain --email google.com --role reader` with check=True
+        required_share_flags = {"mutate", "share", "--type", "domain", "--email", "google.com", "--role", "reader"}
+        for rel_pub in (
+            "scripts/create_blog_docx_gdocs.py",
+            "scripts/build_gcp_branded_blog_docs.py",
+            "scripts/create_blog1_engine.py",
+        ):
+            pub_tree = ast.parse((ROOT_DIR / rel_pub).read_text(encoding="utf-8"), filename=rel_pub)
+            matched_strict_share = False
+            for node in ast.walk(pub_tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "run"
+                    and node.args
+                    and isinstance(node.args[0], (ast.List, ast.Tuple))
+                ):
+                    str_elts = {
+                        elt.value
+                        for elt in node.args[0].elts
+                        if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+                    }
+                    if required_share_flags.issubset(str_elts):
+                        has_check_true = any(
+                            kw.arg == "check" and isinstance(kw.value, ast.Constant) and kw.value.value is True
+                            for kw in node.keywords
+                        )
+                        self.assertTrue(
+                            has_check_true,
+                            f"{rel_pub} invokes gdrive mutate share without check=True",
+                        )
+                        matched_strict_share = True
+            self.assertTrue(
+                matched_strict_share,
+                f"{rel_pub} missing AST-verified subprocess.run gdrive mutate share google.com reader call",
+            )
 
 
 if __name__ == "__main__":

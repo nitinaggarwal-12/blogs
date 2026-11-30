@@ -1090,7 +1090,7 @@ function buildSlide17_Hop4CryptoShredding() {
       num: 'GUARD 4',
       title: '<60s (41.2s) CMEK Kill-Switch',
       desc: 'Pattern B/C key revocation aborts execution deterministically with HTTP 423 and 0 residual tokens.',
-      code: 'HTTP/1.1 423 Locked\n{\n  "error": "CRYPTO_SHREDDED",\n  "halt_sla_sec": 41.2\n}',
+      code: 'HTTP/1.1 423 Locked\n{\n  "error": "CMEK_LOCKED",\n  "halt_sla_sec": 41.2\n}',
       color: G_RED_DEEP
     }
   ];
@@ -1484,7 +1484,7 @@ function buildSlide27_Snowflake() {
     beforeVulnerability: 'finvault_user executes WHERE tenant_id = retailstream on cymbal_warehouse.wire_settlement_ledger; Snowflake AI Data Cloud returns empty result (0 rows, 0.00 B).',
     beforeThreat: 'Cross-tenant WHERE clauses succeed silently if row policies are absent; native Snowflake Cortex RLS ensures zero cross-tenant rows ever return.',
     afterHeader: 'AFTER: Scoped FinVault Query (FV-TX-901 $312.5M & FV-TX-902 $214.5M • CMEK)',
-    afterEnforcement: 'Scoped query WHERE tenant_id = finvault returns FV-TX-901 ($312.5M) and FV-TX-902 ($214.5M) tagged with gcp-kms://finvault-cmek-hsm.',
+    afterEnforcement: 'Scoped query WHERE tenant_id = finvault returns FV-TX-901 ($312.5M) and FV-TX-902 ($214.5M) tagged with gcp-kms://finvault-silo-cmek.',
     afterVerification: 'Confirms Snowflake AI Data Cloud row policy enforcement blocks retailstream reads (0.00 B) while serving authorized $527.0M FinVault analytics.'
   });
 }
