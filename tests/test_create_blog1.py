@@ -2931,6 +2931,32 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         }
         self.assertEqual(cbh.scan_cross_artifact_first_principles({}, bad_md, good_starter), [])
 
+        # Verify Orthogonal Judge Panel A uses dynamic First Diagram Slide (`Slide 4`) when an opening domain visual sits on `Slide 3`
+        vis_outline = [
+            {"id": "vis-1", "type": "visual", "relPath": "visuals/hero.svg", "title": "Hero Biology", "enabled": True},
+            {"id": "sec-1", "type": "section", "title": "Architecture Bridge", "enabled": True},
+            {"id": "diag-arch", "type": "diagram", "kind": "architecture", "title": "Reference Architecture", "enabled": True},
+            {"id": "sec-2", "type": "section", "title": "Runtime Sequence", "enabled": True},
+            {"id": "diag-seq", "type": "diagram", "kind": "sequence", "title": "Sequence", "enabled": True},
+        ]
+        vis_plan = cb1.compute_dynamic_slide_plan(vis_outline, include_starter_code=False)
+        self.assertEqual(vis_plan["visualSlides"], [3])
+        self.assertEqual(vis_plan["diagramSlides"], [4, 5])
+        captured: list[dict] = []
+
+        def _cap_judge(**kw):
+            captured.append(kw)
+            return ({"verdict": "APPROVED", "score": 98, "summary": "ok", "artifacts": {}, "strengths": [], "findings": []}, {})
+
+        raw_bp = _sample_blueprint()
+        from unittest import mock
+        bp = cb1.normalize_blueprint(raw_bp, "DMTA test", "Biopharma", "Cloud AI Architects", slide_plan=vis_plan)
+        with mock.patch.object(cb1, "call_gemini_json", side_effect=_cap_judge):
+            cb1.run_orthogonal_llm_judge(bp=bp, md_text="## 1. Architecture Bridge\n\n![Figure 1: Arch](diagrams/dmta-vis-test-architecture.svg)\n", generator_model="gemini-2.5-pro", slide_plan=vis_plan)
+        panel_a_sys = next(c["system_prompt"] for c in captured if "Orthogonal Judge Panel A" in c["system_prompt"])
+        self.assertIn("First Diagram Slide `Slide 4`", panel_a_sys)
+        self.assertIn("[4, 5]", panel_a_sys)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
