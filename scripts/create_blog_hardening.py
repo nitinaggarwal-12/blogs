@@ -1697,6 +1697,76 @@ def scan_cross_artifact_first_principles(
                 "detail": "Wedging central biaryl bond (j, k) alone is silently stripped by RDKit MolToCXSmiles; set BondStereo.STEREOATROPCW/CCW on the axis bond and wedge an ortho ring bond + AssignCIPLabels.",
             })
 
+    # 14. Cloud Spanner CREATE VECTOR INDEX grammar requires STORING (...) BEFORE PARTITION BY ... (ddl_parser.jjt:734-735)
+    if schema_sql and re.search(
+        r"CREATE\s+VECTOR\s+INDEX\s+[^;]*?\bPARTITION\s+BY\b[^;]*?\bSTORING\s*\(",
+        schema_sql,
+        re.IGNORECASE | re.DOTALL,
+    ):
+        findings.append({
+            "id": "SPANNER-VEC-CLAUSE-02",
+            "severity": "P1",
+            "detail": "Cloud Spanner DDL grammar requires STORING (...) before PARTITION BY ... on CREATE VECTOR INDEX; placing PARTITION BY before STORING causes a DDL syntax error.",
+        })
+
+    # 15. RDKit rdMMPA.FragmentMol outputs lexicographically ordered 'fragA.fragB'; blind chains.split('.', 1) inverts core vs R-group
+    if py_app and "rdMMPA.FragmentMol" in py_app and re.search(r"r_group\s*,\s*core\s*=\s*chains\.split", py_app):
+        findings.append({
+            "id": "RDKIT-MMPA-CORE-01",
+            "severity": "P1",
+            "detail": "rdMMPA.FragmentMol orders 'fragA.fragB' lexicographically, so blind 'r_group, core = chains.split(\".\", 1)' treats tiny substituents like 'F[*:1]' as core_smiles; classify core vs R-group by heavy-atom count.",
+        })
+
+    # 16. Cloud Batch DWS FLEX_START requires bounded maxRunDuration & finite batch entrypoint (never bare infinite vLLM daemon flags)
+    batch_tx_raw = str((starter_files or {}).get("batch_txgemma_a100.json") or "")
+    if batch_tx_raw:
+        try:
+            btx = json.loads(batch_tx_raw)
+            btx_blob = json.dumps(btx)
+            tg0 = ((btx.get("taskGroups") or [{}])[0]).get("taskSpec") or {}
+            cmds_tx = (((tg0.get("runnables") or [{}])[0]).get("container") or {}).get("commands") or []
+            has_flex = '"FLEX_START"' in btx_blob
+            has_max_dur = bool(str(tg0.get("maxRunDuration") or "").strip())
+            only_daemon_flags = bool(cmds_tx) and all(str(c).startswith("--") for c in cmds_tx)
+            if (has_flex and not has_max_dur) or only_daemon_flags:
+                findings.append({
+                    "id": "BATCH-DWS-01",
+                    "severity": "P1",
+                    "detail": "Cloud Batch DWS FLEX_START requires taskSpec.maxRunDuration and a finite offline batch script entrypoint (bare '--model=...' vLLM server flags hang forever without consuming GCS shards).",
+                })
+        except Exception:
+            pass
+
+    # 17. Cloud Batch docking specs must not pass invented CLI flags (--top-rbfe / --retain-waters / --assign-c7-atropisomer) directly as bare gnina args
+    batch_dk_raw = str((starter_files or {}).get("batch_docking_l4.json") or "")
+    if batch_dk_raw:
+        try:
+            bdk = json.loads(batch_dk_raw)
+            tg_d = ((bdk.get("taskGroups") or [{}])[0]).get("taskSpec") or {}
+            cmds_d = (((tg_d.get("runnables") or [{}])[0]).get("container") or {}).get("commands") or []
+            has_fake_gnina_flags = any(
+                str(c).startswith(("--top-rbfe", "--retain-waters", "--assign-c7-atropisomer")) for c in cmds_d
+            )
+            has_wrapper_script = any(str(c).endswith((".py", ".sh")) or str(c) in ("python", "python3", "bash") for c in cmds_d)
+            if has_fake_gnina_flags and not has_wrapper_script:
+                findings.append({
+                    "id": "BATCH-GNINA-01",
+                    "severity": "P1",
+                    "detail": "gnina has no --top-rbfe, --retain-waters, or --assign-c7-atropisomer CLI flags; invoke an explicit Python/shell Stage-4 worker orchestrating gnina -> OpenFE RBFE -> RDKit CIP assignment.",
+                })
+        except Exception:
+            pass
+
+    # 18. verify.sh parity with Day-1 WORM retention & KMS DATA_WRITE audit claims in prose
+    ver_sh = str((starter_files or {}).get("verify.sh") or "")
+    if ver_sh and "verify.sh" in md_low and "worm" in md_low and "data_write" in md_low:
+        if "retentionPolicy" not in ver_sh or "DATA_WRITE" not in ver_sh:
+            findings.append({
+                "id": "SH-VERIFY-PARITY-01",
+                "severity": "P1",
+                "detail": "Prose claims verify.sh validates 7-year GCS WORM retention and KMS DATA_WRITE audit logs, but verify.sh omits retentionPolicy or DATA_WRITE checks.",
+            })
+
     return findings
 
 

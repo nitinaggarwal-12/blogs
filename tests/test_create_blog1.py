@@ -2845,7 +2845,7 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
             "schema.sql": (
                 "CREATE TABLE MolecularScaffold (program_id STRING(64), scaffold_id STRING(64), atropisomer_id STRING(8), "
                 "embedding ARRAY<FLOAT32>(vector_length=>768)) PRIMARY KEY (program_id, scaffold_id);\n"
-                "CREATE VECTOR INDEX ScaffoldEmbeddingIdx ON MolecularScaffold(embedding) PARTITION BY program_id STORING (atropisomer_id) "
+                "CREATE VECTOR INDEX ScaffoldEmbeddingIdx ON MolecularScaffold(embedding) STORING (atropisomer_id) PARTITION BY program_id "
                 "WHERE embedding IS NOT NULL OPTIONS (distance_type='COSINE', tree_depth=2);\n"
             ),
             "app.py": (
@@ -2875,6 +2875,61 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         self.assertNotIn("\\frac", xml_s)
         self.assertNotIn("\\left", xml_s)
         self.assertIsNone(__import__("re").search(r"\\[A-Za-z]+", xml_s), f"Raw TeX control word leaked into DOCX: {xml_s}")
+
+    def test_33_ddl_clause_order_mmpa_batch_and_verify_parity_ratchet(self) -> None:
+        """Verifies rules 14-18 (SPANNER-VEC-CLAUSE-02, RDKIT-MMPA-CORE-01, BATCH-DWS-01, BATCH-GNINA-01, SH-VERIFY-PARITY-01)."""
+        from scripts import create_blog_hardening as cbh
+
+        bad_md = (
+            "Day-1 Verification (`verify.sh` + `main.tf`): Enforces 7-year GCS WORM retention and KMS `DATA_WRITE` audit logs.\n"
+        )
+        bad_starter = {
+            "schema.sql": (
+                "CREATE TABLE MolecularScaffold (program_id STRING(64), scaffold_id STRING(64), atropisomer_id STRING(8), "
+                "embedding ARRAY<FLOAT32>(vector_length=>768)) PRIMARY KEY (program_id, scaffold_id);\n"
+                "CREATE VECTOR INDEX ScaffoldEmbeddingIdx ON MolecularScaffold(embedding) PARTITION BY program_id STORING (atropisomer_id) "
+                "WHERE embedding IS NOT NULL OPTIONS (distance_type='COSINE');\n"
+            ),
+            "app.py": (
+                "for _f, chains in rdMMPA.FragmentMol(mol, maxCuts=1, resultsAsMols=False):\n"
+                "    r_group, core = chains.split('.', 1)\n"
+            ),
+            "batch_txgemma_a100.json": json.dumps({
+                "taskGroups": [{"taskSpec": {"runnables": [{"container": {"commands": ["--model=google/txgemma-27b-predict"]}}]}}],
+                "allocationPolicy": {"instances": [{"policy": {"provisioningModel": "FLEX_START"}}]},
+            }),
+            "batch_docking_l4.json": json.dumps({
+                "taskGroups": [{"taskSpec": {"runnables": [{"container": {"commands": ["--retain-waters=HOH339", "--top-rbfe=50"]}}]}}],
+            }),
+            "verify.sh": "#!/usr/bin/env bash\ngcloud run services describe rdkit-mcp-server\n",
+        }
+        hits = {f["id"] for f in cbh.scan_cross_artifact_first_principles({}, bad_md, bad_starter)}
+        self.assertEqual(
+            hits,
+            {"SPANNER-VEC-CLAUSE-02", "RDKIT-MMPA-CORE-01", "BATCH-DWS-01", "BATCH-GNINA-01", "SH-VERIFY-PARITY-01"},
+        )
+
+        good_starter = {
+            "schema.sql": (
+                "CREATE TABLE MolecularScaffold (program_id STRING(64), scaffold_id STRING(64), atropisomer_id STRING(8), "
+                "embedding ARRAY<FLOAT32>(vector_length=>768)) PRIMARY KEY (program_id, scaffold_id);\n"
+                "CREATE VECTOR INDEX ScaffoldEmbeddingIdx ON MolecularScaffold(embedding) STORING (atropisomer_id) PARTITION BY program_id "
+                "WHERE embedding IS NOT NULL OPTIONS (distance_type='COSINE');\n"
+            ),
+            "app.py": (
+                "for _f, chains in rdMMPA.FragmentMol(mol, maxCuts=1, resultsAsMols=False):\n"
+                "    left, right = chains.split('.', 1)\n"
+            ),
+            "batch_txgemma_a100.json": json.dumps({
+                "taskGroups": [{"taskSpec": {"maxRunDuration": "3600s", "runnables": [{"container": {"commands": ["python3", "/app/run_txgemma_conformal_ucb_batch.py"]}}]}}],
+                "allocationPolicy": {"instances": [{"policy": {"provisioningModel": "FLEX_START"}}]},
+            }),
+            "batch_docking_l4.json": json.dumps({
+                "taskGroups": [{"taskSpec": {"maxRunDuration": "7200s", "runnables": [{"container": {"commands": ["python3", "/app/run_stage4_water_dock_rbfe.py", "--retain-waters=339,357,395"]}}]}}],
+            }),
+            "verify.sh": "#!/usr/bin/env bash\ngcloud storage buckets describe gs://x --format='json(retentionPolicy)'\ngrep DATA_WRITE\n",
+        }
+        self.assertEqual(cbh.scan_cross_artifact_first_principles({}, bad_md, good_starter), [])
 
 
 if __name__ == "__main__":
