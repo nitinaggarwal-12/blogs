@@ -240,9 +240,9 @@ cd ge-blogs/examples/blog-02-pattern-a-pooled
 ## What's next
 
 - **Approved Architecture Presentations & Editable Diagrams (WS2 = Slides 3–5):**
- - **[Open WS2 8-Slide Lean Visual Deck in Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)** • [Download WS2 8-Slide Lean Deck (`.pptx`)](../slides/ws2-12slide-visual-deck.pptx)
+ - **[Open WS2 8-Slide Lean Visual Deck in Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)** • [Download WS2 8-Slide Lean Visual Deck (`.pptx`)](../slides/ws2-12slide-visual-deck.pptx)
  - **[Open WS2 10-Slide Executive Narrative Deck in Google Slides ↗](https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit)** • [Download WS2 Executive Deck (`.pptx`)](../slides/ws2-executive-architecture-10slide-deck.pptx)
- - [Open Approved 12-Slide Architecture Deck in Google Slides (WS2 = Slides 3–5) ↗](https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p3) • [Download WS2 Lean Visual Deck (`.pptx`)](../slides/ws2-12slide-visual-deck.pptx)
+ - [Open Approved 12-Slide Series Master Deck in Google Slides (WS2 = Slides 3–5) ↗](https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p3)
  - [Figure 1 Pattern A Pool (`.drawio`)](../diagrams/ws2-pattern-a-pooled.drawio) • [Figure 2 Mode A CoW Pre-Fork (`.drawio`)](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) • [Figure 3 Mode B Session WarmPool (`.drawio`)](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio)
 - **Workstream 2 Codebase, Red-Team Suite & Codelab:**
  - **Runtime & RLS SQL:** [`pattern_a_pooled_service.py`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py) • [`pooled_gateway_and_rls.sql`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql)

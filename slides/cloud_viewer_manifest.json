@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T22:55:16Z",
+  "updatedAt": "2026-11-30T23:16:30Z",
   "accountEmail": "248990048888-compute@developer.gserviceaccount.com",
   "oauthClientId": "",
   "slides": {
@@ -7,8 +7,8 @@
       "key": "WS1",
       "title": "WS1 \u2014 Reference Architecture, Taxonomy & 5-Hop Baseline",
       "pptxPath": "slides/ws1-12slide-visual-deck.pptx",
-      "sha256": "10f7202d7923b176832cf4ec80fe2c8851e5dafcb3be2301ebcf9386b5e6a26c",
-      "sizeBytes": 2162970,
+      "sha256": "88bae709eb81b70cb122705a6a06d4306fb62cf88447ec36fcc1faea0beb8047",
+      "sizeBytes": 2163094,
       "slideCount": 10,
       "googleSlidesId": "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA",
@@ -16,14 +16,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/embed?start=false&loop=false&delayms=5000&resourcekey=0-77zXQOQhM63BNHXHkhxpjA",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/export/pdf?resourcekey=0-77zXQOQhM63BNHXHkhxpjA",
       "webViewLink": "https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?usp=drivesdk&resourcekey=0-77zXQOQhM63BNHXHkhxpjA",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS2": {
       "key": "WS2",
       "title": "WS2 \u2014 Pattern A: High-Density Pooled Architecture",
       "pptxPath": "slides/ws2-12slide-visual-deck.pptx",
-      "sha256": "0e0fde35e3a294038e6bb57bfc954fa4269a9fdf924d7d295730845c4891e0c1",
-      "sizeBytes": 640046,
+      "sha256": "ca373c8a1e71f08506b67600ce2e275bd21b9410745378e2b918b6c819b6120e",
+      "sizeBytes": 640114,
       "slideCount": 8,
       "googleSlidesId": "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit",
@@ -31,14 +31,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS3": {
       "key": "WS3",
       "title": "WS3 \u2014 Pattern B: Zero-Trust Sovereign Silos",
       "pptxPath": "slides/ws3-12slide-visual-deck.pptx",
-      "sha256": "2f38117fb1ea0a804e3740ec5b50f4366be72aae88b3b9bac30b5917ad52b5a1",
-      "sizeBytes": 613161,
+      "sha256": "e51ce575625499867e91d863844cb7ef1f55c148986305e508125542772310f7",
+      "sizeBytes": 613156,
       "slideCount": 7,
       "googleSlidesId": "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit",
@@ -46,14 +46,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS4": {
       "key": "WS4",
       "title": "WS4 \u2014 Pattern C: Dynamic Hybrid Hub-and-Spoke & Tier Upgrade",
       "pptxPath": "slides/ws4-12slide-visual-deck.pptx",
-      "sha256": "612df1b83c47b88f2020f9bb116e3ba93e5ff317c152715764e562034bc122b8",
-      "sizeBytes": 1075628,
+      "sha256": "1ccd01f8a25ea329e9b7515f497b277e37505ccc170c7db68f00e89bbbf37101",
+      "sizeBytes": 1075636,
       "slideCount": 9,
       "googleSlidesId": "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
@@ -61,14 +61,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/embed?start=false&loop=false&delayms=5000&resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/export/pdf?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
       "webViewLink": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?usp=drivesdk&resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS5": {
       "key": "WS5",
       "title": "WS5 \u2014 Executive Decision Guide & Multi-Tenant Agentic Triad",
       "pptxPath": "slides/ws5-12slide-visual-deck.pptx",
-      "sha256": "8ab8f6ea3eeb2779f92a2f93c1d2f60db6100ac671a270e8422206ebaa90bba2",
-      "sizeBytes": 1267910,
+      "sha256": "541e6cd1bd29ef2378327e512443cd474e54c6c244a9b15814cee947525056b9",
+      "sizeBytes": 1268165,
       "slideCount": 9,
       "googleSlidesId": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit",
@@ -76,14 +76,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "ALL": {
       "key": "ALL",
       "title": "ALL Workstreams 1\u20135 Master Deck (25 Slides \u2022 12 Approved Diagrams)",
       "pptxPath": "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx",
-      "sha256": "0d6e5d1bcc17e18229718b4848dc6244fa592bb8e3ae99ed90a428f61fcb368d",
-      "sizeBytes": 1431001,
+      "sha256": "897b9ab2d3f99e9055176707aafe94fe998c5e08a8512f6b2ecf0c49b25a3b4e",
+      "sizeBytes": 1430944,
       "slideCount": 25,
       "googleSlidesId": "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit",
@@ -91,14 +91,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "BP-78": {
       "key": "BP-78",
       "title": "BP-78 \u2014 WS1 Reference Architecture, Taxonomy & 5-Hop Baseline (15-Slide Editable Deck)",
       "pptxPath": "slides/ws1-reference-architecture-editable-slides.pptx",
-      "sha256": "7a5cd6f0adc3c3a48db97e3c135e4e9c3fb4f5a79e42e3fd67f73586afec475e",
-      "sizeBytes": 2738758,
+      "sha256": "1563cdd8657b1d8809b218b13f74e63dd9cf6b40d83e2fcfaba44bd8b96355dc",
+      "sizeBytes": 2738774,
       "slideCount": 15,
       "googleSlidesId": "1vfMRea19B2f5W54GLWw038YhJRwjnQaWTZYgdwOPjlw",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1vfMRea19B2f5W54GLWw038YhJRwjnQaWTZYgdwOPjlw/edit?resourcekey=0-EfBs2SS9bacbgKH-9Nj3AQ",
@@ -106,14 +106,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1vfMRea19B2f5W54GLWw038YhJRwjnQaWTZYgdwOPjlw/embed?start=false&loop=false&delayms=5000&resourcekey=0-EfBs2SS9bacbgKH-9Nj3AQ",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1vfMRea19B2f5W54GLWw038YhJRwjnQaWTZYgdwOPjlw/export/pdf?resourcekey=0-EfBs2SS9bacbgKH-9Nj3AQ",
       "webViewLink": "https://docs.google.com/presentation/d/1vfMRea19B2f5W54GLWw038YhJRwjnQaWTZYgdwOPjlw/edit?usp=drivesdk&resourcekey=0-EfBs2SS9bacbgKH-9Nj3AQ",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-MT-01": {
       "key": "DOC-MT-01",
       "title": "DOC-MT-01 \u2014 Building Multi-Tenant Agents: Core Challenges, Cryptographic Identity & Token Propagation (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-01-editable-slides.pptx",
-      "sha256": "8958d17c9c96ba64f634c1118d605f1cbbb2f202f79ea5e178ff68e91e2f0b94",
-      "sizeBytes": 185993,
+      "sha256": "4311e912fadbabfda0e10bdd4b5cb737809e2180f882355a5df8e703e76d3d42",
+      "sizeBytes": 185953,
       "slideCount": 6,
       "googleSlidesId": "1T2vGGXJe_HD-eq25Hrua2nvndkzIKDyL7DUwUDdtvaU",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1T2vGGXJe_HD-eq25Hrua2nvndkzIKDyL7DUwUDdtvaU/edit",
@@ -121,14 +121,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1T2vGGXJe_HD-eq25Hrua2nvndkzIKDyL7DUwUDdtvaU/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1T2vGGXJe_HD-eq25Hrua2nvndkzIKDyL7DUwUDdtvaU/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1T2vGGXJe_HD-eq25Hrua2nvndkzIKDyL7DUwUDdtvaU/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-MT-02": {
       "key": "DOC-MT-02",
       "title": "DOC-MT-02 \u2014 Agent Deployment Models: Navigating the Agentic Trilemma Across Pool, Bridge & Silo (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-02-editable-slides.pptx",
-      "sha256": "4619132ac8d1425a32e1d684d7711ea39344cfeb6a777b8062775840643d6360",
-      "sizeBytes": 170983,
+      "sha256": "f03a4bba2bd2cd16172b5730b9038aed2fbb06a7e7abc143cef472c7e11ebe04",
+      "sizeBytes": 170944,
       "slideCount": 6,
       "googleSlidesId": "1CTQ2EtyaX6JMOok1ra5jW3GEFXPzWZ4L4paIfKpmKOs",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1CTQ2EtyaX6JMOok1ra5jW3GEFXPzWZ4L4paIfKpmKOs/edit?resourcekey=0-FJsQvNizq6si65LQ0laiEQ",
@@ -136,14 +136,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1CTQ2EtyaX6JMOok1ra5jW3GEFXPzWZ4L4paIfKpmKOs/embed?start=false&loop=false&delayms=5000&resourcekey=0-FJsQvNizq6si65LQ0laiEQ",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1CTQ2EtyaX6JMOok1ra5jW3GEFXPzWZ4L4paIfKpmKOs/export/pdf?resourcekey=0-FJsQvNizq6si65LQ0laiEQ",
       "webViewLink": "https://docs.google.com/presentation/d/1CTQ2EtyaX6JMOok1ra5jW3GEFXPzWZ4L4paIfKpmKOs/edit?usp=drivesdk&resourcekey=0-FJsQvNizq6si65LQ0laiEQ",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-MT-03": {
       "key": "DOC-MT-03",
       "title": "DOC-MT-03 \u2014 Building the High-Density Pool Tier: An End-to-End Implementation Blueprint (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-03-editable-slides.pptx",
-      "sha256": "5291980810bb6190cc2a6fc6afb93aea1a2aa99f8da3caec8e6b32761773f99b",
-      "sizeBytes": 171525,
+      "sha256": "3f76792113de3b17d7447b7c097d4b50183580e04840cf3103c41db658eb04f7",
+      "sizeBytes": 171487,
       "slideCount": 6,
       "googleSlidesId": "15uqspZ_Sck5yaR5W4sDFPHQ_7GKsf6UQy94oCcKEb3M",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/15uqspZ_Sck5yaR5W4sDFPHQ_7GKsf6UQy94oCcKEb3M/edit?resourcekey=0-yTeXFx_k4J8mDo4Uw1UOBQ",
@@ -151,14 +151,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/15uqspZ_Sck5yaR5W4sDFPHQ_7GKsf6UQy94oCcKEb3M/embed?start=false&loop=false&delayms=5000&resourcekey=0-yTeXFx_k4J8mDo4Uw1UOBQ",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/15uqspZ_Sck5yaR5W4sDFPHQ_7GKsf6UQy94oCcKEb3M/export/pdf?resourcekey=0-yTeXFx_k4J8mDo4Uw1UOBQ",
       "webViewLink": "https://docs.google.com/presentation/d/15uqspZ_Sck5yaR5W4sDFPHQ_7GKsf6UQy94oCcKEb3M/edit?usp=drivesdk&resourcekey=0-yTeXFx_k4J8mDo4Uw1UOBQ",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-MT-04": {
       "key": "DOC-MT-04",
       "title": "DOC-MT-04 \u2014 Building the Hybrid Bridge Tier: Private Service Connect (PSC) Spokes & Live Tier Graduation (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-04-editable-slides.pptx",
-      "sha256": "ad79f63ff229e2a4b6ed5d6a60c3157c37457ef55d3a9924a3228fc2ef61494d",
-      "sizeBytes": 164164,
+      "sha256": "a1d2be8478f9237abf7c019f218e764fe483af31daa233878333859f447aada7",
+      "sizeBytes": 164121,
       "slideCount": 6,
       "googleSlidesId": "1BBJYWllV606yVoGXfO8OyDCxTMt_oQpYUyszaibWeTY",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1BBJYWllV606yVoGXfO8OyDCxTMt_oQpYUyszaibWeTY/edit",
@@ -166,14 +166,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1BBJYWllV606yVoGXfO8OyDCxTMt_oQpYUyszaibWeTY/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1BBJYWllV606yVoGXfO8OyDCxTMt_oQpYUyszaibWeTY/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1BBJYWllV606yVoGXfO8OyDCxTMt_oQpYUyszaibWeTY/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-MT-05": {
       "key": "DOC-MT-05",
       "title": "DOC-MT-05 \u2014 Building the Sovereign Silo Tier: VPC Service Controls, Customer CMEK & Crypto-Shredding (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-05-editable-slides.pptx",
-      "sha256": "b84583435be000bd1ce7237524f0a1406113e8a547ad2e75fd66de150596cbc6",
-      "sizeBytes": 178131,
+      "sha256": "608d3b50fcb2f69ed4f0c0728c47f4557e864497bf8e352575fbedeb14f6e9af",
+      "sizeBytes": 178090,
       "slideCount": 6,
       "googleSlidesId": "1sFabWmeLM2EntoGkwaaidqytF05tX5HPGILhEYcn9sM",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1sFabWmeLM2EntoGkwaaidqytF05tX5HPGILhEYcn9sM/edit",
@@ -181,14 +181,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1sFabWmeLM2EntoGkwaaidqytF05tX5HPGILhEYcn9sM/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1sFabWmeLM2EntoGkwaaidqytF05tX5HPGILhEYcn9sM/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1sFabWmeLM2EntoGkwaaidqytF05tX5HPGILhEYcn9sM/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-MT-06": {
       "key": "DOC-MT-06",
       "title": "DOC-MT-06 \u2014 Production Verification: 10-Point Red-Team Breach Simulation & Cloud Console Runbook (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-06-editable-slides.pptx",
-      "sha256": "7ddf5d6fef210c17b5e88ad111ba6132835fcec88482896ae7f0c8526875ec71",
-      "sizeBytes": 174868,
+      "sha256": "a6e06f3bae76f20b669fed643b6dc75f9557e93a0c8ae7006f09d2634f38bc57",
+      "sizeBytes": 174822,
       "slideCount": 6,
       "googleSlidesId": "1Zr7Hj_tFGvfL1x_WNTvwmZ6mpZlcNyIIFhIZy6k41ys",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1Zr7Hj_tFGvfL1x_WNTvwmZ6mpZlcNyIIFhIZy6k41ys/edit",
@@ -196,14 +196,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1Zr7Hj_tFGvfL1x_WNTvwmZ6mpZlcNyIIFhIZy6k41ys/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1Zr7Hj_tFGvfL1x_WNTvwmZ6mpZlcNyIIFhIZy6k41ys/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1Zr7Hj_tFGvfL1x_WNTvwmZ6mpZlcNyIIFhIZy6k41ys/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-REF-07": {
       "key": "DOC-REF-07",
       "title": "Ref Arch 1: Enterprise Multimodal GraphRAG with Spanner Graph & Vertex AI",
       "pptxPath": "slides/doc-ref-07-editable-slides.pptx",
-      "sha256": "8833fd02e764c04de01aebd0adbae0ed486b0900028c9afb48099d892dc889b5",
-      "sizeBytes": 194862,
+      "sha256": "5dbddcee0ca346127e8aad31143260a49f12ba146d8214e4d62fbac3c84f45a4",
+      "sizeBytes": 194841,
       "slideCount": 6,
       "googleSlidesId": "1gHV5hVNCB8phgq_JYQiNfoOGYOt7VFW5MuZOzKd4jLU",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1gHV5hVNCB8phgq_JYQiNfoOGYOt7VFW5MuZOzKd4jLU/edit",
@@ -211,14 +211,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1gHV5hVNCB8phgq_JYQiNfoOGYOt7VFW5MuZOzKd4jLU/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1gHV5hVNCB8phgq_JYQiNfoOGYOt7VFW5MuZOzKd4jLU/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1gHV5hVNCB8phgq_JYQiNfoOGYOt7VFW5MuZOzKd4jLU/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-REF-08": {
       "key": "DOC-REF-08",
       "title": "Ref Arch 2: Zero-Trust Enterprise Agent Mesh with Model Armor & VPC-SC",
       "pptxPath": "slides/doc-ref-08-editable-slides.pptx",
-      "sha256": "94ee669b57d566ce9f63654a7dff9a917a210415f402f2cbbd928faeddadc7d0",
-      "sizeBytes": 170193,
+      "sha256": "de0d35140c0355f6b6e305091cd6aed041ab8e6d73ae23222fd1c6650dc74eeb",
+      "sizeBytes": 170152,
       "slideCount": 6,
       "googleSlidesId": "1fHwVkECJFr1HQvkYHYuMOraerpxO-0C6guF8PFHLlTw",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1fHwVkECJFr1HQvkYHYuMOraerpxO-0C6guF8PFHLlTw/edit?resourcekey=0-UeV9EiKe8CZohiaI_3GE4A",
@@ -226,14 +226,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1fHwVkECJFr1HQvkYHYuMOraerpxO-0C6guF8PFHLlTw/embed?start=false&loop=false&delayms=5000&resourcekey=0-UeV9EiKe8CZohiaI_3GE4A",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1fHwVkECJFr1HQvkYHYuMOraerpxO-0C6guF8PFHLlTw/export/pdf?resourcekey=0-UeV9EiKe8CZohiaI_3GE4A",
       "webViewLink": "https://docs.google.com/presentation/d/1fHwVkECJFr1HQvkYHYuMOraerpxO-0C6guF8PFHLlTw/edit?usp=drivesdk&resourcekey=0-UeV9EiKe8CZohiaI_3GE4A",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "DOC-REF-09": {
       "key": "DOC-REF-09",
       "title": "Ref Arch 3: Scalable MCP Tool Server & A2A Ecosystem on Cloud Run",
       "pptxPath": "slides/doc-ref-09-editable-slides.pptx",
-      "sha256": "456c9816b70e9d2bc2630c03eef0f595271bb6442a116b279b707881042a4fbd",
-      "sizeBytes": 177417,
+      "sha256": "65722b428f663605c960ef9b95d1936bb232343a259a606aa6caf434837b492b",
+      "sizeBytes": 177384,
       "slideCount": 6,
       "googleSlidesId": "10TpWnWIho8kXmN4866HXz34CI3lKxmh-NWSAd6QYiMM",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/10TpWnWIho8kXmN4866HXz34CI3lKxmh-NWSAd6QYiMM/edit",
@@ -241,14 +241,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/10TpWnWIho8kXmN4866HXz34CI3lKxmh-NWSAd6QYiMM/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/10TpWnWIho8kXmN4866HXz34CI3lKxmh-NWSAd6QYiMM/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/10TpWnWIho8kXmN4866HXz34CI3lKxmh-NWSAd6QYiMM/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "BP-78-A": {
       "key": "BP-78-A",
       "title": "BP-78-A \u2014 WS2 Pattern A: High-Density Pooled Architecture (12-Slide Editable Deck)",
       "pptxPath": "slides/ws2-pattern-a-pooled-editable-slides.pptx",
-      "sha256": "a8026c21186f02d5c20c4e2b2f5f131572d621c7667f675ab4e90edd6e24fe6e",
-      "sizeBytes": 754592,
+      "sha256": "b756789603c92763eb1154d66c685ee79ad74c7b39e0e4ac8fa59b4b4eb5c2c0",
+      "sizeBytes": 754600,
       "slideCount": 12,
       "googleSlidesId": "1HfjCi035HDOb74CO-P6J6GS7VKHT3zSfuwQx_KH15wc",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1HfjCi035HDOb74CO-P6J6GS7VKHT3zSfuwQx_KH15wc/edit",
@@ -256,14 +256,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1HfjCi035HDOb74CO-P6J6GS7VKHT3zSfuwQx_KH15wc/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1HfjCi035HDOb74CO-P6J6GS7VKHT3zSfuwQx_KH15wc/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1HfjCi035HDOb74CO-P6J6GS7VKHT3zSfuwQx_KH15wc/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "BP-78-B": {
       "key": "BP-78-B",
       "title": "BP-78-B \u2014 WS3 Pattern B: Zero-Trust Sovereign Silos (12-Slide Editable Deck)",
       "pptxPath": "slides/ws3-pattern-b-siloed-editable-slides.pptx",
-      "sha256": "8c536fbbcf0d8f672fcb5a61019e7b74036163c44f2a119fba5a6e52b1e0e130",
-      "sizeBytes": 756230,
+      "sha256": "3cc85e67e667a13eeb0b9d9ea1f14e884a5c2bcfc31e27694f1e119aa7e88e4a",
+      "sizeBytes": 756235,
       "slideCount": 12,
       "googleSlidesId": "1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/edit",
@@ -271,14 +271,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "BP-78-C": {
       "key": "BP-78-C",
       "title": "BP-78-C \u2014 WS4 Pattern C: Dynamic Hybrid Hub-and-Spoke (12-Slide Editable Deck)",
       "pptxPath": "slides/ws4-pattern-c-hybrid-editable-slides.pptx",
-      "sha256": "0248e1f5e45f1105203cb72833028f3811360417e81a8309312d3fea055bd6b9",
-      "sizeBytes": 754761,
+      "sha256": "ffc21ece525b47a59cf6519bcbfff308651ee16119d1a6f001a5f369058a5586",
+      "sizeBytes": 754775,
       "slideCount": 12,
       "googleSlidesId": "1nxRiawJOzhfjlBTmC21SSrrh9CzSUKEj843ZsOF5s1E",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1nxRiawJOzhfjlBTmC21SSrrh9CzSUKEj843ZsOF5s1E/edit",
@@ -286,14 +286,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1nxRiawJOzhfjlBTmC21SSrrh9CzSUKEj843ZsOF5s1E/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1nxRiawJOzhfjlBTmC21SSrrh9CzSUKEj843ZsOF5s1E/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1nxRiawJOzhfjlBTmC21SSrrh9CzSUKEj843ZsOF5s1E/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "BP-78-E": {
       "key": "BP-78-E",
       "title": "BP-78-E \u2014 WS5 Executive Decision Guide & Agentic Triad (12-Slide Editable Deck)",
       "pptxPath": "slides/ws5-wrap-up-editable-slides.pptx",
-      "sha256": "f961d781847dd9fcfe79f4f3794929b926625c6b81256e7def937723188ffa7b",
-      "sizeBytes": 715693,
+      "sha256": "a52bafedc55b8183909cd08d947bcabcb296fd60180dc372d935d3c2d41603f3",
+      "sizeBytes": 715656,
       "slideCount": 12,
       "googleSlidesId": "1Lcsf1gQRyt8eNgaeLGvq8kuALFrecx82S8dHpBFldwc",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1Lcsf1gQRyt8eNgaeLGvq8kuALFrecx82S8dHpBFldwc/edit?resourcekey=0-Ks65vydDtdNG4qOrlwh-0A",
@@ -301,14 +301,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1Lcsf1gQRyt8eNgaeLGvq8kuALFrecx82S8dHpBFldwc/embed?start=false&loop=false&delayms=5000&resourcekey=0-Ks65vydDtdNG4qOrlwh-0A",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1Lcsf1gQRyt8eNgaeLGvq8kuALFrecx82S8dHpBFldwc/export/pdf?resourcekey=0-Ks65vydDtdNG4qOrlwh-0A",
       "webViewLink": "https://docs.google.com/presentation/d/1Lcsf1gQRyt8eNgaeLGvq8kuALFrecx82S8dHpBFldwc/edit?usp=drivesdk&resourcekey=0-Ks65vydDtdNG4qOrlwh-0A",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS1_EXEC": {
       "key": "WS1_EXEC",
       "title": "WS1 Executive Architecture (10-Slide Lean Narrative Deck)",
       "pptxPath": "slides/ws1-executive-architecture-11slide-deck.pptx",
-      "sha256": "b1f894cb346b912811896f9d9a7a068b49f166debce5ed5e225bcb0401cdc08d",
-      "sizeBytes": 1530999,
+      "sha256": "d29bbe212928d54c2b85902fe9b76f5cb01578412647bea410ba88e2fa0f4800",
+      "sizeBytes": 1530194,
       "slideCount": 11,
       "googleSlidesId": "1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit",
@@ -316,14 +316,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "ATLAS": {
       "key": "ATLAS",
       "title": "10-SaaS Multi-Cloud Visual Verification Atlas (16-Slide Editable Deck)",
       "pptxPath": "slides/saas-10-visual-verification-atlas-16slide-deck.pptx",
-      "sha256": "59d64eb2a604e0755862edf6f0c2d789ae100cb18041bf5173fad9b42e4dbe32",
-      "sizeBytes": 5960110,
+      "sha256": "3656dec88b9c8972dc48e3bc1aa51a6a2c476d639cd0f68599441339983b3208",
+      "sizeBytes": 5959884,
       "slideCount": 17,
       "googleSlidesId": "1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/edit?resourcekey=0-bnGKTSSW6T6EoXChSqzgKw",
@@ -331,14 +331,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/embed?start=false&loop=false&delayms=5000&resourcekey=0-bnGKTSSW6T6EoXChSqzgKw",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/export/pdf?resourcekey=0-bnGKTSSW6T6EoXChSqzgKw",
       "webViewLink": "https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/edit?usp=drivesdk&resourcekey=0-bnGKTSSW6T6EoXChSqzgKw",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "BARE_MIN_12": {
       "key": "BARE_MIN_12",
       "title": "[12-Slide Bare-Minimum Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (WS1\u2013WS5)",
       "pptxPath": "slides/geap-bare-minimum-12slide-architecture-deck.pptx",
-      "sha256": "e49e7766007a8238db5bd7b6170abe08e33f7df9b55e912b34c476ca2ad5a09b",
-      "sizeBytes": 3221289,
+      "sha256": "13ad65ffc178e0ac3f1aad729e8a6f5a2be86a7b393eea077c7a0a84de8dc0fb",
+      "sizeBytes": 3220072,
       "slideCount": 12,
       "googleSlidesId": "1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit",
@@ -346,14 +346,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS2_EXEC": {
       "key": "WS2_EXEC",
       "title": "WS2 Executive Architecture (10-Slide Lean Narrative Deck)",
       "pptxPath": "slides/ws2-executive-architecture-10slide-deck.pptx",
-      "sha256": "6dd7169c7c13ee18ed510695985e2591b975c4bb41fb9eb1f71950aa1dcf2e84",
-      "sizeBytes": 658576,
+      "sha256": "695ff5414548d52622495e8004e16de57f53604c7484fc6570ef4329409217dc",
+      "sizeBytes": 658477,
       "slideCount": 10,
       "googleSlidesId": "1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit",
@@ -361,14 +361,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS3_EXEC": {
       "key": "WS3_EXEC",
       "title": "WS3 Executive Architecture (10-Slide Lean Narrative Deck)",
       "pptxPath": "slides/ws3-executive-architecture-10slide-deck.pptx",
-      "sha256": "64f08c400c85c116655733f150b701c060cf6f74ce32357868b4af7b21ae51fd",
-      "sizeBytes": 635525,
+      "sha256": "e80f5857e650628206883b18783cedddf7e906d97866e90df74491e6b15a21ad",
+      "sizeBytes": 635733,
       "slideCount": 10,
       "googleSlidesId": "1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit",
@@ -376,14 +376,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS4_EXEC": {
       "key": "WS4_EXEC",
       "title": "WS4 Executive Architecture (10-Slide Lean Narrative Deck)",
       "pptxPath": "slides/ws4-executive-architecture-10slide-deck.pptx",
-      "sha256": "b6d5dfba3c9e8277dfa975cf27267ad133b4cc8ba3c4bd747f714f8e0ca14b61",
-      "sizeBytes": 541415,
+      "sha256": "ee435b3789fcb3e5d03abf2b609c0da508bf1e862db7fea469e45a25ccfc4764",
+      "sizeBytes": 541658,
       "slideCount": 10,
       "googleSlidesId": "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit",
@@ -391,14 +391,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS5_EXEC": {
       "key": "WS5_EXEC",
       "title": "WS5 Executive Architecture (10-Slide Lean Narrative Deck)",
       "pptxPath": "slides/ws5-executive-architecture-10slide-deck.pptx",
-      "sha256": "92b102b908461fefeb2cfd13553cdce5f9bbade2604c11e2625db70184231bfe",
-      "sizeBytes": 739104,
+      "sha256": "b304773f3f9a56b6161f21d4281fe6bcac472691cd170aa8d59615a0d588bc3f",
+      "sizeBytes": 739203,
       "slideCount": 10,
       "googleSlidesId": "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit",
@@ -406,14 +406,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit?usp=drivesdk",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     },
     "WS1_SOLUTION": {
       "key": "WS1_SOLUTION",
       "title": "WS1 \u2014 Executive Solution Architecture Deck (16-Slide Editable Deck)",
       "pptxPath": "slides/ws1-executive-solution-deck.pptx",
-      "sha256": "cd18b04ec18a7cfa95b331a85390c598c6f0339acbf6cdac38f49e14c12e010f",
-      "sizeBytes": 2563543,
+      "sha256": "cacb5a4f11fd14cc0fc1769c8842c20fc0383e830811619cdd1d3b9947470085",
+      "sizeBytes": 2564224,
       "slideCount": 16,
       "googleSlidesId": "1zbmx5k6_i4yy2NuMO9d4g8r73_ZOOGuyI1J_DI2nLkA",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1zbmx5k6_i4yy2NuMO9d4g8r73_ZOOGuyI1J_DI2nLkA/edit?resourcekey=0-JPihj9f_2-lJQH3wMK_adg",
@@ -421,7 +421,7 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1zbmx5k6_i4yy2NuMO9d4g8r73_ZOOGuyI1J_DI2nLkA/embed?start=false&loop=false&delayms=5000&resourcekey=0-JPihj9f_2-lJQH3wMK_adg",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1zbmx5k6_i4yy2NuMO9d4g8r73_ZOOGuyI1J_DI2nLkA/export/pdf?resourcekey=0-JPihj9f_2-lJQH3wMK_adg",
       "webViewLink": "https://docs.google.com/presentation/d/1zbmx5k6_i4yy2NuMO9d4g8r73_ZOOGuyI1J_DI2nLkA/edit?usp=drivesdk&resourcekey=0-JPihj9f_2-lJQH3wMK_adg",
-      "syncedAt": "2026-11-30T22:53:56Z"
+      "syncedAt": "2026-11-30T23:16:30Z"
     }
   },
   "docs": {
@@ -436,7 +436,7 @@
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/preview",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/export?format=pdf",
       "webViewLink": "https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/edit",
-      "syncedAt": "2026-11-30T22:55:16Z",
+      "syncedAt": "2026-11-30T23:16:30Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/export?format=docx",
       "wordDocxPath": "docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx",
       "wordDocxSizeBytes": 7326059,
@@ -447,20 +447,20 @@
       "key": "WS2",
       "title": "WS2 \u2014 Pattern A: High-Density Pooled Architecture",
       "mdPath": "blogs/ws2-pattern-a-pooled-architecture.md",
-      "sha256": "c171bd05de748867d6c2114fe1332a3ae1f933a20956cec947b9d4574595cdd2",
-      "sizeBytes": 35465,
+      "sha256": "845433c0d319901f9b9dca2669b278ffafb6f2c41e9c657a2649350c9b761135",
+      "sizeBytes": 35387,
       "googleDocsId": "15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0",
       "googleDocsEditUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/preview?resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/export?format=pdf&resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "webViewLink": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA",
-      "syncedAt": "2026-11-30T22:55:16Z",
+      "syncedAt": "2026-11-30T23:16:30Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/export?format=docx&resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "wordDocxPath": "docs/word/ws2-pattern-a-pooled-architecture.docx",
-      "wordDocxSizeBytes": 5636678,
+      "wordDocxSizeBytes": 5636639,
       "resourceKey": "0-lLM1d36y60xMkgO678CtSA",
-      "bytes": 35465,
-      "mdSha256": "c171bd05de748867d6c2114fe1332a3ae1f933a20956cec947b9d4574595cdd2"
+      "bytes": 35387,
+      "mdSha256": "845433c0d319901f9b9dca2669b278ffafb6f2c41e9c657a2649350c9b761135"
     },
     "WS3": {
       "key": "WS3",
@@ -473,7 +473,7 @@
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/preview?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/export?format=pdf&resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
       "webViewLink": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
-      "syncedAt": "2026-11-30T22:55:16Z",
+      "syncedAt": "2026-11-30T23:16:30Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/export?format=docx&resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
       "wordDocxPath": "docs/word/ws3-pattern-b-sovereign-silos.docx",
       "wordDocxSizeBytes": 5627344,
@@ -492,7 +492,7 @@
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/preview?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/export?format=pdf&resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
       "webViewLink": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
-      "syncedAt": "2026-11-30T22:55:16Z",
+      "syncedAt": "2026-11-30T23:16:30Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/export?format=docx&resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
       "wordDocxPath": "docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx",
       "wordDocxSizeBytes": 5762383,
@@ -504,20 +504,20 @@
       "key": "WS5",
       "title": "WS5 \u2014 Executive Decision Guide & Multi-Tenant Agentic Triad",
       "mdPath": "blogs/ws5-decision-guide-and-agentic-triad.md",
-      "sha256": "56f85082762796c2f831aee44004ef4ec6e57e78b79a9846e7c2d2dffdc41860",
-      "sizeBytes": 28626,
+      "sha256": "bd2e2c2ad15f9e90c0d911a30d63e4505e92a251e2d6477401704224bce56f55",
+      "sizeBytes": 28548,
       "googleDocsId": "1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU",
       "googleDocsEditUrl": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/preview?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/export?format=pdf&resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
       "webViewLink": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
-      "syncedAt": "2026-11-30T22:55:16Z",
+      "syncedAt": "2026-11-30T23:16:30Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/export?format=docx&resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
       "wordDocxPath": "docs/word/ws5-decision-guide-and-agentic-triad.docx",
-      "wordDocxSizeBytes": 6621270,
+      "wordDocxSizeBytes": 6621250,
       "resourceKey": "0-XWkODR5elYC9-fuGO6aBaQ",
-      "bytes": 28626,
-      "mdSha256": "56f85082762796c2f831aee44004ef4ec6e57e78b79a9846e7c2d2dffdc41860"
+      "bytes": 28548,
+      "mdSha256": "bd2e2c2ad15f9e90c0d911a30d63e4505e92a251e2d6477401704224bce56f55"
     },
     "ALL": {
       "key": "ALL",
@@ -530,7 +530,7 @@
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/preview?resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/export?format=pdf&resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "webViewLink": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/edit?resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
-      "syncedAt": "2026-11-30T22:55:16Z",
+      "syncedAt": "2026-11-30T23:16:30Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/export?format=docx&resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "wordDocxPath": "docs/word/all-end-to-end-workstream-and-diagram-guide.docx",
       "wordDocxSizeBytes": 11627004,
@@ -549,7 +549,7 @@
       "googleDocsPdfUrl": "https://docs.google.com/document/d/1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY/export?format=pdf&resourcekey=0-klzhSI2SvWYPCvpPwwMSUw",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY/export?format=docx&resourcekey=0-klzhSI2SvWYPCvpPwwMSUw",
       "webViewLink": "https://docs.google.com/document/d/1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY/edit?resourcekey=0-klzhSI2SvWYPCvpPwwMSUw",
-      "syncedAt": "2026-11-30T22:55:16Z",
+      "syncedAt": "2026-11-30T23:16:30Z",
       "resourceKey": "0-klzhSI2SvWYPCvpPwwMSUw",
       "sha256": "d21907757689fedcee82772a1db09675841f81db5e52b68977298260037b33b1",
       "sizeBytes": 19899,

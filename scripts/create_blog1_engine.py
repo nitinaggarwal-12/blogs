@@ -7586,8 +7586,13 @@ def _gdrive_cli_upload_or_update(
                     info_obj = json.loads(upd.stdout.strip() or "{}")
                 except Exception:
                     info_obj = {}
+                target_fid = str(info_obj.get("id") or existing_id)
+                subprocess.run(
+                    [cli, "mutate", "share", target_fid, "--type", "domain", "--email", "google.com", "--role", "reader", "--notify=false"],
+                    check=True, capture_output=True, text=True, timeout=30,
+                )
                 return {
-                    "id": str(info_obj.get("id") or existing_id),
+                    "id": target_fid,
                     "resourceKey": str(info_obj.get("resourceKey") or ""),
                     "webViewLink": str(info_obj.get("webViewLink") or ""),
                 }
@@ -7595,7 +7600,14 @@ def _gdrive_cli_upload_or_update(
             [cli, "mutate", "upload", str(staged), "--mime-type", dst_mime, "--json"],
             check=True, capture_output=True, text=True, timeout=90,
         )
-        return json.loads(res.stdout.strip())
+        uploaded_obj = json.loads(res.stdout.strip())
+        uploaded_fid = str(uploaded_obj.get("id") or "").strip()
+        if uploaded_fid:
+            subprocess.run(
+                [cli, "mutate", "share", uploaded_fid, "--type", "domain", "--email", "google.com", "--role", "reader", "--notify=false"],
+                check=True, capture_output=True, text=True, timeout=30,
+            )
+        return uploaded_obj
 
 
 def _maybe_backfill_docx_diagrams_from_slides(
@@ -7817,9 +7829,8 @@ def sync_to_google_workspace(
                 existing_id=existing_doc_id,
                 **extra_kw,
             )
-            if auth_provider == "cloud_run_sa_shared_drive":
-                _drive_grant_workspace_permissions(token, str(slides_res.get("id") or ""), actor_email=actor_email)
-                _drive_grant_workspace_permissions(token, str(docs_res.get("id") or ""), actor_email=actor_email)
+            _drive_grant_workspace_permissions(token, str(slides_res.get("id") or ""), actor_email=actor_email)
+            _drive_grant_workspace_permissions(token, str(docs_res.get("id") or ""), actor_email=actor_email)
         else:
             auth_provider = "google_drive_cli"
             slides_res = _gdrive_cli_upload_or_update(
