@@ -14,6 +14,7 @@
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
+  "pacingMode": "humanized_breath_trimmed_0.42s",
   "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
   "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (9 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery — not a live screen capture)",
   "videoUrl": "/recordings/ws5/slide_deck_delivery_recording.mp4",
@@ -28,13 +29,13 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 4528541,
-  "durationSec": 90.26,
-  "videoSha256": "ca2fbaaf1927c6359b43c91620fbf3d14e93e98a51ae2bd326c774ee55132e62",
+  "fileSizeBytes": 4620214,
+  "durationSec": 85.98,
+  "videoSha256": "a2696fce625f011d33f6c52a6c90e74eb577cf1fc529d772022890ba2d1e3fe2",
   "containerChapterCount": 9,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-11-30T07:45:34.532Z",
+  "generatedAt": "2026-11-30T08:19:48.492Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -44,15 +45,15 @@
       "phaseBadge": "SLIDE 1/9",
       "displayUrl": "WS5 Architecture Deck · Slide 1 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_01.png",
-      "script": "Welcome to Blog five, our executive decision guide and multi-tenant Agentic Triad uniting A2A federation, MCP gateways, and FinOps governance.",
+      "script": "Hi everyone — let's bring the series together with our executive decision guide and the Multi-Tenant Agentic Triad.",
       "metrics": [
         "Two-Question Pattern Selector",
         "A2A + MCP + Zero-PII OTel Triad",
         "80/20 Unified Multi-Tenant Codebase"
       ],
       "startSec": 0,
-      "endSec": 10.027,
-      "durationSec": 10.027
+      "endSec": 9.042,
+      "durationSec": 9.042
     },
     {
       "chapterNum": 2,
@@ -62,15 +63,15 @@
       "phaseBadge": "SLIDE 2/9",
       "displayUrl": "WS5 Architecture Deck · Slide 2 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_02.png",
-      "script": "Two simple questions select the right pattern: check physical encryption mandates first, then match your commercial versus enterprise tenant mix.",
+      "script": "Here's a simple two-question rule: check physical encryption mandates first, then match your mix of commercial and enterprise tenants.",
       "metrics": [
         "Q1: Physical Project / CMEK Mandate?",
         "Q2: Mixed Commercial & Regulated Tiers?",
         "Deterministic A vs. C vs. B Choice"
       ],
-      "startSec": 10.027,
-      "endSec": 20.054,
-      "durationSec": 10.027
+      "startSec": 9.042,
+      "endSec": 18.792,
+      "durationSec": 9.75
     },
     {
       "chapterNum": 3,
@@ -80,15 +81,15 @@
       "phaseBadge": "SLIDE 3/9",
       "displayUrl": "WS5 Architecture Deck · Slide 3 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_03.png",
-      "script": "Commercial tenants run efficiently in Pattern A pools, enterprise accounts adopt Pattern C hybrid spokes, and regulated tenants deploy sovereign silos.",
+      "script": "That way, commercial tenants thrive in Pattern A pools, enterprise accounts scale on Pattern C spokes, and regulated workloads get silos.",
       "metrics": [
         "Commercial: Pattern A Pooled",
         "Enterprise: Pattern C Hybrid PSC",
         "Regulated: Pattern B Sovereign Silo"
       ],
-      "startSec": 20.054,
-      "endSec": 30.081,
-      "durationSec": 10.027
+      "startSec": 18.792,
+      "endSec": 28.542,
+      "durationSec": 9.75
     },
     {
       "chapterNum": 4,
@@ -98,14 +99,14 @@
       "phaseBadge": "SLIDE 4/9",
       "displayUrl": "WS5 Architecture Deck · Slide 4 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_04.png",
-      "script": "Workload Identity Federation normalizes OIDC, Google, and Entra ID logins into short-lived tokens carrying a verified tenant identity.",
+      "script": "At ingress, Workload Identity Federation normalizes OIDC, Google, and Entra ID logins so we're never managing static API keys.",
       "metrics": [
         "OIDC, Google & Microsoft Entra ID",
         "Short-Lived Verified tenant_id Tokens",
         "Zero Static Long-Lived API Keys"
       ],
-      "startSec": 30.081,
-      "endSec": 40.108,
+      "startSec": 28.542,
+      "endSec": 38.569,
       "durationSec": 10.027
     },
     {
@@ -116,14 +117,14 @@
       "phaseBadge": "SLIDE 5/9",
       "displayUrl": "WS5 Architecture Deck · Slide 5 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_05.png",
-      "script": "In the Agentic Triad, shared orchestrators delegate safely to private specialist agents over A2A while MCP enforces tool authorization and cost logging.",
+      "script": "Inside the Agentic Triad, shared orchestrators delegate safely to private specialist agents while MCP gateways govern tools and costs.",
       "metrics": [
         "Shared Orchestrator -> Private Specialist",
         "2LO/3LO MCP Tool Gateway",
         "Zero-PII BigQuery FinOps OTel Sink"
       ],
-      "startSec": 40.108,
-      "endSec": 50.135,
+      "startSec": 38.569,
+      "endSec": 48.596,
       "durationSec": 10.027
     },
     {
@@ -134,15 +135,15 @@
       "phaseBadge": "SLIDE 6/9",
       "displayUrl": "WS5 Architecture Deck · Slide 6 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_06.png",
-      "script": "Hop four combines eighty-nine percent context cache savings with deterministic safety blocks and rapid CMEK revocation to protect both budgets and data.",
+      "script": "At Hop four, we're pairing eighty-nine percent cache savings with deterministic safety guardrails and rapid encryption key revocation.",
       "metrics": [
         "89.1% Shared 32k Context Cache Savings",
         "Deterministic HTTP 422 Guardrail Block",
         "Sub-60s Verified CMEK Revocation"
       ],
-      "startSec": 50.135,
-      "endSec": 60.162,
-      "durationSec": 10.027
+      "startSec": 48.596,
+      "endSec": 57.763,
+      "durationSec": 9.167
     },
     {
       "chapterNum": 7,
@@ -152,15 +153,15 @@
       "phaseBadge": "SLIDE 7/9",
       "displayUrl": "WS5 Architecture Deck · Slide 7 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_07.png",
-      "script": "Live commercial BI captures contrast an unconstrained global liveboard against a domain-scoped saved answer enforcing strict multi-tenant data boundaries.",
+      "script": "In live commercial BI, you'll see an unconstrained global liveboard lock down into a tenant-scoped saved answer.",
       "metrics": [
         "BEFORE: Unconstrained Global Liveboard",
         "AFTER: Domain-Scoped Saved Answer",
         "Live ThoughtSpot Cloud Integration"
       ],
-      "startSec": 60.162,
-      "endSec": 70.189,
-      "durationSec": 10.027
+      "startSec": 57.763,
+      "endSec": 66.18,
+      "durationSec": 8.417
     },
     {
       "chapterNum": 8,
@@ -170,14 +171,14 @@
       "phaseBadge": "SLIDE 8/9",
       "displayUrl": "WS5 Architecture Deck · Slide 8 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_08.png",
-      "script": "Live Google Cloud Console captures show how our authenticated Cloud Run A2A and MCP federation hub eliminates fragile point-to-point connector sprawl.",
+      "script": "And our live Cloud Run captures show how authenticated agent-to-agent federation replaces fragile point-to-point connector sprawl.",
       "metrics": [
         "BEFORE: Unfederated Point-to-Point Sprawl",
         "AFTER: Authenticated Cloud Run A2A Triad",
         "Live Project: cymbal-ge-hub-2026"
       ],
-      "startSec": 70.189,
-      "endSec": 80.216,
+      "startSec": 66.18,
+      "endSec": 76.207,
       "durationSec": 10.027
     },
     {
@@ -188,15 +189,15 @@
       "phaseBadge": "SLIDE 9/9",
       "displayUrl": "WS5 Architecture Deck · Slide 9 of 9",
       "thumbnailUrl": "/slides/previews/ws5-12slide-visual-deck/slide_09.png",
-      "script": "Together, all five blogs deliver one unified, verified multi-tenant agentic AI blueprint ready for production deployment on Google Cloud.",
+      "script": "Together, these patterns give your team one verified multi-tenant AI blueprint that's ready for production. Thanks for watching.",
       "metrics": [
         "Complete 5-Blog Reference Blueprint",
         "Verified Live Terraform & ADK Stacks",
         "Production-Ready Multi-Tenant Governance"
       ],
-      "startSec": 80.216,
-      "endSec": 90.243,
-      "durationSec": 10.027
+      "startSec": 76.207,
+      "endSec": 85.957,
+      "durationSec": 9.75
     }
   ]
 }

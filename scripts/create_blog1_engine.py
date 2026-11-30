@@ -3758,46 +3758,187 @@ def estimate_mp3_duration_seconds(data: bytes) -> float:
     return round(max(1.5, len(data) / 4000.0), 2)
 
 
+TTS_PHONETIC_SUB_RULES: Tuple[Tuple[str, str], ...] = (
+    (r"\bKRAS[-–]G12D\b", "kay-rass G twelve D"),
+    (r"\bMRTX1133\b", "M R T X eleven thirty-three"),
+    (r"\bPDB\s+7RPZ\b", "P D B seven R P Z"),
+    (r"\b7RPZ\b", "seven R P Z"),
+    (r"\bP-gp\b", "P-glycoprotein"),
+    (r"\bTxGemma\b", "T X Gemma"),
+    (r"\bpIC50\b", "P I C fifty"),
+    (r"\bIC50\b", "I C fifty"),
+    (r"\bpKa1\b", "P K A one"),
+    (r"\bpKa\b", "P K A"),
+    (r"\brdMMPA\b", "R D M M P A"),
+    (r"\bgnina\b", "guh-neena"),
+    (r"\bSALI\b", "sally"),
+    (r"\bbRo5\b", "beyond rule of five"),
+    (r"\bcache\b", "cash"),
+    (r"\bCache\b", "Cash"),
+    (r"\bcaching\b", "cashing"),
+    (r"\bCaching\b", "Cashing"),
+    (r"\bA2A\b", "agent-to-agent"),
+    (r"\b2LO\b", "two-legged OAuth"),
+    (r"\b3LO\b", "three-legged OAuth"),
+    (r"\bmTLS\b", "mutual T L S"),
+    (r"\bgRPC\b", "G R P C"),
+    (r"\bVPC-SC\b", "V P C Service Controls"),
+    (r"\bCMEK\b", "C M E K"),
+    (r"\bGQL\b", "G Q L"),
+    (r"\bSQL\b", "sequel"),
+    (r"\bGen2\b", "Gen two"),
+    (r"\bp95\b", "P ninety-five"),
+    (r"\bp99\b", "P ninety-nine"),
+    (r"(?i)\bday[\s\-–]*1\b", "day one"),
+    (r"(?i)\bday[\s\-–]*2\b", "day two"),
+    (r"\bPub/Sub\b", "Pub Sub"),
+    (r"\brestricted\.googleapis\.com\b", "restricted dot google A P I s dot com"),
+    (r"\bgoogleapis\.com\b", "google A P I s dot com"),
+)
+
+_SPOKEN_CONTRACTIONS: Tuple[Tuple[str, str, str], ...] = (
+    (r"\bIt is\b", "It's", r"\bit is\b"),
+    (r"\bWe are\b", "We're", r"\bwe are\b"),
+    (r"\bThat is\b", "That's", r"\bthat is\b"),
+    (r"\bHere is\b", "Here's", r"\bhere is\b"),
+    (r"\bThere is\b", "There's", r"\bthere is\b"),
+    (r"\bLet us\b", "Let's", r"\blet us\b"),
+    (r"\bDoes not\b", "Doesn't", r"\bdoes not\b"),
+    (r"\bDo not\b", "Don't", r"\bdo not\b"),
+    (r"\bCannot\b", "Can't", r"\bcannot\b"),
+    (r"\bWill not\b", "Won't", r"\bwill not\b"),
+    (r"\bIs not\b", "Isn't", r"\bis not\b"),
+    (r"\bAre not\b", "Aren't", r"\bare not\b"),
+)
+
+
+def humanize_spoken_narration_text(
+    text: str,
+    *,
+    slide_number: int = 0,
+    total_slides: int = 0,
+) -> str:
+    """Normalizes slide narration into warm, conversational human speech with contractions, zero structural prefixes, and natural currency/operator phrasing."""
+    s = strip_emojis(re.sub(r"[`*_#\[\]]+", " ", str(text or "")))
+    s = s.replace("\\$", "$")
+    # Strip robotic structural labels ("Slide 1 of 10 —", "Welcome to Blog one,", etc.)
+    s = re.sub(
+        r"^\s*(?:(?:Slide|Section|Chapter|View|Part|Table)\s+\d+(?:\s*(?:of|/)\s*\d+)?\s*[:—–\-·.]*\s*)+",
+        "",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(
+        r"\bWelcome to (?:Blog|Workstream)\s+(?:one|two|three|four|five|\d+)\s*[,:—–\-]*\s*",
+        "Hi everyone — let's walk through ",
+        s,
+        flags=re.I,
+    )
+    # Replace cold standalone "Welcome." opener with warm conversational greeting
+    s = re.sub(r"^\s*Welcome\s*[.!]\s*", "Hi everyone — let's look at why this matters. ", s, flags=re.I)
+    # Strip filler words
+    s = re.sub(r"\b(?:um|uh|basically|essentially|literally)\b\s*,?\s*", "", s, flags=re.I)
+    # Convert comma-grouped '3,657 dollars' -> '$3,657' so TTS never splits 'at 3, 657 dollars'!
+    s = re.sub(r"(?<!\$)\b(\d{1,3}(?:,\d{3})+)\s+dollars\b", r"$\1", s, flags=re.I)
+    # Operators to natural English
+    s = s.replace("<=", " at or below ").replace(">=", " at or above ").replace("->", " to ").replace("→", " to ")
+    # Apply natural spoken contractions
+    for cap_pat, cap_rep, low_pat in _SPOKEN_CONTRACTIONS:
+        s = re.sub(cap_pat, cap_rep, s)
+        s = re.sub(low_pat, cap_rep.lower(), s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if slide_number == 1 and s and not re.match(r"^(?:hi|hello|welcome|let's|today)\b", s, flags=re.I):
+        s = "Hi everyone — let's dive right in. " + s
+    if total_slides > 1 and slide_number == total_slides and s and not re.search(r"\b(?:thank you|thanks for)\b", s, flags=re.I):
+        if not s.endswith((".", "!", "?")):
+            s += "."
+        s += " Thanks for watching."
+    return s[:1600]
+
+
+def humanize_slide_speaker_notes(slides: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Humanizes speakerNotes in-place across a slide deck (greeting on Slide 1, contractions, closing sign-off on final slide)."""
+    n_tot = len(slides or [])
+    for idx, sl in enumerate(slides or [], 1):
+        raw_n = str(sl.get("speakerNotes") or sl.get("title") or "").strip()
+        if raw_n:
+            sl["speakerNotes"] = humanize_spoken_narration_text(raw_n, slide_number=idx, total_slides=n_tot)
+    return slides
+
+
+def build_humanized_tts_ssml(
+    text: str,
+    *,
+    slide_number: int = 0,
+    total_slides: int = 0,
+) -> str:
+    """Compiles spoken text into Chirp3-HD SSML with <sub alias> phonetic homograph/acronym tags and natural 200ms sentence breath pauses."""
+    spoken = humanize_spoken_narration_text(text, slide_number=slide_number, total_slides=total_slides)
+    if not spoken:
+        return ""
+    escaped = html.escape(spoken, quote=False)
+    subs_stash: List[str] = []
+
+    def _mk_sub(alias_val: str):
+        def _rep(m: re.Match[str]) -> str:
+            idx = len(subs_stash)
+            subs_stash.append(f'<sub alias="{html.escape(alias_val, quote=True)}">{m.group(0)}</sub>')
+            return f"\uE020{idx}\uE021"
+        return _rep
+
+    work = escaped
+    for pat, alias_str in TTS_PHONETIC_SUB_RULES:
+        work = re.sub(pat, _mk_sub(alias_str), work)
+    # Add natural 200ms prosodic breath pauses between sentences
+    work = re.sub(r"([.!?])\s+(?=[A-Z\uE020])", r'\1 <break time="200ms"/> ', work)
+    work = re.sub(r"\uE020(\d+)\uE021", lambda m: subs_stash[int(m.group(1))], work)
+    return f"<speak>{work}</speak>"
+
+
 def synthesize_tts_mp3(text: str, voice_name: str = "en-US-Chirp3-HD-Charon") -> Tuple[Optional[bytes], Optional[str]]:
     token = _get_gcp_bearer_token()
     if not token:
         return None, "Cloud TTS requires GCP IAM bearer token (unavailable)."
     clean_voice = voice_name if voice_name in ALLOWED_VOICES else "en-US-Chirp3-HD-Charon"
-    spoken = strip_emojis(re.sub(r"[`*_#\[\]]+", " ", str(text or "")))
-    spoken = re.sub(r"\s+", " ", spoken).strip()[:1600]
+    spoken = humanize_spoken_narration_text(text)
     if not spoken:
         return None, "Empty narration text."
-    payload = json.dumps({
-        "input": {"text": spoken},
-        "voice": {"languageCode": "en-US", "name": clean_voice},
-        "audioConfig": {"audioEncoding": "MP3", "speakingRate": 1.0},
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        "https://texttospeech.googleapis.com/v1/text:synthesize",
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "x-goog-user-project": DEFAULT_GCP_PROJECT,
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=25.0) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        b64 = data.get("audioContent") or ""
-        if not b64:
-            return None, "Empty audioContent returned by Cloud TTS."
-        return base64.b64decode(b64), None
-    except urllib.error.HTTPError as exc:
-        body = ""
+    ssml_body = build_humanized_tts_ssml(text)
+    headers_tts = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "x-goog-user-project": DEFAULT_GCP_PROJECT,
+    }
+    for inp_obj in ({"ssml": ssml_body}, {"text": spoken}):
+        payload = json.dumps({
+            "input": inp_obj,
+            "voice": {"languageCode": "en-US", "name": clean_voice},
+            "audioConfig": {"audioEncoding": "MP3", "speakingRate": 1.0},
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            "https://texttospeech.googleapis.com/v1/text:synthesize",
+            data=payload,
+            headers=headers_tts,
+            method="POST",
+        )
         try:
-            body = exc.read().decode("utf-8", errors="replace")[:260]
-        except Exception:
-            pass
-        return None, f"Cloud TTS HTTP {exc.code}: {body}"
-    except Exception as exc:
-        return None, f"Cloud TTS error: {exc}"
+            with urllib.request.urlopen(req, timeout=25.0) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            b64 = data.get("audioContent") or ""
+            if b64:
+                return base64.b64decode(b64), None
+        except urllib.error.HTTPError as exc:
+            if "ssml" in inp_obj:
+                continue
+            body = ""
+            try:
+                body = exc.read().decode("utf-8", errors="replace")[:260]
+            except Exception:
+                pass
+            return None, f"Cloud TTS HTTP {exc.code}: {body}"
+        except Exception as exc:
+            return None, f"Cloud TTS error: {exc}"
+    return None, "Empty audioContent returned by Cloud TTS."
 
 
 def _fmt_vtt_ts(secs: float) -> str:
@@ -5342,6 +5483,7 @@ def compile_and_save_blog(
         }
 
     slide_n = art["slideCount"]
+    humanize_slide_speaker_notes(blueprint["slides"][:slide_n])
     audio_tracks: List[Dict[str, Any]] = []
     audio_errors: List[str] = []
     durations: List[float] = []

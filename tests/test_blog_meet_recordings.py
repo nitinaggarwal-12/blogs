@@ -327,6 +327,63 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
             f"Total recordings/ size ({total_bytes} B) exceeds {MAX_TOTAL_RECORDINGS_BYTES} B cap",
         )
 
+    def test_05_humanized_conversational_digital_twin_narration_and_breath_pacing(self) -> None:
+        """Fails closed if Digital Twin Slide Presentation scripts regress to zero-contraction teleprompter prose, 'Blog 1..5' openers, missing thank-you sign-offs, or un-trimmed 10.03s metronome silence."""
+        import re
+
+        contraction_re = re.compile(
+            r"\b(?:I'm|we're|we'll|we've|you'll|you're|let's|here's|that's|it's|don't|doesn't|can't|won't|isn't|aren't)\b",
+            re.I,
+        )
+        robotic_struct_re = re.compile(
+            r"\b(?:welcome\s+to\s+blog\s+(?:one|two|three|four|five|\d+)|slide\s+\d+|chapter\s+\d+|section\s+\d+|view\s+\d+|table\s+\d+)\b",
+            re.I,
+        )
+        filler_re = re.compile(r"\b(?:um|uh|basically|essentially|literally)\b", re.I)
+
+        rec_root = ROOT_DIR / "recordings"
+        if not rec_root.is_dir():
+            return
+        for slug_dir in sorted(p for p in rec_root.iterdir() if p.is_dir() and not p.name.startswith("_")):
+            sm_path = slug_dir / "slide_deck_delivery_manifest.json"
+            if not sm_path.is_file():
+                continue
+            sm = json.loads(sm_path.read_text(encoding="utf-8"))
+            chapters = sm.get("chapters") or []
+            self.assertGreaterEqual(len(chapters), 5)
+
+            contraction_hits = 0
+            durations = []
+            for idx, ch in enumerate(chapters, 1):
+                script = str(ch.get("script") or "").strip()
+                self.assertFalse(
+                    robotic_struct_re.search(script),
+                    f"{slug_dir.name} ch{idx} contains robotic structural label: {script!r}",
+                )
+                self.assertFalse(
+                    filler_re.search(script),
+                    f"{slug_dir.name} ch{idx} contains banned filler word: {script!r}",
+                )
+                if contraction_re.search(script):
+                    contraction_hits += 1
+                durations.append(float(ch.get("durationSec") or 10.0))
+
+            self.assertGreaterEqual(
+                contraction_hits,
+                4,
+                f"{slug_dir.name} has only {contraction_hits} contractions across {len(chapters)} chapters (teleprompter regression)",
+            )
+            first_s = str(chapters[0].get("script") or "")
+            last_s = str(chapters[-1].get("script") or "")
+            self.assertRegex(first_s, re.compile(r"\b(?:hi|hello)\b", re.I), f"{slug_dir.name} ch1 missing warm human greeting")
+            self.assertRegex(last_s, re.compile(r"\b(?:thank you|thanks for)\b", re.I), f"{slug_dir.name} closing chapter missing thank-you sign-off")
+            mean_dur = sum(durations) / len(durations)
+            self.assertLess(
+                mean_dur,
+                9.85,
+                f"{slug_dir.name} mean chapter duration {mean_dur:.2f}s >= 9.85s (raw 10.03s dead-air tail silence not breath-trimmed!)",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

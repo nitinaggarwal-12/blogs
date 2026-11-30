@@ -1,37 +1,37 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.027
-AI Digital Twin · Google Cloud: Welcome to Blog five, our executive decision guide and multi-tenant Agentic Triad uniting A2A federation, MCP gateways, and FinOps governance.
+00:00:00.000 --> 00:00:09.042
+AI Digital Twin · Google Cloud: Hi everyone — let's bring the series together with our executive decision guide and the Multi-Tenant Agentic Triad.
 
 2
-00:00:10.027 --> 00:00:20.054
-AI Digital Twin · Google Cloud: Two simple questions select the right pattern: check physical encryption mandates first, then match your commercial versus enterprise tenant mix.
+00:00:09.042 --> 00:00:18.792
+AI Digital Twin · Google Cloud: Here's a simple two-question rule: check physical encryption mandates first, then match your mix of commercial and enterprise tenants.
 
 3
-00:00:20.054 --> 00:00:30.081
-AI Digital Twin · Google Cloud: Commercial tenants run efficiently in Pattern A pools, enterprise accounts adopt Pattern C hybrid spokes, and regulated tenants deploy sovereign silos.
+00:00:18.792 --> 00:00:28.542
+AI Digital Twin · Google Cloud: That way, commercial tenants thrive in Pattern A pools, enterprise accounts scale on Pattern C spokes, and regulated workloads get silos.
 
 4
-00:00:30.081 --> 00:00:40.108
-AI Digital Twin · Google Cloud: Workload Identity Federation normalizes OIDC, Google, and Entra ID logins into short-lived tokens carrying a verified tenant identity.
+00:00:28.542 --> 00:00:38.569
+AI Digital Twin · Google Cloud: At ingress, Workload Identity Federation normalizes OIDC, Google, and Entra ID logins so we're never managing static API keys.
 
 5
-00:00:40.108 --> 00:00:50.135
-AI Digital Twin · Google Cloud: In the Agentic Triad, shared orchestrators delegate safely to private specialist agents over A2A while MCP enforces tool authorization and cost logging.
+00:00:38.569 --> 00:00:48.596
+AI Digital Twin · Google Cloud: Inside the Agentic Triad, shared orchestrators delegate safely to private specialist agents while MCP gateways govern tools and costs.
 
 6
-00:00:50.135 --> 00:01:00.162
-AI Digital Twin · Google Cloud: Hop four combines eighty-nine percent context cache savings with deterministic safety blocks and rapid CMEK revocation to protect both budgets and data.
+00:00:48.596 --> 00:00:57.763
+AI Digital Twin · Google Cloud: At Hop four, we're pairing eighty-nine percent cache savings with deterministic safety guardrails and rapid encryption key revocation.
 
 7
-00:01:00.162 --> 00:01:10.189
-AI Digital Twin · Google Cloud: Live commercial BI captures contrast an unconstrained global liveboard against a domain-scoped saved answer enforcing strict multi-tenant data boundaries.
+00:00:57.763 --> 00:01:06.180
+AI Digital Twin · Google Cloud: In live commercial BI, you'll see an unconstrained global liveboard lock down into a tenant-scoped saved answer.
 
 8
-00:01:10.189 --> 00:01:20.216
-AI Digital Twin · Google Cloud: Live Google Cloud Console captures show how our authenticated Cloud Run A2A and MCP federation hub eliminates fragile point-to-point connector sprawl.
+00:01:06.180 --> 00:01:16.207
+AI Digital Twin · Google Cloud: And our live Cloud Run captures show how authenticated agent-to-agent federation replaces fragile point-to-point connector sprawl.
 
 9
-00:01:20.216 --> 00:01:30.243
-AI Digital Twin · Google Cloud: Together, all five blogs deliver one unified, verified multi-tenant agentic AI blueprint ready for production deployment on Google Cloud.
+00:01:16.207 --> 00:01:25.957
+AI Digital Twin · Google Cloud: Together, these patterns give your team one verified multi-tenant AI blueprint that's ready for production. Thanks for watching.
