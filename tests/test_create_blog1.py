@@ -3010,6 +3010,7 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
             "```formula\n"
             r"\Delta G_{\text{bind}}^\circ = R T \ln K_D, \qquad LE = \frac{-\Delta G_{\text{bind}}^\circ}{N_{\text{heavy}}} \ge 0.30" + "\n"
             "Where: N_heavy = 44 and IC50 <= 2 * [E]_T.\n```\n\n"
+            "| Check | Condition |\n| --- | --- |\n| Morrison | IC50 <= 2 * [E]_T (even when n_H > 1.5) |\n\n"
             "```hcl\nresource \"google_kms_crypto_key\" \"k\" {}\n```\n"
         )
         import tempfile
@@ -3021,7 +3022,8 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         self.assertIn("`dmta-workbench-signer-sa`", cleaned_md)
         self.assertIn("`a1.assay_type = a2.assay_type`", cleaned_md)
         self.assertIn(r"\$930k–\$1.86M", cleaned_md)
-        self.assertIn(r"$\mathrm{[E]}_T$", cleaned_md)
+        self.assertIn(r"[E]\_(T)", cleaned_md)
+        self.assertIn(r"n\_(H)", cleaned_md)
         self.assertIn("```go", cleaned_md)
         self.assertGreaterEqual(cleaned_md.count("$$"), 2)
 

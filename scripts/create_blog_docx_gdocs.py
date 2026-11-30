@@ -1196,7 +1196,7 @@ def compile_publication_docx_bytes(
 # Certified Native Google Docs `bluedoc` + Executive Header Banner Publisher
 # ---------------------------------------------------------------------------
 def _escape_prose_dollars_and_underscores(line: str) -> str:
-    """Escapes currency `$` and bare prose `_` outside inline `code` and `[label](url)` links."""
+    """Escapes currency `$` and bare prose `_` outside inline `code` and `[label](url)` links while promoting scientific subscripts (`[E]_T`, `K_MT`, `n_H`) to `_(...)` for native Google Docs `SUBSCRIPT` polish."""
     protected: List[str] = []
 
     def _stash(m: re.Match[str]) -> str:
@@ -1204,6 +1204,12 @@ def _escape_prose_dollars_and_underscores(line: str) -> str:
         return f"\uE000{len(protected) - 1}\uE001"
 
     work = re.sub(r"`[^`\n]+`|!?\[[^\]]*\]\([^)]+\)", _stash, line)
+    # Promote scientific single/multi-letter subscripts without Unicode glyphs to \_(inner) / ^(inner)
+    # (pre-escaped \_ prevents Markdown _..._ italic pairing when >=2 subscripts appear on the same line/cell!)
+    work = re.sub(r"\[E\]_T\b", r"[E]\_(T)", work)
+    work = re.sub(r"\bK_MT\b", r"K\_(MT)", work)
+    work = re.sub(r"\bn_H\b", r"n\_(H)", work)
+    work = re.sub(r"\bKi_app\b", "Kᵢ^(app)", work)
     # Escape currency/bare $ signs so gdocs --strict-math never mistakes '$930k–$1.86M' for LaTeX!
     work = re.sub(r"(?<!\\)\$", r"\\$", work)
     # Escape bare snake_case underscores in plain prose so Markdown import never italicizes mid-identifier
@@ -1259,7 +1265,7 @@ def _polish_where_legend_for_gdocs(text: str) -> str:
         (r"\bpKa_1\b", r"$pK_{a,1}$"),
         (r"\bpKa1\b", r"$pK_{a,1}$"),
         (r"\bKi_app\b", r"$K_i^{\text{app}}$"),
-        (r"\[E\]_T", r"$\mathrm{[E]}_T$"),
+        (r"\[E\]_T\b", r"[E]\_(T)"),
         (r"\bb_12\s*=\s*b_21\b", r"$b_{12} = b_{21}$"),
         (r"\bCL_int\b", r"$CL_{\text{int}}$"),
         (r"\bdG\b", "ΔG"),
@@ -1607,13 +1613,13 @@ def sync_gdoc_via_bluedoc_cli(
                 check=False, capture_output=True, text=True, timeout=30,
             )
 
-        # Prepend 1-Row, 2-Column Google Cloud Architecture Center Executive Header Banner (155pt + 342pt = 497pt flush with 0.8in-margin body & tables!)
+        # Prepend 1-Row, 2-Column Google Cloud Architecture Center Executive Header Banner (145pt + 352pt = 497pt flush with 0.8in-margin body & tables!)
         insert_ops = [
             {
                 "op": "insert-table",
                 "rows": 1,
                 "cols": 2,
-                "table_col_widths": [155, 342],
+                "table_col_widths": [145, 352],
                 "table_font_family": "Roboto",
                 "table_font_size": 9,
                 "table_border_color": "#ffffff",
@@ -1633,7 +1639,7 @@ def sync_gdoc_via_bluedoc_cli(
                             {"text": "Companion Links: ", "bold": True, "italic": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#3c4043"},
                             {"text": "Live Studio", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": studio_url},
                             {"text": "  |  ", "bold": False, "italic": False, "underline": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#5f6368"},
-                            {"text": f"Google Slides ({slide_count} Slides)", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": eff_slides_url},
+                            {"text": f"{slide_count}-Slide Deck", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": eff_slides_url},
                             {"text": "  |  ", "bold": False, "italic": False, "underline": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#5f6368"},
                             {"text": "Word (.docx)", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": docx_url},
                             {"text": "  |  ", "bold": False, "italic": False, "underline": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#5f6368"},
