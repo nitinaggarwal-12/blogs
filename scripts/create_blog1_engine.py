@@ -2442,6 +2442,7 @@ def compile_pptx_bytes(
                 if s_num not in resolved_native and d_key in _fallback_diags and _fallback_diags[d_key].get("ooxmlSlideXml"):
                     resolved_native[s_num] = (_fallback_diags[d_key]["ooxmlSlideXml"], _fallback_diags[d_key]["viewerUrl"])
 
+        humanize_slide_speaker_notes(slides_data)
         for idx, sl in enumerate(slides_data, 1):
             shapes: List[str] = []
             sid = 2

@@ -205,9 +205,9 @@ cd ge-blogs/examples/blog-03-pattern-b-siloed
 ## What's next
 
 - **Approved Architecture Presentations & Editable Diagrams (WS3 = Slides 6–7):**
- - **[Open WS3 7-Slide Lean Visual Deck in Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)** • [Download WS3 7-Slide Lean Deck (`.pptx`)](../slides/ws3-12slide-visual-deck.pptx)
+ - **[Open WS3 7-Slide Lean Visual Deck in Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)** • [Download WS3 7-Slide Lean Visual Deck (`.pptx`)](../slides/ws3-12slide-visual-deck.pptx)
  - **[Open WS3 10-Slide Executive Narrative Deck in Google Slides ↗](https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit)** • [Download WS3 Executive Deck (`.pptx`)](../slides/ws3-executive-architecture-10slide-deck.pptx)
- - [Open Approved 12-Slide Architecture Deck in Google Slides (WS3 = Slides 6–7) ↗](https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p6) • [Download WS3 Lean Visual Deck (`.pptx`)](../slides/ws3-12slide-visual-deck.pptx)
+ - [Open Approved 12-Slide Series Master Deck in Google Slides (WS3 = Slides 6–7) ↗](https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p6)
  - [Figure 1 Pattern B Silo (`.drawio`)](../diagrams/ws3-pattern-b-silo.drawio) • [Figure 2 CMEK Revocation & Air-Gapped GKE (`.drawio`)](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.drawio)
 - **Workstream 3 Codebase, Sovereign Security Suite & Terraform:**
  - **Runtime & GKE Manifest:** [`pattern_b_siloed_service.py`](../workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py) • [`gke_gemma3_airgapped_manifest.yaml`](../workstream-3-pattern-b-siloed/3.3-solution-implementation/gke_gemma3_airgapped_manifest.yaml)
