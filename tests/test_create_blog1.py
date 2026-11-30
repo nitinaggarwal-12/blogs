@@ -2717,9 +2717,15 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
             docx_17 = cb1.compile_docx_bytes(bp_17, "test-17", "", "", [], td_p, slide_plan=plan_17, outline=norm_o)
             with zipfile.ZipFile(__import__("io").BytesIO(docx_17), "r") as zf:
                 doc_xml = zf.read("word/document.xml").decode("utf-8")
-                self.assertIn("ℝ", doc_xml)
-                self.assertIn("k_11 , k_12 ;", doc_xml)
-                self.assertIn("0,  y  ≤  L  |", doc_xml)
+                doc_plain = "".join(
+                    t.text or ""
+                    for t in ET.fromstring(doc_xml.encode("utf-8")).iter("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t")
+                )
+                self.assertIn("ℝ", doc_plain)
+                self.assertIn('w:val="subscript"', doc_xml)
+                self.assertIn("k11", doc_plain)
+                self.assertIn("k12", doc_plain)
+                self.assertIn("y  ≤  L", doc_plain)
 
     def test_30_first_principles_domain_and_hardware_ratchet(self) -> None:
         """Verifies negative-control detection & positive-control clearance for all 6 cross-artifact physics/code rules."""
@@ -2956,6 +2962,67 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         panel_a_sys = next(c["system_prompt"] for c in captured if "Orthogonal Judge Panel A" in c["system_prompt"])
         self.assertIn("First Diagram Slide `Slide 4`", panel_a_sys)
         self.assertIn("[4, 5]", panel_a_sys)
+
+    def test_34_publication_docx_styles_subscripts_and_gdocs_bluedoc_prep(self) -> None:
+        """Verifies publication-grade OOXML styles/headers/subscripts/paragraph-splits and bluedoc Markdown prep."""
+        raw_bp = _sample_blueprint()
+        raw_bp["summary"] = "First scientific paragraph ending cleanly in campaigns.\n\nTo translate those constraints into software, we map three planes."
+        raw_bp["sections"][0]["codeBlocks"] = [
+            {
+                "language": "formula",
+                "caption": "Binding Free Energy & SALI",
+                "code": (
+                    r"\Delta G_{\text{bind}}^\circ = R T \ln K_D, \qquad LE = \frac{-\Delta G_{\text{bind}}^\circ}{N_{\text{heavy}}} \ge 0.30"
+                    + "\nWhere: N_heavy = 44 and pKa_1 <= 8.8."
+                ),
+            },
+            {
+                "language": "python",
+                "caption": "RDKit Handler",
+                "code": "def score(mol):\n    return True  # verified\n",
+            },
+        ]
+        bp = cb1.normalize_blueprint(raw_bp, "DMTA Docx Polish", "Biopharma", "Principal Scientists & Cloud Architects")
+        docx_b = cb1.compile_docx_bytes(bp, "dmta-docx-polish", arch_url="https://viewer.diagrams.net/#Rabc", seq_url="https://viewer.diagrams.net/#Rdef")
+        with zipfile.ZipFile(io.BytesIO(docx_b), "r") as zf:
+            names = set(zf.namelist())
+            self.assertIn("word/styles.xml", names)
+            self.assertIn("word/header1.xml", names)
+            self.assertIn("word/footer1.xml", names)
+            styles_xml = zf.read("word/styles.xml").decode("utf-8")
+            doc_xml = zf.read("word/document.xml").decode("utf-8")
+            self.assertIn("outlineLvl", styles_xml)
+            self.assertIn('w:val="Heading1"', doc_xml)
+            self.assertIn('w:val="subscript"', doc_xml)
+            self.assertIn('w:val="superscript"', doc_xml)
+            self.assertNotIn("campaigns.To", doc_xml)
+            self.assertNotIn("\\frac", doc_xml)
+            # Zero unpadded top-level body paragraph shading smears
+            root_d = ET.fromstring(doc_xml.encode("utf-8"))
+            ns_w = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+            top_shd = [p for p in root_d.findall("./w:body/w:p", ns_w) if p.find("./w:pPr/w:shd", ns_w) is not None]
+            self.assertEqual(len(top_shd), 0)
+
+        # Verify bluedoc Markdown preparation de-noises metric backticks, escapes prose $, maps hcl->go, and emits $$ math
+        sample_md = (
+            "# Title\n\n> **Subtitle**\n\n*Category: Ref · 18 min read*\n\n"
+            "## Executive Summary\n\nLead `600 Da` across `10–14 days` saving `$930k`–`$1.86M` via `dmta-workbench-signer-sa` and `a1.assay_type = a2.assay_type`.\n\n"
+            "```formula\n"
+            r"\Delta G_{\text{bind}}^\circ = R T \ln K_D, \qquad LE = \frac{-\Delta G_{\text{bind}}^\circ}{N_{\text{heavy}}} \ge 0.30" + "\n"
+            "Where: N_heavy = 44.\n```\n\n"
+            "```hcl\nresource \"google_kms_crypto_key\" \"k\" {}\n```\n"
+        )
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            cleaned_md, _ = cb1._docx_gdocs.prepare_blog_markdown_for_gdocs(
+                raw_md=sample_md, bp=bp, blog_dir=Path(td), slug="dmta-docx-polish", stage_dir=Path(td)
+            )
+        self.assertIn("600 Da across 10–14 days", cleaned_md)
+        self.assertIn("`dmta-workbench-signer-sa`", cleaned_md)
+        self.assertIn("`a1.assay_type = a2.assay_type`", cleaned_md)
+        self.assertIn(r"\$930k–\$1.86M", cleaned_md)
+        self.assertIn("```go", cleaned_md)
+        self.assertGreaterEqual(cleaned_md.count("$$"), 2)
 
 
 if __name__ == "__main__":

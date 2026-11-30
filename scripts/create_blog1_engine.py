@@ -66,6 +66,7 @@ _pc_engine = _load_sibling_mod("create_blog1_promptcanvas_engine", "create_blog1
 _hardening = _load_sibling_mod("create_blog_hardening", "create_blog_hardening.py")
 _cats = _load_sibling_mod("create_blog_categories", "create_blog_categories.py")
 _iter = _load_sibling_mod("create_blog_iteration", "create_blog_iteration.py")
+_docx_gdocs = _load_sibling_mod("create_blog_docx_gdocs", "create_blog_docx_gdocs.py")
 
 # Re-export unified hardening, category planner & grounding verification primitives
 resolve_grounding_redirect_url = _hardening.resolve_grounding_redirect_url
@@ -3199,376 +3200,27 @@ def compile_docx_bytes(
     outline: Optional[List[Dict[str, Any]]] = None,
     diags_map: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> bytes:
-    buf = io.BytesIO()
-    proofs = proofs or []
-    blog_dir = blog_dir or (get_storage_root() / slug)
-    ex_u = extra_urls or {}
-    plan = slide_plan if isinstance(slide_plan, dict) else (bp.get("slidePlan") if isinstance(bp.get("slidePlan"), dict) else None)
-    eff_outline = outline if isinstance(outline, list) else (bp.get("outline") if isinstance(bp.get("outline"), list) else None)
-    inc_code = bool(plan.get("includeStarterCode", True)) if plan else bool(bp.get("includeStarterCode", True))
-
-    url_by_kind: Dict[str, str] = {}
-    if arch_url:
-        url_by_kind["architecture"] = arch_url
-    if seq_url:
-        url_by_kind["sequence"] = seq_url
-    for k, u in ex_u.items():
-        if u:
-            url_by_kind[k] = u
-    for k, dv in (diags_map or {}).items():
-        if isinstance(dv, dict) and dv.get("viewerUrl"):
-            url_by_kind[k] = dv["viewerUrl"]
-
-    # Auto-discover cached rasterized diagram PNGs in blog_dir/diagrams/ if not explicitly provided
-    diag_png_map: Dict[str, Tuple[bytes, int, int]] = dict(diagram_pngs or {})
-    for dk in VALID_DIAGRAM_KINDS:
-        if dk not in diag_png_map:
-            cand_png = blog_dir / "diagrams" / f"{slug}-{dk}.png"
-            if cand_png.is_file():
-                try:
-                    raw_p = cand_png.read_bytes()
-                    _, pw, ph, _ = parse_image_header(raw_p)
-                    diag_png_map[dk] = (raw_p, pw, ph)
-                except Exception:
-                    pass
-
-    ordered_figs: List[Tuple[str, str, str]] = []
-    if plan and isinstance(plan.get("enabledDiagrams"), list) and plan["enabledDiagrams"]:
-        for idx_f, ed in enumerate(plan["enabledDiagrams"], 1):
-            fk = str(ed.get("kind") or "")
-            fu = url_by_kind.get(fk, "")
-            ft = str(ed.get("title") or DIAGRAM_KIND_META.get(fk, {}).get("defaultTitle") or fk.title())
-            if fk:
-                ordered_figs.append((fk, f"Figure {idx_f} — {ft}", fu))
-    else:
-        if url_by_kind.get("architecture"):
-            ordered_figs.append(("architecture", "Figure 1 — Reference Platform Architecture & Plane Ownership (C4 L2)", url_by_kind["architecture"]))
-        if url_by_kind.get("concept"):
-            ordered_figs.append(("concept", f"Figure {len(ordered_figs)+1} — Conceptual Mental Model & Invariant Lock", url_by_kind["concept"]))
-        if url_by_kind.get("cloudarch"):
-            ordered_figs.append(("cloudarch", f"Figure {len(ordered_figs)+1} — Cloud Architecture Center Blueprint (Hub-and-Spoke)", url_by_kind["cloudarch"]))
-        if url_by_kind.get("security"):
-            ordered_figs.append(("security", f"Figure {len(ordered_figs)+1} — Trust Perimeter & Security Boundary (C4 L1)", url_by_kind["security"]))
-        if url_by_kind.get("sequence"):
-            ordered_figs.append(("sequence", f"Figure {len(ordered_figs)+1} — End-to-End Request Lifecycle Sequence (C4 L3)", url_by_kind["sequence"]))
-        if url_by_kind.get("wire"):
-            ordered_figs.append(("wire", f"Figure {len(ordered_figs)+1} — Wire Payload & Schema Transformation (C4 L4)", url_by_kind["wire"]))
-        if url_by_kind.get("async"):
-            ordered_figs.append(("async", f"Figure {len(ordered_figs)+1} — Async Lifecycle, Export & Recovery Loop", url_by_kind["async"]))
-
-    doc_rels: List[str] = []
-    media_files: Dict[str, bytes] = {}
-    has_png = False
-    has_jpg = False
-    cat_docx = get_category(bp.get("category"))
-    cat_short_docx = cat_docx["shortName"]
-
-    body: List[str] = [
-        _docx_p(f"GOOGLE CLOUD ARCHITECTURE BRIEF  |  {bp['domain'].upper()}", bold=True, size_hp=18, color="1A73E8", sp_after=40, rich=False),
-        _docx_p(bp["title"], bold=True, size_hp=40, color="0F172A", sp_before=20, sp_after=80, border_bottom="1A73E8", rich=False),
-        _docx_p(bp["subtitle"], size_hp=24, color="475569", sp_after=140, rich=False),
-        _docx_p(
-            f"Category: {cat_short_docx}  |  Audience: {bp['audience']}  |  {bp['estimatedReadMinutes']} min read",
-            size_hp=17, color="64748B", shade="F1F5F9", sp_after=160, rich=False,
-        ),
-        _docx_p("Executive Summary (BLUF)", bold=True, size_hp=26, color="1A73E8", sp_before=120, sp_after=60, rich=False),
-        _docx_p(bp["summary"] or bp["subtitle"], size_hp=21, shade="EFF6FF", sp_after=140),
-    ]
-
-    if bp.get("keyTakeaways"):
-        body.append(_docx_p("Key Takeaways", bold=True, size_hp=24, color="0F172A", sp_before=140, sp_after=60, rich=False))
-        for tk in bp["keyTakeaways"]:
-            body.append(_docx_p(f"• {tk}", size_hp=20, sp_before=20, sp_after=40))
-
-    vis_counter = 0
-
-    def _append_docx_visual_obj(vis_obj: Dict[str, Any]) -> None:
-        nonlocal has_png, has_jpg, vis_counter
-        if not isinstance(vis_obj, dict) or not vis_obj.get("relPath"):
-            return
-        vrel = str(vis_obj["relPath"]).lstrip("/")
-        vcap = str(vis_obj.get("caption") or "Domain Visual")
-        cand_files = []
-        if vrel.endswith(".svg"):
-            cand_files.append(blog_dir / (vrel[:-4] + ".png"))
-        cand_files.append(blog_dir / vrel)
-        chosen = next((p for p in cand_files if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg")), None)
-        if not chosen:
-            return
-        try:
-            raw_v = chosen.read_bytes()
-            ext_v, vw, vh, _ = parse_image_header(raw_v)
-            if ext_v == "png":
-                has_png = True
-            else:
-                has_jpg = True
-            vis_counter += 1
-            v_rid = f"rId{300 + vis_counter}"
-            mname = f"domain_visual_{vis_counter}.{ext_v}"
-            media_files[f"word/media/{mname}"] = raw_v
-            doc_rels.append(
-                f'<Relationship Id="{v_rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{mname}"/>'
-            )
-            body.append(_docx_p(vcap, bold=True, size_hp=18, color="174EA6", sp_before=90, sp_after=30, rich=False))
-            body.append(_docx_inline_image(v_rid, 300 + vis_counter, mname, int(vw), int(vh)))
-        except Exception:
-            pass
-
-    if isinstance(bp.get("heroVisual"), dict):
-        _append_docx_visual_obj(bp["heroVisual"])
-
-    fig_idx_lookup: Dict[str, Tuple[int, str, str]] = {
-        f_key: (fi, f_label, f_url) for fi, (f_key, f_label, f_url) in enumerate(ordered_figs, 1)
-    }
-
-    def _append_docx_figure(f_key: str) -> None:
-        nonlocal has_png
-        info = fig_idx_lookup.get(f_key)
-        if not info:
-            return
-        fi, f_label, f_url = info
-        if f_url:
-            rid = f"rId{fi}"
-            doc_rels.append(
-                f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="{xml_esc(f_url)}" TargetMode="External"/>'
-            )
-            body.append(_docx_link_p(f"{f_label}: ", "Open editable diagram in viewer.diagrams.net ->", rid, keep_next=(f_key in diag_png_map)))
-        else:
-            body.append(_docx_p(f_label, bold=True, size_hp=19, color="1A73E8", sp_before=80, sp_after=30, rich=False))
-        if f_key in diag_png_map:
-            png_bytes, pw, ph = diag_png_map[f_key]
-            img_rid = f"rId{200 + fi}"
-            mname = f"diagram_{fi}_{f_key}.png"
-            media_files[f"word/media/{mname}"] = png_bytes
-            has_png = True
-            doc_rels.append(
-                f'<Relationship Id="{img_rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{mname}"/>'
-            )
-            body.append(_docx_inline_image(img_rid, 200 + fi, mname, pw, ph))
-
-    def _append_docx_section(sec: Dict[str, Any]) -> None:
-        body.append(_docx_p(sec["heading"], bold=True, size_hp=28, color="0F172A", sp_before=220, sp_after=80, border_bottom="CBD5E1", rich=False))
-        for p in sec.get("paragraphs") or []:
-            body.append(_docx_p(p, size_hp=20, sp_after=90))
-        for b in sec.get("bullets") or []:
-            body.append(_docx_p(f"• {b}", size_hp=19, sp_before=15, sp_after=40))
-        for v_item in (sec.get("visuals") or []):
-            _append_docx_visual_obj(v_item)
-        for cb in (sec.get("codeBlocks") or []):
-            lang_l = str(cb.get("language") or "code").lower()
-            cap = cb.get("caption") or f"Code ({lang_l})"
-            if lang_l in ("formula", "math", "latex", "equation"):
-                body.append(_docx_p(f"SCIENTIFIC FORMULA & QUANTITATIVE LAW — {cap}", bold=True, size_hp=18, color="174EA6", shade="E8F0FE", sp_before=70, sp_after=15, rich=False))
-                for ln in str(cb.get("code") or "").splitlines():
-                    s_ln = ln.strip()
-                    if not s_ln:
-                        continue
-                    is_leg = bool(re.match(r"^(?:where|with|target|clinical|gate|here)\b", s_ln, flags=re.IGNORECASE))
-                    s_clean = re.sub(
-                        r"\\begin\{bmatrix\}(.*?)\\end\{bmatrix\}",
-                        lambda m: "[ " + " ;  ".join(" , ".join(c.strip() for c in r.split("&")) for r in m.group(1).split("\\\\")) + " ]",
-                        s_ln,
-                    )
-                    s_clean = re.sub(
-                        r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}",
-                        lambda m: "( " + " ;  ".join(" , ".join(c.strip() for c in r.split("&")) for r in m.group(1).split("\\\\")) + " )",
-                        s_clean,
-                    )
-                    s_clean = re.sub(
-                        r"\\begin\{cases\}(.*?)\\end\{cases\}",
-                        lambda m: "{ " + "  |  ".join("  ".join(c.strip() for c in r.split("&")) for r in m.group(1).split("\\\\")) + " }",
-                        s_clean,
-                    )
-                    s_clean = re.sub(r"\\mathbb\{R\}", "ℝ", s_clean)
-                    s_clean = re.sub(r"\\mathbb\{E\}", "𝔼", s_clean)
-                    s_clean = s_clean.replace("\\&", "&").replace("{,}", ",").replace("\\,", " ").replace("\\%", "%")
-                    for k_pat, v_uni in (
-                        (r"\\qquad(?![A-Za-z])", "    "), (r"\\quad(?![A-Za-z])", "  "),
-                        (r"\\left(?![A-Za-z])", ""), (r"\\right(?![A-Za-z])", ""),
-                        (r"\\rightarrow(?![A-Za-z])", " → "), (r"\\to(?![A-Za-z])", " → "),
-                        (r"\\varepsilon(?![A-Za-z])", "ε"), (r"\\epsilon(?![A-Za-z])", "ε"),
-                        (r"\\Delta(?![A-Za-z])", "Δ"), (r"\\delta(?![A-Za-z])", "δ"), (r"\\alpha(?![A-Za-z])", "α"),
-                        (r"\\beta(?![A-Za-z])", "β"), (r"\\gamma(?![A-Za-z])", "γ"), (r"\\tau(?![A-Za-z])", "τ"),
-                        (r"\\mu(?![A-Za-z])", "μ"), (r"\\sigma(?![A-Za-z])", "σ"), (r"\\eta(?![A-Za-z])", "η"),
-                        (r"\\xi(?![A-Za-z])", "ξ"), (r"\\lambda(?![A-Za-z])", "λ"),
-                        (r"\\Phi(?![A-Za-z])", "Φ"), (r"\\phi(?![A-Za-z])", "φ"),
-                        (r"\\prod(?![A-Za-z])", "∏"), (r"\\sum(?![A-Za-z])", "∑"), (r"\\int(?![A-Za-z])", "∫"),
-                        (r"\\geq(?![A-Za-z])", " ≥ "), (r"\\ge(?![A-Za-z])", " ≥ "),
-                        (r"\\leq(?![A-Za-z])", " ≤ "), (r"\\le(?![A-Za-z])", " ≤ "),
-                        (r"\\ll(?![A-Za-z])", " ≪ "), (r"\\gg(?![A-Za-z])", " ≫ "),
-                        (r"\\approx(?![A-Za-z])", " ≈ "), (r"\\equiv(?![A-Za-z])", " ≡ "), (r"\\sim(?![A-Za-z])", " ∼ "),
-                        (r"\\times(?![A-Za-z])", " × "), (r"\\cdot(?![A-Za-z])", " · "), (r"\\pm(?![A-Za-z])", " ± "),
-                        (r"\\in(?![A-Za-z])", " ∈ "), (r"\\top(?![A-Za-z])", "ᵀ"),
-                        (r"\\circ(?![A-Za-z])", "°"), (r"\\star(?![A-Za-z])", "★"),
-                        (r"\\min(?![A-Za-z])", "min"), (r"\\max(?![A-Za-z])", "max"),
-                        (r"\\ln(?![A-Za-z])", "ln"), (r"\\log(?![A-Za-z])", "log"), (r"\\exp(?![A-Za-z])", "exp"),
-                    ):
-                        s_clean = re.sub(k_pat, v_uni, s_clean)
-                    s_clean = re.sub(r"\\binom\{([^{}]*)\}\{([^{}]*)\}", r"C(\1, \2)", s_clean)
-                    for _ in range(5):
-                        s_clean = re.sub(r"\\(?:text|mathrm|mathbf|mathcal|operatorname|mathbin|mathrel)\{([^{}]*)\}", r"\1", s_clean)
-                        s_clean = re.sub(r"\\(?:overline|bar|hat|widehat|tilde|vec)\{([^{}]*)\}", r"\1", s_clean)
-                        s_clean = re.sub(r"\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1) / (\2)", s_clean)
-                        s_clean = re.sub(r"_\{([^{}]*)\}", r"_\1", s_clean)
-                        s_clean = re.sub(r"\^\{([^{}]*)\}", r"^\1", s_clean)
-                    s_clean = s_clean.replace("\\_", "_")
-                    body.append(_docx_p(
-                        s_clean,
-                        size_hp=18 if is_leg else 21,
-                        font="Arial" if is_leg else "Cambria Math",
-                        color="334155" if is_leg else "0F172A",
-                        shade="F8FBFF",
-                        sp_before=10,
-                        sp_after=15,
-                        rich=False,
-                    ))
-                body.append(_docx_p("", sp_after=40, rich=False))
-            else:
-                body.append(_docx_p(f"[{lang_l.upper()}] {cap}", bold=True, size_hp=17, color="1E40AF", shade="EFF6FF", sp_before=60, sp_after=10, rich=False))
-                for ln in str(cb.get("code") or "").splitlines():
-                    body.append(_docx_p(ln, size_hp=16, font="Courier New", color="0F172A", shade="F1F5F9", sp_before=0, sp_after=0, rich=False))
-                body.append(_docx_p("", sp_after=40, rich=False))
-        if sec.get("table"):
-            body.append(_docx_table(sec["table"]["headers"], sec["table"]["rows"]))
-            body.append(_docx_p("", sp_after=80, rich=False))
-
-    if eff_outline:
-        secs_list = list(bp.get("sections") or [])
-        sec_cursor = 0
-        placed_figs: set[str] = set()
-        for item in eff_outline:
-            if not isinstance(item, dict) or not item.get("enabled"):
-                continue
-            itype = item.get("type")
-            if itype == "section" and sec_cursor < len(secs_list):
-                _append_docx_section(secs_list[sec_cursor])
-                sec_cursor += 1
-            elif itype == "diagram":
-                dk = str(item.get("kind") or "")
-                if dk in fig_idx_lookup and dk not in placed_figs:
-                    _append_docx_figure(dk)
-                    placed_figs.add(dk)
-        while sec_cursor < len(secs_list):
-            _append_docx_section(secs_list[sec_cursor])
-            sec_cursor += 1
-        for f_key, _, _ in ordered_figs:
-            if f_key not in placed_figs:
-                _append_docx_figure(f_key)
-                placed_figs.add(f_key)
-    else:
-        body.append(_docx_p("Architecture Diagrams & Interactive Blueprints", bold=True, size_hp=26, color="1A73E8", sp_before=180, sp_after=60, border_bottom="CBD5E1", rich=False))
-        for f_key, _, _ in ordered_figs:
-            _append_docx_figure(f_key)
-        for sec in bp["sections"]:
-            _append_docx_section(sec)
-
-    cs = bp.get("codeStarter") or {}
-    if inc_code:
-        has_sql = bool(str(cs.get("schemaSql") or "").strip())
-        sql_note = "`schema.sql` (database DDL & access policies), " if has_sql else ""
-        docx_ef = cs.get("extraFiles") if isinstance(cs.get("extraFiles"), dict) else {}
-        docx_ef_keys = [f"`{k}`" for k in docx_ef.keys() if str(k).strip()]
-        body.append(_docx_p("Conclusion: Deploy and Test the Architecture", bold=True, size_hp=26, color="0F172A", sp_before=200, sp_after=60, border_bottom="CBD5E1", rich=False))
-        body.append(_docx_p("The companion reference starter archive (`starter.zip`) packages the complete infrastructure and verification scaffold matching this guide:", size_hp=20, sp_after=60))
-        body.append(_docx_p("• Infrastructure & Guardrails: `main.tf` and `variables.tf` provision zero-trust Cloud Run v2, IAM bindings, and network controls (review and run `terraform plan` in a sandbox project before applying).", size_hp=19, sp_before=15, sp_after=40))
-        body.append(_docx_p(f"• Runtime & Data Contracts: {sql_note}`app.py`, `Dockerfile`, and `requirements.txt` implement the hardened Python 3.11 service container.", size_hp=19, sp_before=15, sp_after=40))
-        if docx_ef_keys:
-            body.append(_docx_p(f"• Orchestration & Cloud Batch Specs: {', '.join(docx_ef_keys)} provide the agent workflow state machine and declarative multi-GPU batch job templates.", size_hp=19, sp_before=15, sp_after=40))
-        body.append(_docx_p("• Automated Smoke Verification: `deploy.sh` and `verify.sh` validate internal ingress annotations, IAM bindings, and end-to-end policy enforcement.", size_hp=19, sp_before=15, sp_after=80))
-
-    if proofs:
-        body.append(_docx_p("Verified Live Console & SaaS Captures", bold=True, size_hp=26, color="137333", sp_before=220, sp_after=80, border_bottom="137333", rich=False))
-        for pi, pf in enumerate(proofs[:6]):
-            pfile = blog_dir / pf["relPath"]
-            if not pfile.is_file():
-                continue
-            ext = pf["ext"]
-            if ext == "png":
-                has_png = True
-            else:
-                has_jpg = True
-            rid = f"rId{20 + pi}"
-            mname = f"proof_{pi+1}.{ext}"
-            media_files[f"word/media/{mname}"] = pfile.read_bytes()
-            doc_rels.append(
-                f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{mname}"/>'
-            )
-            body.append(_docx_p(f"[{pf['stage']}] {pf['caption']} ({pf['width']}x{pf['height']}px)", bold=True, size_hp=18, color="0D652D", sp_before=100, sp_after=40, rich=False))
-            body.append(_docx_inline_image(rid, 100 + pi, mname, int(pf["width"]), int(pf["height"])))
-
-    if bp["faq"]:
-        body.append(_docx_p("Frequently Asked Questions", bold=True, size_hp=26, color="0F172A", sp_before=220, sp_after=80, border_bottom="CBD5E1", rich=False))
-        for f in bp["faq"]:
-            body.append(_docx_p(f"Q: {f['question']}", bold=True, size_hp=20, color="1A73E8", sp_before=90, sp_after=30))
-            body.append(_docx_p(f"A: {f['answer']}", size_hp=19, sp_after=80))
-
-    if bp["references"]:
-        body.append(_docx_p("References (Public Documentation)", bold=True, size_hp=24, color="0F172A", sp_before=180, sp_after=60, rich=False))
-        for ri, rf in enumerate(bp["references"]):
-            rid = f"rId{50 + ri}"
-            doc_rels.append(
-                f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="{xml_esc(rf["url"])}" TargetMode="External"/>'
-            )
-            body.append(_docx_link_p(f"• {rf['title']}: ", rf["url"], rid))
-
-    doc_xml = (
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
-        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-        f'<w:body>{"".join(body)}'
-        '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr>'
-        "</w:body></w:document>"
+    return _docx_gdocs.compile_publication_docx_bytes(
+        bp=bp,
+        slug=slug,
+        arch_url=arch_url,
+        seq_url=seq_url,
+        proofs=proofs,
+        blog_dir=blog_dir,
+        extra_urls=extra_urls,
+        grounding=grounding,
+        diagram_pngs=diagram_pngs,
+        slide_plan=slide_plan,
+        outline=outline,
+        diags_map=diags_map,
+        get_storage_root_fn=get_storage_root,
+        parse_image_header_fn=parse_image_header,
+        get_category_fn=get_category,
+        strip_emojis_fn=strip_emojis,
+        now_iso_fn=_now_iso,
+        valid_diagram_kinds=VALID_DIAGRAM_KINDS,
+        diagram_kind_meta=DIAGRAM_KIND_META,
     )
-
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr("word/document.xml", doc_xml.encode("utf-8"))
-        zf.writestr(
-            "word/_rels/document.xml.rels",
-            ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + "".join(doc_rels) + "</Relationships>").encode("utf-8"),
-        )
-        for mk, mv in media_files.items():
-            zf.writestr(mk, mv)
-        zf.writestr(
-            "_rels/.rels",
-            (
-                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-                '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
-                '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
-                "</Relationships>"
-            ).encode("utf-8"),
-        )
-        now = _now_iso()
-        zf.writestr(
-            "docProps/core.xml",
-            (
-                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-                '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
-                'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-                f'<dc:title>{xml_esc(bp["title"])}</dc:title><dc:creator>Google Cloud Architecture Portal</dc:creator>'
-                f'<dcterms:created xsi:type="dcterms:W3CDTF">{now}</dcterms:created></cp:coreProperties>'
-            ).encode("utf-8"),
-        )
-        defaults = [
-            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
-            '<Default Extension="xml" ContentType="application/xml"/>',
-        ]
-        if has_png:
-            defaults.append('<Default Extension="png" ContentType="image/png"/>')
-        if has_jpg:
-            defaults.append('<Default Extension="jpg" ContentType="image/jpeg"/>')
-        zf.writestr(
-            "[Content_Types].xml",
-            (
-                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-                '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-                + "".join(defaults)
-                + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
-                '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
-                "</Types>"
-            ).encode("utf-8"),
-        )
-    return buf.getvalue()
 
 
 def compile_blog_markdown(
@@ -4442,16 +4094,26 @@ def run_deterministic_quality_gate(
     docx_xml_str = ""
     try:
         with zipfile.ZipFile(io.BytesIO(docx_bytes), "r") as zf:
+            zf_names = set(zf.namelist())
             doc_xml = zf.read("word/document.xml")
             root_doc = ET.fromstring(doc_xml)
             docx_xml_str = doc_xml.decode("utf-8")
+            has_styles_outline = ("word/styles.xml" in zf_names) and ("outlineLvl" in zf.read("word/styles.xml").decode("utf-8", "ignore"))
             missing_figs = [f"Figure {fi}" for fi in range(1, expected_fig_n + 1) if f"Figure {fi}" not in docx_xml_str]
             ns_w = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
             backtick_leaks = 0
             docx_tex_leaks = 0
+            unpadded_shd_leaks = 0
+            for top_p in root_doc.findall("./w:body/w:p", ns_w):
+                if top_p.find("./w:pPr/w:shd", ns_w) is not None:
+                    unpadded_shd_leaks += 1
             for p_el in root_doc.findall(".//w:p", ns_w):
-                is_code_p = any(
-                    (rf.attrib.get("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ascii") == "Courier New")
+                has_code_style = any(
+                    ps.attrib.get("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}val") == "CodeBlock"
+                    for ps in p_el.findall("./w:pPr/w:pStyle", ns_w)
+                )
+                is_code_p = has_code_style or any(
+                    (rf.attrib.get("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}ascii") in ("Courier New", "Consolas", "Roboto Mono"))
                     and (p_el.find("./w:pPr/w:shd", ns_w) is not None)
                     for rf in p_el.findall(".//w:rFonts", ns_w)
                 )
@@ -4469,10 +4131,11 @@ def run_deterministic_quality_gate(
                     or re.search(r"\$[^$\n]*\\[A-Za-z]+[^$\n]*\$", p_txt)
                 ):
                     docx_tex_leaks += 1
-            d6_ok = (not missing_figs) and (backtick_leaks == 0) and (docx_tex_leaks == 0)
+            d6_ok = has_styles_outline and (not missing_figs) and (backtick_leaks == 0) and (docx_tex_leaks == 0) and (unpadded_shd_leaks == 0)
             d6_detail = (
-                f"Valid word/document.xml ({len(doc_xml):,} bytes, {len(zf.namelist())} parts, "
-                f"{expected_fig_n - len(missing_figs)}/{expected_fig_n} figures, {backtick_leaks} prose backtick leaks, {docx_tex_leaks} TeX formula leaks)."
+                f"Valid word/document.xml ({len(doc_xml):,} bytes, {len(zf.namelist())} parts, styles+outline={has_styles_outline}, "
+                f"{expected_fig_n - len(missing_figs)}/{expected_fig_n} figures, {backtick_leaks} prose backtick leaks, "
+                f"{docx_tex_leaks} TeX formula leaks, {unpadded_shd_leaks} unpadded body shd smears)."
             )
             if missing_figs:
                 d6_detail += f" MISSING={missing_figs}"
@@ -8047,6 +7710,35 @@ def sync_to_google_workspace(
     doc_rk = str(docs_res.get("resourceKey") or "").strip()
     slides_wv = str(slides_res.get("webViewLink") or "")
     doc_wv = str(docs_res.get("webViewLink") or "")
+    if not doc_rk:
+        m_prev_rk = re.search(r"[?&]resourcekey=([^&#]+)", str(prev_ws.get("docUrl") or ""))
+        if m_prev_rk and existing_doc_id == doc_id:
+            doc_rk = m_prev_rk.group(1)
+
+    slides_edit_url = _drive_url_with_resourcekey(
+        f"https://docs.google.com/presentation/d/{slides_id}/edit", slides_rk, slides_wv
+    )
+    blog_dir_sync = get_storage_root() / clean
+    if doc_id and _docx_gdocs.has_local_gdocs_cli():
+        try:
+            polished_ok = _docx_gdocs.sync_gdoc_via_bluedoc_cli(
+                doc_id=doc_id,
+                doc_rk=doc_rk,
+                docs_name=docs_name,
+                slides_url=slides_edit_url,
+                slide_count=slide_count,
+                slug=clean,
+                manifest=manifest,
+                blog_dir=blog_dir_sync,
+                get_category_fn=get_category,
+            )
+            if polished_ok and token:
+                m_st2, meta2 = _drive_get_file_metadata(token, doc_id)
+                if m_st2 == 200 and isinstance(meta2, dict):
+                    docs_res["modifiedTime"] = meta2.get("modifiedTime") or docs_res.get("modifiedTime")
+                    docs_res["headRevisionId"] = meta2.get("headRevisionId") or docs_res.get("headRevisionId")
+        except Exception as gdoc_exc:
+            print(f"[create_blog1] bluedoc Google Docs polish warning: {gdoc_exc}")
 
     sync_meta = {
         "status": "SYNCED",
@@ -8055,9 +7747,7 @@ def sync_to_google_workspace(
         "slidesId": slides_id,
         "slidesDriveModifiedTime": str(slides_res.get("modifiedTime") or ""),
         "slidesHeadRevisionId": str(slides_res.get("headRevisionId") or ""),
-        "slidesUrl": _drive_url_with_resourcekey(
-            f"https://docs.google.com/presentation/d/{slides_id}/edit", slides_rk, slides_wv
-        ),
+        "slidesUrl": slides_edit_url,
         "slidesEmbedUrl": _drive_url_with_resourcekey(
             f"https://docs.google.com/presentation/d/{slides_id}/embed", slides_rk, slides_wv
         ),
