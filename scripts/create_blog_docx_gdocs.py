@@ -1259,7 +1259,7 @@ def _polish_where_legend_for_gdocs(text: str) -> str:
         (r"\bpKa_1\b", r"$pK_{a,1}$"),
         (r"\bpKa1\b", r"$pK_{a,1}$"),
         (r"\bKi_app\b", r"$K_i^{\text{app}}$"),
-        (r"\[E\]_T", r"[E]$_T$"),
+        (r"\[E\]_T", r"$\mathrm{[E]}_T$"),
         (r"\bb_12\s*=\s*b_21\b", r"$b_{12} = b_{21}$"),
         (r"\bCL_int\b", r"$CL_{\text{int}}$"),
         (r"\bdG\b", "ΔG"),
@@ -1607,13 +1607,13 @@ def sync_gdoc_via_bluedoc_cli(
                 check=False, capture_output=True, text=True, timeout=30,
             )
 
-        # Prepend 1-Row, 2-Column Google Cloud Architecture Center Executive Header Banner (148pt + 320pt = 468pt flush US Letter width!)
+        # Prepend 1-Row, 2-Column Google Cloud Architecture Center Executive Header Banner (155pt + 342pt = 497pt flush with 0.8in-margin body & tables!)
         insert_ops = [
             {
                 "op": "insert-table",
                 "rows": 1,
                 "cols": 2,
-                "table_col_widths": [148, 320],
+                "table_col_widths": [155, 342],
                 "table_font_family": "Roboto",
                 "table_font_size": 9,
                 "table_border_color": "#ffffff",
