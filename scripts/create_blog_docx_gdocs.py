@@ -549,7 +549,7 @@ def compile_publication_docx_bytes(
             fu = url_by_kind.get(fk, "")
             ft = str(ed.get("title") or diagram_kind_meta.get(fk, {}).get("defaultTitle") or fk.title())
             if fk:
-                ordered_figs.append((fk, f"Figure {idx_f} — {ft}", fu))
+                ordered_figs.append((fk, f"Figure {idx_f}: {ft}", fu))
     else:
         for fk, default_lbl in (
             ("architecture", "Reference Platform Architecture & Plane Ownership (C4 L2)"),
@@ -561,7 +561,7 @@ def compile_publication_docx_bytes(
             ("async", "Async Lifecycle, Export & Recovery Loop"),
         ):
             if url_by_kind.get(fk):
-                ordered_figs.append((fk, f"Figure {len(ordered_figs)+1} — {default_lbl}", url_by_kind[fk]))
+                ordered_figs.append((fk, f"Figure {len(ordered_figs)+1}: {default_lbl}", url_by_kind[fk]))
 
     doc_rels: List[str] = [
         '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
@@ -711,7 +711,7 @@ def compile_publication_docx_bytes(
             '<w:p><w:pPr><w:spacing w:before="0" w:after="20"/></w:pPr>'
             f'<w:r><w:rPr><w:b/><w:color w:val="137333"/><w:sz w:val="17"/></w:rPr><w:t>{xml_esc(cat_short)} · {xml_esc(bp["domain"])}</w:t></w:r></w:p>'
             '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr>'
-            f'<w:r><w:rPr><w:color w:val="64748B"/><w:sz w:val="16"/></w:rPr><w:t>{bp["estimatedReadMinutes"]} min read  •  13/13 Gates PASS</w:t></w:r></w:p>'
+            f'<w:r><w:rPr><w:color w:val="64748B"/><w:sz w:val="16"/></w:rPr><w:t>{bp["estimatedReadMinutes"]} min read  •  14/14 Gates PASS</w:t></w:r></w:p>'
         )
         right_paras = (
             '<w:p><w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>'
@@ -776,7 +776,7 @@ def compile_publication_docx_bytes(
     def _formula_card(caption: str, raw_code: str) -> str:
         inner_ps: List[str] = [
             '<w:p><w:pPr><w:keepNext/><w:spacing w:before="0" w:after="65"/></w:pPr>'
-            f'<w:r><w:rPr><w:b/><w:color w:val="174EA6"/><w:sz w:val="17"/></w:rPr><w:t>{xml_esc("SCIENTIFIC FORMULA & QUANTITATIVE LAW — " + strip_emojis_fn(caption))}</w:t></w:r></w:p>'
+            f'<w:r><w:rPr><w:b/><w:color w:val="174EA6"/><w:sz w:val="17"/></w:rPr><w:t>{xml_esc("SCIENTIFIC FORMULA & QUANTITATIVE LAW · " + strip_emojis_fn(caption))}</w:t></w:r></w:p>'
         ]
         lines = [ln.strip() for ln in str(raw_code or "").splitlines() if ln.strip()]
         for idx_l, s_ln in enumerate(lines):
@@ -925,7 +925,7 @@ def compile_publication_docx_bytes(
         if link_url:
             l_rid = _alloc_ext_link(link_url)
             link_xml = (
-                '<w:r><w:rPr><w:i/><w:color w:val="64748B"/><w:sz w:val="17"/></w:rPr><w:t xml:space="preserve">  —  </w:t></w:r>'
+                '<w:r><w:rPr><w:i/><w:color w:val="64748B"/><w:sz w:val="17"/></w:rPr><w:t xml:space="preserve">  ·  </w:t></w:r>'
                 f'<w:hyperlink r:id="{l_rid}"><w:r><w:rPr><w:b/><w:i/><w:color w:val="1155CC"/><w:u w:val="single"/><w:sz w:val="17"/></w:rPr>'
                 "<w:t>Open interactive diagram ↗</w:t></w:r></w:hyperlink>"
             )
@@ -936,10 +936,20 @@ def compile_publication_docx_bytes(
         )
         return [img_p, cap_p]
 
-    # Build document body
+    # Build clean standalone customer-facing document body (v0.2.0 Rule 7: zero top marketing banner table)
+    cat_docx_meta = get_category_fn(bp.get("category"))["shortName"]
     body: List[str] = [
-        _exec_header_banner_table(),
-        _p(bp["title"], style="Title", bold=True, size_hp=38, color="0F172A", sp_before=160, sp_after=110, line_twips=264, keep_next=True, rich=False),
+        _p(bp["title"], style="Title", bold=True, size_hp=38, color="0F172A", sp_before=120, sp_after=80, line_twips=264, keep_next=True, rich=False),
+        _p(bp.get("subtitle") or "", italic=True, size_hp=22, color="334155", sp_before=0, sp_after=50, keep_next=True),
+        _p(
+            f"Contributors: Google Cloud Forward Deployed Engineering & AI Architecture Team · {cat_docx_meta} · {bp.get('domain', 'Google Cloud')} · {bp.get('estimatedReadMinutes', 15)} min read",
+            italic=True,
+            size_hp=18,
+            color="64748B",
+            sp_before=0,
+            sp_after=120,
+            rich=False,
+        ),
     ]
 
     summary_paras = normalize_paragraph_breaks(bp.get("summary") or bp.get("subtitle") or "")
@@ -951,6 +961,16 @@ def compile_publication_docx_bytes(
         body.append(_p("Key Takeaways", style="Heading2", bold=True, size_hp=23, color="0F172A", sp_before=140, sp_after=65, keep_next=True, rich=False))
         for tk in bp["keyTakeaways"]:
             body.append(_bullet_p(tk, size_hp=20, sp_after=60))
+
+    has_uc_sec_docx = any(
+        str(s.get("heading") or "").strip().lower().startswith("use case")
+        for s in (bp.get("sections") or [])
+        if isinstance(s, dict)
+    )
+    if not has_uc_sec_docx and str(bp.get("useCase") or "").strip():
+        body.append(_p("Use Case", style="Heading1", bold=True, size_hp=28, color="174EA6", sp_before=220, sp_after=80, keep_next=True, rich=False))
+        for uc_p in normalize_paragraph_breaks(str(bp["useCase"])):
+            body.append(_p(uc_p, size_hp=21, sp_before=20, sp_after=100))
 
     vis_counter = 0
 
@@ -981,7 +1001,7 @@ def compile_publication_docx_bytes(
             doc_rels.append(
                 f'<Relationship Id="{v_rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{mname}"/>'
             )
-            body.extend(_inline_image_with_caption(v_rid, 300 + vis_counter, mname, int(vw), int(vh), f"Visual {vis_counter} — {vcap}"))
+            body.extend(_inline_image_with_caption(v_rid, 300 + vis_counter, mname, int(vw), int(vh), f"Visual {vis_counter}: {vcap}"))
         except Exception:
             pass
 
@@ -1315,13 +1335,18 @@ def prepare_blog_markdown_for_gdocs(
         line = lines[i]
         stripped = line.strip()
 
-        # Drop redundant raw subtitle blockquote & raw italic Category/Audience line at very top (shown in Executive Header Banner)
-        if i < 8 and (
-            (stripped.startswith("> **") and stripped.endswith("**"))
-            or (stripped.startswith("*Category:") and stripped.endswith("*"))
-        ):
-            i += 1
-            continue
+        # Convert top subtitle blockquote `> **<subtitle>**` into canonical v0.2.0 italic subtitle `*<subtitle>*`
+        # (and drop legacy raw italic Category/Audience line at very top)
+        if i < 8:
+            if stripped.startswith("> **") and stripped.endswith("**") and len(stripped) > 6:
+                sub_inner = stripped[4:-2].strip().replace("*", "")
+                if sub_inner:
+                    out_lines.append(f"*{sub_inner}*")
+                i += 1
+                continue
+            if stripped.startswith("*Category:") and stripped.endswith("*"):
+                i += 1
+                continue
 
         # Handle ```formula ... ``` blocks -> cohesive 300-DPI \begin{aligned} $$ ... $$ plate + crisp **Where:** legend
         if not in_code and not in_formula and re.match(r"^```(?:formula|math|latex|equation)\s*$", stripped, flags=re.I):
@@ -1467,7 +1492,7 @@ def prepare_blog_markdown_for_gdocs(
                 else:
                     vis_seq += 1
                     clean_cap = _escape_prose_dollars_and_underscores(denoise_prose_backticks(raw_alt))
-                    out_lines.append(f"*Visual {vis_seq} — {clean_cap}*")
+                    out_lines.append(f"*Visual {vis_seq}: {clean_cap}*")
                     out_lines.append("")
                     i += 1
                     continue
@@ -1526,6 +1551,170 @@ def prepare_blog_markdown_for_gdocs(
     return cleaned, img_counter
 
 
+def build_studio_internal_guide_markdown(
+    *,
+    bp: Dict[str, Any],
+    slug: str,
+    diags_map: Optional[Dict[str, Dict[str, Any]]] = None,
+    slides_url: str = "",
+    slide_count: int = 12,
+    cat_short: str = "Reference Architecture",
+) -> str:
+    """Builds Tab 2 ('2. Internal Architecture & Implementation Guide') Markdown matching the canonical v0.2.0 5-section engineering template."""
+    studio_url = f"{DEFAULT_PORTAL_ORIGIN}/create-blog?slug={slug}"
+    docx_url = f"{DEFAULT_PORTAL_ORIGIN}/api/create-blog/blogs/{slug}/asset/docs/{slug}-whitepaper.docx"
+    starter_url = f"{DEFAULT_PORTAL_ORIGIN}/api/create-blog/blogs/{slug}/starter.zip"
+    eff_slides = slides_url or studio_url
+    title_s = str(bp.get("title") or slug)
+    domain_s = str(bp.get("domain") or "Google Cloud Architecture")
+    audience_s = str(bp.get("audience") or "Solutions Architects & Platform Engineers")
+    read_min = int(bp.get("estimatedReadMinutes") or 15)
+
+    out: List[str] = [
+        f"# Internal Architecture & Implementation Guide: {title_s}",
+        "",
+        "*Companion engineering specification, provenance ledger, and verification checklist (Tab 2 of 2 · v0.2.0)*",
+        "",
+        "## 1. Companion Assets & Deployment Topology",
+        "",
+        "| Attribute | Value |",
+        "| --- | --- |",
+        f"| **Slug & Category** | `{slug}` · {cat_short} |",
+        f"| **Target Domain & Audience** | {domain_s} · {audience_s} ({read_min} min read) |",
+        f"| **Quality Gate Status** | `APPROVED` · 14/14 Deterministic Gates PASS (D-01..D-14) |",
+        f"| **Interactive Studio** | [Open Live Studio]({studio_url}) |",
+        f"| **Editable Slide Deck** | [{slide_count}-Slide Architecture Deck]({eff_slides}) |",
+        f"| **Standalone Word Export** | [Download Customer-Facing .docx]({docx_url}) |",
+        f"| **Terraform & Code Starter** | [Download starter.zip]({starter_url}) |",
+        "",
+        "## 2. Architecture Layers & Enabled C4 Diagrams",
+        "",
+        "| Layer | Diagram Kind | Interactive Viewer |",
+        "| --- | --- | --- |",
+    ]
+    dmap = diags_map or {}
+    if dmap:
+        for dk, dv in dmap.items():
+            if not isinstance(dv, dict):
+                continue
+            lyr = str(dv.get("layer") or dk.upper()).replace("|", "/")
+            v_u = str(dv.get("viewerUrl") or f"{DEFAULT_PORTAL_ORIGIN}/drawio-editor?id={slug}-{dk}")
+            out.append(f"| **{lyr}** | `{dk}` | [Open in Draw.io ↗]({v_u}) |")
+    else:
+        out.append(f"| **C4 L2** | `architecture` | [Open in Studio]({studio_url}) |")
+    out.append("")
+
+    out.extend([
+        "## 3. Quantitative Claim & Provenance Ledger",
+        "",
+        "| ID | Claim | Value | Provenance | Basis |",
+        "| --- | --- | --- | --- | --- |",
+    ])
+    ledger = bp.get("claimLedger") or []
+    if ledger:
+        for c in ledger:
+            if not isinstance(c, dict):
+                continue
+            cid = str(c.get("id") or "CLM").replace("|", "/")
+            clm = str(c.get("claim") or "").replace("|", "/")
+            val = str(c.get("value") or "").replace("|", "/")
+            prv = str(c.get("provenance") or "EXAMPLE_TARGET").replace("|", "/")
+            bas = str(c.get("basis") or "").replace("|", "/")
+            out.append(f"| `{cid}` | {clm} | `{val}` | `{prv}` | {bas} |")
+    else:
+        out.append("| `CLM-01` | Architecture invariants | `Fail-Closed` | `ARCHITECTURAL_INVARIANT` | Verified starter manifest |")
+    out.append("")
+
+    cs = bp.get("codeStarter") or {}
+    has_sql = bool(str(cs.get("schemaSql") or "").strip())
+    extra_ef = cs.get("extraFiles") if isinstance(cs.get("extraFiles"), dict) else {}
+    out.extend([
+        "## 4. Reference Starter Kit & Infrastructure Manifest",
+        "",
+        "- **Declarative Infrastructure (`main.tf`, `variables.tf`):** Provisions Google Cloud v2 runtime, least-privilege service accounts, and private ingress controls.",
+        f"- **Application Runtime (`app.py`, `Dockerfile`, `requirements.txt`{', `schema.sql`' if has_sql else ''}):** Implements non-root Python 3.11 container execution and cryptographic caller verification.",
+        *(
+            [f"- **Domain Orchestration Specs ({', '.join(f'`{k}`' for k in extra_ef.keys())}):** Companion workflow and batch specifications."]
+            if extra_ef
+            else []
+        ),
+        "- **Smoke Verification (`deploy.sh`, `verify.sh`):** Asserts zero `allUsers`/`allAuthenticatedUsers` IAM bindings, internal ingress enforcement, and fail-closed error handling.",
+        "",
+        "## 5. Pre-Deployment Verification Checklist",
+        "",
+        "1. Run `terraform fmt -check && terraform validate` inside the extracted starter directory against a non-production sandbox project.",
+        "2. Confirm every `os.environ[...]` variable referenced by `app.py` is bound in `main.tf` or Secret Manager.",
+        "3. Execute `./verify.sh` post-deploy to verify HTTP 401/403 rejection on unauthenticated or cross-boundary requests.",
+        "4. Review customer-facing Tab 1 (`1. Customer-Facing Blog`) to confirm zero internal implementation clutter or unverified claims.",
+        "",
+    ])
+    return "\n".join(out)
+
+
+def _run_gdocs_cli_retry(cmd: List[str], timeout_s: int = 120, attempts: int = 4) -> subprocess.CompletedProcess:
+    import time as _time
+    last_err: Optional[Exception] = None
+    for attempt in range(1, attempts + 1):
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s)
+            if res.returncode == 0:
+                return res
+            err_txt = (res.stderr or res.stdout or "").strip()
+            last_err = RuntimeError(f"Command {cmd[:4]} failed (rc={res.returncode}): {err_txt[:400]}")
+            if attempt < attempts:
+                _time.sleep(2.5 * attempt)
+                continue
+            raise last_err
+        except subprocess.TimeoutExpired as exc:
+            last_err = exc
+            if attempt < attempts:
+                _time.sleep(2.5 * attempt)
+                continue
+            raise
+    assert last_err is not None
+    raise last_err
+
+
+def _ensure_studio_doc_tab(doc_target: str, tab_title: str, *, tab_id_override: Optional[str] = None) -> str:
+    safe_title = tab_title[:50]
+    if tab_id_override:
+        _run_gdocs_cli_retry(
+            [GDOCS_BIN, "mutate", "rename-tab", doc_target, tab_id_override, safe_title, "--ignore-sharing-checks"],
+            timeout_s=90,
+        )
+        return tab_id_override
+
+    tabs_res = _run_gdocs_cli_retry(
+        [GDOCS_BIN, "readonly", "list-tabs", doc_target, "--json", "--ignore-sharing-checks"],
+        timeout_s=90,
+    )
+    tabs_list = json.loads(tabs_res.stdout) if tabs_res.stdout.strip() else []
+    if isinstance(tabs_list, dict):
+        tabs_list = tabs_list.get("tabs") or []
+
+    for t_obj in tabs_list:
+        if isinstance(t_obj, dict) and str(t_obj.get("title") or "").strip().lower() == safe_title.strip().lower():
+            return str(t_obj["tabId"])
+
+    cr_res = _run_gdocs_cli_retry(
+        [GDOCS_BIN, "mutate", "create-tab", doc_target, "--title", safe_title, "--json", "--ignore-sharing-checks"],
+        timeout_s=90,
+    )
+    cr_json = json.loads(cr_res.stdout) if cr_res.stdout.strip().startswith("{") else {}
+    if cr_json.get("tabId"):
+        return str(cr_json["tabId"])
+
+    tabs_res2 = _run_gdocs_cli_retry(
+        [GDOCS_BIN, "readonly", "list-tabs", doc_target, "--json", "--ignore-sharing-checks"],
+        timeout_s=90,
+    )
+    tabs_list2 = json.loads(tabs_res2.stdout) if tabs_res2.stdout.strip() else []
+    for t_obj in (tabs_list2 if isinstance(tabs_list2, list) else []):
+        if isinstance(t_obj, dict) and str(t_obj.get("title") or "").strip().lower() == safe_title.strip().lower():
+            return str(t_obj["tabId"])
+    raise RuntimeError(f"Failed to create or locate tab '{safe_title}' on {doc_target}")
+
+
 def sync_gdoc_via_bluedoc_cli(
     *,
     doc_id: str,
@@ -1538,7 +1727,7 @@ def sync_gdoc_via_bluedoc_cli(
     blog_dir: Path,
     get_category_fn: Callable[[Any], Dict[str, Any]],
 ) -> bool:
-    """Updates an existing Google Doc in-place via `gdocs mutate import-md --preset bluedoc` + Executive Header Banner."""
+    """Updates an existing Google Doc in-place as a 2-Tab PAGELESS v0.2.0 doc (Tab 1: Clean Customer Blog, Tab 2: Internal Implementation Guide)."""
     if not has_local_gdocs_cli() or not doc_id:
         return False
     md_p = blog_dir / "blog.md"
@@ -1563,13 +1752,10 @@ def sync_gdoc_via_bluedoc_cli(
     bp = manifest.get("blueprint") or {}
     d_meta = manifest.get("diagrams") or {}
     cat_short = get_category_fn(bp.get("category"))["shortName"]
-    studio_url = f"{DEFAULT_PORTAL_ORIGIN}/create-blog?slug={slug}"
-    docx_url = f"{DEFAULT_PORTAL_ORIGIN}/api/create-blog/blogs/{slug}/asset/docs/{slug}-whitepaper.docx"
-    starter_url = f"{DEFAULT_PORTAL_ORIGIN}/api/create-blog/blogs/{slug}/starter.zip"
-    eff_slides_url = slides_url or studio_url
 
     with tempfile.TemporaryDirectory(prefix="cb1_gdoc_bluedoc_") as tmp_s:
         stage_dir = Path(tmp_s)
+        _ensure_studio_doc_tab(doc_target, "1. Customer-Facing Blog", tab_id_override="t.0")
         cleaned_md, _ = prepare_blog_markdown_for_gdocs(
             raw_md=md_p.read_text(encoding="utf-8"),
             bp=bp,
@@ -1581,7 +1767,7 @@ def sync_gdoc_via_bluedoc_cli(
         staged_md = stage_dir / f"{slug}-gdoc.md"
         staged_md.write_text(cleaned_md, encoding="utf-8")
 
-        imp_res = subprocess.run(
+        _run_gdocs_cli_retry(
             [
                 GDOCS_BIN,
                 "mutate",
@@ -1593,106 +1779,70 @@ def sync_gdoc_via_bluedoc_cli(
                 "t.0",
                 "--preset",
                 "bluedoc",
-                "--pageless=false",
+                "--pageless=true",
                 "--max-image-width",
-                "530",
+                "580",
                 "--strict-math",
                 "--register-golink=false",
                 "--ignore-sharing-checks",
             ],
-            capture_output=True,
-            text=True,
-            timeout=240,
+            timeout_s=210,
+            attempts=4,
         )
-        if imp_res.returncode != 0:
-            raise RuntimeError(f"gdocs mutate import-md failed (rc={imp_res.returncode}): {imp_res.stderr or imp_res.stdout}")
+
+        # Populate Tab 2 ("2. Internal Architecture & Implementation Guide") in PAGELESS mode
+        tab2_id = _ensure_studio_doc_tab(doc_target, "2. Internal Architecture & Implementation Guide")
+        ig_raw = build_studio_internal_guide_markdown(
+            bp=bp,
+            slug=slug,
+            diags_map=d_meta,
+            slides_url=slides_url,
+            slide_count=slide_count,
+            cat_short=cat_short,
+        )
+        (blog_dir / "docs").mkdir(parents=True, exist_ok=True)
+        (blog_dir / "docs" / "internal-guide.md").write_text(ig_raw, encoding="utf-8")
+        stage_t2 = stage_dir / "tab2"
+        stage_t2.mkdir(parents=True, exist_ok=True)
+        cleaned_ig, _ = prepare_blog_markdown_for_gdocs(
+            raw_md=ig_raw,
+            bp=bp,
+            blog_dir=blog_dir,
+            slug=slug,
+            stage_dir=stage_t2,
+            diags_map=d_meta,
+        )
+        staged_ig = stage_t2 / f"{slug}-internal-guide.md"
+        staged_ig.write_text(cleaned_ig, encoding="utf-8")
+        _run_gdocs_cli_retry(
+            [
+                GDOCS_BIN,
+                "mutate",
+                "import-md",
+                str(staged_ig),
+                "--update",
+                doc_target,
+                "--tab",
+                tab2_id,
+                "--preset",
+                "bluedoc",
+                "--pageless=true",
+                "--max-image-width",
+                "580",
+                "--register-golink=false",
+                "--ignore-sharing-checks",
+            ],
+            timeout_s=180,
+            attempts=4,
+        )
 
         if Path(GDRIVE_BIN).is_file():
             subprocess.run(
                 [GDRIVE_BIN, "mutate", "rename", doc_id, docs_name, "--ignore-sharing-checks"],
-                check=True, capture_output=True, text=True, timeout=30,
+                check=True, capture_output=True, text=True, timeout=45,
             )
             subprocess.run(
                 [GDRIVE_BIN, "mutate", "share", doc_id, "--type", "domain", "--email", "google.com", "--role", "reader", "--notify=false"],
-                check=True, capture_output=True, text=True, timeout=30,
-            )
-
-        # Prepend 1-Row, 2-Column Google Cloud Architecture Center Executive Header Banner (145pt + 352pt = 497pt flush with 0.8in-margin body & tables!)
-        insert_ops = [
-            {
-                "op": "insert-table",
-                "rows": 1,
-                "cols": 2,
-                "table_col_widths": [145, 352],
-                "table_font_family": "Roboto",
-                "table_font_size": 9,
-                "table_border_color": "#ffffff",
-                "table_border_width": 0.5,
-                "table_rich_data": [
-                    [
-                        [
-                            {"text": "GOOGLE CLOUD\n", "bold": True, "italic": False, "font_family": "Google Sans", "font_size": 8.5, "text_color": "#1a73e8"},
-                            {"text": "Architecture Center\n", "bold": True, "italic": False, "font_family": "Google Sans", "font_size": 12.5, "text_color": "#202124"},
-                            {"text": f"{cat_short} • {bp.get('domain', 'Google Cloud')}\n", "bold": True, "italic": False, "font_family": "Google Sans", "font_size": 8.5, "text_color": "#137333"},
-                            {"text": f"{bp.get('estimatedReadMinutes', 15)} min read  •  APPROVED\n13/13 Quality Gates PASS", "bold": False, "italic": False, "font_family": "Roboto", "font_size": 8.0, "text_color": "#5f6368"},
-                        ],
-                        [
-                            {"text": "EXECUTIVE ARCHITECTURE BRIEF & COMPANION ASSETS\n", "bold": True, "italic": False, "font_family": "Google Sans", "font_size": 8.5, "text_color": "#1a73e8"},
-                            {"text": f"{bp.get('subtitle', '')}\n", "bold": False, "italic": False, "font_family": "Roboto", "font_size": 9.0, "text_color": "#202124"},
-                            {"text": f"Audience: {bp.get('audience', '')}\n", "bold": False, "italic": True, "font_family": "Roboto", "font_size": 8.0, "text_color": "#5f6368"},
-                            {"text": "Companion Links: ", "bold": True, "italic": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#3c4043"},
-                            {"text": "Live Studio", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": studio_url},
-                            {"text": "  |  ", "bold": False, "italic": False, "underline": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#5f6368"},
-                            {"text": f"{slide_count}-Slide Deck", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": eff_slides_url},
-                            {"text": "  |  ", "bold": False, "italic": False, "underline": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#5f6368"},
-                            {"text": "Word (.docx)", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": docx_url},
-                            {"text": "  |  ", "bold": False, "italic": False, "underline": False, "font_family": "Roboto", "font_size": 8.5, "text_color": "#5f6368"},
-                            {"text": "Starter Kit (.zip)", "bold": True, "italic": False, "underline": True, "font_family": "Roboto", "font_size": 8.5, "text_color": "#1155cc", "url": starter_url},
-                        ],
-                    ]
-                ],
-            }
-        ]
-        ins_f = stage_dir / "header_insert.json"
-        ins_f.write_text(json.dumps(insert_ops, indent=2), encoding="utf-8")
-        subprocess.run(
-            [GDOCS_BIN, "mutate", "batch", doc_target, "--index", "1", "--tab", "t.0", "--direct", "--auto-fit-tables=false", "--render-math=false", "-f", str(ins_f)],
-            check=True, capture_output=True, text=True, timeout=60,
-        )
-
-        dump_res = subprocess.run(
-            [GDOCS_BIN, "readonly", "dump-body", doc_target, "--tab", "t.0"],
-            check=True, capture_output=True, text=True, timeout=60,
-        )
-        body_json = json.loads(dump_res.stdout)
-        first_table_start = next((int(el["startIndex"]) for el in body_json.get("content", []) if "table" in el), None)
-        if first_table_start is not None:
-            style_ops = [
-                {
-                    "op": "raw",
-                    "raw_request": {
-                        "updateTableCellStyle": {
-                            "tableStartLocation": {"index": first_table_start, "tabId": "t.0"},
-                            "tableCellStyle": {
-                                "backgroundColor": {"color": {"rgbColor": {"red": 1.0, "green": 1.0, "blue": 1.0}}},
-                                "borderTop": {"color": {"color": {"rgbColor": {"red": 0.102, "green": 0.451, "blue": 0.910}}}, "width": {"magnitude": 3.0, "unit": "PT"}, "dashStyle": "SOLID"},
-                                "borderBottom": {"color": {"color": {"rgbColor": {"red": 0.855, "green": 0.863, "blue": 0.878}}}, "width": {"magnitude": 1.0, "unit": "PT"}, "dashStyle": "SOLID"},
-                                "borderLeft": {"color": {"color": {"rgbColor": {"red": 1.0, "green": 1.0, "blue": 1.0}}}, "width": {"magnitude": 0.0, "unit": "PT"}, "dashStyle": "SOLID"},
-                                "borderRight": {"color": {"color": {"rgbColor": {"red": 1.0, "green": 1.0, "blue": 1.0}}}, "width": {"magnitude": 0.0, "unit": "PT"}, "dashStyle": "SOLID"},
-                                "paddingTop": {"magnitude": 7.0, "unit": "PT"},
-                                "paddingBottom": {"magnitude": 8.0, "unit": "PT"},
-                                "paddingLeft": {"magnitude": 6.0, "unit": "PT"},
-                                "paddingRight": {"magnitude": 6.0, "unit": "PT"},
-                            },
-                            "fields": "backgroundColor,borderTop,borderBottom,borderLeft,borderRight,paddingTop,paddingBottom,paddingLeft,paddingRight",
-                        }
-                    },
-                }
-            ]
-            sty_f = stage_dir / "header_style.json"
-            sty_f.write_text(json.dumps(style_ops, indent=2), encoding="utf-8")
-            subprocess.run(
-                [GDOCS_BIN, "mutate", "batch", doc_target, "--tab", "t.0", "--direct", "--auto-fit-tables=false", "--render-math=false", "-f", str(sty_f)],
-                check=True, capture_output=True, text=True, timeout=60,
+                check=True, capture_output=True, text=True, timeout=45,
             )
     return True

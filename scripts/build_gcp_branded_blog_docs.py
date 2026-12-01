@@ -43,75 +43,94 @@ DOC_SPECS: List[Dict[str, Any]] = [
     {
         "key": "WS1",
         "doc_id": "1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA",
-        "drive_title": "WS1 — Reference Architecture, Taxonomy & 5-Hop Baseline — Editable Google Docs",
-        "manifest_title": "WS1 — Reference Architecture, Taxonomy & 5-Hop Baseline",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Taxonomy (v0.2.0)",
+        "manifest_title": "Part 1 — Reference Architecture, Taxonomy & Disaggregated Brain (v0.2.0)",
         "md_rel": "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
+        "internal_guide_rel": "docs/internal-guides/part1-overview-internal-guide.md",
+        "terminology_rel": "docs/internal-guides/terminology-bible.md",
+        "tab1_title": "1. Customer-Facing Blog",
         "docx_rel": "docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx",
-        "series_badge": "Workstream 1 of 5 • Foundation",
+        "series_badge": "Part 1 of 5 • Foundation",
         "slides_id": "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w",
         "slides_label": "10 Slides",
     },
     {
         "key": "WS2",
         "doc_id": "15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0",
-        "drive_title": "WS2 — Pattern A: High-Density Pooled Architecture — Editable Google Docs",
-        "manifest_title": "WS2 — Pattern A: High-Density Pooled Architecture",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 2: Pooled Architecture (v0.2.0)",
+        "manifest_title": "Part 2 — Pattern A: The Pooled Architecture (v0.2.0)",
         "md_rel": "blogs/ws2-pattern-a-pooled-architecture.md",
+        "internal_guide_rel": "docs/internal-guides/part2-pooled-internal-guide.md",
+        "terminology_rel": "docs/internal-guides/terminology-bible.md",
+        "tab1_title": "1. Customer-Facing Blog",
         "docx_rel": "docs/word/ws2-pattern-a-pooled-architecture.docx",
-        "series_badge": "Workstream 2 of 5 • Pattern A (Pooled)",
+        "series_badge": "Part 2 of 5 • Pattern A (Pooled)",
         "slides_id": "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ",
         "slides_label": "8 Slides",
     },
     {
         "key": "WS3",
         "doc_id": "1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0",
-        "drive_title": "WS3 — Pattern B: Zero-Trust Sovereign Silos — Editable Google Docs",
-        "manifest_title": "WS3 — Pattern B: Zero-Trust Sovereign Silos",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 3: Dedicated Silo Architecture (v0.2.0)",
+        "manifest_title": "Part 3 — Pattern B: Dedicated Sovereign Silos (v0.2.0)",
         "md_rel": "blogs/ws3-pattern-b-sovereign-silos.md",
+        "internal_guide_rel": "docs/internal-guides/part3-siloed-internal-guide.md",
+        "terminology_rel": "docs/internal-guides/terminology-bible.md",
+        "tab1_title": "1. Customer-Facing Blog",
         "docx_rel": "docs/word/ws3-pattern-b-sovereign-silos.docx",
-        "series_badge": "Workstream 3 of 5 • Pattern B (Silos)",
+        "series_badge": "Part 3 of 5 • Pattern B (Silos)",
         "slides_id": "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac",
         "slides_label": "7 Slides",
     },
     {
         "key": "WS4",
         "doc_id": "1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I",
-        "drive_title": "WS4 — Pattern C: Dynamic Hybrid Hub-and-Spoke & Tier Upgrade — Editable Google Docs",
-        "manifest_title": "WS4 — Pattern C: Dynamic Hybrid Hub-and-Spoke & Tier Upgrade",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 4: Hybrid Bridge Architecture (v0.2.0)",
+        "manifest_title": "Part 4 — Pattern C: Hybrid Hub-and-Spoke & Live Tiering (v0.2.0)",
         "md_rel": "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
+        "internal_guide_rel": "docs/internal-guides/part4-hybrid-internal-guide.md",
+        "terminology_rel": "docs/internal-guides/terminology-bible.md",
+        "tab1_title": "1. Customer-Facing Blog",
         "docx_rel": "docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx",
-        "series_badge": "Workstream 4 of 5 • Pattern C (Hybrid)",
+        "series_badge": "Part 4 of 5 • Pattern C (Hybrid)",
         "slides_id": "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c",
         "slides_label": "9 Slides",
     },
     {
         "key": "WS5",
         "doc_id": "1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU",
-        "drive_title": "WS5 — Executive Decision Guide & Multi-Tenant Agentic Triad — Editable Google Docs",
-        "manifest_title": "WS5 — Executive Decision Guide & Multi-Tenant Agentic Triad",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 5: Decision Guide & Agent Catalog (v0.2.0)",
+        "manifest_title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog (v0.2.0)",
         "md_rel": "blogs/ws5-decision-guide-and-agentic-triad.md",
+        "internal_guide_rel": "docs/internal-guides/part5-triad-internal-guide.md",
+        "terminology_rel": "docs/internal-guides/terminology-bible.md",
+        "tab1_title": "1. Customer-Facing Blog",
         "docx_rel": "docs/word/ws5-decision-guide-and-agentic-triad.docx",
-        "series_badge": "Workstream 5 of 5 • Capstone Guide",
+        "series_badge": "Part 5 of 5 • Capstone Guide",
         "slides_id": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
         "slides_label": "9 Slides",
     },
     {
         "key": "ALL",
         "doc_id": "150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM",
-        "drive_title": "ALL Workstreams 1–5 End-to-End Architecture & Verification Compendium — Editable Google Docs",
-        "manifest_title": "ALL Workstreams 1–5 End-to-End Architecture & Verification Compendium (25 Slides • 12 Approved Diagrams)",
+        "drive_title": "[Clean Customer-Facing Compendium] Building Multi-Tenant AI Agents on Google Cloud, Parts 1–5 (v0.2.0)",
+        "manifest_title": "ALL Parts 1–5 End-to-End Architecture & Verification Compendium (25 Slides • 12 Approved Diagrams)",
         "md_rel": "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
+        "internal_guide_rel": "docs/internal-guides/part1-overview-internal-guide.md",
+        "terminology_rel": "docs/internal-guides/terminology-bible.md",
+        "tab1_title": "1. Customer-Facing Compendium",
         "docx_rel": "docs/word/all-end-to-end-workstream-and-diagram-guide.docx",
-        "series_badge": "Master Compendium • Workstreams 1–5",
+        "series_badge": "Master Compendium • Parts 1–5",
         "slides_id": "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc",
         "slides_label": "25 Slides",
     },
     {
         "key": "ATLAS",
         "doc_id": "1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY",
-        "drive_title": "ATLAS — GEAP 10-SaaS Multi-Cloud Verified Commercial Visual Verification & Red-Team Atlas — Editable Google Docs",
-        "manifest_title": "ATLAS — GEAP 10-SaaS Multi-Cloud Verified Visual Verification & Red-Team Atlas (19/19 Verified Retina UI Proofs • 9/9 Pairs)",
+        "drive_title": "ATLAS — Multi-Cloud Console & Commercial SaaS Visual Verification Atlas (v0.2.0)",
+        "manifest_title": "ATLAS — 10-SaaS Multi-Cloud Verified Visual Verification & Red-Team Atlas (19/19 Verified Retina UI Proofs • 9/9 Pairs)",
         "md_rel": "blogs/saas-10-visual-verification-and-redteam-atlas.md",
+        "tab1_title": "1. Visual Verification Atlas",
         "docx_rel": "docs/word/saas-10-visual-verification-and-redteam-atlas.docx",
         "series_badge": "Companion Visual Atlas • 19/19 Live Verified Retina Proofs (13 GCP + 6 SaaS)",
         "slides_id": "1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs",
@@ -211,46 +230,47 @@ def build_curated_master_compendium_markdown() -> str:
         gallery_lines.append(f"*Figure {idx}. {caption}.*")
         gallery_lines.append("")
 
-    # Pull restored WS1 10-SaaS Matrix (case-insensitive, backtick-tolerant)
-    ws1_raw = (ROOT_DIR / "blogs" / "ws1-reference-architecture-taxonomy-and-5hop-baseline.md").read_text(encoding="utf-8")
+    # Pull 10-SaaS Matrix from Part 1 Internal Implementation Guide (or fallback to WS1 blog if present)
+    part1_ig = ROOT_DIR / "docs" / "internal-guides" / "part1-overview-internal-guide.md"
+    saas_src_raw = part1_ig.read_text(encoding="utf-8") if part1_ig.is_file() else (ROOT_DIR / "blogs" / "ws1-reference-architecture-taxonomy-and-5hop-baseline.md").read_text(encoding="utf-8")
     saas_match = re.search(
-        r"(## Live [Mm]ulti-[Cc]loud.*?10-SaaS [Vv]erification [Mm]atrix.*)",
-        ws1_raw,
+        r"(## (?:\d+\.\s+)?Live [Mm]ulti-[Cc]loud.*?10-SaaS [Vv]erification [Mm]atrix.*)",
+        saas_src_raw,
         flags=re.DOTALL,
     )
     saas_section = saas_match.group(1).strip() if saas_match else ""
-    saas_section = re.split(r"\n## (?:Verified Live Commercial|What's next)\b", saas_section)[0].strip()
+    saas_section = re.split(r"\n(?:### Run the Verification Suite|## (?:Verified Live Commercial|What's next))\b", saas_section)[0].strip()
 
     verified_ui_section = "\n".join([
         "## Live Google Cloud Console & Commercial SaaS Before & After Proofs",
         "",
         "Live Google Cloud Console (`cymbal-ge-hub-2026` & `cymbal-ge-silo-2026`) and commercial SaaS (Atlassian Jira Cloud & ThoughtSpot Cloud) screenshots proving every multi-tenant isolation boundary end-to-end:",
         "",
-        "- **WS1 BEFORE → AFTER (Hop 4 Model Armor & Hop 1 Cloud Armor WAF in `cymbal-ge-hub-2026`):** Unprotected baseline vs. active `ge-zero-trust-ai-firewall`, plus open default-allow edge vs. `cymbal-pooled-edge-waf` Priority 1000/1100 Deny-403.",
+        "- **Part 1 BEFORE to AFTER (Model Armor & Cloud Armor WAF in `cymbal-ge-hub-2026`):** Unprotected baseline vs. active `ge-zero-trust-ai-firewall`, plus open default-allow edge vs. `cymbal-pooled-edge-waf` Priority 1000/1100 Deny-403.",
         "",
         "![WS1 AFTER: Live GCP Model Armor ge-zero-trust-ai-firewall blocking prompt injection](../screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png)",
         "",
-        "*Figure 13. WS1 AFTER — Live Google Cloud Model Armor `ge-zero-trust-ai-firewall` blocking cross-tenant prompt injection.*",
+        "*Figure 13. Part 1 AFTER: Live Google Cloud Model Armor `ge-zero-trust-ai-firewall` blocking cross-tenant prompt injection.*",
         "",
-        "- **WS2 BEFORE → AFTER (Pattern A BigQuery Kernel RLS in `cymbal-ge-hub-2026`):** Unscoped pooled query (7 rows across 6 competing tenants) vs. JWT tenant-scoped RLS returning strictly 2 FinVault rows (`ENT-FV-1001`, `ENT-FV-1003`).",
+        "- **Part 2 BEFORE to AFTER (Pattern A BigQuery Kernel RLS in `cymbal-ge-hub-2026`):** Unscoped pooled query (7 rows across 6 competing tenants) vs. signed tenant-scoped RLS returning strictly 2 FinVault rows (`ENT-FV-1001`, `ENT-FV-1003`).",
         "",
         "![WS2 AFTER: Live BigQuery Console Pattern A JWT tenant RLS isolating FinVault rows](../screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png)",
         "",
-        "*Figure 14. WS2 AFTER — Live BigQuery Studio Pattern A RLS returning strictly 2 FinVault rows (`ENT-FV-1001`, `ENT-FV-1003`).*",
+        "*Figure 14. Part 2 AFTER: Live BigQuery Studio Pattern A RLS returning strictly 2 FinVault rows (`ENT-FV-1001`, `ENT-FV-1003`).*",
         "",
-        "- **WS3 BEFORE → AFTER (Pattern B Sovereign CMEK Kill-Switch in `cymbal-ge-silo-2026`):** Active `finvault-silo-cmek` vault decryption vs. `medcore-revoked-cmek` (`DISABLED`) failing closed + Cloud KMS keyring state.",
+        "- **Part 3 BEFORE to AFTER (Pattern B Sovereign CMEK Kill-Switch in `cymbal-ge-silo-2026`):** Active `finvault-silo-cmek` vault decryption vs. `medcore-revoked-cmek` (`DISABLED`) failing closed + Cloud KMS keyring state.",
         "",
         "![WS3 AFTER: Live BigQuery Console failing closed on DISABLED Cloud KMS CMEK kill-switch](../screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png)",
         "",
-        "*Figure 15. WS3 AFTER — Live Pattern B CMEK Kill-Switch failing closed after disabling `medcore-revoked-cmek` (`Cloud KMS Error: DISABLED`).*",
+        "*Figure 15. Part 3 AFTER: Live Pattern B CMEK Kill-Switch failing closed after disabling `medcore-revoked-cmek` (`Cloud KMS Error: DISABLED`).*",
         "",
-        "- **WS4 BEFORE → AFTER (`SAAS-05` Atlassian Jira Cloud 3LO + Pattern C Hub → Spoke VPC):** Unfiltered Jira board (6 mixed issues) vs. `'3LO'` scoped query (`SCRUM-5` & `SCRUM-6`), plus shared Hub VPC vs. dedicated FinVault Spoke VPC.",
+        "- **Part 4 BEFORE to AFTER (`SAAS-05` Atlassian Jira Cloud 3LO + Pattern C Hub to Spoke VPC):** Unfiltered Jira board (6 mixed issues) vs. `'3LO'` scoped query (`SCRUM-5` & `SCRUM-6`), plus shared Hub VPC vs. dedicated FinVault Spoke VPC.",
         "",
         "![WS4 AFTER: Live Atlassian Jira Cloud Scrum board enforcing 3LO scope filter](../screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png)",
         "",
-        "*Figure 16. WS4 AFTER — Live Commercial Atlassian Jira Cloud Scrum Board enforcing 3LO scope isolation on `gcp-team-sbiarllr.atlassian.net` (`SCRUM-5` & `SCRUM-6`).*",
+        "*Figure 16. Part 4 AFTER: Live Commercial Atlassian Jira Cloud Scrum Board enforcing 3LO scope isolation on `gcp-team-sbiarllr.atlassian.net` (`SCRUM-5` & `SCRUM-6`).*",
         "",
-        "- **WS5 BEFORE → AFTER (`SAAS-01` ThoughtSpot Cloud + Integration Connectors → Cloud Run A2A/MCP Hub):** Unfiltered `$735.3K` Liveboard vs. governed single-domain Saved Answer, plus standalone Integration Connectors vs. Cloud Run A2A/MCP Federation Hub.",
+        "- **Part 5 BEFORE to AFTER (`SAAS-01` ThoughtSpot Cloud + Integration Connectors to Cloud Run A2A/MCP Hub):** Unfiltered global Liveboard vs. governed single-domain Saved Answer, plus standalone Integration Connectors vs. Cloud Run A2A/MCP Federation Hub.",
         "",
         "![Live Commercial ThoughtSpot Cloud Liveboard](../screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png)",
         "",
@@ -258,17 +278,16 @@ def build_curated_master_compendium_markdown() -> str:
         "",
         "![WS5 AFTER: Live GCP Cloud Run Multi-Cloud A2A & OAuth 2.1 OBO Federation Hub](../screenshots/verified-cloud-console/ws5_after_a2a_gateway_federation.png)",
         "",
-        "*Figure 18. WS5 AFTER — Live GCP Cloud Run A2A Enterprise Gateway & OAuth 2.1 OBO Federation Hub in `cymbal-ge-hub-2026` (`a2a-gateway`, `mcp-oauth21-obo-gateway`).*",
+        "*Figure 18. Part 5 AFTER: Live Google Cloud Run A2A Enterprise Gateway & OAuth 2.1 OBO Federation Hub in `cymbal-ge-hub-2026` (`a2a-gateway`, `mcp-oauth21-obo-gateway`).*",
         "",
     ])
 
     combined = "\n\n".join([
-        "# GEAP Multi-Tenancy Program — Master Executive & Engineering Compendium (Workstreams 1–5)",
-        "> **Key point:** This master compendium unifies the 5-part Google Cloud Multi-Tenant Agentic AI Architecture Series, executive one-page summaries, all **12 Architecture & Sequence Diagrams**, the **Multi-Cloud AWS Bedrock AgentCore 10-SaaS Matrix**, and **live Google Cloud Console & commercial SaaS Before & After proofs** in one Google Cloud branded document.",
+        "# Building Multi-Tenant AI Agents on Google Cloud: Master Architecture & Verification Compendium (Parts 1–5)",
+        "> **Key point:** This master compendium unifies the 5-part Google Cloud Multi-Tenant Agentic AI Architecture Series (`Disaggregated Brain` with **Gemini** on Google Cloud), executive summaries, all **12 Architecture & Sequence Diagrams**, and **live Google Cloud Console & commercial SaaS Before & After proofs** in one Google Cloud document (with full internal implementation details and 10-SaaS matrices in Tab 2).",
         exec_body,
         sec0_text,
         "\n".join(gallery_lines),
-        saas_section,
         verified_ui_section,
     ])
     return combined
@@ -464,13 +483,14 @@ def preprocess_markdown_for_gdocs(
                 out_lines.append(f"![{clean_alt}]({rel_staged})")
                 out_lines.append("")
 
-                # Check if next non-empty line is already an italicized caption (*Figure ...*)
+                # Check if next non-empty line is already an italicized caption (*Figure ...* or *WS...*)
                 j = i + 1
                 while j < len(lines) and lines[j].strip() == "":
                     j += 1
-                has_caption = j < len(lines) and lines[j].strip().startswith("*Figure")
+                next_s = lines[j].strip() if j < len(lines) else ""
+                has_caption = next_s.startswith("*") and not next_s.startswith("**")
                 if not has_caption:
-                    out_lines.append(f"*Visual Proof {img_counter} — {clean_alt}*")
+                    out_lines.append(f"*Visual Proof {img_counter}: {clean_alt}*")
                     out_lines.append("")
                 i += 1
                 continue
@@ -963,6 +983,110 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
     return len(replacements)
 
 
+def _run_gdocs_retry(cmd: List[str], timeout_s: int = 90, attempts: int = 4) -> subprocess.CompletedProcess:
+    last_err: Optional[Exception] = None
+    for attempt in range(1, attempts + 1):
+        try:
+            return subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=timeout_s)
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
+            last_err = exc
+            if attempt < attempts:
+                time.sleep(2.5 * attempt)
+    assert last_err is not None
+    raise last_err
+
+
+def _ensure_doc_tab(doc_id: str, title: str, tab_id_override: str = "") -> str:
+    """Renames t.0 when tab_id_override=='t.0', or idempotently finds/creates a secondary tab by title (<= 50 chars)."""
+    safe_title = title[:50]
+    if tab_id_override == "t.0":
+        _run_gdocs_retry(
+            [GDOCS_BIN, "mutate", "rename-tab", doc_id, "t.0", safe_title, "--ignore-sharing-checks"],
+            timeout_s=90,
+        )
+        return "t.0"
+
+    tabs_res = _run_gdocs_retry(
+        [GDOCS_BIN, "readonly", "list-tabs", doc_id, "--json", "--ignore-sharing-checks"],
+        timeout_s=90,
+    )
+    tabs_list = json.loads(tabs_res.stdout) if tabs_res.stdout.strip() else []
+    for t_obj in tabs_list:
+        if isinstance(t_obj, dict) and str(t_obj.get("title", "")).strip().lower() == safe_title.lower():
+            return str(t_obj["tabId"])
+
+    create_res = _run_gdocs_retry(
+        [GDOCS_BIN, "mutate", "create-tab", doc_id, "--title", safe_title, "--json", "--ignore-sharing-checks"],
+        timeout_s=90,
+    )
+    created_data = json.loads(create_res.stdout) if create_res.stdout.strip().startswith("{") else {}
+    new_tid = str(created_data.get("tabId") or "").strip()
+    if new_tid:
+        return new_tid
+
+    # Re-list tabs if CLI printed human output
+    tabs_res2 = _run_gdocs_retry(
+        [GDOCS_BIN, "readonly", "list-tabs", doc_id, "--json", "--ignore-sharing-checks"],
+        timeout_s=90,
+    )
+    tabs_list2 = json.loads(tabs_res2.stdout) if tabs_res2.stdout.strip() else []
+    for t_obj in tabs_list2:
+        if isinstance(t_obj, dict) and str(t_obj.get("title", "")).strip().lower() == safe_title.lower():
+            return str(t_obj["tabId"])
+    raise RuntimeError(f"Failed to locate or create tab '{safe_title}' in {doc_id}")
+
+
+def _import_markdown_into_tab(
+    *,
+    key: str,
+    doc_id: str,
+    tab_id: str,
+    raw_body: str,
+    md_dir: Path,
+    spec_md_rel: str,
+    stage_suffix: str,
+) -> int:
+    """Stages preprocessed Markdown + images in a temporary scratch folder and imports into `tab_id` (`PAGELESS`)."""
+    import tempfile as _tempfile
+    with _tempfile.TemporaryDirectory(prefix=f"gdoc_{key.lower()}_{stage_suffix}_") as tmp_d:
+        tmp_root = Path(tmp_d)
+        assets_dir = tmp_root / f"gdoc-assets-{key.lower()}-{stage_suffix}"
+        staged_md_path = tmp_root / f"{stage_suffix}-gdoc.md"
+        cleaned_md, expected_images = preprocess_markdown_for_gdocs(
+            raw_body=raw_body,
+            md_dir=md_dir,
+            assets_dir=assets_dir,
+            spec_md_rel=spec_md_rel,
+        )
+        staged_md_path.write_text(cleaned_md, encoding="utf-8")
+        print(
+            f"[{key}:{tab_id}] Staged {stage_suffix} "
+            f"({len(cleaned_md):,} chars, {expected_images} local figures staged)"
+        )
+        imp_res = _run_gdocs_retry(
+            [
+                GDOCS_BIN,
+                "mutate",
+                "import-md",
+                str(staged_md_path),
+                "--update",
+                doc_id,
+                "--tab",
+                tab_id,
+                "--preset",
+                "bluedoc",
+                "--pageless=true",
+                "--max-image-width",
+                "580",
+                "--register-golink=false",
+                "--ignore-sharing-checks",
+            ],
+            timeout_s=150,
+            attempts=4,
+        )
+        return expected_images
+
+
 def sync_single_doc(spec: Dict[str, Any], export_pdf_dir: Optional[Path] = None) -> Dict[str, Any]:
     key = spec["key"]
     doc_id = spec["doc_id"]
@@ -975,60 +1099,58 @@ def sync_single_doc(spec: Dict[str, Any], export_pdf_dir: Optional[Path] = None)
         raw_body = build_curated_master_compendium_markdown()
         meta.setdefault(
             "subtitle",
-            "Complete 5-Workstream Reference Architecture, Executive One-Pagers, 12 Approved Simplified-Header Diagrams, 30/30 Multi-Cloud SaaS Matrix & Retina 3P UI Proofs.",
+            "Complete 5-Part Reference Architecture, Executive Summaries, 12 Approved Diagrams, and Live Retina Cloud Console & Commercial SaaS Proofs.",
         )
         meta.setdefault("reading_time", "35 min read")
 
-    assets_dir = md_dir / f"gdoc-assets-{key.lower()}"
-    staged_md_path = md_dir / f"{md_path.stem}-gdoc.md"
+    # 1. Rename Tab 1 (t.0) cleanly and import Customer-Facing Blog in PAGELESS mode (ZERO top marketing table per v0.2.0 Rule 7!)
+    tab1_title = str(spec.get("tab1_title") or "1. Customer-Facing Blog")
+    _ensure_doc_tab(doc_id, tab1_title, tab_id_override="t.0")
+    expected_images = _import_markdown_into_tab(
+        key=key,
+        doc_id=doc_id,
+        tab_id="t.0",
+        raw_body=raw_body,
+        md_dir=md_dir,
+        spec_md_rel=spec["md_rel"],
+        stage_suffix="tab1",
+    )
 
-    try:
-        cleaned_md, expected_images = preprocess_markdown_for_gdocs(
-            raw_body=raw_body,
-            md_dir=md_dir,
-            assets_dir=assets_dir,
-            spec_md_rel=spec["md_rel"],
+    # 2. Populate Tab 2 ("2. Internal Architecture & Implementation Guide") and Tab 3 ("3. Terminology Bible") when configured
+    synced_tabs = ["t.0"]
+    ig_rel = spec.get("internal_guide_rel")
+    if ig_rel and (ROOT_DIR / ig_rel).is_file():
+        ig_path = ROOT_DIR / ig_rel
+        _, ig_body = parse_frontmatter(ig_path.read_text(encoding="utf-8"))
+        tab2_id = _ensure_doc_tab(doc_id, "2. Internal Architecture & Implementation Guide")
+        _import_markdown_into_tab(
+            key=key,
+            doc_id=doc_id,
+            tab_id=tab2_id,
+            raw_body=ig_body,
+            md_dir=ig_path.parent,
+            spec_md_rel=ig_rel,
+            stage_suffix="tab2",
         )
-        staged_md_path.write_text(cleaned_md, encoding="utf-8")
-        print(
-            f"[{key}] Staged {staged_md_path.relative_to(ROOT_DIR)} "
-            f"({len(cleaned_md):,} chars, {expected_images} local figures staged)"
-        )
+        synced_tabs.append(tab2_id)
 
-        # 1. Import preprocessed Markdown into existing Google Doc tab t.0 with bluedoc preset
-        imp_res = subprocess.run(
-            [
-                GDOCS_BIN,
-                "mutate",
-                "import-md",
-                str(staged_md_path),
-                "--update",
-                doc_id,
-                "--tab",
-                "t.0",
-                "--preset",
-                "bluedoc",
-                "--pageless=false",
-                "--max-image-width",
-                "530",
-                "--register-golink=false",
-                "--ignore-sharing-checks",
-            ],
-            capture_output=True,
-            text=True,
+    term_rel = spec.get("terminology_rel")
+    if term_rel and (ROOT_DIR / term_rel).is_file():
+        term_path = ROOT_DIR / term_rel
+        _, term_body = parse_frontmatter(term_path.read_text(encoding="utf-8"))
+        tab3_id = _ensure_doc_tab(doc_id, "3. Terminology Bible")
+        _import_markdown_into_tab(
+            key=key,
+            doc_id=doc_id,
+            tab_id=tab3_id,
+            raw_body=term_body,
+            md_dir=term_path.parent,
+            spec_md_rel=term_rel,
+            stage_suffix="tab3",
         )
-        if imp_res.returncode != 0:
-            raise RuntimeError(
-                f"[{key}] gdocs mutate import-md failed (rc={imp_res.returncode}):\n"
-                f"STDOUT: {imp_res.stdout}\nSTDERR: {imp_res.stderr}"
-            )
-    finally:
-        if staged_md_path.exists():
-            staged_md_path.unlink()
-        if assets_dir.exists():
-            shutil.rmtree(assets_dir, ignore_errors=True)
+        synced_tabs.append(tab3_id)
 
-    # 2. Ensure Drive document title matches cleanly & grant google.com colleague reader access
+    # 3. Ensure Drive document title matches cleanly & grant google.com colleague reader access
     subprocess.run(
         [GDRIVE_BIN, "mutate", "rename", doc_id, spec["drive_title"], "--ignore-sharing-checks"],
         check=True,
@@ -1042,10 +1164,6 @@ def sync_single_doc(spec: Dict[str, Any], export_pdf_dir: Optional[Path] = None)
         text=True,
     )
 
-    # 3. Prepend 1-Row, 2-Column Google Cloud Executive Header Banner
-    slides_url = get_shareable_drive_url(spec["slides_id"])
-    prepend_gcp_executive_header_banner(doc_id, spec, meta, slides_url)
-
     def _run_with_retry(cmd: List[str], timeout_s: int = 90, attempts: int = 3) -> subprocess.CompletedProcess:
         last_err: Optional[Exception] = None
         for attempt in range(1, attempts + 1):
@@ -1058,50 +1176,52 @@ def sync_single_doc(spec: Dict[str, Any], export_pdf_dir: Optional[Path] = None)
         assert last_err is not None
         raise last_err
 
-    # 4. Verify inline images & links
-    imgs_res = _run_with_retry([GDOCS_BIN, "readonly", "list-images", doc_id, "--json"], timeout_s=60)
+    # 4. Verify inline images & links on Tab 1 (t.0)
+    imgs_res = _run_with_retry([GDOCS_BIN, "readonly", "list-images", doc_id, "--tab", "t.0", "--json"], timeout_s=150)
     imgs_json = json.loads(imgs_res.stdout) if imgs_res.stdout.strip() else []
     img_count = len(imgs_json) if isinstance(imgs_json, list) else len(imgs_json.get("images", []))
 
-    links_res = _run_with_retry([GDOCS_BIN, "readonly", "extract-links", doc_id, "--json"], timeout_s=60)
+    links_res = _run_with_retry([GDOCS_BIN, "readonly", "extract-links", doc_id, "--tab", "t.0", "--json"], timeout_s=150)
     links_data = json.loads(links_res.stdout) if links_res.stdout.strip() else []
     link_list = links_data if isinstance(links_data, list) else links_data.get("links", [])
     broken_escaped = [lk for lk in link_list if "\\_" in str(lk.get("url", ""))]
 
-    # 5. Export finished native Google Doc to downloadable Microsoft Word (.docx)
+    # 5. Export strictly Tab 1 (t.0) to downloadable Microsoft Word (.docx) — NEVER export Tab 2 / Tab 3 into customer .docx!
     WORD_OUT_DIR.mkdir(parents=True, exist_ok=True)
     docx_out = ROOT_DIR / spec["docx_rel"]
     try:
-        _run_with_retry([GDRIVE_BIN, "readonly", "export", doc_id, str(docx_out), "--format", "docx"], timeout_s=120)
+        _run_with_retry(
+            [GDOCS_BIN, "readonly", "export", doc_id, "--tab", "t.0", "--format", "docx", "--output", str(docx_out), "--ignore-sharing-checks"],
+            timeout_s=120,
+        )
     except subprocess.CalledProcessError as e:
         if ("exportSizeLimitExceeded" in str(e.stderr) or "too large" in str(e.stderr)) and docx_out.exists():
-            print(f"   ⚠️  [{key}] Google Drive export limit reached for massive doc ({doc_id}). Retaining existing verified {docx_out.name} ({docx_out.stat().st_size:,} B).")
+            print(f"   ⚠️  [{key}] Google Docs export limit reached for massive doc ({doc_id}). Retaining existing verified {docx_out.name} ({docx_out.stat().st_size:,} B).")
         else:
             raise
     restored_n = restore_lossless_verified_proof_pngs_in_docx(docx_out)
     if restored_n:
         print(f"   🔐 [{key}] Restored {restored_n} lossless 2880x1620 verified Retina PNG(s) in {docx_out.name}")
 
-    # Optional PDF export to scratch for visual inspection
+    # Optional Tab-1 PDF export to scratch for visual inspection
     if export_pdf_dir is not None:
         export_pdf_dir.mkdir(parents=True, exist_ok=True)
         pdf_out = export_pdf_dir / f"{key.lower()}_verified.pdf"
-        subprocess.run(
-            [GDRIVE_BIN, "readonly", "export", doc_id, str(pdf_out), "--format", "pdf"],
-            check=True,
-            capture_output=True,
-            text=True,
+        _run_with_retry(
+            [GDOCS_BIN, "readonly", "export", doc_id, "--tab", "t.0", "--format", "pdf", "--output", str(pdf_out), "--ignore-sharing-checks"],
+            timeout_s=120,
         )
 
     share_url = get_shareable_doc_url(doc_id)
     print(
-        f"✅ [{key}] Synced Google Doc ({img_count}/{expected_images} images, "
+        f"✅ [{key}] Synced {len(synced_tabs)}-Tab PAGELESS Google Doc ({img_count}/{expected_images} Tab-1 images, "
         f"{len(link_list)} links, {len(broken_escaped)} escaped-url issues) "
-        f"& exported {spec['docx_rel']} ({docx_out.stat().st_size:,} B) -> {share_url}"
+        f"& exported Tab-1 {spec['docx_rel']} ({docx_out.stat().st_size:,} B) -> {share_url}"
     )
     return {
         "key": key,
         "doc_id": doc_id,
+        "tabs": synced_tabs,
         "share_url": share_url,
         "images": img_count,
         "expected_images": expected_images,
@@ -1163,8 +1283,8 @@ def refresh_cloud_viewer_manifest() -> None:
         m_doc_rk = re.search(r"[?&](resourcekey=[^&#]+)", final_doc_url)
         doc_rk = m_doc_rk.group(1) if m_doc_rk else ""
         preview_url = f"https://docs.google.com/document/d/{spec['doc_id']}/preview" + (f"?{doc_rk}" if doc_rk else "")
-        pdf_url = f"https://docs.google.com/document/d/{spec['doc_id']}/export?format=pdf" + (f"&{doc_rk}" if doc_rk else "")
-        docx_url = f"https://docs.google.com/document/d/{spec['doc_id']}/export?format=docx" + (f"&{doc_rk}" if doc_rk else "")
+        pdf_url = f"https://docs.google.com/document/d/{spec['doc_id']}/export?format=pdf&tab=t.0" + (f"&{doc_rk}" if doc_rk else "")
+        docx_url = f"https://docs.google.com/document/d/{spec['doc_id']}/export?format=docx&tab=t.0" + (f"&{doc_rk}" if doc_rk else "")
         d_entry.update(
             {
                 "key": dkey,

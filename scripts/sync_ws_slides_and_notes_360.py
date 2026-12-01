@@ -81,17 +81,50 @@ WS4_WS5_TEXT_REPLACEMENTS: list[tuple[str, str]] = [
     ("Zero Flattened Images", "Live Console & SaaS Proofs"),
 ]
 
+WS1_EXEC_TEXT_REPLACEMENTS: list[tuple[str, str]] = [
+    ("SLIDES 09–10", "SLIDES 09–11"),
+    ("Live Model Armor Console Proof & ROI", "Live Console, SaaS Proof & Executive ROI"),
+    (
+        "Live Google Cloud Model Armor & Cloud Armor WAF proofs, 89.1% token savings & ~74% TCO.",
+        "Live Google Cloud Model Armor & ThoughtSpot SaaS proofs, 89.1% token savings & portfolio reuse.",
+    ),
+    (
+        "~12x–40x Baseline (premium regulated SKU)",
+        "Dedicated Enclave (regulated enterprise tier)",
+    ),
+    (
+        "Quantified Benefits: 89.1% Token Savings, ~74% Lower TCO & Bank-Grade Compliance",
+        "Quantified Benefits: 89.1% Token Savings, Shared Control Plane & Bank-Grade Compliance",
+    ),
+    (
+        "1.04x tiered portfolio run-rate vs. 4.0x dedicated project sprawl",
+        "Shared Pattern A Hub + isolated Pattern B/C enterprise spokes",
+    ),
+    ("Monthly Run-Rate (1,000 Tenants)", "Portfolio Footprint (1,000 Tenants)"),
+    ("4.0x Run-Rate (100% Baseline)", "Dedicated Per-Tenant Sprawl"),
+    ("Lower 1,000-Tenant Infra TCO", "Tiered Portfolio Mix"),
+    ("1.04x Run-Rate (-74% TCO)", "Shared Hub + 50 Spokes"),
+    ("~74% Lower Infra Run-Rate", "950/50 Tiered Portfolio"),
+    ("~74%", "950 / 50"),
+]
+
+_V020_JSON_PATH = ROOT_DIR / "data" / "v020_slide_replacements.json"
+V020_SLIDE_REPLACEMENTS: list[tuple[str, str]] = [
+    (str(pair[0]), str(pair[1]))
+    for pair in json.loads(_V020_JSON_PATH.read_text(encoding="utf-8"))
+]
+
 LIVE_GSLIDES_PAIRS: list[tuple[str, str, list[tuple[str, str]]]] = [
-    ("ws1-12slide-visual-deck.pptx", "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w", []),
-    ("ws2-12slide-visual-deck.pptx", "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", []),
-    ("ws3-12slide-visual-deck.pptx", "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac", WS3_TEXT_REPLACEMENTS),
-    ("ws4-12slide-visual-deck.pptx", "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c", WS4_WS5_TEXT_REPLACEMENTS),
-    ("ws5-12slide-visual-deck.pptx", "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A", WS4_WS5_TEXT_REPLACEMENTS),
-    ("ws1-executive-architecture-11slide-deck.pptx", "1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg", []),
-    ("ws2-executive-architecture-10slide-deck.pptx", "1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI", []),
-    ("ws3-executive-architecture-10slide-deck.pptx", "1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A", []),
-    ("ws4-executive-architecture-10slide-deck.pptx", "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s", []),
-    ("ws5-executive-architecture-10slide-deck.pptx", "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA", []),
+    ("ws1-12slide-visual-deck.pptx", "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w", V020_SLIDE_REPLACEMENTS),
+    ("ws2-12slide-visual-deck.pptx", "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", V020_SLIDE_REPLACEMENTS),
+    ("ws3-12slide-visual-deck.pptx", "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac", WS3_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("ws4-12slide-visual-deck.pptx", "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("ws5-12slide-visual-deck.pptx", "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("ws1-executive-architecture-11slide-deck.pptx", "1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg", WS1_EXEC_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("ws2-executive-architecture-10slide-deck.pptx", "1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI", V020_SLIDE_REPLACEMENTS),
+    ("ws3-executive-architecture-10slide-deck.pptx", "1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A", V020_SLIDE_REPLACEMENTS),
+    ("ws4-executive-architecture-10slide-deck.pptx", "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s", V020_SLIDE_REPLACEMENTS),
+    ("ws5-executive-architecture-10slide-deck.pptx", "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA", V020_SLIDE_REPLACEMENTS),
     ("geap-multi-tenancy-all-workstreams-editable-slides.pptx", "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc", []),
     ("geap-bare-minimum-12slide-architecture-deck.pptx", "1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk", []),
     ("saas-10-visual-verification-atlas-16slide-deck.pptx", "1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs", []),
@@ -169,6 +202,8 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
     for phrase in [
         "Hi everyone — let's walk through this architecture together.",
         "Hi everyone — let's walk through this architecture and its live verification proofs together.",
+        "Hi everyone, let's walk through this architecture together.",
+        "Hi everyone, let's walk through this architecture and its live verification proofs together.",
         "That's the complete end-to-end picture.",
         "Key architectural invariants and live Cloud Console verification proofs remain enforced fail-closed.",
         *LEAD_CUES,
@@ -184,6 +219,8 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
 
     for p in paras:
         txt, qstore = _mask_quoted_literals(p)
+        if "VISUAL MASTER COMPENDIUM" in txt or "12-this slide%" in txt:
+            continue
         # Fix missing space after sentence-ending period (e.g. order.This -> order. This)
         txt = re.sub(r"([a-z0-9\])])\.([A-Z])", r"\1. \2", txt)
 
@@ -224,7 +261,7 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
         txt = re.sub(r"^Illustrates\b", "This diagram illustrates", txt)
         txt = re.sub(r"^Explains\b", "This sequence explains", txt)
 
-        # Canonical WS3 & series technical token alignment FIRST (preserving '21 CFR Part 11')
+        # Canonical WS3 & v0.2.0 Terminology Bible alignment FIRST (preserving '21 CFR Part 11')
         txt = re.sub(r"HIPAA\s*(?:/|&)\s*HITECH", "HIPAA and 21 CFR Part 11", txt, flags=re.I)
         txt = txt.replace("HTTP 403 CMEK_DENIED", "HTTP 423 Locked (CMEK_LOCKED)")
         txt = txt.replace("CMEK_DENIED", "CMEK_LOCKED")
@@ -236,6 +273,29 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
             "Hop 4 safety interceptor traps to purge L1 memory",
             "60-second KMS heartbeat and Hop 4 interceptor trap to purge Valkey L1 memory in under 5 seconds",
         )
+        for v_old, v_new in (
+            ("Vertex AI Model Armor", "Model Armor"),
+            ("Vertex AI Agent Engine", "Agent Engine"),
+            ("Vertex Agent Engine", "Agent Engine"),
+            ("global Vertex endpoints", "global Gemini endpoints"),
+            ("regional Vertex CMEK", "regional Gemini CMEK"),
+            ("per-tenant Vertex RPM quotas", "per-tenant Gemini RPM quotas"),
+            ("uvicorn --workers 1 alone fails", "single-process async multiplexing alone fails"),
+            ("blows up infrastructure COGS by 15x", "multiplies dedicated control-plane overhead"),
+            ("1.0x baseline COGS model", "pooled multi-tenant baseline"),
+            ("at 1.0x baseline COGS", "on a shared pooled baseline"),
+            ("holding blended COGS around 1.8x at a 950/50 tenant split", "keeping Hub compute shared across a 950/50 tenant split"),
+            ("and ~1.8x blended COGS at a 5 percent enterprise spoke ratio", "and shared Hub efficiency at a 5 percent enterprise spoke ratio"),
+            ("from 1.0x COGS Pooled SaaS to 1.8x–2.8x Dynamic Hybrid PSC Spokes and ~15x Sovereign Silos", "from Pooled SaaS to Dynamic Hybrid PSC Spokes and Dedicated Sovereign Silos"),
+            ("puts COGS, isolation boundaries, prefix-cache FinOps", "puts isolation boundaries, prefix-cache efficiency"),
+            ("cuts portfolio infrastructure spend from 4.0x down to 1.04x—a 74% TCO reduction", "eliminates redundant control-plane sprawl while isolating regulated accounts"),
+            ("reducing infrastructure COGS by roughly fifteen-fold compared to all-silo deployments", "eliminating per-tenant control-plane duplication compared to all-silo deployments"),
+            ("Pattern B costs roughly 15x a pooled tenant, which is why you never put commercial accounts here.", "Pattern B provisions a dedicated cloud enclave per tenant, which is why we reserve it for regulated accounts."),
+            ("brings blended infrastructure COGS down to 1.8x—an 88 percent reduction compared to running all silos,", "keeps Hub compute shared across 950 commercial accounts while isolating 50 enterprise spokes,"),
+            ("our WS1 Hop ", "our Hop "),
+        ):
+            txt = txt.replace(v_old, v_new)
+        txt = txt.replace(" — ", ", ").replace("—", ", ")
 
         # Context-aware natural replacements for structural references
         txt = re.sub(r"\s*\(\s*(?:WS\d+|Ws\d+|Part\s+\d+|PART\s+\d+)\s*\)", "", txt)
@@ -313,9 +373,9 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
         paras_out = list(deduped)
         if idx == 0:
             greeting = (
-                "Hi everyone — let's walk through this architecture together."
+                "Hi everyone, let's walk through this architecture together."
                 if paras_out
-                else "Hi everyone — let's walk through this architecture and its live verification proofs together."
+                else "Hi everyone, let's walk through this architecture and its live verification proofs together."
             )
             if not paras_out or not re.match(r"^\s*(?:hi|hello)\b", paras_out[0], re.I):
                 paras_out = [greeting] + paras_out
@@ -489,14 +549,36 @@ def update_local_pptx(pptx_path: Path, text_replacements: list[tuple[str, str]])
     return humanized_notes
 
 
+def _run_cli_retry(cmd: list[str], timeout_s: int = 90, attempts: int = 4) -> subprocess.CompletedProcess:
+    last_exc: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=timeout_s,
+            )
+            if proc.returncode == 0:
+                return proc
+            err_s = (proc.stderr or proc.stdout or "").strip()
+            last_exc = RuntimeError(f"Command {cmd[:4]} failed (rc={proc.returncode}): {err_s[:400]}")
+            if attempt < attempts - 1:
+                time.sleep(6 * (attempt + 1))
+                continue
+            raise last_exc
+        except subprocess.TimeoutExpired as exc:
+            last_exc = exc
+            if attempt < attempts - 1:
+                time.sleep(6 * (attempt + 1))
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
+
+
 def sync_live_gslides(pres_id: str, text_replacements: list[tuple[str, str]], notes_by_index: list[str]) -> None:
-    ls_proc = subprocess.run(
-        [GSLIDES_BIN, "readonly", "list-slides", pres_id, "--json"],
-        check=True,
-        capture_output=True,
-        text=True,
-        timeout=45,
-    )
+    ls_proc = _run_cli_retry([GSLIDES_BIN, "readonly", "list-slides", pres_id, "--json"], timeout_s=60)
     slides_arr = json.loads(ls_proc.stdout)
     if isinstance(slides_arr, dict):
         slides_arr = slides_arr.get("slides") or []
@@ -517,22 +599,7 @@ def sync_live_gslides(pres_id: str, text_replacements: list[tuple[str, str]], no
         json.dump(ops, tf, indent=2)
         tf_path = tf.name
     try:
-        for attempt in range(4):
-            proc = subprocess.run(
-                [GSLIDES_BIN, "mutate", "batch", pres_id, "-f", tf_path],
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
-            if proc.returncode == 0:
-                break
-            err_s = (proc.stderr or proc.stdout or "").strip()
-            if attempt < 3 and (
-                "429" in err_s or "Quota" in err_s or "RATE_LIMIT" in err_s or "exhausted" in err_s.lower()
-            ):
-                time.sleep(12 * (attempt + 1))
-                continue
-            raise RuntimeError(f"gslides mutate batch {pres_id} failed: {err_s}")
+        _run_cli_retry([GSLIDES_BIN, "mutate", "batch", pres_id, "-f", tf_path], timeout_s=150, attempts=4)
     finally:
         os.unlink(tf_path)
 
@@ -541,12 +608,9 @@ def export_live_previews(pres_id: str, preview_dir: Path, expected_count: int) -
     preview_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="gslides_prev_") as tmp_d:
         pdf_p = Path(tmp_d) / "deck.pdf"
-        subprocess.run(
+        _run_cli_retry(
             [GDRIVE_BIN, "readonly", "export", pres_id, str(pdf_p), "--format", "pdf"],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=60,
+            timeout_s=90,
         )
         subprocess.run(
             [PDFTOPPM_BIN, "-png", "-r", "150", str(pdf_p), str(Path(tmp_d) / "page")],
@@ -578,8 +642,8 @@ def main() -> None:
         sync_live_gslides(pres_id, repls, notes_cache[pptx_name])
         print(f"  ✓ Live Google Slides {pres_id} <- {pptx_name}")
 
-    print("[3/4] Exporting fresh live PDF -> PNG previews for mutated Lean decks & refreshing preview mtimes...")
-    for pptx_name, pres_id, repls in LIVE_GSLIDES_PAIRS[:5]:
+    print("[3/4] Exporting fresh live PDF -> PNG previews for all 10 mutated WS1-WS5 Lean & Exec decks & refreshing preview mtimes...")
+    for pptx_name, pres_id, repls in LIVE_GSLIDES_PAIRS[:10]:
         stem = pptx_name[:-5]
         prev_dir = slides_dir / "previews" / stem
         if repls:
@@ -593,7 +657,23 @@ def main() -> None:
     manifest_p = slides_dir / "cloud_viewer_manifest.json"
     manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    for _, sentry in manifest.get("slides", {}).items():
+    slide_title_overrides = {
+        "WS1": "Part 1 · Reference Architecture, Taxonomy & 5-Hop Baseline (10-Slide Lean Visual Deck)",
+        "WS2": "Part 2 · Pattern A: The Pooled Architecture (8-Slide Lean Visual Deck)",
+        "WS3": "Part 3 · Pattern B: The Dedicated Silo Architecture (7-Slide Lean Visual Deck)",
+        "WS4": "Part 4 · Pattern C: The Hybrid Bridge Architecture (9-Slide Lean Visual Deck)",
+        "WS5": "Part 5 · Topology Decision Guide & Multi-Agent Catalog (9-Slide Lean Visual Deck)",
+        "ALL": "Parts 1–5 Master Deck (25 Slides • 12 Approved Architecture Diagrams)",
+        "BARE_MIN_12": "[12-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1–5)",
+        "WS1_EXEC": "Part 1 Executive Architecture (11-Slide Narrative Deck)",
+        "WS2_EXEC": "Part 2 Executive Architecture (10-Slide Narrative Deck)",
+        "WS3_EXEC": "Part 3 Executive Architecture (10-Slide Narrative Deck)",
+        "WS4_EXEC": "Part 4 Executive Architecture (10-Slide Narrative Deck)",
+        "WS5_EXEC": "Part 5 Executive Architecture (10-Slide Narrative Deck)",
+    }
+    for skey, sentry in manifest.get("slides", {}).items():
+        if skey in slide_title_overrides:
+            sentry["title"] = slide_title_overrides[skey]
         pptx_rel = sentry.get("pptxPath")
         if pptx_rel and (ROOT_DIR / pptx_rel).is_file():
             raw_b = (ROOT_DIR / pptx_rel).read_bytes()
@@ -602,6 +682,8 @@ def main() -> None:
                 sentry["sha256"] = new_sha
                 sentry["sizeBytes"] = len(raw_b)
                 sentry["syncedAt"] = now_iso
+    if isinstance(manifest.get("verifiedProofs"), dict):
+        manifest["verifiedProofs"]["folderName"] = "Google Cloud · Verified SaaS UI Proofs & Receipts"
     for _, dentry in manifest.get("docs", {}).items():
         md_rel = dentry.get("mdPath")
         if md_rel and (ROOT_DIR / md_rel).is_file():

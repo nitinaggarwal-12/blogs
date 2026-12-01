@@ -921,9 +921,10 @@ def get_capabilities() -> Dict[str, Any]:
             "inlineStructuredEditors": True,
             "twoWayDrawioSync": True,
             "conflictSafeDriveSync": True,
-            "deterministicGateChecks": 13,
+            "deterministicGateChecks": 14,
             "hardening": {
                 "d13NumericCoverage": True,
+                "d14V020TerminologyAndStructure": True,
                 "groundingRedirectResolution": True,
                 "staticAstGuard": True,
                 "destructiveCmdGuard": True,
@@ -1428,6 +1429,168 @@ def _sync_inline_code_with_starter(bp: Dict[str, Any], slide_plan: Optional[Dict
             sl["calloutValue"] = _strip_provenance_enum_suffix(str(sl["calloutValue"]))
 
 
+# October 2026 Gemini Brand Unification & v0.2.0 Customer-Facing Prose Guard
+# Retires deprecated agent-platform brand terms ONLY while preserving standalone GA GCP products
+# (Vertex AI Vector Search, Vertex AI Custom Jobs, Vertex AI Workbench, Vertex AI Feature Store,
+# Vertex AI Pipelines, Vertex AI Model Registry, Vertex AI Search, Vertex AI Service Agent),
+# code/IAM identifiers, LaTeX math, and claimLedger-backed FinOps '$' figures.
+V020_RETIRED_AGENT_BRAND_SUBS: Tuple[Tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\b(?:GEAP|Gemini\s+Enterprise\s+Agent\s+Platform)\s+Sandboxes\b", re.IGNORECASE), "Agent Sandboxes in Gemini"),
+    (re.compile(r"\bVertex\s+(?:AI\s+)?Agent\s+Engine\s+Sandboxes\b", re.IGNORECASE), "Agent Sandboxes in Gemini"),
+    (re.compile(r"\bVertex\s+(?:AI\s+)?Agent\s+Engine\s+Sessions\b", re.IGNORECASE), "sessions in Gemini"),
+    (re.compile(r"\bVertex\s+(?:AI\s+)?Agent\s+Engine\s+Runtime\b", re.IGNORECASE), "agent runtime in Gemini"),
+    (re.compile(r"\b(?:Model\s+Garden\s+in\s+Gemini(?:\s+Enterprise)?\s+platform|Gemini\s+model\s+garden)\b", re.IGNORECASE), "Model Garden"),
+    (re.compile(r"\bGemini\s+Enterprise\s+Agent\s+Platform\b", re.IGNORECASE), "Agent Engine"),
+    (re.compile(r"\bGEAP\b"), "Agent Engine"),
+    (re.compile(r"\bGemini\s+(?:Enterprise\s+)?platform\b", re.IGNORECASE), "Gemini"),
+    (re.compile(r"\bVertex\s+AI\s+Agent\s+Engine\b", re.IGNORECASE), "Agent Engine"),
+    (re.compile(r"\bVertex\s+Agent\s+Engine\b", re.IGNORECASE), "Agent Engine"),
+    (re.compile(r"\bVertex\s+AI\s+Memory\s+Bank\b", re.IGNORECASE), "Memory Bank"),
+    (re.compile(r"\bVertex\s+AI\s+Agent\s+Builder\b", re.IGNORECASE), "Gemini Enterprise"),
+    (re.compile(r"\bVertex\s+AI\s+Model\s+Armor\b", re.IGNORECASE), "Model Armor"),
+    (re.compile(r"\bVertex\s+AI\s+Gemini\b", re.IGNORECASE), "Gemini"),
+    (re.compile(r"\bVertex\s+AI\s+context\s+caching\b", re.IGNORECASE), "Gemini context caching"),
+    (re.compile(r"\bVertex\s+AI\s+ContextCacheConfig\b", re.IGNORECASE), "Gemini ContextCacheConfig"),
+    (re.compile(r"\bWorkstream\s+([1-5])\b", re.IGNORECASE), r"Part \1"),
+)
+
+V020_RETIRED_AGENT_BRAND_CHECK_RE = re.compile(
+    r"\b(?:GEAP|Gemini\s+Enterprise\s+Agent\s+Platform|Gemini\s+(?:Enterprise\s+)?platform|"
+    r"Gemini\s+model\s+garden|Vertex\s+(?:AI\s+)?Agent\s+Engine(?:\s+(?:Sandboxes|Sessions|Runtime))?|"
+    r"Vertex\s+AI\s+Memory\s+Bank|Vertex\s+AI\s+Agent\s+Builder|Vertex\s+AI\s+Model\s+Armor|"
+    r"Vertex\s+AI\s+Gemini|Vertex\s+AI\s+context\s+caching|Vertex\s+AI\s+ContextCacheConfig|"
+    r"Workstream\s+[1-5])\b",
+    re.IGNORECASE,
+)
+
+_V020_MASK_STEPS: Tuple[re.Pattern[str], ...] = (
+    re.compile(r"`[^`\n]+`|\$\$[\s\S]*?\$\$"),
+    re.compile(r"https?://[^\s<>)\]]+"),
+    re.compile(r"\$(?!\s|\d)[^$\n]+?(?<!\s)\$"),
+    re.compile(r"\$\d[^$\n]{0,48}\\[A-Za-z][^$\n]*?(?<!\s)\$"),
+    re.compile(
+        r"\$\d[\d,]*(?:\.\d+)?(?:\s*(?:[KMBTkmbt]\b|million\b|billion\b|trillion\b))?"
+        r"(?:[–-]\$?\d[\d,]*(?:\.\d+)?[KMBTkmbt]?)?(?:/[A-Za-z0-9]+)?"
+    ),
+)
+
+
+def _mask_v020_code_urls_currency_and_math(text: str, replace_with_space: bool = False) -> Tuple[str, List[str]]:
+    """Masks inline code, display/inline LaTeX math, URLs, and FinOps '$' tokens without pairing two currency '$' values on one line."""
+    protected: List[str] = []
+
+    def _stash(m: re.Match[str]) -> str:
+        if replace_with_space:
+            return " "
+        protected.append(m.group(0))
+        return f"\uE030{len(protected) - 1}\uE031"
+
+    work = str(text or "")
+    for pat in _V020_MASK_STEPS:
+        work = pat.sub(_stash, work)
+    return work, protected
+
+
+def sanitize_v020_customer_prose(text: str, *, is_code: bool = False) -> str:
+    """Applies October 2026 Gemini Brand Unification & v0.2.0 prose em-dash retirement without touching code, URLs, currency, math, or GA Vertex products."""
+    s = str(text or "")
+    if not s or is_code:
+        return s
+    work, protected = _mask_v020_code_urls_currency_and_math(s, replace_with_space=False)
+    for rx, rep in V020_RETIRED_AGENT_BRAND_SUBS:
+        work = rx.sub(rep, work)
+    work = work.replace(" — ", " · ")
+    work = re.sub(r"(?<=\S)—(?=\S)", ", ", work)
+    work = work.replace("—", " · ")
+    return re.sub(r"\uE030(\d+)\uE031", lambda m: protected[int(m.group(1))], work)
+
+
+def sanitize_blueprint_v020_in_place(bp: Dict[str, Any]) -> Dict[str, Any]:
+    """Ensures every Studio blueprint carries clean v0.2.0 customer prose and a zero-index-shift useCase narrative."""
+    if not isinstance(bp, dict):
+        return bp
+    for top_fld in ("title", "subtitle", "summary", "domain", "audience"):
+        if bp.get(top_fld):
+            bp[top_fld] = sanitize_v020_customer_prose(str(bp[top_fld]))
+    if isinstance(bp.get("keyTakeaways"), list):
+        bp["keyTakeaways"] = [sanitize_v020_customer_prose(str(t)) for t in bp["keyTakeaways"]]
+    raw_uc = sanitize_v020_customer_prose(str(bp.get("useCase") or "")).strip()
+    if not raw_uc:
+        dom_s = str(bp.get("domain") or "Google Cloud Architecture").strip()
+        aud_s = str(bp.get("audience") or "Solutions Architects & Platform Engineers").strip()
+        sub_s = str(bp.get("subtitle") or bp.get("title") or "").strip().rstrip(".")
+        raw_uc = (
+            f"In production {dom_s} environments, {aud_s} need deterministic identity propagation, "
+            f"governed tool execution, and verifiable isolation boundaries across every request hop. "
+            f"This blueprint addresses that operational requirement directly: {sub_s}."
+        )
+    bp["useCase"] = raw_uc
+    if isinstance(bp.get("heroVisual"), dict) and bp["heroVisual"].get("caption"):
+        bp["heroVisual"]["caption"] = sanitize_v020_customer_prose(str(bp["heroVisual"]["caption"]))
+    for sec in (bp.get("sections") or []):
+        if not isinstance(sec, dict):
+            continue
+        if sec.get("heading"):
+            sec["heading"] = sanitize_v020_customer_prose(str(sec["heading"]))
+        if isinstance(sec.get("paragraphs"), list):
+            sec["paragraphs"] = [sanitize_v020_customer_prose(str(p)) for p in sec["paragraphs"]]
+        if isinstance(sec.get("bullets"), list):
+            sec["bullets"] = [sanitize_v020_customer_prose(str(b)) for b in sec["bullets"]]
+        for vis in (sec.get("visuals") or []):
+            if isinstance(vis, dict) and vis.get("caption"):
+                vis["caption"] = sanitize_v020_customer_prose(str(vis["caption"]))
+        for cb in (sec.get("codeBlocks") or []):
+            if isinstance(cb, dict) and cb.get("caption"):
+                cb["caption"] = sanitize_v020_customer_prose(str(cb["caption"]))
+        tbl = sec.get("table")
+        if isinstance(tbl, dict):
+            if isinstance(tbl.get("headers"), list):
+                tbl["headers"] = [sanitize_v020_customer_prose(str(h)) for h in tbl["headers"]]
+            if isinstance(tbl.get("rows"), list):
+                tbl["rows"] = [
+                    [sanitize_v020_customer_prose(str(c)) for c in rr]
+                    for rr in tbl["rows"]
+                    if isinstance(rr, list)
+                ]
+    for sl in (bp.get("slides") or []):
+        if not isinstance(sl, dict):
+            continue
+        for sfld in ("kicker", "title", "subtitle", "calloutLabel", "calloutValue"):
+            if sl.get(sfld):
+                sl[sfld] = sanitize_v020_customer_prose(str(sl[sfld]))
+        if isinstance(sl.get("bullets"), list):
+            sl["bullets"] = [sanitize_v020_customer_prose(str(b)) for b in sl["bullets"]]
+        stbl = sl.get("table")
+        if isinstance(stbl, dict):
+            if isinstance(stbl.get("headers"), list):
+                stbl["headers"] = [sanitize_v020_customer_prose(str(h)) for h in stbl["headers"]]
+            if isinstance(stbl.get("rows"), list):
+                stbl["rows"] = [
+                    [sanitize_v020_customer_prose(str(c)) for c in rr]
+                    for rr in stbl["rows"]
+                    if isinstance(rr, list)
+                ]
+        if sl.get("speakerNotes"):
+            # Retire deprecated brand names in speaker notes while preserving spoken pause cues ('Hi everyone — let's')
+            sn_work = str(sl["speakerNotes"])
+            for rx, rep in V020_RETIRED_AGENT_BRAND_SUBS:
+                sn_work = rx.sub(rep, sn_work)
+            sl["speakerNotes"] = sn_work
+    for fq in (bp.get("faq") or []):
+        if isinstance(fq, dict):
+            if fq.get("question"):
+                fq["question"] = sanitize_v020_customer_prose(str(fq["question"]))
+            if fq.get("answer"):
+                fq["answer"] = sanitize_v020_customer_prose(str(fq["answer"]))
+    for rf in (bp.get("references") or []):
+        if isinstance(rf, dict):
+            if rf.get("title"):
+                rf["title"] = sanitize_v020_customer_prose(str(rf["title"]))
+            if rf.get("note"):
+                rf["note"] = sanitize_v020_customer_prose(str(rf["note"]))
+    return bp
+
+
 def normalize_blueprint(
     raw: Dict[str, Any],
     prompt: str,
@@ -1818,6 +1981,9 @@ def normalize_blueprint(
         for sl in bp_out.get("slides") or []:
             if isinstance(sl, dict) and sl.get("calloutValue"):
                 sl["calloutValue"] = _strip_provenance_enum_suffix(str(sl["calloutValue"]))
+    if raw.get("useCase"):
+        bp_out["useCase"] = _sanitize_for_public_output(str(raw["useCase"])).strip()
+    sanitize_blueprint_v020_in_place(bp_out)
     return bp_out
 
 
@@ -3237,6 +3403,7 @@ def compile_blog_markdown(
     outline: Optional[List[Dict[str, Any]]] = None,
     diags_map: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> str:
+    sanitize_blueprint_v020_in_place(bp)
     proofs = proofs or []
     ex_u = extra_urls or {}
     plan = slide_plan if isinstance(slide_plan, dict) else (bp.get("slidePlan") if isinstance(bp.get("slidePlan"), dict) else None)
@@ -3248,6 +3415,8 @@ def compile_blog_markdown(
         f"# {bp['title']}",
         "",
         f"> **{bp['subtitle']}**",
+        "",
+        "*Contributors: Google Cloud Forward Deployed Engineering & AI Architecture Team*",
         "",
         f"*Category: {cat_short} · Domain: {bp['domain']} · Audience: {bp['audience']} · {bp['estimatedReadMinutes']} min read*",
         "",
@@ -3261,6 +3430,17 @@ def compile_blog_markdown(
         lines.append("")
         for tk in bp["keyTakeaways"]:
             lines.append(f"- {tk}")
+        lines.append("")
+
+    has_use_case_sec = any(
+        str(s.get("heading") or "").strip().lower().startswith("use case")
+        for s in (bp.get("sections") or [])
+        if isinstance(s, dict)
+    )
+    if not has_use_case_sec and str(bp.get("useCase") or "").strip():
+        lines.append("## Use Case")
+        lines.append("")
+        lines.append(str(bp["useCase"]).strip())
         lines.append("")
 
     if isinstance(bp.get("heroVisual"), dict) and bp["heroVisual"].get("relPath"):
@@ -3327,7 +3507,7 @@ def compile_blog_markdown(
         lines.append(f"![Figure {fn}: {ft}](diagrams/{slug}-{dk}.svg)")
         lines.append("")
         suffix_fl = "" if (not fl or ft.rstrip().endswith(")") or fl.lower() in ft.lower()) else f" ({fl})"
-        lines.append(f"*Figure {fn}: {ft}{suffix_fl} — [Edit in Studio](/drawio-editor?id={pid})*")
+        lines.append(f"*Figure {fn}: {ft}{suffix_fl} · [Edit in Studio](/drawio-editor?id={pid})*")
         lines.append("")
 
     def _emit_md_section(sec: Dict[str, Any]) -> None:
@@ -3450,7 +3630,7 @@ def compile_blog_markdown(
         lines.append("## References")
         lines.append("")
         for rf in bp["references"]:
-            note = f" — {rf['note']}" if rf.get("note") else ""
+            note = f" · {rf['note']}" if rf.get("note") else ""
             lines.append(f"- [{rf['title']}]({rf['url']}){note}")
         lines.append("")
 
@@ -4413,6 +4593,30 @@ def run_deterministic_quality_gate(
         else f"Un-ledgered quantitative claims: {', '.join(unledgered_claims[:6])}",
     )
 
+    md_no_fences = re.sub(r"```[\s\S]*?```", " ", md_text or "")
+    md_prose_only, _ = _mask_v020_code_urls_currency_and_math(md_no_fences, replace_with_space=True)
+    has_use_case_hdr = bool(re.search(r"^#{2,3}\s+Use\s+Case\b", md_no_fences, re.IGNORECASE | re.MULTILINE))
+    slide_visible_chunks: List[str] = []
+    for sl_d14 in (bp.get("slides") or []):
+        if isinstance(sl_d14, dict):
+            for k_d14 in ("kicker", "title", "subtitle", "calloutLabel", "calloutValue"):
+                if sl_d14.get(k_d14):
+                    slide_visible_chunks.append(str(sl_d14[k_d14]))
+            for b_d14 in (sl_d14.get("bullets") or []):
+                slide_visible_chunks.append(str(b_d14))
+    slide_prose_only, _ = _mask_v020_code_urls_currency_and_math("\n".join(slide_visible_chunks), replace_with_space=True)
+    brand_hits = V020_RETIRED_AGENT_BRAND_CHECK_RE.findall(md_prose_only + "\n" + slide_prose_only)
+    emdash_hits = md_prose_only.count("—") + slide_prose_only.count("—")
+    d14_ok = has_use_case_hdr and (not brand_hits) and (emdash_hits == 0)
+    _add(
+        "D-14",
+        "v0.2.0 Terminology Bible, Use Case & Prose Hygiene",
+        d14_ok,
+        "## Use Case present; 0 retired agent-platform brand terms; 0 prose em-dashes."
+        if d14_ok
+        else f"useCaseHdr={has_use_case_hdr}, retiredBrandHits={brand_hits[:4]}, proseEmdashes={emdash_hits}",
+    )
+
     ooxml_integrity = _hardening.validate_ooxml_package_integrity(
         pptx_bytes,
         docx_bytes,
@@ -4841,7 +5045,7 @@ def run_orthogonal_llm_judge(
                 label="Blog Content & Prose",
                 j_model=judge_model,
                 applicable=True,
-                det_status="PASS (D-01, D-06, D-08, D-13)",
+                det_status="PASS (D-01, D-06, D-08, D-13, D-14)",
                 fallback_score=fb_score_a,
             ),
             "diagrams": _norm_art(
@@ -5212,6 +5416,7 @@ def compile_and_save_blog(
     if eff_plan is not None:
         blueprint["slidePlan"] = eff_plan
     blueprint["includeStarterCode"] = eff_inc_code
+    sanitize_blueprint_v020_in_place(blueprint)
 
     blog_dir = get_storage_root() / slug
     for sub in ("diagrams", "slides", "docs", "audio", "proofs", "video", "revisions"):
@@ -5296,6 +5501,14 @@ def compile_and_save_blog(
             slide_plan=eff_plan, outline=eff_outline if eff_plan else None, diags_map=diags,
         )
         (blog_dir / "docs" / f"{slug}-whitepaper.docx").write_bytes(docx_b)
+        ig_md = _docx_gdocs.build_studio_internal_guide_markdown(
+            bp=bp_cur,
+            slug=slug,
+            diags_map=diags,
+            slide_count=len(slide_svgs),
+            cat_short=get_category(bp_cur.get("category"))["shortName"],
+        )
+        (blog_dir / "docs" / "internal-guide.md").write_text(ig_md, encoding="utf-8")
         sz_b, s_files, ast_ok, ast_err = compile_starter_zip(bp_cur, slug, include_starter_code=eff_inc_code)
         (blog_dir / f"{slug}-starter.zip").write_bytes(sz_b)
         det = run_deterministic_quality_gate(
@@ -5797,7 +6010,7 @@ def start_generation_job(
             {"id": "COMPILE_SLIDES", "label": f"Build {total_slides_n}-Slide OOXML .pptx & Previews", "status": "pending"},
             {"id": "COMPILE_DOCS", "label": "Compile blog.md & .docx in Outline Order", "status": "pending"},
             {"id": "COMPILE_STARTER", "label": "Package starter.zip + AST & D-11 Check", "status": "pending" if include_starter_code else "skipped"},
-            {"id": "QUALITY_GATE", "label": "13-Check Deterministic Gate (D-01..D-13)", "status": "pending"},
+            {"id": "QUALITY_GATE", "label": "14-Check Deterministic Gate (D-01..D-14)", "status": "pending"},
             {"id": "ORTHOGONAL_JUDGE", "label": "Grounded Orthogonal Gemini Critic", "status": "pending" if enable_judge else "skipped"},
             {"id": "AUTO_REVISE", "label": "Auto-Revision Pass (on P0/P1 or D-11)", "status": "pending" if enable_auto_revise else "skipped"},
             {"id": "SYNTHESIZE_TTS", "label": f"Cloud TTS Chirp3-HD Audio ({total_slides_n} Tracks)", "status": "pending" if enable_tts else "skipped"},
@@ -6778,6 +6991,14 @@ def _recompile_full_blog_state(
         slide_plan=plan, outline=outline, diags_map=diags_final,
     )
     (blog_dir / "docs" / f"{slug}-whitepaper.docx").write_bytes(docx_bytes)
+    ig_re = _docx_gdocs.build_studio_internal_guide_markdown(
+        bp=bp,
+        slug=slug,
+        diags_map=diags_final,
+        slide_count=len(slide_svgs),
+        cat_short=get_category(bp.get("category"))["shortName"],
+    )
+    (blog_dir / "docs" / "internal-guide.md").write_text(ig_re, encoding="utf-8")
 
     sz_b, s_files, ast_ok, ast_err = compile_starter_zip(bp, slug, include_starter_code=inc_code)
     (blog_dir / f"{slug}-starter.zip").write_bytes(sz_b)
@@ -7839,12 +8060,18 @@ def sync_to_google_workspace(
                 "application/vnd.google-apps.presentation",
                 existing_id=existing_slides_id,
             )
-            docs_res = _gdrive_cli_upload_or_update(
-                docx_p,
-                docs_name,
-                "application/vnd.google-apps.document",
-                existing_id=existing_doc_id,
-            )
+            if existing_doc_id and _docx_gdocs.has_local_gdocs_cli():
+                docs_res = {
+                    "id": existing_doc_id,
+                    "webViewLink": str(prev_ws.get("docUrl") or f"https://docs.google.com/document/d/{existing_doc_id}/edit"),
+                }
+            else:
+                docs_res = _gdrive_cli_upload_or_update(
+                    docx_p,
+                    docs_name,
+                    "application/vnd.google-apps.document",
+                    existing_id=existing_doc_id,
+                )
     except urllib.error.HTTPError as exc:
         err_txt = ""
         try:

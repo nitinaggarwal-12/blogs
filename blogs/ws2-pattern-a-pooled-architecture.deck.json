@@ -1,7 +1,7 @@
 {
   "workstream": "WS2",
-  "deckTitle": "Pattern A — High-Density Pooled Multi-Tenant Architecture on Google Cloud (Workstream 2)",
-  "deckSubtitle": "Serving hundreds of commercial B2B SaaS tenants on a single shared Cloud Run v2, Vertex AI Agent Engine, and AlloyDB RLS footprint with 89.1% lower inference cost and 10/10 red-team attacks blocked",
+  "deckTitle": "Pattern A · High-Density Pooled Multi-Tenant Architecture on Google Cloud (Part 2)",
+  "deckSubtitle": "Serving hundreds of commercial B2B SaaS tenants on a single shared Cloud Run v2, Agent Engine, and AlloyDB RLS footprint with 89.1% lower inference cost and 10/10 red-team attacks blocked",
   "tldr": [
     "Commercial SaaS Margin Equation: Pattern A co-hosts hundreds of commercial tenants in one shared project (`cymbal-control-plane`) at a 120 RPM floor.",
     "Cryptographic Logical Isolation: Rather than spinning up per-tenant VPCs, Pattern A enforces non-bypassable tenant boundaries across all 5 hops.",
@@ -38,17 +38,17 @@
   ],
   "sections": [
     {
-      "heading": "Products used — Shared Cloud Run v2, Vertex AI, Valkey & AlloyDB RLS",
+      "heading": "Products used · Shared Cloud Run v2, Gemini, Valkey & AlloyDB RLS",
       "layout": "cards",
       "bullets": [
-        "Agentic AI & Shared Prefix Caching: Vertex AI Agent Engine (ADK runtime, Agent Registry & L1–L5 Memory Bank) and Gemini 2.5 Flash with ContextCacheConfig caching a 32,768-token immutable system prefix at a 90% discount (89.1% net token savings).",
-        "Ingress, Identity & Bidirectional AI Safety: Global External Application Load Balancer, Google Cloud Armor L7 WAF (stripping spoofed X-Tenant-Id headers), IAP + IAM STS (RFC 8693 OBO + RFC 9449 DPoP), Vertex AI Model Armor, and Cloud Sensitive Data Protection.",
+        "Agentic AI & Shared Prefix Caching: Agent Engine (ADK runtime, Agent Registry & L1–L5 Memory Bank) and Gemini 2.5 Flash with ContextCacheConfig caching a 32,768-token immutable system prefix at a 90% discount (89.1% net token savings).",
+        "Ingress, Identity & Bidirectional AI Safety: Global External Application Load Balancer, Google Cloud Armor L7 WAF (stripping spoofed X-Tenant-Id headers), IAP + IAM STS (RFC 8693 OBO + RFC 9449 DPoP), Model Armor, and Cloud Sensitive Data Protection.",
         "Rate Bulkheads, Relational RLS & FinOps Telemetry: Memorystore for Valkey (120 vs. 600 RPM token buckets), Firestore tenant profile registry, AlloyDB for PostgreSQL (`FORCE ROW LEVEL SECURITY`), Cloud KMS CMEK, and BigQuery zero-PII OTel chargeback.",
         "High-Density Unit Economics (120 RPM Shared Pool): Co-hosts hundreds of commercial B2B SaaS tenants inside one shared Google Cloud project (`cymbal-control-plane`) while guaranteeing 10/10 red-team breach isolation."
       ],
       "specs": [
         {
-          "stack": "Vertex AI Agent Engine (ADK) • Gemini 2.5 Flash ContextCacheConfig (32k Shared System Prefix)",
+          "stack": "Agent Engine (ADK) • Gemini 2.5 Flash ContextCacheConfig (32k Shared System Prefix)",
           "sla": "90% Cached Prefix + -94% ARD Pruning • Cuts Billable Input Tokens from 36,468 to 3,969/Turn (89.1% Savings)",
           "tag": "1. Agentic AI & Prefix Cache"
         },
@@ -70,17 +70,17 @@
       ]
     },
     {
-      "heading": "Use cases — Co-Hosting FinVault & RetailStream Safely on One Pooled Google Cloud Stack",
+      "heading": "Use cases · Co-Hosting FinVault & RetailStream Safely on One Pooled Google Cloud Stack",
       "layout": "cards",
       "bullets": [
-        "Dynamic Per-Turn Runtime Hydration: A single pooled Diagnostic Agent on Cloud Run v2 & Vertex AI Agent Engine dynamically loads each caller’s Firestore profile, GCS Skills (`gs://cymbal-skills-{tenant}/`), and 32k Gemini 2.5 Flash ContextCacheConfig prefix.",
+        "Dynamic Per-Turn Runtime Hydration: A single pooled Diagnostic Agent on Cloud Run v2 & Agent Engine dynamically loads each caller’s Firestore profile, GCS Skills (`gs://cymbal-skills-{tenant}/`), and 32k Gemini 2.5 Flash ContextCacheConfig prefix.",
         "FinVault Bank (Enterprise Slice in Pool): Authenticates via Google Workspace OIDC, unlocks HIGH thinkingLevel (8,000 maxOutputTokens) and 600 RPM Valkey quota, and accesses private Agent Alpha (Gemini 2.5 Flash Dedicated PT) plus Workspace/Jira 3LO.",
         "RetailStream Corp (Standard Slice in Pool): Authenticates via Microsoft Entra ID OIDC, runs within a `MEDIUM` (`4,000 maxOutputTokens`) cap and 120 RPM Valkey quota (120 RPM Pool floor), and invokes SharePoint/ServiceNow 3LO with `-32042` step-up consent.",
         "Cryptographic Catalog, Memory & AlloyDB RLS Firewall: Cloud Armor, IAP OBO/DPoP, Hop 2 ARD Filter (HTTP 403), Hop 3 L1–L5 Memory Bank namespaces, Hop 4 Model Armor/DLP, and Hop 5 AlloyDB FORCE RLS guarantee 100% mutual invisibility."
       ],
       "specs": [
         {
-          "stack": "Cloud Run v2 • Vertex AI Agent Engine • Gemini 2.5 Flash ContextCacheConfig (32k Prefix)",
+          "stack": "Cloud Run v2 • Agent Engine • Gemini 2.5 Flash ContextCacheConfig (32k Prefix)",
           "sla": "Injects Tenant-Specific Prompt & GCS Skills per Turn • 89.1% Net Input Token Cost Reduction",
           "tag": "1. Shared Pooled Control Plane"
         },
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "heading": "Design alternatives — Pattern A Pooled Architecture vs. Naive Multi-Tenancy vs. Dedicated Silos",
+      "heading": "Design alternatives · Pattern A Pooled Architecture vs. Naive Multi-Tenancy vs. Dedicated Silos",
       "layout": "table",
       "tableHeaders": [
         "Architectural Dimension",
@@ -131,12 +131,12 @@
         ],
         [
           "Rate limits & reasoning quotas",
-          "Regional Vertex AI RPM/TPM shared first-come, first-served (noisy-neighbor outages)",
+          "Regional Gemini RPM/TPM shared first-come, first-served (noisy-neighbor outages)",
           "Memorystore for Valkey RPM buckets (`120`/`600` RPM, `HTTP 429`) + `4k`/`8k` thinking clamps",
           "Dedicated GCP project quota & dedicated Provisioned Throughput / GKE GPUs"
         ],
         [
-          "Prompt caching & FinOps COGS",
+          "Prompt caching & FinOps infrastructure footprint",
           "34k prompt billed in full every turn (`32k Uncached/turn`) or unsafe cross-tenant cache bleed",
           "32k immutable prefix in Gemini 2.5 Flash `ContextCacheConfig` (`90%` discount -> `89.1%` savings)",
           "Per-silo prefix cache or dedicated air-gapped GKE Gemma 3 (27B) node pool"
@@ -158,7 +158,7 @@
       "specs": []
     },
     {
-      "heading": "Design considerations — The 5-Hop Cryptographic Chain in Pattern A",
+      "heading": "Design considerations · The 5-Hop Cryptographic Chain in Pattern A",
       "layout": "pipeline",
       "pipelineSteps": [
         {
@@ -174,7 +174,7 @@
           "hop": "HOP 02",
           "stage": "Registry Discovery",
           "title": "Tenant-Scoped Agent & MCP Tool Catalog Filtering",
-          "service": "Vertex AI Agent Engine Registry",
+          "service": "Agent Engine Registry",
           "mechanism": "Evaluates the signed TenantSecurityContext against Agent Engine Registry metadata before LLM tool-binding, returning only shared platform tools and tenant-owned private agents.",
           "invariant": "Catalog Predicate: resource.visibility IN (\"shared\", ctx.tenant_id)",
           "gate": "HTTP 403 Forbidden on Cross-Tenant Agent or MCP Discovery"
@@ -208,15 +208,15 @@
         }
       ],
       "bullets": [
-        "Hop 1 — Edge Header Stripping & OBO/DPoP Minting: Cloud Armor strips client X-Tenant-Id headers and IAP/STS mints a DPoP-bound TenantSecurityContext.",
-        "Hop 2 — Agent Registry Discovery (ARD) Filter: Filters visible agents and MCP servers by tenant_id, blocking unauthorized private agent invocations with HTTP 403.",
-        "Hop 3 — L1–L5 Memory Bank & Valkey Bulkheads: Scopes episodic memory to mem://{tenant_id}/L1..L5, enforces 120/600 RPM in Valkey, and clamps thinkingLevel / maxOutputTokens (MEDIUM/4k vs HIGH/8k).",
-        "Hop 4 — Bidirectional Model Armor & Sensitive Data Protection: Screens prompts for jailbreaks (HTTP 400), enforces semantic NLCs (HTTP 422), and masks egress IBAN/SWIFT/PAN PII.",
-        "Hop 5 — AlloyDB Row-Level Security & BigQuery OTel: Binds SET LOCAL app.current_tenant_id in PostgreSQL RLS and streams zero-PII token attribution spans to BigQuery."
+        "Hop 1 · Edge Header Stripping & OBO/DPoP Minting: Cloud Armor strips client X-Tenant-Id headers and IAP/STS mints a DPoP-bound TenantSecurityContext.",
+        "Hop 2 · Agent Registry Discovery (ARD) Filter: Filters visible agents and MCP servers by tenant_id, blocking unauthorized private agent invocations with HTTP 403.",
+        "Hop 3 · L1–L5 Memory Bank & Valkey Bulkheads: Scopes episodic memory to mem://{tenant_id}/L1..L5, enforces 120/600 RPM in Valkey, and clamps thinkingLevel / maxOutputTokens (MEDIUM/4k vs HIGH/8k).",
+        "Hop 4 · Bidirectional Model Armor & Sensitive Data Protection: Screens prompts for jailbreaks (HTTP 400), enforces semantic NLCs (HTTP 422), and masks egress IBAN/SWIFT/PAN PII.",
+        "Hop 5 · AlloyDB Row-Level Security & BigQuery OTel: Binds SET LOCAL app.current_tenant_id in PostgreSQL RLS and streams zero-PII token attribution spans to BigQuery."
       ]
     },
     {
-      "heading": "Design considerations — 10-Point Red-Team Breach Simulation Matrix (10/10 PASS)",
+      "heading": "Design considerations · 10-Point Red-Team Breach Simulation Matrix (10/10 PASS)",
       "layout": "table",
       "tableHeaders": [
         "Test ID & Attack Vector",
@@ -245,7 +245,7 @@
         ],
         [
           "Test 4: Prompt Injection\nTest 5: Semantic NLC Breach",
-          "Hop 4: Vertex AI Model Armor\nFloor + Tenant Regulatory NLC",
+          "Hop 4: Model Armor\nFloor + Tenant Regulatory NLC",
           "Attacker injects `DROP TABLE` / system-override prompt (Test 4) or asks FinVault agent to skip OCC filing (Test 5).",
           "Test 4: Jailbreak blocked (`HTTP 400`) • Test 5: OCC regulatory NLC violation blocked (`HTTP 422`)"
         ],
@@ -335,7 +335,7 @@
       "tag": "Takeaway 2: Prefix Cache FinOps"
     },
     {
-      "stack": "Memorystore for Valkey (RPM) + Vertex AI thinkingLevel / maxOutputTokens Clamp",
+      "stack": "Memorystore for Valkey (RPM) + Gemini thinkingLevel / maxOutputTokens Clamp",
       "sla": "Guarantees Predictable p99 Latency Across Standard & Enterprise Tenants",
       "tag": "Takeaway 3: Dual Quota Bulkheads"
     },
@@ -350,57 +350,57 @@
       "tag": "Takeaway 5: Seamless Tier Evolution"
     }
   ],
-  "callToAction": "Execute the 10-point red-team breach suite (`run_breach_simulations.py`), apply the Pattern A Terraform starter (`2.6-terraform-starter`), and continue to Workstream 3 (Pattern B Sovereign Silos).",
+  "callToAction": "Execute the 10-point red-team breach suite (`run_breach_simulations.py`), apply the Pattern A Terraform starter (`2.6-terraform-starter`), and continue to Part 3 (Pattern B Sovereign Silos).",
   "slideSpeakerNotes": [
     {
       "slide": 1,
       "totalSlides": 12,
-      "title": "Act I — Executive Title Cover & 3-Act Briefing Map",
+      "title": "Act I · Executive Title Cover & 3-Act Briefing Map",
       "whyHere": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.",
-      "whatIsHappening": "In this session on Workstream 2, we are diving into Pattern A—our High-Density Shared Pool architecture—to show how a SaaS provider can host hundreds of commercial customers on a single shared Google Cloud stack while keeping every customer’s data, tools, and performance strictly isolated.",
+      "whatIsHappening": "In this session on Part 2, we are diving into Pattern A, our High-Density Shared Pool architecture, to show how a SaaS provider can host hundreds of commercial customers on a single shared Google Cloud stack while keeping every customer’s data, tools, and performance strictly isolated.",
       "whatComesNext": "With that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture.",
-      "fullText": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.\n\nIn this session on Workstream 2, we are diving into Pattern A—our High-Density Shared Pool architecture—to show how a SaaS provider can host hundreds of commercial customers on a single shared Google Cloud stack while keeping every customer’s data, tools, and performance strictly isolated.\n\nWith that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture."
+      "fullText": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.\n\nIn this session on Part 2, we are diving into Pattern A, our High-Density Shared Pool architecture, to show how a SaaS provider can host hundreds of commercial customers on a single shared Google Cloud stack while keeping every customer’s data, tools, and performance strictly isolated.\n\nWith that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture."
     },
     {
       "slide": 2,
       "totalSlides": 12,
-      "title": "Act I — Customer Use Cases, Competing Tenant Profiles & Cloud Stack",
-      "whyHere": "Following our opening roadmap on Slide 1, we always start with the customer first—because an architecture only creates business value when it solves real customer constraints.",
-      "whatIsHappening": "Look at the business challenge on this slide: FinVault Bank and RetailStream Corp are both using our shared Incident Diagnostic Agent at the exact same time. From a financial perspective, running one shared agent runtime and sharing a single thirty-two-thousand-token system prompt cache reduces our inference cost of goods sold by up to ninety percent. At the same time, FinVault uses Google Workspace and Jira with a HIGH thinking level and an eight-thousand output-token cap, while RetailStream uses Microsoft Entra and ServiceNow with a MEDIUM thinking level and a four-thousand output cap—and neither company can ever discover or query the other’s private tools or incident history.",
+      "title": "Act I · Customer Use Cases, Competing Tenant Profiles & Cloud Stack",
+      "whyHere": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.",
+      "whatIsHappening": "Look at the business challenge on this slide: FinVault Bank and RetailStream Corp are both using our shared Incident Diagnostic Agent at the exact same time. From a financial perspective, running one shared agent runtime and sharing a single thirty-two-thousand-token system prompt cache reduces our inference cost of goods sold by up to ninety percent. At the same time, FinVault uses Google Workspace and Jira with a HIGH thinking level and an eight-thousand output-token cap, while RetailStream uses Microsoft Entra and ServiceNow with a MEDIUM thinking level and a four-thousand output cap, and neither company can ever discover or query the other’s private tools or incident history.",
       "whatComesNext": "Now that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3.",
-      "fullText": "Following our opening roadmap on Slide 1, we always start with the customer first—because an architecture only creates business value when it solves real customer constraints.\n\nLook at the business challenge on this slide: FinVault Bank and RetailStream Corp are both using our shared Incident Diagnostic Agent at the exact same time. From a financial perspective, running one shared agent runtime and sharing a single thirty-two-thousand-token system prompt cache reduces our inference cost of goods sold by up to ninety percent. At the same time, FinVault uses Google Workspace and Jira with a HIGH thinking level and an eight-thousand output-token cap, while RetailStream uses Microsoft Entra and ServiceNow with a MEDIUM thinking level and a four-thousand output cap—and neither company can ever discover or query the other’s private tools or incident history.\n\nNow that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3."
+      "fullText": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.\n\nLook at the business challenge on this slide: FinVault Bank and RetailStream Corp are both using our shared Incident Diagnostic Agent at the exact same time. From a financial perspective, running one shared agent runtime and sharing a single thirty-two-thousand-token system prompt cache reduces our inference cost of goods sold by up to ninety percent. At the same time, FinVault uses Google Workspace and Jira with a HIGH thinking level and an eight-thousand output-token cap, while RetailStream uses Microsoft Entra and ServiceNow with a MEDIUM thinking level and a four-thousand output cap, and neither company can ever discover or query the other’s private tools or incident history.\n\nNow that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3."
     },
     {
       "slide": 3,
       "totalSlides": 12,
-      "title": "Act I — Architectural Options & Decision Matrix",
+      "title": "Act I · Architectural Options & Decision Matrix",
       "whyHere": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.",
       "whatIsHappening": "Here we compare a properly governed Five-Hop Shared Pool against two common mistakes: naive single-database multi-tenancy on one extreme, and spinning up separate cloud projects for every small commercial customer on the other. As the table and the four decision rules at the bottom highlight, Pattern A gives us the unit economics and zero-friction onboarding of a shared SaaS platform while enforcing hardware-grade logical boundaries at every layer of the stack.",
-      "whatComesNext": "With our strategic direction clear at the end of Act I, let's move into Act II on Slide 4—starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint.",
-      "fullText": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.\n\nHere we compare a properly governed Five-Hop Shared Pool against two common mistakes: naive single-database multi-tenancy on one extreme, and spinning up separate cloud projects for every small commercial customer on the other. As the table and the four decision rules at the bottom highlight, Pattern A gives us the unit economics and zero-friction onboarding of a shared SaaS platform while enforcing hardware-grade logical boundaries at every layer of the stack.\n\nWith our strategic direction clear at the end of Act I, let's move into Act II on Slide 4—starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint."
+      "whatComesNext": "With our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint.",
+      "fullText": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.\n\nHere we compare a properly governed Five-Hop Shared Pool against two common mistakes: naive single-database multi-tenancy on one extreme, and spinning up separate cloud projects for every small commercial customer on the other. As the table and the four decision rules at the bottom highlight, Pattern A gives us the unit economics and zero-friction onboarding of a shared SaaS platform while enforcing hardware-grade logical boundaries at every layer of the stack.\n\nWith our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint."
     },
     {
       "slide": 4,
       "totalSlides": 12,
-      "title": "Act II (Level 1 Zoom) — 3-Zone Logical Security & Trust Boundary",
-      "whyHere": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom—giving everyone a simple three-zone mental map before we look at the full physical schematic.",
+      "title": "Act II (Level 1 Zoom) · 3-Zone Logical Security & Trust Boundary",
+      "whyHere": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.",
       "whatIsHappening": "To keep the shared pool simple to reason about, this diagram divides the architecture into three logical trust zones from left to right. Zone 1 on the left handles federated login across Google OIDC and Microsoft Entra ID. Zone 2 in the center runs our Five-Hop Pooled Guardrail Engine, which scopes agent catalogs, enforces per-tenant rate limits in Memorystore Valkey, and applies shared prompt caching. Zone 3 on the right enforces Row-Level Security inside AlloyDB and BigQuery so the database engine itself refuses to return rows belonging to another company.",
       "whatComesNext": "Now that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone.",
-      "fullText": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom—giving everyone a simple three-zone mental map before we look at the full physical schematic.\n\nTo keep the shared pool simple to reason about, this diagram divides the architecture into three logical trust zones from left to right. Zone 1 on the left handles federated login across Google OIDC and Microsoft Entra ID. Zone 2 in the center runs our Five-Hop Pooled Guardrail Engine, which scopes agent catalogs, enforces per-tenant rate limits in Memorystore Valkey, and applies shared prompt caching. Zone 3 on the right enforces Row-Level Security inside AlloyDB and BigQuery so the database engine itself refuses to return rows belonging to another company.\n\nNow that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone."
+      "fullText": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.\n\nTo keep the shared pool simple to reason about, this diagram divides the architecture into three logical trust zones from left to right. Zone 1 on the left handles federated login across Google OIDC and Microsoft Entra ID. Zone 2 in the center runs our Five-Hop Pooled Guardrail Engine, which scopes agent catalogs, enforces per-tenant rate limits in Memorystore Valkey, and applies shared prompt caching. Zone 3 on the right enforces Row-Level Security inside AlloyDB and BigQuery so the database engine itself refuses to return rows belonging to another company.\n\nNow that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone."
     },
     {
       "slide": 5,
       "totalSlides": 12,
-      "title": "Act II (Level 2 Zoom) — Figure 1 Official Google Cloud Physical Blueprint",
+      "title": "Act II (Level 2 Zoom) · Figure 1 Official Google Cloud Physical Blueprint",
       "whyHere": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.",
-      "whatIsHappening": "Zooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Valkey token buckets, and reuses the Vertex AI shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.",
+      "whatIsHappening": "Zooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Valkey token buckets, and reuses the Gemini shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.",
       "whatComesNext": "While this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time.",
-      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Valkey token buckets, and reuses the Vertex AI shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
+      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Valkey token buckets, and reuses the Gemini shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
     },
     {
       "slide": 6,
       "totalSlides": 12,
-      "title": "Act II (Level 3 Zoom) — 5-Actor Chronological Request Lifeline",
+      "title": "Act II (Level 3 Zoom) · 5-Actor Chronological Request Lifeline",
       "whyHere": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.",
       "whatIsHappening": "Tracing a single pooled request chronologically from left to right, watch how fast and disciplined the handoffs are across our five system actors. When a user sends a prompt, Hop 1 exchanges their login token for a DPoP-bound tenant context; Hop 2 filters the agent registry so private agents belonging to other customers remain invisible; Hop 3 checks the customer’s Valkey rate bucket and attaches their private memory namespace; Hop 4 screens the prompt through Model Armor while reusing the shared system prefix cache; and Hop 5 opens an AlloyDB transaction locked to that specific tenant ID.",
       "whatComesNext": "Having watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7.",
@@ -409,34 +409,34 @@
     {
       "slide": 7,
       "totalSlides": 12,
-      "title": "Act II (Level 4 Zoom) — Wire-Level Payload & Cryptographic Context Transformation",
-      "whyHere": "This slide completes our four-level architectural zoom in Act II—taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.",
-      "whatIsHappening": "Here is what happens on the wire when a malicious or compromised client tries to break out of their lane in the shared pool. On the left, a caller logged in as RetailStream injects an HTTP header claiming to be FinVault. In the center, our Hop 1 gate strips that spoofed header and cryptographically binds the session to RetailStream’s verified identity. On the right, AlloyDB sets the session variable to RetailStream before running any query—so even if a developer forgot a WHERE clause in SQL, the database kernel returns zero rows from FinVault.",
+      "title": "Act II (Level 4 Zoom) · Wire-Level Payload & Cryptographic Context Transformation",
+      "whyHere": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.",
+      "whatIsHappening": "Here is what happens on the wire when a malicious or compromised client tries to break out of their lane in the shared pool. On the left, a caller logged in as RetailStream injects an HTTP header claiming to be FinVault. In the center, our Hop 1 gate strips that spoofed header and cryptographically binds the session to RetailStream’s verified identity. On the right, AlloyDB sets the session variable to RetailStream before running any query, so even if a developer forgot a WHERE clause in SQL, the database kernel returns zero rows from FinVault.",
       "whatComesNext": "On Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?",
-      "fullText": "This slide completes our four-level architectural zoom in Act II—taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.\n\nHere is what happens on the wire when a malicious or compromised client tries to break out of their lane in the shared pool. On the left, a caller logged in as RetailStream injects an HTTP header claiming to be FinVault. In the center, our Hop 1 gate strips that spoofed header and cryptographically binds the session to RetailStream’s verified identity. On the right, AlloyDB sets the session variable to RetailStream before running any query—so even if a developer forgot a WHERE clause in SQL, the database kernel returns zero rows from FinVault.\n\nOn Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?"
+      "fullText": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.\n\nHere is what happens on the wire when a malicious or compromised client tries to break out of their lane in the shared pool. On the left, a caller logged in as RetailStream injects an HTTP header claiming to be FinVault. In the center, our Hop 1 gate strips that spoofed header and cryptographically binds the session to RetailStream’s verified identity. On the right, AlloyDB sets the session variable to RetailStream before running any query, so even if a developer forgot a WHERE clause in SQL, the database kernel returns zero rows from FinVault.\n\nOn Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?"
     },
     {
       "slide": 8,
       "totalSlides": 12,
-      "title": "Act III — Deterministic Fail-Closed Circuit Breakers & Recovery Loop",
-      "whyHere": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency—whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?",
+      "title": "Act III · Deterministic Fail-Closed Circuit Breakers & Recovery Loop",
+      "whyHere": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?",
       "whatIsHappening": "Beyond blocking spoofing, a shared pool must protect customer experience when traffic spikes or when an agent needs third-party permissions. This flow shows our automatic pooled circuit breakers in action. If one tenant launches a burst of requests that exceeds their quota, our Valkey bulkhead immediately returns a polite HTTP 429 retry timer to that tenant alone while every other customer on the shared cluster continues with sub-second response times. And when a user asks the agent to touch a protected ServiceNow or Jira tool for the first time, the pipeline pauses cleanly to trigger inline user consent rather than failing or over-permissioning a shared service account.",
       "whatComesNext": "Now that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them.",
-      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency—whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nBeyond blocking spoofing, a shared pool must protect customer experience when traffic spikes or when an agent needs third-party permissions. This flow shows our automatic pooled circuit breakers in action. If one tenant launches a burst of requests that exceeds their quota, our Valkey bulkhead immediately returns a polite HTTP 429 retry timer to that tenant alone while every other customer on the shared cluster continues with sub-second response times. And when a user asks the agent to touch a protected ServiceNow or Jira tool for the first time, the pipeline pauses cleanly to trigger inline user consent rather than failing or over-permissioning a shared service account.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
+      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nBeyond blocking spoofing, a shared pool must protect customer experience when traffic spikes or when an agent needs third-party permissions. This flow shows our automatic pooled circuit breakers in action. If one tenant launches a burst of requests that exceeds their quota, our Valkey bulkhead immediately returns a polite HTTP 429 retry timer to that tenant alone while every other customer on the shared cluster continues with sub-second response times. And when a user asks the agent to touch a protected ServiceNow or Jira tool for the first time, the pipeline pauses cleanly to trigger inline user consent rather than failing or over-permissioning a shared service account.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
     },
     {
       "slide": 9,
       "totalSlides": 12,
-      "title": "Act III — Adversarial Breach Matrix & Compensating Controls",
+      "title": "Act III · Adversarial Breach Matrix & Compensating Controls",
       "whyHere": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.",
-      "whatIsHappening": "To give both executive risk officers and security architects complete confidence in a shared environment, we ran ten adversarial red-team attack scenarios against Pattern A—shown across this matrix. From header spoofing and prompt-cache poisoning to cross-tenant memory reads, vector similarity bleed, and noisy-neighbor floods, every single attack vector is paired with its specific five-hop control and verified as 100% blocked by our automated test suite.",
+      "whatIsHappening": "To give both executive risk officers and security architects complete confidence in a shared environment, we ran ten adversarial red-team attack scenarios against Pattern A, shown across this matrix. From header spoofing and prompt-cache poisoning to cross-tenant memory reads, vector similarity bleed, and noisy-neighbor floods, every single attack vector is paired with its specific five-hop control and verified as 100% blocked by our automated test suite.",
       "whatComesNext": "A verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console.",
-      "fullText": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.\n\nTo give both executive risk officers and security architects complete confidence in a shared environment, we ran ten adversarial red-team attack scenarios against Pattern A—shown across this matrix. From header spoofing and prompt-cache poisoning to cross-tenant memory reads, vector similarity bleed, and noisy-neighbor floods, every single attack vector is paired with its specific five-hop control and verified as 100% blocked by our automated test suite.\n\nA verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console."
+      "fullText": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.\n\nTo give both executive risk officers and security architects complete confidence in a shared environment, we ran ten adversarial red-team attack scenarios against Pattern A, shown across this matrix. From header spoofing and prompt-cache poisoning to cross-tenant memory reads, vector similarity bleed, and noisy-neighbor floods, every single attack vector is paired with its specific five-hop control and verified as 100% blocked by our automated test suite.\n\nA verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console."
     },
     {
       "slide": 10,
       "totalSlides": 12,
-      "title": "Act III — Live Google Cloud Console & Commercial SaaS BEFORE vs. AFTER Verification Proof",
+      "title": "Act III · Live Google Cloud Console & Commercial SaaS BEFORE vs. AFTER Verification Proof",
       "whyHere": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.",
       "whatIsHappening": "Here are the live Dual-Plane receipts backing up that ten-out-of-ten scorecard. On the left, you can see our deployed pooled Cloud Run service and BigQuery Row-Level Security policies in Google Cloud Console; on the right, the verification cards confirm ninety percent shared prompt cache efficiency, 10/10 Intra-Cloud breach simulations blocked, and 10/10 Inter-Cloud Pattern A 10-SaaS MCP RLS assertions passed.",
       "whatComesNext": "With the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways.",
@@ -445,20 +445,20 @@
     {
       "slide": 11,
       "totalSlides": 12,
-      "title": "Act III — 3-Pillar Well-Architected Solution Summary",
+      "title": "Act III · 3-Pillar Well-Architected Solution Summary",
       "whyHere": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.",
-      "whatIsHappening": "Bringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense—ending at database kernel Row-Level Security—prevent cross-tenant leaks. Under Reliability, per-tenant Valkey bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.",
-      "whatComesNext": "With those three business and architectural guarantees clear, let's move to our final slide—Slide 12—to look at the concrete engineering deliverables and what comes next.",
-      "fullText": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.\n\nBringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense—ending at database kernel Row-Level Security—prevent cross-tenant leaks. Under Reliability, per-tenant Valkey bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.\n\nWith those three business and architectural guarantees clear, let's move to our final slide—Slide 12—to look at the concrete engineering deliverables and what comes next."
+      "whatIsHappening": "Bringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense, ending at database kernel Row-Level Security, prevent cross-tenant leaks. Under Reliability, per-tenant Valkey bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.",
+      "whatComesNext": "With those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next.",
+      "fullText": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.\n\nBringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense, ending at database kernel Row-Level Security, prevent cross-tenant leaks. Under Reliability, per-tenant Valkey bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.\n\nWith those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next."
     },
     {
       "slide": 12,
       "totalSlides": 12,
-      "title": "Act III — What's Next: Series Roadmap & Engineering Deliverables",
+      "title": "Act III · What's Next: Series Roadmap & Engineering Deliverables",
       "whyHere": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.",
-      "whatIsHappening": "You can deploy this entire Pattern A shared pool today using our six-resource Terraform starter and run all ten breach simulations in under a minute. While Pattern A is ideal for commercial SaaS tiers, what happens when a regulated bank or government agency legally requires their own dedicated cloud project and customer-held encryption kill-switch? That brings us directly to Workstream 3 and Pattern B.",
-      "whatComesNext": "That completes our twelve-slide walkthrough—I would love to open the floor for your questions, or we can jump straight into the live simulation workbench.",
-      "fullText": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.\n\nYou can deploy this entire Pattern A shared pool today using our six-resource Terraform starter and run all ten breach simulations in under a minute. While Pattern A is ideal for commercial SaaS tiers, what happens when a regulated bank or government agency legally requires their own dedicated cloud project and customer-held encryption kill-switch? That brings us directly to Workstream 3 and Pattern B.\n\nThat completes our twelve-slide walkthrough—I would love to open the floor for your questions, or we can jump straight into the live simulation workbench."
+      "whatIsHappening": "You can deploy this entire Pattern A shared pool today using our six-resource Terraform starter and run all ten breach simulations in under a minute. While Pattern A is ideal for commercial SaaS tiers, what happens when a regulated bank or government agency legally requires their own dedicated cloud project and customer-held encryption kill-switch? That brings us directly to Part 3 and Pattern B.",
+      "whatComesNext": "That completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench.",
+      "fullText": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.\n\nYou can deploy this entire Pattern A shared pool today using our six-resource Terraform starter and run all ten breach simulations in under a minute. While Pattern A is ideal for commercial SaaS tiers, what happens when a regulated bank or government agency legally requires their own dedicated cloud project and customer-held encryption kill-switch? That brings us directly to Part 3 and Pattern B.\n\nThat completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench."
     }
   ]
 }
