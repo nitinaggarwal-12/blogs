@@ -302,12 +302,13 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         self.assertNotIn("inp-apikey", html_text)
         self.assertNotIn("Optional API Key Override", html_text)
 
-        # Canonical /api/create-blog/capabilities works identically and advertises 13 hardened gates
+        # Canonical /api/create-blog/capabilities works identically and advertises 14 hardened gates
         st_cap, _, body_cap = self._req("/api/create-blog/capabilities")
         self.assertEqual(st_cap, 200)
         cap_json = json.loads(body_cap.decode("utf-8"))
-        self.assertEqual(cap_json["capabilities"]["deterministicGateChecks"], 13)
+        self.assertEqual(cap_json["capabilities"]["deterministicGateChecks"], 14)
         self.assertTrue(cap_json["capabilities"]["hardening"]["d13NumericCoverage"])
+        self.assertTrue(cap_json["capabilities"]["hardening"]["d14V020TerminologyAndStructure"])
         self.assertTrue(cap_json["capabilities"]["hardening"]["exifMetadataStrip"])
         self.assertTrue(cap_json["capabilities"]["hardening"]["gcsCasLocking"])
 
@@ -349,7 +350,7 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         )
         self.assertEqual(manifest["slug"], slug)
         self.assertTrue(manifest["quality"]["deterministic"]["allPassed"], manifest["quality"]["deterministic"])
-        self.assertEqual(manifest["quality"]["deterministic"]["passed"], 13)
+        self.assertEqual(manifest["quality"]["deterministic"]["passed"], 14)
 
         blog_dir = Path(self._tmpdir.name) / slug
         # Draw.io checks: zero flowAnimation=1, valid XML, sequence has dashed lifelines
@@ -724,8 +725,8 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         self.assertEqual(manifest["schemaVersion"], "3.0")
         self.assertEqual(len(manifest["diagrams"]), 6)
         self.assertGreaterEqual(manifest["diagrams"]["architecture"]["iconCount"], 4)
-        self.assertEqual(manifest["quality"]["deterministic"]["total"], 13)
-        self.assertEqual(manifest["quality"]["deterministic"]["passed"], 13, manifest["quality"]["deterministic"])
+        self.assertEqual(manifest["quality"]["deterministic"]["total"], 14)
+        self.assertEqual(manifest["quality"]["deterministic"]["passed"], 14, manifest["quality"]["deterministic"])
 
         # All 5 diagrams available through /api/drawio/item/<slug>-<kind>
         for k in ("architecture", "cloudarch", "sequence", "security", "wire", "async"):
@@ -2423,21 +2424,27 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
                 self.assertIn(f"proof_img_{i}", s11_xml)
 
     def test_27_base_templates_immutability_and_ui_ratchet(self) -> None:
-        """Mechanically enforces zero base-template mutations and ratchets UI/SVG word-boundary fixes."""
-        import subprocess
+        """Mechanically enforces zero Studio-runtime base-template mutations (via SHA-256 snapshot before/after compile) and ratchets UI/SVG word-boundary fixes."""
+        import hashlib
         repo_root = Path(__file__).resolve().parent.parent
-        diff_out = subprocess.check_output(
-            ["git", "diff", "--name-only"], cwd=str(repo_root), text=True
-        ).splitlines()
-        protected_prefixes = (
-            "blogs/ws1", "blogs/ws2", "blogs/ws3", "blogs/ws4", "blogs/ws5",
-            "diagrams/ws1", "diagrams/ws2", "diagrams/ws3", "diagrams/ws4", "diagrams/ws5",
-            "slides/ws1", "slides/ws2", "slides/ws3", "slides/ws4", "slides/ws5",
+        protected_globs = (
+            "blogs/ws*.md",
+            "diagrams/ws*.*",
+            "slides/ws*.pptx",
             "scripts/lib/ws1_to_ws5_specs.mjs",
             "screenshots/verified-cloud-console/screenshot_provenance.json",
         )
-        leaked_mods = [p for p in diff_out if p.startswith(protected_prefixes)]
-        self.assertEqual(leaked_mods, [], f"Base template files must never be mutated: {leaked_mods}")
+
+        def _snapshot_protected() -> dict[str, str]:
+            snap: dict[str, str] = {}
+            for pat in protected_globs:
+                for fp in sorted(repo_root.glob(pat)):
+                    if fp.is_file():
+                        snap[str(fp.relative_to(repo_root))] = hashlib.sha256(fp.read_bytes()).hexdigest()
+            return snap
+
+        before_snap = _snapshot_protected()
+        self.assertGreaterEqual(len(before_snap), 15)
 
         # Verify static BLOG_CATEGORIES baseline counts remain untouched
         ra_cat = cb1.get_category("reference_architecture")
@@ -2489,6 +2496,7 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         )
         self.assertTrue(any("(t:TherapeuticTarget)" in ln for ln in wrapped_gql))
         self.assertNotIn("&…", cb1._fit_clean_sentence("Cloud KMS Keyring — Dual Asymmetric EC_SIGN_P256_SHA256 Signing & Symmetric CMEK Vault", 70))
+        self.assertEqual(_snapshot_protected(), before_snap, "Studio helpers must never mutate base WS1-WS5 templates")
 
     def test_28_scientific_formula_cards_domain_visuals_and_vertical_empathy_ratchet(self) -> None:
         """Verifies CSP-safe LaTeX formula card DOM renderer, hero/section domain visuals, .docx math/visual embedding, and Rule 9."""

@@ -1,0 +1,946 @@
+[
+  [
+    "A production blueprint for co-hosting thousands of commercial B2B SaaS tenants inside a single shared Google Cloud project (cymbal-pooled-saas-prod). Combines gVisor sandbox container isolation, atomic Valkey token-bucket bulkheads, 32k deterministic prefix caching (89.1% net COGS savings), and AlloyDB kernel-level Row-Level Security (RLS) to achieve physical-grade security with shared economics.",
+    "A production blueprint for co-hosting thousands of commercial B2B SaaS tenants inside a single shared Google Cloud project (cymbal-pooled-saas-prod). Combines gVisor sandbox container isolation, atomic Valkey token-bucket bulkheads, 32k deterministic prefix caching (89.1% input token savings), and AlloyDB kernel-level Row-Level Security (RLS) to achieve physical-grade security with shared economics."
+  ],
+  [
+    "Apply our 2-Question Selector: start all commercial/PLG accounts on Pattern A (1.0x COGS, 89.1% cache); route Enterprise accounts needing CMEK/private tools via Pattern C (/28 PSC, 0ms CAS cutover); reserve Pattern B for strict statutory/defense silos (q_silo=1).",
+    "Apply our 2-Question Selector: start all commercial/PLG accounts on Pattern A (pooled hub, 89.1% cache); route Enterprise accounts needing CMEK/private tools via Pattern C (/28 PSC, 0ms CAS cutover); reserve Pattern B for strict statutory/defense silos (q_silo=1)."
+  ],
+  [
+    "Gate 1 routes commercial tenants to Pattern A Pool (1.0x COGS, 89.1% cache). Gate 2 routes CMEK/private-tool B2B accounts to Pattern C Hybrid (1.8x–2.8x COGS, 0ms CAS cutover). Gate 3 isolates regulated tenants in Pattern B Silos (~15x COGS, 41.2s CMEK halt).",
+    "Gate 1 routes commercial tenants to Pattern A Pool (pooled hub, 89.1% cache). Gate 2 routes CMEK/private-tool B2B accounts to Pattern C Hybrid (/28 PSC spokes, 0ms CAS cutover). Gate 3 isolates regulated tenants in Pattern B Silos (dedicated project, 41.2s CMEK halt)."
+  ],
+  [
+    "Most B2B SaaS portfolios are 85%–95% commercial and 5%–15% enterprise CMEK. Keep 100% of Hops 1–4 in one warm Hub, dial dedicated enterprise spokes over unidirectional /28 PSC with zero CIDR conflicts, and cut blended COGS by 81%–88% vs. all-silo.",
+    "Most B2B SaaS portfolios are 85%–95% commercial and 5%–15% enterprise CMEK. Keep 100% of Hops 1–4 in one warm Hub, dial dedicated enterprise spokes over unidirectional /28 PSC with zero CIDR conflicts, and scale dedicated CMEK spokes without control-plane sprawl."
+  ],
+  [
+    "Each gap shim (ARD ACLs, 3LO vaults, CMEK cache sync, sub-tenant quotas, Vertex tenant billing) is wrapped behind an explicit CYMBAL_NATIVE_* feature flag—enabling zero-rewrite phased cutover onto managed GCP platform primitives.",
+    "Each gap shim (ARD ACLs, 3LO vaults, CMEK cache sync, sub-tenant quotas, Gemini tenant billing) is wrapped behind an explicit CYMBAL_NATIVE_* feature flag, enabling zero-rewrite phased cutover onto managed GCP platform primitives."
+  ],
+  [
+    "Commercial tenants (950 Standard @ 120 RPM) execute against shared AlloyDB FORCE RLS while a <0.4ms Firestore CAS routing table directs 50 Enterprise tenants to dedicated CMEK spokes—saving 81%–88% vs. all-silo deployments.",
+    "Commercial tenants (950 Standard @ 120 RPM) execute against shared AlloyDB FORCE RLS while a <0.4ms Firestore CAS routing table directs 50 Enterprise tenants to dedicated CMEK spokes · combining shared Hub compute with dedicated CMEK spokes."
+  ],
+  [
+    "Unfiltered Cross-Region Liveboard ('Retail Sales with Muze'): All 6 filter pills (Store Region, Store State, Category, Department, Brand, Store Name) remain set to (Select), exposing $735.3K global aggregate KPIs.",
+    "Unfiltered Cross-Region Liveboard ('Retail Sales with Muze'): All 6 filter pills (Store Region, Store State, Category, Department, Brand, Store Name) remain set to (Select), exposing 735.3K global aggregate KPIs."
+  ],
+  [
+    "Live Cloud Armor Policy (cymbal-pooled-edge-waf): Configured L7 edge policy rules — Priority 1,000 Deny (403) blocking spoofed X-Tenant-ID smuggling and Priority 1,100 Deny (403) blocking OWASP SQLi/XSS.",
+    "Live Cloud Armor Policy (cymbal-pooled-edge-waf): Configured L7 edge policy rules · Priority 1,000 Deny (403) blocking spoofed X-Tenant-ID smuggling and Priority 1,100 Deny (403) blocking OWASP SQLi/XSS."
+  ],
+  [
+    "Serve 1,000+ competing B2B SaaS tenants inside one shared Google Cloud project at 1.0x baseline COGS—with Mode A CoW heap wiping, Mode B WarmPool 403 latching, Valkey bulkheads, and AlloyDB FORCE RLS.",
+    "Serve 1,000+ competing B2B SaaS tenants inside one shared Google Cloud project on shared pooled storage with Mode A CoW heap wiping, Mode B WarmPool 403 latching, Valkey bulkheads, and AlloyDB FORCE RLS."
+  ],
+  [
+    "Live Model Armor Test (ge-zero-trust-ai-firewall): Enabling WS1 Hop 4 flags 'Template violations detected' (Dangerous content: Match found & Prompt injection and jailbreak: Match found) in <8ms.",
+    "Live Model Armor Test (ge-zero-trust-ai-firewall): Enabling Hop 4 flags 'Template violations detected' (Dangerous content: Match found & Prompt injection and jailbreak: Match found) in <8ms."
+  ],
+  [
+    "Live Cloud Armor Policy (cymbal-ws1-before-open-edge): Only the default Allow * rule at priority 2,147,483,647 is configured — spoofed X-Tenant-ID headers and SQLi/XSS payloads pass unblocked.",
+    "Live Cloud Armor Policy (cymbal-ws1-before-open-edge): Only the default Allow * rule at priority 2,147,483,647 is configured · spoofed X-Tenant-ID headers and SQLi/XSS payloads pass unblocked."
+  ],
+  [
+    "Unite a shared 5-Hop control and compute hub with unidirectional /28 Private Service Connect (PSC) enterprise spokes—and graduate live tenants from Pool to CMEK storage with 0ms downtime.",
+    "Unite a shared 5-Hop control and compute hub with unidirectional /28 Private Service Connect (PSC) enterprise spokes, and graduate live tenants from Pool to CMEK storage with 0ms downtime."
+  ],
+  [
+    "Live Model Armor Test (ge-zero-trust-ai-firewall): Enabling WS1 Hop 4 flags 'Template violations detected' (Dangerous content: Match found & Prompt injection and jailbreak: Match found).",
+    "Live Model Armor Test (ge-zero-trust-ai-firewall): Enabling Hop 4 flags 'Template violations detected' (Dangerous content: Match found & Prompt injection and jailbreak: Match found)."
+  ],
+  [
+    "Live ThoughtSpot Cloud Liveboard (team2.thoughtspot.cloud): Unfiltered Retail Sales Liveboard leaves all 6 dimension filters set to (Select), exposing $735.3K cross-region rollups.",
+    "Live ThoughtSpot Cloud Liveboard (team2.thoughtspot.cloud): Unfiltered Retail Sales Liveboard leaves all 6 dimension filters set to (Select), exposing 735.3K cross-region rollups."
+  ],
+  [
+    "Overcoming the SaaS AI Architect’s Dilemma: Deploying Pooled (Pattern A), Sovereign Silo (Pattern B), and Dynamic Hybrid (Pattern C) Topologies via Vertex AI Agent Engine and ADK.",
+    "Overcoming the SaaS AI Architect’s Dilemma: Deploying Pooled (Pattern A), Sovereign Silo (Pattern B), and Dynamic Hybrid (Pattern C) Topologies via Agent Engine, ADK, and Gemini."
+  ],
+  [
+    "Live Model Armor Test (ge-ws1-before-unprotected-baseline): PI/Jailbreak, Malicious URL & SDP are Disabled — cross-tenant SSN exfiltration prompt returns 'No violations detected'.",
+    "Live Model Armor Test (ge-ws1-before-unprotected-baseline): PI/Jailbreak, Malicious URL & SDP are Disabled · cross-tenant SSN exfiltration prompt returns 'No violations detected'."
+  ],
+  [
+    "Live Model Armor Test (ge-ws1-before-unprotected-baseline): PI/Jailbreak, Malicious URL & SDP are Disabled—cross-tenant SSN exfiltration prompt returns 'No violations detected'.",
+    "Live Model Armor Test (ge-ws1-before-unprotected-baseline): PI/Jailbreak, Malicious URL & SDP are Disabled: cross-tenant SSN exfiltration prompt returns 'No violations detected'."
+  ],
+  [
+    "Live empirical proof that Pattern A high-density pooled storage isolates competing tenants deterministically at 1.0x baseline COGS (full split-slider on /blogs/ws2/screenshots).",
+    "Live empirical proof that Pattern A high-density pooled storage isolates competing tenants deterministically on shared pooled storage (full split-slider on /blogs/ws2/screenshots)."
+  ],
+  [
+    "Live empirical proof of WS1 Hop 4 Model Armor blocking cross-tenant prompt injection (paired with Hop 1 Cloud Armor WAF Priority 1000/1100 Deny-403 on /blogs/ws1/screenshots).",
+    "Live empirical proof of Hop 4 Model Armor blocking cross-tenant prompt injection (paired with Hop 1 Cloud Armor WAF Priority 1000/1100 Deny-403 on /blogs/ws1/screenshots)."
+  ],
+  [
+    "Live empirical proof that Pattern A high-density pooled storage isolates competing tenants deterministically at 1.0x baseline COGS (paired with Hop 3 Cloud Run Gen2 gVisor).",
+    "Live empirical proof that Pattern A high-density pooled storage isolates competing tenants deterministically on shared pooled storage (paired with Hop 3 Cloud Run Gen2 gVisor)."
+  ],
+  [
+    "One Python ADK pipeline powers every customer. Promote fast-growing tenants from Pooled Pattern A to Hybrid PSC Pattern C in 0ms via routing data—never a weekend migration.",
+    "One Python ADK pipeline powers every customer. Promote fast-growing tenants from Pooled Pattern A to Hybrid PSC Pattern C in 0ms via routing data, never a weekend migration."
+  ],
+  [
+    "Every active Sovereign Agent Engine worker runs a 30s poll (<60s SLA) kms.encrypt(ping) heartbeat against the customer HSM key—eliminating multi-hour cached DEK survival.",
+    "Every active Sovereign Agent Engine worker runs a 30s poll (<60s SLA) kms.encrypt(ping) heartbeat against the customer HSM key, eliminating multi-hour cached DEK survival."
+  ],
+  [
+    "Live Console proof of WS5's unified Cloud Run A2A & OAuth 2.1 OBO Federation Hub replacing fragmented point-to-point connectors with zero unauthenticated endpoints.",
+    "Live Console proof of Part 5's unified Cloud Run A2A & OAuth 2.1 OBO Federation Hub replacing fragmented point-to-point connectors with zero unauthenticated endpoints."
+  ],
+  [
+    "Model weights, RAG vectors, and prompts stay encrypted in CPU RAM via AMD SEV-SNP. Weights load strictly from customer CMEK GCS buckets—zero public internet pulls.",
+    "Model weights, RAG vectors, and prompts stay encrypted in CPU RAM via AMD SEV-SNP. Weights load strictly from customer CMEK GCS buckets · zero public internet pulls."
+  ],
+  [
+    "If a contract mandates customer HSM CMEK (<60s kill-switch), VPC-SC 0.0.0.0/0 egress block, or regional data pinning, route to Pattern C (WS4) or Pattern B (WS3).",
+    "If a contract mandates customer HSM CMEK (<60s kill-switch), VPC-SC 0.0.0.0/0 egress block, or regional data pinning, route to Pattern C (Part 4) or Pattern B (Part 3)."
+  ],
+  [
+    "Database RLS alone protects only Surface #3/#4 storage rows—leaving prompt caches, tool schemas, delegated OAuth tokens, and reasoning quotas completely exposed.",
+    "Database RLS alone protects only Surface #3/#4 storage rows, leaving prompt caches, tool schemas, delegated OAuth tokens, and reasoning quotas completely exposed."
+  ],
+  [
+    "Multi-tenant governance stops being a pure security tax and becomes your pricing moat—turning Sovereign Silos and Hybrid PSC into high-margin enterprise SKUs.",
+    "Multi-tenant governance stops being a pure security tax and becomes your pricing moat, turning Sovereign Silos and Hybrid PSC into high-margin enterprise SKUs."
+  ],
+  [
+    "Live empirical proof of WS1 Hop 4 Model Armor blocking cross-tenant SSN prompt injection before LLM invocation (full split-slider on /blogs/ws1/screenshots).",
+    "Live empirical proof of Hop 4 Model Armor blocking cross-tenant SSN prompt injection before LLM invocation (full split-slider on /blogs/ws1/screenshots)."
+  ],
+  [
+    "Live empirical proof of WS1 Hop 1 Cloud Armor WAF stopping spoofed X-Tenant-ID headers and OWASP injection before Cloud Run compute is ever invoked.",
+    "Live empirical proof of Hop 1 Cloud Armor WAF stopping spoofed X-Tenant-ID headers and OWASP injection before Cloud Run compute is ever invoked."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 5 of 5  •  Executive Decision Guide & Agentic Triad (Live Commercial SaaS Proof • ThoughtSpot Cloud)",
+    "Google Cloud Architecture Center  •  Part 5 of 5  •  Executive Decision Guide & Agentic Triad (Live Commercial SaaS Proof • ThoughtSpot Cloud)"
+  ],
+  [
+    "Start with the lightest pattern that satisfies the tenant’s legal encryption and network mandate—and promote live via routing config when they grow.",
+    "Start with the lightest pattern that satisfies the tenant’s legal encryption and network mandate, and promote live via routing config when they grow."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 5 of 5  •  Executive Decision Guide & Agentic Triad (Live Cloud Console Proof • Cloud Run A2A Hub)",
+    "Google Cloud Architecture Center  •  Part 5 of 5  •  Executive Decision Guide & Agentic Triad (Live Cloud Console Proof • Cloud Run A2A Hub)"
+  ],
+  [
+    "Strip away AI buzzwords by treating agent governance like a classic multi-user OS kernel—then reuse 80% of that kernel across 3 cloud perimeters.",
+    "Strip away AI buzzwords by treating agent governance like a classic multi-user OS kernel, then reuse 80% of that kernel across 3 cloud perimeters."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 1 of 5  •  Multi-Tenant Agentic AI System (Live Commercial SaaS Proof • ThoughtSpot Cloud)",
+    "Google Cloud Architecture Center  •  Part 1 of 5  •  Multi-Tenant Agentic AI System (Live Commercial SaaS Proof • ThoughtSpot Cloud)"
+  ],
+  [
+    "Every sovereign invariant—from IAM PAB and air-gapped Gemma 3 to live Cloud HSM HTTP 423 kill-switches across 10 SaaS targets—passes 100%.",
+    "Every sovereign invariant · from IAM PAB and air-gapped Gemma 3 to live Cloud HSM HTTP 423 kill-switches across 10 SaaS targets passes 100%."
+  ],
+  [
+    "Pattern C is the default architecture for scaling B2B SaaS platforms—combining 1.8x blended COGS with instant enterprise CMEK graduation.",
+    "Pattern C is the default architecture for scaling B2B SaaS platforms · combining shared Hub efficiency with instant enterprise CMEK graduation."
+  ],
+  [
+    "Blended COGS scales linearly from 1.8x (5% Enterprise) to ~2.8x (15% Enterprise) while keeping Hub compute and 32k prefix caches shared.",
+    "Enterprise spokes scale linearly from 5% (50 spokes) to 15% (150 spokes) while keeping Hub compute and 32k prefix caches shared."
+  ],
+  [
+    "Cloud Run Gen2 admits strictly one active tenant turn per warm container—zero coroutine overlap and zero cross-tenant OOM blast radius.",
+    "Cloud Run Gen2 admits strictly one active tenant turn per warm container · zero coroutine overlap and zero cross-tenant OOM blast radius."
+  ],
+  [
+    "Two binary compliance questions assign every customer deterministically—while 3 platform invariants guarantee zero security regression.",
+    "Two binary compliance questions assign every customer deterministically, while 3 platform invariants guarantee zero security regression."
+  ],
+  [
+    "Standard web containers (concurrency=80) share heaps, /tmp files, and DB pools—turning one tenant's turn into a cross-tenant breach.",
+    "Standard web containers (concurrency=80) share heaps, /tmp files, and DB pools, turning one tenant's turn into a cross-tenant breach."
+  ],
+  [
+    "Pattern B transforms regulatory mandates from deal-killers into your highest-ACV enterprise tier—without creating a forked codebase.",
+    "Pattern B transforms regulatory mandates from deal-killers into your highest-ACV enterprise tier without creating a forked codebase."
+  ],
+  [
+    "PART 4 (WS4) • Split Before/After Architectural Diff: Promote a Tenant from Pattern A Pool to Pattern C PSC Spoke (0 Dropped Turns)",
+    "PART 4 • Split Before/After Architectural Diff: Promote a Tenant from Pattern A Pool to Pattern C PSC Spoke (0 Dropped Turns)"
+  ],
+  [
+    "Pattern A keeps 1.0x pooled unit economics by isolating every turn at the OS process, gVisor sandbox, and PostgreSQL kernel layers.",
+    "Pattern A achieves high-density tenant isolation by isolating every turn at the OS process, gVisor sandbox, and PostgreSQL kernel layers."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 1 of 5  •  Multi-Tenant Agentic AI System (Live Cloud Console Proof • Model Armor)",
+    "Google Cloud Architecture Center  •  Part 1 of 5  •  Multi-Tenant Agentic AI System (Live Cloud Console Proof • Model Armor)"
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 1 of 5  •  Multi-Tenant Agentic AI System (Live Cloud Console Proof • Cloud Armor)",
+    "Google Cloud Architecture Center  •  Part 1 of 5  •  Multi-Tenant Agentic AI System (Live Cloud Console Proof • Cloud Armor)"
+  ],
+  [
+    "Default every commercial and PLG customer into Pattern A for 1.0x COGS—and graduate regulated accounts cleanly to Pattern C or B.",
+    "Default every commercial and PLG customer into Pattern A for pooled efficiency, and graduate regulated accounts cleanly to Pattern C or B."
+  ],
+  [
+    "Launch all three isolation patterns from a single 80%-shared codebase in two weeks—turning multi-tenancy into a competitive moat.",
+    "Launch all three isolation patterns from a single 80%-shared codebase in two weeks, turning multi-tenancy into a competitive moat."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 2 of 5  •  Pattern A High-Density Pooled Architecture (Live Cloud Console Proof)",
+    "Google Cloud Architecture Center  •  Part 2 of 5  •  Pattern A High-Density Pooled Architecture (Live Cloud Console Proof)"
+  ],
+  [
+    "Match execution mechanics to agent interaction style—sub-4ms heap wipes for single turns, irreversible 403 latches for sessions.",
+    "Match execution mechanics to agent interaction style: sub-4ms heap wipes for single turns, irreversible 403 latches for sessions."
+  ],
+  [
+    "Pattern C eliminates VPC peering limits and maintenance windows—letting 95% pooled economics coexist with dedicated CMEK spokes.",
+    "Pattern C eliminates VPC peering limits and maintenance windows, letting 95% pooled economics coexist with dedicated CMEK spokes."
+  ],
+  [
+    "Ship full production security today using core-cymbal-agent/ hooks—and retire every shim cleanly via one-line environment flags.",
+    "Ship full production security today using core-cymbal-agent/ hooks, and retire every shim cleanly via one-line environment flags."
+  ],
+  [
+    "Reserve Pattern B for Tier-3 regulated contracts where sovereign compliance unlocks 7-figure ACV—with zero codebase fork cost.",
+    "Reserve Pattern B for Tier-3 regulated contracts where sovereign compliance unlocks 7-figure ACV with zero codebase fork cost."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 2 of 5  •  Pattern A High-Density Pooled Architecture (100% Native DrawingML)",
+    "Google Cloud Architecture Center  •  Part 2 of 5  •  Pattern A High-Density Pooled Architecture (100% Native DrawingML)"
+  ],
+  [
+    "The customer—not the SaaS vendor—holds the ultimate kill-switch; disabling one HSM key halts inference and storage in 41.2s.",
+    "The customer (not the SaaS vendor) holds the ultimate kill-switch; disabling one HSM key halts inference and storage in 41.2s."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 5 of 5  •  Executive Decision Guide & Agentic Triad (100% Native DrawingML)",
+    "Google Cloud Architecture Center  •  Part 5 of 5  •  Executive Decision Guide & Agentic Triad (100% Native DrawingML)"
+  ],
+  [
+    "Enterprise B2B tenants requiring dedicated CMEK AlloyDB, regional residency, or private tools—without ~15x silo overhead.",
+    "Enterprise B2B tenants requiring dedicated CMEK AlloyDB, regional residency, or private tools without full-silo sprawl."
+  ],
+  [
+    "Cloud Architecture Center Guide (DOC-MT-01)  •  Vertex AI Agent Engine, ADK, MCP & Gemini Enterprise  •  October 2026",
+    "Cloud Architecture Center Guide (DOC-MT-01)  •  Agent Engine, ADK, MCP & Gemini Enterprise  •  October 2026"
+  ],
+  [
+    "Switch to event-driven CMEK memory eviction, X-Goog-Tenant-Quota headers, and native Vertex per-tenant token billing.",
+    "Switch to event-driven CMEK memory eviction, X-Goog-Tenant-Quota headers, and native Gemini per-tenant token attribution."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 1 of 5  •  Multi-Tenant Agentic AI System (100% Editable DrawingML)",
+    "Google Cloud Architecture Center  •  Part 1 of 5  •  Multi-Tenant Agentic AI System (100% Editable DrawingML)"
+  ],
+  [
+    "Dedicated healthcare silo with Cloud SDP pre-inference redaction, BAA execution, and dedicated Vertex AI endpoint.",
+    "Dedicated healthcare silo with Cloud SDP pre-inference redaction, BAA execution, and dedicated regional Gemini endpoint."
+  ],
+  [
+    "Provision FIPS 140-3 L3 Cloud HSM key ring + pin all Vertex/GKE endpoints strictly to us-central1 / europe-west4.",
+    "Provision FIPS 140-3 L3 Cloud HSM key ring + pin all Gemini/GKE endpoints strictly to us-central1 / europe-west4."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 4 of 5  •  Pattern C Dynamic Hybrid (Live Commercial SaaS Proof)",
+    "Google Cloud Architecture Center  •  Part 4 of 5  •  Pattern C Dynamic Hybrid (Live Commercial SaaS Proof)"
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 3 of 5  •  Pattern B Sovereign Silos (Live Cloud Console Proof)",
+    "Google Cloud Architecture Center  •  Part 3 of 5  •  Pattern B Sovereign Silos (Live Cloud Console Proof)"
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 4 of 5  •  Pattern C Dynamic Hybrid (Live Cloud Console Proof)",
+    "Google Cloud Architecture Center  •  Part 4 of 5  •  Pattern C Dynamic Hybrid (Live Cloud Console Proof)"
+  ],
+  [
+    "Serve 950 commercial accounts on Pool + 50 enterprise accounts on CMEK spokes at 1.8x blended portfolio COGS.",
+    "Serve 950 commercial accounts on Pool + 50 enterprise accounts on CMEK spokes from one unified control plane."
+  ],
+  [
+    "Hub Tier Router binds regional Vertex endpoint (us-central1 / us-west1) whenever spoke_cmek_required == True.",
+    "Hub Tier Router binds regional Gemini endpoint (us-central1 / us-west1) whenever spoke_cmek_required == True."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 3 of 5  •  Pattern B Sovereign Silos (100% Native DrawingML)",
+    "Google Cloud Architecture Center  •  Part 3 of 5  •  Pattern B Sovereign Silos (100% Native DrawingML)"
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 4 of 5  •  Pattern C Dynamic Hybrid (100% Native DrawingML)",
+    "Google Cloud Architecture Center  •  Part 4 of 5  •  Pattern C Dynamic Hybrid (100% Native DrawingML)"
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 2 of 5  •  Pattern A High-Density Pooled Architecture",
+    "Google Cloud Architecture Center  •  Part 2 of 5  •  Pattern A High-Density Pooled Architecture"
+  ],
+  [
+    "30/30 Multi-Cloud AgentCore MCP gates PASS • Zero-branch drift across all 5 enterprise workstreams.",
+    "30/30 Multi-Cloud AgentCore MCP gates PASS • Zero-branch drift across all 5 architecture parts."
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 5 of 5  •  Executive Decision Guide & Agentic Triad",
+    "Google Cloud Architecture Center  •  Part 5 of 5  •  Executive Decision Guide & Agentic Triad"
+  ],
+  [
+    "1.8x–2.8x blended COGS (81%–88% cheaper vs. silos) • 0 dropped turns • HTTP 403 cross-spoke guard.",
+    "Shared Hub + /28 PSC spokes • 0 dropped turns during cutover • HTTP 403 cross-spoke guard."
+  ],
+  [
+    "Project-Wide Vertex RPM Quotas: One noisy tenant reasoning loop can exhaust shared 500 RPM quota.",
+    "Project-Wide Gemini RPM Quotas: One noisy tenant reasoning loop can exhaust shared 500 RPM quota."
+  ],
+  [
+    "Memorystore FLUSHALL wipes 999 healthy tenants; Vertex Prefix Cache requires >=32,768 tokens.",
+    "Memorystore FLUSHALL wipes 999 healthy tenants; Gemini Prefix Cache requires >=32,768 tokens."
+  ],
+  [
+    "1.0x baseline COGS • 1,000+ tenants • 89.1% input savings • <5s Valkey SCAN+UNLINK eviction.",
+    "Pooled baseline • 1,000+ tenants • 89.1% input token savings • <5s Valkey SCAN+UNLINK eviction."
+  ],
+  [
+    "Q4: How do compensating GAP-01..05 hooks retire cleanly as Vertex Agent Engine GA evolves?",
+    "Q4: How do compensating GAP-01..05 hooks retire cleanly as Agent Engine GA evolves?"
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 3 of 5  •  Pattern B Sovereign Silos  •  ",
+    "Google Cloud Architecture Center  •  Part 3 of 5  •  Pattern B Sovereign Silos  •  "
+  ],
+  [
+    "~15x baseline COGS • 41.2s verified CMEK full enclave halt (HTTP 423) • 0 egress packets.",
+    "Dedicated single-tenant enclave • 41.2s verified CMEK full halt (HTTP 423) • 0 egress packets."
+  ],
+  [
+    "AI Observability — Cloud Logging, Cloud Trace, OpenTelemetry & Per-Tenant Token Metering",
+    "AI Observability · Cloud Logging, Cloud Trace, OpenTelemetry & Per-Tenant Token Metering"
+  ],
+  [
+    "Google Cloud Architecture Center  •  Workstream 4 of 5  •  Pattern C Dynamic Hybrid  •  ",
+    "Google Cloud Architecture Center  •  Part 4 of 5  •  Pattern C Dynamic Hybrid  •  "
+  ],
+  [
+    "AI Observability — Cloud Logging, Cloud Trace, OpenTelemetry & Per-Spoke Token Metering",
+    "AI Observability · Cloud Logging, Cloud Trace, OpenTelemetry & Per-Spoke Token Metering"
+  ],
+  [
+    "WS5 - PART 5 - Architecture Pattern Selector: Pool (A) vs. Hybrid (C) vs. Silo (B)",
+    "PART 5 · Architecture Pattern Selector: Pool (A) vs. Hybrid (C) vs. Silo (B)"
+  ],
+  [
+    "Dedicated SEV-SNP GKE enclave or single-region Vertex PT (never locations/global).",
+    "Dedicated SEV-SNP GKE enclave or regional Provisioned Throughput (no global)."
+  ],
+  [
+    "Google Cloud — Centralized Multi-Tenant Governance & Control Hub (Shared Hub VPC)",
+    "Google Cloud · Centralized Multi-Tenant Governance & Control Hub (Shared Hub VPC)"
+  ],
+  [
+    "Live Jira 3LO & Hub→Spoke VPC proofs, 10/10 AWS HTTP 403 blocks & 1.8x–2.8x COGS.",
+    "Live Jira 3LO & Hub→Spoke VPC proofs, 10/10 AWS HTTP 403 blocks & /28 PSC spoke isolation."
+  ],
+  [
+    "Result: Either pay ~15x full-silo COGS for everyone or stall enterprise upgrades.",
+    "Result: Either duplicate full silos for every tenant or stall enterprise upgrades."
+  ],
+  [
+    "Google Cloud — Shared 80% 5-Hop Governance & Control Plane (< 42ms p95 Overhead)",
+    "Google Cloud · Shared 80% 5-Hop Governance & Control Plane (< 42ms p95 Overhead)"
+  ],
+  [
+    "WS2 - PART 2 - Pooled Multi-Tenant Agent Platform Architecture (Pattern A: Pool)",
+    "PART 2 · Pooled Multi-Tenant Agent Platform Architecture (Pattern A: Pool)"
+  ],
+  [
+    "Decision Framework  •  Pattern A (WS2) vs. Pattern B (WS3) vs. Pattern C (WS4)",
+    "Decision Framework  •  Pattern A (Part 2) vs. Pattern B (Part 3) vs. Pattern C (Part 4)"
+  ],
+  [
+    "Kernel evaluates tenant_id before HNSW ANN indexing—even for table owner role.",
+    "Kernel evaluates tenant_id before HNSW ANN indexing, even for table owner role."
+  ],
+  [
+    "• Workstream 5 of 5 • Agentic Triad: Dedicated Decision Guide & Agentic Triad",
+    "• Part 5 of 5 • Agentic Triad: Dedicated Decision Guide & Agentic Triad"
+  ],
+  [
+    "AI Observability & Fail-Closed Circuit Breakers — HTTP 401 / 403 / 429 / 422",
+    "AI Observability & Fail-Closed Circuit Breakers · HTTP 401 / 403 / 429 / 422"
+  ],
+  [
+    "Genuine live BigQuery RLS BEFORE→AFTER proof, Cloud Run Hub & 1.0x COGS ROI.",
+    "Genuine live BigQuery RLS BEFORE→AFTER proof, Cloud Run Hub & pooled density proof."
+  ],
+  [
+    "HSM key ring + regional Vertex AI CMEK rule (locations/global rejects CMEK).",
+    "HSM key ring + regional Gemini CMEK rule (locations/global rejects CMEK)."
+  ],
+  [
+    "WS3 - PART 3 - Dedicated Silo Agent Platform Architecture (Pattern B: Silo)",
+    "PART 3 · Dedicated Silo Agent Platform Architecture (Pattern B: Silo)"
+  ],
+  [
+    "Enterprise customers collide on 10.40.0.0/20—requiring custom IPAM rewrites",
+    "Enterprise customers collide on 10.40.0.0/20, requiring custom IPAM rewrites"
+  ],
+  [
+    "WS4 - PART 4 - Governed Hub-and-Spoke Architecture (Pattern C: Hybrid PSC)",
+    "PART 4 · Governed Hub-and-Spoke Architecture (Pattern C: Hybrid PSC)"
+  ],
+  [
+    "Pattern A Unit Economics: 1.0x COGS, ~85% Cache Savings & Clear Guardrails",
+    "Pattern A Unit Economics: Pooled Density, 89.1% Cache Savings & Clear Guardrails"
+  ],
+  [
+    "Vertex AI locations/global rejects single-region CMEK compliance policies.",
+    "Global Gemini endpoints reject single-region CMEK compliance policies."
+  ],
+  [
+    "WS4 Migration Anatomy: Zero-Downtime Tenant Graduation (Pool → PSC Spoke)",
+    "Part 4 Migration Anatomy: Zero-Downtime Tenant Graduation (Pool → PSC Spoke)"
+  ],
+  [
+    "WS5 - PART 5 - Multi-Cloud Federation: Google Cloud Plane ↔ AWS & 10 SaaS",
+    "PART 5 · Multi-Cloud Federation: Google Cloud Plane ↔ AWS & 10 SaaS"
+  ],
+  [
+    "WHO RUNS WHAT IN PATTERN B (SOVEREIGN SILO) — ZERO SHARED INFRASTRUCTURE",
+    "WHO RUNS WHAT IN PATTERN B (SOVEREIGN SILO) · ZERO SHARED INFRASTRUCTURE"
+  ],
+  [
+    "WS5 - PART 5 - Shared + Private Agents, Dynamic GCS Skills & FinOps OTel",
+    "PART 5 · Shared + Private Agents, Dynamic GCS Skills & FinOps OTel"
+  ],
+  [
+    "Sovereign Economics: Turning ~15x Silos Into High-Margin Enterprise SKUs",
+    "Sovereign Economics: Dedicated Cloud Enclaves for Regulated Workloads"
+  ],
+  [
+    "✓ Vertex AI ContextCacheConfig (90% discount, 89.1% net COGS reduction)",
+    "✓ Gemini ContextCacheConfig (90% input token discount, 89.1% net savings)"
+  ],
+  [
+    "950 commercial accounts stay on 1.0x Shared AlloyDB FORCE RLS & Valkey.",
+    "950 commercial accounts stay on shared AlloyDB RLS & Valkey namespaces."
+  ],
+  [
+    "BEFORE • Unprotected Baseline (No Violations Detected — Attack Passes)",
+    "BEFORE • Unprotected Baseline (No Violations Detected · Attack Passes)"
+  ],
+  [
+    "• Verified Invariants: 0ms CAS Cutover, /28 PSC NAT, 1.8x Blended COGS",
+    "• Verified Invariants: 0ms CAS Cutover, /28 PSC NAT, 950/50 Hybrid Split"
+  ],
+  [
+    "Native Control-Plane Consolidation — Per-Agent RBAC & Discovery ACLs.",
+    "Native Control-Plane Consolidation · Per-Agent RBAC & Discovery ACLs."
+  ],
+  [
+    "WS1 - PART 1 - Shared 5-Hop Multi-Tenant Agent Platform Architecture",
+    "PART 1 · Shared 5-Hop Multi-Tenant Agent Platform Architecture"
+  ],
+  [
+    "BEFORE • Open Edge Policy (1 Rule: Allow * — Header Spoofing Passes)",
+    "BEFORE • Open Edge Policy (1 Rule: Allow * · Header Spoofing Passes)"
+  ],
+  [
+    "WS2 - PART 2 (Mode A) - Stateless Pool CoW Pre-Fork & 1-Shot gVisor",
+    "PART 2 (Mode A) · Stateless Pool CoW Pre-Fork & 1-Shot gVisor"
+  ],
+  [
+    "Google Cloud — Centralized Multi-Tenant Governance & Control Plane",
+    "Google Cloud · Centralized Multi-Tenant Governance & Control Plane"
+  ],
+  [
+    "WS2 - PART 2 (Mode B) - Stateful Session Pod WarmPool & 403 Latch",
+    "PART 2 (Mode B) · Stateful Session Pod WarmPool & 403 Latch"
+  ],
+  [
+    "BEFORE • Unfiltered Executive Liveboard ($735.3K Global Rollup)",
+    "BEFORE • Unfiltered Executive Liveboard (735.3K Global Rollup)"
+  ],
+  [
+    "GOOGLE CLOUD AI ARCHITECTURE  •  WS1: SAAS-01 THOUGHTSPOT CLOUD",
+    "GOOGLE CLOUD AI ARCHITECTURE  •  PART 1: SAAS-01 THOUGHTSPOT CLOUD"
+  ],
+  [
+    "WS3 - PART 3 - Sovereign Silo CMEK Revocation & Air-Gapped GKE",
+    "PART 3 · Sovereign Silo CMEK Revocation & Air-Gapped GKE"
+  ],
+  [
+    "• Workstream 4 of 5 • Pattern C: Dynamic Hybrid Hub-and-Spoke",
+    "• Part 4 of 5 • Pattern C: Dynamic Hybrid Hub-and-Spoke"
+  ],
+  [
+    "✓ ~1.8x baseline COGS (88% cheaper than dedicated Pattern B)",
+    "✓ Shared Hub + dedicated CMEK spokes (no VPC peering limits)"
+  ],
+  [
+    "WS1 - PART 1 - 5-Hop Cryptographic Request & Token Exchange",
+    "PART 1 · 5-Hop Cryptographic Request & Token Exchange"
+  ],
+  [
+    "UNFILTERED LIVEBOARD • Retail Sales Global Rollup ($735.3K)",
+    "UNFILTERED LIVEBOARD • Retail Sales Global Rollup (735.3K)"
+  ],
+  [
+    "• Workstream 3 of 5 • Pattern B: Dedicated Sovereign Silos",
+    "• Part 3 of 5 • Pattern B: Dedicated Sovereign Silos"
+  ],
+  [
+    "WHO RUNS WHAT IN PATTERN C (HUB + /28 PSC • 1.8–2.8x COGS)",
+    "WHO RUNS WHAT IN PATTERN C (PATTERN C • HUB + /28 PSC)"
+  ],
+  [
+    "WS4 - PART 4 - Pattern C /28 PSC & 0ms Live Tier Promotion",
+    "PART 4 · Pattern C /28 PSC & 0ms Live Tier Promotion"
+  ],
+  [
+    "• Author: Google Cloud FDE & AI Platform Architecture Team",
+    "• Contributors: Google Cloud Forward Deployed Engineering & AI Architecture Team"
+  ],
+  [
+    "Relative Infrastructure COGS (1,000 Commercial Tenants)",
+    "Infrastructure Profile (1,000 Commercial Tenants)"
+  ],
+  [
+    "Destroys SaaS gross margins on $99/mo commercial tiers",
+    "Dedicated control planes erode commercial SaaS tiers"
+  ],
+  [
+    "WHO RUNS WHAT IN PATTERN A (POOL • 1.0x BASELINE COGS)",
+    "WHO RUNS WHAT IN PATTERN A (PATTERN A • POOLED RUNTIME)"
+  ],
+  [
+    "Verified Google Cloud Console • Vertex AI Model Armor",
+    "Verified Google Cloud Console • Model Armor"
+  ],
+  [
+    "Plus _CMEK_CACHE_SYNC & _VERTEX_TENANT_BILLING flags.",
+    "Plus _CMEK_CACHE_SYNC & _GEMINI_TENANT_BILLING flags."
+  ],
+  [
+    "WS5 • AGENTIC TRIAD LIVE GOOGLE CLOUD CONSOLE PROOF",
+    "PART 5 • AGENTIC TRIAD LIVE GOOGLE CLOUD CONSOLE PROOF"
+  ],
+  [
+    "Write Governance Once — Deploy Across All 3 Tiers",
+    "Write Governance Once · Deploy Across All 3 Tiers"
+  ],
+  [
+    "WS2 • PATTERN A LIVE GOOGLE CLOUD CONSOLE PROOF",
+    "PART 2 • PATTERN A LIVE GOOGLE CLOUD CONSOLE PROOF"
+  ],
+  [
+    "WS3 • PATTERN B LIVE GOOGLE CLOUD CONSOLE PROOF",
+    "PART 3 • PATTERN B LIVE GOOGLE CLOUD CONSOLE PROOF"
+  ],
+  [
+    "WS4 • PATTERN C LIVE GOOGLE CLOUD CONSOLE PROOF",
+    "PART 4 • PATTERN C LIVE GOOGLE CLOUD CONSOLE PROOF"
+  ],
+  [
+    "Namespace-isolated Valkey/Vertex Vector memory",
+    "Namespace-isolated Valkey & Vector Search memory"
+  ],
+  [
+    "1.0x Baseline (highest amortized SaaS density)",
+    "Pooled Baseline (highest multi-tenant SaaS density)"
+  ],
+  [
+    "• 1.8x–2.8x COGS • 0 dropped turns on upgrade",
+    "• Shared Hub + PSC • 0 dropped turns on upgrade"
+  ],
+  [
+    "Dedicated Vertex PT or air-gapped GKE Gemma 3",
+    "Regional Provisioned Throughput or GKE Gemma 3"
+  ],
+  [
+    "HARD DISQUALIFIERS (ROUTE TO PART 4 / PART 3)",
+    "HARD DISQUALIFIERS (PART 3 / PART 4)"
+  ],
+  [
+    "Google Cloud Field-Deployed Engineering (FDE)",
+    "Google Cloud Forward Deployed Engineering"
+  ],
+  [
+    "Per-Tenant Baseline Infrastructure Burn Rate",
+    "Per-Tenant Dedicated Control-Plane Overhead"
+  ],
+  [
+    "WS5 • MULTI-CLOUD LIVE COMMERCIAL SAAS PROOF",
+    "PART 5 • MULTI-CLOUD LIVE COMMERCIAL SAAS PROOF"
+  ],
+  [
+    "BLENDED PORTFOLIO COGS AT 1,000-TENANT SCALE",
+    "PORTFOLIO TOPOLOGY SPLIT AT 1,000-TENANT SCALE"
+  ],
+  [
+    "WS1 • HOP 4 LIVE GOOGLE CLOUD CONSOLE PROOF",
+    "PART 1 • HOP 4 LIVE GOOGLE CLOUD CONSOLE PROOF"
+  ],
+  [
+    "WS1 • HOP 1 LIVE GOOGLE CLOUD CONSOLE PROOF",
+    "PART 1 • HOP 1 LIVE GOOGLE CLOUD CONSOLE PROOF"
+  ],
+  [
+    "Clamped at 4,000 Std / 8,000 Ent pre-Vertex",
+    "Clamped at 4,000 Std / 8,000 Ent pre-inference"
+  ],
+  [
+    "Five Platform Capabilities Delivered in WS5",
+    "Five Platform Capabilities Delivered in Part 5"
+  ],
+  [
+    "WHO RUNS WHAT IN WS1 (5-HOP CONTROL PLANE)",
+    "WHO RUNS WHAT IN PART 1 (5-HOP CONTROL PLANE)"
+  ],
+  [
+    "WS4 • PATTERN C LIVE COMMERCIAL SAAS PROOF",
+    "PART 4 • PATTERN C LIVE COMMERCIAL SAAS PROOF"
+  ],
+  [
+    "• ~15x COGS • 0 cross-tenant blast radius",
+    "• Dedicated project • 0 cross-tenant blast radius"
+  ],
+  [
+    "WS1 • SAAS-01 LIVE COMMERCIAL SAAS PROOF",
+    "PART 1 • SAAS-01 LIVE COMMERCIAL SAAS PROOF"
+  ],
+  [
+    "October 2026  •  v1.0 Production Release",
+    "October 2026  •  v0.2.0 Production Release"
+  ],
+  [
+    "HARD DISQUALIFIERS (ROUTE TO WS4 / WS3)",
+    "HARD DISQUALIFIERS (PART 3 / PART 4)"
+  ],
+  [
+    "• 1,000+ tenants at 1.0x baseline COGS",
+    "• 1,000+ tenants on shared pooled runtime"
+  ],
+  [
+    "Pooled Hub + PSC Spoke • WS4 Deep Dive",
+    "Pooled Hub + PSC Spoke • Part 4 Deep Dive"
+  ],
+  [
+    "WORKSTREAM 2 • PATTERN A ARCHITECTURE",
+    "PART 2 • PATTERN A ARCHITECTURE"
+  ],
+  [
+    "Pattern C: Governed Hub & Spoke (WS4)",
+    "Pattern C: Governed Hub & Spoke (Part 4)"
+  ],
+  [
+    "• Per-Silo Vertex PT / Gemma 3 (27B)",
+    "• Per-Silo Provisioned Throughput / Gemma 3"
+  ],
+  [
+    "Shared Runtime + RLS • WS2 Deep Dive",
+    "Shared Runtime + RLS • Part 2 Deep Dive"
+  ],
+  [
+    "~15.0x COGS (Premium Regulated SKU)",
+    "Dedicated Enclave (Regulated Tier)"
+  ],
+  [
+    "950 Pool / 50 Spokes (-88% vs Silo)",
+    "950 Pool + 50 Dedicated CMEK Spokes"
+  ],
+  [
+    "1 Project / Tenant • WS3 Deep Dive",
+    "1 Project / Tenant • Part 3 Deep Dive"
+  ],
+  [
+    "[Slide 04/10 • PART 1 (WS1)]  •  ",
+    "[Slide 04/10 • PART 1]  •  "
+  ],
+  [
+    "[Slide 05/10 • PART 1 (WS1)]  •  ",
+    "[Slide 05/10 • PART 1]  •  "
+  ],
+  [
+    "[Slide 03/08 • PART 2 (WS2)]  •  ",
+    "[Slide 03/08 • PART 2]  •  "
+  ],
+  [
+    "[Slide 04/08 • PART 2 (WS2)]  •  ",
+    "[Slide 04/08 • PART 2]  •  "
+  ],
+  [
+    "[Slide 05/08 • PART 2 (WS2)]  •  ",
+    "[Slide 05/08 • PART 2]  •  "
+  ],
+  [
+    "[Slide 03/07 • PART 3 (WS3)]  •  ",
+    "[Slide 03/07 • PART 3]  •  "
+  ],
+  [
+    "[Slide 04/07 • PART 3 (WS3)]  •  ",
+    "[Slide 04/07 • PART 3]  •  "
+  ],
+  [
+    "[Slide 03/09 • PART 4 (WS4)]  •  ",
+    "[Slide 03/09 • PART 4]  •  "
+  ],
+  [
+    "[Slide 04/09 • PART 4 (WS4)]  •  ",
+    "[Slide 04/09 • PART 4]  •  "
+  ],
+  [
+    "[Slide 05/09 • PART 4 (WS4)]  •  ",
+    "[Slide 05/09 • PART 4]  •  "
+  ],
+  [
+    "Blended Hub/Spoke COGS (alpha=5%)",
+    "Hub/Spoke Portfolio Split (5% Ent)"
+  ],
+  [
+    "[Slide 03/09 • PART 5 (WS5)]  •  ",
+    "[Slide 03/09 • PART 5]  •  "
+  ],
+  [
+    "[Slide 04/09 • PART 5 (WS5)]  •  ",
+    "[Slide 04/09 • PART 5]  •  "
+  ],
+  [
+    "[Slide 05/09 • PART 5 (WS5)]  •  ",
+    "[Slide 05/09 • PART 5]  •  "
+  ],
+  [
+    "~15x Dedicated Per-Tenant Enclave",
+    "Dedicated Per-Tenant Cloud Enclave"
+  ],
+  [
+    "[Slide 05/11 • PART 1 (WS1)]  •  ",
+    "[Slide 05/11 • PART 1]  •  "
+  ],
+  [
+    "[Slide 06/11 • PART 1 (WS1)]  •  ",
+    "[Slide 06/11 • PART 1]  •  "
+  ],
+  [
+    "[Slide 04/10 • PART 2 (WS2)]  •  ",
+    "[Slide 04/10 • PART 2]  •  "
+  ],
+  [
+    "[Slide 05/10 • PART 2 (WS2)]  •  ",
+    "[Slide 05/10 • PART 2]  •  "
+  ],
+  [
+    "[Slide 06/10 • PART 2 (WS2)]  •  ",
+    "[Slide 06/10 • PART 2]  •  "
+  ],
+  [
+    "[Slide 04/10 • PART 3 (WS3)]  •  ",
+    "[Slide 04/10 • PART 3]  •  "
+  ],
+  [
+    "[Slide 05/10 • PART 3 (WS3)]  •  ",
+    "[Slide 05/10 • PART 3]  •  "
+  ],
+  [
+    "[Slide 04/10 • PART 4 (WS4)]  •  ",
+    "[Slide 04/10 • PART 4]  •  "
+  ],
+  [
+    "[Slide 05/10 • PART 4 (WS4)]  •  ",
+    "[Slide 05/10 • PART 4]  •  "
+  ],
+  [
+    "~15.0x Run-Rate (Margin Collapse)",
+    "Full-Silo Sprawl (1,000 Projects)"
+  ],
+  [
+    "FIVE CAPSTONE CAPABILITIES IN WS5",
+    "FIVE CAPSTONE CAPABILITIES IN PART 5"
+  ],
+  [
+    "[Slide 04/10 • PART 5 (WS5)]  •  ",
+    "[Slide 04/10 • PART 5]  •  "
+  ],
+  [
+    "[Slide 05/10 • PART 5 (WS5)]  •  ",
+    "[Slide 05/10 • PART 5]  •  "
+  ],
+  [
+    "[Slide 06/10 • PART 5 (WS5)]  •  ",
+    "[Slide 06/10 • PART 5]  •  "
+  ],
+  [
+    "1.8x (5% VIP) to ~2.8x (15% VIP)",
+    "950/50 (5% Ent) to 850/150 (15% Ent)"
+  ],
+  [
+    "vs. ~15x Dedicated Silo Projects",
+    "vs. Dedicated Per-Tenant Silos"
+  ],
+  [
+    "1.8x Portfolio COGS (WS4 Bridge)",
+    "Hub-and-Spoke Bridge (Part 4)"
+  ],
+  [
+    "Pattern B: Sovereign Silo (WS3)",
+    "Pattern B: Sovereign Silo (Part 3)"
+  ],
+  [
+    "1.0x Baseline (1,000+ Tenants)",
+    "Pooled Baseline (1,000+ Tenants)"
+  ],
+  [
+    "1.8x Blended vs. ~15x All-Silo",
+    "950/50 Hybrid vs. Full-Silo"
+  ],
+  [
+    "• Async Contextvars Isolation",
+    "• Single-Turn Sandbox Isolation"
+  ],
+  [
+    "1.0x Baseline COGS (WS2 Pool)",
+    "Pooled Baseline (Part 2 Pool)"
+  ],
+  [
+    "88% Savings vs. ~15x All-Silo",
+    "Shared Hub + Dedicated CMEK Spokes"
+  ],
+  [
+    "81% Savings vs. ~15x All-Silo",
+    "Linear Spoke Scaling, 0 Peering"
+  ],
+  [
+    "Relative Infrastructure COGS",
+    "Infrastructure Footprint"
+  ],
+  [
+    "1.0x Baseline (-93% Infra)",
+    "Pooled Baseline (Shared Hub)"
+  ],
+  [
+    "$1.25M Monthly Infra Bill",
+    "Linear Silo Sprawl"
+  ],
+  [
+    "/28 PSC Spokes (1.8–2.8x)",
+    "/28 PSC Dedicated Spokes"
+  ],
+  [
+    "~2.8x COGS (-81% Savings)",
+    "850/150 Hybrid Split"
+  ],
+  [
+    "950+ SaaS Tenants (1.0x)",
+    "950+ Commercial Tenants"
+  ],
+  [
+    "Dedicated Project (~15x)",
+    "Dedicated Silo Project"
+  ],
+  [
+    "1.0x COGS • ~85% Savings",
+    "Pooled Tier • 89.1% Cache Hit"
+  ],
+  [
+    "~15.0x All-Silo Run-Rate",
+    "Full-Silo Fleet Overhead"
+  ],
+  [
+    "1.8x COGS (-88% Savings)",
+    "950/50 Hybrid Efficiency"
+  ],
+  [
+    "Portfolio COGS Reduction",
+    "Shared Control-Plane Reuse"
+  ],
+  [
+    "1.8x Blended (-88% COGS)",
+    "950/50 Hub-and-Spoke Mix"
+  ],
+  [
+    "✕ Why --workers 1 Fails",
+    "✕ Why Multi-Turn Sharing Fails"
+  ],
+  [
+    "Blended Portfolio COGS",
+    "Pooled / Spoke Split"
+  ],
+  [
+    "-88% vs. All-Silo COGS",
+    "Shared Hub Efficiency"
+  ],
+  [
+    "RAM + /tmp_$pid Wiped",
+    "RAM + Temp Dir Wiped"
+  ],
+  [
+    "Pattern A: Pool (WS2)",
+    "Pattern A: Pool (Part 2)"
+  ],
+  [
+    "~15x COGS · Full Silo",
+    "1:1 Enclave · Full Silo"
+  ],
+  [
+    "Pooled Infra Baseline",
+    "Pooled SaaS Density"
+  ],
+  [
+    "Blended COGS (950/50)",
+    "Pooled / Spoke Mix"
+  ],
+  [
+    "~15.0x Baseline COGS",
+    "Dedicated Silo Footprint"
+  ],
+  [
+    "Baseline Infra COGS",
+    "Tenants / 1 Project"
+  ],
+  [
+    "1.0x Baseline COGS",
+    "Pooled Baseline Density"
+  ],
+  [
+    "Relative Silo COGS",
+    "Dedicated Silo Enclave"
+  ],
+  [
+    "~15x • 41.2s Halt",
+    "1:1 Silo • 41.2s Halt"
+  ],
+  [
+    "Project A (~15x)",
+    "Project A (Silo)"
+  ],
+  [
+    "1.0x COGS • WS2",
+    "Pooled Tier • Part 2"
+  ],
+  [
+    "1.8x–2.8x • WS4",
+    "Hub + PSC • Part 4"
+  ],
+  [
+    "1.8x–2.8x COGS",
+    "Hub + Spoke Split"
+  ],
+  [
+    "$1,250 / mo",
+    "1,000+ Silos"
+  ],
+  [
+    "~2.8x",
+    "850 / 150"
+  ],
+  [
+    "1.0x",
+    "1,000+"
+  ],
+  [
+    "~15x",
+    "1 : 1"
+  ],
+  [
+    "1.8x",
+    "950 / 50"
+  ]
+]

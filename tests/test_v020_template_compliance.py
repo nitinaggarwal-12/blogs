@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+"""
+Fail-closed v0.2.0 Canonical Template & Terminology Bible Compliance Suite.
+
+Mechanically enforces:
+  1. WS1–WS5 customer-facing blogs (`blogs/ws1..ws5-*.md`) follow the exact v0.2.0
+     Disaggregated Brain + 4-stage request-flow structure, role-neutral attribution,
+     4-engine DB portability matrix, and zero October 2026 Terminology Bible red-lines.
+  2. Companion Internal Implementation Guides (`docs/internal-guides/part1..5-*.md`)
+     and `docs/internal-guides/terminology-bible.md` are complete and structured.
+  3. Tab-1-scoped `.docx` exports (`docs/word/ws1..ws5-*.docx`) contain zero Tab-2
+     internal guide or Tab-3 Terminology Bible leakage, and `cloud_viewer_manifest.json`
+     pins `&tab=t.0` on export URLs.
+  4. All 10 customer-facing WS1–WS5 Lean + Executive `.pptx` slide decks contain zero
+     deprecated brand names (`GEAP`, `Vertex`), zero `Workstream` labels, zero `$` or
+     `COGS` / `15x` / `1.8x` / `1.0x` multipliers, zero `--workers 1` / `contextvars`
+     anti-patterns, and zero visible canvas em-dashes (`—`).
+  5. `/create-blog` Studio `sanitize_v020_customer_prose()` and Gate `D-14` enforce
+     v0.2.0 terminology & `## Use Case` while preserving standalone GA GCP products
+     (`Vertex AI Vector Search`, `Vertex AI Custom Jobs`, `Vertex AI Workbench`),
+     FinOps `$` claims, inline code, and LaTeX math (including negative-control proof).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+import zipfile
+
+sys.dont_write_bytecode = True
+
+ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from scripts import create_blog1_engine as cb1  # noqa: E402
+
+
+class TestV020TemplateCompliance(unittest.TestCase):
+    SERIES_BLOGS = (
+        "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
+        "blogs/ws2-pattern-a-pooled-architecture.md",
+        "blogs/ws3-pattern-b-sovereign-silos.md",
+        "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
+        "blogs/ws5-decision-guide-and-agentic-triad.md",
+    )
+
+    INTERNAL_GUIDES = (
+        "docs/internal-guides/part1-overview-internal-guide.md",
+        "docs/internal-guides/part2-pooled-internal-guide.md",
+        "docs/internal-guides/part3-siloed-internal-guide.md",
+        "docs/internal-guides/part4-hybrid-internal-guide.md",
+        "docs/internal-guides/part5-triad-internal-guide.md",
+    )
+
+    SERIES_DOCX = (
+        "docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx",
+        "docs/word/ws2-pattern-a-pooled-architecture.docx",
+        "docs/word/ws3-pattern-b-sovereign-silos.docx",
+        "docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx",
+        "docs/word/ws5-decision-guide-and-agentic-triad.docx",
+    )
+
+    SERIES_SLIDE_DECKS = (
+        "slides/ws1-12slide-visual-deck.pptx",
+        "slides/ws2-12slide-visual-deck.pptx",
+        "slides/ws3-12slide-visual-deck.pptx",
+        "slides/ws4-12slide-visual-deck.pptx",
+        "slides/ws5-12slide-visual-deck.pptx",
+        "slides/ws1-executive-architecture-11slide-deck.pptx",
+        "slides/ws2-executive-architecture-10slide-deck.pptx",
+        "slides/ws3-executive-architecture-10slide-deck.pptx",
+        "slides/ws4-executive-architecture-10slide-deck.pptx",
+        "slides/ws5-executive-architecture-10slide-deck.pptx",
+    )
+
+    def test_01_ws1_to_ws5_customer_blogs_v020_section_flow_and_redlines(self) -> None:
+        banned_re = re.compile(
+            r"(?:\bGEAP\b|Gemini\s+Enterprise\s+Agent\s+Platform|\bVertex\s+AI\b|"
+            r"\bWorkstream\s+[1-5]\b|\$|\bCOGS\b|~?15(?:\.0)?x\b|~?1\.8x\b|~?2\.8x\b|"
+            r"\b1\.0x\b|--workers\s+1\b|\bNOBYPASSRLS\b|169\.254\.169\.254|"
+            r"\bcontextvars\b|tenant-finvault-alpha)",
+            re.IGNORECASE,
+        )
+
+        for idx, rel in enumerate(self.SERIES_BLOGS, 1):
+            p = ROOT_DIR / rel
+            self.assertTrue(p.is_file(), f"Missing {rel}")
+            raw = p.read_text(encoding="utf-8")
+            self.assertIn('status: "PUBLISH_READY"', raw[:1200], f"{rel} missing PUBLISH_READY frontmatter")
+            self.assertIn("<!-- E2E_FLOW_START -->", raw, f"{rel} missing E2E_FLOW_START footer")
+
+            fm_end = raw.find("\n---", 3)
+            body = raw[fm_end + 4 :] if fm_end > 0 else raw
+            body_before_e2e = body.split("<!-- E2E_FLOW_START -->", 1)[0]
+
+            # Ordered v0.2.0 narrative landmarks
+            landmarks = [
+                f"# Building Multi-Tenant AI Agents on Google Cloud, Part {idx}:",
+                "**Series:**",
+                "**Contributors:** Google Cloud Forward Deployed Engineering & AI Architecture Team",
+                "## Use Case",
+                "## Disaggregated Brain",
+                "## 1. Identity",
+                "## 2. Compute",
+                "## 3. Session",
+                "## 4. Governed Egress",
+                "## 5. Key Takeaways",
+                "## References",
+                "## What's next",
+            ]
+            last_pos = -1
+            for lm in landmarks:
+                pos = body_before_e2e.find(lm)
+                self.assertNotEqual(pos, -1, f"{rel} missing required v0.2.0 landmark {lm!r}")
+                self.assertGreater(pos, last_pos, f"{rel} landmark {lm!r} out of v0.2.0 order")
+                last_pos = pos
+
+            for persona_tok in ("Cymbal CloudOps", "Priya", "FinVault", "RetailStream", "Policy Gateways", "The Brain", "The Hands", "The Vault"):
+                self.assertIn(persona_tok, body_before_e2e, f"{rel} missing canonical cast/layer token {persona_tok!r}")
+
+            for db_eng in ("AlloyDB", "Cloud SQL", "Spanner", "BigQuery"):
+                self.assertIn(db_eng, body_before_e2e, f"{rel} missing 4-engine DB portability entry {db_eng!r}")
+
+            hits = banned_re.findall(body_before_e2e)
+            self.assertEqual(hits, [], f"{rel} contains banned v0.2.0 red-line tokens: {hits}")
+
+            # Zero em-dashes outside the single '**Series:**' navigation line
+            non_series_emdashes = [
+                ln for ln in body_before_e2e.splitlines()
+                if "—" in ln and not ln.strip().startswith("**Series:**")
+            ]
+            self.assertEqual(
+                non_series_emdashes,
+                [],
+                f"{rel} contains prose em-dashes outside **Series:** line: {non_series_emdashes[:3]}",
+            )
+
+    def test_02_internal_implementation_guides_and_terminology_bible_complete(self) -> None:
+        tb_p = ROOT_DIR / "docs/internal-guides/terminology-bible.md"
+        self.assertTrue(tb_p.is_file(), "Missing docs/internal-guides/terminology-bible.md")
+        tb_txt = tb_p.read_text(encoding="utf-8")
+        self.assertGreaterEqual(len(tb_txt), 4000)
+        for req in ("Agent Sandboxes in Gemini", "Memory Bank", "Model Armor", "Cymbal CloudOps", "Priya", "Disaggregated Brain", "October 2026 Gemini Brand Unification"):
+            self.assertIn(req, tb_txt)
+
+        for rel in self.INTERNAL_GUIDES:
+            gp = ROOT_DIR / rel
+            self.assertTrue(gp.is_file(), f"Missing {rel}")
+            gtxt = gp.read_text(encoding="utf-8")
+            self.assertGreaterEqual(len(gtxt), 3500, f"{rel} too short ({len(gtxt)} chars)")
+            for sec_n in range(1, 6):
+                self.assertIn(f"## {sec_n}.", gtxt, f"{rel} missing section ## {sec_n}.")
+
+    def test_03_tab1_exported_word_docx_zero_tab2_or_tab3_leakage(self) -> None:
+        manifest = json.loads((ROOT_DIR / "slides/cloud_viewer_manifest.json").read_text(encoding="utf-8"))
+        docs_map = manifest.get("docs", {})
+        for key in ("WS1", "WS2", "WS3", "WS4", "WS5"):
+            dentry = docs_map.get(key, {})
+            self.assertIn("tab=t.0", str(dentry.get("googleDocsDocxUrl") or ""), f"{key} docx URL missing tab=t.0")
+            self.assertIn("tab=t.0", str(dentry.get("googleDocsPdfUrl") or ""), f"{key} pdf URL missing tab=t.0")
+
+        self.assertIn("11-Slide", str((manifest.get("slides") or {}).get("WS1_EXEC", {}).get("title") or ""))
+        self.assertNotIn("GEAP", str((manifest.get("verifiedProofs") or {}).get("folderName") or ""))
+
+        for rel in self.SERIES_DOCX:
+            dp = ROOT_DIR / rel
+            self.assertTrue(dp.is_file(), f"Missing {rel}")
+            self.assertGreater(dp.stat().st_size, 500_000, f"{rel} unexpectedly small")
+            with zipfile.ZipFile(dp, "r") as zf:
+                media_files = [n for n in zf.namelist() if n.startswith("word/media/")]
+                self.assertGreaterEqual(len(media_files), 4, f"{rel} missing inline diagram/proof media")
+                doc_xml = zf.read("word/document.xml").decode("utf-8", errors="ignore")
+                plain = "".join(ET.fromstring(doc_xml.encode("utf-8")).itertext())
+                self.assertIn("Use Case", plain, f"{rel} missing Use Case section")
+                self.assertIn("Disaggregated Brain", plain, f"{rel} missing Disaggregated Brain section")
+                for leaked_tab_marker in (
+                    "1. What We Built",
+                    "2. Architecture Walkthrough Across the Four Planes",
+                    "HXGGFMZBKE",
+                    "TL;DR Quick-Swap Cheat Sheet",
+                    "Retire / Avoid in Customer Prose",
+                    "Retire / NEVER Write",
+                    "1. Series Topologies, Operational Planes & Core Invariant",
+                ):
+                    self.assertNotIn(
+                        leaked_tab_marker,
+                        plain,
+                        f"{rel} leaked multi-tab internal content ({leaked_tab_marker!r}) into customer .docx!",
+                    )
+
+    def test_04_ws1_to_ws5_lean_and_exec_slide_decks_v020_terminology_and_emdash_free(self) -> None:
+        ns = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
+        slide_ban_re = re.compile(
+            r"(?:GEAP|Gemini\s+Enterprise\s+Agent\s+Platform|Vertex|Workstream|"
+            r"\$|COGS|~?15(?:\.0)?x|~?1\.8x|~?2\.8x|1\.0x|1\.04x|4\.0x|~?12x|~?40x|--workers\s*1|"
+            r"NOBYPASSRLS|169\.254\.169\.254|contextvars|tenant-finvault-alpha|Field-Deployed|—)",
+            re.IGNORECASE,
+        )
+        note_ban_re = re.compile(
+            r"(?:GEAP|Gemini\s+Enterprise\s+Agent\s+Platform|\bVertex\b|\bCOGS\b|--workers\s*1|12-this slide%)",
+            re.IGNORECASE,
+        )
+
+        for rel in self.SERIES_SLIDE_DECKS:
+            pp = ROOT_DIR / rel
+            self.assertTrue(pp.is_file(), f"Missing {rel}")
+            with zipfile.ZipFile(pp, "r") as zf:
+                slide_names = sorted(
+                    [n for n in zf.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)],
+                    key=lambda s: int(re.search(r"(\d+)", s).group(1)),
+                )
+                note_names = sorted(
+                    [n for n in zf.namelist() if re.match(r"ppt/notesSlides/notesSlide\d+\.xml$", n)],
+                    key=lambda s: int(re.search(r"(\d+)", s).group(1)),
+                )
+                for sname in slide_names:
+                    root = ET.fromstring(zf.read(sname))
+                    for t_el in root.findall(".//a:t", ns):
+                        txt = t_el.text or ""
+                        scrubbed = re.sub(
+                            r"/blogs/ws[1-5]/screenshots|ge-ws1-before-unprotected-baseline|cymbal-ws1-before-open-edge",
+                            "",
+                            txt,
+                        )
+                        hits = slide_ban_re.findall(scrubbed)
+                        self.assertEqual(
+                            hits,
+                            [],
+                            f"{pp.name} {sname} contains banned v0.2.0 token(s) {hits} in run {txt!r}",
+                        )
+                is_lean = pp.name.endswith("-12slide-visual-deck.pptx")
+                for nname in note_names:
+                    root_n = ET.fromstring(zf.read(nname))
+                    paras = [t_el.text or "" for t_el in root_n.findall(".//a:t", ns) if (t_el.text or "").strip()]
+                    for p_idx, p_txt in enumerate(paras):
+                        hits_n = note_ban_re.findall(p_txt)
+                        self.assertEqual(
+                            hits_n,
+                            [],
+                            f"{pp.name} {nname} p{p_idx} contains banned token(s) {hits_n}: {p_txt[:140]!r}",
+                        )
+                        if not (is_lean and p_idx == 0):
+                            self.assertNotIn(
+                                "—",
+                                p_txt,
+                                f"{pp.name} {nname} p{p_idx} contains em-dash outside frozen Digital Twin lead: {p_txt[:140]!r}",
+                            )
+
+    def test_05_create_blog_studio_domain_safe_v020_sanitizer_and_gate_d14(self) -> None:
+        raw_prose = (
+            "Deploy on GEAP and Vertex AI Agent Engine with Vertex AI Memory Bank and Vertex AI Model Armor — "
+            "while indexing embeddings in Vertex AI Vector Search, running Vertex AI Custom Jobs from Vertex AI Workbench "
+            "at $3,657/mo ($930k–$1.86M savings) with `roles/aiplatform.user` and $\\Delta G = R T \\ln K_D$ in Workstream 2."
+        )
+        cleaned = cb1.sanitize_v020_customer_prose(raw_prose)
+        self.assertNotIn("GEAP", cleaned)
+        self.assertNotIn("Vertex AI Agent Engine", cleaned)
+        self.assertNotIn("Vertex AI Memory Bank", cleaned)
+        self.assertNotIn("Vertex AI Model Armor", cleaned)
+        self.assertNotIn("Workstream 2", cleaned)
+        self.assertNotIn("—", cleaned)
+        # Domain-safe preservation of standalone GA GCP products, $, code, and math
+        self.assertIn("Agent Engine", cleaned)
+        self.assertIn("Memory Bank", cleaned)
+        self.assertIn("Model Armor", cleaned)
+        self.assertIn("Part 2", cleaned)
+        self.assertIn("Vertex AI Vector Search", cleaned)
+        self.assertIn("Vertex AI Custom Jobs", cleaned)
+        self.assertIn("Vertex AI Workbench", cleaned)
+        self.assertIn("$3,657/mo", cleaned)
+        self.assertIn("$930k–$1.86M", cleaned)
+        self.assertIn("`roles/aiplatform.user`", cleaned)
+        self.assertIn("$\\Delta G = R T \\ln K_D$", cleaned)
+
+        # Multi-$ FinOps line & Markdown URL preservation (P0-2 & P2-2 regression ratchets)
+        multi_finops = "At $12,400/mo on GEAP Sandboxes — versus $3,657/mo on Vertex AI Agent Engine Sessions — see [GEAP Repo — v1](https://github.com/example/GEAP-reference—v1) and Gemini model garden."
+        cleaned_finops = cb1.sanitize_v020_customer_prose(multi_finops)
+        self.assertIn("$12,400/mo", cleaned_finops)
+        self.assertIn("$3,657/mo", cleaned_finops)
+        self.assertIn("Agent Sandboxes in Gemini", cleaned_finops)
+        self.assertIn("sessions in Gemini", cleaned_finops)
+        self.assertIn("Model Garden", cleaned_finops)
+        self.assertIn("https://github.com/example/GEAP-reference—v1", cleaned_finops)
+        self.assertIn("[Agent Engine Repo · v1]", cleaned_finops)
+        prose_without_url = cleaned_finops.replace("https://github.com/example/GEAP-reference—v1", "")
+        self.assertNotIn("GEAP", prose_without_url)
+        self.assertNotIn("—", prose_without_url)
+
+        # Negative-control & positive-control proof on Gate D-14
+        with tempfile.TemporaryDirectory(prefix="v020_d14_test_") as td:
+            old_env = {
+                "GEAP_CREATE_BLOG1_DIR": cb1.os.environ.get("GEAP_CREATE_BLOG1_DIR"),
+                "GEAP_DISABLE_GCS_SYNC": cb1.os.environ.get("GEAP_DISABLE_GCS_SYNC"),
+                "CREATE_BLOG1_DISABLE_GDRIVE_CLI": cb1.os.environ.get("CREATE_BLOG1_DISABLE_GDRIVE_CLI"),
+                "GEAP_FAST_TEST_MODE": cb1.os.environ.get("GEAP_FAST_TEST_MODE"),
+            }
+            cb1.os.environ["GEAP_CREATE_BLOG1_DIR"] = td
+            cb1.os.environ["GEAP_DISABLE_GCS_SYNC"] = "1"
+            cb1.os.environ["CREATE_BLOG1_DISABLE_GDRIVE_CLI"] = "1"
+            cb1.os.environ["GEAP_FAST_TEST_MODE"] = "1"
+            try:
+                bp = {
+                    "title": "Governed RAG with Vertex AI Vector Search and GEAP",
+                    "subtitle": "Zero-downtime migration — verified with Model Armor.",
+                    "summary": "This guide pairs Vertex AI Agent Engine with Vertex AI Vector Search.",
+                    "domain": "Enterprise Search",
+                    "audience": "Cloud Architects",
+                    "category": "reference_architecture",
+                    "estimatedReadMinutes": 12,
+                    "keyTakeaways": ["Use Vertex AI Vector Search for ANN indexing — zero downtime."],
+                    "sections": [
+                        {
+                            "heading": "1. Identity & Policy Gateways",
+                            "paragraphs": [" Enforce caller scopes at the edge before invoking Vertex AI Agent Engine."],
+                            "bullets": ["Bind `roles/aiplatform.user` least-privilege IAM."],
+                            "codeBlocks": [{"language": "python", "caption": "Handler", "code": "x = 1\n"}],
+                            "table": {"headers": ["Layer", "Control"], "rows": [["Edge", "Model Armor"]]},
+                        },
+                        {
+                            "heading": "2. Vector Retrieval",
+                            "paragraphs": ["Query Vertex AI Vector Search dual-index endpoints safely."],
+                            "bullets": ["Maintain recall parity across index swaps."],
+                            "codeBlocks": [],
+                            "table": None,
+                        },
+                        {
+                            "heading": "3. Verification",
+                            "paragraphs": ["Verify fail-closed behavior across tenant boundaries."],
+                            "bullets": ["Zero cross-tenant leakage."],
+                            "codeBlocks": [],
+                            "table": None,
+                        },
+                    ],
+                    "slides": [{"title": f"Slide {i}", "bullets": ["Clean bullet"]} for i in range(1, 13)],
+                    "claimLedger": [{"id": "CLM-01", "claim": "Read time", "value": "12 min", "provenance": "EXAMPLE_TARGET", "basis": "Doc"}],
+                    "faq": [],
+                    "references": [
+                        {"title": "Google Cloud Docs", "url": "https://cloud.google.com/docs", "note": "Official guide"},
+                        {"title": "Vertex AI Vector Search", "url": "https://cloud.google.com/vertex-ai/docs/vector-search/overview", "note": "ANN retrieval"},
+                    ],
+                }
+                bp = cb1.normalize_blueprint(
+                    bp,
+                    "Governed RAG with Vertex AI Vector Search",
+                    "Enterprise Search",
+                    "Cloud Architects",
+                )
+                man = cb1.compile_and_save_blog(
+                    blueprint=bp,
+                    slug="v020-d14-positive-test",
+                    model_used="gemini-2.5-flash",
+                    auth_mode="unit_test_fixture",
+                    actor_email="unit-test",
+                    enable_tts=False,
+                    enable_judge=False,
+                )
+                det = man["quality"]["deterministic"]
+                self.assertEqual(det["total"], 14)
+                self.assertEqual(det["passed"], 14, det)
+                d14_pos = next(c for c in det["checks"] if c["id"] == "D-14")
+                self.assertEqual(d14_pos["status"], "PASS")
+
+                # Adversarial negative control: strip '## Use Case' and inject retired 'Vertex AI Agent Engine' + em-dash
+                blog_dir = Path(td) / "v020-d14-positive-test"
+                good_md = (blog_dir / "blog.md").read_text(encoding="utf-8")
+                self.assertIn("## Use Case", good_md)
+                self.assertIn("Vertex AI Vector Search", good_md)
+                bad_md = good_md.replace("## Use Case", "## Legacy Intro") + "\nWe deploy on Vertex AI Agent Engine — fast.\n"
+                pptx_b = (blog_dir / "slides/v020-d14-positive-test-deck.pptx").read_bytes()
+                docx_b = (blog_dir / "docs/v020-d14-positive-test-whitepaper.docx").read_bytes()
+                det_neg = cb1.run_deterministic_quality_gate(
+                    bp=man["blueprint"],
+                    md_text=bad_md,
+                    pptx_bytes=pptx_b,
+                    docx_bytes=docx_b,
+                    py_ast_ok=True,
+                    py_ast_err="",
+                    starter_files=man["starterMeta"]["files"],
+                )
+                d14_neg = next(c for c in det_neg["checks"] if c["id"] == "D-14")
+                self.assertEqual(d14_neg["status"], "FAIL", "Gate D-14 must FAIL on adversarial input!")
+
+                # Multi-$ FinOps negative control on Gate D-14 (must NOT treat two '$' amounts as LaTeX math)
+                bad_multi_dollar_md = good_md + "\nAt $12,400/mo on GEAP — versus $3,657/mo on Agent Engine.\n"
+                det_neg_dollar = cb1.run_deterministic_quality_gate(
+                    bp=man["blueprint"],
+                    md_text=bad_multi_dollar_md,
+                    pptx_bytes=pptx_b,
+                    docx_bytes=docx_b,
+                    py_ast_ok=True,
+                    py_ast_err="",
+                    starter_files=man["starterMeta"]["files"],
+                )
+                d14_neg_dollar = next(c for c in det_neg_dollar["checks"] if c["id"] == "D-14")
+                self.assertEqual(d14_neg_dollar["status"], "FAIL", "Gate D-14 must FAIL when GEAP/em-dash sits between two '$' currency figures!")
+            finally:
+                for k_e, v_e in old_env.items():
+                    if v_e is None:
+                        cb1.os.environ.pop(k_e, None)
+                    else:
+                        cb1.os.environ[k_e] = v_e
+
+    def test_06_all_12_inline_diagrams_e2e_flows_portal_and_deck_json_v020_clean(self) -> None:
+        all_12_ids = (
+            "ws1-5hop-governance-baseline",
+            "ws2-pattern-a-pooled",
+            "ws3-pattern-b-silo",
+            "ws4-pattern-c-hybrid",
+            "ws5-decision-tree-and-triad",
+            "ws1-c4-l3-process-sequence-swimlane",
+            "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane",
+            "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane",
+            "ws3-c4-l3-cmek-killswitch-swimlane",
+            "ws4-c4-l3-live-tier-promotion-swimlane",
+            "ws5-c4-l3-dynamic-skill-delegation-swimlane",
+            "saas10-multicloud-a2a-mcp-bridge",
+        )
+        diag_ban_re = re.compile(
+            r"(?:\bGEAP\b|Gemini\s+Enterprise\s+Agent\s+Platform|\bVertex\b|\bWorkstream\b|\bWS[1-5]\b|"
+            r"\$\d|\bCOGS\b|~?15(?:\.0)?x|1\.8|2\.8x|1\.0x|--workers\s*1|\bNOBYPASSRLS\b|"
+            r"169\.254\.169\.254|\bcontextvars\b|tenant-finvault-alpha|—)",
+            re.IGNORECASE,
+        )
+        for did in all_12_ids:
+            drawio_p = ROOT_DIR / "diagrams" / f"{did}.drawio"
+            svg_p = ROOT_DIR / "diagrams" / f"{did}.svg"
+            png_p = ROOT_DIR / "diagrams" / f"{did}.drawio.png"
+            self.assertTrue(drawio_p.is_file(), f"Missing {drawio_p}")
+            self.assertTrue(svg_p.is_file(), f"Missing {svg_p}")
+            self.assertTrue(png_p.is_file(), f"Missing {png_p}")
+            drawio_root = ET.fromstring(drawio_p.read_text(encoding="utf-8"))
+            for cell in drawio_root.findall(".//mxCell"):
+                raw_v = cell.attrib.get("value", "")
+                if not raw_v:
+                    continue
+                import html as _h
+                plain_v = _h.unescape(re.sub(r"<[^>]+>", " ", raw_v)).strip()
+                if plain_v:
+                    hits_d = diag_ban_re.findall(plain_v)
+                    self.assertEqual(hits_d, [], f"{did}.drawio cell {cell.attrib.get('id')} contains banned v0.2.0 token {hits_d} in {plain_v!r}")
+            svg_root = ET.fromstring(svg_p.read_text(encoding="utf-8"))
+            for t_node in svg_root.itertext():
+                ts = (t_node or "").strip()
+                if not ts:
+                    continue
+                hits = diag_ban_re.findall(ts)
+                self.assertEqual(hits, [], f"{did}.svg contains banned v0.2.0 token {hits} in {ts!r}")
+
+        # Verify diagrams/diagram_e2e_flows.json & blogs/ws1..ws5-*.deck.json
+        json_ban_re = re.compile(
+            r"(?:\bGEAP\b|Gemini\s+Enterprise\s+Agent\s+Platform|\bVertex\b|\bWorkstream\s+[1-5]\b|"
+            r"\$\d|\bCOGS\b|~?15(?:\.0)?x|\b1\.8x\b|\b2\.8x\b|\b1\.0x\b|--workers\s*1|"
+            r"\bNOBYPASSRLS\b|169\.254\.169\.254|\bcontextvars\b|tenant-finvault-alpha|—)",
+            re.IGNORECASE,
+        )
+        skip_keys = {"id", "workstream", "gcpProject", "runtimeTarget", "codeModules", "generatedAt", "layout", "file", "image", "svg", "drawio"}
+
+        def _collect_strings(obj) -> list[str]:
+            out: list[str] = []
+            if isinstance(obj, str):
+                scrubbed = re.sub(r"https?://[^\s)\]]+|workstream-[1-5]-[A-Za-z0-9_./-]+", "", obj)
+                out.append(scrubbed)
+            elif isinstance(obj, list):
+                for item in obj:
+                    out.extend(_collect_strings(item))
+            elif isinstance(obj, dict):
+                for k, v in obj.items():
+                    if k not in skip_keys:
+                        out.extend(_collect_strings(v))
+            return out
+
+        ef_data = json.loads((ROOT_DIR / "diagrams/diagram_e2e_flows.json").read_text(encoding="utf-8"))
+        for s_val in _collect_strings(ef_data):
+            hits = json_ban_re.findall(s_val)
+            self.assertEqual(hits, [], f"diagram_e2e_flows.json contains banned token {hits} in {s_val[:120]!r}")
+
+        for dj_p in sorted((ROOT_DIR / "blogs").glob("ws[1-5]-*.deck.json")):
+            dj_data = json.loads(dj_p.read_text(encoding="utf-8"))
+            for s_val in _collect_strings(dj_data):
+                hits = json_ban_re.findall(s_val)
+                self.assertEqual(hits, [], f"{dj_p.name} contains banned token {hits} in {s_val[:120]!r}")
+
+        idx_head = "\n".join((ROOT_DIR / "index.html").read_text(encoding="utf-8").splitlines()[:165])
+        for bad_idx in ("Gemini Enterprise Agent Platform", "Vertex AI Gemini", "1.0x COGS", "Vertex AI 32k", "Dedicated Vertex AI", "Tiered Vertex AI"):
+            self.assertNotIn(bad_idx, idx_head, f"index.html header/summary leaks {bad_idx!r}")
+
+
+if __name__ == "__main__":
+    unittest.main()

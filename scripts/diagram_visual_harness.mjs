@@ -48,7 +48,7 @@ export const ALL_12_IDS = [...PRIMARY_IDS, ...SECONDARY_IDS];
 // Allowlist standard typographic symbols + whitespace (including \u00A0 NBSP per AGENTS.md L5)
 const ALLOWED_NON_ASCII = new Set([
   '↗', '→', '←', '↔', '•', '✓', '✕', '◷', '─', '·', '—', '–', '×', '≤', '≥', '≠', '≈', '±', '§', '°',
-  '“', '”', '‘', '’', '…', '\u00A0', 'α', 'τ', '∈', '²',
+  '“', '”', '‘', '’', '…', '\u00A0', 'α', 'τ', '∈', '∩', '²',
 ]);
 
 function findDisallowedNonAscii(str) {
@@ -197,7 +197,7 @@ ROOT = Path(${JSON.stringify(ROOT_DIR)})
 DIAGRAMS = ROOT / "diagrams"
 sys.path.insert(0, str(ROOT / "scripts"))
 import verify_live_gslides_icon_parity as icon_parity
-ALLOWED = set("↗→←↔•✓✕◷─·—–×≤≥≠≈±§°“”‘’…\\u00a0ατ∈²")
+ALLOWED = set("↗→←↔•✓✕◷─·—–×≤≥≠≈±§°“”‘’…\\u00a0ατ∈∩²")
 
 def bad_chars(txt):
     return sorted({c for c in txt if ord(c) > 127 and c not in ALLOWED and not c.isspace()})
