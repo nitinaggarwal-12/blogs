@@ -328,61 +328,177 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
         )
 
     def test_05_humanized_conversational_digital_twin_narration_and_breath_pacing(self) -> None:
-        """Fails closed if Digital Twin Slide Presentation scripts regress to zero-contraction teleprompter prose, 'Blog 1..5' openers, missing thank-you sign-offs, or un-trimmed 10.03s metronome silence."""
+        """Fails closed if Digital Twin Video 1 (Slides) OR Video 2 (Live Demo) scripts regress to zero-contraction teleprompter prose, 'Blog 1..5' openers, missing greetings/thank-you sign-offs, missing chapter metrics, or un-trimmed Slide Deck silence."""
         import re
 
         contraction_re = re.compile(
-            r"\b(?:I'm|we're|we'll|we've|you'll|you're|let's|here's|that's|it's|don't|doesn't|can't|won't|isn't|aren't)\b",
+            r"\b(?:I'm|we're|we'll|we've|you'll|you're|let's|here's|that's|there's|it's|don't|doesn't|can't|won't|isn't|aren't)\b",
             re.I,
         )
         robotic_struct_re = re.compile(
-            r"\b(?:welcome\s+to\s+blog\s+(?:one|two|three|four|five|\d+)|slide\s+\d+|chapter\s+\d+|section\s+\d+|view\s+\d+|table\s+\d+)\b",
+            r"\b(?:welcome\s+to\s+(?:blog|workstream|part)\b|blog\s+(?:one|two|three|four|five|\d+)|(?<!cfr\s)part\s+(?:one|two|three|four|five|[1-5])\b|slide\s+\d+|chapter\s+\d+|section\s+\d+|view\s+\d+|table\s+\d+|pillar\s+\d+|appendix\s+[a-z])\b",
             re.I,
         )
-        filler_re = re.compile(r"\b(?:um|uh|basically|essentially|literally)\b", re.I)
+        filler_re = re.compile(
+            r"\b(?:um|uh|basically|essentially|actually|literally|sort\s+of|kind\s+of|you\s+know|i\s+mean|like\s+i\s+said)\b",
+            re.I,
+        )
 
         rec_root = ROOT_DIR / "recordings"
         if not rec_root.is_dir():
             return
         for slug_dir in sorted(p for p in rec_root.iterdir() if p.is_dir() and not p.name.startswith("_")):
-            sm_path = slug_dir / "slide_deck_delivery_manifest.json"
-            if not sm_path.is_file():
-                continue
-            sm = json.loads(sm_path.read_text(encoding="utf-8"))
-            chapters = sm.get("chapters") or []
-            self.assertGreaterEqual(len(chapters), 5)
+            for m_name, is_slides in (
+                ("slide_deck_delivery_manifest.json", True),
+                ("meet_recording_manifest.json", False),
+            ):
+                m_path = slug_dir / m_name
+                if not m_path.is_file():
+                    continue
+                manifest = json.loads(m_path.read_text(encoding="utf-8"))
+                chapters = manifest.get("chapters") or []
+                self.assertGreaterEqual(len(chapters), 4, f"{slug_dir.name}/{m_name} too few chapters")
 
-            contraction_hits = 0
-            durations = []
-            for idx, ch in enumerate(chapters, 1):
-                script = str(ch.get("script") or "").strip()
-                self.assertFalse(
-                    robotic_struct_re.search(script),
-                    f"{slug_dir.name} ch{idx} contains robotic structural label: {script!r}",
-                )
-                self.assertFalse(
-                    filler_re.search(script),
-                    f"{slug_dir.name} ch{idx} contains banned filler word: {script!r}",
-                )
-                if contraction_re.search(script):
-                    contraction_hits += 1
-                durations.append(float(ch.get("durationSec") or 10.0))
+                contraction_hits = 0
+                durations = []
+                for idx, ch in enumerate(chapters, 1):
+                    metrics = ch.get("metrics") or []
+                    self.assertGreaterEqual(
+                        len(metrics),
+                        3,
+                        f"{slug_dir.name}/{m_name} ch{idx} missing 3-row studio metrics: {metrics!r}",
+                    )
+                    texts = [str(ch.get("script") or "").strip()]
+                    if not is_slides and ch.get("beats"):
+                        texts = [str(b).strip() for b in ch["beats"]]
+                    for txt in texts:
+                        self.assertFalse(
+                            robotic_struct_re.search(txt),
+                            f"{slug_dir.name}/{m_name} ch{idx} contains robotic structural label: {txt!r}",
+                        )
+                        self.assertFalse(
+                            filler_re.search(txt),
+                            f"{slug_dir.name}/{m_name} ch{idx} contains banned filler word: {txt!r}",
+                        )
+                        if contraction_re.search(txt):
+                            contraction_hits += 1
+                    durations.append(float(ch.get("durationSec") or 10.0))
 
+                self.assertGreaterEqual(
+                    contraction_hits,
+                    4,
+                    f"{slug_dir.name}/{m_name} has only {contraction_hits} contractions (teleprompter regression)",
+                )
+                first_s = str(
+                    (chapters[0].get("beats") or [chapters[0].get("script")])[0] or ""
+                )
+                last_s = str(
+                    (chapters[-1].get("beats") or [chapters[-1].get("script")])[-1] or ""
+                )
+                self.assertRegex(
+                    first_s,
+                    re.compile(r"\b(?:hi|hello)\b", re.I),
+                    f"{slug_dir.name}/{m_name} ch1 missing warm human greeting: {first_s!r}",
+                )
+                self.assertRegex(
+                    last_s,
+                    re.compile(r"\b(?:thank you|thanks for)\b", re.I),
+                    f"{slug_dir.name}/{m_name} closing beat missing thank-you sign-off: {last_s!r}",
+                )
+                if is_slides:
+                    mean_dur = sum(durations) / len(durations)
+                    self.assertLess(
+                        mean_dur,
+                        9.85,
+                        f"{slug_dir.name} mean slide duration {mean_dur:.2f}s >= 9.85s (dead-air tail silence not breath-trimmed!)",
+                    )
+
+    def test_06_digital_twin_v020_terminology_emdash_and_slide_freshness_lock(self) -> None:
+        """Fail-closed ratchet preventing stale Slide Deck Digital Twin MP4s after slide updates or v0.2.0 terminology/em-dash regressions across manifests, registry, and WebVTT tracks."""
+        import re
+
+        v020_ban_re = re.compile(
+            r"(?:\bBlog\s+(?:one|two|three|four|five|[1-5])\b|\bWorkstream\b|\bGEAP\b|"
+            r"Gemini\s+Enterprise\s+Agent\s+Platform|\bVertex\b|\bCOGS\b|--workers\s+1|"
+            r"\bNOBYPASSRLS\b|169\.254\.169\.254|\bcontextvars\b|tenant-finvault-alpha|"
+            r"\b15(?:\.0)?x\b|\b1\.8x\b|\b1\.0x\b|\$|—)",
+            re.I,
+        )
+        ws_caps_re = re.compile(r"\bWS[1-5]\b")
+
+        def _collect_human_strings(obj, skip_keys: set[str]) -> list[str]:
+            out: list[str] = []
+            if isinstance(obj, str):
+                scrubbed = re.sub(r"https?://[^\s\"]+|/recordings/[^\s\"]+|/slides/[^\s\"]+|blogs/[^\s\"]+", "", obj)
+                out.append(scrubbed)
+            elif isinstance(obj, list):
+                for item in obj:
+                    out.extend(_collect_human_strings(item, skip_keys))
+            elif isinstance(obj, dict):
+                for k, v in obj.items():
+                    if k not in skip_keys:
+                        out.extend(_collect_human_strings(v, skip_keys))
+            return out
+
+        skip_k = {
+            "wsKey", "slug", "blogSlug", "recordingDir", "captureProvenance",
+            "approvedPlanToken", "videoSha256", "displayUrl", "primaryUrl", "secondaryUrl",
+        }
+        reg_p = ROOT_DIR / "data" / "blog_video_registry.json"
+        reg_obj = json.loads(reg_p.read_text(encoding="utf-8"))
+        for s_val in _collect_human_strings(reg_obj, skip_k):
+            self.assertEqual(v020_ban_re.findall(s_val), [], f"blog_video_registry.json leaks banned v0.2.0 token in {s_val!r}")
+            self.assertEqual(ws_caps_re.findall(s_val), [], f"blog_video_registry.json leaks WS1..5 label in {s_val!r}")
+
+        for slug in ("ws1", "ws2", "ws3", "ws4", "ws5"):
+            slug_dir = ROOT_DIR / "recordings" / slug
+            for m_file in ("slide_deck_delivery_manifest.json", "meet_recording_manifest.json"):
+                mp = slug_dir / m_file
+                self.assertTrue(mp.is_file(), f"Missing {mp}")
+                m_obj = json.loads(mp.read_text(encoding="utf-8"))
+                for s_val in _collect_human_strings(m_obj, skip_k):
+                    self.assertEqual(
+                        v020_ban_re.findall(s_val),
+                        [],
+                        f"{slug}/{m_file} leaks banned v0.2.0 token in {s_val!r}",
+                    )
+                    self.assertEqual(
+                        ws_caps_re.findall(s_val),
+                        [],
+                        f"{slug}/{m_file} leaks WS1..5 label in {s_val!r}",
+                    )
+
+            for vtt_file in ("slide_captions.vtt", "captions.vtt"):
+                vp = slug_dir / vtt_file
+                self.assertTrue(vp.is_file(), f"Missing {vp}")
+                vtt_txt = vp.read_text(encoding="utf-8")
+                self.assertEqual(
+                    v020_ban_re.findall(vtt_txt),
+                    [],
+                    f"{slug}/{vtt_file} leaks banned v0.2.0 token or em-dash: {v020_ban_re.findall(vtt_txt)}",
+                )
+                self.assertEqual(
+                    ws_caps_re.findall(vtt_txt),
+                    [],
+                    f"{slug}/{vtt_file} leaks WS1..5 label: {ws_caps_re.findall(vtt_txt)}",
+                )
+
+            # Mechanical mtime freshness lock: Video 1 MP4 MUST NOT be older than its source .pptx or slide_*.png previews!
+            slide_mp4 = slug_dir / "slide_deck_delivery_recording.mp4"
+            pptx_p = ROOT_DIR / "slides" / f"{slug}-12slide-visual-deck.pptx"
+            prev_dir = ROOT_DIR / "slides" / "previews" / f"{slug}-12slide-visual-deck"
+            mp4_mtime = slide_mp4.stat().st_mtime
             self.assertGreaterEqual(
-                contraction_hits,
-                4,
-                f"{slug_dir.name} has only {contraction_hits} contractions across {len(chapters)} chapters (teleprompter regression)",
+                mp4_mtime + 1.0,
+                pptx_p.stat().st_mtime,
+                f"{slug}/slide_deck_delivery_recording.mp4 is STALE relative to {pptx_p.name}!",
             )
-            first_s = str(chapters[0].get("script") or "")
-            last_s = str(chapters[-1].get("script") or "")
-            self.assertRegex(first_s, re.compile(r"\b(?:hi|hello)\b", re.I), f"{slug_dir.name} ch1 missing warm human greeting")
-            self.assertRegex(last_s, re.compile(r"\b(?:thank you|thanks for)\b", re.I), f"{slug_dir.name} closing chapter missing thank-you sign-off")
-            mean_dur = sum(durations) / len(durations)
-            self.assertLess(
-                mean_dur,
-                9.85,
-                f"{slug_dir.name} mean chapter duration {mean_dur:.2f}s >= 9.85s (raw 10.03s dead-air tail silence not breath-trimmed!)",
-            )
+            for png_p in sorted(prev_dir.glob("slide_*.png")):
+                self.assertGreaterEqual(
+                    mp4_mtime + 1.0,
+                    png_p.stat().st_mtime,
+                    f"{slug}/slide_deck_delivery_recording.mp4 is STALE relative to {png_p}!",
+                )
 
 
 if __name__ == "__main__":

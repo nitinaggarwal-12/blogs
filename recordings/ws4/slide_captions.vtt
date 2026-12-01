@@ -1,37 +1,37 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.027
-AI Digital Twin · Google Cloud: Hi everyone — let's dive into Pattern C, our dynamic hub-and-spoke hybrid architecture powered by Private Service Connect.
+00:00:00.000 --> 00:00:09.417
+AI Digital Twin · Google Cloud: Hi everyone, let's dive into Pattern C, our dynamic hub-and-spoke hybrid architecture powered by Private Service Connect.
 
 2
-00:00:10.027 --> 00:00:19.235
+00:00:09.417 --> 00:00:18.625
 AI Digital Twin · Google Cloud: Here's what makes Pattern C rock-solid: private routing, deterministic tier lookup, hash parity, and zero lost turns.
 
 3
-00:00:19.235 --> 00:00:28.360
+00:00:18.625 --> 00:00:27.750
 AI Digital Twin · Google Cloud: We're keeping authentication, guardrails, and routing in one shared hub while enterprise spokes hold sensitive data inside private projects.
 
 4
-00:00:28.360 --> 00:00:36.485
+00:00:27.750 --> 00:00:35.875
 AI Digital Twin · Google Cloud: New customers onboard into the pool in thirty seconds, and when compliance grows, we'll promote them to a private spoke.
 
 5
-00:00:36.485 --> 00:00:45.985
+00:00:35.875 --> 00:00:45.375
 AI Digital Twin · Google Cloud: Because Private Service Connect pairs with an atomic router flip, tenants don't experience any downtime when graduating to dedicated spokes.
 
 6
-00:00:45.985 --> 00:00:55.485
+00:00:45.375 --> 00:00:54.875
 AI Digital Twin · Google Cloud: It's a three-phase handoff: continuous shadow dual-writes, cryptographic parity checks, and an instant compare-and-swap pointer flip.
 
 7
-00:00:55.485 --> 00:01:04.610
+00:00:54.875 --> 00:01:04.000
 AI Digital Twin · Google Cloud: In live Atlassian Jira Cloud, you'll see an unfiltered six-card board narrow down to authorized three-legged OAuth tickets.
 
 8
-00:01:04.610 --> 00:01:13.693
+00:01:04.000 --> 00:01:13.083
 AI Digital Twin · Google Cloud: And our live VPC console captures confirm the commercial hub and FinVault spoke connect privately with zero peering.
 
 9
-00:01:13.693 --> 00:01:22.360
-AI Digital Twin · Google Cloud: That's how Pattern C balances SaaS economics and enterprise sovereignty from one governed codebase. Thanks for watching.
+00:01:13.083 --> 00:01:21.916
+AI Digital Twin · Google Cloud: That's how Pattern C combines shared hub velocity and enterprise sovereignty from one governed codebase. Thanks for watching.

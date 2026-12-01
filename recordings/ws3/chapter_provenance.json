@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "ws3",
-  "generatedAt": "2026-11-23T05:00:45.438Z",
+  "generatedAt": "2026-12-01T19:45:20.223Z",
   "poster": {
     "pathRel": "recordings/ws3/meet_recording_poster.jpg",
-    "sha256": "bc1fe5a0b2112e6c35302a15e6285d1282f3569eae9be9993181b09c3bae63ad",
-    "bytes": 215198,
+    "sha256": "4658ada8cf178b59be44e58fa58f1ebacba92e541dda322a1227a7ecba19bcfc",
+    "bytes": 216364,
     "width": 1920,
     "height": 1080
   },

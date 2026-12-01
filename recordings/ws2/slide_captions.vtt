@@ -1,33 +1,33 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.167
-AI Digital Twin · Google Cloud: Hi everyone — let's look at how Pattern A runs high-density pooled multi-tenancy safely inside a single Google Cloud project.
+00:00:00.000 --> 00:00:09.000
+AI Digital Twin · Google Cloud: Hi everyone, let's look at how Pattern A runs high-density pooled multi-tenancy safely inside a single Google Cloud project.
 
 2
-00:00:09.167 --> 00:00:18.917
+00:00:09.000 --> 00:00:18.750
 AI Digital Twin · Google Cloud: When tenants share compute, we've got to eliminate ten risks, including memory residue, cache collisions, noisy neighbors, and unscoped queries.
 
 3
-00:00:18.917 --> 00:00:28.459
+00:00:18.750 --> 00:00:28.292
 AI Digital Twin · Google Cloud: Here's how Pattern A solves that: it layers default-deny identity, dynamic tool pruning, and database row-level security across the pool.
 
 4
-00:00:28.459 --> 00:00:37.959
+00:00:28.292 --> 00:00:37.792
 AI Digital Twin · Google Cloud: For stateless turns, Cloud Run Gen2 pairs copy-on-write pre-forking with single-request concurrency so worker memory can't leak across tenants.
 
 5
-00:00:37.959 --> 00:00:47.417
+00:00:37.792 --> 00:00:47.250
 AI Digital Twin · Google Cloud: For stateful sessions, each GKE warm pod latches cryptographically to one tenant, and it's terminated automatically once the session closes.
 
 6
-00:00:47.417 --> 00:00:57.444
-AI Digital Twin · Google Cloud: Down in the data plane, storage kernels enforce row-level security natively while OpenTelemetry tracks exact per-tenant token spend.
+00:00:47.250 --> 00:00:56.583
+AI Digital Twin · Google Cloud: Down in the data plane, storage kernels enforce row-level security natively while OpenTelemetry tracks exact per-tenant token usage.
 
 7
-00:00:57.444 --> 00:01:06.319
+00:00:56.583 --> 00:01:05.458
 AI Digital Twin · Google Cloud: In live BigQuery Studio, you'll see seven mixed baseline rows narrow down strictly to FinVault's authorized records.
 
 8
-00:01:06.319 --> 00:01:16.277
-AI Digital Twin · Google Cloud: Across multi-cloud benchmarks, Pattern A gives commercial SaaS teams the highest tenant density and strongest margins. Thanks for watching.
+00:01:05.458 --> 00:01:15.333
+AI Digital Twin · Google Cloud: Across multi-cloud benchmarks, Pattern A gives commercial SaaS teams high tenant density with strict kernel isolation. Thanks for watching.

@@ -1,37 +1,37 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.042
-AI Digital Twin · Google Cloud: Hi everyone — let's bring the series together with our executive decision guide and the Multi-Tenant Agentic Triad.
+00:00:00.000 --> 00:00:09.125
+AI Digital Twin · Google Cloud: Hi everyone, let's bring the series together with our topology decision guide and the Multi-Tenant Agentic Triad.
 
 2
-00:00:09.042 --> 00:00:18.792
+00:00:09.125 --> 00:00:18.875
 AI Digital Twin · Google Cloud: Here's a simple two-question rule: check physical encryption mandates first, then match your mix of commercial and enterprise tenants.
 
 3
-00:00:18.792 --> 00:00:28.542
+00:00:18.875 --> 00:00:28.625
 AI Digital Twin · Google Cloud: That way, commercial tenants thrive in Pattern A pools, enterprise accounts scale on Pattern C spokes, and regulated workloads get silos.
 
 4
-00:00:28.542 --> 00:00:38.569
+00:00:28.625 --> 00:00:38.652
 AI Digital Twin · Google Cloud: At ingress, Workload Identity Federation normalizes OIDC, Google, and Entra ID logins so we're never managing static API keys.
 
 5
-00:00:38.569 --> 00:00:48.596
-AI Digital Twin · Google Cloud: Inside the Agentic Triad, shared orchestrators delegate safely to private specialist agents while MCP gateways govern tools and costs.
+00:00:38.652 --> 00:00:48.527
+AI Digital Twin · Google Cloud: Inside the Agentic Triad, shared orchestrators delegate safely to private specialist agents while MCP gateways govern tools and tokens.
 
 6
-00:00:48.596 --> 00:00:57.763
+00:00:48.527 --> 00:00:57.694
 AI Digital Twin · Google Cloud: At Hop four, we're pairing eighty-nine percent cache savings with deterministic safety guardrails and rapid encryption key revocation.
 
 7
-00:00:57.763 --> 00:01:06.180
+00:00:57.694 --> 00:01:06.111
 AI Digital Twin · Google Cloud: In live commercial BI, you'll see an unconstrained global liveboard lock down into a tenant-scoped saved answer.
 
 8
-00:01:06.180 --> 00:01:16.207
+00:01:06.111 --> 00:01:16.138
 AI Digital Twin · Google Cloud: And our live Cloud Run captures show how authenticated agent-to-agent federation replaces fragile point-to-point connector sprawl.
 
 9
-00:01:16.207 --> 00:01:25.957
+00:01:16.138 --> 00:01:25.888
 AI Digital Twin · Google Cloud: Together, these patterns give your team one verified multi-tenant AI blueprint that's ready for production. Thanks for watching.

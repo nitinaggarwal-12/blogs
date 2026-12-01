@@ -1,14 +1,15 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "slug": "ws4",
   "wsKey": "WS4",
-  "title": "Blog 4 (WS4) — Pattern C Hybrid PSC & Atlassian Jira Cloud",
+  "title": "Part 4 · Pattern C Hybrid PSC Bridge & Atlassian Jira Cloud",
   "subtitle": "Live Hub Router, Private Service Connect, Firestore Cutover & Jira 3LO",
   "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "presenterName": "AI Digital Twin · Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
+  "pacingMode": "live_x11_2beat_synchronized",
   "capturePrimitive": "ffmpeg -f x11grab -framerate 24 -draw_mouse 1",
   "approvedPlanToken": {
     "planSha256": "0d0ad2f6218678b30dcd8ed131a3c8159f990e170060bb5bdc4b88038d321c3e",
@@ -18,35 +19,40 @@
   },
   "saasTarget": {
     "saasId": "SAAS-05a",
-    "name": "Atlassian Jira & Confluence Cloud",
+    "name": "Atlassian Jira Cloud",
     "origin": "https://gcp-team-sbiarllr.atlassian.net",
     "mode": "BEFORE → AFTER"
   },
   "videoUrl": "/recordings/ws4/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/ws4/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/ws4/captions.vtt",
-  "videoSha256": "8315caefd10c1c86862b8a8e17b4d0872f6560d495ed9428342b9cd44d9a93a8",
-  "videoBytes": 7998360,
+  "videoSha256": "90f0271577c823df177afbf9ff9a5cc1f8b542fd0f245cfc8c97cf2b89bf9559",
+  "videoBytes": 7371997,
   "width": 1920,
   "height": 1080,
   "fps": 24,
   "durationSec": 120.32,
   "contentViewportCrop": "1267:672:94:192",
-  "generatedAt": "2026-11-22T06:27:56.911Z",
+  "generatedAt": "2026-12-01T20:19:37.344Z",
   "chapters": [
     {
       "chapterNum": 1,
       "originalChapterNum": 1,
       "id": "ch01_cloudrun_hub_router_and_vpc",
       "shortTitle": "Hub Router & Hub VPC",
-      "title": "Pattern C BEFORE — Cloud Run Hub Router & Commercial Hub VPC",
+      "title": "Pattern C BEFORE: Cloud Run Hub Router & Commercial Hub VPC",
       "surface": "Google Cloud Console · Cloud Run & VPC",
       "phaseBadge": "BEFORE (HUB POOL)",
       "displayUrl": "https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws4/chapters/ch-01.png",
-      "script": "Welcome to Blog four, demonstrating Pattern C hybrid routing and live tier upgrades on Google Cloud. Commercial workloads enter through our authenticated Cloud Run hub router and Hub VPC consumer endpoint.",
+      "metrics": [
+        "Hub Router: cymbal-ws4-hub-router-686975",
+        "Hub VPC: cymbal-patc-hub-vpc-686975",
+        "PSC Consumer Endpoint: 10.10.0.2"
+      ],
+      "script": "Hi everyone, let's explore Pattern C hybrid routing and live tier upgrades running on Google Cloud. Commercial workloads enter through our authenticated Cloud Run hub router and Hub VPC consumer endpoint.",
       "beats": [
-        "Welcome to Blog four, demonstrating Pattern C hybrid routing and live tier upgrades on Google Cloud.",
+        "Hi everyone, let's explore Pattern C hybrid routing and live tier upgrades running on Google Cloud.",
         "Commercial workloads enter through our authenticated Cloud Run hub router and Hub VPC consumer endpoint."
       ],
       "beatDurations": [
@@ -111,10 +117,15 @@
       "phaseBadge": "PSC BRIDGE",
       "displayUrl": "https://console.cloud.google.com/net-services/psc/producers/details/us-central1/cymbal-patc-spoke-psc-686975/overview?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws4/chapters/ch-02.png",
-      "script": "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally. Inspecting service attachment details confirms our active consumer forwarding rule with no CIDR collisions or transitive routing.",
+      "metrics": [
+        "Service: cymbal-patc-spoke-psc-686975",
+        "Connected forwarding rules: 1 (Accept manually)",
+        "NAT IP addresses in use: 1 (/28 NAT subnet)"
+      ],
+      "script": "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally. Here's the service attachment confirming our active forwarding rule so CIDRs don't collide across projects.",
       "beats": [
         "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally.",
-        "Inspecting service attachment details confirms our active consumer forwarding rule with no CIDR collisions or transitive routing."
+        "Here's the service attachment confirming our active forwarding rule so CIDRs don't collide across projects."
       ],
       "beatDurations": [
         10.03,
@@ -173,15 +184,20 @@
       "originalChapterNum": 3,
       "id": "ch03_spoke_vpc_after_promotion",
       "shortTitle": "Sovereign Spoke VPC",
-      "title": "Pattern C AFTER — Dedicated Sovereign Enterprise Spoke VPC Isolation",
+      "title": "Pattern C AFTER: Dedicated Sovereign Enterprise Spoke VPC Isolation",
       "surface": "Google Cloud Console · VPC Networks",
       "phaseBadge": "AFTER (SPOKE VPC)",
       "displayUrl": "https://console.cloud.google.com/networking/networks/details/cymbal-patc-spoke-vpc-686975?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws4/chapters/ch-03.png",
-      "script": "After promotion, enterprise workloads land inside an isolated Spoke VPC backed by dedicated Cloud Run compute. Notice complete subnet isolation separates the commercial hub from this dedicated sovereign enterprise spoke project.",
+      "metrics": [
+        "Hub Spoke VPC: cymbal-patc-spoke-vpc-686975",
+        "Sovereign Spoke: cymbal-pattern-c-finvault-spoke-vpc",
+        "Subnet: 10.140.0.0/24 (cymbal-ge-silo-2026)"
+      ],
+      "script": "After promotion, enterprise workloads land inside an isolated Spoke VPC backed by dedicated Cloud Run compute. You'll notice complete subnet isolation separating the commercial hub from this dedicated sovereign spoke project.",
       "beats": [
         "After promotion, enterprise workloads land inside an isolated Spoke VPC backed by dedicated Cloud Run compute.",
-        "Notice complete subnet isolation separates the commercial hub from this dedicated sovereign enterprise spoke project."
+        "You'll notice complete subnet isolation separating the commercial hub from this dedicated sovereign spoke project."
       ],
       "beatDurations": [
         10.03,
@@ -240,15 +256,20 @@
       "originalChapterNum": 4,
       "id": "ch04_firestore_atomic_cutover",
       "shortTitle": "Firestore Tier Cutover",
-      "title": "Firestore Dynamic Routing Table — Versioned Enterprise Spoke Assignment",
+      "title": "Firestore Dynamic Routing Table: Versioned Enterprise Spoke Assignment",
       "surface": "Google Cloud Console · Firestore",
       "phaseBadge": "ATOMIC CUTOVER",
       "displayUrl": "https://console.cloud.google.com/firestore/databases/cymbal-hybrid-router-686975/data?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws4/chapters/ch-04.png",
-      "script": "In Firestore, our dynamic routing control plane stores versioned tenant tier assignments read atomically by the router. The Firestore routing document shows RetailStream updated to the enterprise spoke target under an incremented route version.",
+      "metrics": [
+        "DB: cymbal-hybrid-router-686975",
+        "Document: retailstream (route_version: 2)",
+        "Target Tier: enterprise_spoke"
+      ],
+      "script": "In Firestore, our dynamic routing control plane stores versioned tenant tier assignments read atomically by the router. We've updated RetailStream's routing document to the enterprise spoke target under an incremented route version.",
       "beats": [
         "In Firestore, our dynamic routing control plane stores versioned tenant tier assignments read atomically by the router.",
-        "The Firestore routing document shows RetailStream updated to the enterprise spoke target under an incremented route version."
+        "We've updated RetailStream's routing document to the enterprise spoke target under an incremented route version."
       ],
       "beatDurations": [
         10.03,
@@ -307,15 +328,20 @@
       "originalChapterNum": 5,
       "id": "ch05_jira_before_unfiltered_board",
       "shortTitle": "Jira BEFORE (6 Issues)",
-      "title": "SAAS-05a Atlassian Jira BEFORE — Unfiltered Board & Confluence Runbook",
-      "surface": "Atlassian Jira & Confluence Cloud (SAAS-05a)",
+      "title": "SAAS-05a Atlassian Jira BEFORE: Unfiltered Board & Sprint Backlog",
+      "surface": "Atlassian Jira Cloud (SAAS-05a)",
       "phaseBadge": "BEFORE (SAAS BOARD)",
       "displayUrl": "https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1",
       "thumbnailUrl": "/recordings/ws4/chapters/ch-05.png",
-      "script": "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together. Opening SCRUM-five displays OAuth refresh work linked directly alongside our Confluence SRE runbook documentation.",
+      "metrics": [
+        "SaaS: gcp-team-sbiarllr.atlassian.net",
+        "Board: All 6 mixed tickets (SCRUM-5..SCRUM-10)",
+        "Backlog: Unfiltered sprint & backlog view"
+      ],
+      "script": "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together. Switching to the unfiltered Sprint Backlog view exposes all six active engineering items across sprint tiers together.",
       "beats": [
         "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together.",
-        "Opening SCRUM-five displays OAuth refresh work linked directly alongside our Confluence SRE runbook documentation."
+        "Switching to the unfiltered Sprint Backlog view exposes all six active engineering items across sprint tiers together."
       ],
       "beatDurations": [
         10.03,
@@ -353,12 +379,12 @@
           "yuv420p",
           ".local_backup/meet_work/ws4/work/screen_05.mp4"
         ],
-        "ffmpegPid": 220217,
-        "startedAtIso": "2026-11-22T06:21:58.059Z",
-        "stoppedAtIso": "2026-11-22T06:22:18.914Z",
+        "ffmpegPid": 2877995,
+        "startedAtIso": "2026-12-01T20:18:02.474Z",
+        "stoppedAtIso": "2026-12-01T20:18:23.313Z",
         "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_05.mp4",
-        "rawScreenSha256": "9717f10df298ad7f07845b23202eacf4ff1aa58432c7cb37adef9c893a6cea9a",
-        "rawScreenBytes": 671680,
+        "rawScreenSha256": "5370c7007bb4550598549dfad6180ef3b4844178eb1a796c6877a224c5f0191c",
+        "rawScreenBytes": 509272,
         "chromeTopPx": 121,
         "contentViewportCrop": "1267:672:94:192",
         "rawFfprobe": {
@@ -374,15 +400,20 @@
       "originalChapterNum": 6,
       "id": "ch06_jira_after_board_filter_and_summary",
       "shortTitle": "Jira AFTER (3LO Filter)",
-      "title": "SAAS-05a Atlassian Jira AFTER — Live 3LO Search Isolation & Project Summary",
+      "title": "SAAS-05a Atlassian Jira AFTER: Live 3LO Search Isolation & Sprint Timeline",
       "surface": "Atlassian Jira Cloud (SAAS-05a)",
       "phaseBadge": "AFTER (3LO SCOPED)",
       "displayUrl": "https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1",
       "thumbnailUrl": "/recordings/ws4/chapters/ch-06.png",
-      "script": "Typing our live board search query isolates the matching OAuth tickets cleanly while hiding unrelated sprint items. Switching to Jira Project Summary verifies active sprint health and real-time engineering issue progress across the workspace.",
+      "metrics": [
+        "Filter: Live '3LO' search query",
+        "Visible: Strictly SCRUM-5 & SCRUM-6 (4 hidden)",
+        "Timeline: Scoped Sprint release schedule"
+      ],
+      "script": "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed. And switching to Jira Sprint Timeline confirms active release schedules with complete privacy. Thanks for watching.",
       "beats": [
-        "Typing our live board search query isolates the matching OAuth tickets cleanly while hiding unrelated sprint items.",
-        "Switching to Jira Project Summary verifies active sprint health and real-time engineering issue progress across the workspace."
+        "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed.",
+        "And switching to Jira Sprint Timeline confirms active release schedules with complete privacy. Thanks for watching."
       ],
       "beatDurations": [
         10.03,
@@ -420,12 +451,12 @@
           "yuv420p",
           ".local_backup/meet_work/ws4/work/screen_06.mp4"
         ],
-        "ffmpegPid": 271989,
-        "startedAtIso": "2026-11-22T06:27:30.769Z",
-        "stoppedAtIso": "2026-11-22T06:27:51.620Z",
+        "ffmpegPid": 2881512,
+        "startedAtIso": "2026-12-01T20:18:28.309Z",
+        "stoppedAtIso": "2026-12-01T20:18:49.148Z",
         "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_06.mp4",
-        "rawScreenSha256": "3cf8e039fee6c3ac76ff32071fa6fd45f6fb0b5b0186e63f467e123f89050660",
-        "rawScreenBytes": 803528,
+        "rawScreenSha256": "0fd20ca611e4cdc2ed835ba1aba829f38b6d495aa6a4f95b7ce27f8ddbef238a",
+        "rawScreenBytes": 244950,
         "chromeTopPx": 121,
         "contentViewportCrop": "1267:672:94:192",
         "rawFfprobe": {

@@ -1,14 +1,15 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "slug": "ws5",
   "wsKey": "WS5",
-  "title": "Blog 5 (WS5) — Multi-Tenant Agentic Triad & BigQuery Zero-PII FinOps",
-  "subtitle": "Live Connectors Baseline → Cloud Run Triad & BigQuery Zero-PII FinOps Ledger",
+  "title": "Part 5 · Multi-Tenant Agentic Triad & BigQuery Token Telemetry",
+  "subtitle": "Live Connectors Baseline → Cloud Run Triad & BigQuery Zero-PII Telemetry",
   "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "presenterName": "AI Digital Twin · Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
+  "pacingMode": "live_x11_2beat_synchronized",
   "capturePrimitive": "ffmpeg -f x11grab -framerate 24 -draw_mouse 1",
   "approvedPlanToken": {
     "planSha256": "0d0ad2f6218678b30dcd8ed131a3c8159f990e170060bb5bdc4b88038d321c3e",
@@ -17,37 +18,42 @@
     "round": 3
   },
   "saasTarget": {
-    "saasId": "GCP-TRIAD-WS5",
-    "name": "Google Cloud Agentic Triad & BigQuery FinOps",
+    "saasId": "GCP-TRIAD-PART5",
+    "name": "Google Cloud Agentic Triad & BigQuery Telemetry",
     "origin": "https://console.cloud.google.com",
     "mode": "BEFORE → AFTER (CONNECTORS → TRIAD)"
   },
   "videoUrl": "/recordings/ws5/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/ws5/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/ws5/captions.vtt",
-  "videoSha256": "df4a6d0f9461cc9d35ecc8eb05c09ed28a55dafabb727541c0ae1edfcfe41169",
-  "videoBytes": 5536216,
+  "videoSha256": "d77d0b95b1846b1649cc7b4d3e6698b60cec675edb773834d533ab8b9dceb7a7",
+  "videoBytes": 5456307,
   "width": 1920,
   "height": 1080,
   "fps": 24,
   "durationSec": 80.21,
   "contentViewportCrop": "1267:706:94:158",
-  "generatedAt": "2026-11-23T05:02:04.586Z",
+  "generatedAt": "2026-12-01T20:15:55.081Z",
   "chapters": [
     {
       "chapterNum": 1,
       "originalChapterNum": 1,
       "id": "ch01_connectors_before_baseline",
       "shortTitle": "Connectors BEFORE",
-      "title": "WS5 BEFORE — Standalone Integration Connectors Catalog Baseline",
+      "title": "Part 5 BEFORE: Standalone Integration Connectors Catalog Baseline",
       "surface": "Google Cloud Console · Integration Connectors",
       "phaseBadge": "BEFORE (POINT-TO-POINT)",
       "displayUrl": "https://console.cloud.google.com/connectors/marketplace?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws5/chapters/ch-01.png",
-      "script": "Welcome to Blog five, unifying the Multi-Tenant Agentic Triad across A2A delegation, MCP tooling, and live telemetry. Before A2A federation, teams managed standalone point-to-point connectors with fragmented credentials and limited cross-tenant visibility.",
+      "metrics": [
+        "Catalog: Standalone Integration Connectors",
+        "Pattern: Point-to-point per-endpoint setup",
+        "Project: cymbal-ge-hub-2026"
+      ],
+      "script": "Hi everyone, let's see how the Multi-Tenant Agentic Triad unifies A2A delegation, MCP tooling, and telemetry. Without A2A federation, standalone point-to-point connectors don't share governed credentials or cross-tenant visibility.",
       "beats": [
-        "Welcome to Blog five, unifying the Multi-Tenant Agentic Triad across A2A delegation, MCP tooling, and live telemetry.",
-        "Before A2A federation, teams managed standalone point-to-point connectors with fragmented credentials and limited cross-tenant visibility."
+        "Hi everyone, let's see how the Multi-Tenant Agentic Triad unifies A2A delegation, MCP tooling, and telemetry.",
+        "Without A2A federation, standalone point-to-point connectors don't share governed credentials or cross-tenant visibility."
       ],
       "beatDurations": [
         10.03,
@@ -106,14 +112,19 @@
       "originalChapterNum": 2,
       "id": "ch02_cloudrun_after_agentic_triad",
       "shortTitle": "Cloud Run Triad AFTER",
-      "title": "WS5 AFTER — Unified Cloud Run A2A Orchestrator, Specialist & MCP Gateway",
+      "title": "Part 5 AFTER: Unified Cloud Run A2A Orchestrator, Specialist & MCP Gateway",
       "surface": "Google Cloud Console · Cloud Run",
       "phaseBadge": "AFTER (AGENTIC TRIAD)",
       "displayUrl": "https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws5/chapters/ch-02.png",
-      "script": "After deploying the Agentic Triad, our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services. Every agent-to-agent handoff validates signed identity tokens before invoking downstream Model Context Protocol tools.",
+      "metrics": [
+        "Services: a2a-orch, a2a-spec, mcp-gw (2590db)",
+        "Security: Require IAM authentication",
+        "Handoffs: Signed identity token enforcement"
+      ],
+      "script": "Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services. Every agent-to-agent handoff validates signed identity tokens before invoking downstream Model Context Protocol tools.",
       "beats": [
-        "After deploying the Agentic Triad, our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services.",
+        "Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services.",
         "Every agent-to-agent handoff validates signed identity tokens before invoking downstream Model Context Protocol tools."
       ],
       "beatDurations": [
@@ -172,16 +183,21 @@
       "chapterNum": 3,
       "originalChapterNum": 3,
       "id": "ch03_bigquery_finops_live_rows",
-      "shortTitle": "BigQuery FinOps Live Rows",
-      "title": "BigQuery Zero-PII FinOps Ledger — Live 200 vs. 403 Rows & Prompt Hashes",
+      "shortTitle": "BigQuery Telemetry Rows",
+      "title": "BigQuery Zero-PII Telemetry Ledger: Live 200 vs. 403 Rows & Prompt Hashes",
       "surface": "Google Cloud Console · BigQuery Studio",
       "phaseBadge": "ZERO-PII LEDGER",
       "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws5/chapters/ch-03.png",
-      "script": "In BigQuery, our OpenTelemetry FinOps ledger stores cryptographic prompt hashes with no plaintext customer PII persisted. Live rows prove authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden.",
+      "metrics": [
+        "Table: cymbal_triad_finops_2590db.otel_finops_chargeback",
+        "Privacy: SHA-256 prompt hashes (0 plaintext PII)",
+        "Outcomes: FinVault 200 vs. RetailStream 403"
+      ],
+      "script": "In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII. You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden.",
       "beats": [
-        "In BigQuery, our OpenTelemetry FinOps ledger stores cryptographic prompt hashes with no plaintext customer PII persisted.",
-        "Live rows prove authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden."
+        "In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII.",
+        "You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden."
       ],
       "beatDurations": [
         10.03,
@@ -239,16 +255,21 @@
       "chapterNum": 4,
       "originalChapterNum": 4,
       "id": "ch04_bigquery_finops_schema",
-      "shortTitle": "BigQuery FinOps Schema",
-      "title": "BigQuery Chargeback Schema — Token Counters & Per-Tenant USD Attribution",
+      "shortTitle": "BigQuery Telemetry Schema",
+      "title": "BigQuery Telemetry Schema: Token Counters & Per-Tenant Attribution",
       "surface": "Google Cloud Console · BigQuery Table",
-      "phaseBadge": "FINOPS ATTRIBUTION",
+      "phaseBadge": "TOKEN ATTRIBUTION",
       "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&p=cymbal-ge-hub-2026&d=cymbal_triad_finops_2590db&t=otel_finops_chargeback&page=table",
       "thumbnailUrl": "/recordings/ws5/chapters/ch-04.png",
-      "script": "Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant USD cost attribution. Finance and security teams audit exact per-tenant AI spend alongside authorization outcomes in one governed table.",
+      "metrics": [
+        "Columns: cached_tokens, dynamic_tokens, tenant_id",
+        "Governance: mcp_tool & http_status attribution",
+        "Dataset: cymbal_triad_finops_2590db"
+      ],
+      "script": "Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant usage attribution. That's how security teams audit per-tenant AI usage in one governed table. Thanks for watching.",
       "beats": [
-        "Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant USD cost attribution.",
-        "Finance and security teams audit exact per-tenant AI spend alongside authorization outcomes in one governed table."
+        "Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant usage attribution.",
+        "That's how security teams audit per-tenant AI usage in one governed table. Thanks for watching."
       ],
       "beatDurations": [
         10.03,

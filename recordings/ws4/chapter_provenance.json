@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "ws4",
-  "generatedAt": "2026-11-22T06:27:56.900Z",
+  "generatedAt": "2026-12-01T20:19:37.334Z",
   "poster": {
     "pathRel": "recordings/ws4/meet_recording_poster.jpg",
-    "sha256": "cd9091eb8e7d50b0b306d26a55fa5fe8fd4cd29a5ee4654ee427605100e634a8",
-    "bytes": 247722,
+    "sha256": "4a351deab2b74cb4d3e4ae2b8739c23d6277d16ac9283a6d899192141c945f21",
+    "bytes": 193208,
     "width": 1920,
     "height": 1080
   },
@@ -50,8 +50,8 @@
       "chapterNum": 5,
       "id": "ch05_jira_before_unfiltered_board",
       "pathRel": "recordings/ws4/chapters/ch-05.png",
-      "sha256": "2b36498f75169178638edaaf3b2191aad87ec49927d4653166813190e0140f49",
-      "bytes": 211257,
+      "sha256": "791852196ad82979989501fd58b34e08c0a94b566effec346031a90ad1bc4357",
+      "bytes": 224359,
       "width": 1280,
       "height": 800
     },
@@ -59,8 +59,8 @@
       "chapterNum": 6,
       "id": "ch06_jira_after_board_filter_and_summary",
       "pathRel": "recordings/ws4/chapters/ch-06.png",
-      "sha256": "f1b5c54243cde4895b3764a5471d607ea0233521564301c20b207a20cd9e05ef",
-      "bytes": 164619,
+      "sha256": "96cf10b3e4cfc5e137c7ae71c780b05cb7c2c7dbef0358fbfd7b91b407a84784",
+      "bytes": 167156,
       "width": 1280,
       "height": 800
     }

@@ -1,14 +1,15 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "slug": "ws2",
   "wsKey": "WS2",
-  "title": "Blog 2 (WS2) — Pattern A Pooled & Databricks Unity Catalog",
+  "title": "Part 2 · Pattern A Pooled Architecture & Databricks Unity Catalog",
   "subtitle": "Live Cloud Run Gen2, BigQuery RLS, Firestore Bulkhead & Databricks Row Filters",
   "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "presenterName": "AI Digital Twin · Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
+  "pacingMode": "live_x11_2beat_synchronized",
   "capturePrimitive": "ffmpeg -f x11grab -framerate 24 -draw_mouse 1",
   "approvedPlanToken": {
     "planSha256": "0d0ad2f6218678b30dcd8ed131a3c8159f990e170060bb5bdc4b88038d321c3e",
@@ -25,14 +26,14 @@
   "videoUrl": "/recordings/ws2/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/ws2/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/ws2/captions.vtt",
-  "videoSha256": "e895167d97599cd0585feca1b66a6443fb3ae8b28e3477b12a4ed98ef0046bff",
-  "videoBytes": 7417520,
+  "videoSha256": "b19dbd08d11c2757c0f0d91f20f9366c1de52ea32fb955639ee44887ea4e8798",
+  "videoBytes": 7341342,
   "width": 1920,
   "height": 1080,
   "fps": 24,
   "durationSec": 120.32,
   "contentViewportCrop": "1267:706:94:158",
-  "generatedAt": "2026-11-23T04:58:03.570Z",
+  "generatedAt": "2026-12-01T19:42:41.237Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -44,10 +45,15 @@
       "phaseBadge": "GCP POOLED COMPUTE",
       "displayUrl": "https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-ab385c/containers?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws2/chapters/ch-01.png",
-      "script": "Welcome to Blog two, implementing Pattern A high-density pooled multi-tenancy on Cloud Run and BigQuery. Our pooled Cloud Run runtime uses the second-generation execution environment with single-request concurrency per container instance.",
+      "metrics": [
+        "Service: cymbal-ws2-pooled-ab385c",
+        "Execution Environment: gen2",
+        "Max Concurrency: 1 request / instance"
+      ],
+      "script": "Hi everyone, let's walk through Pattern A high-density pooled multi-tenancy live on Cloud Run and BigQuery. Here's our pooled Cloud Run runtime using the second-generation execution environment with single-request container concurrency.",
       "beats": [
-        "Welcome to Blog two, implementing Pattern A high-density pooled multi-tenancy on Cloud Run and BigQuery.",
-        "Our pooled Cloud Run runtime uses the second-generation execution environment with single-request concurrency per container instance."
+        "Hi everyone, let's walk through Pattern A high-density pooled multi-tenancy live on Cloud Run and BigQuery.",
+        "Here's our pooled Cloud Run runtime using the second-generation execution environment with single-request container concurrency."
       ],
       "beatDurations": [
         10.03,
@@ -106,15 +112,20 @@
       "originalChapterNum": 2,
       "id": "ch02_bigquery_before_operator_baseline",
       "shortTitle": "BigQuery Operator Baseline",
-      "title": "BigQuery BEFORE — Unscoped Pooled Query Under Operator Baseline",
+      "title": "BigQuery BEFORE: Unscoped Pooled Query Under Operator Baseline",
       "surface": "Google Cloud Console · BigQuery Studio",
       "phaseBadge": "BEFORE (7 MIXED ROWS)",
       "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws2/chapters/ch-02.png",
-      "script": "In BigQuery Studio, querying the shared pooled table under the operator baseline displays records across competing tenants. Notice seven combined rows from FinVault, Globex, MedCore, and RetailStream appearing together in the same grid.",
+      "metrics": [
+        "Table: cymbal_pattern_a_pooled_ab385c.pooled_rls_entities",
+        "Result: 7 combined rows across 4 tenants",
+        "Tenants: finvault, globex, medcore, retailstream"
+      ],
+      "script": "In BigQuery Studio, querying the shared pooled table under the operator baseline displays records across competing tenants. You'll notice seven combined rows from FinVault, Globex, MedCore, and RetailStream appearing together in the same grid.",
       "beats": [
         "In BigQuery Studio, querying the shared pooled table under the operator baseline displays records across competing tenants.",
-        "Notice seven combined rows from FinVault, Globex, MedCore, and RetailStream appearing together in the same grid."
+        "You'll notice seven combined rows from FinVault, Globex, MedCore, and RetailStream appearing together in the same grid."
       ],
       "beatDurations": [
         10.03,
@@ -173,15 +184,20 @@
       "originalChapterNum": 3,
       "id": "ch03_bigquery_after_rls_and_sa_audit",
       "shortTitle": "BigQuery RLS & SA Audit",
-      "title": "BigQuery AFTER — Native Row Access Policy & Pooled SA Audit Logs",
+      "title": "BigQuery AFTER: Native Row Access Policy & Pooled SA Audit Logs",
       "surface": "Google Cloud Console · BigQuery & Logging",
       "phaseBadge": "AFTER (RLS + AUDIT)",
       "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws2/chapters/ch-03.png",
-      "script": "Inspecting native row-level access policies displays our FinVault tenant filter predicate active directly inside BigQuery. Cloud Logging records the pooled service account running parameterized tenant queries layered above our row access policy.",
+      "metrics": [
+        "Policy: finvault_tenant_rls_policy (tenant_id = 'finvault')",
+        "SA: cymbal-pool-sa-ab385c@cymbal-ge-hub-2026",
+        "Defense-in-Depth: Parameterized SQL + Native RLS"
+      ],
+      "script": "Inspecting native row-level access policies shows our FinVault tenant filter predicate active directly inside BigQuery. And Cloud Logging confirms our pooled service account runs parameterized tenant queries layered above that row policy.",
       "beats": [
-        "Inspecting native row-level access policies displays our FinVault tenant filter predicate active directly inside BigQuery.",
-        "Cloud Logging records the pooled service account running parameterized tenant queries layered above our row access policy."
+        "Inspecting native row-level access policies shows our FinVault tenant filter predicate active directly inside BigQuery.",
+        "And Cloud Logging confirms our pooled service account runs parameterized tenant queries layered above that row policy."
       ],
       "beatDurations": [
         10.03,
@@ -245,9 +261,14 @@
       "phaseBadge": "NOISY-NEIGHBOR BULKHEAD",
       "displayUrl": "https://console.cloud.google.com/firestore/databases/cymbal-pool-limiter-ab385c/data?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws2/chapters/ch-04.png",
-      "script": "To stop noisy neighbors from exhausting shared quotas, Firestore tracks live per-tenant request budgets across the pool. Exceeding a tenant threshold triggers deterministic rate-limit throttling while protecting latency for every other customer.",
+      "metrics": [
+        "DB: cymbal-pool-limiter-ab385c (Firestore)",
+        "Enforcement: Atomic per-tenant RPM counters",
+        "Protection: Deterministic HTTP 429 + 200 turns"
+      ],
+      "script": "So noisy neighbors can't exhaust shared quotas, Firestore tracks live per-tenant request budgets across the pool. Exceeding a tenant threshold triggers deterministic rate-limit throttling while protecting latency for every other customer.",
       "beats": [
-        "To stop noisy neighbors from exhausting shared quotas, Firestore tracks live per-tenant request budgets across the pool.",
+        "So noisy neighbors can't exhaust shared quotas, Firestore tracks live per-tenant request budgets across the pool.",
         "Exceeding a tenant threshold triggers deterministic rate-limit throttling while protecting latency for every other customer."
       ],
       "beatDurations": [
@@ -307,15 +328,20 @@
       "originalChapterNum": 5,
       "id": "ch05_databricks_before_pooled_query",
       "shortTitle": "Databricks BEFORE (Unfiltered)",
-      "title": "SAAS-06 Databricks BEFORE — Unfiltered Pooled Table Exposes All Competing Tenants",
+      "title": "SAAS-06 Databricks BEFORE: Unfiltered Pooled Table Exposes Competing Tenants",
       "surface": "Databricks Lakehouse · SQL Editor (SAAS-06)",
       "phaseBadge": "BEFORE (SAAS POOLED)",
       "displayUrl": "https://dbc-20659e2f-ad51.cloud.databricks.com/editor/queries/3518561608446742?contextId=sql-editor&o=7474652483302524",
       "thumbnailUrl": "/recordings/ws2/chapters/ch-05.png",
-      "script": "Extending Pattern A into Databricks Lakehouse, querying our unfiltered pooled table initially exposes all competing tenants together. Without Unity Catalog row filters enabled, a shared SQL warehouse credential risks exposing unauthorized records across customer tenants.",
+      "metrics": [
+        "SaaS: SAAS-06 Databricks Data Intelligence",
+        "Table: workspace.cymbal_pattern_a.pooled_entities",
+        "Result: 6 mixed rows across 4 competing tenants"
+      ],
+      "script": "Extending Pattern A into Databricks Lakehouse, querying our unfiltered pooled table initially exposes competing tenants together. When Unity Catalog row filters aren't enabled, a shared warehouse credential risks exposing unauthorized tenant records.",
       "beats": [
-        "Extending Pattern A into Databricks Lakehouse, querying our unfiltered pooled table initially exposes all competing tenants together.",
-        "Without Unity Catalog row filters enabled, a shared SQL warehouse credential risks exposing unauthorized records across customer tenants."
+        "Extending Pattern A into Databricks Lakehouse, querying our unfiltered pooled table initially exposes competing tenants together.",
+        "When Unity Catalog row filters aren't enabled, a shared warehouse credential risks exposing unauthorized tenant records."
       ],
       "beatDurations": [
         10.03,
@@ -374,15 +400,20 @@
       "originalChapterNum": 6,
       "id": "ch06_databricks_after_uc_row_filter",
       "shortTitle": "Databricks AFTER (Row Filter)",
-      "title": "SAAS-06 Databricks AFTER — Unity Catalog Row Filter Enforces Tenant Isolation",
+      "title": "SAAS-06 Databricks AFTER: Unity Catalog Row Filter Enforces Tenant Isolation",
       "surface": "Databricks Lakehouse · Unity Catalog (SAAS-06)",
       "phaseBadge": "AFTER (UC ROW FILTER)",
       "displayUrl": "https://dbc-20659e2f-ad51.cloud.databricks.com/explore/data/workspace/cymbal_pattern_a/pooled_entities_rls?o=7474652483302524",
       "thumbnailUrl": "/recordings/ws2/chapters/ch-06.png",
-      "script": "Inspecting Databricks Catalog Explorer confirms our active Unity Catalog row filter policy bound directly onto the pooled table. Re-running the identical query without any filter clause returns strictly authorized FinVault records with zero foreign tenant bleed.",
+      "metrics": [
+        "Policy: workspace.cymbal_pattern_a.tenant_rls_filter",
+        "Table: pooled_entities_rls (Row Filter bound)",
+        "Result: Strictly FinVault rows (0 WHERE clause)"
+      ],
+      "script": "Inspecting Databricks Catalog Explorer confirms our active Unity Catalog row filter policy bound directly onto the pooled table. Re-running that query returns strictly FinVault rows with zero cross-tenant bleed. Thanks for watching.",
       "beats": [
         "Inspecting Databricks Catalog Explorer confirms our active Unity Catalog row filter policy bound directly onto the pooled table.",
-        "Re-running the identical query without any filter clause returns strictly authorized FinVault records with zero foreign tenant bleed."
+        "Re-running that query returns strictly FinVault rows with zero cross-tenant bleed. Thanks for watching."
       ],
       "beatDurations": [
         10.03,

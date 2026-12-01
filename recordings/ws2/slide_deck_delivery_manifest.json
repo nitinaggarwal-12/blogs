@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "blogSlug": "ws2",
   "wsKey": "WS2",
   "videoType": "slide_deck_delivery",
   "chromeVersion": "v2-clean-exec",
-  "title": "Blog 2 (WS2) — Pattern A High-Density Pooled Multi-Tenancy — Digital Twin Slide Presentation",
-  "subtitle": "8-Slide Architecture, CoW Isolation, Kernel RLS & Live BigQuery Proof",
+  "title": "Part 2 · Pattern A: The Pooled Architecture · Digital Twin Slide Presentation",
+  "subtitle": "8-Slide Disaggregated Brain, Sandbox Isolation, Kernel RLS & BigQuery Proof",
   "audience": "external",
   "externalReady": true,
   "ready": true,
@@ -16,7 +16,7 @@
   "twinEngine": "models/omni_1p2",
   "pacingMode": "humanized_breath_trimmed_0.42s",
   "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
-  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (8 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery — not a live screen capture)",
+  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (8 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery; not a live screen capture)",
   "videoUrl": "/recordings/ws2/slide_deck_delivery_recording.mp4",
   "posterUrl": "/recordings/ws2/slide_deck_delivery_poster.jpg",
   "captionsUrl": "/recordings/ws2/slide_captions.vtt",
@@ -29,13 +29,13 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 3984553,
-  "durationSec": 76.3,
-  "videoSha256": "b3523af1ea92821fbe4a8e17db54b33253e2064e202d879c44d482091595747c",
+  "fileSizeBytes": 3980270,
+  "durationSec": 75.35,
+  "videoSha256": "6d382dc1b3fe02c037d1a0f4a7d38b4c8c3daae4a23b0fdbd2ff489996146dd9",
   "containerChapterCount": 8,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-11-30T08:13:11.911Z",
+  "generatedAt": "2026-12-01T19:52:26.944Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -43,17 +43,17 @@
       "title": "Pattern A: High-Density Pooled Multi-Tenant Architecture",
       "surface": "Slide 1 of 8 · Executive Cover",
       "phaseBadge": "SLIDE 1/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 1 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 1 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_01.png",
-      "script": "Hi everyone — let's look at how Pattern A runs high-density pooled multi-tenancy safely inside a single Google Cloud project.",
+      "script": "Hi everyone, let's look at how Pattern A runs high-density pooled multi-tenancy safely inside a single Google Cloud project.",
       "metrics": [
         "Single Shared GCP Project",
         "5-Hop Cryptographic Isolation",
-        "90% Prefix Cache Economics"
+        "90% Prefix Cache Efficiency"
       ],
       "startSec": 0,
-      "endSec": 9.167,
-      "durationSec": 9.167
+      "endSec": 9,
+      "durationSec": 9
     },
     {
       "chapterNum": 2,
@@ -61,7 +61,7 @@
       "title": "The 10 Cross-Tenant Breach Vectors in Pooled Agent Runtimes",
       "surface": "Slide 2 of 8 · Threat Surface",
       "phaseBadge": "SLIDE 2/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 2 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 2 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_02.png",
       "script": "When tenants share compute, we've got to eliminate ten risks, including memory residue, cache collisions, noisy neighbors, and unscoped queries.",
       "metrics": [
@@ -69,8 +69,8 @@
         "Shared Worker Pool Drift",
         "Unscoped SQL & Vector Retrieval"
       ],
-      "startSec": 9.167,
-      "endSec": 18.917,
+      "startSec": 9,
+      "endSec": 18.75,
       "durationSec": 9.75
     },
     {
@@ -79,7 +79,7 @@
       "title": "Pattern A Shared Runtime, Registry & Data Plane Blueprint",
       "surface": "Slide 3 of 8 · Pooled Topology",
       "phaseBadge": "SLIDE 3/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 3 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 3 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_03.png",
       "script": "Here's how Pattern A solves that: it layers default-deny identity, dynamic tool pruning, and database row-level security across the pool.",
       "metrics": [
@@ -87,8 +87,8 @@
         "ARD Dynamic MCP Pruning (-94% Tokens)",
         "Shared BigQuery & AlloyDB Force RLS"
       ],
-      "startSec": 18.917,
-      "endSec": 28.459,
+      "startSec": 18.75,
+      "endSec": 28.292,
       "durationSec": 9.542
     },
     {
@@ -97,7 +97,7 @@
       "title": "Stateless Pool Copy-on-Write Pre-Fork & One-Shot gVisor Isolation",
       "surface": "Slide 4 of 8 · Stateless Compute",
       "phaseBadge": "SLIDE 4/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 4 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 4 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_04.png",
       "script": "For stateless turns, Cloud Run Gen2 pairs copy-on-write pre-forking with single-request concurrency so worker memory can't leak across tenants.",
       "metrics": [
@@ -105,8 +105,8 @@
         "containerConcurrency = 1",
         "Zero Cross-Request Memory Residue"
       ],
-      "startSec": 28.459,
-      "endSec": 37.959,
+      "startSec": 28.292,
+      "endSec": 37.792,
       "durationSec": 9.5
     },
     {
@@ -115,7 +115,7 @@
       "title": "Stateful Session Pod WarmPool & Strict 403 Tenant Latch",
       "surface": "Slide 5 of 8 · Stateful Compute",
       "phaseBadge": "SLIDE 5/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 5 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 5 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_05.png",
       "script": "For stateful sessions, each GKE warm pod latches cryptographically to one tenant, and it's terminated automatically once the session closes.",
       "metrics": [
@@ -123,27 +123,27 @@
         "GKE WarmPool Claimed Pod",
         "403 Tenant Latch + Automated Reaper"
       ],
-      "startSec": 37.959,
-      "endSec": 47.417,
+      "startSec": 37.792,
+      "endSec": 47.25,
       "durationSec": 9.458
     },
     {
       "chapterNum": 6,
       "shortTitle": "Hop 5 Kernel RLS",
-      "title": "Hop 5 AlloyDB Transactional RLS & BigQuery OpenTelemetry FinOps",
-      "surface": "Slide 6 of 8 · Data & FinOps",
+      "title": "Hop 5 AlloyDB Transactional RLS & BigQuery OpenTelemetry Attribution",
+      "surface": "Slide 6 of 8 · Data & Telemetry",
       "phaseBadge": "SLIDE 6/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 6 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 6 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_06.png",
-      "script": "Down in the data plane, storage kernels enforce row-level security natively while OpenTelemetry tracks exact per-tenant token spend.",
+      "script": "Down in the data plane, storage kernels enforce row-level security natively while OpenTelemetry tracks exact per-tenant token usage.",
       "metrics": [
         "SET LOCAL app.current_tenant_id",
         "BigQuery Native Row Access Policy",
-        "Per-Tenant OTel Cost Attribution"
+        "Per-Tenant OTel Token Attribution"
       ],
-      "startSec": 47.417,
-      "endSec": 57.444,
-      "durationSec": 10.027
+      "startSec": 47.25,
+      "endSec": 56.583,
+      "durationSec": 9.333
     },
     {
       "chapterNum": 7,
@@ -151,7 +151,7 @@
       "title": "Live BigQuery Studio: Pooled Bleed vs. Pattern A Tenant RLS",
       "surface": "Slide 7 of 8 · Live Console Proof",
       "phaseBadge": "SLIDE 7/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 7 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 7 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_07.png",
       "script": "In live BigQuery Studio, you'll see seven mixed baseline rows narrow down strictly to FinVault's authorized records.",
       "metrics": [
@@ -159,8 +159,8 @@
         "AFTER: Native finvault_tenant_rls_policy",
         "Live Project: cymbal-ge-hub-2026"
       ],
-      "startSec": 57.444,
-      "endSec": 66.319,
+      "startSec": 56.583,
+      "endSec": 65.458,
       "durationSec": 8.875
     },
     {
@@ -169,17 +169,17 @@
       "title": "Pattern A Multi-Cloud Scorecard: Google Cloud vs. AWS & Azure",
       "surface": "Slide 8 of 8 · Benchmarks",
       "phaseBadge": "SLIDE 8/8",
-      "displayUrl": "WS2 Architecture Deck · Slide 8 of 8",
+      "displayUrl": "Part 2 Architecture Deck · Slide 8 of 8",
       "thumbnailUrl": "/slides/previews/ws2-12slide-visual-deck/slide_08.png",
-      "script": "Across multi-cloud benchmarks, Pattern A gives commercial SaaS teams the highest tenant density and strongest margins. Thanks for watching.",
+      "script": "Across multi-cloud benchmarks, Pattern A gives commercial SaaS teams high tenant density with strict kernel isolation. Thanks for watching.",
       "metrics": [
         "Sub-Second Cold-Start CoW Density",
         "Native BigQuery & AlloyDB RLS",
-        "Highest Gross Margin for Commercial SaaS"
+        "High Tenant Density for Pooled SaaS"
       ],
-      "startSec": 66.319,
-      "endSec": 76.277,
-      "durationSec": 9.958
+      "startSec": 65.458,
+      "endSec": 75.333,
+      "durationSec": 9.875
     }
   ]
 }

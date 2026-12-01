@@ -204,6 +204,17 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
         "Hi everyone — let's walk through this architecture and its live verification proofs together.",
         "Hi everyone, let's walk through this architecture together.",
         "Hi everyone, let's walk through this architecture and its live verification proofs together.",
+        "Here's the core dilemma: fragile shared pools risk data leaks, while dedicated projects crush margins. Our three-pattern taxonomy solves both.",
+        "Here's the core dilemma: fragile shared pools risk data leaks, while dedicated projects crush margins.",
+        "Our three-pattern taxonomy solves both.",
+        "Down in the data plane, storage kernels enforce row-level security natively while OpenTelemetry tracks exact per-tenant token spend.",
+        "Across multi-cloud benchmarks, Pattern A gives commercial SaaS teams the highest tenant density and strongest margins.",
+        "Under mandates like HIPAA and EU DORA, shared infrastructure isn't enough — customers need dedicated projects, residency, and key control.",
+        "Under mandates like HIPAA and EU DORA, shared infrastructure isn't enough, customers need dedicated projects, residency, and key control.",
+        "That's how Pattern C balances SaaS economics and enterprise sovereignty from one governed codebase.",
+        "Hi everyone — let's bring the series together with our executive decision guide and the Multi-Tenant Agentic Triad.",
+        "Hi everyone, let's bring the series together with our executive decision guide and the Multi-Tenant Agentic Triad.",
+        "Inside the Agentic Triad, shared orchestrators delegate safely to private specialist agents while MCP gateways govern tools and costs.",
         "That's the complete end-to-end picture.",
         "Key architectural invariants and live Cloud Console verification proofs remain enforced fail-closed.",
         *LEAD_CUES,
@@ -350,6 +361,12 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
 
     deduped: list[str] = []
     seen: set[str] = set()
+    if is_lean and twin_lead:
+        lead_seed = re.sub(r"\s*Thanks for watching\.?\s*$", "", twin_lead, flags=re.I).strip()
+        for seed_s in (twin_lead, lead_seed):
+            skey = re.sub(r"\W+", " ", seed_s.lower()).strip()
+            if skey:
+                seen.add(skey)
     for seg in cleaned_paras:
         key = re.sub(r"\W+", " ", seg.lower()).strip()
         if key and key not in seen:
@@ -626,29 +643,38 @@ def export_live_previews(pres_id: str, preview_dir: Path, expected_count: int) -
 
 
 def main() -> None:
+    lean_notes_only = "--lean-notes-only" in sys.argv
     slides_dir = ROOT_DIR / "slides"
     repl_map = {name: repls for name, _, repls in LIVE_GSLIDES_PAIRS}
     notes_cache: dict[str, list[str]] = {}
 
-    all_pptx = sorted(slides_dir.glob("*.pptx"))
-    print(f"[1/4] Updating {len(all_pptx)} local .pptx decks...")
-    for pptx_p in all_pptx:
-        repls = repl_map.get(pptx_p.name, [])
+    target_pptx = (
+        sorted(slides_dir / f"ws{i}-12slide-visual-deck.pptx" for i in range(1, 6))
+        if lean_notes_only
+        else sorted(slides_dir.glob("*.pptx"))
+    )
+    print(f"[1/4] Updating {len(target_pptx)} local .pptx decks (lean_notes_only={lean_notes_only})...")
+    for pptx_p in target_pptx:
+        repls = [] if lean_notes_only else repl_map.get(pptx_p.name, [])
         notes_cache[pptx_p.name] = update_local_pptx(pptx_p, repls)
         print(f"  ✓ {pptx_p.name} ({len(notes_cache[pptx_p.name])} notes humanized)")
 
-    print(f"[2/4] Syncing {len(LIVE_GSLIDES_PAIRS)} live Google Slides presentations...")
-    for pptx_name, pres_id, repls in LIVE_GSLIDES_PAIRS:
-        sync_live_gslides(pres_id, repls, notes_cache[pptx_name])
+    target_live_pairs = LIVE_GSLIDES_PAIRS[:5] if lean_notes_only else LIVE_GSLIDES_PAIRS
+    print(f"[2/4] Syncing {len(target_live_pairs)} live Google Slides presentations...")
+    for pptx_name, pres_id, repls in target_live_pairs:
+        sync_live_gslides(pres_id, [] if lean_notes_only else repls, notes_cache[pptx_name])
         print(f"  ✓ Live Google Slides {pres_id} <- {pptx_name}")
 
-    print("[3/4] Exporting fresh live PDF -> PNG previews for all 10 mutated WS1-WS5 Lean & Exec decks & refreshing preview mtimes...")
-    for pptx_name, pres_id, repls in LIVE_GSLIDES_PAIRS[:10]:
-        stem = pptx_name[:-5]
-        prev_dir = slides_dir / "previews" / stem
-        if repls:
-            export_live_previews(pres_id, prev_dir, len(notes_cache[pptx_name]))
-            print(f"  ✓ Re-rendered {len(notes_cache[pptx_name])} live PNG previews in {prev_dir.relative_to(ROOT_DIR)}")
+    if not lean_notes_only:
+        print("[3/4] Exporting fresh live PDF -> PNG previews for all 10 mutated WS1-WS5 Lean & Exec decks & refreshing preview mtimes...")
+        for pptx_name, pres_id, repls in LIVE_GSLIDES_PAIRS[:10]:
+            stem = pptx_name[:-5]
+            prev_dir = slides_dir / "previews" / stem
+            if repls:
+                export_live_previews(pres_id, prev_dir, len(notes_cache[pptx_name]))
+                print(f"  ✓ Re-rendered {len(notes_cache[pptx_name])} live PNG previews in {prev_dir.relative_to(ROOT_DIR)}")
+    else:
+        print("[3/4] Skipping PDF re-export (--lean-notes-only: canvas unchanged); refreshing preview mtimes...")
 
     for prev_png in (slides_dir / "previews").rglob("slide_*.png"):
         os.utime(prev_png, None)

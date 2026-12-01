@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "blogSlug": "ws4",
   "wsKey": "WS4",
   "videoType": "slide_deck_delivery",
   "chromeVersion": "v2-clean-exec",
-  "title": "Blog 4 (WS4) — Pattern C Governed Hub-and-Spoke Dynamic Hybrid — Digital Twin Slide Presentation",
-  "subtitle": "9-Slide Architecture, Private Service Connect, Zero-Downtime CAS & Live Jira Proof",
+  "title": "Part 4 · Pattern C: The Hybrid Bridge Architecture · Digital Twin Slide Presentation",
+  "subtitle": "9-Slide Shared Hub, Private Service Connect Spokes, 0ms Cutover & Jira Proof",
   "audience": "external",
   "externalReady": true,
   "ready": true,
@@ -16,7 +16,7 @@
   "twinEngine": "models/omni_1p2",
   "pacingMode": "humanized_breath_trimmed_0.42s",
   "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
-  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (9 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery — not a live screen capture)",
+  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (9 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery; not a live screen capture)",
   "videoUrl": "/recordings/ws4/slide_deck_delivery_recording.mp4",
   "posterUrl": "/recordings/ws4/slide_deck_delivery_poster.jpg",
   "captionsUrl": "/recordings/ws4/slide_captions.vtt",
@@ -29,13 +29,13 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 4517068,
-  "durationSec": 82.38,
-  "videoSha256": "80a5a6227d60cd4ad6f60c4c8ec0516e4d69bec44cace9d9c7087fc3b9c0db90",
+  "fileSizeBytes": 4485584,
+  "durationSec": 81.94,
+  "videoSha256": "fa30e17cdfa7b613937cfe438fed1b734ef1de7882ebac3aa50879dae37bb2dd",
   "containerChapterCount": 9,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-11-30T08:17:47.462Z",
+  "generatedAt": "2026-12-01T19:53:10.561Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -43,17 +43,17 @@
       "title": "Pattern C: Governed Hub-and-Spoke Dynamic Hybrid Architecture",
       "surface": "Slide 1 of 9 · Executive Cover",
       "phaseBadge": "SLIDE 1/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 1 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 1 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_01.png",
-      "script": "Hi everyone — let's dive into Pattern C, our dynamic hub-and-spoke hybrid architecture powered by Private Service Connect.",
+      "script": "Hi everyone, let's dive into Pattern C, our dynamic hub-and-spoke hybrid architecture powered by Private Service Connect.",
       "metrics": [
         "Shared Hub Control & CoW Pool",
         "Unidirectional /28 PSC Enterprise Spokes",
         "Zero-Downtime Live Tier Promotion"
       ],
       "startSec": 0,
-      "endSec": 10.027,
-      "durationSec": 10.027
+      "endSec": 9.417,
+      "durationSec": 9.417
     },
     {
       "chapterNum": 2,
@@ -61,7 +61,7 @@
       "title": "4-Point Dynamic Routing & Live Migration Zero-Turn-Loss Invariants",
       "surface": "Slide 2 of 9 · Hybrid Invariants",
       "phaseBadge": "SLIDE 2/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 2 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 2 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_02.png",
       "script": "Here's what makes Pattern C rock-solid: private routing, deterministic tier lookup, hash parity, and zero lost turns.",
       "metrics": [
@@ -69,8 +69,8 @@
         "Deterministic Tenant Tier Lookup",
         "Zero-Turn-Loss Atomic Cutover"
       ],
-      "startSec": 10.027,
-      "endSec": 19.235,
+      "startSec": 9.417,
+      "endSec": 18.625,
       "durationSec": 9.208
     },
     {
@@ -79,7 +79,7 @@
       "title": "Pattern C Shared Hub Control Plane & Private Spoke Data Plane",
       "surface": "Slide 3 of 9 · Hub & Spoke",
       "phaseBadge": "SLIDE 3/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 3 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 3 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_03.png",
       "script": "We're keeping authentication, guardrails, and routing in one shared hub while enterprise spokes hold sensitive data inside private projects.",
       "metrics": [
@@ -87,8 +87,8 @@
         "Per-Tenant OBO & DPoP Exchange",
         "Approved PSC Destination Enforcement"
       ],
-      "startSec": 19.235,
-      "endSec": 28.36,
+      "startSec": 18.625,
+      "endSec": 27.75,
       "durationSec": 9.125
     },
     {
@@ -97,7 +97,7 @@
       "title": "Seamless Scaling From 30-Second Pooled Onboarding to Dedicated Spoke",
       "surface": "Slide 4 of 9 · Tier Graduation",
       "phaseBadge": "SLIDE 4/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 4 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 4 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_04.png",
       "script": "New customers onboard into the pool in thirty seconds, and when compliance grows, we'll promote them to a private spoke.",
       "metrics": [
@@ -105,8 +105,8 @@
         "Shared Hub CoW + 32k Cache Preserved",
         "Promotes to /28 PSC Spoke On Demand"
       ],
-      "startSec": 28.36,
-      "endSec": 36.485,
+      "startSec": 27.75,
+      "endSec": 35.875,
       "durationSec": 8.125
     },
     {
@@ -115,7 +115,7 @@
       "title": "Pattern C /28 Private Service Connect & 0ms Live Tier Promotion",
       "surface": "Slide 5 of 9 · Migration Sequence",
       "phaseBadge": "SLIDE 5/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 5 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 5 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_05.png",
       "script": "Because Private Service Connect pairs with an atomic router flip, tenants don't experience any downtime when graduating to dedicated spokes.",
       "metrics": [
@@ -123,8 +123,8 @@
         "Shadow Sync + SHA-256 Verification",
         "Atomic Firestore CAS Pointer Flip"
       ],
-      "startSec": 36.485,
-      "endSec": 45.985,
+      "startSec": 35.875,
+      "endSec": 45.375,
       "durationSec": 9.5
     },
     {
@@ -133,7 +133,7 @@
       "title": "3-Phase Live Tier Graduation: Shadow Sync to Atomic CAS Flip",
       "surface": "Slide 6 of 9 · CAS State Machine",
       "phaseBadge": "SLIDE 6/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 6 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 6 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_06.png",
       "script": "It's a three-phase handoff: continuous shadow dual-writes, cryptographic parity checks, and an instant compare-and-swap pointer flip.",
       "metrics": [
@@ -141,8 +141,8 @@
         "Phase 2: SHA-256 State Parity Check",
         "Phase 3: 0ms Atomic Cutover"
       ],
-      "startSec": 45.985,
-      "endSec": 55.485,
+      "startSec": 45.375,
+      "endSec": 54.875,
       "durationSec": 9.5
     },
     {
@@ -151,7 +151,7 @@
       "title": "Live Commercial Jira Cloud: Unfiltered Board vs. Scoped 3LO",
       "surface": "Slide 7 of 9 · Live SaaS Proof",
       "phaseBadge": "SLIDE 7/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 7 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 7 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_07.png",
       "script": "In live Atlassian Jira Cloud, you'll see an unfiltered six-card board narrow down to authorized three-legged OAuth tickets.",
       "metrics": [
@@ -159,8 +159,8 @@
         "AFTER: 3LO Scoped Governance View",
         "Live Atlassian Jira & Confluence Cloud"
       ],
-      "startSec": 55.485,
-      "endSec": 64.61,
+      "startSec": 54.875,
+      "endSec": 64,
       "durationSec": 9.125
     },
     {
@@ -169,7 +169,7 @@
       "title": "Live Pattern C VPCs: Shared Hub vs. Dedicated FinVault Spoke",
       "surface": "Slide 8 of 9 · Live Console Proof",
       "phaseBadge": "SLIDE 8/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 8 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 8 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_08.png",
       "script": "And our live VPC console captures confirm the commercial hub and FinVault spoke connect privately with zero peering.",
       "metrics": [
@@ -177,8 +177,8 @@
         "Spoke: cymbal-pattern-c-finvault-spoke-vpc",
         "Zero VPC Peering Transitivity"
       ],
-      "startSec": 64.61,
-      "endSec": 73.693,
+      "startSec": 64,
+      "endSec": 73.083,
       "durationSec": 9.083
     },
     {
@@ -187,17 +187,17 @@
       "title": "Pattern C Dynamic Hybrid Scorecard & Executive CISO FAQ Guide",
       "surface": "Slide 9 of 9 · Scorecard",
       "phaseBadge": "SLIDE 9/9",
-      "displayUrl": "WS4 Architecture Deck · Slide 9 of 9",
+      "displayUrl": "Part 4 Architecture Deck · Slide 9 of 9",
       "thumbnailUrl": "/slides/previews/ws4-12slide-visual-deck/slide_09.png",
-      "script": "That's how Pattern C balances SaaS economics and enterprise sovereignty from one governed codebase. Thanks for watching.",
+      "script": "That's how Pattern C combines shared hub velocity and enterprise sovereignty from one governed codebase. Thanks for watching.",
       "metrics": [
-        "Best Balance of Margin & Sovereignty",
+        "Shared Hub + Isolated PSC Spokes",
         "Zero Code Fork Between Tiers",
         "Instant Pool-to-Spoke Upgrade Path"
       ],
-      "startSec": 73.693,
-      "endSec": 82.36,
-      "durationSec": 8.667
+      "startSec": 73.083,
+      "endSec": 81.916,
+      "durationSec": 8.833
     }
   ]
 }
