@@ -1,29 +1,29 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.027
-AI Digital Twin · Google Cloud: Hi everyone — let's explore how Pattern B delivers zero-trust sovereign silos for regulated banking, healthcare, and public sector workloads.
+00:00:00.000 --> 00:00:09.708
+AI Digital Twin · Google Cloud: Hi everyone, let's explore how Pattern B delivers zero-trust sovereign silos for regulated banking, healthcare, and public sector workloads.
 
 2
-00:00:10.027 --> 00:00:19.777
-AI Digital Twin · Google Cloud: Under mandates like HIPAA and EU DORA, shared infrastructure isn't enough — customers need dedicated projects, residency, and key control.
+00:00:09.708 --> 00:00:19.625
+AI Digital Twin · Google Cloud: Under mandates like HIPAA and EU DORA, shared infrastructure isn't enough, so customers need dedicated projects, residency, and key control.
 
 3
-00:00:19.777 --> 00:00:29.360
+00:00:19.625 --> 00:00:29.208
 AI Digital Twin · Google Cloud: Here's the blueprint: each sovereign tenant gets a dedicated project, Principal Access Boundary, isolated registry, and customer-held KMS keys.
 
 4
-00:00:29.360 --> 00:00:38.277
+00:00:29.208 --> 00:00:38.125
 AI Digital Twin · Google Cloud: Once a security team disables their Cloud KMS key version, storage reads can't proceed and every query fails closed.
 
 5
-00:00:38.277 --> 00:00:47.735
+00:00:38.125 --> 00:00:47.583
 AI Digital Twin · Google Cloud: We've verified that cryptographic revocation finishes in forty-one seconds, locking that vault while other tenants aren't affected.
 
 6
-00:00:47.735 --> 00:00:57.027
+00:00:47.583 --> 00:00:56.875
 AI Digital Twin · Google Cloud: In these live console captures, you'll see enabled keys decrypt FinVault cleanly while a disabled key halts access instantly.
 
 7
-00:00:57.027 --> 00:01:06.360
+00:00:56.875 --> 00:01:06.208
 AI Digital Twin · Google Cloud: That's how Pattern B delivers full physical isolation while reusing eighty percent of our core ADK code. Thanks for watching.

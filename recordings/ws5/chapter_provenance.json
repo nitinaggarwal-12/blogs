@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "ws5",
-  "generatedAt": "2026-11-23T05:02:04.580Z",
+  "generatedAt": "2026-12-01T20:15:55.075Z",
   "poster": {
     "pathRel": "recordings/ws5/meet_recording_poster.jpg",
-    "sha256": "e85b5bda3be3c71b1dbf92d75e6f094f1006cdd0ebf68ca51066ac5c7c620a41",
-    "bytes": 280687,
+    "sha256": "772fe8166104e5a4aef8f1934290e139e59730c49cfcdf2eb03957295e2a1cf4",
+    "bytes": 279093,
     "width": 1920,
     "height": 1080
   },

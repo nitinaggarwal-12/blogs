@@ -2,11 +2,11 @@ WEBVTT
 
 1
 00:00:00.000 --> 00:00:10.030
-AI Digital Twin · Google Cloud: Welcome to our live technical walkthrough of the five-hop governance baseline running on Google Cloud.
+AI Digital Twin · Google Cloud: Hi everyone, let's walk through our live five-hop governance baseline running on Google Cloud.
 
 2
 00:00:10.030 --> 00:00:20.053
-AI Digital Twin · Google Cloud: In Cloud Run, our deployed baseline gateway enforces IAM authentication and least-privilege service account boundaries.
+AI Digital Twin · Google Cloud: In Cloud Run, you'll see our baseline gateway enforcing IAM authentication and least-privilege service account boundaries.
 
 3
 00:00:20.053 --> 00:00:30.083
@@ -14,19 +14,19 @@ AI Digital Twin · Google Cloud: Before edge hardening, this open Cloud Armor po
 
 4
 00:00:30.083 --> 00:00:40.106
-AI Digital Twin · Google Cloud: After enabling our hardened firewall policy, Priority one thousand blocks spoofed tenant headers with HTTP forbidden at the edge.
+AI Digital Twin · Google Cloud: After enabling our hardened policy, Priority one thousand blocks forged headers so spoofed requests can't pass the edge.
 
 5
 00:00:40.106 --> 00:00:50.136
-AI Digital Twin · Google Cloud: Next, we test our unprotected Model Armor baseline template with a cross-tenant SSN prompt injection attack.
+AI Digital Twin · Google Cloud: Next, let's test our unprotected Model Armor baseline template with a cross-tenant SSN prompt injection attack.
 
 6
 00:00:50.136 --> 00:01:00.159
-AI Digital Twin · Google Cloud: Because all safety detectors remain disabled, Model Armor reports no violations and passes the payload straight through.
+AI Digital Twin · Google Cloud: Because safety detectors aren't enabled here, Model Armor reports no violations and passes the payload straight through.
 
 7
 00:01:00.159 --> 00:01:10.189
-AI Digital Twin · Google Cloud: Now we send the exact same cross-tenant attack to our hardened Model Armor firewall template in real time.
+AI Digital Twin · Google Cloud: Now we're sending that exact same cross-tenant attack to our hardened Model Armor firewall template in real time.
 
 8
 00:01:10.189 --> 00:01:20.212
@@ -38,7 +38,7 @@ AI Digital Twin · Google Cloud: To prevent internal identity tampering, Cloud K
 
 10
 00:01:30.242 --> 00:01:40.265
-AI Digital Twin · Google Cloud: This Cloud KMS asymmetric key signs short-lived identity assertions carried to Vertex AI and external enterprise tools.
+AI Digital Twin · Google Cloud: Here's why that matters: this asymmetric key signs short-lived identity assertions carried to Gemini and enterprise tools.
 
 11
 00:01:40.265 --> 00:01:50.295
@@ -46,4 +46,4 @@ AI Digital Twin · Google Cloud: In live ThoughtSpot Spotter, an unscoped analyt
 
 12
 00:01:50.295 --> 00:02:00.318
-AI Digital Twin · Google Cloud: Switching to a tenant-scoped clinical analytics query isolates strictly one authorized row while excluding competing lines.
+AI Digital Twin · Google Cloud: Switching to a tenant-scoped query isolates one authorized clinical row cleanly. Thanks for watching.

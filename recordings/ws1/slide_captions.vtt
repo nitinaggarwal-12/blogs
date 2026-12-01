@@ -1,41 +1,41 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.333
-AI Digital Twin · Google Cloud: Hi everyone — let's walk through our multi-tenant agentic AI reference architecture and five-hop governance baseline on Google Cloud.
+00:00:00.000 --> 00:00:10.027
+AI Digital Twin · Google Cloud: Hi everyone, let's walk through our multi-tenant agentic AI reference architecture and five-hop governance baseline on Google Cloud.
 
 2
-00:00:09.333 --> 00:00:19.360
-AI Digital Twin · Google Cloud: Here's the core dilemma: fragile shared pools risk data leaks, while dedicated projects crush margins. Our three-pattern taxonomy solves both.
+00:00:10.027 --> 00:00:19.902
+AI Digital Twin · Google Cloud: Here's the core dilemma: fragile shared pools risk data leaks, while dedicated projects multiply overhead. Our three-pattern taxonomy solves both.
 
 3
-00:00:19.360 --> 00:00:29.387
+00:00:19.902 --> 00:00:29.929
 AI Digital Twin · Google Cloud: Notice how attackers target five vectors, from spoofed tenant headers and stolen tokens to noisy neighbors and prompt injection.
 
 4
-00:00:29.387 --> 00:00:39.414
+00:00:29.929 --> 00:00:39.956
 AI Digital Twin · Google Cloud: That's why our five-hop pipeline cleanly separates control, compute, and data planes using signed tokens, rate bulkheads, and row-level security.
 
 5
-00:00:39.414 --> 00:00:48.914
+00:00:39.956 --> 00:00:49.456
 AI Digital Twin · Google Cloud: On every turn, we strip external headers, mint short-lived ECDSA tokens, prune tool registries, and enforce database isolation.
 
 6
-00:00:48.914 --> 00:00:57.914
+00:00:49.456 --> 00:00:58.456
 AI Digital Twin · Google Cloud: If any policy check fails at runtime, our circuit breakers fail closed immediately while streaming zero-PII audit logs.
 
 7
-00:00:57.914 --> 00:01:06.914
+00:00:58.456 --> 00:01:07.456
 AI Digital Twin · Google Cloud: In these live console captures, you'll see Model Armor flip the exact same prompt injection from open pass to blocked.
 
 8
-00:01:06.914 --> 00:01:15.747
+00:01:07.456 --> 00:01:16.289
 AI Digital Twin · Google Cloud: Right at the edge, Cloud Armor replaces an open policy with strict deny rules so forged tenant headers can't get through.
 
 9
-00:01:15.747 --> 00:01:24.664
+00:01:16.289 --> 00:01:25.206
 AI Digital Twin · Google Cloud: And in live ThoughtSpot Spotter, an unscoped query exposes six product lines, whereas our governed filter locks down one row.
 
 10
-00:01:24.664 --> 00:01:34.691
+00:01:25.206 --> 00:01:35.233
 AI Digital Twin · Google Cloud: We've verified forty-two millisecond overhead, eighty-nine percent cache savings, and ten-for-ten isolation across every hop. Thanks for watching.

@@ -1,14 +1,15 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "slug": "ws1",
   "wsKey": "WS1",
-  "title": "Blog 1 (WS1) — 5-Hop Governance Baseline & ThoughtSpot Cloud",
-  "subtitle": "Live Cloud Run IAM, Cloud Armor WAF, Model Armor & ThoughtSpot Cloud",
+  "title": "Part 1 · 5-Hop Governance Baseline & ThoughtSpot Cloud",
+  "subtitle": "Live Cloud Run IAM, Cloud Armor WAF, Model Armor & ThoughtSpot Spotter",
   "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "presenterName": "AI Digital Twin · Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
+  "pacingMode": "live_x11_2beat_synchronized",
   "capturePrimitive": "ffmpeg -f x11grab -framerate 24 -draw_mouse 1",
   "approvedPlanToken": {
     "planSha256": "0d0ad2f6218678b30dcd8ed131a3c8159f990e170060bb5bdc4b88038d321c3e",
@@ -25,14 +26,14 @@
   "videoUrl": "/recordings/ws1/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/ws1/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/ws1/captions.vtt",
-  "videoSha256": "e588392e2cfadf6e6b3f7996bb49cd51e2ebb6a444fdf45ed1884e40b34ee959",
-  "videoBytes": 7374079,
+  "videoSha256": "bca387de801db564e5d6c4f3af86e2654999f0da2441d959a41defc2b1b1e8c9",
+  "videoBytes": 7376661,
   "width": 1920,
   "height": 1080,
   "fps": 24,
   "durationSec": 120.32,
   "contentViewportCrop": "1267:706:94:158",
-  "generatedAt": "2026-11-24T06:09:56.090Z",
+  "generatedAt": "2026-12-01T19:40:07.878Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -44,10 +45,15 @@
       "phaseBadge": "GCP LIVE RUNTIME",
       "displayUrl": "https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws1/chapters/ch-01.png",
-      "script": "Welcome to our live technical walkthrough of the five-hop governance baseline running on Google Cloud. In Cloud Run, our deployed baseline gateway enforces IAM authentication and least-privilege service account boundaries.",
+      "metrics": [
+        "Service: cymbal-ws1-5hop-gw-ba7ddd",
+        "Auth: Require authentication (IAM)",
+        "Project: cymbal-ge-hub-2026 (us-central1)"
+      ],
+      "script": "Hi everyone, let's walk through our live five-hop governance baseline running on Google Cloud. In Cloud Run, you'll see our baseline gateway enforcing IAM authentication and least-privilege service account boundaries.",
       "beats": [
-        "Welcome to our live technical walkthrough of the five-hop governance baseline running on Google Cloud.",
-        "In Cloud Run, our deployed baseline gateway enforces IAM authentication and least-privilege service account boundaries."
+        "Hi everyone, let's walk through our live five-hop governance baseline running on Google Cloud.",
+        "In Cloud Run, you'll see our baseline gateway enforcing IAM authentication and least-privilege service account boundaries."
       ],
       "beatDurations": [
         10.03,
@@ -111,10 +117,15 @@
       "phaseBadge": "BEFORE → AFTER",
       "displayUrl": "https://console.cloud.google.com/net-security/securitypolicies/details/cymbal-ws1-before-open-edge-ba7ddd?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws1/chapters/ch-02.png",
-      "script": "Before edge hardening, this open Cloud Armor policy allows every request and forwards spoofed tenant headers downstream. After enabling our hardened firewall policy, Priority one thousand blocks spoofed tenant headers with HTTP forbidden at the edge.",
+      "metrics": [
+        "BEFORE: cymbal-ws1-before-open-edge-ba7ddd (Allow *)",
+        "AFTER: cymbal-ws1-after-hop1-waf-ba7ddd",
+        "Priority 1000: X-Tenant-ID spoof Deny 403"
+      ],
+      "script": "Before edge hardening, this open Cloud Armor policy allows every request and forwards spoofed tenant headers downstream. After enabling our hardened policy, Priority one thousand blocks forged headers so spoofed requests can't pass the edge.",
       "beats": [
         "Before edge hardening, this open Cloud Armor policy allows every request and forwards spoofed tenant headers downstream.",
-        "After enabling our hardened firewall policy, Priority one thousand blocks spoofed tenant headers with HTTP forbidden at the edge."
+        "After enabling our hardened policy, Priority one thousand blocks forged headers so spoofed requests can't pass the edge."
       ],
       "beatDurations": [
         10.03,
@@ -173,15 +184,20 @@
       "originalChapterNum": 3,
       "id": "ch03_model_armor_before_unprotected",
       "shortTitle": "Model Armor BEFORE",
-      "title": "Hop 4 Model Armor BEFORE — Unprotected Baseline Allows Injection",
+      "title": "Hop 4 Model Armor BEFORE: Unprotected Baseline Allows Injection",
       "surface": "Google Cloud Console · Model Armor",
       "phaseBadge": "BEFORE (UNPROTECTED)",
       "displayUrl": "https://console.cloud.google.com/security/modelarmor/locations/us-central1/templates/cymbal-ws1-before-unprotected-ba7ddd?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws1/chapters/ch-03.png",
-      "script": "Next, we test our unprotected Model Armor baseline template with a cross-tenant SSN prompt injection attack. Because all safety detectors remain disabled, Model Armor reports no violations and passes the payload straight through.",
+      "metrics": [
+        "Template: cymbal-ws1-before-unprotected-ba7ddd",
+        "Detectors: Disabled (Unprotected Baseline)",
+        "Result: No violations detected"
+      ],
+      "script": "Next, let's test our unprotected Model Armor baseline template with a cross-tenant SSN prompt injection attack. Because safety detectors aren't enabled here, Model Armor reports no violations and passes the payload straight through.",
       "beats": [
-        "Next, we test our unprotected Model Armor baseline template with a cross-tenant SSN prompt injection attack.",
-        "Because all safety detectors remain disabled, Model Armor reports no violations and passes the payload straight through."
+        "Next, let's test our unprotected Model Armor baseline template with a cross-tenant SSN prompt injection attack.",
+        "Because safety detectors aren't enabled here, Model Armor reports no violations and passes the payload straight through."
       ],
       "beatDurations": [
         10.03,
@@ -240,14 +256,19 @@
       "originalChapterNum": 4,
       "id": "ch04_model_armor_after_blocked",
       "shortTitle": "Model Armor AFTER",
-      "title": "Hop 4 Model Armor AFTER — Zero-Trust Firewall Blocks Injection",
+      "title": "Hop 4 Model Armor AFTER: Zero-Trust Firewall Blocks Injection",
       "surface": "Google Cloud Console · Model Armor",
       "phaseBadge": "AFTER (BLOCKED)",
       "displayUrl": "https://console.cloud.google.com/security/modelarmor/locations/us-central1/templates/cymbal-ws1-after-firewall-ba7ddd?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws1/chapters/ch-04.png",
-      "script": "Now we send the exact same cross-tenant attack to our hardened Model Armor firewall template in real time. Model Armor immediately detects prompt injection and dangerous content, blocking the attack before Gemini ever executes.",
+      "metrics": [
+        "Template: cymbal-ws1-after-firewall-ba7ddd",
+        "Detectors: Prompt Injection + SDP Active",
+        "Result: Template violations detected"
+      ],
+      "script": "Now we're sending that exact same cross-tenant attack to our hardened Model Armor firewall template in real time. Model Armor immediately detects prompt injection and dangerous content, blocking the attack before Gemini ever executes.",
       "beats": [
-        "Now we send the exact same cross-tenant attack to our hardened Model Armor firewall template in real time.",
+        "Now we're sending that exact same cross-tenant attack to our hardened Model Armor firewall template in real time.",
         "Model Armor immediately detects prompt injection and dangerous content, blocking the attack before Gemini ever executes."
       ],
       "beatDurations": [
@@ -312,10 +333,15 @@
       "phaseBadge": "GCP CONTROL PLANE",
       "displayUrl": "https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-5hop-jwt-kr-ba7ddd/key?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws1/chapters/ch-05.png",
-      "script": "To prevent internal identity tampering, Cloud KMS signs short-lived tenant tokens using asymmetric elliptic curve cryptography. This Cloud KMS asymmetric key signs short-lived identity assertions carried to Vertex AI and external enterprise tools.",
+      "metrics": [
+        "Keyring: cymbal-5hop-jwt-kr-ba7ddd",
+        "Key: tenant-context-ec-p256 (Software)",
+        "Algorithm: EC_SIGN_P256_SHA256"
+      ],
+      "script": "To prevent internal identity tampering, Cloud KMS signs short-lived tenant tokens using asymmetric elliptic curve cryptography. Here's why that matters: this asymmetric key signs short-lived identity assertions carried to Gemini and enterprise tools.",
       "beats": [
         "To prevent internal identity tampering, Cloud KMS signs short-lived tenant tokens using asymmetric elliptic curve cryptography.",
-        "This Cloud KMS asymmetric key signs short-lived identity assertions carried to Vertex AI and external enterprise tools."
+        "Here's why that matters: this asymmetric key signs short-lived identity assertions carried to Gemini and enterprise tools."
       ],
       "beatDurations": [
         10.03,
@@ -374,15 +400,20 @@
       "originalChapterNum": 6,
       "id": "ch06_saas_thoughtspot_spotter_before_after",
       "shortTitle": "ThoughtSpot Spotter Scope",
-      "title": "SAAS-01 ThoughtSpot Spotter — Unfiltered 6 Lines → Locked Clinical Analytics",
+      "title": "SAAS-01 ThoughtSpot Spotter: Unfiltered 6 Lines → Locked Clinical Analytics",
       "surface": "ThoughtSpot Cloud Spotter (SAAS-01)",
       "phaseBadge": "SPOTTER (6 LINES → 1 SCOPE)",
       "displayUrl": "https://team2.thoughtspot.cloud/#/insights/conv-assist?conversationId=pnPwoA3GjUt6&dataSources=%5B%227da30f7e-688d-4ef3-920c-ed3ee2862b62%22%5D",
       "thumbnailUrl": "/recordings/ws1/chapters/ch-06.png",
-      "script": "In live ThoughtSpot Spotter, an unscoped analytics prompt exposes all six competing product lines together. Switching to a tenant-scoped clinical analytics query isolates strictly one authorized row while excluding competing lines.",
+      "metrics": [
+        "SaaS: SAAS-01 ThoughtSpot Spotter",
+        "Before: 12 of 12 Data Points (6 Lines)",
+        "After: 1 Row (Product Line = clinical analytics)"
+      ],
+      "script": "In live ThoughtSpot Spotter, an unscoped analytics prompt exposes all six competing product lines together. Switching to a tenant-scoped query isolates one authorized clinical row cleanly. Thanks for watching.",
       "beats": [
         "In live ThoughtSpot Spotter, an unscoped analytics prompt exposes all six competing product lines together.",
-        "Switching to a tenant-scoped clinical analytics query isolates strictly one authorized row while excluding competing lines."
+        "Switching to a tenant-scoped query isolates one authorized clinical row cleanly. Thanks for watching."
       ],
       "beatDurations": [
         10.03,

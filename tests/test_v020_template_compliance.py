@@ -234,7 +234,6 @@ class TestV020TemplateCompliance(unittest.TestCase):
                             [],
                             f"{pp.name} {sname} contains banned v0.2.0 token(s) {hits} in run {txt!r}",
                         )
-                is_lean = pp.name.endswith("-12slide-visual-deck.pptx")
                 for nname in note_names:
                     root_n = ET.fromstring(zf.read(nname))
                     paras = [t_el.text or "" for t_el in root_n.findall(".//a:t", ns) if (t_el.text or "").strip()]
@@ -245,12 +244,11 @@ class TestV020TemplateCompliance(unittest.TestCase):
                             [],
                             f"{pp.name} {nname} p{p_idx} contains banned token(s) {hits_n}: {p_txt[:140]!r}",
                         )
-                        if not (is_lean and p_idx == 0):
-                            self.assertNotIn(
-                                "—",
-                                p_txt,
-                                f"{pp.name} {nname} p{p_idx} contains em-dash outside frozen Digital Twin lead: {p_txt[:140]!r}",
-                            )
+                        self.assertNotIn(
+                            "—",
+                            p_txt,
+                            f"{pp.name} {nname} p{p_idx} contains em-dash in speaker note: {p_txt[:140]!r}",
+                        )
 
     def test_05_create_blog_studio_domain_safe_v020_sanitizer_and_gate_d14(self) -> None:
         raw_prose = (

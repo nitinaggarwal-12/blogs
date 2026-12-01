@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "blogSlug": "ws1",
   "wsKey": "WS1",
   "videoType": "slide_deck_delivery",
   "chromeVersion": "v2-clean-exec",
-  "title": "Blog 1 (WS1) — Reference Architecture Taxonomy & 5-Hop Governance — Digital Twin Slide Presentation",
-  "subtitle": "10-Slide Executive Architecture, Live GCP Console & ThoughtSpot Spotter Proof Walkthrough",
+  "title": "Part 1 · Reference Architecture & Deployment Taxonomy · Digital Twin Slide Presentation",
+  "subtitle": "10-Slide Disaggregated Brain, 5-Hop Governance & Live Proofs",
   "audience": "external",
   "externalReady": true,
   "ready": true,
@@ -16,7 +16,7 @@
   "twinEngine": "models/omni_1p2",
   "pacingMode": "humanized_breath_trimmed_0.42s",
   "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
-  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (10 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery — not a live screen capture)",
+  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (10 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery; not a live screen capture)",
   "videoUrl": "/recordings/ws1/slide_deck_delivery_recording.mp4",
   "posterUrl": "/recordings/ws1/slide_deck_delivery_poster.jpg",
   "captionsUrl": "/recordings/ws1/slide_captions.vtt",
@@ -29,13 +29,13 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 5028919,
-  "durationSec": 94.71,
-  "videoSha256": "1b460a99989b4a7695949db10c49f70d79871bc889c463437a4dca2a672d47d7",
+  "fileSizeBytes": 5010356,
+  "durationSec": 95.25,
+  "videoSha256": "1d5ee0d67b668acf33d2c38e8ff30959a7ec5235d64ddff52c582f4dcf949187",
   "containerChapterCount": 10,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-11-30T08:12:42.776Z",
+  "generatedAt": "2026-12-01T19:52:05.577Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -43,17 +43,17 @@
       "title": "Reference Architecture Taxonomy & 5-Hop Governance Baseline",
       "surface": "Slide 1 of 10 · Executive Cover",
       "phaseBadge": "SLIDE 1/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 1 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 1 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_01.png",
-      "script": "Hi everyone — let's walk through our multi-tenant agentic AI reference architecture and five-hop governance baseline on Google Cloud.",
+      "script": "Hi everyone, let's walk through our multi-tenant agentic AI reference architecture and five-hop governance baseline on Google Cloud.",
       "metrics": [
         "89.1% Shared Context Cache Savings",
         "5-Hop Cryptographic Token Chain",
         "Sub-60s CMEK Kill-Switch"
       ],
       "startSec": 0,
-      "endSec": 9.333,
-      "durationSec": 9.333
+      "endSec": 10.027,
+      "durationSec": 10.027
     },
     {
       "chapterNum": 2,
@@ -61,17 +61,17 @@
       "title": "The SaaS AI Architect's Dilemma: False Dichotomy of Multi-Tenancy",
       "surface": "Slide 2 of 10 · The Problem",
       "phaseBadge": "SLIDE 2/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 2 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 2 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_02.png",
-      "script": "Here's the core dilemma: fragile shared pools risk data leaks, while dedicated projects crush margins. Our three-pattern taxonomy solves both.",
+      "script": "Here's the core dilemma: fragile shared pools risk data leaks, while dedicated projects multiply overhead. Our three-pattern taxonomy solves both.",
       "metrics": [
         "Naive Shared Pools Leak Tool Schemas",
-        "Dedicated Projects Erode SaaS Margins",
+        "Dedicated Projects Multiply Overhead",
         "80/20 Shared Control Plane"
       ],
-      "startSec": 9.333,
-      "endSec": 19.36,
-      "durationSec": 10.027
+      "startSec": 10.027,
+      "endSec": 19.902,
+      "durationSec": 9.875
     },
     {
       "chapterNum": 3,
@@ -79,7 +79,7 @@
       "title": "The 5 Multi-Tenant Attack Vectors: Adversarial Flow Map",
       "surface": "Slide 3 of 10 · Threat Surface",
       "phaseBadge": "SLIDE 3/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 3 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 3 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_03.png",
       "script": "Notice how attackers target five vectors, from spoofed tenant headers and stolen tokens to noisy neighbors and prompt injection.",
       "metrics": [
@@ -87,8 +87,8 @@
         "Cross-Tenant Tool & Memory Bleed",
         "Noisy-Neighbor Token Exhaustion"
       ],
-      "startSec": 19.36,
-      "endSec": 29.387,
+      "startSec": 19.902,
+      "endSec": 29.929,
       "durationSec": 10.027
     },
     {
@@ -97,7 +97,7 @@
       "title": "Control Plane, Compute & Data Plane Five-Hop Blueprint",
       "surface": "Slide 4 of 10 · Logical Topology",
       "phaseBadge": "SLIDE 4/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 4 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 4 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_04.png",
       "script": "That's why our five-hop pipeline cleanly separates control, compute, and data planes using signed tokens, rate bulkheads, and row-level security.",
       "metrics": [
@@ -105,8 +105,8 @@
         "Hop 3–4: Valkey Bulkhead & Model Armor",
         "Hop 5: Parameterized SQL & Force RLS"
       ],
-      "startSec": 29.387,
-      "endSec": 39.414,
+      "startSec": 29.929,
+      "endSec": 39.956,
       "durationSec": 10.027
     },
     {
@@ -115,7 +115,7 @@
       "title": "Five-Hop Cryptographic Request & Token Exchange Flow",
       "surface": "Slide 5 of 10 · Packet Sequence",
       "phaseBadge": "SLIDE 5/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 5 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 5 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_05.png",
       "script": "On every turn, we strip external headers, mint short-lived ECDSA tokens, prune tool registries, and enforce database isolation.",
       "metrics": [
@@ -123,8 +123,8 @@
         "Hop 4: Model Armor <8ms + 32k Cache",
         "Hop 5: SET LOCAL tenant_id + OTel"
       ],
-      "startSec": 39.414,
-      "endSec": 48.914,
+      "startSec": 39.956,
+      "endSec": 49.456,
       "durationSec": 9.5
     },
     {
@@ -133,7 +133,7 @@
       "title": "L3 Process Architecture: Fail-Closed Security Circuit Breakers",
       "surface": "Slide 6 of 10 · Fail-Closed Controls",
       "phaseBadge": "SLIDE 6/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 6 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 6 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_06.png",
       "script": "If any policy check fails at runtime, our circuit breakers fail closed immediately while streaming zero-PII audit logs.",
       "metrics": [
@@ -141,8 +141,8 @@
         "HTTP 429 Per-Tenant Bulkhead",
         "Zero-PII SHA-256 Telemetry Sinks"
       ],
-      "startSec": 48.914,
-      "endSec": 57.914,
+      "startSec": 49.456,
+      "endSec": 58.456,
       "durationSec": 9
     },
     {
@@ -151,7 +151,7 @@
       "title": "Live Model Armor Console Proof: Unprotected Baseline vs. Firewall",
       "surface": "Slide 7 of 10 · Hop 4 Live Proof",
       "phaseBadge": "SLIDE 7/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 7 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 7 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_07.png",
       "script": "In these live console captures, you'll see Model Armor flip the exact same prompt injection from open pass to blocked.",
       "metrics": [
@@ -159,8 +159,8 @@
         "AFTER: Zero-Trust Firewall Blocks Payload",
         "Live Project: cymbal-ge-hub-2026"
       ],
-      "startSec": 57.914,
-      "endSec": 66.914,
+      "startSec": 58.456,
+      "endSec": 67.456,
       "durationSec": 9
     },
     {
@@ -169,7 +169,7 @@
       "title": "Live Cloud Armor WAF: Open Edge vs. Priority 1000 Deny-403",
       "surface": "Slide 8 of 10 · Hop 1 Live Proof",
       "phaseBadge": "SLIDE 8/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 8 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 8 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_08.png",
       "script": "Right at the edge, Cloud Armor replaces an open policy with strict deny rules so forged tenant headers can't get through.",
       "metrics": [
@@ -177,8 +177,8 @@
         "AFTER: Priority 1000/1100 Deny-403",
         "Blocks Forged X-Tenant-ID Headers"
       ],
-      "startSec": 66.914,
-      "endSec": 75.747,
+      "startSec": 67.456,
+      "endSec": 76.289,
       "durationSec": 8.833
     },
     {
@@ -187,7 +187,7 @@
       "title": "Live ThoughtSpot Spotter: 6-Line Rollup vs. Single-Line Scope",
       "surface": "Slide 9 of 10 · SAAS-01 Live Proof",
       "phaseBadge": "SLIDE 9/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 9 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 9 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_09.png",
       "script": "And in live ThoughtSpot Spotter, an unscoped query exposes six product lines, whereas our governed filter locks down one row.",
       "metrics": [
@@ -195,8 +195,8 @@
         "AFTER: Locked Single-Line Scope (1 Row)",
         "Live Cloud: team2.thoughtspot.cloud"
       ],
-      "startSec": 75.747,
-      "endSec": 84.664,
+      "startSec": 76.289,
+      "endSec": 85.206,
       "durationSec": 8.917
     },
     {
@@ -205,7 +205,7 @@
       "title": "Quantified Multi-Cloud Isolation Scorecard & Verification Matrix",
       "surface": "Slide 10 of 10 · Scorecard",
       "phaseBadge": "SLIDE 10/10",
-      "displayUrl": "WS1 Architecture Deck · Slide 10 of 10",
+      "displayUrl": "Part 1 Architecture Deck · Slide 10 of 10",
       "thumbnailUrl": "/slides/previews/ws1-12slide-visual-deck/slide_10.png",
       "script": "We've verified forty-two millisecond overhead, eighty-nine percent cache savings, and ten-for-ten isolation across every hop. Thanks for watching.",
       "metrics": [
@@ -213,8 +213,8 @@
         "89.1% Context Cache Input Savings",
         "10/10 Automated Isolation Proofs"
       ],
-      "startSec": 84.664,
-      "endSec": 94.691,
+      "startSec": 85.206,
+      "endSec": 95.233,
       "durationSec": 10.027
     }
   ]

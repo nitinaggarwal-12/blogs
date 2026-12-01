@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "deliveryFormat": "ge-demos-dual-video-v2-clean-exec",
   "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "slideCompositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
@@ -11,7 +11,7 @@
       "slug": "ws1",
       "wsKey": "WS1",
       "blogMarkdown": "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-      "title": "Blog 1 (WS1) — 5-Hop Governance Baseline & ThoughtSpot Cloud Live Walkthrough",
+      "title": "Part 1 · 5-Hop Governance Baseline & ThoughtSpot Cloud Live Walkthrough",
       "subtitle": "Live Cloud Run IAM, Cloud Armor WAF, Model Armor Before/After, Cloud KMS EC-P256 & ThoughtSpot Spotter (6 Product Lines → Clinical Analytics)",
       "recordingDir": "recordings/ws1",
       "videoUrl": "/recordings/ws1/meet_live_execution_recording.mp4",
@@ -39,7 +39,7 @@
       "slug": "ws2",
       "wsKey": "WS2",
       "blogMarkdown": "blogs/ws2-pattern-a-pooled-architecture.md",
-      "title": "Blog 2 (WS2) — Pattern A High-Density Pooled & Databricks Unity Catalog Live Walkthrough",
+      "title": "Part 2 · Pattern A Pooled Architecture & Databricks Unity Catalog Live Walkthrough",
       "subtitle": "Live Cloud Run Gen2, BigQuery Operator Baseline → Native RLS + SA Audit, Firestore RPM Bulkhead & Databricks Unity Catalog Row Filters",
       "recordingDir": "recordings/ws2",
       "videoUrl": "/recordings/ws2/meet_live_execution_recording.mp4",
@@ -67,7 +67,7 @@
       "slug": "ws3",
       "wsKey": "WS3",
       "blogMarkdown": "blogs/ws3-pattern-b-sovereign-silos.md",
-      "title": "Blog 3 (WS3) — Pattern B Sovereign Silos & Cloud KMS CMEK Kill-Switch Live Walkthrough",
+      "title": "Part 3 · Pattern B Dedicated Silos & Cloud KMS CMEK Kill-Switch Live Walkthrough",
       "subtitle": "Live Sovereign VPC & Cloud Run Silo, Cloud KMS CMEK States, BigQuery CMEK Revocation Kill-Switch & CMEK GCS Vault",
       "recordingDir": "recordings/ws3",
       "videoUrl": "/recordings/ws3/meet_live_execution_recording.mp4",
@@ -85,7 +85,7 @@
         "slidesCount": 7
       },
       "saasTarget": {
-        "saasId": "GCP-SILO-WS3",
+        "saasId": "GCP-SILO-PART3",
         "name": "Google Cloud Sovereign Silos (CMEK + VPC)",
         "origin": "https://console.cloud.google.com",
         "mode": "BEFORE → AFTER (CMEK KILL-SWITCH)"
@@ -95,7 +95,7 @@
       "slug": "ws4",
       "wsKey": "WS4",
       "blogMarkdown": "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
-      "title": "Blog 4 (WS4) — Pattern C Hybrid PSC & Atlassian Jira/Confluence Cloud Live Walkthrough",
+      "title": "Part 4 · Pattern C Hybrid PSC Bridge & Atlassian Jira Cloud Live Walkthrough",
       "subtitle": "Live Hub Router & VPC, Private Service Connect Service Attachment, Sovereign Spoke VPC, Firestore Cutover & Atlassian Jira 3LO Scope",
       "recordingDir": "recordings/ws4",
       "videoUrl": "/recordings/ws4/meet_live_execution_recording.mp4",
@@ -114,7 +114,7 @@
       },
       "saasTarget": {
         "saasId": "SAAS-05a",
-        "name": "Atlassian Jira & Confluence Cloud",
+        "name": "Atlassian Jira Cloud",
         "origin": "https://gcp-team-sbiarllr.atlassian.net",
         "mode": "BEFORE → AFTER"
       }
@@ -123,8 +123,8 @@
       "slug": "ws5",
       "wsKey": "WS5",
       "blogMarkdown": "blogs/ws5-decision-guide-and-agentic-triad.md",
-      "title": "Blog 5 (WS5) — Multi-Tenant Agentic Triad & BigQuery Zero-PII FinOps Live Walkthrough",
-      "subtitle": "Live Integration Connectors Baseline → Cloud Run Triad & BigQuery Zero-PII FinOps Ledger & Chargeback Schema",
+      "title": "Part 5 · Multi-Tenant Agentic Triad & BigQuery Token Telemetry Live Walkthrough",
+      "subtitle": "Live Integration Connectors Baseline → Cloud Run Triad & BigQuery Zero-PII Telemetry Ledger & Attribution Schema",
       "recordingDir": "recordings/ws5",
       "videoUrl": "/recordings/ws5/meet_live_execution_recording.mp4",
       "posterUrl": "/recordings/ws5/meet_recording_poster.jpg",
@@ -141,8 +141,8 @@
         "slidesCount": 9
       },
       "saasTarget": {
-        "saasId": "GCP-TRIAD-WS5",
-        "name": "Google Cloud Agentic Triad & BigQuery FinOps",
+        "saasId": "GCP-TRIAD-PART5",
+        "name": "Google Cloud Agentic Triad & BigQuery Telemetry",
         "origin": "https://console.cloud.google.com",
         "mode": "BEFORE → AFTER (CONNECTORS → TRIAD)"
       }
