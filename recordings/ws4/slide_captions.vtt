@@ -9,29 +9,37 @@ AI Digital Twin · Google Cloud: Hi everyone, let's dive into Pattern C, our dyn
 AI Digital Twin · Google Cloud: Here's what makes Pattern C rock-solid: private routing, deterministic tier lookup, hash parity, and zero lost turns.
 
 3
-00:00:18.625 --> 00:00:27.750
-AI Digital Twin · Google Cloud: We're keeping authentication, guardrails, and routing in one shared hub while enterprise spokes hold sensitive data inside private projects.
+00:00:18.625 --> 00:00:27.917
+AI Digital Twin · Google Cloud: Priya keeps Policy Gateways, The Brain, and Agent Sandboxes warm in one hub while routing enterprise spokes over Private Service Connect.
 
 4
-00:00:27.750 --> 00:00:35.875
-AI Digital Twin · Google Cloud: New customers onboard into the pool in thirty seconds, and when compliance grows, we'll promote them to a private spoke.
+00:00:27.917 --> 00:00:37.042
+AI Digital Twin · Google Cloud: We're keeping authentication, guardrails, and routing in one shared hub while enterprise spokes hold sensitive data inside private projects.
 
 5
-00:00:35.875 --> 00:00:45.375
-AI Digital Twin · Google Cloud: Because Private Service Connect pairs with an atomic router flip, tenants don't experience any downtime when graduating to dedicated spokes.
+00:00:37.042 --> 00:00:45.167
+AI Digital Twin · Google Cloud: New customers onboard into the pool in thirty seconds, and when compliance grows, we'll promote them to a private spoke.
 
 6
-00:00:45.375 --> 00:00:54.875
-AI Digital Twin · Google Cloud: It's a three-phase handoff: continuous shadow dual-writes, cryptographic parity checks, and an instant compare-and-swap pointer flip.
+00:00:45.167 --> 00:00:54.667
+AI Digital Twin · Google Cloud: Because Private Service Connect pairs with an atomic router flip, tenants don't experience any downtime when graduating to dedicated spokes.
 
 7
-00:00:54.875 --> 00:01:04.000
-AI Digital Twin · Google Cloud: In live Atlassian Jira Cloud, you'll see an unfiltered six-card board narrow down to authorized three-legged OAuth tickets.
+00:00:54.667 --> 00:01:04.167
+AI Digital Twin · Google Cloud: It's a three-phase handoff: continuous shadow dual-writes, cryptographic parity checks, and an instant compare-and-swap pointer flip.
 
 8
-00:01:04.000 --> 00:01:13.083
-AI Digital Twin · Google Cloud: And our live VPC console captures confirm the commercial hub and FinVault spoke connect privately with zero peering.
+00:01:04.167 --> 00:01:14.194
+AI Digital Twin · Google Cloud: During live graduation, Memory Bank scopes and all four database engines dual-write and verify checksum parity before flipping traffic.
 
 9
-00:01:13.083 --> 00:01:21.916
+00:01:14.194 --> 00:01:23.319
+AI Digital Twin · Google Cloud: In live Atlassian Jira Cloud, you'll see an unfiltered six-card board narrow down to authorized three-legged OAuth tickets.
+
+10
+00:01:23.319 --> 00:01:32.402
+AI Digital Twin · Google Cloud: And our live VPC console captures confirm the commercial hub and FinVault spoke connect privately with zero peering.
+
+11
+00:01:32.402 --> 00:01:41.235
 AI Digital Twin · Google Cloud: That's how Pattern C combines shared hub velocity and enterprise sovereignty from one governed codebase. Thanks for watching.

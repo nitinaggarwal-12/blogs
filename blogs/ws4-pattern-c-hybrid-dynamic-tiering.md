@@ -191,8 +191,8 @@ cd ge-blogs/examples/blog-04-pattern-c-hybrid
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 4 (9-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ) · [Download `.pptx`](../slides/ws4-12slide-visual-deck.pptx)
-  - [Open Part 4 (10-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit) · [Download `.pptx`](../slides/ws4-executive-architecture-10slide-deck.pptx)
+  - [Open Part 4 (11-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ) · [Download `.pptx`](../slides/ws4-12slide-visual-deck.pptx)
+  - [Open Part 4 (12-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit) · [Download `.pptx`](../slides/ws4-executive-architecture-10slide-deck.pptx)
   - [Figure 1 Pattern C Hybrid PSC (`.drawio`)](../diagrams/ws4-pattern-c-hybrid.drawio) · [Figure 2 Live Tier Promotion Swimlane (`.drawio`)](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.drawio)
 - **Implementation Guide, Migration Suite & Multi-Tab Google Doc:**
   - [Part 4 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part4-hybrid-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

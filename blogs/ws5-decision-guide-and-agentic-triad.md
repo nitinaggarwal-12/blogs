@@ -202,8 +202,8 @@ cd ge-blogs/examples/blog-05-agentic-triad
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 5 (9-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit) · [Download `.pptx`](../slides/ws5-12slide-visual-deck.pptx)
-  - [Open Part 5 (10-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit) · [Download `.pptx`](../slides/ws5-executive-architecture-10slide-deck.pptx)
+  - [Open Part 5 (11-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit) · [Download `.pptx`](../slides/ws5-12slide-visual-deck.pptx)
+  - [Open Part 5 (12-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit) · [Download `.pptx`](../slides/ws5-executive-architecture-10slide-deck.pptx)
   - [Figure 1 Pattern Selector (`.drawio`)](../diagrams/ws5-decision-tree-and-triad.drawio) · [Figure 2 A2A & Dynamic Skills Swimlane (`.drawio`)](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio) · [Figure 3 Multi-Cloud Federation Bridge (`.drawio`)](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio)
 - **Implementation Guide, Multi-Agent Codebase & Multi-Tab Google Doc:**
   - [Part 5 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part5-triad-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

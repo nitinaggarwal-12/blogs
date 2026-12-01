@@ -296,8 +296,8 @@ cd ge-blogs/examples/blog-01-5hop-baseline
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 1 (11-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit) · [Download `.pptx`](../slides/ws1-executive-architecture-11slide-deck.pptx)
-  - [Open Part 1 (10-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA) · [Download `.pptx`](../slides/ws1-12slide-visual-deck.pptx)
+  - [Open Part 1 (13-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit) · [Download `.pptx`](../slides/ws1-executive-architecture-11slide-deck.pptx)
+  - [Open Part 1 (12-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA) · [Download `.pptx`](../slides/ws1-12slide-visual-deck.pptx)
   - [Figure 1 Reference Architecture (`.drawio`)](../diagrams/ws1-5hop-governance-baseline.drawio) · [Figure 2 Request Sequence (`.drawio`)](../diagrams/ws1-c4-l3-process-sequence-swimlane.drawio)
 - **Implementation Guide, Reference Codebase & Multi-Tab Google Doc:**
   - [Part 1 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part1-overview-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
