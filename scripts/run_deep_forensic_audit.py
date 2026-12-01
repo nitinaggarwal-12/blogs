@@ -1192,7 +1192,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         import xml.etree.ElementTree as _mp_ET
         import zipfile as _mp_zipfile
 
-        _lean_slide_counts = {1: 10, 2: 8, 3: 7, 4: 9, 5: 9}
+        _lean_slide_counts = {1: 12, 2: 10, 3: 9, 4: 11, 5: 11}
         _mp_manifest_path = ROOT_DIR / "slides/cloud_viewer_manifest.json"
         if not _mp_manifest_path.exists():
             multi_plane_parity_errors.append("missing:slides/cloud_viewer_manifest.json")
@@ -1234,27 +1234,27 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                             multi_plane_parity_errors.append(f"stale_4state_link:{_ws_key}:{_sx}")
                     _approved12_checks = {
                         1: [
-                            (4, "ws1-5hop-governance-baseline.drawio", "Auth Manager"),
-                            (5, "ws1-c4-l3-process-sequence-swimlane.drawio", "5-Hop Cryptographic Request"),
+                            (5, "ws1-5hop-governance-baseline.drawio", "Auth Manager"),
+                            (6, "ws1-c4-l3-process-sequence-swimlane.drawio", "5-Hop Cryptographic Request"),
                         ],
                         2: [
-                            (3, "ws2-pattern-a-pooled.drawio", "Pooled Agent Runtime"),
-                            (4, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio", "Stateless Pool CoW Pre-Fork"),
-                            (5, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio", "Stateful Session Pod WarmPool"),
+                            (4, "ws2-pattern-a-pooled.drawio", "Pooled Agent Runtime"),
+                            (5, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio", "Stateless Pool CoW Pre-Fork"),
+                            (6, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio", "Stateful Session Pod WarmPool"),
                         ],
                         3: [
-                            (3, "ws3-pattern-b-silo.drawio", "Dedicated Silo"),
-                            (4, "ws3-c4-l3-cmek-killswitch-swimlane.drawio", "CMEK Revocation"),
+                            (4, "ws3-pattern-b-silo.drawio", "Dedicated Silo"),
+                            (5, "ws3-c4-l3-cmek-killswitch-swimlane.drawio", "CMEK Revocation"),
                         ],
                         4: [
-                            (3, "ws4-pattern-c-hybrid.drawio", "Governed Hub-and-Spoke"),
-                            (4, "viewer.diagrams.net", "Pooled SaaS API Gateway"),
-                            (5, "ws4-c4-l3-live-tier-promotion-swimlane.drawio", "Live Tier Promotion"),
+                            (4, "ws4-pattern-c-hybrid.drawio", "Governed Hub-and-Spoke"),
+                            (5, "viewer.diagrams.net", "Pooled SaaS API Gateway"),
+                            (6, "ws4-c4-l3-live-tier-promotion-swimlane.drawio", "Live Tier Promotion"),
                         ],
                         5: [
-                            (3, "ws5-decision-tree-and-triad.drawio", "Pattern Selector"),
-                            (4, "saas10-multicloud-a2a-mcp-bridge.drawio", "Multi-Cloud Federation"),
-                            (5, "ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio", "Dynamic GCS Skills"),
+                            (4, "ws5-decision-tree-and-triad.drawio", "Pattern Selector"),
+                            (5, "saas10-multicloud-a2a-mcp-bridge.drawio", "Multi-Cloud Federation"),
+                            (6, "ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio", "Dynamic GCS Skills"),
                         ],
                     }
                     for _snum, _req_rel, _req_txt in _approved12_checks.get(_ws_idx, []):
@@ -1268,11 +1268,11 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                             multi_plane_parity_errors.append(f"approved12_bad_footer_num:{_ws_key}:S{_snum:02d}")
             # Also verify all 5 Executive Narrative Decks (WS1_EXEC=11 w/ ThoughtSpot Spotter, WS2..WS5_EXEC=10; 0 pending slots, 0 Gemini 3.8, native BARE_MIN_12 diagrams)
             _exec_specs = [
-                ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", 11, ((5, "ws1-5hop-governance-baseline.drawio"), (6, "ws1-c4-l3-process-sequence-swimlane.drawio"))),
-                ("WS2_EXEC", "slides/ws2-executive-architecture-10slide-deck.pptx", 10, ((4, "ws2-pattern-a-pooled.drawio"), (5, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio"), (6, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio"))),
-                ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", 10, ((4, "ws3-pattern-b-silo.drawio"), (5, "ws3-c4-l3-cmek-killswitch-swimlane.drawio"))),
-                ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", 10, ((4, "ws4-pattern-c-hybrid.drawio"), (5, "ws4-c4-l3-live-tier-promotion-swimlane.drawio"))),
-                ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", 10, ((4, "ws5-decision-tree-and-triad.drawio"), (5, "saas10-multicloud-a2a-mcp-bridge.drawio"), (6, "ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio"))),
+                ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", 13, ((6, "ws1-5hop-governance-baseline.drawio"), (7, "ws1-c4-l3-process-sequence-swimlane.drawio"))),
+                ("WS2_EXEC", "slides/ws2-executive-architecture-10slide-deck.pptx", 12, ((5, "ws2-pattern-a-pooled.drawio"), (6, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio"), (7, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio"))),
+                ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", 12, ((5, "ws3-pattern-b-silo.drawio"), (6, "ws3-c4-l3-cmek-killswitch-swimlane.drawio"))),
+                ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", 12, ((5, "ws4-pattern-c-hybrid.drawio"), (6, "ws4-c4-l3-live-tier-promotion-swimlane.drawio"))),
+                ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", 12, ((5, "ws5-decision-tree-and-triad.drawio"), (6, "saas10-multicloud-a2a-mcp-bridge.drawio"), (7, "ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio"))),
             ]
             for _ekey, _erel_pptx, _e_exp, _ediags in _exec_specs:
                 _exec_p = ROOT_DIR / _erel_pptx
@@ -1436,7 +1436,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
             and multi_plane_parity_ok
         )
         index_detail = (
-            f"index.html verified ({len(html):,} bytes, 0 nitinagga-ge-2 leaks), {len(ui_doc_paths)}/{len(ui_doc_paths)} UI Series Reader links resolve on disk (0 broken), {certified_diagram_count}/14 Official Google Cloud Architecture Center & PromptCanvas Vision Draw.io blueprints CERTIFIED (Rule 53G Per-Pattern Geometry: 12 hub-2-spoke 56v/23e, WS2 pooled-shared-plane 60v/20e, WS5 decision-tree-3-outcome 46v/19e, .drawio/.drawio.png/.svg/.vision.json quartet, 0 collisions), 14/14 Executive-Friendly Plain-English Logical & Technical Flows verified (diagrams/diagram_e2e_flows.json + 3-Act 12-Slide Pure Technical Workstream Decks, 0 pricing slides), Cloud Console receipt + 27-file SHA-256 bundle + 10-SaaS × 3-Pattern receipt (30/30 flows, 60/60 assertions) CERTIFIED (0 fake/synthetic PNGs in screenshots/cloud-console/, 0 EC2 13.220.94.209 Execution Twin links), {deck_count}/6 Workstream/Master + 9/9 DevSite Guide editable .pptx slide decks (0 emojis, 0 pricing slides, 0 <a:tr h=\"0\"> auto-collapsing table rows, 0.14\"–0.16\" table-to-card vertical gap, 100% first-person spoken customer talk tracks, 100% native DrawingML CLI telemetry cards on Slide 10, 15/15 Google Slides + 6/6 Google Docs SHA-256 synced, 10/10 Lean & Executive Narrative Decks [WS1=10, WS2=8, WS3=7, WS4=9, WS5=9, WS1_EXEC=11, WS2_EXEC..WS5_EXEC=10] TS/OOXML/Manifest + dynamic zoom parity VERIFIED) + Rule 53F/53G content & topology grounding (5/5 distinct per-WS Slide 4/6/7 fingerprints, 3 distinct Slide 5 diagram topologies, 0 ungrounded facts [18.4s/850-150/6-Pillar/220ms], 0 hex-code leaks, WS4 950+50 canonical split) + {ws_blog_count}/5 canonical 5-part series blogs verified (PUBLISH_READY)."
+            f"index.html verified ({len(html):,} bytes, 0 nitinagga-ge-2 leaks), {len(ui_doc_paths)}/{len(ui_doc_paths)} UI Series Reader links resolve on disk (0 broken), {certified_diagram_count}/14 Official Google Cloud Architecture Center & PromptCanvas Vision Draw.io blueprints CERTIFIED (Rule 53G Per-Pattern Geometry: 12 hub-2-spoke 56v/23e, WS2 pooled-shared-plane 60v/20e, WS5 decision-tree-3-outcome 46v/19e, .drawio/.drawio.png/.svg/.vision.json quartet, 0 collisions), 14/14 Executive-Friendly Plain-English Logical & Technical Flows verified (diagrams/diagram_e2e_flows.json + 3-Act 12-Slide Pure Technical Workstream Decks, 0 pricing slides), Cloud Console receipt + 27-file SHA-256 bundle + 10-SaaS × 3-Pattern receipt (30/30 flows, 60/60 assertions) CERTIFIED (0 fake/synthetic PNGs in screenshots/cloud-console/, 0 EC2 13.220.94.209 Execution Twin links), {deck_count}/6 Workstream/Master + 9/9 DevSite Guide editable .pptx slide decks (0 emojis, 0 pricing slides, 0 <a:tr h=\"0\"> auto-collapsing table rows, 0.14\"–0.16\" table-to-card vertical gap, 100% first-person spoken customer talk tracks, 100% native DrawingML CLI telemetry cards on Slide 10, 15/15 Google Slides + 6/6 Google Docs SHA-256 synced, 10/10 Lean & Executive Narrative Decks [WS1=12, WS2=10, WS3=9, WS4=11, WS5=11, WS1_EXEC=13, WS2_EXEC..WS5_EXEC=12] TS/OOXML/Manifest + dynamic zoom parity VERIFIED) + Rule 53F/53G content & topology grounding (5/5 distinct per-WS Slide 4/6/7 fingerprints, 3 distinct Slide 5 diagram topologies, 0 ungrounded facts [18.4s/850-150/6-Pillar/220ms], 0 hex-code leaks, WS4 950+50 canonical split) + {ws_blog_count}/5 canonical 5-part series blogs verified (PUBLISH_READY)."
             if index_ok
             else f"missing_markers={missing_markers}, missing_ui_paths={missing_ui_paths}, unready_blogs={unready_blogs}, diagrams_ok={diagrams_ok}, cloud_receipt_ok={cloud_receipt_ok}, slides_ok={slides_ok}, e2e_flows_ok={e2e_flows_ok}, multi_plane_parity_errors={multi_plane_parity_errors}"
         )

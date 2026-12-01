@@ -128,7 +128,7 @@ APPROVED_12_DIAGRAMS = [
         "flow_steps": [
             ("1. Per-Tenant Project Boundary", "Each sovereign tenant runs in its own GCP project with IAM PAB preventing cross-project credential replay."),
             ("2. VPC-SC Exfiltration Barrier", "VPC Service Controls blocks unauthorized data egress to external buckets, BigQuery datasets, or public endpoints."),
-            ("3. Air-Gapped / Dedicated Compute", "Runs unchanged 5-Hop ADK core against dedicated Vertex AI PT or air-gapped Gemma 3 (27B) on private GKE."),
+            ("3. Air-Gapped / Dedicated Compute", "Runs unchanged 5-Hop ADK core against dedicated Gemini Provisioned Throughput or air-gapped Gemma 3 (27B) on private GKE."),
             ("4. 6/6 Sovereign Verification", "Security test suite verifies VPC-SC denial, PAB confinement, and dual-tenant CMEK revocation parity."),
         ],
     },
@@ -236,7 +236,7 @@ APPROVED_12_DIAGRAMS = [
         "flow_steps": [
             ("1. Dynamic Config Load", "Shared Diagnostic Agent fetches tenant prompt template, model cap, and signed GCS skill URIs from Firestore/Valkey."),
             ("2. Private A2A Delegation", "For FinVault escalations, ARD authorizes A2A delegation to private Agent Alpha (HTTP 403 for RetailStream)."),
-            ("3. Model Hot-Swap Guard", "Enterprise tenant can hot-swap Vertex AI Model Garden endpoint under ownership verification."),
+            ("3. Model Hot-Swap Guard", "Enterprise tenant can hot-swap dedicated Gemma 3 or Gemini endpoint under ownership verification."),
             ("4. Zero-PII FinOps Emit", "Structured OTel span records hashed prompt digest, cached token ratio, and tenant_id in BigQuery."),
         ],
     },
@@ -295,8 +295,8 @@ def render_diagram_block(d: dict) -> str:
 def build_front_matter() -> str:
     today = date.today().isoformat()
     return f"""---
-title: "GEAP Multi-Tenancy Program — End-to-End Guide to Every Workstream and All 12 Approved Diagrams"
-subtitle: "Workstreams 1–5, 12 Approved Simplified-Header Google Cloud Diagrams, 5 Restored Architecture Center Blogs, and Verified Multi-Cloud 10-SaaS Proofs"
+title: "Building Multi-Tenant AI Agents on Google Cloud (v0.2.0) — End-to-End Master Compendium & 12 Approved Diagrams"
+subtitle: "Parts 1–5, 4-Layer Disaggregated Brain, 4-Engine Database Portability, 12 Approved Simplified-Header Diagrams, and Verified Multi-Cloud 10-SaaS Proofs"
 series: "Multi-Tenant Agentic AI on Google Cloud"
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
 generated_by: "scripts/build_end_to_end_guide.py"
@@ -304,20 +304,20 @@ generated_on: "{today}"
 status: "PUBLISH_READY"
 ---
 
-# GEAP Multi-Tenancy Program — End-to-End Guide to Every Workstream and All 12 Approved Diagrams
+# Building Multi-Tenant AI Agents on Google Cloud (v0.2.0) — End-to-End Master Compendium & 12 Approved Diagrams
 
 > **Anchor reference:** [Multi-tenant agentic AI system — Google Cloud Architecture Center](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-> **Scope:** The complete 10-week program (`1W Design • 2W Build • 1W Launch`) extending Google Cloud's Architecture Center reference into three production topologies for B2B ISVs on **Gemini Enterprise Agent Platform (GEAP)** and **ADK** — **Pattern A (Pooled)**, **Pattern B (Sovereign Silos)**, and **Pattern C (Dynamic Hybrid)** — anchored on the **Cymbal SaaS / FinVault Bank / RetailStream Corp** case study and the **80% reusable 5-Hop core + 20% per-pattern perimeter delta** engineering rule.
-> **Visual standard:** Every embedded figure in this master compendium uses the **12 Approved Simplified-Header `.svg` Diagrams** (`Slide 01/12` through `Slide 12/12`) with explicit `CONTROL`, `COMPUTE`, and `DATA` plane demarcation, synchronized 1:1 with the restored 5-part blog series ([`blogs/ws1..ws5-*.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md)).
+> **Scope:** The complete 5-part architecture series extending Google Cloud's Architecture Center reference into three production topologies for B2B ISVs on **Gemini Enterprise**, **Agent Engine**, and **ADK** — **Pattern A (Pooled)**, **Pattern B (Dedicated Silos)**, and **Pattern C (Hybrid Bridge)** — anchored on the **Cymbal CloudOps (`Priya`) / FinVault / RetailStream** case study, the **4-Layer Disaggregated Brain** (`Policy Gateways`, `The Brain`, `The Hands` [`Agent Sandboxes in Gemini`], and `The Vault`), and the **4-Engine Database Portability Matrix** (`AlloyDB`, `Cloud SQL`, `Spanner`, `BigQuery`).
+> **Visual standard:** Every embedded figure in this master compendium uses the **12 Approved Simplified-Header `.svg` Diagrams** (`Slide 01/12` through `Slide 12/12`) with explicit `CONTROL`, `COMPUTE`, and `DATA` plane demarcation, synchronized 1:1 with the 5-part customer blog series ([`blogs/ws1..ws5-*.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md)) and internal engineering guides ([`docs/internal-guides/part1..5-*.md`](internal-guides/part1-overview-internal-guide.md) + [`terminology-bible.md`](internal-guides/terminology-bible.md)).
 
 ## How to read this guide
 
 | If you are… | Read… |
 | :--- | :--- |
-| An executive choosing a topology | §0.2–§0.3 (Patterns & 5-Hop Core) → Workstream 5 (Decision Tree, Diagram 10) → Workstream 1–4 summaries |
-| A platform architect | §0 end to end, then L2 Physical Topologies (Diagrams 01, 03, 06, 08, 10, 11) |
-| A security / compliance lead | Diagrams 02 (5-Hop Wire), 04–05 (Mode A/B Pool Isolation), 07 (CMEK Kill-Switch `<60s` HTTP 423), and Appendix F (10-SaaS Verification) |
-| An SRE / platform engineer standing it up | Deliverables maps in Workstreams 2–4 (`main.tf` Terraform starters + breach/silo/migration test suites) and Diagram 09 (Live Cutover) |
+| An executive choosing a topology | §0.2–§0.3 (Patterns & Disaggregated Brain) → Part 5 (Decision Tree, Diagram 10) → Part 1–4 summaries |
+| A platform architect | §0 end to end, then L2 Physical Topologies (Diagrams 01, 03, 06, 08, 10, 11) + [`terminology-bible.md`](internal-guides/terminology-bible.md) |
+| A security / compliance lead | Diagrams 02 (Token Wire), 04–05 (Mode A/B Pool Isolation), 07 (CMEK Kill-Switch `<60s` HTTP 423), and Appendix F (10-SaaS Verification) |
+| An SRE / platform engineer standing it up | Companion internal guides (`docs/internal-guides/part1..5-*.md`), Terraform starters (`main.tf`), and Diagram 09 (Live Cutover) |
 | Someone editing the diagrams | Every diagram links directly to its live editable `.drawio` XML and crisp `.svg` vector asset under `diagrams/` |
 
 ---
@@ -329,39 +329,39 @@ def build_foundations() -> str:
         f"| **{d['slide']:02d}** | `{d['id']}` | `{d['ws']}` `{d['deliverable']}` | {d['kind']} | [`SVG`](../diagrams/{d['id']}.svg) • [`.drawio`](../diagrams/{d['id']}.drawio) |"
         for d in APPROVED_12_DIAGRAMS
     )
-    return f"""## 0. Program Foundations (applies to all 12 approved diagrams & Workstreams 1–5)
+    return f"""## 0. Program Foundations (applies to all 12 approved diagrams & Parts 1–5)
 
 ### 0.1 Why multi-tenancy for autonomous agents differs from CRUD SaaS
 
-Autonomous agents introduce four isolation surfaces that stateless CRUD web apps never had: **multi-turn reasoning state** whose intermediate memory must stay cryptographically tenant-scoped, **dynamic MCP tool invocations** reaching into third-party SaaS APIs with delegated 2LO/3LO credentials, **shared LLM prompt prefix caches** (the largest gross-margin lever and the highest cross-tenant bleed risk if improperly partitioned), and **tenant-authored private agents** running inside the ISV's managed runtime.
+Autonomous agents introduce four isolation surfaces that stateless CRUD web apps never had: **multi-turn reasoning state** whose intermediate memory must stay cryptographically tenant-scoped, **dynamic MCP tool invocations** reaching into third-party SaaS APIs with delegated 2LO/3LO credentials, **shared LLM prompt prefix caches** (`89.1%` net input token reduction when safely partitioned), and **tenant-authored private agents** running inside the ISV's managed runtime.
 
 ### 0.2 The three production isolation patterns
 
-| Dimension | **Pattern A — Pooled (WS2)** | **Pattern B — Sovereign Silos (WS3)** | **Pattern C — Dynamic Hybrid (WS4)** |
+| Dimension | **Pattern A — Pooled (Part 2)** | **Pattern B — Dedicated Silos (Part 3)** | **Pattern C — Hybrid Bridge (Part 4)** |
 | :--- | :--- | :--- | :--- |
-| **Isolation model** | Shared GCP project & runtime pools; logical + cryptographic isolation via 5-Hop pipeline | Dedicated GCP project, VPC-SC perimeter, IAM PAB & Cloud KMS HSM CMEK per tenant | Unified control plane routing Standard pool + `/28` PSC Enterprise spokes |
-| **Compute plane** | Shared Cloud Run Gen2 gVisor (Mode A CoW heap wipe & Mode B session-sticky latch) | Dedicated Cloud Run / Vertex AI PT or air-gapped **Gemma 3 (27B)** on private GKE | Shared Pool for 950 Standard tenants + Private Service Connect spokes for 50 Enterprise tenants |
-| **Data & memory** | Shared AlloyDB (`FORCE ROW LEVEL SECURITY`) + namespaced Valkey (`{{tenant}}:{{user}}`) | Dedicated CMEK AlloyDB, Valkey & BigQuery with `<60s` customer kill-switch (`HTTP 423`) | Shared RLS Pool + live zero-downtime migration (`0ms` cutover) to dedicated CMEK spokes |
-| **Unit cost tier** | **Low (Shared Pool)** — 89.1% net input token savings via 32k shared prefix cache | **High (Dedicated Silo)** — dedicated quotas, PT & zero noisy-neighbor variance | **Medium (Hybrid Tiered)** — pooled unit economics for SMB + sovereign SLA for Enterprise |
-| **Milestone** | **M1 • Week 4** (`10/10` breach defense PASS) | **M2 • Week 7** (`6/6` sovereign tests PASS) | **M3 • Week 10** (`4/4` live migration tests PASS) |
+| **Isolation model** | Shared GCP project & runtime pools; logical + cryptographic isolation via Disaggregated Brain | Dedicated GCP project, VPC-SC perimeter, IAM PAB & Cloud KMS HSM CMEK per tenant | Unified control plane routing Standard pool + `/28` PSC Enterprise spokes |
+| **Compute plane** | Shared Cloud Run Gen2 / `Agent Sandboxes in Gemini` (Mode A CoW wipe & Mode B sticky latch) | Dedicated `Agent Engine` / Cloud Run or air-gapped **Gemma 3 (27B)** on private GKE | Shared Pool for 950 Standard tenants + Private Service Connect spokes for 50 Enterprise tenants |
+| **Data & memory** | Shared `Memory Bank` (`memoryScope` CEL) + AlloyDB / Cloud SQL / Spanner / BigQuery RLS | Dedicated CMEK `Memory Bank`, AlloyDB, Valkey & BigQuery with `<60s` kill-switch (`HTTP 423`) | Shared RLS Pool + live zero-downtime migration (`0ms` cutover) to dedicated CMEK spokes |
+| **Operational profile** | **High Density (Shared Pool)** · 89.1% net input token savings via 32k shared prefix cache | **Dedicated Enclave (Sovereign Silo)** · dedicated quotas, regional residency & zero noisy neighbors | **Tiered Portfolio (Hybrid Bridge)** · pooled efficiency for Standard + sovereign SLA for Enterprise |
+| **Verification** | **Part 2** (`10/10` breach defense PASS) | **Part 3** (`6/6` sovereign tests PASS) | **Part 4** (`4/4` live migration tests PASS) |
 
-### 0.3 The 5-Hop Cryptographic Context Chain (the 80% reusable core)
+### 0.3 The v0.2.0 4-Layer Disaggregated Brain, 5-Hop Core & 4-Engine Portability
 
-Every turn across Patterns A, B, and C executes the identical five governance modules in [`core-cymbal-agent/governance/`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py):
+Every turn across Patterns A, B, and C separates execution into four operational layers (`Policy Gateways`, `The Brain`, `The Hands` [`Agent Sandboxes in Gemini`], and `The Vault` [Out-of-Process Credential Broker]), backed by the reusable governance modules in [`core-cymbal-agent/governance/`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) and portable across all four Google Cloud database engines (`AlloyDB`, `Cloud SQL`, `Spanner`, and `BigQuery` via `FORCE ROW LEVEL SECURITY` / `SESSION_USER()` Row Access Policies):
 
-| Hop | Module | Control Enforced | Fail-Closed Signal |
+| Stage / Hop | Module | Control Enforced | Fail-Closed Signal |
 | :--- | :--- | :--- | :--- |
-| **Hop 1 — Edge Identity PEP** | [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Cloud Armor / External ALB strips caller-forged `X-Tenant-Id`; RFC 8693 OBO + RFC 9449 DPoP (`<0.15ms` JWKS) mints ECDSA P-256 STS JWT | `HTTP 401` / `403` |
-| **Hop 2 — Registry PDP Callbacks** | [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) | GEAP Agent Registry (ARD) tenant labels + ADK `before_agent_callback` dynamic tool pruning (`-94%` tool schema tokens) | Hidden agent / `HTTP 403` |
-| **Hop 3 — Compute & FinOps Bulkhead** | [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | gVisor runtime, immutable `temp:tenant_id`, 5-level memory isolation (`L1–L5`), Valkey 120/600 RPM & token caps, 32k prefix cache | Clamped budget / `HTTP 429` |
-| **Hop 4 — Model Armor Guardrails** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline Model Armor prompt screening (`<8ms`), tenant semantic NLC enforcement, egress SDP PII/PHI redaction | `HTTP 422` / Redacted |
-| **Hop 5 — Data RLS, 3LO & OTel** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB `SET LOCAL app.current_tenant_id` (`FORCE RLS`), 2LO/3LO DPoP MCP broker, zero-PII SHA-256 BigQuery OTel telemetry | `0` foreign rows / `HTTP 423` (CMEK) |
+| **1. Identity (`Policy Gateways` & `The Vault`)** | [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Cloud Armor / External ALB strips caller-forged `X-Tenant-Id`; RFC 8693 OBO + RFC 9449 DPoP (`<0.15ms` JWKS) enforces Three-Layer Lock (`Tenant ∩ User ∩ Agent`) | `HTTP 401` / `403` |
+| **2A. Catalog Pruning (`Policy Gateways`)** | [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) | Agent Registry (ARD) tenant labels + ADK `before_agent_callback` dynamic tool pruning (`-94%` tool schema tokens) | Hidden agent / `HTTP 403` |
+| **2B & 3. Compute & Session (`The Brain`, `The Hands` & `Memory Bank`)** | [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | `Agent Sandboxes in Gemini`, Firestore checkpoints, `Memory Bank` exact scopes + Cloud IAM `memoryScope` CEL, Valkey 120/600 RPM caps, 32k prefix cache | Clamped budget / `HTTP 429` |
+| **4A. AI Guardrails (`Model Armor`)** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline `Model Armor` prompt & egress screening (`<8ms`), tenant semantic NLC enforcement, SDP PII/PHI redaction | `HTTP 422` / Redacted |
+| **4B. Governed Data (`4-Engine Portability`)** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB / Cloud SQL `SET LOCAL app.current_tenant_id` (`FORCE RLS`), Spanner FGAC, BigQuery `SESSION_USER()` RLS, 2LO/3LO MCP broker, zero-PII BigQuery OTel | `0` foreign rows / `HTTP 423` (CMEK) |
 
-### 0.4 Anchor B2B SaaS Case Study: Cymbal SaaS Platform
+### 0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps (`Priya`)
 
-- **ISV Operator (`Cymbal SaaS Platform`)**: Publishes the *Shared Incident Diagnostic Agent* powered by Gemini 2.5 Flash with 32k shared prefix caching (`89.1%` net input savings), dynamic Firestore/Valkey tenant configuration, and 2LO core telemetry.
-- **Enterprise Regulated Tenant (`FinVault Bank`)**: Google OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Agent Alpha` ([`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py)).
-- **Standard Commercial Tenant (`RetailStream Corp`)**: Microsoft Entra ID OIDC federation, SharePoint + ServiceNow 3LO tools, `MEDIUM` `thinkingLevel` (`4,000 maxOutputTokens`) / `120 RPM`, PCI PAN redaction, and strict isolation from FinVault's `Agent Alpha` (`HTTP 403`).
+- **ISV Operator (`Cymbal CloudOps` · Lead Architect `Priya`)**: Publishes the *Shared Incident Diagnostic Agent* powered by Gemini 2.5 Flash with 32k shared prefix caching (`89.1%` net input savings), dynamic Firestore/Valkey tenant configuration, and 2LO core telemetry.
+- **Enterprise Regulated Tenant (`FinVault`)**: Google OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Agent Alpha` ([`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py)).
+- **Standard Commercial Tenant (`RetailStream`)**: Microsoft Entra ID OIDC federation, SharePoint + ServiceNow 3LO tools, `MEDIUM` `thinkingLevel` (`4,000 maxOutputTokens`) / `120 RPM`, PCI PAN redaction, and strict isolation from FinVault's `Agent Alpha` (`HTTP 403`).
 
 ### 0.5 Master Map of All 12 Approved Simplified-Header Diagrams
 
@@ -393,25 +393,25 @@ def build_workstreams() -> str:
     ws4_diags = "\n".join(render_diagram_block(d) for d in by_ws["WS4"])
     ws5_diags = "\n".join(render_diagram_block(d) for d in by_ws["WS5"])
 
-    return f"""## Workstream 1 — Reference Architecture Taxonomy & 5-Hop Governance Baseline (Milestone 0)
+    return f"""## Part 1 — Reference Architecture, Taxonomy & Disaggregated Brain (Foundation)
 
-- **Canonical Restored Blog:** [`ws1-reference-architecture-taxonomy-and-5hop-baseline.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md)
-- **Objective & Outcome:** Define the 80/20 architectural thesis decoupling the invariant 5-Hop Cryptographic Context Chain from per-tenant data-plane topology, align the Cloud Architecture Center reference update, and catalog compensating controls for `GAP-01`..`GAP-05`.
+- **Canonical v0.2.0 Customer Blog & Internal Guide:** [`ws1-reference-architecture-taxonomy-and-5hop-baseline.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md) • [`part1-overview-internal-guide.md`](internal-guides/part1-overview-internal-guide.md)
+- **Objective & Outcome:** Define the 4-Layer Disaggregated Brain (`Policy Gateways`, `The Brain`, `The Hands`, `The Vault`) decoupling the invariant governance core from per-tenant data-plane topology, align the Cloud Architecture Center reference update, and catalog compensating controls for `GAP-01`..`GAP-05`.
 - **Deliverables Map:**
   - [`1.1-architecture-taxonomy-and-diagrams.md`](../workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md) — Pattern A / B / C taxonomy & boundary matrix
-  - [`1.2-product-team-review-pack.md`](../workstream-1-reference-architecture/1.2-product-team-review-pack.md) — GEAP / ADK product review pack
+  - [`1.2-product-team-review-pack.md`](../workstream-1-reference-architecture/1.2-product-team-review-pack.md) — Agent Engine / ADK product review pack
   - [`1.3-cloud-architecture-center-doc-update-pr.md`](../workstream-1-reference-architecture/1.3-cloud-architecture-center-doc-update-pr.md) — Architecture Center canonical reference PR
   - [`1.4-eap-and-product-gap-tracker.md`](../workstream-1-reference-architecture/1.4-eap-and-product-gap-tracker.md) — EAP product gaps (`GAP-01`..`GAP-05`) & compensating controls
-  - [`core-cymbal-agent/runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) — Shared 80% 5-Hop Python governance core
+  - [`core-cymbal-agent/runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) — Shared 80% Python governance core
 
 {ws1_diags}
 
 ---
 
-## Workstream 2 — Pattern A: High-Density Pooled Architecture (Milestone 1, Week 4)
+## Part 2 — Pattern A: The Pooled Architecture (Milestone 1, Week 4)
 
-- **Canonical Restored Blog:** [`ws2-pattern-a-pooled-architecture.md`](../blogs/ws2-pattern-a-pooled-architecture.md)
-- **Objective & Outcome:** Run 950+ competing B2B SaaS tenants inside one shared Google Cloud project (`cymbal-pooled-prod`) with `89.1%` net input token savings via immutable 32k prefix caching, Mode A (CoW 1-turn heap wipe) & Mode B (session-sticky tenant latch) compute isolation, AlloyDB `FORCE ROW LEVEL SECURITY`, and **10/10 red-team breach simulations blocked**.
+- **Canonical v0.2.0 Customer Blog & Internal Guide:** [`ws2-pattern-a-pooled-architecture.md`](../blogs/ws2-pattern-a-pooled-architecture.md) • [`part2-pooled-internal-guide.md`](internal-guides/part2-pooled-internal-guide.md)
+- **Objective & Outcome:** Run 950+ competing B2B SaaS tenants inside one shared Google Cloud project (`cymbal-pooled-prod`) with `89.1%` net input token savings via immutable 32k prefix caching, Mode A (CoW 1-turn heap wipe) & Mode B (session-sticky `Agent Sandboxes in Gemini` latch) compute isolation, AlloyDB `FORCE ROW LEVEL SECURITY`, and **10/10 red-team breach simulations blocked**.
 - **Deliverables Map:**
   - [`2.1-case-study-and-solution-architecture.md`](../workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md) — Pattern A pooled architecture specification
   - [`2.2-demo-env-and-3p-auth-sandbox.md`](../workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md) — Federated OIDC (Google + Entra ID) & 2LO/3LO sandbox
@@ -425,10 +425,10 @@ def build_workstreams() -> str:
 
 ---
 
-## Workstream 3 — Pattern B: Zero-Trust Sovereign Silos (Milestone 2, Week 7)
+## Part 3 — Pattern B: Dedicated Sovereign Silos (Milestone 2, Week 7)
 
-- **Canonical Restored Blog:** [`ws3-pattern-b-sovereign-silos.md`](../blogs/ws3-pattern-b-sovereign-silos.md)
-- **Objective & Outcome:** Wrap the identical 80% 5-Hop core inside dedicated per-tenant Google Cloud projects protected by VPC Service Controls, IAM Principal Access Boundaries (PAB), customer-controlled Cloud KMS HSM CMEK kill-switches (`<60s` total revocation SLA, `41.2s` measured, `HTTP 423 Locked`), optional air-gapped Gemma 3 (27B) on private GKE, and **6/6 sovereign exfiltration & revocation tests PASS**.
+- **Canonical v0.2.0 Customer Blog & Internal Guide:** [`ws3-pattern-b-sovereign-silos.md`](../blogs/ws3-pattern-b-sovereign-silos.md) • [`part3-siloed-internal-guide.md`](internal-guides/part3-siloed-internal-guide.md)
+- **Objective & Outcome:** Deploy the identical Disaggregated Brain inside dedicated per-tenant Google Cloud projects protected by VPC Service Controls, IAM Principal Access Boundaries (PAB), customer-controlled Cloud KMS HSM CMEK kill-switches (`<60s` total revocation SLA, `41.2s` measured, `HTTP 423 Locked`), optional air-gapped Gemma 3 (27B) on private GKE, and **6/6 sovereign exfiltration & revocation tests PASS**.
 - **Deliverables Map:**
   - [`3.1-case-study-and-solution-architecture.md`](../workstream-3-pattern-b-siloed/3.1-case-study-and-solution-architecture.md) — Sovereign silo blueprint
   - [`3.2-multi-project-silo-and-cmek-setup.md`](../workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md) — Multi-project VPC-SC & KMS provisioning runbook
@@ -442,9 +442,9 @@ def build_workstreams() -> str:
 
 ---
 
-## Workstream 4 — Pattern C: Dynamic Hybrid Hub-and-Spoke & Zero-Downtime Tier Promotion (Milestone 3, Week 10)
+## Part 4 — Pattern C: Hybrid Bridge & Zero-Downtime Tier Promotion (Milestone 3, Week 10)
 
-- **Canonical Restored Blog:** [`ws4-pattern-c-hybrid-dynamic-tiering.md`](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md)
+- **Canonical v0.2.0 Customer Blog & Internal Guide:** [`ws4-pattern-c-hybrid-dynamic-tiering.md`](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md) • [`part4-hybrid-internal-guide.md`](internal-guides/part4-hybrid-internal-guide.md)
 - **Objective & Outcome:** Operate a bimodal 1,000-tenant SaaS fleet (`950 Standard + 50 Enterprise`) behind one unified hub control plane, connecting Enterprise spokes over non-overlapping `/28` Private Service Connect (PSC) attachments and supporting live zero-downtime tenant graduation (`SHADOW_SYNC → ATOMIC_CUTOVER → DRAIN_AND_VERIFY`, **4/4 live migration assertions PASS**).
 - **Deliverables Map:**
   - [`4.1-case-study-and-solution-architecture.md`](../workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md) — Hybrid hub-and-spoke & PSC architecture
@@ -459,10 +459,10 @@ def build_workstreams() -> str:
 
 ---
 
-## Workstream 5 — Executive Decision Guide, Multi-Tenant Agentic Triad & Multi-Cloud Federation (Capstone)
+## Part 5 — Topology Decision Guide, Multi-Agent Catalog & Multi-Cloud Federation (Capstone)
 
-- **Canonical Restored Blog:** [`ws5-decision-guide-and-agentic-triad.md`](../blogs/ws5-decision-guide-and-agentic-triad.md)
-- **Objective & Outcome:** Synthesize all three isolation topologies into a 2-Question Executive Decision Tree, the Multi-Tenant Agentic Triad, dynamic private-agent & GCS skill delegation, multi-cloud AWS Bedrock AgentCore MCP federation across 10 enterprise SaaS systems, and the 10-Week GA Capstone Backlog.
+- **Canonical v0.2.0 Customer Blog & Internal Guide:** [`ws5-decision-guide-and-agentic-triad.md`](../blogs/ws5-decision-guide-and-agentic-triad.md) • [`part5-triad-internal-guide.md`](internal-guides/part5-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md)
+- **Objective & Outcome:** Synthesize all three isolation topologies into a 2-Question Executive Decision Tree, the Multi-Agent Catalog (`Shared + Private A2A`), dynamic private-agent & GCS skill delegation, multi-cloud AWS Bedrock AgentCore MCP federation across 10 enterprise SaaS systems, and the 10-Week GA Capstone Backlog.
 - **Deliverables Map:**
   - [`5.1-pattern-comparison-and-decision-guide.md`](../workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md) — 12-dimension Pattern A/B/C decision guide
   - [`5.2-capstone-backlog-and-ga-roadmap.md`](../workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md) — Consolidated EAP-to-GA capstone backlog
@@ -482,7 +482,7 @@ def build_appendices() -> str:
             f"| **{d['slide']:02d}** | `{d['ws']}` `{d['deliverable']}` | {d['title']} | `{v}v / {e}e` | [`SVG`](../diagrams/{d['id']}.svg) • [`.drawio`](../diagrams/{d['id']}.drawio) | [`{Path(deck['file']).name}`](../{deck['file']}) |"
         )
     deck_rows = "\n".join(
-        f"| **{dk['key']}** | [`{Path(dk['file']).name}`](../{dk['file']}) | {dk['slides']} | {('[' + Path(dk['blog']).name + '](../' + dk['blog'] + ')') if dk.get('blog') else 'All five workstreams'} |"
+        f"| **{dk['key']}** | [`{Path(dk['file']).name}`](../{dk['file']}) | {dk['slides']} | {('[' + Path(dk['blog']).name + '](../' + dk['blog'] + ')') if dk.get('blog') else 'All five parts'} |"
         for dk in SLIDES["decks"]
     )
     e2e_rows = "\n".join(
@@ -499,9 +499,21 @@ def build_appendices() -> str:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 {chr(10).join(a_rows)}
 
-## Appendix B — Editable Slide Decks & Restored v2 Blogs
+## Appendix B — Editable v0.2.0 Slide Decks, Internal Guides & Series Deliverables
 
-| Key | Editable Deck (`.pptx`) | Slides | Restored v2 Companion Blog |
+### B.1 Canonical v0.2.0 Lean Visual Decks (`[12, 10, 9, 11, 11]` = 53 Slides) & Executive Narrative Decks (`[13, 12, 12, 12, 12]` = 61 Slides)
+
+| Part | Lean Visual Deck (`.pptx` & Google Slides) | Executive Narrative Deck (`.pptx` & Google Slides) | Companion Customer Blog & Internal Guide |
+| :--- | :--- | :--- | :--- |
+| **Part 1 (`WS1`)** | **12 Slides** · [`ws1-12slide-visual-deck.pptx`](../slides/ws1-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA)) | **13 Slides** · [`ws1-executive-architecture-11slide-deck.pptx`](../slides/ws1-executive-architecture-11slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit)) | [`ws1-reference-architecture-taxonomy-and-5hop-baseline.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md) • [`part1-overview-internal-guide.md`](internal-guides/part1-overview-internal-guide.md) |
+| **Part 2 (`WS2`)** | **10 Slides** · [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)) | **12 Slides** · [`ws2-executive-architecture-10slide-deck.pptx`](../slides/ws2-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit)) | [`ws2-pattern-a-pooled-architecture.md`](../blogs/ws2-pattern-a-pooled-architecture.md) • [`part2-pooled-internal-guide.md`](internal-guides/part2-pooled-internal-guide.md) |
+| **Part 3 (`WS3`)** | **9 Slides** · [`ws3-12slide-visual-deck.pptx`](../slides/ws3-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)) | **12 Slides** · [`ws3-executive-architecture-10slide-deck.pptx`](../slides/ws3-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit)) | [`ws3-pattern-b-sovereign-silos.md`](../blogs/ws3-pattern-b-sovereign-silos.md) • [`part3-siloed-internal-guide.md`](internal-guides/part3-siloed-internal-guide.md) |
+| **Part 4 (`WS4`)** | **11 Slides** · [`ws4-12slide-visual-deck.pptx`](../slides/ws4-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ)) | **12 Slides** · [`ws4-executive-architecture-10slide-deck.pptx`](../slides/ws4-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit)) | [`ws4-pattern-c-hybrid-dynamic-tiering.md`](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md) • [`part4-hybrid-internal-guide.md`](internal-guides/part4-hybrid-internal-guide.md) |
+| **Part 5 (`WS5`)** | **11 Slides** · [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit)) | **12 Slides** · [`ws5-executive-architecture-10slide-deck.pptx`](../slides/ws5-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit)) | [`ws5-decision-guide-and-agentic-triad.md`](../blogs/ws5-decision-guide-and-agentic-triad.md) • [`part5-triad-internal-guide.md`](internal-guides/part5-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md) |
+
+### B.2 Tier-2 3-Act Blueprint & Master Synthesis Decks
+
+| Key | Editable Deck (`.pptx`) | Slides | Companion Blog |
 | :--- | :--- | :--- | :--- |
 {deck_rows}
 
@@ -509,7 +521,7 @@ def build_appendices() -> str:
 
 | Term | Meaning in this program |
 | :--- | :--- |
-| **Vertex AI Agent Engine & Discovery Engine** | Managed Google Cloud agent runtime, Discovery Engine Agent Catalog (ARD), and Agent Identity (Auth Manager) |
+| **Agent Engine, Gemini Enterprise & Auth Manager** | Managed Google Cloud agent runtime, `Agent Sandboxes in Gemini`, Agent Catalog (ARD), `Memory Bank`, and Out-of-Process Credential Broker (`The Vault`) |
 | **ADK** | Agent Development Kit; `before_agent_callback` enforces tenant-scoped tool pruning (Hop 2) |
 | **5-Hop Cryptographic Context Chain** | The 80% reusable governance core in [`core-cymbal-agent/governance/`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) |
 | **OBO / DPoP** | RFC 8693 On-Behalf-Of token exchange and RFC 9449 Demonstration of Proof-of-Possession sender-constrained JWTs (Hop 1) |
@@ -525,15 +537,15 @@ def build_appendices() -> str:
 
 ## Appendix D — Verification Status & Agentic Evaluation Certification
 
-- **8-Pillar Agentic Evaluation Framework (`AEF v2.0`):** Certified across 120 multi-turn trajectories, 22 MITRE ATLAS/OWASP red-team probes, live API CRUD SLOs, Draw.io/SVG XML structural checks, full unit tests + `tsc --noEmit` + `13/13` Deep Forensic Audit + PPTX/DOCX/Blog integrity gates, cryptographic UI capture provenance (`verify_slide_screenshots.mjs --audience external`), 12 cross-viewport Puppeteer visual UX tests, and live orthogonal Vertex AI dual-model LLM-as-a-Judge (`docs/agentic_eval_report.json`).
+- **8-Pillar Agentic Evaluation Framework (`AEF v2.0`):** Certified across 120 multi-turn trajectories, 22 MITRE ATLAS/OWASP red-team probes, live API CRUD SLOs, Draw.io/SVG XML structural checks, full unit tests + `tsc --noEmit` + `13/13` Deep Forensic Audit + PPTX/DOCX/Blog integrity gates, cryptographic UI capture provenance (`verify_slide_screenshots.mjs --audience external`), 12 cross-viewport Puppeteer visual UX tests, and live orthogonal Gemini dual-model LLM-as-a-Judge (`docs/agentic_eval_report.json`).
 - **Live Cloud Console & Runtime Receipt:** Verified in [`cloud_console_verification_receipt.json`](cloud_console_verification_receipt.json) covering live GCP APIs (`12/12`), live Cloud KMS & BigQuery OTel telemetry, `3/3` Terraform HCL modules, and `20/20` Python simulation assertions.
 
 ---
 
 <!-- E2E_FLOW_START -->
-## Appendix E — Complete End-to-End Agentic & Technical Flows (12 Approved Diagrams, WS1–WS5)
+## Appendix E — Complete End-to-End Agentic & Technical Flows (12 Approved Diagrams, Parts 1–5)
 
-Every approved diagram across Workstreams 1–5 maps directly to the shared 80% 5-Hop control plane and its 20% per-pattern perimeter delta (`diagrams/diagram_e2e_flows.json` retains the full 14-blueprint Draw.io lineage metadata for historical traceability):
+Every approved diagram across Parts 1–5 maps directly to the shared 80% 5-Hop control plane and its 20% per-pattern perimeter delta (`diagrams/diagram_e2e_flows.json` retains the full 14-blueprint Draw.io lineage metadata for historical traceability):
 
 | Slide | Workstream | Approved Diagram | End-to-End Execution Chain |
 | :--- | :--- | :--- | :--- |
@@ -544,11 +556,11 @@ Every approved diagram across Workstreams 1–5 maps directly to the shared 80% 
 
 ## Appendix F — Live Multi-Cloud (Google Cloud + AWS Bedrock AgentCore MCP) 10-SaaS Commercial Verification Matrix
 
-Every architectural invariant across Workstreams 1–5 (`Pattern A`, `Pattern B`, `Pattern C`) is verified end-to-end against **10 live AWS Bedrock AgentCore MCP targets** (`HXGGFMZBKE`..`C7EYM614F2` on `cymbal-a2a-mcp-gateway-suyxm3caof`, AWS Account `393036065405`, `us-east-1`) with immutable **Amazon S3 Audit Ledgers** (`?format=json`, `30/30` flows • `60/60` assertions PASS in [`third_party_5_saas_verification_receipt.json`](third_party_5_saas_verification_receipt.json)).
+Every architectural invariant across Parts 1–5 (`Pattern A`, `Pattern B`, `Pattern C`) is verified end-to-end against **10 live AWS Bedrock AgentCore MCP targets** (`HXGGFMZBKE`..`C7EYM614F2` on `cymbal-a2a-mcp-gateway-suyxm3caof`, AWS Account `393036065405`, `us-east-1`) with immutable **Amazon S3 Audit Ledgers** (`?format=json`, `30/30` flows • `60/60` assertions PASS in [`third_party_5_saas_verification_receipt.json`](third_party_5_saas_verification_receipt.json)).
 
 > **Verified Live Retina Capture Status (Fail-Closed `verify_slide_screenshots.mjs --audience external`):**
-> - **Commercial 3P SaaS Retina Captures (`2/2` Verified `2880x1620`):** Live ThoughtSpot Cloud (`team2.thoughtspot.cloud`) Liveboard ([`saas_01_thoughtspot_liveboard.png`](../screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png), SHA-256 `{s1}...`) and Saved Answer ([`saas_02_thoughtspot_saved_answer.png`](../screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png), SHA-256 `{s2}...`). Zero open-source stand-ins or unattested UIs.
-> - **Google Cloud Console & Gemini Enterprise Captures (`0/15` Pending 1-Tap Security-Key SSO):** Transparently tracked as pending interactive SSO in `scripts/capture_real_gcp_and_saas_screenshots.mjs` rather than substituted with stand-in images.
+> - **Commercial 3P SaaS Retina Captures (`6/6` Verified `2880x1620`):** Live ThoughtSpot Cloud (`team2.thoughtspot.cloud`) Liveboard ([`saas_01_thoughtspot_liveboard.png`](../screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png), SHA-256 `{s1}...`), Saved Answer ([`saas_02_thoughtspot_saved_answer.png`](../screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png), SHA-256 `{s2}...`), Spotter before/after pair, and Atlassian Jira Cloud 3LO before/after pair. Zero open-source stand-ins or unattested UIs.
+> - **Google Cloud Console Captures (`19/19` Verified Live `2880x1620`, `0` Pending):** Live captures across `cymbal-ge-hub-2026` and `cymbal-ge-silo-2026` covering Model Armor, Cloud Armor WAF, BigQuery `SESSION_USER()` RLS, Cloud KMS CMEK kill-switch, Hub/Spoke VPCs, and Cloud Run A2A/MCP Federation Hub.
 
 | SaaS ID & Enterprise Domain | AWS AgentCore Target ID | Commercial SaaS Integration Scope | Persisted Amazon S3 Audit Ledger JSON (`?format=json`) |
 | :--- | :--- | :--- | :--- |

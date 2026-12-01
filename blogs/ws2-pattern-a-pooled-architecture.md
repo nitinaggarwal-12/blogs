@@ -351,8 +351,8 @@ cd ge-blogs/examples/blog-02-pattern-a-pooled
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 2 (8-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit) · [Download `.pptx`](../slides/ws2-12slide-visual-deck.pptx)
-  - [Open Part 2 (10-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit) · [Download `.pptx`](../slides/ws2-executive-architecture-10slide-deck.pptx)
+  - [Open Part 2 (10-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit) · [Download `.pptx`](../slides/ws2-12slide-visual-deck.pptx)
+  - [Open Part 2 (12-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit) · [Download `.pptx`](../slides/ws2-executive-architecture-10slide-deck.pptx)
   - [Figure 1 Pattern A Pool (`.drawio`)](../diagrams/ws2-pattern-a-pooled.drawio) · [Figure 2 Mode A CoW Pre-Fork (`.drawio`)](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) · [Figure 3 Mode B Session Sandbox (`.drawio`)](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio)
 - **Implementation Guide, Breach Suite & Editable Google Doc:**
   - [Part 2 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part2-pooled-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

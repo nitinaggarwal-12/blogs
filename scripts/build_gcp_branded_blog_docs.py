@@ -52,7 +52,7 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "docx_rel": "docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx",
         "series_badge": "Part 1 of 5 • Foundation",
         "slides_id": "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w",
-        "slides_label": "10 Slides",
+        "slides_label": "12 Slides",
     },
     {
         "key": "WS2",
@@ -66,7 +66,7 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "docx_rel": "docs/word/ws2-pattern-a-pooled-architecture.docx",
         "series_badge": "Part 2 of 5 • Pattern A (Pooled)",
         "slides_id": "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ",
-        "slides_label": "8 Slides",
+        "slides_label": "10 Slides",
     },
     {
         "key": "WS3",
@@ -80,7 +80,7 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "docx_rel": "docs/word/ws3-pattern-b-sovereign-silos.docx",
         "series_badge": "Part 3 of 5 • Pattern B (Silos)",
         "slides_id": "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac",
-        "slides_label": "7 Slides",
+        "slides_label": "9 Slides",
     },
     {
         "key": "WS4",
@@ -94,7 +94,7 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "docx_rel": "docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx",
         "series_badge": "Part 4 of 5 • Pattern C (Hybrid)",
         "slides_id": "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c",
-        "slides_label": "9 Slides",
+        "slides_label": "11 Slides",
     },
     {
         "key": "WS5",
@@ -108,7 +108,7 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "docx_rel": "docs/word/ws5-decision-guide-and-agentic-triad.docx",
         "series_badge": "Part 5 of 5 • Capstone Guide",
         "slides_id": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
-        "slides_label": "9 Slides",
+        "slides_label": "11 Slides",
     },
     {
         "key": "ALL",
@@ -195,29 +195,29 @@ def build_curated_master_compendium_markdown() -> str:
     e2e_raw = (ROOT_DIR / "docs" / "END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md").read_text(encoding="utf-8")
     _, e2e_body = parse_frontmatter(e2e_raw)
     sec0_match = re.search(
-        r"(## 0\. Program Foundations.*?)(?=\n## Workstream 1)",
+        r"(## 0\. Program Foundations.*?)(?=\n## (?:Part|Workstream) 1)",
         e2e_body,
         flags=re.DOTALL,
     )
     sec0_text = sec0_match.group(1).strip() if sec0_match else ""
 
     approved_gallery = [
-        ("ws1-5hop-governance-baseline.drawio.png", "Slide 01/12 (WS1 Figure 1) — Shared 5-Hop Multi-Tenant Agent Platform Architecture"),
-        ("ws1-c4-l3-process-sequence-swimlane.drawio.png", "Slide 02/12 (WS1 Figure 2) — 5-Hop Cryptographic Request & Token Exchange Swimlane"),
-        ("ws2-pattern-a-pooled.drawio.png", "Slide 03/12 (WS2 Figure 1) — Pattern A: High-Density Pooled Multi-Tenant Architecture"),
-        ("ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio.png", "Slide 04/12 (WS2 Figure 2) — Pattern A Mode A: Stateless CoW Pre-Fork & 1-Turn Heap Wipe"),
-        ("ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio.png", "Slide 05/12 (WS2 Figure 3) — Pattern A Mode B: Session-Sticky Sandbox & Tenant Latch"),
-        ("ws3-pattern-b-silo.drawio.png", "Slide 06/12 (WS3 Figure 1) — Pattern B: Zero-Trust Sovereign Silos (VPC-SC, IAM PAB, CMEK & Air-Gapped Gemma 3)"),
-        ("ws3-c4-l3-cmek-killswitch-swimlane.drawio.png", "Slide 07/12 (WS3 Figure 2) — Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement"),
-        ("ws4-pattern-c-hybrid.drawio.png", "Slide 08/12 (WS4 Figure 1) — Pattern C: Dynamic Hybrid Hub-and-Spoke & Cross-Project /28 PSC"),
-        ("ws4-c4-l3-live-tier-promotion-swimlane.drawio.png", "Slide 09/12 (WS4 Figure 2) — Pattern C 3-Phase Zero-Downtime Live Tier Promotion (SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY)"),
-        ("ws5-decision-tree-and-triad.drawio.png", "Slide 10/12 (WS5 Figure 1) — Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad"),
-        ("saas10-multicloud-a2a-mcp-bridge.drawio.png", "Slide 11/12 (WS5 Figure 3) — Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS"),
-        ("ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio.png", "Slide 12/12 (WS5 Figure 2) — Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel"),
+        ("ws1-5hop-governance-baseline.drawio.png", "Slide 01/12 (Part 1 Figure 1) · Shared Multi-Tenant Agent Platform Architecture"),
+        ("ws1-c4-l3-process-sequence-swimlane.drawio.png", "Slide 02/12 (Part 1 Figure 2) · Cryptographic Request & Token Exchange Swimlane"),
+        ("ws2-pattern-a-pooled.drawio.png", "Slide 03/12 (Part 2 Figure 1) · Pattern A: Pooled Multi-Tenant Architecture"),
+        ("ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio.png", "Slide 04/12 (Part 2 Figure 2) · Pattern A Mode A: Stateless CoW Pre-Fork & 1-Turn Heap Wipe"),
+        ("ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio.png", "Slide 05/12 (Part 2 Figure 3) · Pattern A Mode B: Session-Sticky Sandbox & Tenant Latch"),
+        ("ws3-pattern-b-silo.drawio.png", "Slide 06/12 (Part 3 Figure 1) · Pattern B: Dedicated Sovereign Silos (VPC-SC, IAM PAB, CMEK & Gemma 3)"),
+        ("ws3-c4-l3-cmek-killswitch-swimlane.drawio.png", "Slide 07/12 (Part 3 Figure 2) · Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement"),
+        ("ws4-pattern-c-hybrid.drawio.png", "Slide 08/12 (Part 4 Figure 1) · Pattern C: Hybrid Bridge & Cross-Project /28 PSC"),
+        ("ws4-c4-l3-live-tier-promotion-swimlane.drawio.png", "Slide 09/12 (Part 4 Figure 2) · Pattern C 3-Phase Zero-Downtime Live Tier Promotion (SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY)"),
+        ("ws5-decision-tree-and-triad.drawio.png", "Slide 10/12 (Part 5 Figure 1) · Architecture Pattern Selector & Multi-Agent Catalog"),
+        ("saas10-multicloud-a2a-mcp-bridge.drawio.png", "Slide 11/12 (Part 5 Figure 3) · Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS"),
+        ("ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio.png", "Slide 12/12 (Part 5 Figure 2) · Shared + Private Agents, Dynamic GCS Skills & Zero-PII OTel"),
     ]
 
     gallery_lines = [
-        "## Complete 12-Slide Approved Simplified-Header Visual Atlas (Workstreams 1–5)",
+        "## Complete 12-Slide Approved Simplified-Header Visual Atlas (Parts 1–5)",
         "",
         "Every architecture topology and L3 swimlane below is rendered from the canonical simplified-header `diagrams/*.svg` / `diagrams/*.drawio` sources with clear `CONTROL`, `COMPUTE`, and `DATA` plane demarcation.",
         "",
@@ -1250,6 +1250,12 @@ def refresh_cloud_viewer_manifest() -> None:
                     sentry["syncedAt"] = now_iso
                 sentry["sha256"] = new_sha
                 sentry["sizeBytes"] = len(b)
+                if skey != "ATLAS":
+                    import zipfile as _zf_mod
+                    with _zf_mod.ZipFile(p) as _zf_c:
+                        sentry["slideCount"] = sum(
+                            1 for n in _zf_c.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)
+                        )
                 if fid:
                     fid = sentry["googleSlidesId"]
                     s_url = get_shareable_drive_url(fid)

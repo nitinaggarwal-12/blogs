@@ -100,6 +100,7 @@ const DOCS_TO_TEST = [
   { doc: "docs/internal-guides/part3-siloed-internal-guide.md", ws: "WS3" },
   { doc: "docs/internal-guides/part4-hybrid-internal-guide.md", ws: "WS4" },
   { doc: "docs/internal-guides/part5-triad-internal-guide.md", ws: "WS5" },
+  { doc: "docs/internal-guides/terminology-bible.md", ws: "ALL" },
   { doc: "workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md", ws: "WS1" },
   { doc: "workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md", ws: "WS2" },
   { doc: "workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md", ws: "WS2" },
@@ -223,7 +224,7 @@ async function run() {
 
     const maxAllowedHeight = (item.doc.includes("END-TO-END-WORKSTREAM") || item.doc.includes("MANUAL-TESTING-PLAYBOOK") || item.doc.includes("saas-10-visual-verification")) ? 185000 : (item.doc.startsWith("blogs/") ? 36000 : 25500);
 
-    const minDiagrams = (item.doc.includes("/3.2-") || item.doc.includes("/4.2-")) ? 0 : 1;
+    const minDiagrams = (item.doc.includes("/3.2-") || item.doc.includes("/4.2-") || item.doc.includes("terminology-bible.md")) ? 0 : 1;
 
     assert(
       !audit.error &&
@@ -237,7 +238,7 @@ async function run() {
       `total=${audit.totalImgs}, intra=${audit.intraCount}, sideA=${audit.sideACount}, sideB=${audit.sideBCount}, ec2Leak=${audit.hasEc2Leak}, height=${audit.readerHeightPx}px, broken=${(audit.brokenImgs || []).length}`
     );
 
-    const requiresFormatJson = !item.doc.startsWith("blogs/ws");
+    const requiresFormatJson = !item.doc.startsWith("blogs/ws") && !item.doc.includes("terminology-bible.md");
     const requiresBaToolbar = item.doc.startsWith("blogs/ws");
 
     assert(

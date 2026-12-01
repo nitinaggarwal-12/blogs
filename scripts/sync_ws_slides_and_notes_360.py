@@ -684,26 +684,32 @@ def main() -> None:
     manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     slide_title_overrides = {
-        "WS1": "Part 1 · Reference Architecture, Taxonomy & 5-Hop Baseline (10-Slide Lean Visual Deck)",
-        "WS2": "Part 2 · Pattern A: The Pooled Architecture (8-Slide Lean Visual Deck)",
-        "WS3": "Part 3 · Pattern B: The Dedicated Silo Architecture (7-Slide Lean Visual Deck)",
-        "WS4": "Part 4 · Pattern C: The Hybrid Bridge Architecture (9-Slide Lean Visual Deck)",
-        "WS5": "Part 5 · Topology Decision Guide & Multi-Agent Catalog (9-Slide Lean Visual Deck)",
+        "WS1": "Part 1 · Reference Architecture, Taxonomy & Disaggregated Brain (12-Slide Lean Visual Deck)",
+        "WS2": "Part 2 · Pattern A: The Pooled Architecture (10-Slide Lean Visual Deck)",
+        "WS3": "Part 3 · Pattern B: The Dedicated Silo Architecture (9-Slide Lean Visual Deck)",
+        "WS4": "Part 4 · Pattern C: The Hybrid Bridge Architecture (11-Slide Lean Visual Deck)",
+        "WS5": "Part 5 · Topology Decision Guide & Multi-Agent Catalog (11-Slide Lean Visual Deck)",
         "ALL": "Parts 1–5 Master Deck (25 Slides • 12 Approved Architecture Diagrams)",
         "BARE_MIN_12": "[12-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1–5)",
-        "WS1_EXEC": "Part 1 Executive Architecture (11-Slide Narrative Deck)",
-        "WS2_EXEC": "Part 2 Executive Architecture (10-Slide Narrative Deck)",
-        "WS3_EXEC": "Part 3 Executive Architecture (10-Slide Narrative Deck)",
-        "WS4_EXEC": "Part 4 Executive Architecture (10-Slide Narrative Deck)",
-        "WS5_EXEC": "Part 5 Executive Architecture (10-Slide Narrative Deck)",
+        "WS1_EXEC": "Part 1 Executive Architecture (13-Slide Narrative Deck)",
+        "WS2_EXEC": "Part 2 Executive Architecture (12-Slide Narrative Deck)",
+        "WS3_EXEC": "Part 3 Executive Architecture (12-Slide Narrative Deck)",
+        "WS4_EXEC": "Part 4 Executive Architecture (12-Slide Narrative Deck)",
+        "WS5_EXEC": "Part 5 Executive Architecture (12-Slide Narrative Deck)",
     }
     for skey, sentry in manifest.get("slides", {}).items():
         if skey in slide_title_overrides:
             sentry["title"] = slide_title_overrides[skey]
         pptx_rel = sentry.get("pptxPath")
         if pptx_rel and (ROOT_DIR / pptx_rel).is_file():
-            raw_b = (ROOT_DIR / pptx_rel).read_bytes()
+            pptx_f = ROOT_DIR / pptx_rel
+            raw_b = pptx_f.read_bytes()
             new_sha = hashlib.sha256(raw_b).hexdigest()
+            if skey != "ATLAS":
+                with zipfile.ZipFile(pptx_f) as _zf_cnt:
+                    sentry["slideCount"] = sum(
+                        1 for n in _zf_cnt.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)
+                    )
             if sentry.get("sha256") != new_sha:
                 sentry["sha256"] = new_sha
                 sentry["sizeBytes"] = len(raw_b)

@@ -149,6 +149,9 @@ class TestV020TemplateCompliance(unittest.TestCase):
         for req in ("Agent Sandboxes in Gemini", "Memory Bank", "Model Armor", "Cymbal CloudOps", "Priya", "Disaggregated Brain", "October 2026 Gemini Brand Unification"):
             self.assertIn(req, tb_txt)
 
+        data_js_txt = (ROOT_DIR / "js/data.js").read_text(encoding="utf-8")
+        for rel in (*self.INTERNAL_GUIDES, "docs/internal-guides/terminology-bible.md"):
+            self.assertIn(rel, data_js_txt, f"Portal js/data.js missing wired v0.2.0 doc path {rel}")
         for rel in self.INTERNAL_GUIDES:
             gp = ROOT_DIR / rel
             self.assertTrue(gp.is_file(), f"Missing {rel}")
@@ -165,7 +168,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertIn("tab=t.0", str(dentry.get("googleDocsDocxUrl") or ""), f"{key} docx URL missing tab=t.0")
             self.assertIn("tab=t.0", str(dentry.get("googleDocsPdfUrl") or ""), f"{key} pdf URL missing tab=t.0")
 
-        self.assertIn("11-Slide", str((manifest.get("slides") or {}).get("WS1_EXEC", {}).get("title") or ""))
+        self.assertIn("13-Slide", str((manifest.get("slides") or {}).get("WS1_EXEC", {}).get("title") or ""))
         self.assertNotIn("GEAP", str((manifest.get("verifiedProofs") or {}).get("folderName") or ""))
 
         for rel in self.SERIES_DOCX:
@@ -219,10 +222,12 @@ class TestV020TemplateCompliance(unittest.TestCase):
                     [n for n in zf.namelist() if re.match(r"ppt/notesSlides/notesSlide\d+\.xml$", n)],
                     key=lambda s: int(re.search(r"(\d+)", s).group(1)),
                 )
+                deck_all_text_parts = []
                 for sname in slide_names:
                     root = ET.fromstring(zf.read(sname))
                     for t_el in root.findall(".//a:t", ns):
                         txt = t_el.text or ""
+                        deck_all_text_parts.append(txt)
                         scrubbed = re.sub(
                             r"/blogs/ws[1-5]/screenshots|ge-ws1-before-unprotected-baseline|cymbal-ws1-before-open-edge",
                             "",
@@ -234,6 +239,32 @@ class TestV020TemplateCompliance(unittest.TestCase):
                             [],
                             f"{pp.name} {sname} contains banned v0.2.0 token(s) {hits} in run {txt!r}",
                         )
+                        self.assertNotRegex(
+                            txt,
+                            re.compile(r"\bBLOG\s+[1-5]\s*(?:OF\s*5|:)", re.I),
+                            f"{pp.name} {sname} still contains legacy 'BLOG N' eyebrow/footer: {txt!r}",
+                        )
+                deck_joined = " ".join(deck_all_text_parts)
+                deck_joined_low = deck_joined.lower()
+                for req_v020_tok in (
+                    "Disaggregated Brain",
+                    "Cymbal CloudOps",
+                    "Priya",
+                    "Policy Gateways",
+                    "The Brain",
+                    "The Hands",
+                    "The Vault",
+                    "Memory Bank",
+                    "AlloyDB",
+                    "Cloud SQL",
+                    "Spanner",
+                    "BigQuery",
+                ):
+                    self.assertIn(
+                        req_v020_tok.lower(),
+                        deck_joined_low,
+                        f"{pp.name} missing required v0.2.0 slide section landmark {req_v020_tok!r}",
+                    )
                 for nname in note_names:
                     root_n = ET.fromstring(zf.read(nname))
                     paras = [t_el.text or "" for t_el in root_n.findall(".//a:t", ns) if (t_el.text or "").strip()]
@@ -487,6 +518,64 @@ class TestV020TemplateCompliance(unittest.TestCase):
         idx_head = "\n".join((ROOT_DIR / "index.html").read_text(encoding="utf-8").splitlines()[:165])
         for bad_idx in ("Gemini Enterprise Agent Platform", "Vertex AI Gemini", "1.0x COGS", "Vertex AI 32k", "Dedicated Vertex AI", "Tiered Vertex AI"):
             self.assertNotIn(bad_idx, idx_head, f"index.html header/summary leaks {bad_idx!r}")
+
+    def test_07_overview_patterns_video_resourcekeys_and_e2e_guide_v020_parity(self) -> None:
+        """Fail-closed ratchet locking Overview & Patterns slide-count buttons, Google Slides resourcekeys in Video 1 manifests/registry, and Appendix B v0.2.0 deck coverage in END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md."""
+        ov_txt = (ROOT_DIR / "templates/tab_overview.html").read_text(encoding="utf-8")
+        for req_ov in (
+            "Part 1 Executive Narrative Deck (13 Slides)",
+            "Part 2 Executive Narrative Deck (12 Slides)",
+            "Part 3 Executive Narrative Deck (12 Slides)",
+            "Part 4 Executive Narrative Deck (12 Slides)",
+            "Part 5 Executive Narrative Deck (12 Slides)",
+            "Part 1 Companion Slides (12 Slides)",
+            "Part 2 Companion Slides (10 Slides)",
+            "Part 3 Companion Slides (9 Slides)",
+            "Part 4 Companion Slides (11 Slides)",
+            "Part 5 Companion Slides (11 Slides)",
+        ):
+            self.assertIn(req_ov, ov_txt, f"tab_overview.html missing updated button label {req_ov!r}")
+        for banned_ov in (
+            "Executive Narrative Deck (11 Slides)",
+            "Executive Narrative Deck (10 Slides)",
+            "BLOG 1 (WS1)",
+            "BLOG 2 (WS2",
+            "BLOG 3 (WS3",
+            "BLOG 4 (WS4",
+            "BLOG 5 (WS5",
+            "Vertex AI Agent Engine",
+            "Vertex AI Provisioned Throughput",
+            "Vertex AI prompt-cache",
+            "Input-Token COGS",
+            "90% COGS",
+        ):
+            self.assertNotIn(banned_ov, ov_txt, f"tab_overview.html still contains stale string {banned_ov!r}")
+
+        pat_txt = (ROOT_DIR / "templates/tab_patterns.html").read_text(encoding="utf-8")
+        self.assertIn("Download Editable .pptx (WS1 &bull; 12 Slides)", pat_txt)
+        self.assertIn("WS1 • Part 1 of 5 • 12 Lean Slides", pat_txt)
+        self.assertNotIn("WS1 &bull; 10 Slides", pat_txt)
+        self.assertNotIn("10 Lean Slides", pat_txt)
+
+        reg = json.loads((ROOT_DIR / "data/blog_video_registry.json").read_text(encoding="utf-8"))
+        self.assertIn("resourcekey=0-77zXQOQhM63BNHXHkhxpjA", reg["blogs"]["ws1"]["slidePresentation"]["googleSlidesUrl"])
+        self.assertIn("resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ", reg["blogs"]["ws4"]["slidePresentation"]["googleSlidesUrl"])
+        ws1_sm = json.loads((ROOT_DIR / "recordings/ws1/slide_deck_delivery_manifest.json").read_text(encoding="utf-8"))
+        ws4_sm = json.loads((ROOT_DIR / "recordings/ws4/slide_deck_delivery_manifest.json").read_text(encoding="utf-8"))
+        self.assertIn("resourcekey=0-77zXQOQhM63BNHXHkhxpjA", ws1_sm["googleSlidesUrl"])
+        self.assertIn("resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ", ws4_sm["googleSlidesUrl"])
+
+        e2e_md = (ROOT_DIR / "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md").read_text(encoding="utf-8")
+        for req_e2e in (
+            "ws1-12slide-visual-deck.pptx",
+            "ws1-executive-architecture-11slide-deck.pptx",
+            "[12, 10, 9, 11, 11]",
+            "[13, 12, 12, 12, 12]",
+            "terminology-bible.md",
+        ):
+            self.assertIn(req_e2e, e2e_md, f"END-TO-END guide missing {req_e2e!r}")
+        for banned_e2e in ("Vertex AI PT", "Vertex AI Model Garden", "Vertex AI dual-model", "Workstreams 1–5"):
+            self.assertNotIn(banned_e2e, e2e_md, f"END-TO-END guide still contains {banned_e2e!r}")
 
 
 if __name__ == "__main__":

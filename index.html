@@ -1630,7 +1630,7 @@
         dl.href = `${ws.pptxPath}?v=${PPTX_CACHE_VER}`;
         dl.innerHTML = `&#11015; Download .pptx (${ws.key} &bull; ${ws.slides.length} Slides)`;
       }
-      const execCnt = ws.execSlideCount || (ws.key === 'WS1' ? 11 : 10);
+      const execCnt = ws.execSlideCount || (ws.key === 'WS1' ? 13 : 12);
       const execSectionLabel = document.getElementById('hub-exec-deck-section-label');
       if (execSectionLabel) {
         execSectionLabel.textContent = ws.execSlidesUrl ? `${execCnt}-Slide Executive Narrative Deck` : 'Master Program Deck';
@@ -1706,7 +1706,7 @@
     let cloudViewerManifest = {
       slides: {
         WS1: {
-          slideCount: 10,
+          slideCount: 12,
           googleSlidesId: '1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/preview?resourcekey=0-77zXQOQhM63BNHXHkhxpjA',
@@ -1714,7 +1714,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/export/pdf?resourcekey=0-77zXQOQhM63BNHXHkhxpjA'
         },
         WS2: {
-          slideCount: 8,
+          slideCount: 10,
           googleSlidesId: '1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/preview',
@@ -1722,7 +1722,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/export/pdf'
         },
         WS3: {
-          slideCount: 7,
+          slideCount: 9,
           googleSlidesId: '1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/preview',
@@ -1730,7 +1730,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/export/pdf'
         },
         WS4: {
-          slideCount: 9,
+          slideCount: 11,
           googleSlidesId: '1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/preview?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
@@ -1738,7 +1738,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/export/pdf?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ'
         },
         WS5: {
-          slideCount: 9,
+          slideCount: 11,
           googleSlidesId: '1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/preview',
@@ -1754,7 +1754,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/export/pdf?resourcekey=0-bnGKTSSW6T6EoXChSqzgKw'
         },
         WS1_EXEC: {
-          slideCount: 11,
+          slideCount: 13,
           googleSlidesId: '1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/preview',
@@ -1762,7 +1762,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/export/pdf'
         },
         WS2_EXEC: {
-          slideCount: 10,
+          slideCount: 12,
           googleSlidesId: '1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/preview',
@@ -1770,7 +1770,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/export/pdf'
         },
         WS3_EXEC: {
-          slideCount: 10,
+          slideCount: 12,
           googleSlidesId: '1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/preview',
@@ -1778,7 +1778,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/export/pdf'
         },
         WS4_EXEC: {
-          slideCount: 10,
+          slideCount: 12,
           googleSlidesId: '1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/preview',
@@ -1786,7 +1786,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/export/pdf'
         },
         WS5_EXEC: {
-          slideCount: 10,
+          slideCount: 12,
           googleSlidesId: '19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/preview',
@@ -1883,7 +1883,14 @@
       const dEntry = (cloudViewerManifest.docs || {})[key];
 
       const isPrimaryWorkstreamDoc = Boolean(
-        dEntry && (!customDocPath || dEntry.mdPath === customDocPath || customDocPath.includes(key.toLowerCase() + '-') || (key === 'ALL' && customDocPath.includes('END-TO-END')))
+        dEntry && (
+          !customDocPath
+          || dEntry.mdPath === customDocPath
+          || customDocPath.includes(key.toLowerCase() + '-')
+          || customDocPath.includes('internal-guides/part')
+          || customDocPath.includes('terminology-bible')
+          || (key === 'ALL' && customDocPath.includes('END-TO-END'))
+        )
       );
       if (!forceSync && (!customDocPath || (targetMode === 'docs' && isPrimaryWorkstreamDoc))) {
         if (targetMode === 'slides' && sEntry && (sEntry.webViewLink || sEntry.googleSlidesEditUrl)) {
@@ -1948,12 +1955,12 @@
 
     function inferWorkstreamFromDocPath(docPath) {
       const p = String(docPath || '');
-      if (p.includes('ws1') || p.includes('workstream-1')) return 'WS1';
-      if (p.includes('ws2') || p.includes('workstream-2')) return 'WS2';
-      if (p.includes('ws3') || p.includes('workstream-3')) return 'WS3';
-      if (p.includes('ws4') || p.includes('workstream-4')) return 'WS4';
-      if (p.includes('ws5') || p.includes('workstream-5')) return 'WS5';
-      if (p.includes('END-TO-END')) return 'ALL';
+      if (p.includes('ws1') || p.includes('workstream-1') || p.includes('part1-')) return 'WS1';
+      if (p.includes('ws2') || p.includes('workstream-2') || p.includes('part2-')) return 'WS2';
+      if (p.includes('ws3') || p.includes('workstream-3') || p.includes('part3-')) return 'WS3';
+      if (p.includes('ws4') || p.includes('workstream-4') || p.includes('part4-')) return 'WS4';
+      if (p.includes('ws5') || p.includes('workstream-5') || p.includes('part5-')) return 'WS5';
+      if (p.includes('END-TO-END') || p.includes('terminology-bible')) return 'ALL';
       return activeHubWsKey || 'WS1';
     }
 

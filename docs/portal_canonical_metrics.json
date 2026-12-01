@@ -14,7 +14,7 @@
         "Cloud KMS",
         "BigQuery",
         "Cloud Storage",
-        "Vertex AI Studio"
+        "Google AI Studio & Agent Engine"
       ]
     },
     "enterpriseSovereignSpoke": {
@@ -33,37 +33,37 @@
       "description": "Comprehensive visual decks synced 1:1 with Google Slides Cloud Viewer",
       "decks": {
         "WS1": {
-          "title": "Part 1 \u2014 Multi-Tenant Reference Architecture & 5-Hop Chain",
+          "title": "Part 1 \u2014 Multi-Tenant Reference Architecture & Disaggregated Brain",
           "file": "slides/ws1-12slide-visual-deck.pptx",
-          "slides": 10
+          "slides": 12
         },
         "WS2": {
           "title": "Part 2 \u2014 Pattern A: Shared Multi-Tenant Pool",
           "file": "slides/ws2-12slide-visual-deck.pptx",
-          "slides": 8
+          "slides": 10
         },
         "WS3": {
           "title": "Part 3 \u2014 Pattern B: Dedicated Sovereign Silo Vaults",
           "file": "slides/ws3-12slide-visual-deck.pptx",
-          "slides": 7
+          "slides": 9
         },
         "WS4": {
           "title": "Part 4 \u2014 Pattern C: Hybrid PSC Router & Zero-Downtime Upgrade",
           "file": "slides/ws4-12slide-visual-deck.pptx",
-          "slides": 9
+          "slides": 11
         },
         "WS5": {
-          "title": "Part 5 \u2014 Executive Decision Guide & Agentic Triad",
+          "title": "Part 5 \u2014 Topology Decision Guide & Multi-Agent Catalog",
           "file": "slides/ws5-12slide-visual-deck.pptx",
-          "slides": 9
+          "slides": 11
         },
         "ALL": {
-          "title": "Master Synthesis \u2014 End-to-End Multi-Tenancy & 5-Hop Guide",
+          "title": "Master Synthesis \u2014 End-to-End Multi-Tenancy & Disaggregated Brain Guide",
           "file": "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx",
           "slides": 25
         }
       },
-      "totalSlides": 68
+      "totalSlides": 78
     },
     "tier2_compactThreeActBriefingDecks": {
       "description": "Compact 3-act executive briefing decks (12-15 slides each) for rapid architecture review",
@@ -122,27 +122,27 @@
       "WS1_EXEC": {
         "title": "Part 1 \u2014 Executive Architecture Briefing",
         "file": "slides/ws1-executive-architecture-11slide-deck.pptx",
-        "slides": 11
+        "slides": 13
       },
       "WS2_EXEC": {
         "title": "Part 2 \u2014 Pattern A Executive Architecture Briefing",
         "file": "slides/ws2-executive-architecture-10slide-deck.pptx",
-        "slides": 10
+        "slides": 12
       },
       "WS3_EXEC": {
         "title": "Part 3 \u2014 Pattern B Executive Architecture Briefing",
         "file": "slides/ws3-executive-architecture-10slide-deck.pptx",
-        "slides": 10
+        "slides": 12
       },
       "WS4_EXEC": {
         "title": "Part 4 \u2014 Pattern C Executive Architecture Briefing",
         "file": "slides/ws4-executive-architecture-10slide-deck.pptx",
-        "slides": 10
+        "slides": 12
       },
       "WS5_EXEC": {
         "title": "Part 5 \u2014 Decision Capstone Executive Briefing",
         "file": "slides/ws5-executive-architecture-10slide-deck.pptx",
-        "slides": 10
+        "slides": 12
       },
       "WS1_SOLUTION": {
         "title": "Part 1 \u2014 Executive Solution Architecture Deck",
@@ -168,8 +168,8 @@
     "totals": {
       "distinctDeckTiers": 4,
       "canonicalDecksCount": 28,
-      "canonicalDecksTotalSlides": 288,
-      "fullVisualDecksTotalSlides": 67,
+      "canonicalDecksTotalSlides": 308,
+      "fullVisualDecksTotalSlides": 78,
       "totalPptxFilesOnDisk": 28,
       "orphanPptxFilesOnDisk": 0,
       "deckPricingSlidesCount": 0

@@ -221,8 +221,8 @@ cd ge-blogs/examples/blog-03-pattern-b-siloed
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 3 (7-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit) · [Download `.pptx`](../slides/ws3-12slide-visual-deck.pptx)
-  - [Open Part 3 (10-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit) · [Download `.pptx`](../slides/ws3-executive-architecture-10slide-deck.pptx)
+  - [Open Part 3 (9-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit) · [Download `.pptx`](../slides/ws3-12slide-visual-deck.pptx)
+  - [Open Part 3 (12-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit) · [Download `.pptx`](../slides/ws3-executive-architecture-10slide-deck.pptx)
   - [Figure 1 Pattern B Silo (`.drawio`)](../diagrams/ws3-pattern-b-silo.drawio) · [Figure 2 CMEK Revocation Swimlane (`.drawio`)](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.drawio)
 - **Implementation Guide, Security Suite & Multi-Tab Google Doc:**
   - [Part 3 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part3-siloed-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

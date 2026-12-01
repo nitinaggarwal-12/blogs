@@ -110,16 +110,16 @@ class TestCanvasAndDeckParity(unittest.TestCase):
         slides_map = manifest.get("slides", {})
 
         lean_decks = [
-            ("WS1", "slides/ws1-12slide-visual-deck.pptx", "slides/previews/ws1-12slide-visual-deck", 10),
-            ("WS2", "slides/ws2-12slide-visual-deck.pptx", "slides/previews/ws2-12slide-visual-deck", 8),
-            ("WS3", "slides/ws3-12slide-visual-deck.pptx", "slides/previews/ws3-12slide-visual-deck", 7),
-            ("WS4", "slides/ws4-12slide-visual-deck.pptx", "slides/previews/ws4-12slide-visual-deck", 9),
-            ("WS5", "slides/ws5-12slide-visual-deck.pptx", "slides/previews/ws5-12slide-visual-deck", 9),
-            ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", "slides/previews/ws1-executive-architecture-11slide-deck", 11),
-            ("WS2_EXEC", "slides/ws2-executive-architecture-10slide-deck.pptx", "slides/previews/ws2-executive-architecture-10slide-deck", 10),
-            ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", "slides/previews/ws3-executive-architecture-10slide-deck", 10),
-            ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", "slides/previews/ws4-executive-architecture-10slide-deck", 10),
-            ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", "slides/previews/ws5-executive-architecture-10slide-deck", 10),
+            ("WS1", "slides/ws1-12slide-visual-deck.pptx", "slides/previews/ws1-12slide-visual-deck", 12),
+            ("WS2", "slides/ws2-12slide-visual-deck.pptx", "slides/previews/ws2-12slide-visual-deck", 10),
+            ("WS3", "slides/ws3-12slide-visual-deck.pptx", "slides/previews/ws3-12slide-visual-deck", 9),
+            ("WS4", "slides/ws4-12slide-visual-deck.pptx", "slides/previews/ws4-12slide-visual-deck", 11),
+            ("WS5", "slides/ws5-12slide-visual-deck.pptx", "slides/previews/ws5-12slide-visual-deck", 11),
+            ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", "slides/previews/ws1-executive-architecture-11slide-deck", 13),
+            ("WS2_EXEC", "slides/ws2-executive-architecture-10slide-deck.pptx", "slides/previews/ws2-executive-architecture-10slide-deck", 12),
+            ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", "slides/previews/ws3-executive-architecture-10slide-deck", 12),
+            ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", "slides/previews/ws4-executive-architecture-10slide-deck", 12),
+            ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", "slides/previews/ws5-executive-architecture-10slide-deck", 12),
         ]
         ns = {
             "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -714,12 +714,12 @@ try {
                         "CmekLockedError()",
                         '"error": "CMEK_LOCKED"',
                     ):
-                        self.assertIn(tok, slide_texts[4], f"WS3 slide5.xml missing {tok!r}")
+                        self.assertIn(tok, slide_texts[5], f"WS3 slide6.xml missing {tok!r}")
                     self.assertIn("HIPAA and 21 CFR Part 11", notes_texts[1])
                     self.assertIn(
                         "'Cloud KMS Error: ... is not enabled, current state is: DISABLED'",
-                        notes_texts[5],
-                        "WS3 slide 6 speaker note mutated verbatim quoted Cloud KMS error string",
+                        notes_texts[7],
+                        "WS3 slide 8 speaker note mutated verbatim quoted Cloud KMS error string",
                     )
 
         # Verify zero duplicate .pptx links under What's next across ALL blogs/*.md
