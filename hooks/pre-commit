@@ -5,9 +5,7 @@ set -euo pipefail
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "${REPO_ROOT}"
 
-echo "🔒 [pre-commit] Running Universal Cross-Surface Gates (U-01 .. U-07) + v0.2.0 Compliance..."
-PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest \
-  tests.test_universal_cross_surface_gates \
-  tests.test_v020_template_compliance \
-  tests.test_runnable_blog_examples
-echo "✅ [pre-commit] All universal cross-surface gates passed."
+echo "🔒 [pre-commit] Running 13-Point Forensic Audit (F-01..F-13) + Full Unit Test & Cross-Surface Suite (U-01..U-11)..."
+PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/run_deep_forensic_audit.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p "test_*.py"
+echo "✅ [pre-commit] All forensic, domain-physics, derived-DAG, security-header & compliance gates passed."

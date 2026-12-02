@@ -94,7 +94,7 @@
 <text x="1239.6" y="442.0" text-anchor="middle" fill="#174EA6" font-size="10.7" font-weight="bold">MEM • Silo</text>
 <rect x="1336.8" y="415.2" width="151.2" height="48.0" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="1.0"/>
 <text x="1412.4" y="442.0" text-anchor="middle" fill="#0D652D" font-size="10.7" font-weight="bold">ADK • Agent</text>
-<text x="1326.0" y="512.0" text-anchor="middle" fill="#3C4043" font-size="12.2" font-weight="bold">Dedicated Agent Engine &amp; Sovereign GCS Skills Bucket</text>
+<text x="1326.0" y="512.0" text-anchor="middle" fill="#3C4043" font-size="12.2" font-weight="bold">Dedicated ADK Runtime &amp; Sovereign GCS Skills Bucket</text>
 <line x1="1242.0" y1="556.8" x2="1242.0" y2="595.2" stroke="#FFFFFF" stroke-width="1.3" marker-start="url(#arrowEnd)" marker-end="url(#arrowEnd)"/>
 <line x1="1326.0" y1="556.8" x2="1326.0" y2="595.2" stroke="#FFFFFF" stroke-width="1.3" marker-start="url(#arrowEnd)" marker-end="url(#arrowEnd)"/>
 <line x1="1410.0" y1="556.8" x2="1410.0" y2="595.2" stroke="#FFFFFF" stroke-width="1.3" marker-start="url(#arrowEnd)" marker-end="url(#arrowEnd)"/>

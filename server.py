@@ -1342,6 +1342,19 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         self.send_header("X-Frame-Options", "SAMEORIGIN")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; "
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://apis.google.com; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' data: https://fonts.gstatic.com; "
+            "img-src 'self' data: blob: https://docs.google.com https://lh3.googleusercontent.com https://*.googleusercontent.com; "
+            "media-src 'self' blob: data:; "
+            "frame-src 'self' https://embed.diagrams.net https://viewer.diagrams.net https://docs.google.com https://drive.google.com; "
+            "connect-src 'self' https://embed.diagrams.net https://docs.google.com https://*.googleapis.com; "
+            "frame-ancestors 'self'; base-uri 'self'; object-src 'self'",
+        )
 
     def _send_json(self, status_code: int, payload: Dict[str, Any]) -> None:
         raw = json.dumps(payload, indent=2).encode("utf-8")

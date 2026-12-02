@@ -2760,9 +2760,9 @@
           "colorHex": "#fad2cf",
           "borderHex": "#c5221f",
           "name": "4. Pattern B Silo / Pattern C PSC & Hops 4–5",
-          "role": "Inline Model Armor NLC/SDP, AlloyDB FORCE RLS, and <60s KMS CMEK HTTP 423 locks protect regulated tenants.",
+          "role": "Inline Model Armor NLC/SDP, AlloyDB FORCE RLS, and <=30s KMS CMEK (<60s SLA) HTTP 423 locks protect regulated tenants.",
           "nodes": [
-            "Inline Model Armor NLC/SDP, AlloyDB FORCE RLS, and <60s KMS CMEK HTTP 423 locks protect regulated tenants."
+            "Inline Model Armor NLC/SDP, AlloyDB FORCE RLS, and <=30s KMS CMEK (<60s SLA) HTTP 423 locks protect regulated tenants."
           ]
         }
       ],

@@ -287,10 +287,15 @@ def main() -> None:
             for _fn_d in _files_d:
                 if _fn_d.endswith(".pyc"):
                     (Path(_root_d) / _fn_d).unlink(missing_ok=True)
-        print("==> [0/4] Running 13/13 Forensic Audit & 10/10 Unit Tests...")
+        print("==> [0/4] Running 13/13 Forensic Audit, Full Unit Tests & Headless Puppeteer UI/Network Gate...")
         subprocess.run(["python3", "-B", "scripts/run_deep_forensic_audit.py"], cwd=BLOGS_ROOT, check=True)
         subprocess.run(
             ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
+            cwd=BLOGS_ROOT,
+            check=True,
+        )
+        subprocess.run(
+            ["node", "scripts/test_combinatorial_ui_and_network_gates.mjs"],
             cwd=BLOGS_ROOT,
             check=True,
         )
@@ -466,6 +471,17 @@ def main() -> None:
     except Exception:
         bc_status = 0
 
+    # Dynamically compute artifact counts from live repo manifests & verified captures (zero hardcoded drift)
+    verified_pngs = sorted((BLOGS_ROOT / "screenshots" / "verified-cloud-console").glob("*.png"))
+    saas_pngs = [p for p in verified_pngs if p.name.startswith(("saas_", "thoughtspot_", "jira_"))]
+    gcp_pngs = [p for p in verified_pngs if p not in saas_pngs]
+    atlas_items_count = len(
+        json.loads((BLOGS_ROOT / "data" / "slide_diagrams_atlas.json").read_text(encoding="utf-8")).get("items", [])
+    )
+    certified_diag_count = len(
+        json.loads((BLOGS_ROOT / "diagrams" / "diagrams_manifest.json").read_text(encoding="utf-8"))
+    )
+
     receipt = {
         "serviceName": service_name,
         "beyondCorpUrl": "https://ge-blogs-248990048888.cr.gclb.goog",
@@ -482,12 +498,12 @@ def main() -> None:
         "entrypointCmd": ["python3", "-B", "server.py"],
         "startupProbeLog": startup_probe_log,
         "verifiedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "approvedSimplifiedHeaderDiagramsCount": 12,
-        "certifiedDiagramsCount": 12,
+        "atlasDiagramsCount": atlas_items_count,
+        "certifiedDiagramsCount": certified_diag_count,
         "workstreamsCount": 5,
-        "verifiedLiveGcpConsoleRetinaCount": 13,
-        "verifiedLiveCommercialSaasRetinaCount": 4,
-        "verifiedTotalRetinaCount": 17,
+        "verifiedLiveGcpConsoleRetinaCount": len(gcp_pngs),
+        "verifiedLiveCommercialSaasRetinaCount": len(saas_pngs),
+        "verifiedTotalRetinaCount": len(verified_pngs),
         "gcpConsoleCapturesPendingSsoCount": 0,
     }
     # Check read-only IAM permission for in-VPC OIDC job (never fabricate live HTTP probes)
@@ -535,7 +551,7 @@ def main() -> None:
         "startupProbeLog": startup_probe_log,
         "beyondCorpEdgeUrl": receipt["beyondCorpUrl"],
         "beyondCorpEdgeStatus": bc_status,
-        "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite executed before OCI layer packaging",
+        "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-11) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
         "inVpcOidcJobStatus": in_vpc_status,
         "inVpcOidcJobNote": in_vpc_note,
     }
