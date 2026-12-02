@@ -352,6 +352,11 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 r"<diagram\b[^>]*><mxGraphModel\b",
                 f"[Gate U-04] Whitespace between <diagram> and <mxGraphModel> crashes Draw.io GraphViewer in {df.relative_to(ROOT_DIR)}",
             )
+            self.assertNotRegex(
+                dt,
+                r"Slide\s+\d+\s+of\s+54|Compendium\s+S\d+/54|54\s+Compendium",
+                f"[Gate U-04] Stale '54-slide Compendium' watermark found in {df.relative_to(ROOT_DIR)}",
+            )
 
         svg_files = sorted(
             list((ROOT_DIR / "diagrams").glob("*.svg"))
@@ -363,8 +368,8 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             rel = sf.relative_to(ROOT_DIR)
             self.assertNotRegex(
                 st,
-                r"Slide\s+\d+\s+of\s+54",
-                f"[Gate U-04] Stale 'Slide NN of 54' watermark found in {rel}",
+                r"Slide\s+\d+\s+of\s+54|Compendium\s+S\d+/54|54\s+Compendium",
+                f"[Gate U-04] Stale '54-slide Compendium' watermark found in {rel}",
             )
             vw_m = re.search(r'viewBox="0 0 ([0-9.]+) ([0-9.]+)"', st)
             if not vw_m:
@@ -519,11 +524,30 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 f"[Gate U-07] Legacy 'Vertex (AI) ADK Runtime' term in {rel}",
             )
 
-        # Every blog reader page & Slides/Specs menu must expose direct 1-click Google Slides links
+        # Every blog reader page & Slides/Specs menu must expose direct 1-click Google Slides & Google Doc links,
+        # keep the blog title/Figure 1 above `#blog-meet-recording-slot`, prune `#hub-gslides-menu` <= 15 items,
+        # default Diagrams Atlas to pure `ARCH_DIAGRAM` + `svg`, and ban retired `Agent Engine` on Overview.
         idx_txt = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
         tab_pat_txt = (ROOT_DIR / "templates/tab_patterns.html").read_text(encoding="utf-8")
+        tab_ov_txt = (ROOT_DIR / "templates/tab_overview.html").read_text(encoding="utf-8")
+        atlas_js_txt = (ROOT_DIR / "js/diagrams_atlas.js").read_text(encoding="utf-8")
         self.assertIn('data-testid="blog-top-slides-link"', idx_txt)
+        self.assertIn('data-testid="blog-top-gdoc-link"', idx_txt)
+        self.assertIn(
+            "wrappedSections[0] + summaryCardHtml + meetRecordingSlotHtml",
+            idx_txt,
+            "[Gate U-07] Blog reader must render wrappedSections[0] (Title + Figure 1) BEFORE meetRecordingSlotHtml",
+        )
         self.assertIn('id="hub-visual-deck-link"', tab_pat_txt)
+        menu_items = re.findall(r'class="pc-dropdown-item"', tab_pat_txt)
+        self.assertLessEqual(
+            len(menu_items),
+            15,
+            f"[Gate U-07] #hub-gslides-menu has {len(menu_items)} items (must stay <= 15 per Rule 25)",
+        )
+        self.assertNotIn("Agent Engine", tab_ov_txt)
+        self.assertIn("let atlasScopeFilter = 'ARCH_DIAGRAM';", atlas_js_txt)
+        self.assertIn("let atlasGlobalViewMode = 'svg';", atlas_js_txt)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
-import os from 'node:os';
 #!/usr/bin/env node
+import os from 'node:os';
 /**
  * Pillar 7 (`EVAL-P7-VISUAL-UX`) — Background Headless Chrome Cross-Viewport Visual,
  * Geometry, Accessibility (WCAG 2.1 AA), Light-Theme & Edge-Case Evaluator.
