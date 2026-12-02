@@ -4063,8 +4063,17 @@
     /* ---------- Rule 25 & Rule 50A Executive 1-Page Filter & Isolation ---------- */
     window.handleOverviewConsolidatedSelect = function handleOverviewConsolidatedSelect(val) {
       const v = String(val || 'WS1');
-      if (v.startsWith('STAGE_')) {
-        const map = { STAGE_DOSSIERS: 'dossiers', STAGE_MATRIX: 'matrix', STAGE_TREE: 'tree', STAGE_PILLARS: 'pillars' };
+      if (v.startsWith('VIEW:') || v.startsWith('STAGE_')) {
+        const map = {
+          'VIEW:dossiers': 'dossiers',
+          'VIEW:matrix': 'matrix',
+          'VIEW:tree': 'tree',
+          'VIEW:pillars': 'pillars',
+          STAGE_DOSSIERS: 'dossiers',
+          STAGE_MATRIX: 'matrix',
+          STAGE_TREE: 'tree',
+          STAGE_PILLARS: 'pillars',
+        };
         const viewName = map[v] || 'dossiers';
         if (viewName === 'dossiers') {
           window.filterOverviewOnePager('ALL_PAGES', document.getElementById('ov-btn-ALL'));
@@ -4125,7 +4134,7 @@
       });
       const sel = document.getElementById('ov-workstream-select');
       if (sel && !keepWorkstreamActive && viewName !== 'dossiers') {
-        const revMap = { matrix: 'STAGE_MATRIX', tree: 'STAGE_TREE', pillars: 'STAGE_PILLARS' };
+        const revMap = { matrix: 'VIEW:matrix', tree: 'VIEW:tree', pillars: 'VIEW:pillars' };
         if (revMap[viewName]) sel.value = revMap[viewName];
       }
       if (!keepWorkstreamActive && viewName !== 'dossiers') {
@@ -4148,7 +4157,7 @@
       }
       const sel = document.getElementById('ov-workstream-select');
       if (sel) {
-        sel.value = (pageKey === 'ALL_PAGES') ? 'STAGE_DOSSIERS' : pageKey;
+        sel.value = (pageKey === 'ALL_PAGES') ? 'ALL_PAGES' : pageKey;
       }
       ov.querySelectorAll('.ov-page-filter-btn').forEach(b => {
         const isAct = b === btn || (!btn && b.getAttribute('data-ov-filter') === pageKey);
