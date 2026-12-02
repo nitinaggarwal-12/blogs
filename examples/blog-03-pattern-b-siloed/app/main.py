@@ -1,4 +1,4 @@
-"""Blog 3 (WS3) — Live Pattern B Sovereign Silo Service (CMEK Kill-Switch HTTP 423 + Encrypted BQ/GCS)."""
+"""Blog 3 (WS3) — Live Pattern B Dedicated Silo Service (CMEK Kill-Switch HTTP 423 + Encrypted BQ/GCS)."""
 from __future__ import annotations
 
 import logging
@@ -20,9 +20,10 @@ REGION = os.environ.get("GCP_REGION", "us-central1")
 BQ_DATASET = os.environ.get("BQ_DATASET", "")
 BQ_TABLE = os.environ.get("BQ_TABLE", "sovereign_cmek_records")
 GCS_BUCKET = os.environ.get("GCS_BUCKET", "")
+CMEK_KEY_NAME = os.environ.get("CMEK_KEY_NAME", "")
 CMEK_KEY_VERSION = os.environ.get("CMEK_KEY_VERSION", "")
 
-app = FastAPI(title="Cymbal WS3 — Pattern B Sovereign Silo", docs_url=None, redoc_url=None)
+app = FastAPI(title="Cymbal WS3 — Pattern B Dedicated Silo", docs_url=None, redoc_url=None)
 
 
 @app.middleware("http")
@@ -40,18 +41,24 @@ class SiloVaultRequest(BaseModel):
     egress_target_project: str | None = Field(default=None, max_length=60)
 
 
-def _live_cmek_state() -> str:
+def _live_cmek_state() -> tuple[str, str]:
+    """Inspect the active primary CryptoKeyVersion via get_crypto_key so 90-day rotations never pin to /cryptoKeyVersions/1."""
     client = kms.KeyManagementServiceClient()
+    if CMEK_KEY_NAME:
+        crypto_key = client.get_crypto_key(request={"name": CMEK_KEY_NAME})
+        if crypto_key.primary and crypto_key.primary.name:
+            return (
+                kms.CryptoKeyVersion.CryptoKeyVersionState(crypto_key.primary.state).name,
+                crypto_key.primary.name,
+            )
     ver = client.get_crypto_key_version(request={"name": CMEK_KEY_VERSION})
-    return kms.CryptoKeyVersion.CryptoKeyVersionState(ver.state).name
+    return kms.CryptoKeyVersion.CryptoKeyVersionState(ver.state).name, ver.name
 
 
 def _verify_authenticated_request(request: Request) -> None:
-    """Enforce Bearer OIDC locally; on IAM-enforced Cloud Run (K_SERVICE set), GFE validates roles/run.invoker and strips raw OIDC headers."""
-    auth = request.headers.get("authorization") or request.headers.get("x-serverless-authorization") or ""
-    if auth.startswith("Bearer "):
-        return
-    if os.environ.get("K_SERVICE") and request.headers.get("x-cloud-trace-context"):
+    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
+    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
+    if auth.startswith("Bearer ") and len(auth) > 16:
         return
     raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
 
@@ -72,21 +79,21 @@ def read_sovereign_vault(
     if not egress.allowed:
         raise HTTPException(status_code=egress.http_status, detail={"code": egress.code, "message": egress.detail})
 
-    # 1. Fail-closed KMS CMEK state check (HTTP 423 LOCKED when DISABLED/DESTROYED)
-    state_name = _live_cmek_state()
+    # 1. Fail-closed KMS CMEK primary key state check (HTTP 423 LOCKED when DISABLED/DESTROYED)
+    state_name, resolved_ver = _live_cmek_state()
     cmek_verdict = evaluate_cmek_key_state(state_name)
     if not cmek_verdict.allowed:
         raise HTTPException(
             status_code=cmek_verdict.http_status,
             detail={
                 "code": cmek_verdict.code,
-                "kms_key_version": CMEK_KEY_VERSION,
+                "kms_key_version": resolved_ver,
                 "kms_state": state_name,
                 "message": cmek_verdict.detail,
             },
         )
 
-    # 2. Live CMEK-encrypted BigQuery & GCS read (also independently enforced by GCP KMS!)
+    # 2. Live CMEK-encrypted BigQuery & GCS read (also independently enforced by GCP KMS)
     try:
         bq = bigquery.Client(project=PROJECT_ID)
         sql = f"""
@@ -109,6 +116,7 @@ def read_sovereign_vault(
     return {
         "status": "ALLOW",
         "topology": "PATTERN_B_SOVEREIGN_SILO",
+        "kms_key_version": resolved_ver,
         "kms_state": state_name,
         "bq_row_count": len(rows),
         "bq_rows": rows,

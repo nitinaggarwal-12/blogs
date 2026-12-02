@@ -675,7 +675,7 @@ function buildSlide04_ComplianceMatrix() {
       color: G_AMBER_DEEP,
       tint: G_YELLOW_LIGHT,
       mandate: 'Prohibits commingling Protected Health Information (ePHI) in shared database tables or multi-tenant cache partitions.',
-      patternBProof: 'Dedicated healthcare silo with Cloud SDP pre-inference redaction, BAA execution, and dedicated Vertex AI endpoint.',
+      patternBProof: 'Dedicated healthcare silo with Cloud SDP pre-inference redaction, BAA execution, and dedicated regional Gemini endpoint.',
       auditArtifact: 'HIPAA Security Rule Audit Log showing 0 unencrypted ePHI transmissions and isolated patient databases.'
     },
     {
@@ -684,7 +684,7 @@ function buildSlide04_ComplianceMatrix() {
       color: G_RED_DEEP,
       tint: G_RED_LIGHT,
       mandate: 'Demands air-gapped model execution, hardware root-of-trust, zero internet egress, and strict FIPS 140-3 cryptography.',
-      patternBProof: 'Air-gapped Gemma 3 (27B) running on private GKE with AMD SEV-SNP Confidential VMs inside a closed VPC-SC perimeter.',
+      patternBProof: 'Air-gapped Gemma 3 (27B) on private GKE with Intel TDX + H100 Confidential GPUs (and SEV-SNP CPU nodes) inside VPC-SC.',
       auditArtifact: 'FedRAMP High Continuous Monitoring Plan + Air-Gapped Network Flow Receipt (0 egress packets).'
     }
   ];

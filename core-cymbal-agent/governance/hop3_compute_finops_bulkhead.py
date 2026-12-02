@@ -2,7 +2,7 @@
 Hop 3 — Compute Plane, Dynamic Firestore/Memorystore Config, 5-Level Memory Bank & FinOps Bulkheads.
 
 Enforces Governance Pillar 3 (Model, Memory & FinOps):
-1. Binds immutable `temp:tenant_id` inside the GEAP Agent Runtime gVisor sandbox.
+1. Binds immutable `temp:tenant_id` inside the ADK Agent Runtime gVisor sandbox.
 2. Dynamically loads per-tenant prompts, thinkingLevel / maxOutputTokens caps & GCS Skills (`gs://...`)
    via Firestore + Memorystore (Slide 7 Cymbal Platform Operator spec).
 3. Enforces per-tenant thinkingLevel ("HIGH"/"MEDIUM") & maxOutputTokens (8,000 for FinVault Enterprise vs.
@@ -10,7 +10,7 @@ Enforces Governance Pillar 3 (Model, Memory & FinOps):
 4. Implements the 5-Level Memory Bank (`L1_TURN_EPHEMERAL` .. `L5_PLATFORM_SHARED_SKILLS`)
    keyed by `{tenant}:{user}:{session}` and verifies Cloud KMS CMEK key state.
 5. Attaches shared Prompt Prefix Caching (`ContextCacheConfig`) for shared
-   system instructions (yielding up to 90% COGS savings without cross-tenant bleed).
+   system instructions (yielding up to a 90% discount on cached input tokens without cross-tenant bleed).
 """
 
 import os
@@ -30,7 +30,7 @@ from ..gcp_live_bridge import (
 
 
 class ComputeFinOpsBulkhead:
-    """Enforces GEAP Runtime + Firestore/Memorystore for Valkey Config + 5-Level Memory Bank + Live Cloud KMS CMEK at Hop 3."""
+    """Enforces ADK Runtime + Firestore/Memorystore for Valkey Config + 5-Level Memory Bank + Live Cloud KMS CMEK at Hop 3."""
 
     def __init__(self, tenant_profiles: Optional[Dict[str, TenantProfile]] = None) -> None:
         self.tenant_profiles = tenant_profiles if tenant_profiles is not None else TENANT_PROFILES

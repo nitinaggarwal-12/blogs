@@ -1,13 +1,13 @@
 """
-Workstream 3.3 — Pattern B (Sovereign Silos) Reference Solution Implementation.
+Part 3.3 - Pattern B (Dedicated Silos) Reference Solution Implementation.
 
 Extends the 80% reusable `CymbalMultiTenantRuntime` (`core-cymbal-agent/`) with
-Pattern B Sovereign Silo Delta Controls for BOTH FinVault Bank and RetailStream Corp (Slide 11):
+Pattern B Dedicated Silo Delta Controls for BOTH FinVault Bank and RetailStream Corp:
 1. Mutual TLS (mTLS) client certificate pinning at Silo Ingress.
 2. IAM Principal Access Boundary (PAB) enforcement blocking cross-project access.
 3. VPC Service Controls (VPC-SC) perimeter exfiltration prevention.
-4. Cloud KMS CMEK instant revocation kill-switch (`423 KMS_KEY_DISABLED`) using `silo_cmek_key_uri`.
-5. Optional Air-Gapped Gemma 3 (27B) on GKE execution mode inside the perimeter.
+4. Cloud KMS CMEK runtime kill-switch (`HTTP 423 KMS_KEY_DISABLED` within `< 60s` via `<= 30s` KMS heartbeat + `< 5s` Memorystore `UNLINK`) using `silo_cmek_key_uri`.
+5. Optional Air-Gapped Gemma 3 (27B IT) on Private GKE (`a3-highgpu-1g` Intel TDX + H100 80GB Confidential GPU, or `g2-standard-48` 4x L4) inside the VPC-SC perimeter.
 """
 
 import os
@@ -31,8 +31,8 @@ SILO_PERIMETER_MAP = {
         "expected_mtls_spiffe": "spiffe://finvault.com/ns/sre/sa/agent-client",
         "allowed_egress_projects": {"cymbal-finvault-silo-prod"},
         "airgapped_model_id": "gemma-3-27b-it",
-        # Self-hosted internal GKE vLLM Kubernetes Service inside the VPC-SC perimeter (not a Vertex API model ID)
-        "airgapped_gke_model": "http://gemma-3-27b-it-vllm.silo-inference.svc.cluster.local:8000/v1",
+        # Self-hosted internal GKE vLLM Kubernetes Service (`gke_gemma3_airgapped_manifest.yaml`) inside the VPC-SC perimeter
+        "airgapped_gke_model": "http://gemma3-internal-svc.finvault-sovereign-agents.svc.cluster.local:8000/v1",
     },
     "retailstream": {
         "project_id": "cymbal-retailstream-silo-prod",
@@ -40,13 +40,13 @@ SILO_PERIMETER_MAP = {
         "expected_mtls_spiffe": "spiffe://retailstream.com/ns/itom/sa/agent-client",
         "allowed_egress_projects": {"cymbal-retailstream-silo-prod"},
         "airgapped_model_id": "gemma-3-27b-it",
-        "airgapped_gke_model": "http://gemma-3-27b-it-vllm.silo-inference.svc.cluster.local:8000/v1",
+        "airgapped_gke_model": "http://gemma3-internal-svc.retailstream-sovereign-agents.svc.cluster.local:8000/v1",
     },
 }
 
 
 class PatternBSiloedService:
-    """Pattern B (Sovereign Silos) Multi-Project Perimeter & CMEK Orchestrator."""
+    """Pattern B (Dedicated Silos) Multi-Project Perimeter & CMEK Orchestrator."""
 
     def __init__(self) -> None:
         self.runtime = core_pipeline.CymbalMultiTenantRuntime()

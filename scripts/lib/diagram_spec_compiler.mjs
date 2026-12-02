@@ -342,15 +342,12 @@ export function compileToDrawioXml(spec) {
   }
 
   return (
-    `<mxfile host="app.diagrams.net" modified="2026-11-23T07:30:00.000Z" agent="ge-blogs-canonical-compiler" version="24.7.17">\n` +
-    `  <diagram id="${escXml(spec.id)}" name="${escXml(spec.diagramName || spec.id)}">\n` +
-    `    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="${CANVAS_W}" pageHeight="${CANVAS_H}" math="0" shadow="0">\n` +
-    `      <root>\n` +
-    cells.map((c) => `        ${c}`).join('\n') +
-    `\n      </root>\n` +
-    `    </mxGraphModel>\n` +
-    `  </diagram>\n` +
-    `</mxfile>\n`
+    `<mxfile host="app.diagrams.net" modified="2026-11-23T07:30:00.000Z" agent="ge-blogs-canonical-compiler" version="24.7.17">` +
+    `<diagram id="${escXml(spec.id)}" name="${escXml(spec.diagramName || spec.id)}">` +
+    `<mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="${CANVAS_W}" pageHeight="${CANVAS_H}" math="0" shadow="0">` +
+    `<root>` +
+    cells.join('') +
+    `</root></mxGraphModel></diagram></mxfile>`
   );
 }
 

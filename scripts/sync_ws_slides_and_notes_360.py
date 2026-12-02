@@ -65,12 +65,12 @@ WS3_TEXT_REPLACEMENTS: list[tuple[str, str]] = [
     ("--keyring=cymbal-multi-tenant-kr \\", "--keyring=\\\n    cymbal-multi-tenant-kr \\"),
     (
         "On the very next agent turn, Vertex AI attempts to decrypt the Data Encryption Key (DEK).",
-        "Within the 60s KMS liveness heartbeat (or next turn), Cloud KMS denies DEK unwrap in 0.5s.",
+        "Within the <=30s KMS liveness heartbeat (or next turn), Cloud KMS denies DEK unwrap in 0.5s.",
     ),
-    ("Hop 4 Interceptor Traps", "Hop 4 & Heartbeat Trap"),
+    ("Hop 4 Interceptor Traps", "Runtime & Heartbeat Trap"),
     (
         "The Hop 4 safety interceptor catches the crypto failure before LLM model dispatch.",
-        "Sovereign runtime + Hop 4 trap KMS failure, purging Valkey L1 (<5s SCAN+UNLINK) & halting GKE.",
+        "Dedicated runtime traps KMS failure, purging Valkey L1 (<5s SCAN+UNLINK) & draining workers.",
     ),
     ("  purge_l1_cache(tid)", "  unlink_valkey_l1(tid) # <5s"),
     ("  raise CryptoShredded()", "  raise CmekLockedError()"),

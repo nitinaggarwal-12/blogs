@@ -189,20 +189,24 @@ resource "google_access_context_manager_service_perimeter" "sovereign_perimeter"
   count  = var.enable_vpc_sc ? 1 : 0
   parent = "accessPolicies/${var.access_context_policy_id}"
   name   = "accessPolicies/${var.access_context_policy_id}/servicePerimeters/cymbal_silo_${local.suffix}"
-  title  = "Cymbal Sovereign Silo Perimeter (${local.suffix})"
+  title  = "Cymbal Dedicated Silo Perimeter (${local.suffix})"
 
   status {
     resources = ["projects/${data.google_project.current.number}"]
     restricted_services = [
       "aiplatform.googleapis.com",
+      "artifactregistry.googleapis.com",
       "bigquery.googleapis.com",
       "cloudkms.googleapis.com",
+      "run.googleapis.com",
       "storage.googleapis.com",
     ]
   }
+
+  depends_on = [google_cloud_run_v2_service.silo_service]
 }
 
-# 7. Authenticated Cloud Run Gen2 Sovereign Silo Agent
+# 7. Authenticated Cloud Run Gen2 Dedicated Silo Agent (Bound to Dedicated VPC via Direct VPC Egress)
 resource "google_cloud_run_v2_service" "silo_service" {
   name                = "cymbal-ws3-silo-${local.suffix}"
   location            = var.region
@@ -214,6 +218,14 @@ resource "google_cloud_run_v2_service" "silo_service" {
     service_account                  = google_service_account.silo_sa.email
     execution_environment            = "EXECUTION_ENVIRONMENT_GEN2"
     max_instance_request_concurrency = 1
+
+    vpc_access {
+      egress = "PRIVATE_RANGES_ONLY"
+      network_interfaces {
+        network    = google_compute_network.sovereign_vpc.name
+        subnetwork = google_compute_subnetwork.sovereign_subnet.name
+      }
+    }
 
     containers {
       image = var.image_uri
@@ -237,6 +249,10 @@ resource "google_cloud_run_v2_service" "silo_service" {
       env {
         name  = "GCS_BUCKET"
         value = google_storage_bucket.sovereign_gcs.name
+      }
+      env {
+        name  = "CMEK_KEY_NAME"
+        value = google_kms_crypto_key.tenant_cmek.id
       }
       env {
         name  = "CMEK_KEY_VERSION"

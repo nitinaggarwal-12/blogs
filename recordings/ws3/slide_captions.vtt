@@ -29,9 +29,9 @@ AI Digital Twin · Google Cloud: We've verified that cryptographic revocation fi
 AI Digital Twin · Google Cloud: Inside the silo, dedicated Memory Bank instances and all four database engines bind directly to customer HSM kill-switch keys.
 
 8
-00:01:06.610 --> 00:01:15.902
-AI Digital Twin · Google Cloud: In these live console captures, you'll see enabled keys decrypt FinVault cleanly while a disabled key halts access instantly.
+00:01:06.610 --> 00:01:15.485
+AI Digital Twin · Google Cloud: In these live console captures, you'll see enabled keys decrypt FinVault cleanly while a disabled key fails closed.
 
 9
-00:01:15.902 --> 00:01:25.235
+00:01:15.485 --> 00:01:24.818
 AI Digital Twin · Google Cloud: That's how Pattern B delivers full physical isolation while reusing eighty percent of our core ADK code. Thanks for watching.

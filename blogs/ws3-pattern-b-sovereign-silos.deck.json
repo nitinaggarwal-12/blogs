@@ -1,6 +1,6 @@
 {
   "workstream": "WS3",
-  "deckTitle": "Pattern B · Zero-Trust Sovereign Silos: Dedicated Projects, VPC-SC & CMEK Kill-Switch (Part 3)",
+  "deckTitle": "Pattern B · Dedicated Silo Architecture: Dedicated Projects, VPC-SC & CMEK Kill-Switch (Part 3)",
   "deckSubtitle": "How regulated financial, healthcare, and public-sector enterprises achieve physical Google Cloud project isolation, air-gapped Gemma 3 hosting, and a sub-60-second CMEK kill-switch while reusing 80% of the platform codebase",
   "tldr": [
     "Regulatory Sovereignty Mandates: Banking (OCC/FFIEC), healthcare (HIPAA), and public-sector auditors require zero shared compute or storage.",
@@ -27,7 +27,7 @@
     },
     {
       "stack": "Cloud KMS CMEK (finvault-silo-cmek / medcore-revoked-cmek) • Silo Enforcer",
-      "sla": "Deterministic HTTP 423 Locked Across Memory, AlloyDB & GKE Within 60 Seconds",
+      "sla": "Deterministic HTTP 423 Locked Across Memory, AlloyDB & GKE Within 60 Seconds at Runtime (<=30s KMS Heartbeat + <5s Valkey UNLINK = 41.2s)",
       "tag": "Customer CMEK Kill-Switch"
     },
     {
@@ -63,7 +63,7 @@
           "tag": "Wall 3: Unified CMEK Control"
         },
         {
-          "stack": "Private GKE Cluster (Gemma 3 27B IT on L4/A100 GPUs) + Gemini PT",
+          "stack": "Standard Private GKE (Gemma 3 27B IT on Intel TDX H100 80GB Confidential GPU or 4x L4) + Gemini PT",
           "sla": "100% Air-Gapped Model Weights & Prompts Inside the Tenant’s Sovereign VPC",
           "tag": "Sovereign Model Inference"
         }
@@ -133,7 +133,7 @@
           "Foundation model hosting",
           "Shared Gemini 2.5 Flash pay-as-you-go with 90% `ContextCacheConfig` prefix cache",
           "Dedicated Gemini 2.5 Flash Provisioned Throughput inside tenant VPC-SC perimeter",
-          "Self-hosted open-weight Gemma 3 (27B IT) on private GKE L4/A100 GPU node pool"
+          "Self-hosted open-weight Gemma 3 (27B IT) on Standard Private GKE TDX H100 80GB Confidential GPU (or 4x L4) node pool"
         ],
         [
           "CMEK encryption & kill-switch",
@@ -270,7 +270,7 @@
     {
       "id": "ws3-pattern-b-sovereign-silos-architecture",
       "figure": "Figure 1",
-      "title": "Pattern B: Zero-Trust Sovereign Silos (VPC-SC, IAM PAB, CMEK & Air-Gapped Gemma 3 on GKE)",
+      "title": "Pattern B: Dedicated Silo Architecture (VPC-SC, IAM PAB, CMEK & Air-Gapped Gemma 3 on GKE)",
       "talkingPoints": [
         "Enterprise callers authenticate at Step 1 with pinned Chrome Enterprise Premium mTLS certificates and receive a silo-isolated response at Step 7 (or HTTP 423 if CMEK is revoked).",
         "Zone 1 (Silo Ingress & Identity): Validates mTLS device certificates, enforces IAM Principal Access Boundaries, and screens prompts with Model Armor.",

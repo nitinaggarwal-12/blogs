@@ -2399,7 +2399,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "role": "Customer-controlled FIPS 140-3 Level 3 Cloud HSM CMEK, Access Approval (CAA), and <60s HTTP 423 Locked circuit breaker.",
         "nodes": [
           "Cloud HSM CMEK + CAA",
-          "60s KMS Ping Circuit Breaker",
+          "<=30s KMS Ping Circuit Breaker (<60s SLA)",
           "Immutable Silo SCC + BQ Audit"
         ]
       }
@@ -2426,7 +2426,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "badgeNum": "03",
         "zone": "Red Zone",
         "title": "Cloud HSM CMEK & Access Approval",
-        "logicalNarrative": "Before compute or data decrypts, runtime verifies tenant Cloud HSM key state (<60s ping) and Access Approval (CAA) policy.",
+        "logicalNarrative": "Before compute or data decrypts, runtime verifies tenant Cloud HSM key state (<=30s ping, <60s SLA) and Access Approval (CAA) policy.",
         "components": "Cloud HSM CMEK • CAA"
       },
       {
@@ -2499,7 +2499,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "step": "Step ④",
         "hopName": "CMEK + CAA Check",
         "route": "Silo Gateway -> Cloud HSM + CAA",
-        "protocolAndMechanism": "FIPS 140-3 Level 3 HSM DEK unwrap + 60s `kms.encrypt(ping)` liveness check.",
+        "protocolAndMechanism": "FIPS 140-3 Level 3 HSM DEK unwrap + <=30s `kms.encrypt(ping)` liveness check (<60s SLA).",
         "codeAndResource": "hop3_compute_finops_bulkhead.py",
         "verifiedOutcome": "41.2s verified HTTP 423 lock"
       },
@@ -2548,10 +2548,10 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
     "subtitle": "5-Actor temporal sequence proving <60s cryptographic lockout when a tenant CISO disables Cloud KMS / EKM",
     "questionAnswered": "If a regulated tenant CISO revokes their Cloud KMS key, how quickly do cached tokens, ADK pods, and storage fail closed?",
     "gcpProject": "cymbal-ge-silo-2026 (#495457819919)",
-    "runtimeTarget": "Confidential GKE + Sovereign Agent Engine",
+    "runtimeTarget": "Confidential GKE + Dedicated ADK Runtime",
     "codeModules": "core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py • workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
-    "execCloudServices": "Tenant A CISO Admin • Cloud KMS (Tenant Key) • VPC-SC & Silo Gateway • Sovereign Agent Engine • Silo AlloyDB & SCC",
-    "execTechSummary": "CISO disables `cryptoKeyVersion`, KMS Audit emits revocation event to VPC-SC Gateway, ADK 60s `kms.encrypt(ping)` heartbeat fails closed, L1 memory cache purges, AlloyDB halts I/O, and SCC logs immutable `CMEK_DENIED` (`HTTP 423/403`) audit.",
+    "execCloudServices": "Tenant A CISO Admin • Cloud KMS (Tenant Key) • VPC-SC & Silo Gateway • Dedicated ADK Runtime • Silo AlloyDB & SCC",
+    "execTechSummary": "CISO disables `cryptoKeyVersion`, KMS Audit emits revocation event to VPC-SC Gateway, ADK <=30s `kms.encrypt(ping)` heartbeat fails closed (<60s SLA), L1 Memorystore cache unlinks (<5s), and native DB KEK caches expire async, and SCC logs immutable `CMEK_DENIED` (`HTTP 423/403`) audit.",
     "outcomeTitle": "Provable <60s Customer-Held Cryptographic Kill-Switch",
     "outcomeBody": "Guarantees 0 cached tokens served post-revoke and immutable Security Command Center compliance logging.",
     "outcomeTech": "Measured live lockout on MedCore revoked vault (`medcore_silo_locked_423: True`, 41.2s propagation)",
@@ -2561,7 +2561,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "colorHex": "#EFF6FF",
         "borderHex": "#1D4ED8",
         "name": "CONTROL (Tenant CISO, Cloud KMS & VPC-SC Gateway)",
-        "role": "Tenant CISO disables Cloud KMS / EKM cryptoKeyVersion and revokes cryptoKeyDecrypter IAM grant.",
+        "role": "Tenant CISO disables Cloud KMS / EKM cryptoKeyVersion, immediately rejecting new KMS DEK unwraps.",
         "nodes": [
           "Tenant A CISO Admin",
           "Cloud KMS (Tenant Key)",
@@ -2572,11 +2572,11 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "zoneId": "Green Zone",
         "colorHex": "#ECFDF5",
         "borderHex": "#047857",
-        "name": "COMPUTE (Sovereign Agent Engine 60s Heartbeat)",
-        "role": "60s kms.encrypt(ping) liveness probe detects revocation, purges L1 RAM cache, and locks ADK workers.",
+        "name": "COMPUTE (Dedicated ADK Runtime <=30s Heartbeat)",
+        "role": "<=30s kms.encrypt(ping) liveness probe detects revocation, unlinks L1 Memorystore (<5s), and locks ADK workers in <60s.",
         "nodes": [
-          "Sovereign Agent Engine",
-          "60s KMS Ping Probe",
+          "Dedicated ADK Runtime",
+          "<=30s KMS Ping Probe",
           "L1 Memory Cache Purge"
         ]
       },
@@ -2616,8 +2616,8 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "step": "Step ②",
         "badgeNum": "02",
         "zone": "Blue Zone",
-        "title": "IAM Grant Revoke & Audit Event",
-        "logicalNarrative": "Control plane strips `roles/cloudkms.cryptoKeyDecrypter` and Cloud Audit emits an immediate KMS revocation event.",
+        "title": "KMS DEK Unwrap Denial & Audit Event",
+        "logicalNarrative": "Cloud KMS rejects new DEK unwraps (`FAILED_PRECONDITION`) and Cloud Audit emits an immediate KMS revocation event.",
         "components": "Cloud KMS IAM • Cloud Audit"
       },
       {
@@ -2632,8 +2632,8 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "step": "Step ④",
         "badgeNum": "04",
         "zone": "Green Zone",
-        "title": "60s KMS Liveness Heartbeat Fails Closed",
-        "logicalNarrative": "Inside Sovereign Agent Engine, the 60-second `kms.encrypt(ping)` heartbeat fails closed (`41.2s` measured worst case).",
+        "title": "<=30s KMS Liveness Heartbeat Fails Closed (<60s SLA)",
+        "logicalNarrative": "Inside Dedicated ADK Runtime, the <=30-second `kms.encrypt(ping)` heartbeat fails closed (`41.2s` verified inside `<60s` SLA).",
         "components": "KMS Heartbeat Probe"
       },
       {
@@ -2641,7 +2641,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "badgeNum": "05",
         "zone": "Green Zone",
         "title": "Hard Enclave Lock & L1 Cache Wipe",
-        "logicalNarrative": "Sovereign Agent Engine enters hard cryptographic lock, flushing in-memory L1 token/session caches to 0 cached tokens.",
+        "logicalNarrative": "Dedicated ADK Runtime enters hard cryptographic lock, flushing in-memory L1 token/session caches to 0 cached tokens.",
         "components": "Sovereign ADK • L1 Purge"
       },
       {
@@ -2649,7 +2649,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "badgeNum": "06",
         "zone": "Amber Zone",
         "title": "Silo AlloyDB & Vector I/O Halt",
-        "logicalNarrative": "AlloyDB loses Cloud HSM DEK unwrap capability, immediately blocking new SQL/vector reads and writes.",
+        "logicalNarrative": "Runtime gateway blocks queries in <60s (`HTTP 423`) while native AlloyDB KEK cache expires asynchronously (`<=5m`).",
         "components": "Silo AlloyDB • HNSW Halt"
       },
       {
@@ -2680,9 +2680,9 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
       },
       {
         "step": "Step ②",
-        "hopName": "IAM Strip",
+        "hopName": "DEK Denial",
         "route": "Cloud KMS -> IAM + Audit Log",
-        "protocolAndMechanism": "Revokes `cryptoKeyDecrypter` grant and emits Cloud Audit revocation log.",
+        "protocolAndMechanism": "Cloud KMS rejects new DEK unwraps (`FAILED_PRECONDITION`) and emits Cloud Audit revocation log.",
         "codeAndResource": "3.2-multi-project-silo-and-cmek-setup.md",
         "verifiedOutcome": "Audit event published"
       },
@@ -2696,9 +2696,9 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
       },
       {
         "step": "Step ④",
-        "hopName": "60s Ping Probe",
-        "route": "Gateway -> Sovereign Agent Engine",
-        "protocolAndMechanism": "Periodic `kms.encrypt(ping)` liveness check fails inside <60s SLA.",
+        "hopName": "<=30s Ping Probe",
+        "route": "Gateway -> Dedicated ADK Runtime",
+        "protocolAndMechanism": "Periodic <=30s `kms.encrypt(ping)` liveness check fails inside <60s SLA.",
         "codeAndResource": "hop3_compute_finops_bulkhead.py",
         "verifiedOutcome": "41.2s measured propagation"
       },
@@ -3611,7 +3611,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "badgeNum": "02",
         "zone": "Blue Zone",
         "title": "Hydrate Firestore Runtime Config",
-        "logicalNarrative": "Orchestrator loads tenant prompt template, `thinkingConfig`, allowed model (`gemini-3.8-flash`), and private agent IDs (<1ms).",
+        "logicalNarrative": "Orchestrator loads tenant prompt template, `thinkingConfig`, allowed model (`gemini-2.5-flash`), and private agent IDs (<1ms).",
         "components": "Firestore Config (<1ms)"
       },
       {

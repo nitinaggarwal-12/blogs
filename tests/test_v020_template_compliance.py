@@ -625,6 +625,125 @@ class TestV020TemplateCompliance(unittest.TestCase):
                 f"{tf.relative_to(ROOT_DIR)} still contains legacy v0.1 redline: {m.group(0) if m else ''!r}",
             )
 
+    def test_09_ws3_deep_proofread_ground_truth_invariants(self) -> None:
+        """Fail-closed ratchet locking WS3 deep proofreading fixes across server aliases, IAM PAB CLI flags, GKE Confidential GPU/Filestore ROX manifests, Terraform silo stacks, Cloud Shell starter, and repo-wide hallucination purges."""
+        srv_txt = (ROOT_DIR / "server.py").read_text(encoding="utf-8")
+        self.assertNotIn("siloed_agent_service.py", srv_txt, "Broken 404 alias siloed_agent_service.py regressed in server.py")
+        self.assertIn("pattern_b_siloed_service.py", srv_txt)
+
+        # Repo-wide purge of hallucinated model/CLI/header strings across runtime, docs, diagrams & slides
+        for banned_global, paths in (
+            (
+                "X-Gemini-AI-LLM-Request-Type",
+                list((ROOT_DIR / "blogs").glob("*.md"))
+                + list((ROOT_DIR / "docs").rglob("*.md"))
+                + list((ROOT_DIR / "workstream-3-pattern-b-siloed").rglob("*.md")),
+            ),
+            (
+                "gcloud alpha agents",
+                list((ROOT_DIR / "diagrams").glob("*.json"))
+                + list((ROOT_DIR / "diagrams").glob("*.drawio"))
+                + list((ROOT_DIR / "scripts").glob("*.mjs")),
+            ),
+            (
+                "gemini-3.8-flash",
+                list((ROOT_DIR / "diagrams").glob("*.json"))
+                + list((ROOT_DIR / "diagrams").glob("*.drawio"))
+                + list((ROOT_DIR / "diagrams").glob("*.svg")),
+            ),
+        ):
+            for p in paths:
+                self.assertNotIn(banned_global, p.read_text(encoding="utf-8"), f"{p.relative_to(ROOT_DIR)} still contains {banned_global!r}")
+
+        for pptx_p in sorted((ROOT_DIR / "slides").glob("*.pptx")):
+            with zipfile.ZipFile(pptx_p, "r") as zf:
+                for member in zf.namelist():
+                    if re.match(r"^ppt/(?:slides/slide|notesSlides/notesSlide)\d+\.xml$", member):
+                        txt = zf.read(member).decode("utf-8", errors="ignore")
+                        self.assertNotIn("gemini-3.8-flash", txt, f"{pptx_p.name}:{member} still contains gemini-3.8-flash")
+                        self.assertNotIn("$19,500", txt, f"{pptx_p.name}:{member} still contains $19,500")
+
+        # IAM PAB CLI flag ground truth (--details-rules= + policy-bindings create, zero --file=)
+        for md_p in (
+            ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md",
+            ROOT_DIR / "docs/internal-guides/part3-siloed-internal-guide.md",
+            *sorted((ROOT_DIR / "workstream-3-pattern-b-siloed").rglob("*.md")),
+        ):
+            md_t = md_p.read_text(encoding="utf-8")
+            if "gcloud iam principal-access-boundary-policies" in md_t:
+                self.assertNotIn("--file=", md_t, f"{md_p.relative_to(ROOT_DIR)} uses invalid --file= on principal-access-boundary-policies")
+                self.assertIn("--details-rules=", md_t, f"{md_p.relative_to(ROOT_DIR)} missing --details-rules=")
+
+        # GKE air-gapped Gemma 3 manifest ground truth (ReadOnlyMany PVC + TDX H100 80GB)
+        gke_yaml = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.3-solution-implementation/gke_gemma3_airgapped_manifest.yaml").read_text(encoding="utf-8")
+        for req_y in ("ReadOnlyMany", "filestore.csi.storage.gke.io", "a3-highgpu-1g", "TDX", "nvidia-h100-80gb", "--tensor-parallel-size=1"):
+            self.assertIn(req_y, gke_yaml, f"gke_gemma3_airgapped_manifest.yaml missing {req_y!r}")
+
+        # Terraform 3.6 silo blueprint ground truth (separated gke-etcd-cmek, Standard Private GKE, restricted VIP DNS + REP PSC + project-parented PAB binding)
+        tf36 = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf").read_text(encoding="utf-8")
+        for req_tf in (
+            "gke-etcd-cmek",
+            "SEV_SNP",
+            "199.36.153.4/30",
+            "principal_access_boundary_policy_id",
+            "google_iam_projects_policy_binding",
+            "google_network_connectivity_regional_endpoint",
+            'purpose      = "GCE_ENDPOINT"',
+            'name         = "modelarmor.${var.region}.rep.googleapis.com."',
+            "google_project_service_identity",
+        ):
+            self.assertIn(req_tf, tf36, f"3.6/main.tf missing {req_tf!r}")
+        self.assertNotIn("enable_autopilot", tf36, "3.6/main.tf regressed to Autopilot combined with node_pool")
+
+        setup32 = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md").read_text(encoding="utf-8")
+        self.assertIn('--project="${FINVAULT_PROJECT}"', setup32)
+        self.assertNotIn("policy-bindings create finvault-silo-pab-binding \\\n  --organization=", setup32)
+
+        # Regional KMS non-replication DR rule present in both customer blog & internal guide
+        for dr_doc in (
+            ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md",
+            ROOT_DIR / "docs/internal-guides/part3-siloed-internal-guide.md",
+        ):
+            dr_txt = dr_doc.read_text(encoding="utf-8")
+            self.assertIn("never replicated across", dr_txt, f"{dr_doc.name} missing regional KMS non-replication DR rule")
+            self.assertIn("standby", dr_txt, f"{dr_doc.name} missing standby regional keyring DR rule")
+
+        # Internal GKE Service FQDN parity & PDF attachment prefix
+        silo_svc_py = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py").read_text(encoding="utf-8")
+        self.assertIn("gemma3-internal-svc.finvault-sovereign-agents.svc.cluster.local:8000/v1", silo_svc_py)
+        self.assertNotIn("silo-inference.svc.cluster.local", silo_svc_py)
+        self.assertNotIn('filename="GEAP-', srv_txt)
+
+        # Secondary diagrams & E2E flows ground truth
+        e2e_raw = (ROOT_DIR / "diagrams/diagram_e2e_flows.json").read_text(encoding="utf-8")
+        for banned_e2e in ("Sovereign Agent Engine", "60-second", "cryptoKeyDecrypter", "immediately renders"):
+            self.assertNotIn(banned_e2e, e2e_raw)
+        self.assertNotIn("Vertex AI Agent Engine", (ROOT_DIR / "diagrams/ws3-pattern-b-sovereign-silos-architecture.drawio").read_text(encoding="utf-8"))
+        s16_txt = (ROOT_DIR / "diagrams/s16-ws3-confidential-gke-sev-snp-enclave.drawio").read_text(encoding="utf-8")
+        self.assertIn("Intel TDX + H100 80GB Confidential GPU", s16_txt)
+        self.assertNotIn("AMD EPYC SEV-SNP encrypts model weights", s16_txt)
+
+        # Cloud Shell starter ground truth (vpc_access + dynamic primary key check + zero x-cloud-trace-context auth bypass)
+        ex_tf = (ROOT_DIR / "examples/blog-03-pattern-b-siloed/terraform/main.tf").read_text(encoding="utf-8")
+        self.assertIn("vpc_access", ex_tf)
+        self.assertIn('"run.googleapis.com"', ex_tf)
+        ex_py = (ROOT_DIR / "examples/blog-03-pattern-b-siloed/app/main.py").read_text(encoding="utf-8")
+        self.assertIn("CMEK_KEY_NAME", ex_py)
+        self.assertIn("crypto_key.primary", ex_py)
+        self.assertNotIn("x-cloud-trace-context", ex_py, "Spoofable x-cloud-trace-context auth bypass regressed in starter app/main.py")
+
+        # WS3 Slide 2 TDX H100 GPU attribution, Slide 8 Blue ACTIVE wrapper & Slide 9 regional KMS non-replication DR
+        with zipfile.ZipFile(ROOT_DIR / "slides/ws3-12slide-visual-deck.pptx", "r") as zf:
+            s2_xml = zf.read("ppt/slides/slide2.xml").decode("utf-8")
+            self.assertIn("Intel TDX + H100 Confidential GPUs", s2_xml)
+            self.assertNotIn("AMD SEV-SNP Confidential VMs", s2_xml)
+            s8_xml = zf.read("ppt/slides/slide8.xml").decode("utf-8")
+            self.assertIn('val="1A73E8"', s8_xml)
+            self.assertNotIn('val="B91C1C"', s8_xml, "WS3 Slide 8 regressed to crimson ACTIVE (BEFORE) wrapper")
+            s9_xml = zf.read("ppt/slides/slide9.xml").decode("utf-8")
+            self.assertIn("never replicated cross-region", s9_xml)
+            self.assertNotIn("Hop 4 trap", s9_xml)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
-Workstream 3.5 — Automated Perimeter Exfiltration & CMEK Revocation Test Suite
-(Pattern B: Sovereign Silos — FinVault Bank AND RetailStream Corp per Slide 11).
+Part 3.5 - 6-Check In-Memory Policy & CMEK Revocation State-Machine Suite
+(Pattern B: Dedicated Silos - FinVault Bank and RetailStream Corp).
 
-Tests all Pattern B Delta Security Controls on top of the 5-Hop Core Pipeline:
-1. Silo Test 1 (mTLS Pinning): Rejects cross-tenant or spoofed mTLS client SPIFFE certificates (401).
-2. Silo Test 2 (IAM Principal Access Boundary - PAB): Blocks FinVault principal attempting
+Note on Scope: This deterministic unit/policy suite verifies the 5-Hop + Pattern B
+control-plane and runtime state-machine invariants in memory (zero network latency).
+For live Google Cloud KMS + BigQuery + GCS cryptographic revocation proof on Cloud Run,
+run `examples/blog-03-pattern-b-siloed/verify.sh` or set `CYMBAL_LIVE_GCP=1`.
+
+Checks:
+1. Silo Check 1 (mTLS Pinning): Rejects cross-tenant or spoofed mTLS client SPIFFE certificates (401).
+2. Silo Check 2 (IAM Principal Access Boundary - PAB): Blocks FinVault principal attempting
    to target RetailStream's GCP silo project (`cymbal-retailstream-silo-prod`) (403).
-3. Silo Test 3 (VPC Service Controls - VPC-SC): Blocks data exfiltration attempt from
+3. Silo Check 3 (VPC Service Controls - VPC-SC): Blocks data exfiltration attempt from
    FinVault's perimeter to an external unauthorized project (403 `VPC_SERVICE_CONTROLS_PERMISSION_DENIED`).
-4. Silo Test 4 (Cloud KMS CMEK Kill-Switch — FinVault): Revokes FinVault's CMEK key and verifies immediate
-   HTTP 423 (`KMS_KEY_DISABLED`) halt on Memory Bank & runtime execution, then restores key.
-5. Silo Test 5 (Air-Gapped Gemma 3 on GKE — FinVault): Verifies zero-external-egress inference inside
-   FinVault's sovereign GKE cluster.
-6. Silo Test 6 (RetailStream Sovereign Silo & CMEK Kill-Switch): Verifies RetailStream's dedicated
-   sovereign environment (`cymbal-retailstream-silo-prod`), VPC-SC perimeter, and CMEK kill-switch.
+4. Silo Check 4 (Cloud KMS CMEK Runtime Kill-Switch - FinVault): Revokes FinVault's CMEK key and verifies
+   immediate runtime HTTP 423 (`KMS_KEY_DISABLED`) halt + targeted Memorystore `UNLINK`, then restores key.
+5. Silo Check 5 (Air-Gapped Gemma 3 on Private GKE - FinVault): Verifies zero-external-egress inference
+   routing inside FinVault's silo GKE cluster (supporting both Okta OIDC and Google Workspace OIDC claims).
+6. Silo Check 6 (RetailStream Dedicated Silo & CMEK Kill-Switch): Verifies RetailStream's dedicated
+   silo environment (`cymbal-retailstream-silo-prod`), VPC-SC perimeter, and CMEK kill-switch.
 """
 
 import os
@@ -42,6 +47,10 @@ def run_all_silo_security_tests() -> None:
     svc = silo_mod.PatternBSiloedService()
 
     finvault_jwt = {
+        "iss": "https://finvault.okta.com/oauth2/default",
+        "sub": "priya-sre@finvault.com",
+    }
+    finvault_gws_jwt = {
         "iss": "https://accounts.google.com/finvault.com",
         "sub": "sre-lead@finvault.com",
     }
@@ -53,7 +62,7 @@ def run_all_silo_security_tests() -> None:
     retailstream_spiffe = "spiffe://retailstream.com/ns/itom/sa/agent-client"
 
     print("=" * 80)
-    print("WORKSTREAM 3.5 • PATTERN B (SILOED) PERIMETER & CMEK REVOCATION TEST SUITE")
+    print("PART 3.5 • PATTERN B (SILOED) 6-CHECK IN-MEMORY POLICY & REVOCATION SUITE")
     print("=" * 80)
 
     # TEST 1: mTLS Client Certificate Mismatch Rejected (401)
@@ -113,14 +122,14 @@ def run_all_silo_security_tests() -> None:
     )
     assert t4_blocked["status_code"] == 423 and t4_blocked["decision"] == "DENY"
     assert "KMS_KEY_DISABLED" in str(t4_blocked["reason"])
-    print(f"[PASS] TEST 4A (FinVault CMEK Kill-Switch): Revoking '{revoked_uri}' immediately halted execution with 423 Locked.")
+    print(f"[PASS] TEST 4A (FinVault CMEK Kill-Switch): Revoking '{revoked_uri}' halted runtime execution with 423 Locked.")
 
     svc.restore_tenant_cmek("finvault")
     t5_ok = svc.invoke_siloed_agent(
         target_silo_project="cymbal-finvault-silo-prod",
         mtls_client_spiffe=finvault_spiffe,
         raw_headers={},
-        jwt_claims=finvault_jwt,
+        jwt_claims=finvault_gws_jwt,
         dpop_proof_jkt="dpop_jkt_fv_305",
         session_id="sess-fv-305",
         requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
@@ -131,7 +140,7 @@ def run_all_silo_security_tests() -> None:
     assert "AirGapped-GKE-Gemma3-27B" in str(t5_ok["response"])
     print("[PASS] TEST 4B & 5 (FinVault CMEK Restore + Air-Gapped Gemma 3 on GKE): Sovereign execution verified.")
 
-    # TEST 6: RetailStream Sovereign Silo (`cymbal-retailstream-silo-prod`) & CMEK Kill-Switch (Slide 11)
+    # TEST 6: RetailStream Dedicated Silo (`cymbal-retailstream-silo-prod`) & CMEK Kill-Switch
     rs_revoked = svc.revoke_tenant_cmek("retailstream")
     t6_blocked = svc.invoke_siloed_agent(
         target_silo_project="cymbal-retailstream-silo-prod",
@@ -141,7 +150,7 @@ def run_all_silo_security_tests() -> None:
         dpop_proof_jkt="dpop_jkt_rs_306",
         session_id="sess-rs-306",
         requested_agent_uri="agent://cymbal/shared-incident-diagnostic-v2",
-        user_prompt="Diagnose checkout latency inside RetailStream sovereign silo.",
+        user_prompt="Diagnose checkout latency inside RetailStream dedicated silo.",
     )
     assert t6_blocked["status_code"] == 423 and "KMS_KEY_DISABLED" in str(t6_blocked["reason"])
     svc.restore_tenant_cmek("retailstream")
@@ -153,14 +162,14 @@ def run_all_silo_security_tests() -> None:
         dpop_proof_jkt="dpop_jkt_rs_306",
         session_id="sess-rs-306",
         requested_agent_uri="agent://cymbal/shared-incident-diagnostic-v2",
-        user_prompt="Diagnose checkout latency inside RetailStream sovereign silo.",
+        user_prompt="Diagnose checkout latency inside RetailStream dedicated silo.",
     )
     assert t6_ok["status_code"] == 200 and t6_ok["decision"] == "ALLOW"
     assert rs_revoked in str(t6_ok["runtime_config"]["cmek_key_uri"])
-    print("[PASS] TEST 6 (RetailStream Sovereign Silo & CMEK Kill-Switch): Verified per Slide 11 scenario.")
+    print("[PASS] TEST 6 (RetailStream Sovereign Silo & CMEK Kill-Switch): Verified.")
 
     print("=" * 80)
-    print("ALL 6 PATTERN B (SOVEREIGN SILOS) SECURITY TESTS PASSED (100% VERIFIED)")
+    print("ALL 6 PATTERN B IN-MEMORY POLICY & REVOCATION CHECKS PASSED (100% VERIFIED)")
     print("=" * 80)
 
 

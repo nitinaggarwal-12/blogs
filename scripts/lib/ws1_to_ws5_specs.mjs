@@ -716,8 +716,8 @@ export function buildWs2Spec() {
 export function buildWs3Spec() {
   return {
     id: 'ws3-pattern-b-silo',
-    diagramName: 'WS3 - Pattern B Sovereign Silo',
-    title: 'WS3 - PART 3 - Dedicated Silo Agent Platform Architecture (Pattern B: Silo)',
+    diagramName: 'Part 3 - Pattern B Dedicated Silo',
+    title: 'PART 3 · Dedicated Silo Agent Platform Architecture (Pattern B: Silo)',
     zones: [
       {
         id: 'zone_enclave_a', x: 196, y: 74, w: 1378, h: 610, rx: 18,
@@ -788,7 +788,7 @@ export function buildWs3Spec() {
         lines: [
           { text: 'Tenant A Users', bold: true, size: 13.5, color: '#1E3A8A' },
           { text: 'Dedicated Silo', size: 10.5, color: '#1D4ED8', gapTop: 5 },
-          { text: 'Project A (~15x)', size: 10, color: '#1D4ED8', gapTop: 2 },
+          { text: 'Project A (1 Silo)', size: 10, color: '#1D4ED8', gapTop: 2 },
         ],
       },
       // Middle Enclave Pipeline
@@ -846,23 +846,23 @@ export function buildWs3Spec() {
           { text: '  Screening', size: 9.8, color: '#334155' },
         ],
       },
-      // Dedicated Silo Runtime: Confidential GKE (AMD SEV-SNP) per WS3 blog L35/54/69/83!
+      // Dedicated Silo Runtime: n2d AMD SEV-SNP CPU Brain + gVisor Agent Sandboxes + <=30s KMS Heartbeat
       {
         id: 'rt_a', x: 904, y: 246, w: 216, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14,
         icon: 'gke', iconPos: 'top-left', iconSize: 24, padL: 44, padT: 10,
         lines: [
           { text: 'Dedicated Silo Runtime', bold: true, size: 11.8, color: '#202124' },
-          { text: 'Confidential GKE · SEV-SNP', size: 9.8, color: '#137333', gapTop: 1 },
+          { text: 'SEV-SNP CPU + Sandboxes', size: 9.6, color: '#137333', gapTop: 1 },
         ],
       },
       {
         id: 'adk_orch_a', x: 914, y: 304, w: 196, h: 158, fill: '#F8F9FA', stroke: '#DADCE0', rx: 10,
         lines: [
-          { text: 'ADK Agent Orchestrator', bold: true, size: 11, color: '#202124' },
-          { text: '• Confidential GKE (AMD SEV-SNP)', size: 9.6, color: '#5F6368', gapTop: 6 },
-          { text: '• Isolated Identity (SPIFFE)', size: 9.6, color: '#5F6368', gapTop: 4 },
-          { text: '• Zero Cross-Tenant Blast Radius', size: 9.6, color: '#5F6368', gapTop: 4 },
-          { text: '• Isolated Tool Execution', size: 9.6, color: '#5F6368', gapTop: 4 },
+          { text: 'ADK Brain & Sandboxes', bold: true, size: 10.8, color: '#202124' },
+          { text: '• n2d AMD SEV-SNP CPU Brain', size: 9.4, color: '#5F6368', gapTop: 6 },
+          { text: '• Agent Sandboxes (gVisor)', size: 9.4, color: '#5F6368', gapTop: 4 },
+          { text: '• <=30s KMS Probe -> HTTP 423', size: 9.4, color: '#5F6368', gapTop: 4 },
+          { text: '• Isolated Identity (SPIFFE)', size: 9.4, color: '#5F6368', gapTop: 4 },
         ],
       },
       { id: 'gw_out_a_box', x: 1148, y: 246, w: 174, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14, lines: [] },
@@ -901,7 +901,7 @@ export function buildWs3Spec() {
         id: 'llm_b_srv', x: 1384, y: 422, w: 162, h: 60, fill: '#F3E8FD', stroke: '#C4B5FD', strokeWidth: 1.4, shadow: true, align: 'center',
         lines: [
           { text: 'Dedicated Models', bold: true, size: 11.2, color: '#6B21A8' },
-          { text: 'Gemini 2.5 / Gemma 3 27B', size: 9.4, color: '#4C1D95', gapTop: 2 },
+          { text: 'Gemini PT / TDX H100 Gemma', size: 9.0, color: '#4C1D95', gapTop: 2 },
         ],
       },
       {
@@ -921,20 +921,20 @@ export function buildWs3Spec() {
         id: 'sess_a', x: 218, y: 518, w: 206, h: 142, fill: '#FFFFFF', stroke: '#DADCE0', rx: 12,
         icon: 'memorystore', iconPos: 'top', iconSize: 22,
         lines: [
-          { text: 'Dedicated Sessions', bold: true, size: 11.5, color: '#202124' },
-          { text: '• Dedicated Memorystore', size: 9.8, color: '#5F6368', gapTop: 5 },
-          { text: '• Customer HSM CMEK', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '• 0 shared cache keys', size: 9.8, color: '#5F6368', gapTop: 3 },
+          { text: 'Sessions & Memory Bank', bold: true, size: 11.0, color: '#202124' },
+          { text: '• Firestore + Memorystore', size: 9.6, color: '#5F6368', gapTop: 5 },
+          { text: '• Memory Bank (3B Scope)', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: '• <5s UNLINK on Revoke', size: 9.6, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
         id: 'obs_a', x: 456, y: 518, w: 264, h: 142, fill: '#FFFFFF', stroke: '#DADCE0', rx: 12,
         icon: 'scc', iconPos: 'top', iconSize: 22,
         lines: [
-          { text: 'Dedicated AI Observability & <60s Halt', bold: true, size: 11, color: '#202124' },
-          { text: '• Dedicated Project Logging & OTel', size: 9.8, color: '#5F6368', gapTop: 5 },
-          { text: '• 41.2s Verified CMEK Revocation', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '• Returns HTTP 423 Locked (CMEK)', size: 9.8, color: '#5F6368', gapTop: 3 },
+          { text: 'AI Observability & <60s Halt', bold: true, size: 11, color: '#202124' },
+          { text: '• Dedicated Project Logging & OTel', size: 9.6, color: '#5F6368', gapTop: 5 },
+          { text: '• 41.2s Runtime CMEK Halt (<60s)', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: '• HTTP 423 + Async DB KEK Lock', size: 9.6, color: '#5F6368', gapTop: 3 },
         ],
       },
       // 3 Datastore cards cleanly inside zone_store_a (with top-border pills — ZERO clipping!)
@@ -942,10 +942,10 @@ export function buildWs3Spec() {
         id: 'enclave_store_1', x: 756, y: 540, w: 186, h: 118, fill: '#ECFDF5', stroke: '#86EFAC', rx: 10, align: 'center',
         icon: 'alloydb', iconPos: 'top', iconSize: 22,
         lines: [
-          { text: 'Dedicated AlloyDB', bold: true, size: 11, color: '#065F46' },
-          { text: '& BigQuery', bold: true, size: 11, color: '#065F46' },
-          { text: 'Single-tenant cluster', size: 9.5, color: '#047857', gapTop: 3 },
-          { text: '0 peer tenant rows', size: 9.5, color: '#047857' },
+          { text: 'Dedicated 4-Engine', bold: true, size: 10.8, color: '#065F46' },
+          { text: 'SQL & Analytics', bold: true, size: 10.8, color: '#065F46' },
+          { text: 'AlloyDB • Cloud SQL', size: 9.2, color: '#047857', gapTop: 3 },
+          { text: 'Spanner • BigQuery', size: 9.2, color: '#047857' },
         ],
       },
       {
@@ -1002,11 +1002,11 @@ export function buildWs3Spec() {
     ],
     planeGuide: {
       id: 'plane_guide', x: 886, y: 696, w: 688, h: 152,
-      title: 'WHO RUNS WHAT IN PATTERN B (SOVEREIGN SILO) — ZERO SHARED INFRASTRUCTURE',
+      title: 'WHO RUNS WHAT IN PATTERN B (DEDICATED SILO) · ZERO SHARED INFRASTRUCTURE',
       rows: [
-        { plane: 'CONTROL', headline: 'Per-tenant GCP project, VPC-SC, PAB, 2 gateways & HSM CMEK', detail: 'Dedicated stack per tenant; customer holds Cloud HSM key (<60s / 41.2s verified cryptographic halt).' },
-        { plane: 'COMPUTE', headline: 'Dedicated front end, Confidential GKE (AMD SEV-SNP), MCP & PT models', detail: 'Zero shared compute pods or KV caches; hardware-encrypted RAM scales strictly per tenant silo.' },
-        { plane: 'DATA', headline: 'Dedicated Valkey sessions + AlloyDB, BigQuery & HNSW vector index', detail: 'Physical DB & HNSW index encrypted under customer CMEK with 0 shared tables or cache keys.' },
+        { plane: 'CONTROL', headline: 'Per-tenant GCP project, VPC-SC, PAB, 2 gateways & HSM CMEK', detail: 'Dedicated stack per tenant; <=30s KMS probe + <5s UNLINK halts runtime in 41.2s (<60s SLA).' },
+        { plane: 'COMPUTE', headline: 'Dedicated front end, SEV-SNP Brain, gVisor Sandboxes & TDX H100 / PT', detail: 'Zero shared compute pods or KV caches; CPU SEV-SNP & Hopper TDX Confidential GPU per silo.' },
+        { plane: 'DATA', headline: 'Dedicated Memorystore, Firestore, Memory Bank, 4 SQL Engines & HNSW', detail: 'Physical DBs & HNSW index encrypted under customer CMEK; native DB KEK caches shut down async.' },
       ],
     },
     pills: [
@@ -1035,9 +1035,9 @@ export function buildWs3Spec() {
       { id: 'e7b', source: 'cp_b_auth', target: 'rt_a', stroke: '#5F6368', exitX: 0.90, exitY: 1, entryX: 0.25, entryY: 0, points: [{ x: 810, y: 212 }, { x: 958, y: 212 }] },
       { id: 'e8', source: 'cp_b_reg', target: 'rt_a', stroke: '#5F6368', exitX: 0.50, exitY: 1, entryX: 0.569, entryY: 0 },
       { id: 'e9', source: 'cp_b_sec', target: 'gw_out_a_box', dashed: true, stroke: '#1A73E8', exitX: 0.14, exitY: 1, entryX: 0.22, entryY: 0, points: [{ x: 1256, y: 210 }, { x: 1186, y: 210 }] },
-      // Lower enclave connections (razor-straight vertical e12 at x=1016, clearing pills!)
-      { id: 'e10', source: 'fe_a', target: 'sess_a', exitX: 0.35, exitY: 1, entryX: 0.80, entryY: 0, points: [{ x: 597, y: 484 }, { x: 383, y: 484 }] },
-      { id: 'e11', source: 'rt_a', target: 'obs_a', dashed: true, stroke: '#595959', exitX: 0.25, exitY: 1, entryX: 0.78, entryY: 0, points: [{ x: 958, y: 486 }, { x: 662, y: 486 }] },
+      // Lower enclave connections (e10 from rt_a @ y=480, e11 from rt_a @ y=489, razor-straight e12 @ x=1016 — clearing all pills!)
+      { id: 'e10', source: 'rt_a', target: 'sess_a', bidirectional: true, exitX: 0.12, exitY: 1, entryX: 0.80, entryY: 0, points: [{ x: 930, y: 480 }, { x: 383, y: 480 }] },
+      { id: 'e11', source: 'rt_a', target: 'obs_a', dashed: true, stroke: '#595959', exitX: 0.25, exitY: 1, entryX: 0.78, entryY: 0, points: [{ x: 958, y: 489 }, { x: 662, y: 489 }] },
       { id: 'e12', source: 'rt_a', target: 'zone_store_a', bidirectional: true, exitX: 0.519, exitY: 1, entryX: 0.450, entryY: 0 },
       // Right Fan-Out into Dedicated Targets (clean diverging #595959 elbows across x=1346 gutter!)
       { id: 'e13', source: 'gw_out_a_box', target: 'mcp_b_srv', exitX: 1, exitY: 0.30, entryX: 0, entryY: 0.5 },

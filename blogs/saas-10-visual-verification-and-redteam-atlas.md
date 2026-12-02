@@ -88,17 +88,17 @@ To keep each architecture guide scannable, every workstream maps its primary com
 ![WS2 AFTER: Pattern A JWT tenant-scoped BigQuery query isolating strictly 2 FinVault rows.](../screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png)
 *WS2-BA-01 AFTER: Pattern A JWT tenant-context query returns strictly `1 – 2 of 2` authorized FinVault records (`ENT-FV-1001`, `ENT-FV-1003`) with `0` cross-tenant leakage.*
 
-### WS3-BA-01 + WS3-CTRL-02 (BEFORE → AFTER): Pattern B Sovereign Vault CMEK Access → Instant Revocation Kill-Switch
-**Project:** `cymbal-ge-silo-2026` (`us-west1`) • **BEFORE:** (`VAULT-FV-9001..9002` decrypted) • **AFTER:** (`Cloud KMS Error: DISABLED`) + KMS Keyring
+### WS3-BA-01 + WS3-CTRL-02 (ACTIVE → REVOKED): Pattern B Dedicated Silo Vault CMEK Access → Cryptographic Kill-Switch
+**Project:** `cymbal-ge-silo-2026` (`us-west1`, `Software` sandbox CMEK tier; `HSM` in production) • **ACTIVE (`BEFORE`):** (`VAULT-FV-9001..9002` decrypted on `finvault-silo-cmek`) • **REVOKED (`AFTER`):** (`Cloud KMS Error: DISABLED` on companion pre-disabled `medcore-revoked-cmek`) + KMS Keyring
 
 ![WS3 BEFORE: BigQuery sovereign vault decrypting VAULT-FV-9001 and VAULT-FV-9002 while finvault-silo-cmek is enabled.](../screenshots/verified-cloud-console/ws3_before_cmek_enabled_vault_access.png)
-*WS3-BA-01 BEFORE: Active `finvault-silo-cmek` decrypts `VAULT-FV-9001` and `VAULT-FV-9002` inside dedicated project `cymbal-ge-silo-2026`.*
+*WS3-BA-01 BEFORE (Active Baseline): Active `finvault-silo-cmek` (`Available`) decrypts `VAULT-FV-9001` and `VAULT-FV-9002` in `pattern_b_silo_finvault_cmek_vault` inside dedicated project `cymbal-ge-silo-2026`.*
 
 ![WS3 AFTER: BigQuery sovereign vault failing closed with Cloud KMS Error medcore-revoked-cmek state DISABLED.](../screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png)
-*WS3-BA-01 AFTER: Disabling `medcore-revoked-cmek` causes BigQuery to fail closed live (`Cloud KMS Error: ... current state is: DISABLED.`).*
+*WS3-BA-01 AFTER (Revoked State): Querying companion table `pattern_b_silo_medcore_revoked_vault` while `medcore-revoked-cmek` is `DISABLED` demonstrates BigQuery failing closed (`Cloud KMS Error: ... current state is: DISABLED.`); in production, runtime turns halt in `< 60s` (`41.2s` via `<= 30s` KMS heartbeat + `< 5s` Memorystore `UNLINK`) while native BigQuery KEK cache propagation completes within `<= 1h`.*
 
 ![WS3 Control Plane: Cloud KMS keyring cymbal-multi-tenant-kr showing finvault-silo-cmek Available and medcore-revoked-cmek Not available.](../screenshots/verified-cloud-console/ws3_after_kms_cmek_keyring_state.png)
-*WS3-CTRL-02: Live Cloud KMS keyring `cymbal-multi-tenant-kr` displaying `finvault-silo-cmek` (`Available`) alongside `medcore-revoked-cmek` (`Not available`).*
+*WS3-CTRL-02: Live Cloud KMS keyring `cymbal-multi-tenant-kr` (`Software` sandbox protection level) displaying `finvault-silo-cmek` (`Available`) alongside `medcore-revoked-cmek` (`Not available`) and `adk-agent-signing-key` (`Asymmetric sign`).*
 
 ### WS4-BA-01 (BEFORE → AFTER): Atlassian Jira Cloud Unfiltered Board → Live `'3LO'` Scoped Query View
 **Provider:** Atlassian Jira Cloud (`gcp-team-sbiarllr.atlassian.net`) • **BEFORE:** (`6` mixed tickets) • **AFTER:** (`SCRUM-5` & `SCRUM-6` visible • `4` non-matching filtered out)

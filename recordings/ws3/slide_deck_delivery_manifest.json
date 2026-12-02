@@ -29,20 +29,20 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 4591317,
-  "durationSec": 85.26,
+  "fileSizeBytes": 4568115,
+  "durationSec": 84.84,
   "slidesCount": 9,
-  "videoSha256": "77d35b9ca179826d3d2be3cf0660ef9fc2f4728c897f65fb8f2d6f341fce9293",
-  "posterSha256": "0a868e5d3b882f10fa3af4a284fd1907b726396874fab2a27ebbe8fe40a036b4",
+  "videoSha256": "34309ee78e870ee4de0d3ff4fe6c5ca6e86dbdd48a4110b3bb45c31053ee06bf",
+  "posterSha256": "de8b9618d3d6e1138d756637d1221abeaccda298ef29400cdebc85a49927062c",
   "containerChapterCount": 9,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-12-01T22:43:18.634Z",
+  "generatedAt": "2026-12-02T08:13:19.071Z",
   "chapters": [
     {
       "chapterNum": 1,
       "shortTitle": "Pattern B Cover",
-      "title": "Pattern B: Dedicated Sovereign Silos for Regulated Workloads",
+      "title": "Pattern B: Dedicated Silos for Regulated Workloads",
       "surface": "Slide 1 of 9 · Executive Cover",
       "phaseBadge": "SLIDE 1/9",
       "displayUrl": "Part 3 Architecture Deck · Slide 1 of 9",
@@ -77,8 +77,8 @@
     },
     {
       "chapterNum": 3,
-      "shortTitle": "Sovereign Brain",
-      "title": "Sovereign Cymbal CloudOps Use Case & Disaggregated Brain (Pattern B)",
+      "shortTitle": "Disaggregated Brain",
+      "title": "Dedicated Silo Use Case & Disaggregated Brain (Pattern B)",
       "surface": "Slide 3 of 9 · Disaggregated Brain",
       "phaseBadge": "SLIDE 3/9",
       "displayUrl": "Part 3 Architecture Deck · Slide 3 of 9",
@@ -86,8 +86,8 @@
       "script": "FinVault deploys our exact same Disaggregated Brain inside a dedicated VPC-SC enclave with Confidential VMs and customer HSM keys.",
       "metrics": [
         "VPC-SC + IAM PAB Silo Gateways",
-        "Regional Gemini or Gemma 3 GKE",
-        "Confidential VMs + HSM Vault"
+        "Regional Gemini PT or Gemma 3 GKE",
+        "SEV-SNP CPU + TDX H100 + HSM Vault"
       ],
       "startSec": 19.625,
       "endSec": 29.652,
@@ -95,7 +95,7 @@
     },
     {
       "chapterNum": 4,
-      "shortTitle": "Sovereign Architecture",
+      "shortTitle": "Dedicated Silo Topology",
       "title": "Pattern B Dedicated Project, Identity & Silo Perimeter Blueprint",
       "surface": "Slide 4 of 9 · Silo Topology",
       "phaseBadge": "SLIDE 4/9",
@@ -114,7 +114,7 @@
     {
       "chapterNum": 5,
       "shortTitle": "CMEK Revocation Flow",
-      "title": "Sovereign Silo CMEK Revocation & Air-Gapped Runtime Sequence",
+      "title": "Dedicated Silo CMEK Revocation (<60s Runtime Lock + Async Storage)",
       "surface": "Slide 5 of 9 · Revocation Sequence",
       "phaseBadge": "SLIDE 5/9",
       "displayUrl": "Part 3 Architecture Deck · Slide 5 of 9",
@@ -122,8 +122,8 @@
       "script": "Once a security team disables their Cloud KMS key version, storage reads can't proceed and every query fails closed.",
       "metrics": [
         "Tenant CISO Disables KMS Key Version",
-        "VPC-SC Blocks Unauthorized Egress",
-        "Immediate Fail-Closed Vault Lockout"
+        "<=30s KMS Heartbeat + <5s Valkey UNLINK",
+        "41.2s Runtime Halt (<60s -> HTTP 423)"
       ],
       "startSec": 39.235,
       "endSec": 48.152,
@@ -131,17 +131,17 @@
     },
     {
       "chapterNum": 6,
-      "shortTitle": "Sub-60s Kill-Switch",
-      "title": "Hop 4 Cloud KMS CMEK Crypto-Shredding & Sub-60s Kill-Switch Engine",
-      "surface": "Slide 6 of 9 · Crypto-Shredding",
+      "shortTitle": "<60s Runtime Halt",
+      "title": "Cloud KMS CMEK Runtime Circuit Breaker (<60s / 41.2s) & Storage Lock",
+      "surface": "Slide 6 of 9 · Runtime Circuit Breaker",
       "phaseBadge": "SLIDE 6/9",
       "displayUrl": "Part 3 Architecture Deck · Slide 6 of 9",
       "thumbnailUrl": "/slides/previews/ws3-12slide-visual-deck/slide_06.png",
       "script": "We've verified that cryptographic revocation finishes in forty-one seconds, locking that vault while other tenants aren't affected.",
       "metrics": [
-        "41.2s Verified End-to-End Revocation",
-        "Zero Plaintext Retained on Disk",
-        "Asymmetric KMS Signing Integrity"
+        "41.2s Verified Runtime Halt (<60s SLA)",
+        "<5s Memorystore L1 UNLINK",
+        "Async DB KEK Lock (<=5m AlloyDB, <=1h BQ)"
       ],
       "startSec": 48.152,
       "endSec": 57.61,
@@ -149,16 +149,16 @@
     },
     {
       "chapterNum": 7,
-      "shortTitle": "Sovereign 4-Engine CMEK",
-      "title": "Sovereign Memory Bank Residency & 4-Engine CMEK Data Portability",
+      "shortTitle": "4-Engine CMEK Matrix",
+      "title": "Dedicated Memory Bank Residency & 4-Engine CMEK Data Portability",
       "surface": "Slide 7 of 9 · 4-Engine CMEK",
       "phaseBadge": "SLIDE 7/9",
       "displayUrl": "Part 3 Architecture Deck · Slide 7 of 9",
       "thumbnailUrl": "/slides/previews/ws3-12slide-visual-deck/slide_07.png",
       "script": "Inside the silo, dedicated Memory Bank instances and all four database engines bind directly to customer HSM kill-switch keys.",
       "metrics": [
-        "Regional Memory Bank + <5s Purge",
-        "Dedicated HSM CMEK Across 4 Engines",
+        "Regional Memory Bank + <5s L1 Purge",
+        "Dedicated CMEK Across 4 Engines",
         "AlloyDB, Cloud SQL, Spanner & BigQuery"
       ],
       "startSec": 57.61,
@@ -168,25 +168,25 @@
     {
       "chapterNum": 8,
       "shortTitle": "Live CMEK Console Proof",
-      "title": "Live CMEK Kill-Switch: Enabled Access vs. Revoked Fail-Closed",
+      "title": "Live CMEK Kill-Switch: Active Baseline vs. Companion Disabled Key",
       "surface": "Slide 8 of 9 · Live Console Proof",
       "phaseBadge": "SLIDE 8/9",
       "displayUrl": "Part 3 Architecture Deck · Slide 8 of 9",
       "thumbnailUrl": "/slides/previews/ws3-12slide-visual-deck/slide_08.png",
-      "script": "In these live console captures, you'll see enabled keys decrypt FinVault cleanly while a disabled key halts access instantly.",
+      "script": "In these live console captures, you'll see enabled keys decrypt FinVault cleanly while a disabled key fails closed.",
       "metrics": [
-        "BEFORE: finvault-silo-cmek Decrypts Rows",
-        "AFTER: medcore-revoked-cmek DISABLED",
+        "ACTIVE: finvault-silo-cmek (Software Sandbox)",
+        "REVOKED: medcore-revoked-cmek DISABLED",
         "Live Project: cymbal-ge-silo-2026"
       ],
       "startSec": 66.61,
-      "endSec": 75.902,
-      "durationSec": 9.292
+      "endSec": 75.485,
+      "durationSec": 8.875
     },
     {
       "chapterNum": 9,
-      "shortTitle": "Sovereign Scorecard",
-      "title": "Pattern B Multi-Cloud Sovereign Scorecard & CISO FAQ Guide",
+      "shortTitle": "Multi-Cloud Scorecard",
+      "title": "Pattern B Multi-Cloud Scorecard & Executive CISO FAQ Guide",
       "surface": "Slide 9 of 9 · CISO Scorecard",
       "phaseBadge": "SLIDE 9/9",
       "displayUrl": "Part 3 Architecture Deck · Slide 9 of 9",
@@ -195,10 +195,10 @@
       "metrics": [
         "100% Physical Blast-Radius Isolation",
         "Same 80% Shared ADK Core Code",
-        "Audit-Ready CISO Evidence Package"
+        "Regional KMS Non-Replication DR"
       ],
-      "startSec": 75.902,
-      "endSec": 85.235,
+      "startSec": 75.485,
+      "endSec": 84.818,
       "durationSec": 9.333
     }
   ]

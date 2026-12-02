@@ -30,8 +30,8 @@
         "title": "Part 1 · Reference Architecture & Deployment Taxonomy · Digital Twin Slide Presentation",
         "subtitle": "12-Slide Disaggregated Brain, 4-Engine Portability & Live Proofs",
         "durationSec": 115.11,
-        "fileSizeBytes": 6037472,
-        "videoSha256": "eca1ae7c6bac8fe115033802f97f9c0bbc3a303e406eba91c0b5e835a5a30fa7",
+        "fileSizeBytes": 6039509,
+        "videoSha256": "cc60607d99ffbd9fb9121cb7d080b6ec3d792cccd0a90ecc1516941c1ce18107",
         "ready": true
       },
       "saasTarget": {
@@ -64,8 +64,8 @@
         "title": "Part 2 · Pattern A: The Pooled Architecture · Digital Twin Slide Presentation",
         "subtitle": "10-Slide Disaggregated Brain, Sandbox Isolation, 4-Engine RLS & BigQuery Proof",
         "durationSec": 95.41,
-        "fileSizeBytes": 4983685,
-        "videoSha256": "bec7a38170a0409c291882cc991403ae6636ecc0b9599f11bcf5a3bc6e99b0fa",
+        "fileSizeBytes": 4984213,
+        "videoSha256": "6f4cebdee1d6d9e0b9ad98492ce3fc5a540289a26d9f2cfba122cc9d14d34d4b",
         "ready": true
       },
       "saasTarget": {
@@ -97,9 +97,9 @@
         "slidesCount": 9,
         "title": "Part 3 · Pattern B: The Dedicated Silo Architecture · Digital Twin Slide Presentation",
         "subtitle": "9-Slide Dedicated Enclave, Disaggregated Brain, CMEK Portability & Kill-Switch Proof",
-        "durationSec": 85.26,
-        "fileSizeBytes": 4591317,
-        "videoSha256": "77d35b9ca179826d3d2be3cf0660ef9fc2f4728c897f65fb8f2d6f341fce9293",
+        "durationSec": 84.84,
+        "fileSizeBytes": 4568115,
+        "videoSha256": "34309ee78e870ee4de0d3ff4fe6c5ca6e86dbdd48a4110b3bb45c31053ee06bf",
         "ready": true
       },
       "saasTarget": {
@@ -132,8 +132,8 @@
         "title": "Part 4 · Pattern C: The Hybrid Bridge Architecture · Digital Twin Slide Presentation",
         "subtitle": "11-Slide Shared Hub, Disaggregated Brain, PSC Spokes, 0ms Cutover & Jira Proof",
         "durationSec": 101.26,
-        "fileSizeBytes": 5518731,
-        "videoSha256": "3d2218399f3dd00f4702c6994f952d8e991b3965dae36cc55acb4d7dabf28c34",
+        "fileSizeBytes": 5519815,
+        "videoSha256": "f26fb2219ea5751660bfb290b47f4cebac0bd003e33d0f2dec0a0a2b4ab53e1d",
         "ready": true
       },
       "saasTarget": {
@@ -166,8 +166,8 @@
         "title": "Part 5 · Topology Decision Guide & Multi-Agent Catalog · Digital Twin Slide Presentation",
         "subtitle": "11-Slide Pattern Selector, Disaggregated Brain, 4-Engine Matrix & Live Proofs",
         "durationSec": 105.74,
-        "fileSizeBytes": 5686450,
-        "videoSha256": "6cd6f0ec8070636b7b9c96ff9b76d3dfd1ab108c0c7b03365e82219271196b5d",
+        "fileSizeBytes": 5691250,
+        "videoSha256": "0e0f3f34e60629c10b9aa3c0311bb3c2425df2bbf166403d0ed75d893c5ac1b5",
         "ready": true
       },
       "saasTarget": {
@@ -178,5 +178,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-01T22:44:27.898Z"
+  "updatedAt": "2026-12-02T08:13:19.076Z"
 }

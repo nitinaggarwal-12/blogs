@@ -681,7 +681,7 @@
           "badgeNum": "05",
           "zone": "Yellow Zone (FinVault 3LO Execution)",
           "title": "FinVault Workspace, Jira & Private Agent Alpha",
-          "logicalNarrative": "For FinVault, the runtime invokes `google_workspace_jira_3lo_mcp.py` (fetching Drive runbooks and Jira tickets) and permits model hot-swapping on private `Agent Alpha` (`gemini-3.8-flash` (`X-Gemini-AI-LLM-Request-Type: dedicated`) Provisioned Throughput ↔ shared Pay-As-You-Go `gemini-3.8-flash`).",
+          "logicalNarrative": "For FinVault, the runtime invokes `google_workspace_jira_3lo_mcp.py` (fetching Drive runbooks and Jira tickets) and permits model hot-swapping on private `Agent Alpha` (`gemini-2.5-flash` Provisioned Throughput ↔ shared Pay-As-You-Go `gemini-2.5-flash`).",
           "components": "FinVault 3LO MCP • Private Agent Alpha Model Hot-Swap"
         },
         {
@@ -754,7 +754,7 @@
           "step": "Step ⑥",
           "hopName": "Private Agent Alpha CLI",
           "route": "Agent Engine & Model Garden (Yellow Zone)",
-          "protocolAndMechanism": "Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `gcloud alpha agents` CLI and hot-swap between `gemini-3.8-flash` (`X-Gemini-AI-LLM-Request-Type: dedicated`) and shared PayGo `gemini-3.8-flash`.",
+          "protocolAndMechanism": "Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `adk deploy agent_engine` / Agent Engine `reasoningEngines` API and hot-swap between dedicated Provisioned Throughput `gemini-2.5-flash` and shared PayGo `gemini-2.5-flash`.",
           "codeAndResource": "core-cymbal-agent/agents/finvault_agent_alpha.py",
           "verifiedOutcome": "Verified F-03: FinVault hot-swap succeeds; RetailStream attempt raises PermissionError"
         },
@@ -1260,7 +1260,7 @@
           "badgeNum": "05",
           "zone": "Yellow Zone (Dedicated Inference)",
           "title": "Air-Gapped Gemma 3 on GKE or Provisioned Gemini",
-          "logicalNarrative": "FinVault runs inference inside its perimeter using either air-gapped Gemma 3 (27B) on private GKE (`--internal-ip`, CMEK boot disks) or dedicated Provisioned Throughput Gemini 2.5 Flash (`gemini-3.8-flash` (`X-Gemini-AI-LLM-Request-Type: dedicated`)).",
+          "logicalNarrative": "FinVault runs inference inside its perimeter using either air-gapped Gemma 3 (27B) on private GKE (`--internal-ip`, CMEK boot disks) or dedicated Provisioned Throughput Gemini 2.5 Flash (`gemini-2.5-flash` dedicated endpoint).",
           "components": "Air-Gapped Gemma 3 27B on Private GKE • Provisioned Throughput"
         },
         {
@@ -1317,7 +1317,7 @@
           "step": "Step ④",
           "hopName": "Tests 4 & 5: CMEK Kill-Switch",
           "route": "Cloud KMS CryptoKey (`finvault-silo-cmek` / `medcore-revoked-cmek`) (Green Zone)",
-          "protocolAndMechanism": "Performs a live Cloud KMS key-state check at Hop 3; disabling the key version immediately halts Memory Bank, AlloyDB, and Gemini with `HTTP 423 Locked`.",
+          "protocolAndMechanism": "Performs a live Cloud KMS key-state check at Hop 3; disabling the key version halts runtime turns in <60s (`HTTP 423 Locked`) ahead of async DB KEK shutdown.",
           "codeAndResource": "verify_cmek_key_active() • Cloud KMS Live Key Check",
           "verifiedOutcome": "Verified Tests 4 & 5: Revocation triggers HTTP 423; re-enable restores 200 OK"
         },
@@ -1721,7 +1721,7 @@
           "route": "BigQuery & AlloyDB CMEK Vaults (Red Zone)",
           "protocolAndMechanism": "Attaches the tenant’s KMS key URI to BigQuery datasets (`pattern_b_silo_finvault_cmek_vault`), AlloyDB clusters, and Memory Bank.",
           "codeAndResource": "Mandatory CMEK Storage Encryption Binding",
-          "verifiedOutcome": "Disabling the KMS key immediately renders all silo storage unreadable (423)"
+          "verifiedOutcome": "Disabling KMS key halts runtime turns in <60s (HTTP 423) while native DB KEK caches expire async"
         },
         {
           "step": "Step ⑦",
@@ -5105,7 +5105,7 @@
           "role": "Customer-controlled FIPS 140-3 Level 3 Cloud HSM CMEK, Access Approval (CAA), and <60s HTTP 423 Locked circuit breaker.",
           "nodes": [
             "Cloud HSM CMEK + CAA",
-            "60s KMS Ping Circuit Breaker",
+            "<=30s KMS Ping Circuit Breaker (<60s SLA)",
             "Immutable Silo SCC + BQ Audit"
           ]
         }
@@ -5132,7 +5132,7 @@
           "badgeNum": "03",
           "zone": "Red Zone",
           "title": "Cloud HSM CMEK & Access Approval",
-          "logicalNarrative": "Before compute or data decrypts, runtime verifies tenant Cloud HSM key state (<60s ping) and Access Approval (CAA) policy.",
+          "logicalNarrative": "Before compute or data decrypts, runtime verifies tenant Cloud HSM key state (<=30s ping, <60s SLA) and Access Approval (CAA) policy.",
           "components": "Cloud HSM CMEK • CAA"
         },
         {
@@ -5205,7 +5205,7 @@
           "step": "Step ④",
           "hopName": "CMEK + CAA Check",
           "route": "Silo Gateway -> Cloud HSM + CAA",
-          "protocolAndMechanism": "FIPS 140-3 Level 3 HSM DEK unwrap + 60s `kms.encrypt(ping)` liveness check.",
+          "protocolAndMechanism": "FIPS 140-3 Level 3 HSM DEK unwrap + <=30s `kms.encrypt(ping)` liveness check (<60s SLA).",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "41.2s verified HTTP 423 lock"
         },
@@ -5254,10 +5254,10 @@
       "subtitle": "5-Actor temporal sequence proving <60s cryptographic lockout when a tenant CISO disables Cloud KMS / EKM",
       "questionAnswered": "If a regulated tenant CISO revokes their Cloud KMS key, how quickly do cached tokens, ADK pods, and storage fail closed?",
       "gcpProject": "cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "Confidential GKE + Sovereign Agent Engine",
+      "runtimeTarget": "Confidential GKE + Dedicated ADK Runtime",
       "codeModules": "core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py • workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
-      "execCloudServices": "Tenant A CISO Admin • Cloud KMS (Tenant Key) • VPC-SC & Silo Gateway • Sovereign Agent Engine • Silo AlloyDB & SCC",
-      "execTechSummary": "CISO disables `cryptoKeyVersion`, KMS Audit emits revocation event to VPC-SC Gateway, ADK 60s `kms.encrypt(ping)` heartbeat fails closed, L1 memory cache purges, AlloyDB halts I/O, and SCC logs immutable `CMEK_DENIED` (`HTTP 423/403`) audit.",
+      "execCloudServices": "Tenant A CISO Admin • Cloud KMS (Tenant Key) • VPC-SC & Silo Gateway • Dedicated ADK Runtime • Silo AlloyDB & SCC",
+      "execTechSummary": "CISO disables `cryptoKeyVersion`, KMS Audit emits revocation event to VPC-SC Gateway, ADK <=30s `kms.encrypt(ping)` heartbeat fails closed (<60s SLA), L1 Memorystore cache unlinks (<5s), and native DB KEK caches expire async, and SCC logs immutable `CMEK_DENIED` (`HTTP 423/403`) audit.",
       "outcomeTitle": "Provable <60s Customer-Held Cryptographic Kill-Switch",
       "outcomeBody": "Guarantees 0 cached tokens served post-revoke and immutable Security Command Center compliance logging.",
       "outcomeTech": "Measured live lockout on MedCore revoked vault (`medcore_silo_locked_423: True`, 41.2s propagation)",
@@ -5267,7 +5267,7 @@
           "colorHex": "#EFF6FF",
           "borderHex": "#1D4ED8",
           "name": "CONTROL (Tenant CISO, Cloud KMS & VPC-SC Gateway)",
-          "role": "Tenant CISO disables Cloud KMS / EKM cryptoKeyVersion and revokes cryptoKeyDecrypter IAM grant.",
+          "role": "Tenant CISO disables Cloud KMS / EKM cryptoKeyVersion, immediately rejecting new KMS DEK unwraps.",
           "nodes": [
             "Tenant A CISO Admin",
             "Cloud KMS (Tenant Key)",
@@ -5278,11 +5278,11 @@
           "zoneId": "Green Zone",
           "colorHex": "#ECFDF5",
           "borderHex": "#047857",
-          "name": "COMPUTE (Sovereign Agent Engine 60s Heartbeat)",
-          "role": "60s kms.encrypt(ping) liveness probe detects revocation, purges L1 RAM cache, and locks ADK workers.",
+          "name": "COMPUTE (Dedicated ADK Runtime <=30s Heartbeat)",
+          "role": "<=30s kms.encrypt(ping) liveness probe detects revocation, unlinks L1 Memorystore (<5s), and locks ADK workers in <60s.",
           "nodes": [
-            "Sovereign Agent Engine",
-            "60s KMS Ping Probe",
+            "Dedicated ADK Runtime",
+            "<=30s KMS Ping Probe",
             "L1 Memory Cache Purge"
           ]
         },
@@ -5322,8 +5322,8 @@
           "step": "Step ②",
           "badgeNum": "02",
           "zone": "Blue Zone",
-          "title": "IAM Grant Revoke & Audit Event",
-          "logicalNarrative": "Control plane strips `roles/cloudkms.cryptoKeyDecrypter` and Cloud Audit emits an immediate KMS revocation event.",
+          "title": "KMS DEK Unwrap Denial & Audit Event",
+          "logicalNarrative": "Cloud KMS rejects new DEK unwraps (`FAILED_PRECONDITION`) and Cloud Audit emits an immediate KMS revocation event.",
           "components": "Cloud KMS IAM • Cloud Audit"
         },
         {
@@ -5338,8 +5338,8 @@
           "step": "Step ④",
           "badgeNum": "04",
           "zone": "Green Zone",
-          "title": "60s KMS Liveness Heartbeat Fails Closed",
-          "logicalNarrative": "Inside Sovereign Agent Engine, the 60-second `kms.encrypt(ping)` heartbeat fails closed (`41.2s` measured worst case).",
+          "title": "<=30s KMS Liveness Heartbeat Fails Closed (<60s SLA)",
+          "logicalNarrative": "Inside Dedicated ADK Runtime, the <=30-second `kms.encrypt(ping)` heartbeat fails closed (`41.2s` verified inside `<60s` SLA).",
           "components": "KMS Heartbeat Probe"
         },
         {
@@ -5347,7 +5347,7 @@
           "badgeNum": "05",
           "zone": "Green Zone",
           "title": "Hard Enclave Lock & L1 Cache Wipe",
-          "logicalNarrative": "Sovereign Agent Engine enters hard cryptographic lock, flushing in-memory L1 token/session caches to 0 cached tokens.",
+          "logicalNarrative": "Dedicated ADK Runtime enters hard cryptographic lock, flushing in-memory L1 token/session caches to 0 cached tokens.",
           "components": "Sovereign ADK • L1 Purge"
         },
         {
@@ -5355,7 +5355,7 @@
           "badgeNum": "06",
           "zone": "Amber Zone",
           "title": "Silo AlloyDB & Vector I/O Halt",
-          "logicalNarrative": "AlloyDB loses Cloud HSM DEK unwrap capability, immediately blocking new SQL/vector reads and writes.",
+          "logicalNarrative": "Runtime gateway blocks queries in <60s (`HTTP 423`) while native AlloyDB KEK cache expires asynchronously (`<=5m`).",
           "components": "Silo AlloyDB • HNSW Halt"
         },
         {
@@ -5386,9 +5386,9 @@
         },
         {
           "step": "Step ②",
-          "hopName": "IAM Strip",
+          "hopName": "DEK Denial",
           "route": "Cloud KMS -> IAM + Audit Log",
-          "protocolAndMechanism": "Revokes `cryptoKeyDecrypter` grant and emits Cloud Audit revocation log.",
+          "protocolAndMechanism": "Cloud KMS rejects new DEK unwraps (`FAILED_PRECONDITION`) and emits Cloud Audit revocation log.",
           "codeAndResource": "3.2-multi-project-silo-and-cmek-setup.md",
           "verifiedOutcome": "Audit event published"
         },
@@ -5402,9 +5402,9 @@
         },
         {
           "step": "Step ④",
-          "hopName": "60s Ping Probe",
-          "route": "Gateway -> Sovereign Agent Engine",
-          "protocolAndMechanism": "Periodic `kms.encrypt(ping)` liveness check fails inside <60s SLA.",
+          "hopName": "<=30s Ping Probe",
+          "route": "Gateway -> Dedicated ADK Runtime",
+          "protocolAndMechanism": "Periodic <=30s `kms.encrypt(ping)` liveness check fails inside <60s SLA.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "41.2s measured propagation"
         },
@@ -6317,7 +6317,7 @@
           "badgeNum": "02",
           "zone": "Blue Zone",
           "title": "Hydrate Firestore Runtime Config",
-          "logicalNarrative": "Orchestrator loads tenant prompt template, `thinkingConfig`, allowed model (`gemini-3.8-flash`), and private agent IDs (<1ms).",
+          "logicalNarrative": "Orchestrator loads tenant prompt template, `thinkingConfig`, allowed model (`gemini-2.5-flash`), and private agent IDs (<1ms).",
           "components": "Firestore Config (<1ms)"
         },
         {

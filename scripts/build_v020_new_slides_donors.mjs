@@ -81,9 +81,9 @@ const PART_SPECS = [
     execIdxB: 9,
     partFooterTitle: "MULTI-TENANT AGENTIC AI TAXONOMY & 5-HOP BASELINE",
     slideATitle: "Cymbal CloudOps Use Case & The 4-Layer Disaggregated Brain",
-    slideASub: "Priya's platform team serves FinVault and RetailStream from one stateless agent core by decoupling policy, reasoning, execution, and credentials.",
+    slideASub: "Cymbal CloudOps serves FinVault (Priya, SRE) and RetailStream from one stateless agent core by decoupling policy, reasoning, execution, and credentials.",
     tensionTitle: "Reference Topology Mandate",
-    tensionBody: "Priya (Lead Platform Architect at Cymbal CloudOps) must onboard regulated FinVault alongside commercial RetailStream without forking agent orchestration code across Pool, Bridge, and Silo tiers.",
+    tensionBody: "Cymbal CloudOps must onboard regulated FinVault (where Lead SRE Priya runs incident diagnostics) alongside commercial RetailStream without forking agent orchestration code across Pool, Bridge, and Silo tiers.",
     layers: [
       {
         num: "01",
@@ -155,7 +155,7 @@ const PART_SPECS = [
       ["BigQuery", "Analytical Lakehouse & Token Telemetry", "Native ROW ACCESS POLICY via SESSION_USER() + zero-PII SHA-256 OTel spans", "Verified 2-row scoped analytical view"],
     ],
     noteA: [
-      "Let's ground this architecture in Cymbal CloudOps, where lead architect Priya serves both regulated FinVault and high-velocity RetailStream from one codebase.",
+      "Let's ground this architecture in Cymbal CloudOps, which serves both regulated FinVault (where Lead SRE Priya triages production incidents) and commercial RetailStream from one codebase.",
       "Instead of coupling credentials, tools, and memory inside one monolith, our Disaggregated Brain splits execution across Policy Gateways, The Brain, The Hands in Agent Sandboxes in Gemini, and The Vault credential broker.",
       "That four-layer separation keeps orchestration stateless so commercial pools, hybrid bridges, and dedicated silos share the exact same engineering pipeline.",
     ],
@@ -177,7 +177,7 @@ const PART_SPECS = [
     slideATitle: "Pooled Cymbal CloudOps Use Case & Disaggregated Brain (Pattern A)",
     slideASub: "Serving 1,000+ commercial tenants concurrently in one shared project by separating stateless orchestration from gVisor sandboxes and The Vault.",
     tensionTitle: "Pattern A Pooled Density Goal",
-    tensionBody: "Priya's team co-hosts FinVault commercial workspaces and RetailStream inside one shared Google Cloud project while eliminating async heap bleed, /tmp carryover, and confused-deputy token replay.",
+    tensionBody: "Cymbal CloudOps co-hosts FinVault commercial workspaces (Priya, SRE) and RetailStream inside one shared Google Cloud project while eliminating async heap bleed, /tmp carryover, and confused-deputy token replay.",
     layers: [
       {
         num: "01",
@@ -249,7 +249,7 @@ const PART_SPECS = [
       ["BigQuery", "Pooled Telemetry & BI Analytics", "ROW ACCESS POLICY filtering by SESSION_USER() + parameterized tenant predicates", "Live Studio 7-row -> 2-row RLS proof"],
     ],
     noteA: [
-      "In our pooled architecture, Priya's team at Cymbal CloudOps co-hosts RetailStream and FinVault workspaces inside one shared project without risking cross-tenant state bleed.",
+      "In our pooled architecture, Cymbal CloudOps co-hosts RetailStream and FinVault workspaces inside one shared project without risking cross-tenant state bleed when Priya runs on-call diagnostics.",
       "The Disaggregated Brain makes high-density pooling safe: Policy Gateways lock Tenant, User, and Agent claims, The Brain stays stateless, The Hands run inside Agent Sandboxes in Gemini, and The Vault isolates OAuth secrets.",
       "Because workers hold zero cross-turn state in memory, we get high container utilization and shared prefix-cache efficiency with clean isolation.",
     ],
@@ -267,11 +267,11 @@ const PART_SPECS = [
     execTotal: 12,
     execIdxA: 4,
     execIdxB: 9,
-    partFooterTitle: "PATTERN B DEDICATED SOVEREIGN SILOS",
-    slideATitle: "Sovereign Cymbal CloudOps Use Case & Disaggregated Brain (Pattern B)",
-    slideASub: "Deploying the unchanged 4-layer Disaggregated Brain inside FinVault's dedicated VPC-SC, IAM PAB, and Cloud HSM CMEK enclave.",
-    tensionTitle: "Pattern B Sovereign Mandate",
-    tensionBody: "FinVault's CISO mandates zero shared infrastructure under OCC, EU DORA, HIPAA, and 21 CFR Part 11, while Priya's team refuses to maintain a forked sovereign codebase.",
+    partFooterTitle: "PATTERN B DEDICATED TENANT SILOS",
+    slideATitle: "Dedicated Silo Use Case & Disaggregated Brain (Pattern B)",
+    slideASub: "Deploying the unchanged 4-layer Disaggregated Brain inside FinVault's dedicated VPC-SC, IAM PAB, and Cloud HSM CMEK project.",
+    tensionTitle: "Pattern B Dedicated Silo Mandate",
+    tensionBody: "FinVault's CISO mandates zero shared infrastructure under OCC, EU DORA, HIPAA, and 21 CFR Part 11 for Priya's SRE workflows, while Cymbal CloudOps maintains zero forked agent code.",
     layers: [
       {
         num: "01",
@@ -279,7 +279,7 @@ const PART_SPECS = [
         title: "VPC-SC & IAM PAB Silo Boundary",
         bullets: [
           "Dedicated per-tenant GCP project wrapped in VPC Service Controls (0.0.0.0/0 deny).",
-          "IAM Principal Access Boundaries block cross-project credential replay unconditionally.",
+          "IAM Principal Access Boundaries allowlist-lock credentials to the silo project.",
         ],
         accent: C.blue, bg: C.blueBg, border: C.blueBorder,
       },
@@ -288,17 +288,17 @@ const PART_SPECS = [
         tag: "THE BRAIN",
         title: "Dedicated Runtime or Gemma 3 GKE",
         bullets: [
-          "Runs the identical ADK orchestrator against regional Gemini or air-gapped Gemma 3 27B.",
-          "60s Cloud KMS liveness heartbeat halts execution with HTTP 423 on key revocation.",
+          "Runs the identical ADK orchestrator on regional Gemini PT or private Gemma 3 27B.",
+          "30s Cloud KMS liveness heartbeat halts runtime turns in 41.2s (<60s SLA -> HTTP 423).",
         ],
         accent: C.green, bg: C.greenBg, border: C.greenBorder,
       },
       {
         num: "03",
         tag: "THE HANDS",
-        title: "Confidential SEV-SNP Sandboxes",
+        title: "Isolated Per-Session Sandboxes",
         bullets: [
-          "Agent Sandboxes in Gemini / private GKE nodes encrypt active RAM via AMD SEV-SNP.",
+          "Agent Sandboxes in Gemini isolate tool code in gVisor; GKE adds SEV-SNP CPU & TDX H100 GPU.",
           "Customer-signed skill bundles load strictly from CMEK-encrypted Silo buckets.",
         ],
         accent: C.amber, bg: C.amberBg, border: C.amberBorder,
@@ -314,43 +314,43 @@ const PART_SPECS = [
         accent: C.indigo, bg: C.indigoBg, border: C.indigoBorder,
       },
     ],
-    slideBTitle: "Sovereign Memory Bank Residency & 4-Engine CMEK Data Portability",
+    slideBTitle: "Dedicated Memory Bank Residency & 4-Engine CMEK Data Portability",
     slideBSub: "Every session checkpoint, Memory Bank instance, and database engine inside the silo binds to the customer's Cloud HSM key.",
     memCards: [
       {
         badge: "CMEK CHECKPOINTS",
         title: "Silo Firestore + <5s L1 Purge",
-        body: "Dedicated Firestore and Valkey checkpoints encrypt at rest with customer CMEK; KMS revocation triggers SCAN+UNLINK hot purge in under 5s.",
+        body: "Dedicated Firestore and Memorystore checkpoints encrypt at rest with customer CMEK; KMS disable triggers SCAN+UNLINK hot purge in under 5s.",
         accent: C.blue, bg: C.blueBg, border: C.blueBorder,
       },
       {
         badge: "DEDICATED MEMORY BANK",
         title: "Regional Residency & HSM Key",
-        body: "Provisions a dedicated per-tenant Memory Bank pinned to sovereign regions (europe-west4 / us-central1) under FIPS 140-3 Level 3 HSM keys.",
+        body: "Provisions a dedicated per-tenant Memory Bank pinned to approved regions (europe-west4 / us-central1) under FIPS 140-3 Level 3 HSM keys.",
         accent: C.teal, bg: C.tealBg, border: C.tealBorder,
       },
       {
         badge: "ZERO-EXFILTRATION EGRESS",
         title: "VPC-SC + Model Armor Lock",
-        body: "Combines SDN-level VPC Service Controls perimeter blocks with inline Model Armor PII/PHI screening and immutable SCC audit logs.",
+        body: "Combines VPC Service Controls perimeter blocks (plus regional PSC for Model Armor REP) with inline PII/PHI screening and SCC audit logs.",
         accent: C.indigo, bg: C.indigoBg, border: C.indigoBorder,
       },
     ],
     dbRows: [
-      ["AlloyDB", "Dedicated Silo Operational Vault", "Dedicated cluster encrypted with Cloud HSM CMEK + private VPC-SC endpoint only", "Instant I/O halt -> HTTP 423 on revoke"],
-      ["Cloud SQL", "Regulated Audit & Workflow Store", "Dedicated Enterprise Plus instance with customer CMEK + zero public IP", "KMS disable blocks new & active queries"],
-      ["Spanner", "Sovereign Regional Ledger", "Dedicated regional instance with CMEK encryption + IAM PAB principal lock", "Cryptographic key-revoke lock verified"],
-      ["BigQuery", "Sovereign Compliance & OTel Sink", "Dedicated CMEK dataset inside VPC-SC perimeter + SESSION_USER() audit views", "Live 'DISABLED' KMS fail-closed proof"],
+      ["AlloyDB", "Dedicated Silo Operational Vault", "Dedicated cluster encrypted with Cloud HSM CMEK + private VPC-SC endpoint only", "Runtime 423 (<60s) + DB KEK lock (<=5m)"],
+      ["Cloud SQL", "Regulated Audit & Workflow Store", "Dedicated Enterprise Plus instance with customer CMEK + zero public IP", "Runtime 423 (<60s) + DB KEK lock (<=10m)"],
+      ["Spanner", "Dedicated Regional Ledger", "Dedicated regional instance with CMEK encryption + IAM PAB principal lock", "Runtime 423 (<60s) + DB KEK lock (<=3h)"],
+      ["BigQuery", "Dedicated Compliance & OTel Sink", "Dedicated CMEK dataset inside VPC-SC perimeter + SESSION_USER() audit views", "Runtime 423 (<60s) + DISABLED proof (<=1h)"],
     ],
     noteA: [
-      "When FinVault's CISO requires physical isolation under EU DORA, HIPAA, and 21 CFR Part 11, Priya's team deploys our exact same Disaggregated Brain into a dedicated sovereign project.",
-      "Policy Gateways add VPC Service Controls and IAM Principal Access Boundaries, The Brain runs on regional Gemini or private Gemma 3, The Hands run on Confidential VMs, and The Vault binds to customer HSM keys.",
-      "That means engineering maintains zero code forks while giving regulated customers mathematical proof of blast-radius isolation.",
+      "When FinVault's CISO requires physical isolation under EU DORA, HIPAA, and 21 CFR Part 11 for Priya's SRE team, Cymbal CloudOps deploys our exact same Disaggregated Brain into a dedicated tenant project.",
+      "Policy Gateways add VPC Service Controls and IAM Principal Access Boundaries, The Brain runs on regional Gemini or private Gemma 3, The Hands run inside gVisor sandboxes and Confidential GKE nodes, and The Vault binds to customer HSM keys.",
+      "That means engineering maintains zero code forks while giving regulated customers hard project-level blast-radius isolation.",
     ],
     noteB: [
-      "Inside the sovereign silo, every Firestore checkpoint and dedicated Memory Bank instance is pinned to approved regions and wrapped in customer-managed Cloud HSM keys.",
-      "Across all four Google Cloud database engines, AlloyDB, Cloud SQL, Spanner, and BigQuery inherit that exact same CMEK kill-switch and VPC Service Controls perimeter.",
-      "The moment a customer disables their encryption key version, hot caches purge in under five seconds and every storage engine fails closed with HTTP 423 Locked.",
+      "Inside the dedicated silo, every Firestore checkpoint and regional Memory Bank instance is pinned to approved regions and wrapped in customer-managed Cloud HSM keys.",
+      "Across all four Google Cloud database engines, AlloyDB, Cloud SQL, Spanner, and BigQuery inherit that same CMEK boundary and VPC Service Controls perimeter.",
+      "Because native database KEK caches take minutes to hours to expire, our 30-second KMS heartbeat and sub-5-second Memorystore UNLINK halt runtime turns in 41.2 seconds with HTTP 423 Locked while storage engines shut down in the background.",
     ],
   },
   {
@@ -442,7 +442,7 @@ const PART_SPECS = [
       "Every spoke can reuse the exact same CIDR block without VPC peering limits, giving enterprise customers isolated data enclaves without control-plane sprawl.",
     ],
     noteB: [
-      "When a commercial customer upgrades mid-contract, Priya's team doesn't schedule weekend downtime: Firestore sessions and Memory Bank scopes dual-write and cut over via an atomic epoch flip.",
+      "When a commercial customer upgrades mid-contract, Cymbal CloudOps doesn't schedule weekend downtime: Firestore sessions and Memory Bank scopes dual-write and cut over via an atomic epoch flip.",
       "The four-engine portability matrix works identically across hybrid tiers, routing Standard traffic to shared row-level security and Enterprise traffic over Private Service Connect to CMEK spokes.",
       "Once SHA-256 checksum parity confirms complete backfill across AlloyDB, Cloud SQL, Spanner, or BigQuery, pooled records are cleanly tombstoned with zero dropped turns.",
     ],
@@ -459,7 +459,7 @@ const PART_SPECS = [
     slideATitle: "Capstone Use Case: Disaggregated Brain & The Multi-Agent Catalog",
     slideASub: "Combining Shared + Private A2A agents, Dynamic Runtime Skills, and keyless multi-cloud federation across Cymbal CloudOps's full portfolio.",
     tensionTitle: "Capstone Portfolio Synthesis",
-    tensionBody: "Priya's architecture board standardizes two binary governance questions to route every new customer across Pool (A), Hybrid (C), and Silo (B) while enabling private tenant specialist agents.",
+    tensionBody: "Cymbal CloudOps's architecture board standardizes two binary governance questions to route every new customer across Pool (A), Hybrid (C), and Silo (B) while enabling private tenant specialist agents.",
     layers: [
       {
         num: "01",
@@ -531,8 +531,8 @@ const PART_SPECS = [
       ["BigQuery", "10-SaaS Audit & Token Attribution", "SESSION_USER() Row Access Policy (Tier A) · Dedicated CMEK Datasets (Tiers C/B)", "30/30 multi-cloud assertions verified"],
     ],
     noteA: [
-      "In our capstone guide, Priya's team brings everything together by pairing the two-question topology selector with a governed multi-agent catalog.",
-      "Across all four Disaggregated Brain layers, shared orchestrators delegate safely over A2A to private tenant agents, hot-load verified skills into Agent Sandboxes in Gemini, and broker cross-cloud credentials.",
+      "In our capstone guide, Cymbal CloudOps brings everything together by pairing the two-question topology selector with a governed multi-agent catalog.",
+      "Across all four Disaggregated Brain layers, shared orchestrators delegate safely over A2A to FinVault's private specialist agent, hot-load verified skills into Agent Sandboxes in Gemini, and broker cross-cloud credentials.",
       "Whether a customer lands in Pooled, Hybrid Bridge, or Dedicated Silo, the exact same governance controls protect Google Cloud and ten external SaaS targets.",
     ],
     noteB: [
@@ -672,13 +672,13 @@ function addSlideA(pptx, spec, isExec) {
 
   const castCards = [
     {
-      role: "ISV OPERATOR • PRIYA (LEAD ARCHITECT)",
+      role: "SAAS PROVIDER • CYMBAL CLOUDOPS",
       desc: "Operates Shared Incident Diagnostic Agent on Gemini 2.5 Flash with 32k shared prefix caching and 2LO telemetry.",
       border: C.blueBorder, bg: C.white, accent: C.blueDark,
     },
     {
-      role: "REGULATED TENANT • FINVAULT BANK",
-      desc: "Google OIDC + Workspace & Jira 3LO, HIGH thinking (8,000 maxOut), private specialist agent, and CMEK mandate.",
+      role: "REGULATED TENANT • FINVAULT BANK (PRIYA, SRE)",
+      desc: "Okta / Google OIDC + Workspace & Jira 3LO, HIGH thinking (8,000 maxOut), private specialist agent, and CMEK mandate.",
       border: C.tealBorder, bg: C.white, accent: C.tealDark,
     },
     {
@@ -919,6 +919,27 @@ async function main() {
 
   const outPath = path.join(DRAFTS_DIR, "v020_slides_donors.pptx");
   await pptx.writeFile({ fileName: outPath });
+  const { execFileSync } = await import("child_process");
+  execFileSync("python3", [
+    "-B", "-c",
+    `import zipfile, os, re
+p = ${JSON.stringify(outPath)}
+tmp = p + ".tmp"
+with zipfile.ZipFile(p, "r") as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if re.match(r"^ppt/slides/slide\\d+\\.xml$", item.filename):
+            xml_s = data.decode("utf-8", errors="ignore")
+            counter = [0]
+            def _repl(m):
+                counter[0] += 1
+                return re.sub(r'\\bid="\\d+"', f'id="{counter[0]}"', m.group(0), count=1)
+            xml_s = re.sub(r'<(?:p:)?cNvPr\\b[^>]*?\\bid="\\d+"', _repl, xml_s)
+            data = xml_s.encode("utf-8")
+        zout.writestr(item, data)
+os.replace(tmp, p)
+`
+  ]);
   const sz = fs.statSync(outPath).size;
   console.log(`✅ Built 20 native v0.2.0 donor slides (${sz.toLocaleString()} bytes) -> ${outPath}`);
 }

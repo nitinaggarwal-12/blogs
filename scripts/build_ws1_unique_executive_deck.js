@@ -604,7 +604,7 @@ function buildSlide06() {
   const headers = ['Dimension', 'Pattern A: High-Density Pooled', 'Pattern B: Zero-Trust Sovereign Silos', 'Pattern C: Dynamic Hybrid PSC'];
   const rows = [
     ['Compute Model', 'Shared Cloud Run Gen2 / GKE Autopilot', 'Dedicated GKE Node Pool / Air-Gapped Gemma 3', 'Central Shared Hub + Dedicated PSC Spokes'],
-    ['LLM Endpoint', 'Shared Vertex AI Gemini 2.5 Flash', 'Dedicated Provisioned Throughput (gemini-3.8-flash)', 'Shared Gemini Pool + Burst to Dedicated Spoke'],
+    ['LLM Endpoint', 'Shared Vertex AI Gemini 2.5 Flash', 'Dedicated Provisioned Throughput (gemini-2.5-flash)', 'Shared Gemini Pool + Burst to Dedicated Spoke'],
     ['Prompt Caching', '90% Prefix Reuse (89.1% Token Cost Savings)', '0% Cross-Tenant (100% Sovereign Cache Partition)', 'Shared Baseline Cache + Private Spoke Caches'],
     ['Network Perimeter', 'Global ALB + Shared Cloud Armor L7 WAF', 'Strict VPC Service Controls Perimeter (No Egress)', 'Consumer/Producer Private Service Connect (PSC)'],
     ['Encryption (KMS)', 'Google-Managed Default or Shared Envelope KMS', 'Customer-Managed Cloud KMS CMEK (<60s Kill-Switch)', 'Shared KMS for Hub, CMEK for Dedicated Spokes'],
@@ -614,7 +614,7 @@ function buildSlide06() {
     ['Memory Namespace', 'Shared Vector Search with tenant_id filter', 'Isolated Vertex Search Index per Silo Project', 'Tiered Vector Search: Shared Core + Spoke Memory'],
     ['Rate Limiting', 'Memorystore Valkey Token Bucket (120 RPM)', 'Dedicated Compute Capacity (600 RPM Peak SLA)', 'Dynamic Token Bucket: 120 RPM Pool / 600 Spoke'],
     ['Deployment Time', 'Instant (Sub-second Tenant Metadata Onboarding)', 'Multi-Hour (Terraform Project & VPC-SC Spin-Up)', 'Instant Pool Onboarding + 0ms Tier Upgrade'],
-    ['Infrastructure Cost', 'Lowest ($4,100/mo for 950 tenants)', 'Highest ($15,800/mo base for 50 dedicated silos)', 'Optimal ($6,200/mo blended fleet average, 74% savings)'],
+    ['Infrastructure Cost', '1.0x Baseline (Shared Pool Across 950 Tenants)', '1.6x-1.8x Operational Overhead per Dedicated Silo', 'Optimal (74% Lower Fleet Overhead vs. All-Silo)'],
   ];
 
   const tableData = [headers.map(h => ({ text: h, options: { bold: true, color: WHITE, fill: G_BLUE, align: 'center', fontSize: 8.5 } }))];
@@ -685,7 +685,7 @@ function buildSlide07() {
       tint: G_GREEN_TINT,
       desc: 'Guarantees storage sovereignty, tenant-isolated vector memory, and cryptographically governed database transactions.',
       components: [
-        '• Model Inference: Managed Vertex AI Dedicated PT (gemini-3.8-flash) or Air-Gapped GKE Gemma 3.',
+        '• Model Inference: Managed Vertex AI Dedicated PT (gemini-2.5-flash) or Air-Gapped GKE Gemma 3.',
         '• AlloyDB Omni RLS: Enforces SET LOCAL app.current_tenant_id on every pooled connection.',
         '• Cloud KMS CMEK: Dedicated per-tenant encryption keys with <60s HTTP 423 revocation kill-switch.',
         '• BigQuery OpenTelemetry Ledger: Zero-PII SHA-256 token accounting for FinOps chargeback.',
