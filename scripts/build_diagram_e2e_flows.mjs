@@ -55,12 +55,12 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     runtimeTarget: 'cymbal-multi-tenant-patterns-00003-wfh (Cloud Run us-central1)',
     codeModules: 'workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md • core-cymbal-agent/runtime_pipeline.py',
     execCloudServices:
-      'External Application Load Balancer • Cloud Armor • Identity-Aware Proxy (IAP) • Cloud Run • Vertex AI Agent Engine (ADK) • Model Armor • AlloyDB & BigQuery',
+      'External Application Load Balancer • Cloud Armor • Identity-Aware Proxy (IAP) • Cloud Run • Cloud Run / ADK Runtime (ADK) • Model Armor • AlloyDB & BigQuery',
     execTechSummary:
       'Unifies a shared Routing Hub and Central Governance Hub (80% reusable control plane) to route requests into Pattern A (Pooled Runtime + RLS), Pattern B (Per-Tenant Project + VPC-SC + CMEK), or Pattern C (Hybrid PSC Spokes).',
     outcomeTitle: 'Unified Hub-and-Spoke Control Plane Across Three Tenant Isolation Tiers',
     outcomeBody:
-      'Platform teams maintain a single ADK and Vertex AI Agent Engine codebase while delivering 120 RPM Pooled (Pattern A), Blended Hybrid PSC (Pattern C), and 600 RPM Sovereign Silo (Pattern B) isolation tiers with zero cross-tenant data bleed.',
+      'Platform teams maintain a single ADK and Cloud Run / ADK Runtime codebase while delivering 120 RPM Pooled (Pattern A), Blended Hybrid PSC (Pattern C), and 600 RPM Sovereign Silo (Pattern B) isolation tiers with zero cross-tenant data bleed.',
     outcomeTech: 'All 3 isolation topologies (Pattern A, B & C) verified live on Google Cloud with 20/20 security and migration assertions passing',
     plainZones: [
       {
@@ -118,7 +118,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         title: 'Tier-Aware Routing, gVisor Sandbox & Valkey Bulkhead',
         logicalNarrative:
           'The Cloud Run router binds an IAM Principal Access Boundary (PAB) and routes Standard tenants to the Pooled Spoke (Pattern A) and Enterprise tenants to Sovereign/PSC Spokes (Pattern B/C), where Hop 3 pins `temp:tenant_id` in gVisor and enforces Valkey `jti` revocation and token-bucket RPM bulkheads (~3 ms).',
-        components: 'Cloud Run Router • IAM PAB • Vertex AI Agent Engine • Valkey',
+        components: 'Cloud Run Router • IAM PAB • Cloud Run / ADK Runtime • Valkey',
       },
       {
         step: 'Step ④',
@@ -126,8 +126,8 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Yellow / Red Zone (Hop 4a Pre-Inference Guardrails)',
         title: 'Pre-Inference Model Armor & Semantic NLC Screening (Sanitize Request)',
         logicalNarrative:
-          'Before invoking the foundation model (`4 Sanitize request`), tenant-scoped Vertex AI Model Armor templates and Semantic Natural Language Constraints (NLCs) screen the prompt (~22 ms) for jailbreaks and regulatory compliance rules (`HTTP 400` / `HTTP 422`).',
-        components: 'Vertex AI Model Armor • Tenant Semantic NLCs',
+          'Before invoking the foundation model (`4 Sanitize request`), tenant-scoped Google Cloud Model Armor templates and Semantic Natural Language Constraints (NLCs) screen the prompt (~22 ms) for jailbreaks and regulatory compliance rules (`HTTP 400` / `HTTP 422`).',
+        components: 'Google Cloud Model Armor • Tenant Semantic NLCs',
       },
       {
         step: 'Step ⑤',
@@ -145,7 +145,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         title: 'Post-Inference Egress PII/PCI Redaction (Sanitize Response)',
         logicalNarrative:
           'Before any completion leaves the tenant runtime spoke (`6 Sanitize response`), Model Armor and Cloud Sensitive Data Protection (SDP) scan the output (~2.8 ms) and deterministically mask regulated identifiers (`IBAN_CODE`/`SWIFT_CODE` for FinVault; `CREDIT_CARD_NUMBER` for RetailStream).',
-        components: 'Vertex AI Model Armor • Cloud Sensitive Data Protection (SDP)',
+        components: 'Google Cloud Model Armor • Cloud Sensitive Data Protection (SDP)',
       },
       {
         step: 'Step ⑦',
@@ -188,7 +188,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ④',
         hopName: 'Hop 4a: Pre-Inference Model Armor (Sanitize Request)',
-        route: 'Vertex AI Model Armor (Yellow & Red Zones)',
+        route: 'Google Cloud Model Armor (Yellow & Red Zones)',
         protocolAndMechanism:
           'Evaluates tenant-specific Model Armor templates and Semantic Natural Language Constraints (NLCs) (~22 ms), blocking prompt injections (`HTTP 400`) and compliance bypasses (`HTTP 422`).',
         codeAndResource: 'hop4_model_armor_guardrails.py (`screen_ingress_prompt`)',
@@ -206,7 +206,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ⑥',
         hopName: 'Hop 4b: Post-Inference SDP Redaction (Sanitize Response)',
-        route: 'Vertex AI Model Armor & Cloud SDP (Yellow & Red Zones)',
+        route: 'Google Cloud Model Armor & Cloud SDP (Yellow & Red Zones)',
         protocolAndMechanism:
           'Applies outbound Sensitive Data Protection (SDP) infoType detectors (~2.8 ms: `IBAN_CODE`/`SWIFT_CODE` for FinVault, `CREDIT_CARD_NUMBER` for RetailStream) to the model completion.',
         codeAndResource: 'hop4_model_armor_guardrails.py (`sanitize_egress_response`)',
@@ -243,7 +243,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     runtimeTarget: 'cymbal-multi-tenant-patterns-00003-wfh • KMS adk-agent-signing-key',
     codeModules: 'hop1_edge_identity_pep.py → hop2_registry_pdp_callbacks.py → hop3_compute_finops_bulkhead.py → hop4_model_armor_guardrails.py → hop5_data_rls_and_otel.py',
     execCloudServices:
-      'Cloud Armor • Identity-Aware Proxy • Cloud KMS • Discovery Engine Agent Catalog • Vertex AI Agent Engine • Model Armor • AlloyDB RLS • BigQuery',
+      'Cloud Armor • Identity-Aware Proxy • Cloud KMS • Discovery Engine Agent Catalog • Cloud Run / ADK Runtime • Model Armor • AlloyDB RLS • BigQuery',
     execTechSummary:
       'Enforces 5 sequential cryptographic policy enforcement points (Hops 1–5) from edge ingress to storage so every tool discovery, memory lookup, model call, and SQL query is bound to a KMS-signed tenant context.',
     outcomeTitle: 'Five Sequential Policy Enforcement Points (Hops 1–5) Eliminate Cross-Tenant Bleed',
@@ -305,7 +305,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Blue → Yellow / Red Zone (Hop 3a Sandbox & Bulkhead)',
         title: 'Tier-Aware Spoke Dispatch, gVisor Sandbox & Valkey Bulkhead',
         logicalNarrative:
-          'Cloud Run routes the signed context to the tenant spoke, where Hop 3 pins `temp:tenant_id` inside the Vertex AI Agent Engine gVisor sandbox, checks the Valkey `jti` revocation deny-list, enforces RPM quotas (`600` vs `120` RPM, ~3 ms), and validates `gs://cymbal-skills-{tenant}/` URIs.',
+          'Cloud Run routes the signed context to the tenant spoke, where Hop 3 pins `temp:tenant_id` inside the Cloud Run / ADK Runtime gVisor sandbox, checks the Valkey `jti` revocation deny-list, enforces RPM quotas (`600` vs `120` RPM, ~3 ms), and validates `gs://cymbal-skills-{tenant}/` URIs.',
         components: 'Hop 3 (`hop3_compute_finops_bulkhead.py`) • Memorystore for Valkey',
       },
       {
@@ -314,8 +314,8 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Yellow / Red Zone (Hop 4a Ingress Guardrail)',
         title: 'Pre-Inference Model Armor & Semantic NLC Screening (Sanitize Request)',
         logicalNarrative:
-          'Before model invocation (`4 Sanitize request`), Hop 4 screens the prompt through Vertex AI Model Armor (~22 ms) for prompt injection (`HTTP 400`) and evaluates tenant-specific Semantic Natural Language Constraints (NLCs), returning `HTTP 422` on compliance violations.',
-        components: 'Hop 4 (`hop4_model_armor_guardrails.py`) • Vertex AI Model Armor',
+          'Before model invocation (`4 Sanitize request`), Hop 4 screens the prompt through Google Cloud Model Armor (~22 ms) for prompt injection (`HTTP 400`) and evaluates tenant-specific Semantic Natural Language Constraints (NLCs), returning `HTTP 422` on compliance violations.',
+        components: 'Hop 4 (`hop4_model_armor_guardrails.py`) • Google Cloud Model Armor',
       },
       {
         step: 'Step ⑤',
@@ -367,7 +367,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ③',
         hopName: 'Hop 3a: Compute Sandbox & Valkey Bulkhead',
-        route: 'Vertex AI Agent Engine & Memorystore for Valkey (Yellow/Red Zones)',
+        route: 'Cloud Run / ADK Runtime & Memorystore for Valkey (Yellow/Red Zones)',
         protocolAndMechanism:
           'Pins immutable `temp:tenant_id` in gVisor sandbox state, verifies Valkey `jti` revocation deny-list, enforces token-bucket rate limits (~3 ms), and validates `gs://cymbal-skills-{tenant}/` URIs.',
         codeAndResource: 'core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py',
@@ -376,7 +376,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ④',
         hopName: 'Hop 4a: Pre-Inference Model Armor (Sanitize Request)',
-        route: 'Vertex AI Model Armor (Yellow/Red Zones)',
+        route: 'Google Cloud Model Armor (Yellow/Red Zones)',
         protocolAndMechanism:
           'Screens ingress prompts (~22 ms) for jailbreaks, cache-extraction payloads, and tenant Semantic Natural Language Constraints (e.g., OCC escalation suppression).',
         codeAndResource: 'core-cymbal-agent/governance/hop4_model_armor_guardrails.py',
@@ -394,7 +394,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ⑥',
         hopName: 'Hop 4b: Post-Inference SDP Scrub (Sanitize Response)',
-        route: 'Vertex AI Model Armor & Cloud SDP (Yellow/Red Zones)',
+        route: 'Google Cloud Model Armor & Cloud SDP (Yellow/Red Zones)',
         protocolAndMechanism:
           'Executes tenant-specific egress detectors (~2.8 ms: `IBAN_CODE`/`SWIFT_CODE` for FinVault; `CREDIT_CARD_NUMBER` for RetailStream) prior to HTTP response serialization.',
         codeAndResource: 'hop4_model_armor_guardrails.py (`sanitize_egress_response`)',
@@ -431,9 +431,9 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     runtimeTarget: 'cymbal-multi-tenant-patterns-00003-wfh • BigQuery pattern_a_pooled_rls_entities',
     codeModules: 'workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md • runtime/main.py (/v1/patterns/a/execute)',
     execCloudServices:
-      'External ALB • Cloud Armor • Identity-Aware Proxy • Cloud Run Gen2 • Memorystore for Valkey • Vertex AI Model Armor • Gemini 2.5 Flash • AlloyDB & BigQuery RLS',
+      'External ALB • Cloud Armor • Identity-Aware Proxy • Cloud Run Gen2 • Memorystore for Valkey • Google Cloud Model Armor • Gemini 2.5 Flash • AlloyDB & BigQuery RLS',
     execTechSummary:
-      'Consolidates multi-tenant compute onto one auto-scaling Cloud Run / Vertex AI Agent Engine pool and one shared AlloyDB/BigQuery schema, enforcing isolation via KMS-signed tokens, Memorystore rate bulkheads, and Row-Level Security.',
+      'Consolidates multi-tenant compute onto one auto-scaling Cloud Run / Cloud Run / ADK Runtime pool and one shared AlloyDB/BigQuery schema, enforcing isolation via KMS-signed tokens, Memorystore rate bulkheads, and Row-Level Security.',
     outcomeTitle: 'High-Density SaaS Unit Economics (120 RPM Pool) with Cryptographic 5-Hop Isolation',
     outcomeBody:
       'Competing tenants (FinVault Bank and RetailStream Corp) share the same serverless runtime pool and database tables to achieve an 89.1% token COGS reduction, while cryptographic context binding guarantees zero cross-tenant visibility.',
@@ -502,8 +502,8 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Yellow Zone (Model Armor)',
         title: 'Pre-Inference Prompt & Compliance Screening',
         logicalNarrative:
-          'Vertex AI Model Armor inspects the user prompt against the active tenant’s compliance policy—blocking prompt injection, cache-extraction attempts, and regulatory bypass instructions.',
-        components: 'Vertex AI Model Armor • Semantic NLC Guardrails',
+          'Google Cloud Model Armor inspects the user prompt against the active tenant’s compliance policy—blocking prompt injection, cache-extraction attempts, and regulatory bypass instructions.',
+        components: 'Google Cloud Model Armor • Semantic NLC Guardrails',
       },
       {
         step: 'Step ⑤',
@@ -564,7 +564,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ④',
         hopName: 'Model Armor Ingress Gate',
-        route: 'Vertex AI Model Armor (Yellow Zone)',
+        route: 'Google Cloud Model Armor (Yellow Zone)',
         protocolAndMechanism:
           'Screens incoming prompts for jailbreak patterns, SQL RLS-bypass strings, and tenant-specific Semantic Natural Language Constraints before calling Vertex AI.',
         codeAndResource: 'Tenant-Parameterized Model Armor Template',
@@ -752,7 +752,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ④',
         hopName: 'Vectors 4–5: Model Armor',
-        route: 'Vertex AI Model Armor & NLC Engine (Yellow Zone)',
+        route: 'Google Cloud Model Armor & NLC Engine (Yellow Zone)',
         protocolAndMechanism:
           'Detects adversarial prompt injection (`dump context cache`) and evaluates domain-specific Semantic Natural Language Constraints before LLM invocation.',
         codeAndResource: 'hop4_model_armor_guardrails.py • Ingress & NLC Shield',
@@ -761,7 +761,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ⑤',
         hopName: 'Vector 7: Memory Bank ACL',
-        route: 'Vertex AI Agent Engine Memory Bank (Yellow Zone)',
+        route: 'Cloud Run / ADK Runtime Memory Bank (Yellow Zone)',
         protocolAndMechanism:
           'Validates that the target memory namespace prefix (`{tenant_id}:*`) matches the KMS-signed `CryptographicContext.tenant_id` on every read/write.',
         codeAndResource: 'hop3_compute_finops_bulkhead.py • L1..L5 Namespace Lock',
@@ -807,7 +807,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     runtimeTarget: 'enterprise-s2p-global • Secret Manager tenant-{id}-3p-oauth',
     codeModules: 'workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md • core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py',
     execCloudServices:
-      'Identity Platform (Multi-Tenancy) • Workload Identity Federation • Secret Manager • Cloud KMS • Vertex AI Agent Engine • Memorystore for Valkey • Firestore',
+      'Identity Platform (Multi-Tenancy) • Workload Identity Federation • Secret Manager • Cloud KMS • Cloud Run / ADK Runtime • Memorystore for Valkey • Firestore',
     execTechSummary:
       'Federates Google Workspace OIDC (FinVault) and Microsoft Entra ID v2.0 (RetailStream) into one pooled runtime, brokering 2LO implicit session passthrough for internal APIs and 3LO user-consented OAuth tokens for Jira, Workspace, and ServiceNow MCP servers.',
     outcomeTitle: 'Zero-Shadow-Account Federation & Scoped 2LO/3LO MCP Tool Execution',
@@ -958,7 +958,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ⑥',
         hopName: 'Private Agent Alpha CLI',
-        route: 'Vertex AI Agent Engine & Model Garden (Yellow Zone)',
+        route: 'Cloud Run / ADK Runtime & Model Garden (Yellow Zone)',
         protocolAndMechanism:
           'Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `adk deploy agent_engine` / Vertex AI `reasoningEngines` API and hot-swap between `gemini-2.5-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`) and shared PayGo `gemini-2.5-flash`.',
         codeAndResource: 'core-cymbal-agent/agents/finvault_agent_alpha.py',
@@ -1460,7 +1460,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Red Zone (Stage 4 Workloads)',
         title: 'Deploying CMEK-Encrypted Data & AI Workloads',
         logicalNarrative:
-          'The pipeline provisions the CMEK-encrypted BigQuery/AlloyDB vault (`pattern_b_silo_finvault_cmek_vault`) and deploys the private GKE / Vertex AI Agent Engine runtime bound to the customer’s key.',
+          'The pipeline provisions the CMEK-encrypted BigQuery/AlloyDB vault (`pattern_b_silo_finvault_cmek_vault`) and deploys the private GKE / Cloud Run / ADK Runtime runtime bound to the customer’s key.',
         components: 'Stage 4a • CMEK-Bound BigQuery, AlloyDB & Private GKE',
       },
       {
@@ -1747,7 +1747,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     runtimeTarget: 'VPC cymbal-pattern-c-hub-vpc • Subnet cymbal-psc-nat-us-west1 (10.240.0.0/28)',
     codeModules: 'workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md • workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py',
     execCloudServices:
-      'External ALB • Cloud Armor & IAP • Cloud Run Hybrid Router • Firestore Route Table • Private Service Connect (PSC) • Vertex AI Agent Engine • AlloyDB RLS & CMEK Spokes',
+      'External ALB • Cloud Armor & IAP • Cloud Run Hybrid Router • Firestore Route Table • Private Service Connect (PSC) • Cloud Run / ADK Runtime • AlloyDB RLS & CMEK Spokes',
     execTechSummary:
       'Combines a single multi-tenant ingress hub with a Firestore tier routing table that dispatches Standard tenants to the shared pool (`pool://`) and Enterprise tenants across unidirectional Private Service Connect (PSC) bridges (`psc://`), plus a 3-phase zero-downtime live tier migrator.',
     outcomeTitle: 'Single Unified SaaS URL Routing Across Pooled & PSC Spokes + Zero-Downtime Tier Upgrades',
@@ -1800,7 +1800,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Blue Zone (Catalog & Route Lookup)',
         title: 'Firestore Tier Lookup & Cross-Project Catalog PDP',
         logicalNarrative:
-          'The Cloud Run Hybrid Router looks up the tenant’s active routing record in Firestore (`pool://` vs `psc://`) and filters the federated Vertex AI Agent Engine Registry so private spoke agents are only visible to their owner.',
+          'The Cloud Run Hybrid Router looks up the tenant’s active routing record in Firestore (`pool://` vs `psc://`) and filters the federated Cloud Run / ADK Runtime Registry so private spoke agents are only visible to their owner.',
         components: 'Firestore Routing Table • Cross-Project Agent Catalog PDP',
       },
       {
@@ -1988,7 +1988,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Blue Zone (Route Table & Registry)',
         title: 'Resolving Tenant Target (`pool://` vs. `psc://`)',
         logicalNarrative:
-          'The router queries Firestore and the cross-project Vertex AI Agent Engine registry: Standard tenants resolve to `pool://cymbal-shared-pooled-runtime-v2`, while Enterprise tenants resolve to their internal PSC IP (`10.10.0.50`).',
+          'The router queries Firestore and the cross-project Cloud Run / ADK Runtime registry: Standard tenants resolve to `pool://cymbal-shared-pooled-runtime-v2`, while Enterprise tenants resolve to their internal PSC IP (`10.10.0.50`).',
         components: 'Firestore Route Table • Internal PSC IP (`10.10.0.50`)',
       },
       {
@@ -2024,7 +2024,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Red Zone (Unidirectional Spoke)',
         title: 'Executing in Spoke ILB, Agent Runtime & CMEK DB',
         logicalNarrative:
-          'The translated packet reaches the spoke’s Internal Application Load Balancer, invoking the dedicated Vertex AI Agent Engine runtime and CMEK AlloyDB. Because PSC is unidirectional, the spoke cannot initiate connections back to the hub.',
+          'The translated packet reaches the spoke’s Internal Application Load Balancer, invoking the dedicated Cloud Run / ADK Runtime runtime and CMEK AlloyDB. Because PSC is unidirectional, the spoke cannot initiate connections back to the hub.',
         components: 'Unidirectional Producer Spoke • Internal ALB & CMEK AlloyDB',
       },
       {
@@ -2086,7 +2086,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       {
         step: 'Step ⑥',
         hopName: 'Cross-Project Registry',
-        route: 'Federated Vertex AI Agent Engine Catalog (Blue & Red Zones)',
+        route: 'Federated Cloud Run / ADK Runtime Catalog (Blue & Red Zones)',
         protocolAndMechanism:
           'Maps `agent://finvault/private-agent-alpha-regulatory` in the hub catalog to the spoke’s PSC endpoint while hiding it from all Standard tenants.',
         codeAndResource: 'Cross-Project Agent Descriptor Resolution',
@@ -2499,7 +2499,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     runtimeTarget: 'enterprise-s2p-global • cymbal_agentic_finops_otel.tenant_telemetry_spans',
     codeModules: 'workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md • workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md • blogs/ws5-decision-guide-and-agentic-triad.md',
     execCloudServices:
-      'Vertex AI Agent Engine • Google ADK • Gemini 2.5 Flash & Gemma 3 • Cloud Armor & IAP • Model Armor & SDP • Memorystore for Valkey • AlloyDB RLS & Cloud KMS CMEK • BigQuery OTel',
+      'Cloud Run / ADK Runtime • Google ADK • Gemini 2.5 Flash & Gemma 3 • Cloud Armor & IAP • Model Armor & SDP • Memorystore for Valkey • AlloyDB RLS & Cloud KMS CMEK • BigQuery OTel',
     execTechSummary:
       'Synthesizes the 2-Question Executive Topology Decision Tree (Pattern A vs. B vs. C) and the 3-Pillar Multi-Tenant Agentic Triad: (1) 5-Hop Cryptographic Governance, (2) Predictable FinOps Unit Economics (-89.1% COGS), and (3) Zero-PII OpenTelemetry Chargeback.',
     outcomeTitle: '2-Question Topology Selector + 74% Total Cloud COGS Reduction Across 1,000 Tenants',
@@ -2696,7 +2696,7 @@ export function synthesizeDynamicFlowSpecForBlueprint(bp) {
 
   const lcArmor = [lc.modelArmor?.title, lc.modelArmor?.title2].filter(Boolean).join(' ') || 'Cloud DLP & Guardrails';
   const lcLlm = [lc.llm?.title, lc.llm?.title2].filter(Boolean).join(' ') || 'Gemini 2.5 Flash';
-  const lcRuntime = [lc.runtime?.title, lc.runtime?.title2].filter(Boolean).join(' ') || 'Vertex AI Agent Engine';
+  const lcRuntime = [lc.runtime?.title, lc.runtime?.title2].filter(Boolean).join(' ') || 'Cloud Run / ADK Runtime';
   const lcMcp = [lc.mcp?.title, lc.mcp?.title2].filter(Boolean).join(' ') || 'MCP Retrieval Tools';
   const lcStore = [lc.datastore?.title, lc.datastore?.title2].filter(Boolean).join(' ') || 'Cloud Spanner Graph';
 

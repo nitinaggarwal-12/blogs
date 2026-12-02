@@ -72,7 +72,7 @@
       <mxCell id="t_main" value="Runtime isolation guardrails and hard cloud quotas" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#202124;fontSize=24;fontStyle=1;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
         <mxGeometry x="68" y="26" width="768" height="37" as="geometry" />
       </mxCell>
-      <mxCell id="t_sub" value="Slide 36 of 54 • 3 runtime isolation guardrails and 4 hard Google Cloud quota ceilings enforced before production rollout" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=14;fontStyle=0;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
+      <mxCell id="t_sub" value="3 runtime isolation guardrails and 4 hard Google Cloud quota ceilings enforced before production rollout" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=14;fontStyle=0;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
         <mxGeometry x="68" y="69" width="1074" height="21" as="geometry" />
       </mxCell>
       <mxCell id="s17_lhdr" value="Sub-millisecond state &amp; cache isolation" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#202124;fontSize=18;fontStyle=1;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">

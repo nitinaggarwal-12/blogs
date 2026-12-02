@@ -10,7 +10,7 @@ export const WS4_WS5_SPECS = [
       authors: 'Google Cloud Forward Deployed Engineering (FDE) & AI Platform Architecture Team',
       target_audience: 'Cloud Architects, Platform Product Managers, and FinOps Leads operating tiered B2B SaaS on Google Cloud',
       reading_time: '13 min read',
-      tags: ['Pattern C', 'Hybrid Architecture', 'Private Service Connect', 'Hub-and-Spoke', 'Zero-Downtime Migration', 'Vertex AI Agent Engine', 'ADK', 'CMEK', 'AlloyDB RLS', 'FinOps', 'Multi-Tenancy'],
+      tags: ['Pattern C', 'Hybrid Architecture', 'Private Service Connect', 'Hub-and-Spoke', 'Zero-Downtime Migration', 'Cloud Run / ADK Runtime', 'ADK', 'CMEK', 'AlloyDB RLS', 'FinOps', 'Multi-Tenancy'],
       canonical_architecture: 'https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system',
       diagrams: ['ws4-pattern-c-hybrid-psc-and-migration', 'ws4-hub-and-spoke-demo-env-setup-topology', 'ws4-zero-downtime-tier-upgrade-sequence', 'ws4-terraform-hybrid-psc-blueprint-resource-graph'],
       editable_slides: 'slides/ws4-pattern-c-hybrid-editable-slides.pptx',
@@ -49,7 +49,7 @@ Before examining the Pattern C dynamic hybrid routing topology and 3-phase live 
         zones: [
           { name: 'Unified Hybrid Routing and Identity Hub (`cymbal-hybrid-hub-prod`)', colorLabel: 'Zone 1 — Blue container `#aecbfa`', desc: 'Terminates all Standard and Enterprise traffic at one External Application Load Balancer, strips forged headers in Cloud Armor, verifies OIDC/Entra JWTs in IAP (`Hop 1`), and queries the Firestore Route Table in the Cloud Run Hybrid Router to dispatch turns to `pool://` or `psc://`.' },
           { name: 'Federated Agent Catalog, KMS, and Live Migration Hub', colorLabel: 'Zone 2 — Green container `#ceead6`', desc: 'Synchronizes private spoke agent descriptors (`Agent Alpha`) into the hub\'s Discovery Engine Catalog PDP (`Hop 2`), orchestrates the 3-phase Zero-Downtime Tier Migration Engine (`pattern_c_hybrid_router_and_migrator.py`), and aggregates cross-tier BigQuery FinOps telemetry (`Hop 5`).' },
-          { name: 'Shared Pooled Runtime Spoke (Standard Tier — `pool://`)', colorLabel: 'Zone 3 — Left amber container `#feefc3`', desc: 'Serves Standard-tier tenants (`RetailStream Corp` prior to upgrade) inside the shared Vertex AI Agent Engine runtime (`4,000` token cap, `120 RPM`) with 90% shared `ContextCacheConfig` savings and shared AlloyDB RLS.' },
+          { name: 'Shared Pooled Runtime Spoke (Standard Tier — `pool://`)', colorLabel: 'Zone 3 — Left amber container `#feefc3`', desc: 'Serves Standard-tier tenants (`RetailStream Corp` prior to upgrade) inside the shared Cloud Run / ADK Runtime runtime (`4,000` token cap, `120 RPM`) with 90% shared `ContextCacheConfig` savings and shared AlloyDB RLS.' },
           { name: 'Dedicated Enterprise PSC Spoke (`psc://10.10.0.50/...`)', colorLabel: 'Zone 4 — Right coral container `#fad2cf`', desc: 'Serves Enterprise tenants (`FinVault Bank` and upgraded `RetailStream Corp`) across unidirectional Private Service Connect (`ServiceAttachment`) inside a dedicated VPC-SC perimeter with `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) budgets, dedicated CMEK AlloyDB, and private `Agent Alpha` (`gemini-2.5-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`) on Dedicated Provisioned Throughput).' }
         ],
         stepsIntro: `The numbered callouts (\`1\`–\`7\`) on Figure 1 trace dynamic tier routing and cross-project PSC execution—matching the exact visual arrow badge labels on the architecture canvas (and canonical 5-Hop stages \`1 Request\`, \`2 Request\`, \`3 Route\`, \`4 Sanitize request\`, \`5 Generates response\`, \`6 Sanitize response\`, and \`7 Sanitized response\` across sub-hops \`Hop 3a/3b\`, \`Hop 4a/4b\`, and \`Hop 5a/5b\` in [\`runtime_pipeline.py\`](../core-cymbal-agent/runtime_pipeline.py)):`,
@@ -121,7 +121,7 @@ Before examining the Pattern C dynamic hybrid routing topology and 3-phase live 
         zones: [
           { name: 'Hub Provider (`google.hub`) Edge and Router Resources', colorLabel: 'Zone 1 — Blue container `#aecbfa`', desc: 'Provisions `google_cloud_run_v2_service.hybrid_router`, Direct VPC Egress subnets, and Firestore routing collections in `cymbal-hybrid-hub-prod`.' },
           { name: 'Cross-Project PSC Handshake and Federated Registry', colorLabel: 'Zone 2 — Green container `#ceead6`', desc: 'Links `google_compute_forwarding_rule.psc_consumer` in the hub to `google_compute_service_attachment.psc_producer` in each spoke with `ACCEPT_MANUAL` project allowlists.' },
-          { name: 'Shared Pool Resources in Hub Project', colorLabel: 'Zone 3 — Left amber container `#feefc3`', desc: 'Provisions the pooled Vertex AI Agent Engine runtime, Memorystore for Valkey, and shared AlloyDB RLS cluster.' },
+          { name: 'Shared Pool Resources in Hub Project', colorLabel: 'Zone 3 — Left amber container `#feefc3`', desc: 'Provisions the pooled Cloud Run / ADK Runtime runtime, Memorystore for Valkey, and shared AlloyDB RLS cluster.' },
           { name: 'Spoke Provider (`google.spoke`) Sovereign Resources', colorLabel: 'Zone 4 — Right coral container `#fad2cf`', desc: 'Provisions isolated spoke VPCs, `cymbal-psc-nat-us-west1` (`/28` `10.240.0.0/28`) NAT subnets, Internal ALBs, spoke Agent Engine runtimes, and CMEK AlloyDB clusters.' }
         ],
         stepsIntro: `The seven numbered badges (\`1\`–\`7\`) on Figure 4 trace the multi-project Terraform DAG:`,
@@ -129,7 +129,7 @@ Before examining the Pattern C dynamic hybrid routing topology and 3-phase live 
           { title: 'Badge 1 (`1 terraform apply`) — Initialize `google.hub` and `google.spoke` Terraform providers', body: 'Configure dual provider aliases in [`4.6-terraform-hybrid-psc-blueprint/main.tf`](../workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf) targeting `cymbal-hybrid-hub-prod` and `cymbal-{tenant}-spoke-prod`.' },
           { title: 'Badge 2 (`2 terraform apply`) — Provision hub Cloud Run Hybrid Router and Firestore route table', body: 'Deploy `google_cloud_run_v2_service.hybrid_router` with Direct VPC Egress and seed `google_firestore_document.tenant_routes`.' },
           { title: 'Badge 3 (`3 Reserve INTERNAL address in subnet`) — Reserve static internal PSC consumer IPs (`10.10.0.50`, `10.10.0.51`)', body: 'Provision `google_compute_address.psc_consumer_ip` inside the hub VPC subnet (`10.10.0.0/20`).' },
-          { title: 'Badge 4 (`4 Consume output`) — Provision shared Pattern A pool resources in Zone 3', body: 'Deploy the shared Vertex AI Agent Engine pool, Memorystore for Valkey bulkhead, and shared AlloyDB RLS cluster in the hub project.' },
+          { title: 'Badge 4 (`4 Consume output`) — Provision shared Pattern A pool resources in Zone 3', body: 'Deploy the shared Cloud Run / ADK Runtime pool, Memorystore for Valkey bulkhead, and shared AlloyDB RLS cluster in the hub project.' },
           { title: 'Badge 5 (`5 Resolve psc:// target`) — Seed Firestore route entries linking `pool://` and `psc://` URIs', body: 'Bind Standard tenants to `pool://` and Enterprise tenants to the reserved PSC consumer IPs.' },
           { title: 'Badge 6 (`6 Route via PSC`) — Provision spoke VPC, `/28` PSC NAT subnet (`10.240.0.0/28`), and Spoke Internal ALB', body: 'Using `provider = google.spoke`, create the spoke network, `purpose = "PRIVATE_SERVICE_CONNECT"` NAT subnet, Internal ALB, spoke Agent Engine runtime, and CMEK AlloyDB.' },
           { title: 'Badge 7 (`7 target = service attachment.id`) — Bind `google_compute_forwarding_rule.psc_consumer` to `google_compute_service_attachment.psc_producer`', body: 'Wire the hub consumer forwarding rule `target` to the spoke producer `ServiceAttachment` URI with `connection_preference = "ACCEPT_MANUAL"`.' }
@@ -186,7 +186,7 @@ Pattern C (Dynamic Hybrid Hub-and-Spoke Architecture) uses the following Google 
 
 ### Federated agent catalog, runtime tiers, and foundation models
 
-- [Vertex AI Agent Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview) and [Agent Development Kit (ADK)](https://google.github.io/adk-docs/): Power both the shared Standard-tier runtime pool in the hub project and the isolated Enterprise-tier runtimes in each PSC spoke project.
+- [Cloud Run / ADK Runtime](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview) and [Agent Development Kit (ADK)](https://google.github.io/adk-docs/): Power both the shared Standard-tier runtime pool in the hub project and the isolated Enterprise-tier runtimes in each PSC spoke project.
 - [Discovery Engine Agent Catalog](https://cloud.google.com/generative-ai-app-builder/docs): Federates spoke-private agent descriptors (\`agent://finvault/private-agent-alpha-regulatory\`) into the central Hop 2 Policy Decision Point while enforcing \`HTTP 403 Forbidden\` against unauthorized callers.
 - [Gemini 2.5 Flash on Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models): Combines shared \`ContextCacheConfig\` (90% prefix discount) for Standard-tier pooled tenants with Dedicated Provisioned Throughput (\`gemini-2.5-flash\` + \`X-Vertex-AI-LLM-Request-Type: dedicated\`) in Enterprise spokes.
 
@@ -309,7 +309,7 @@ Open the [Workstream 4 Editable Google Slides Deck (\`ws4-pattern-c-hybrid-edita
       authors: 'Google Cloud Forward Deployed Engineering (FDE) & AI Platform Architecture Team',
       target_audience: 'CTOs, Principal Architects, CISOs, and Platform Product Managers designing multi-tenant AI platforms on Google Cloud',
       reading_time: '14 min read',
-      tags: ['Multi-Tenancy', 'Vertex AI Agent Engine', 'ADK', 'Decision Guide', 'Zero Trust', 'FinOps', 'OpenTelemetry', 'VPC-SC', 'Private Service Connect', 'AlloyDB RLS'],
+      tags: ['Multi-Tenancy', 'Cloud Run / ADK Runtime', 'ADK', 'Decision Guide', 'Zero Trust', 'FinOps', 'OpenTelemetry', 'VPC-SC', 'Private Service Connect', 'AlloyDB RLS'],
       canonical_architecture: 'https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system',
       diagrams: ['ws5-decision-tree-and-agentic-triad'],
       editable_slides: 'slides/ws5-wrap-up-editable-slides.pptx',
@@ -317,7 +317,7 @@ Open the [Workstream 4 Editable Google Slides Deck (\`ws4-pattern-c-hybrid-edita
     },
     leadParagraphs: [
       `This document provides an executive decision framework to help you select, combine, and operate the right multi-tenant isolation topology for agentic AI systems on Google Cloud. It synthesizes the architectural patterns, security verification suites, and FinOps benchmarks from across this 5-part series—[Part 1 (Reference Taxonomy & 5-Hop Baseline)](ws1-reference-architecture-taxonomy-and-5hop-baseline.md), [Part 2 (Pattern A Pooled)](ws2-pattern-a-pooled-architecture.md), [Part 3 (Pattern B Sovereign Silos)](ws3-pattern-b-sovereign-silos.md), and [Part 4 (Pattern C Dynamic Hybrid)](ws4-pattern-c-hybrid-dynamic-tiering.md)—into a two-question decision tree and the **Multi-Tenant Agentic Triad**.`,
-      `This document is intended for CTOs, principal cloud architects, CISOs, and AI product leaders evaluating [Vertex AI Agent Engine](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview) and [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) for multi-customer B2B SaaS or internal enterprise platform deployments.`
+      `This document is intended for CTOs, principal cloud architects, CISOs, and AI product leaders evaluating [Cloud Run / ADK Runtime](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview) and [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) for multi-customer B2B SaaS or internal enterprise platform deployments.`
     ],
     keyPointNote: `**Key point:** Two gating questions determine your topology: (1) *Do 100% of your customers legally mandate dedicated Google Cloud projects, VPC Service Controls perimeters, or air-gapped open-weight models?* If yes, deploy **Pattern B (Sovereign Silos)**. (2) *If not, do you sell multiple pricing tiers (a shared Standard tier plus a dedicated Enterprise tier)?* If no, deploy **Pattern A (Pooled)**; if yes, deploy **Pattern C (Dynamic Hybrid)**.`,
     terminologyMd: `## Core terminology and executive decision primitives
@@ -418,7 +418,7 @@ $$R_{\\text{blast}}(i \\to j) = \\frac{\\Delta \\text{Quota}_{j \\neq i}}{\\text
 
 Where:
 - $R_{\\text{blast}}(i \\to j) = 0$ is the cross-tenant fault propagation ratio between tenant $i$ and any sibling tenant $j \\neq i$ (\`Vector V5\` in Pattern A; \`Silo Test 6\` in Pattern B; \`Hybrid Test 3\` in Pattern C).
-- $A_{\\text{Hop1..5}}$ is the regional multi-zone availability of the Cloud Run Gen2 + Vertex AI Agent Engine + AlloyDB HA pipeline.
+- $A_{\\text{Hop1..5}}$ is the regional multi-zone availability of the Cloud Run Gen2 + Cloud Run / ADK Runtime + AlloyDB HA pipeline.
 - $\\mathbb{I}_{\\text{CMEK\\_revoked}}(i) \\in \\{0, 1\\}$ is the tenant-specific Cloud KMS kill-switch indicator (returning \`HTTP 423 Locked\` for tenant $i$ while all $j \\neq i$ maintain $100\\%$ uptime).
 
 > **Architectural Grounding Boundary (Cross-Pattern Blast-Radius Verification):** Verified across all \`20/20\` pattern security & migration assertions (\`10/10\` Pattern A, \`6/6\` Pattern B, \`4/4\` Pattern C) and \`60/60\` third-party SaaS test cases in \`scripts/verify_5_third_party_saas_products.py\`.
@@ -447,8 +447,8 @@ Where:
 | :--- | :--- | :--- | :--- |
 | **Hop 1 (Identity PEP)** | Cloud Armor + IAP + Cloud KMS DPoP sign | AWS STS \`AssumeRole\` + IAM Session Tags (\`TenantID\`) | Google Workspace OIDC & Microsoft Entra ID v2.0 JWT |
 | **Hop 2 (Catalog PDP)** | Discovery Engine Catalog + ADK \`before_agent_callback\` | IAM Role Inline Policy Scoping per Tenant Tag | Per-tenant MCP connector allowlist in Firestore |
-| **Hop 3 (Compute & CMEK)** | Vertex AI Agent Engine + Valkey + Cloud KMS CMEK (\`423\`) | AWS KMS Customer-Managed Key (\`ScheduleKeyDeletion\` kill-switch) | Scoped 3LO token vault (\`{tenant_id}:{connector_uri}\`) |
-| **Hop 4 (AI Guardrails)** | Vertex AI Model Armor + Cloud SDP (\`400\`/\`422\`) | Amazon Bedrock Guardrails (\`ApplyGuardrail\` PII/Injection) | Pre-tool & post-tool DPoP \`jkt\` + PII scrub |
+| **Hop 3 (Compute & CMEK)** | Cloud Run / ADK Runtime + Valkey + Cloud KMS CMEK (\`423\`) | AWS KMS Customer-Managed Key (\`ScheduleKeyDeletion\` kill-switch) | Scoped 3LO token vault (\`{tenant_id}:{connector_uri}\`) |
+| **Hop 4 (AI Guardrails)** | Google Cloud Model Armor + Cloud SDP (\`400\`/\`422\`) | Amazon Bedrock Guardrails (\`ApplyGuardrail\` PII/Injection) | Pre-tool & post-tool DPoP \`jkt\` + PII scrub |
 | **Hop 5 (Data RLS & OTel)** | AlloyDB \`SET LOCAL app.current_tenant_id\` + BigQuery OTel | DynamoDB \`LeadingKeys\` RLS (\`cymbal-multi-tenant-rls-vault\`) + S3 SSE-KMS | ThoughtSpot, Sigma, ServiceNow, Veeva/Muse, Salesforce/Jira, Databricks, Snowflake, Workday, Datadog & CrowdStrike/Okta MCP |
 
 - **Live verification across 10 unique third-party SaaS, Lakehouse, ERP, Observability & SecOps products × all 3 Patterns (\`30/30 E2E Flows • 60/60 Test Cases PASS\` in [\`scripts/verify_5_third_party_saas_products.py\`](../scripts/verify_5_third_party_saas_products.py) & [\`docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md\`](../docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md)):** Every external SaaS integration is governed by [\`enterprise_5_saas_bi_mcp.py\`](../core-cymbal-agent/mcp_servers/enterprise_5_saas_bi_mcp.py) and tested end-to-end across **Pattern A (Pooled)**, **Pattern B (Sovereign Silos)**, and **Pattern C (Dynamic Hybrid PSC & Live Tier Migration)**:

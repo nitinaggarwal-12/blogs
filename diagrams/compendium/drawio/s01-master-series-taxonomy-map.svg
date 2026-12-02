@@ -21,19 +21,19 @@
 <text x="100.0" y="682.6" text-anchor="start" fill="#202124" font-size="12.8" font-weight="normal">• S11–S13: L4 STS Wire, Valkey &amp; Force RLS</text>
 <text x="100.0" y="696.9" text-anchor="start" fill="#202124" font-size="12.8" font-weight="normal">• S14: Fail-Closed 401/403/429/422 Breakers</text>
 <rect x="428.0" y="126.0" width="388.0" height="222.0" rx="18" fill="#E6F4EA" stroke="none" stroke-width="0"/>
-<text x="440.0" y="211.7" text-anchor="start" fill="#137333" font-size="12.8" font-weight="bold">Part 2 (WS2) · Pattern A: Pool (1.0x COGS)</text>
+<text x="440.0" y="211.7" text-anchor="start" fill="#137333" font-size="12.8" font-weight="bold">Part 2 (WS2) · Pattern A: Pool (1.0x Overhead)</text>
 <text x="440.0" y="226.0" text-anchor="start" fill="#137333" font-size="12.8" font-weight="normal">• Blog 2 • Slides 15–20 (5 Visual Diagrams)</text>
 <text x="440.0" y="240.3" text-anchor="start" fill="#137333" font-size="12.8" font-weight="normal">• 950 commercial SaaS tenants in 1 shared project</text>
 <text x="440.0" y="254.6" text-anchor="start" fill="#137333" font-size="12.8" font-weight="normal">• 89.1% net token savings via 32k prefix cache</text>
 <text x="440.0" y="268.9" text-anchor="start" fill="#137333" font-size="12.8" font-weight="normal">• #78 (S16), Twin (S17), Guardrails (S18) &amp; 2 UML Seq (S19–S20)</text>
 <rect x="428.0" y="371.0" width="388.0" height="222.0" rx="18" fill="#F3E8FD" stroke="none" stroke-width="0"/>
-<text x="440.0" y="456.7" text-anchor="start" fill="#7627BB" font-size="12.8" font-weight="bold">Part 3 (WS3) · Pattern B: Silo (15.0x COGS)</text>
+<text x="440.0" y="456.7" text-anchor="start" fill="#7627BB" font-size="12.8" font-weight="bold">Part 3 (WS3) · Pattern B: Silo (15.0x Overhead)</text>
 <text x="440.0" y="471.0" text-anchor="start" fill="#7627BB" font-size="12.8" font-weight="normal">• Blogs 3 &amp; 5 • Slides 21–26 (5 Visual Diagrams)</text>
 <text x="440.0" y="485.3" text-anchor="start" fill="#7627BB" font-size="12.8" font-weight="normal">• Per-tenant GCP project, VPC-SC &amp; IAM PAB</text>
 <text x="440.0" y="499.6" text-anchor="start" fill="#7627BB" font-size="12.8" font-weight="normal">• &lt;60s HSM CMEK kill-switch &amp; Confidential GKE</text>
 <text x="440.0" y="513.9" text-anchor="start" fill="#7627BB" font-size="12.8" font-weight="normal">• #78 Silo (S22), Twin (S23), 4-Ring (S24) &amp; GKE (S25)</text>
 <rect x="428.0" y="616.0" width="388.0" height="222.0" rx="18" fill="#FEF7E0" stroke="none" stroke-width="0"/>
-<text x="440.0" y="701.7" text-anchor="start" fill="#B06000" font-size="12.8" font-weight="bold">Part 4 (WS4) · Pattern C: Hybrid (1.8x COGS)</text>
+<text x="440.0" y="701.7" text-anchor="start" fill="#B06000" font-size="12.8" font-weight="bold">Part 4 (WS4) · Pattern C: Hybrid (1.8x Overhead)</text>
 <text x="440.0" y="716.0" text-anchor="start" fill="#B06000" font-size="12.8" font-weight="normal">• Blogs 3 &amp; 4 • Slides 27–30 (3 Visual Diagrams)</text>
 <text x="440.0" y="730.3" text-anchor="start" fill="#B06000" font-size="12.8" font-weight="normal">• Shared 5-Hop Hub + /28 PSC enterprise spokes</text>
 <text x="440.0" y="744.6" text-anchor="start" fill="#B06000" font-size="12.8" font-weight="normal">• Zero-downtime live promotion (&lt;5ms cutover)</text>

@@ -112,3 +112,20 @@ spec:
     - port: 8000
       targetPort: 8000
       protocol: TCP
+---
+# Companion Tenant Silo Service Stamp (RetailStream Silo Project: cymbal-retailstream-silo-prod)
+apiVersion: v1
+kind: Service
+metadata:
+  name: gemma3-internal-svc
+  namespace: retailstream-sovereign-agents
+  annotations:
+    networking.gke.io/load-balancer-type: "Internal"
+spec:
+  type: LoadBalancer
+  selector:
+    app: gemma3-inference-server
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP

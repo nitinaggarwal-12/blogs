@@ -404,7 +404,7 @@ function buildSlide01() {
     {
       title: 'Pillar 3: Air-Gapped Gemma 3 on Private GKE',
       subtitle: 'Confidential Computing VMs with zero external egress',
-      desc: 'For defense and strict sovereignty workloads, open-weight Gemma 3 (27B) serves reasoning turns from a private, air-gapped GKE cluster using AMD SEV-SNP Confidential VMs, ensuring neither cloud operators nor third parties can inspect memory.',
+      desc: 'For defense and strict sovereignty workloads, open-weight Gemma 3 (27B) serves reasoning turns from a private, air-gapped GKE cluster using Intel TDX + H100 Confidential GPUs, ensuring neither cloud operators nor third parties can inspect memory.',
       tag: 'AIR-GAPPED SOVEREIGNTY',
       color: G_GREEN_DEEP,
       tint: G_GREEN_LIGHT
@@ -1490,7 +1490,7 @@ function buildSlide19_AirGappedGemma() {
       color: G_RED_DEEP,
       tint: G_RED_LIGHT,
       items: [
-        'Worker nodes run on AMD SEV-SNP Confidential VMs with inline hardware memory encryption.',
+        'Worker nodes run on Intel TDX + H100 Confidential GPUs with inline hardware memory encryption.',
         'Neither cloud operators, host hypervisors, nor adjacent containers can inspect LLM memory in RAM.',
         'Hardware root-of-trust attestation verifies that the kernel and firmware are untampered before loading weights.',
         'Protects proprietary customer prompt data and confidential banking calculations during live inference.'
@@ -2107,7 +2107,7 @@ function buildSlide34_ScorecardAndFaq() {
     ],
     [
       'Air-Gapped Confidential Inference',
-      '✅ Private GKE + AMD SEV-SNP Confidential VMs (Zero telemetry egress)',
+      '✅ Private GKE + Intel TDX + H100 Confidential GPUs (Zero telemetry egress)',
       '⚠️ AWS EKS + Nitro Enclaves (Complex attestation & enclave overhead)',
       '⚠️ Azure Confidential Containers on ACI (Limited regional GPU support)'
     ],

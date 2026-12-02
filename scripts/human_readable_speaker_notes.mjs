@@ -30,7 +30,7 @@ export const WORKSTREAM_THEMES = {
     slide9Spoken:
       'This register maps our five compensating production controls—GAP-01 through GAP-05—to the early-access platform boundaries engineering teams face today. Every custom Python, Valkey, or SQL control in core-cymbal-agent is wrapped in a feature-flagged native adapter hook (CYMBAL_NATIVE_ARD_GA, CYMBAL_NATIVE_KMS_PROBE_GA, CYMBAL_NATIVE_MEM_TTL_GA, CYMBAL_NATIVE_PSC_CUTOVER_GA, and CYMBAL_NATIVE_OTEL_FINOPS_GA) so teams can switch cleanly to native GCP primitives via configuration as they reach general availability. And in row five, our OpenTelemetry FinOps exporter streams SHA-256 prompt hashes and token counters directly into BigQuery so finance teams can run exact SQL chargeback queries across cached and reasoning output tokens with zero raw PII.',
     slide10Spoken:
-      'To prove this architecture is running live rather than just on slides, here are authentic live console captures from Google Cloud Console across cymbal-ge-hub-2026 and cymbal-ge-silo-2026—including Hop 4 Vertex AI Model Armor blocking cross-tenant SSN prompt injection and Hop 1 Cloud Armor WAF enforcing Priority 1000/1100 Deny-403—paired with live commercial Atlassian Jira Cloud and ThoughtSpot Cloud captures (17 live BEFORE-to-AFTER proofs across 8 pairs). On the Intra-Cloud plane, our 20/20 Google Cloud runtime suites verify zero cross-tenant RLS rows across HTTP 200, 403, 423, and 429 responses; on the Inter-Cloud plane, our 30/30 AWS Bedrock AgentCore MCP and 10-SaaS cross-cloud target harness passes all sixty assertions and our automated CI/CD verification suite.',
+      'To prove this architecture is running live rather than just on slides, here are authentic live console captures from Google Cloud Console across cymbal-ge-hub-2026 and cymbal-ge-silo-2026—including Hop 4 Google Cloud Model Armor blocking cross-tenant SSN prompt injection and Hop 1 Cloud Armor WAF enforcing Priority 1000/1100 Deny-403—paired with live commercial Atlassian Jira Cloud and ThoughtSpot Cloud captures (17 live BEFORE-to-AFTER proofs across 8 pairs). On the Intra-Cloud plane, our 20/20 Google Cloud runtime suites verify zero cross-tenant RLS rows across HTTP 200, 403, 423, and 429 responses; on the Inter-Cloud plane, our 30/30 AWS Bedrock AgentCore MCP and 10-SaaS cross-cloud target harness passes all sixty assertions and our automated CI/CD verification suite.',
     slide11Spoken:
       'Finally, our closing slide consolidates the Google Cloud Well-Architected SLA scorecard directly into our five runnable GitHub milestones and five-part blog series launch plan. Every milestone card pairs its exact repository file path with its production SLA target: under 150-microsecond cached-JWKS verification and ~3ms JTI deny-lists in Part 1; ~42ms p95 five-hop overhead, ~420ms warm TTFT, and 89.1 percent token savings in Part 2; <60s CMEK revocation, <5s Valkey SCAN+UNLINK eviction, SET NX PX 5000 recovery, and <30s cross-region failover RTO in Part 3; 74 percent portfolio TCO reduction and 0ms PSC cutover in Part 4; and automated multi-cloud security verification across GCP and AWS in Part 5.',
   },
@@ -109,7 +109,7 @@ export const WORKSTREAM_THEMES = {
     slide9Spoken:
       'This four-point verification matrix summarizes our automated tests for Pattern C—proving that Private Service Connect blocks reverse spoke-to-hub network probing, that `/28` NAT subnets prevent IP exhaustion across tenants, that atomic pointer cutover drops zero active sessions, and that upgrading one tenant never mutates or disturbs any other tenant’s profile.',
     slide10Spoken:
-      'Here are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and Vertex AI Agent Engine endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.',
+      'Here are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and Cloud Run / ADK Runtime endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.',
     slide11Spoken:
       'Summarizing Pattern C for our executive, business, and engineering leaders, this hybrid architecture delivers three powerful advantages. Under Security, one-way Private Service Connect tunnels guarantee that a compromised spoke can never traverse backward into the central hub. Under Reliability, our shadow-sync state machine with instant rollback makes customer tier upgrades completely risk-free. And under Business Agility, customers can start small in the shared pool and expand into a dedicated enterprise vault whenever their business is ready.',
     slide12Spoken:
@@ -294,16 +294,16 @@ export function getWorkstream12SlideNotes(wsKey) {
           `Slide 13 presents verifiable runtime receipts from our deployed Cloud Run services, AlloyDB RLS policies, and cross-cloud AWS Bedrock AgentCore MCP harness.`,
         whatIsHappening: t.slide10Spoken,
         whatComesNext:
-          `Complementing our Hop 1 Cloud Armor and telemetry audit, Slide 14 pairs both WS1 live Google Cloud Console BEFORE-to-AFTER proof sets—Vertex AI Model Armor and Cloud Armor Hop 1 WAF—side-by-side.`,
+          `Complementing our Hop 1 Cloud Armor and telemetry audit, Slide 14 pairs both WS1 live Google Cloud Console BEFORE-to-AFTER proof sets—Google Cloud Model Armor and Cloud Armor Hop 1 WAF—side-by-side.`,
       }),
       makeSpokenNote({
         slideNum: 14,
         totalSlides: total,
         slideTitle: 'Act III (Slide 14) — Proof 2: live Google Cloud Console BEFORE vs. AFTER Security Proofs',
         whyHere:
-          `Slide 14 pairs both live Google Cloud Console BEFORE-to-AFTER proof sets from cymbal-ge-hub-2026: Hop 4 Vertex AI Model Armor and Hop 1 Cloud Armor Edge WAF.`,
+          `Slide 14 pairs both live Google Cloud Console BEFORE-to-AFTER proof sets from cymbal-ge-hub-2026: Hop 4 Google Cloud Model Armor and Hop 1 Cloud Armor Edge WAF.`,
         whatIsHappening:
-          `On the left, Vertex AI Model Armor compares ge-ws1-before-unprotected-baseline (where the cross-tenant SSN prompt returns No violations detected) against ge-zero-trust-ai-firewall (flagging Template violations detected with Dangerous content and Prompt injection Match found). On the right, Cloud Armor compares cymbal-ws1-before-open-edge (single Allow rule) against cymbal-pooled-edge-waf (enforcing Priority 1000 and 1100 Deny-403 rules).`,
+          `On the left, Google Cloud Model Armor compares ge-ws1-before-unprotected-baseline (where the cross-tenant SSN prompt returns No violations detected) against ge-zero-trust-ai-firewall (flagging Template violations detected with Dangerous content and Prompt injection Match found). On the right, Cloud Armor compares cymbal-ws1-before-open-edge (single Allow rule) against cymbal-pooled-edge-waf (enforcing Priority 1000 and 1100 Deny-403 rules).`,
         whatComesNext:
           `Finally, let's turn to Slide 15 to summarize our quantified business benefits and your 30-60-90 day call to action.`,
       }),
@@ -709,7 +709,7 @@ export const DOC_REF_THEMES = {
     s3Spoken:
       'Walking through the pooled execution stages on this slide shows how ephemeral gVisor sandboxes bind composite tenant-user-session keys while isolating third-party ServiceNow and Salesforce MCP calls per authenticated principal.',
     s4Spoken:
-      'This slide details the Google Cloud services powering the pooled tier—pairing Vertex AI Agent Engine and Gemini 2.5 Flash prefix caching with Memorystore for Valkey token buckets and Cloud Sensitive Data Protection.',
+      'This slide details the Google Cloud services powering the pooled tier—pairing Cloud Run / ADK Runtime and Gemini 2.5 Flash prefix caching with Memorystore for Valkey token buckets and Cloud Sensitive Data Protection.',
     s5Spoken:
       'This trade-off matrix compares our five-hop governed shared pool against naive single-schema SaaS and premature project-per-tenant sprawl across gross margin, noisy-neighbor containment, and onboarding velocity.',
     s6Spoken:
@@ -725,7 +725,7 @@ export const DOC_REF_THEMES = {
     s3Spoken:
       'Following the chronological flow on this slide illustrates our three-phase live promotion state machine—SHADOW_SYNC dual-write replication, ATOMIC_CUTOVER in under ten milliseconds, and DRAIN_AND_VERIFY with zero dropped sessions.',
     s4Spoken:
-      'For SaaS platform and network architects, this slide pairs Cloud Firestore, Private Service Connect ServiceAttachments, and Vertex AI Agent Engine with customer-keyed spoke AlloyDB and MCP tool runtimes.',
+      'For SaaS platform and network architects, this slide pairs Cloud Firestore, Private Service Connect ServiceAttachments, and Cloud Run / ADK Runtime with customer-keyed spoke AlloyDB and MCP tool runtimes.',
     s5Spoken:
       'Here we evaluate unidirectional Private Service Connect spoke bridging against legacy VPC peering meshes and offline dump-and-restore migrations across 25-peer limits, RFC 1918 IP reuse, and blended 74 percent TCO savings.',
     s6Spoken:
@@ -797,11 +797,11 @@ export const DOC_REF_THEMES = {
   },
   'DOC-REF-09': {
     label: 'DOC-REF-09 (Scalable Multi-Agent Ecosystems: Agent Engine, MCP & A2A)',
-    title: 'Design Patterns for Scalable Multi-Agent Ecosystems: Vertex AI Agent Engine, MCP & A2A',
+    title: 'Design Patterns for Scalable Multi-Agent Ecosystems: Cloud Run / ADK Runtime, MCP & A2A',
     s1Spoken:
-      'In this session, we look at how enterprise teams scale from a single AI chatbot to a coordinated ecosystem of specialized agents—using Vertex AI Agent Engine for managed runtime orchestration, the Model Context Protocol (MCP) for standardized enterprise tool access, and the Agent-to-Agent (A2A) protocol for governed delegation.',
+      'In this session, we look at how enterprise teams scale from a single AI chatbot to a coordinated ecosystem of specialized agents—using Cloud Run / ADK Runtime for managed runtime orchestration, the Model Context Protocol (MCP) for standardized enterprise tool access, and the Agent-to-Agent (A2A) protocol for governed delegation.',
     s2Spoken:
-      'Figure 1 shows our complete Google Cloud physical blueprint for multi-agent orchestration. Requests enter the blue Routing Hub, get routed to a Supervisor Agent inside the green Governance Hub on Vertex AI Agent Engine, and delegate specialized tasks across the bottom spokes using signed A2A agent cards and governed MCP tool servers connected to BigQuery, AlloyDB, and third-party SaaS.',
+      'Figure 1 shows our complete Google Cloud physical blueprint for multi-agent orchestration. Requests enter the blue Routing Hub, get routed to a Supervisor Agent inside the green Governance Hub on Cloud Run / ADK Runtime, and delegate specialized tasks across the bottom spokes using signed A2A agent cards and governed MCP tool servers connected to BigQuery, AlloyDB, and third-party SaaS.',
     s3Spoken:
       'Walking through the six-step choreography on this slide illustrates how context and security travel across multiple agents. When the Supervisor Agent delegates a sub-task over A2A or calls an MCP tool, it passes a scoped identity token, a shared distributed trace ID, and a strict token budget—ensuring specialist agents collaborate cleanly without losing user permissions or entering infinite loops.',
     s4Spoken:
@@ -809,7 +809,7 @@ export const DOC_REF_THEMES = {
     s5Spoken:
       'Here we compare the three primary multi-agent orchestration topologies—Hierarchical Supervisor, Sequential Pipeline, and Peer-to-Peer Mesh—so your architects know exactly which pattern to choose based on workflow determinism, latency budgets, and governance requirements.',
     s6Spoken:
-      'Finally, here is the deployment runbook for registering A2A agent cards, exposing governed MCP tool endpoints, and launching your multi-agent ecosystem on Vertex AI Agent Engine.',
+      'Finally, here is the deployment runbook for registering A2A agent cards, exposing governed MCP tool endpoints, and launching your multi-agent ecosystem on Cloud Run / ADK Runtime.',
   },
 };
 

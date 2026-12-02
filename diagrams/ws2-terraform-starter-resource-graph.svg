@@ -8,7 +8,7 @@
 
   <rect x="0" y="0" width="1200" height="1410" fill="#ffffff"/>
 
-  <text x="20" y="22" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#174ea6" textLength="1150" lengthAdjust="spacingAndGlyphs">[WORKSTREAM 2.6 • TERRAFORM STARTER RESOURCE GRAPH] Pattern A 1-Click Terraform Starter: Provider → Google Cloud Armor → Cloud Run v2 Agent Gateway → Valkey / KMS CMEK → BigQuery OTel Resource Graph</text>
+  <text x="20" y="22" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#174ea6" textLength="1150" lengthAdjust="spacingAndGlyphs">[PART 2.6 • TERRAFORM STARTER RESOURCE GRAPH] Provider → Cloud Armor → Cloud Run v2 Gateway → Valkey / KMS → BQ OTel</text>
   <text x="20" y="40" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5f6368">hashicorp/google &gt;= 5.30.0 on Terraform &gt;= 1.5.0 • Verified in cymbal-build-sandbox (cymbal-pooled-saas-prod) • Hop 1, Hop 3 &amp; Hop 5 Resources</text>
 
   <!-- TOP EXTERNAL USER / TENANT BOX -->
@@ -346,7 +346,7 @@
   <text x="86" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Runtime &amp; Services Graph: google_cloud_run_v2_service.cymbal_pooled_gateway (cymbal-multi-tenant-patterns)</text>
   <text x="104" y="834" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="15" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">Cloud Run v2 Agent Gateway</text>
   <text x="104" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">cymbal-multi-tenant-patterns • EXECUTION_ENVIRONMENT_GEN2</text>
-  <text x="630" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Data Graph: Memorystore Valkey + AlloyDB/BQ RLS (pattern_a_pooled_rls_entities) &amp; Firestore</text>
+  <text x="630" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Data Graph: Valkey + AlloyDB/BQ RLS &amp; Firestore</text>
   <text x="648" y="834" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="15" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">Tenant Data &amp; Bulkhead Stores</text>
   <text x="648" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">Memorystore Valkey STANDARD_HA 5GB (Hop 3 FinOps)</text>
 

@@ -67,11 +67,9 @@ def _record_finops_row(row: dict[str, Any]) -> bool:
 
 
 def _verify_authenticated_request(request: Request) -> None:
-    """Enforce Bearer OIDC locally; on IAM-enforced Cloud Run (K_SERVICE set), GFE validates roles/run.invoker and strips raw OIDC headers."""
-    auth = request.headers.get("authorization") or request.headers.get("x-serverless-authorization") or ""
-    if auth.startswith("Bearer "):
-        return
-    if os.environ.get("K_SERVICE") and request.headers.get("x-cloud-trace-context"):
+    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
+    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
+    if auth.startswith("Bearer ") and len(auth) > 16:
         return
     raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
 

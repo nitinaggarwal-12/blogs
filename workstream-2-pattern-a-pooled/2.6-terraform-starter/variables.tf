@@ -24,3 +24,8 @@ output "redis_bulkhead_host" {
   description = "Memorystore for Redis host used for per-tenant token & rate bulkheads"
   value       = google_redis_instance.tenant_token_bulkhead.host
 }
+
+output "finvault_memory_cmek_id" {
+  description = "Cloud KMS CMEK key ID scoping FinVault enterprise memory namespace encryption"
+  value       = google_kms_crypto_key.finvault_memory_cmek.id
+}

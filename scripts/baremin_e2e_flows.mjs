@@ -170,7 +170,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
       {
         "step": "Step ⑥",
         "hopName": "Hop 4: Inference PEP",
-        "route": "Vertex AI Model Armor",
+        "route": "Google Cloud Model Armor",
         "protocolAndMechanism": "Blocks prompt injection (HTTP 400/422) and redacts IBAN/PAN on output.",
         "codeAndResource": "hop4_model_armor_guardrails.py",
         "verifiedOutcome": "Zero unredacted egress"
@@ -678,7 +678,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "zone": "Actor 3 → Actor 5",
         "title": "Pre-Inference Model Armor Screen",
         "logicalNarrative": "Prompt payload passes through inline Model Armor jailbreak and NLC policy enforcement.",
-        "components": "Vertex AI Model Armor"
+        "components": "Google Cloud Model Armor"
       },
       {
         "step": "Step ⑥",
@@ -743,7 +743,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "hopName": "Lifeline 3->5",
         "route": "Model Armor Ingress Gate",
         "protocolAndMechanism": "Screens prompt injection (<8ms SLA in prod; <8ms in CI mock).",
-        "codeAndResource": "Vertex AI Model Armor",
+        "codeAndResource": "Google Cloud Model Armor",
         "verifiedOutcome": "400/422 fail closed"
       },
       {
@@ -1651,7 +1651,7 @@ export const EXTRA_BAREMIN_AND_EXTENDED_FLOWS = [
         "zone": "Yellow Zone (Hop 4)",
         "title": "Trip Model Armor NLC → HTTP 422",
         "logicalNarrative": "Inline Model Armor catches prompt injection (400) or unpermitted regulatory topic (422).",
-        "components": "Vertex AI Model Armor -> 422"
+        "components": "Google Cloud Model Armor -> 422"
       },
       {
         "step": "Step ⑦",

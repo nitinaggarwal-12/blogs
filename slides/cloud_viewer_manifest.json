@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T08:24:15Z",
+  "updatedAt": "2026-12-02T15:16:16Z",
   "accountEmail": "248990048888-compute@developer.gserviceaccount.com",
   "oauthClientId": "",
   "slides": {
@@ -65,10 +65,10 @@
     },
     "WS5": {
       "key": "WS5",
-      "title": "Part 5 \u00b7 Topology Decision Guide & Multi-Agent Catalog (11-Slide Lean Visual Deck)",
+      "title": "WS5 \u2014 Executive Decision Guide & Multi-Tenant Agentic Triad",
       "pptxPath": "slides/ws5-12slide-visual-deck.pptx",
-      "sha256": "97e457035b66827ac8c29ed1897f009722520ebad5a923b924e68f13a03125ed",
-      "sizeBytes": 1279238,
+      "sha256": "bdd397248460d49b4cb86f4e62947a7b23bdb85bcc458b18e11eee48b59667b5",
+      "sizeBytes": 1279239,
       "slideCount": 11,
       "googleSlidesId": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit",
@@ -76,14 +76,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T07:49:07Z"
+      "syncedAt": "2026-12-02T15:07:33Z"
     },
     "ALL": {
       "key": "ALL",
-      "title": "Parts 1\u20135 Master Deck (25 Slides \u2022 12 Approved Architecture Diagrams)",
+      "title": "ALL Workstreams 1\u20135 Master Deck (25 Slides \u2022 12 Approved Diagrams)",
       "pptxPath": "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx",
-      "sha256": "cc3088ec63e547eac0d59bfd592b9121771536ec851ce2d0b4b98fc88a4e65f8",
-      "sizeBytes": 1430577,
+      "sha256": "f6784145151f63c9d4b10d3c3d558d6575ab86913d7736c976e9760a8fa53669",
+      "sizeBytes": 1430582,
       "slideCount": 25,
       "googleSlidesId": "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit",
@@ -91,7 +91,7 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T07:49:07Z"
+      "syncedAt": "2026-12-02T15:16:16Z"
     },
     "BP-78": {
       "key": "BP-78",
@@ -262,8 +262,8 @@
       "key": "BP-78-B",
       "title": "BP-78-B \u2014 WS3 Pattern B: Zero-Trust Sovereign Silos (12-Slide Editable Deck)",
       "pptxPath": "slides/ws3-pattern-b-siloed-editable-slides.pptx",
-      "sha256": "f576add24b4e475f21df40a3c6f8820e1f0e3120e1f3ad1db4d607fdb2a0c29d",
-      "sizeBytes": 755303,
+      "sha256": "1cc6c82ee5d682265cc0f4a33b7550fcde834a2ffb8b6fc25192102b06a53792",
+      "sizeBytes": 755306,
       "slideCount": 12,
       "googleSlidesId": "1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/edit",
@@ -271,7 +271,7 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1ZkfRhStnXBer8E1xT50hxclg4S3NMhGJDFd2EBlEX38/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T08:18:09Z"
+      "syncedAt": "2026-12-02T15:07:46Z"
     },
     "BP-78-C": {
       "key": "BP-78-C",
@@ -395,10 +395,10 @@
     },
     "WS5_EXEC": {
       "key": "WS5_EXEC",
-      "title": "Part 5 Executive Architecture (12-Slide Narrative Deck)",
+      "title": "Part 5 Executive Architecture (12-Slide Executive Deck)",
       "pptxPath": "slides/ws5-executive-architecture-10slide-deck.pptx",
-      "sha256": "2f328291e8601e72160086f6010471bbd5a46742069e8870675f01616dec54ac",
-      "sizeBytes": 750136,
+      "sha256": "df7d228c1b46131104856a8226dde2d6ff3c461f1f837e99043d55bfbe47c707",
+      "sizeBytes": 750141,
       "slideCount": 12,
       "googleSlidesId": "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit",
@@ -406,7 +406,7 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T07:49:07Z"
+      "syncedAt": "2026-12-02T15:07:52Z"
     },
     "WS1_SOLUTION": {
       "key": "WS1_SOLUTION",

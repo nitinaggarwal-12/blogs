@@ -223,7 +223,7 @@
   </g>
   <text x="446" y="820" text-anchor="start" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="308" lengthAdjust="spacingAndGlyphs">Pattern A — Pooled • Tier 1 • Terraform module 2.6</text>
   <text x="462" y="858" text-anchor="start" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">One shared plane for all tenants</text>
-  <text x="462" y="876" text-anchor="start" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">Lowest COGS • logical isolation only</text>
+  <text x="462" y="876" text-anchor="start" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">Lowest Overhead • logical isolation only</text>
   
     <g>
       <circle cx="600" cy="771" r="20" fill="#174ea6"/>

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Fail-closed Git pre-commit ratchet: blocks commits if universal cross-surface gates fail.
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "${REPO_ROOT}"
+
+echo "🔒 [pre-commit] Running Universal Cross-Surface Gates (U-01 .. U-07) + v0.2.0 Compliance..."
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest \
+  tests.test_universal_cross_surface_gates \
+  tests.test_v020_template_compliance \
+  tests.test_runnable_blog_examples
+echo "✅ [pre-commit] All universal cross-surface gates passed."

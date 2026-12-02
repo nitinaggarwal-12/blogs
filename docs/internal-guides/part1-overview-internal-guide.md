@@ -67,7 +67,7 @@ Part 1 (`WS1`) establishes the foundational multi-tenant taxonomy (**Pattern A: 
 | **Architectural Plane** | **Shared 80% Core (`WS1`)** | **20% Per-Pattern Declarative Delta (`WS2` Pool · `WS3` Silo · `WS4` Hybrid PSC)** |
 | --- | --- | --- |
 | **Control Plane** | Identity Platform + WIF, Cloud Armor WAF, Cloud KMS `ctx+jwt`, Agent Registry, Model Armor, Cloud DLP | Shared Hub in **Pattern A & C**; dedicated per-tenant project + `VPC-SC` + `IAM PAB` in **Pattern B**. |
-| **Compute Plane** | Stateless Cloud Run orchestrators (`ADK`/`LangGraph`/`BYO`), `gVisor` **Agent Sandboxes**, `32k` shared prefix cache | Pooled in **Pattern A & C**; dedicated Confidential GKE `AMD SEV-SNP` **Gemma 3 (27B)** / regional Provisioned Throughput in **Pattern B**. |
+| **Compute Plane** | Stateless Cloud Run orchestrators (`ADK`/`LangGraph`/`BYO`), `gVisor` **Agent Sandboxes**, `32k` shared prefix cache | Pooled in **Pattern A & C**; dedicated Confidential GKE (`AMD SEV-SNP` CPU + `Intel TDX / H100` Confidential GPU) **Gemma 3 (27B)** / regional Provisioned Throughput in **Pattern B**. |
 | **Data Plane** | Cloud Firestore sessions, `memoryScope` CEL Memory Bank, Zero-PII OTel schema | Shared `FORCE RLS` (**Pattern A**), unidirectional `/28` PSC Spoke with `0 ms` CAS cutover (**Pattern C**), or customer Cloud HSM CMEK silo with `41.2s` halt (**Pattern B**). |
 
 ---

@@ -100,7 +100,7 @@ const SPEC_BOX_BG = 'FFFFFF'; // Clean inner specification pill surface
 const DIVIDER_CHARCOAL = '202124'; // Section divider dark charcoal (#202124)
 const WHITE = 'FFFFFF';
 
-const SERIES_LINE = 'Multi-Tenant Agentic AI on Google Cloud • Vertex AI Agent Engine, Gemini Enterprise & ADK';
+const SERIES_LINE = 'Multi-Tenant Agentic AI on Google Cloud • Cloud Run / ADK Runtime, Gemini Enterprise & ADK';
 
 interface BrandAccent {
   bar: string;
@@ -568,7 +568,7 @@ function parseBulletIntoCard(raw: string, index: number, explicitSpec?: CardTech
   const tagCandidates: { label: string; stack: string; sla: string; match: (s: string) => boolean }[] = [
     {
       label: 'Pattern A: Pooled Runtime',
-      stack: 'Cloud Run v2 • Vertex AI Agent Engine • AlloyDB RLS',
+      stack: 'Cloud Run v2 • Cloud Run / ADK Runtime • AlloyDB RLS',
       sla: '120 RPM Quota • 90% Shared Prompt Cache Efficiency',
       match: (s) => s.includes('pattern a') || s.includes('pooled') || s.includes('120 rpm'),
     },
@@ -592,13 +592,13 @@ function parseBulletIntoCard(raw: string, index: number, explicitSpec?: CardTech
     },
     {
       label: 'Hop 2: Agent Registry Filter',
-      stack: 'Vertex AI Agent Engine Registry • ARD Visibility Proxy',
+      stack: 'Cloud Run / ADK Runtime Registry • ARD Visibility Proxy',
       sla: 'Blocks Cross-Tenant Agent & MCP Discovery (HTTP 403)',
       match: (s) => s.includes('registry') || s.includes('catalog') || s.includes('hop 2') || s.includes('enumeration'),
     },
     {
       label: 'Hop 4: Model Armor & Cloud DLP',
-      stack: 'Vertex AI Model Armor • Cloud Sensitive Data Protection',
+      stack: 'Google Cloud Model Armor • Cloud Sensitive Data Protection',
       sla: 'Blocks Jailbreaks (400) & NLCs (422) • Masks IBAN/PAN',
       match: (s) => s.includes('model armor') || s.includes('prompt injection') || s.includes('redact') || s.includes('hop 4'),
     },
@@ -866,7 +866,7 @@ const TITLE_ACTS_BY_DECK: Record<string, TitleActSpec[]> = {
     {
       badge: 'ACT III • SLIDES 8–10',
       title: 'Unidirectional PSC, Abort Guards & 4/4 Suite',
-      sub: 'Covers the live cutover loop with hash-parity, KMS-health and PSC-latency abort guards (Slide 8), the 4-point live tier migration matrix (Slide 9) and the live /28 PSC NAT subnet + Vertex AI Agent Engine receipts (Slide 10).',
+      sub: 'Covers the live cutover loop with hash-parity, KMS-health and PSC-latency abort guards (Slide 8), the 4-point live tier migration matrix (Slide 9) and the live /28 PSC NAT subnet + Cloud Run / ADK Runtime receipts (Slide 10).',
     },
     {
       badge: 'SOLUTION • SLIDES 11–12',
@@ -1363,7 +1363,7 @@ function addQuadMetricsSlide(pptx: Pptx, spec: DeckSpec | null) {
       {
         num: '120 RPM',
         caption: 'Monthly Unit Cost per Pooled SaaS Tenant',
-        detail: 'High-density shared Cloud Run v2 and Vertex AI Agent Engine worker pool serving hundreds of commercial tenants in one project.',
+        detail: 'High-density shared Cloud Run v2 and Cloud Run / ADK Runtime worker pool serving hundreds of commercial tenants in one project.',
         pill: 'Pattern A • High-Density Pool',
       },
       {
@@ -2692,7 +2692,7 @@ function addAssetsSlide(pptx: Pptx, spec: DeckSpec | null, deck: DeckJson, manif
       const firstSentence = solutionText.split(/(?<=[.!?])\s+/)[0];
       solutionText = firstSentence && firstSentence.length <= 165 ? firstSentence : `${flow?.outcomeTitle || m.title}.`;
     }
-    const servicesText = stripMarkdownFormatting(flow?.execCloudServices || 'Google Cloud Armor, IAP, Vertex AI Agent Engine, Model Armor, AlloyDB & BigQuery');
+    const servicesText = stripMarkdownFormatting(flow?.execCloudServices || 'Google Cloud Armor, IAP, Cloud Run / ADK Runtime, Model Armor, AlloyDB & BigQuery');
     rows.push([
       { text: blueprintText, options: { fontSize: tblFont, color: TEXT_DARK, bold: true, fill: { color: rowBg }, fontFace: FONT_TITLE, valign: 'middle', margin: [0.04, 0.08, 0.04, 0.08] } },
       { text: questionText, options: { fontSize: tblFont, color: G_BLUE_DEEP, fill: { color: rowBg }, fontFace: FONT_BODY, valign: 'middle', margin: [0.04, 0.08, 0.04, 0.08] } },
@@ -4367,7 +4367,7 @@ async function appendGoogleBrandedDiagramSlides(
   techSlide.addText(
     [
       {
-        text: `Google Cloud Stack: ${flowEntry?.execCloudServices || 'Cloud Armor • IAP • Vertex AI Agent Engine • Model Armor • AlloyDB • BigQuery'}\n`,
+        text: `Google Cloud Stack: ${flowEntry?.execCloudServices || 'Cloud Armor • IAP • Cloud Run / ADK Runtime • Model Armor • AlloyDB • BigQuery'}\n`,
         options: { fontSize: 7.3, bold: true, color: G_BLUE_DEEP },
       },
       {
@@ -4569,7 +4569,7 @@ const ZONE_TOPOLOGY_BY_WS: Record<string, ZoneTopologySpec> = {
     arrow1Top: 'OIDC JWT +\nDPoP Proof',
     arrow1Bot: 'Cloud Armor\n+ IAP Edge',
     zone2Title: 'LAYER 2: 5-HOP ADK CONTROL PLANE\n(Shared 80% Core • ~42ms p95)',
-    zone2SubContainer: 'Vertex AI Agent Engine & ~3ms Valkey JTI Deny-List',
+    zone2SubContainer: 'Cloud Run / ADK Runtime & ~3ms Valkey JTI Deny-List',
     gwCards: [
       { icon: 'STS', title: 'Hop 1: IAM STS OBO,\nDPoP & JTI Deny-List' },
       { icon: 'ARD', title: 'Hops 2–3: ARD Filter\n& L1–L5 Memory Scope' },
@@ -4598,7 +4598,7 @@ const ZONE_TOPOLOGY_BY_WS: Record<string, ZoneTopologySpec> = {
     arrow1Top: 'HTTPS + OIDC\nBearer Token',
     arrow1Bot: 'Cloud Armor\nHeader Strip',
     zone2Title: 'SHARED CLOUD RUN v2 POOL\n(cymbal-pooled-prod)',
-    zone2SubContainer: 'Shared Vertex AI Agent Engine Pool',
+    zone2SubContainer: 'Shared Cloud Run / ADK Runtime Pool',
     gwCards: [
       { icon: '90%', title: '90% Shared 32k\nPrefix Cache Hit' },
       { icon: 'RPM', title: 'Memorystore Valkey\nToken-Bucket Bulkhead' },
@@ -8249,7 +8249,7 @@ function addWs1BeforeAfterSaasProofSlide(pptx: Pptx, spec: DeckSpec): { shapes: 
   const pairs = [
     {
       x: 0.45,
-      header: 'WS1-BA-01: Vertex AI Model Armor — Unprotected vs. Zero-Trust Firewall',
+      header: 'WS1-BA-01: Google Cloud Model Armor — Unprotected vs. Zero-Trust Firewall',
       beforeImg: path.join(FDE_BLOGS_ROOT, 'screenshots/verified-cloud-console/ws1_before_model_armor_unprotected.png'),
       afterImg: path.join(FDE_BLOGS_ROOT, 'screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png'),
       beforeLabel: 'BEFORE (2bda7e68993a): ge-ws1-before-unprotected-baseline — "No violations detected"',

@@ -84,7 +84,7 @@
       <mxCell id="t_main" value="Architecture Review Board (ARB) sign-off" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#202124;fontSize=24;fontStyle=1;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
         <mxGeometry x="68" y="26" width="619" height="37" as="geometry"/>
       </mxCell>
-      <mxCell id="t_sub" value="Slide 38 of 54 • 6 executive sign-off proofs across CISO, CFO, General Counsel, VP Engineering, Multi-Cloud &amp; SRE" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=14;fontStyle=0;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
+      <mxCell id="t_sub" value="6 executive sign-off proofs across CISO, CFO, General Counsel, VP Engineering, Multi-Cloud &amp; SRE" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=14;fontStyle=0;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
         <mxGeometry x="68" y="69" width="1004" height="21" as="geometry"/>
       </mxCell>
         <mxCell id="plane_layer" value="Planes: control / compute / data (generated, locked)" style="locked=1;" parent="0"/>
