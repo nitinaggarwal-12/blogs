@@ -871,13 +871,23 @@
       const blogDiagCount = uniqueDiagMatches.size;
       const blogShotCount = uniqueShotMatches.size;
       const blogSlugBadge = blogSlugKey === 'atlas' ? '10-SAAS ATLAS' : blogSlugKey.toUpperCase();
+      const topSlideKey = blogSlugKey === 'atlas' ? 'ATLAS' : blogSlugKey.toUpperCase();
+      const topSlideEntry = ((cloudViewerManifest && cloudViewerManifest.slides) || {})[topSlideKey] || null;
+      const topSlideUrl = topSlideEntry ? (topSlideEntry.webViewLink || topSlideEntry.googleSlidesEditUrl || '') : '';
+      const topSlideCount = topSlideEntry && topSlideEntry.slideCount ? topSlideEntry.slideCount : '';
+      const topSlideBtnHtml = topSlideUrl
+        ? `<a href="${escapeHtml(topSlideUrl)}" target="_blank" rel="noopener noreferrer" data-testid="blog-top-slides-link" style="display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; background:#fffbeb; color:#b45309; border:1px solid #fcd34d; font-size:12.5px; font-weight:700; text-decoration:none; white-space:normal; max-width:100%; box-sizing:border-box;">
+              &#128202; Google Slides Deck${topSlideCount ? ' (' + topSlideCount + ' Slides)' : ''} &mdash; All Diagrams &amp; Proofs &#8599;
+            </a>`
+        : '';
       const dedicatedAssetsBarHtml = `
         <div id="blog-dedicated-assets-bar" data-testid="blog-dedicated-assets-bar" data-blog-slug="${blogSlugKey}" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 14px; margin:10px 0 14px 0; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; box-shadow:0 1px 4px rgba(15,23,42,0.04);">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">${escapeHtml(blogSlugBadge)} DEDICATED PAGES</span>
-            <span style="font-size:12.5px; color:#334155; font-weight:600;">Open standalone full-management pages for this blog&apos;s architecture diagrams &amp; live console screenshots:</span>
+            <span style="display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;">${escapeHtml(blogSlugBadge)} COMPANION ASSETS</span>
+            <span style="font-size:12.5px; color:#334155; font-weight:600;">Open the synced Google Slides deck, architecture diagrams &amp; live console proofs for this guide:</span>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${topSlideBtnHtml}
             <a href="/blogs/${blogSlugKey}/diagrams" target="_blank" rel="noopener noreferrer" data-testid="blog-top-diagrams-link" style="display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; background:#1a73e8; color:#ffffff; border:1px solid #1a73e8; font-size:12.5px; font-weight:700; text-decoration:none; white-space:normal; max-width:100%; box-sizing:border-box;">
               &#128208; All Diagrams Used (${blogDiagCount}) &mdash; Full Edit, Save, Clone, Delete, Draw.io &amp; Slide URLs &#8599;
             </a>
@@ -1630,10 +1640,23 @@
         dl.href = `${ws.pptxPath}?v=${PPTX_CACHE_VER}`;
         dl.innerHTML = `&#11015; Download .pptx (${ws.key} &bull; ${ws.slides.length} Slides)`;
       }
+      const visEntry = ((cloudViewerManifest && cloudViewerManifest.slides) || {})[ws.key] || null;
+      const visUrl = visEntry ? (visEntry.webViewLink || visEntry.googleSlidesEditUrl || '') : '';
+      const visCnt = ws.slides ? ws.slides.length : (visEntry && visEntry.slideCount ? visEntry.slideCount : 12);
+      const visLink = document.getElementById('hub-visual-deck-link');
+      if (visLink) {
+        if (visUrl) {
+          visLink.href = visUrl;
+          visLink.style.display = 'flex';
+          visLink.innerHTML = `<span class="pc-gpdf-icon" style="background:#f59e0b;">${visCnt}</span> <span>${ws.key} Visual Architecture Deck (${visCnt} Slides &nearr;)</span>`;
+        } else {
+          visLink.style.display = 'none';
+        }
+      }
       const execCnt = ws.execSlideCount || (ws.key === 'WS1' ? 13 : 12);
       const execSectionLabel = document.getElementById('hub-exec-deck-section-label');
       if (execSectionLabel) {
-        execSectionLabel.textContent = ws.execSlidesUrl ? `${execCnt}-Slide Executive Narrative Deck` : 'Master Program Deck';
+        execSectionLabel.textContent = ws.execSlidesUrl ? `Google Slides Decks (${visCnt}-Slide Visual & ${execCnt}-Slide Exec)` : 'Master Program Deck';
       }
       const execLink = document.getElementById('hub-exec-deck-link');
       if (execLink) {
