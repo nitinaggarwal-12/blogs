@@ -32,6 +32,7 @@ FORGED_HEADER_DENYLIST = {
 
 IDP_ISSUER_MAP = {
     "https://accounts.google.com/finvault.com": "finvault",
+    "https://finvault.okta.com/oauth2/default": "finvault",
     "https://login.microsoftonline.com/retailstream-tenant-guid/v2.0": "retailstream",
 }
 

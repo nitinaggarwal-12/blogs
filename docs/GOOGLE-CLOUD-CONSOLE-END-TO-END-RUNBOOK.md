@@ -1,7 +1,7 @@
 # End-to-End Google Cloud Console, Cloud Run `Source` & Docked Cloud Shell SSH Process Runbook
 
 > **100% Cloud-Native Execution & Visual Proof (Zero Local Desktop Dependency & Zero Synthetic Blue Cards)**
-> This runbook documents the exact end-to-end Setup, Execution, Validation, and Deployment workflow inside **Google Cloud Console (`console.cloud.google.com`)** for the **Cymbal Multi-Tenant Agentic AI Platform (`cymbal-multi-tenant-patterns`)** in project **`cymbal-build-sandbox`** (`#248990048888`, region `us-west1`) and Control Plane project **`cymbal-control-plane`** (`#248990048888`). Every stage below is paired with a full-resolution **Google Cloud Console Cloud Run (`Source` / `Revision History` / `Networking`) + Docked `CLOUD SHELL Terminal` (`root@localhost:/app#`)** screenshot.
+> This runbook documents the exact end-to-end Setup, Execution, Validation, and Deployment workflow inside **Google Cloud Console (`console.cloud.google.com`)** for the **Cymbal Multi-Tenant Agentic AI Platform (`cymbal-multi-tenant-patterns`)** in portal/control-plane host project **`ramp-portal-dev`** (`#248990048888`, region `us-west1`, backing both `cymbal-control-plane` and `cymbal-build-sandbox` logical namespaces alongside dedicated Argolis verification projects `cymbal-ge-hub-2026` `#252968359259` and `cymbal-ge-silo-2026` `#495457819919`). Every stage below is paired with a full-resolution **Google Cloud Console Cloud Run (`Source` / `Revision History` / `Networking`) + Docked `CLOUD SHELL Terminal` (`root@localhost:/app#`)** screenshot.
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Dimension | Provisioned Google Cloud Value | Direct Google Cloud Console URL |
 | :--- | :--- | :--- |
-| **Data & Runtime Project** | `cymbal-build-sandbox` (`#248990048888`) | [Open Project Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=ramp-portal-dev) |
-| **Control Plane Project** | `cymbal-control-plane` (`#248990048888`) | [Open Control Plane Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=ramp-portal-dev) |
+| **Host Portal & Runtime Project** | `ramp-portal-dev` (`#248990048888`, logical runtime `cymbal-build-sandbox`) | [Open Project Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=ramp-portal-dev) |
+| **Dedicated Silo Verification Project** | `cymbal-ge-silo-2026` (`#495457819919`, paired with `cymbal-ge-hub-2026` `#252968359259`) | [Open Silo Project Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=cymbal-ge-silo-2026) |
 | **Cloud Run Service** | `cymbal-multi-tenant-patterns` (`us-west1`, Gen2) | [Open Cloud Run Service ↗](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/revisions?project=ramp-portal-dev) |
 | **Active Revision** | `cymbal-multi-tenant-patterns-00003-wfh` (`100%` Traffic) | [Open Source Tab in Console ↗](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/source?project=ramp-portal-dev) |
 | **Cloud Storage Codebase** | `gs://cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase/` | [Open GCS Bucket Browser ↗](https://console.cloud.google.com/storage/browser/cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase?project=ramp-portal-dev) |
 | **BigQuery Datasets** | `cymbal_agentic_finops_otel` (`US`) & `cymbal_silo_finvault_usw1` (`us-west1`) | [Open BigQuery Studio ↗](https://console.cloud.google.com/bigquery?project=ramp-portal-dev) |
-| **Cloud KMS KeyRing** | `cymbal-multi-tenant-kr` (`4` CryptoKeys in `us-west1`) | [Open Cloud KMS Keys ↗](https://console.cloud.google.com/security/kms/keyrings/manage/us-west1/cymbal-multi-tenant-kr?project=ramp-portal-dev) |
+| **Cloud KMS KeyRing** | `cymbal-multi-tenant-kr` (`4` CryptoKeys in `us-west1`) | [Open Cloud KMS Keys ↗](https://console.cloud.google.com/security/kms/keyring/manage/us-west1/cymbal-multi-tenant-kr/key?project=ramp-portal-dev) |
 | **Hybrid PSC VPCs** | `cymbal-pattern-c-hub-vpc` + `cymbal-psc-nat-us-west1` (`/28`) + `cymbal-pattern-c-finvault-spoke-vpc` | [Open VPC Networks ↗](https://console.cloud.google.com/networking/networks/list?project=ramp-portal-dev) |
 
 ---
@@ -130,8 +130,8 @@ gcloud run deploy cymbal-multi-tenant-patterns \
  --project=ramp-portal-dev \
  --region=us-west1 \
  --execution-environment=gen2 \
- --allow-unauthenticated \
- --set-env-vars="GOOGLE_CLOUD_PROJECT=cymbal-build-sandbox,CYMBAL_LIVE_GCP=1"
+ --no-allow-unauthenticated \
+ --set-env-vars="GOOGLE_CLOUD_PROJECT=ramp-portal-dev,CYMBAL_LIVE_GCP=1"
 ```
 
 

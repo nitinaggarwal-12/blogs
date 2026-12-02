@@ -216,113 +216,123 @@ async function renderDrawioPngsAndVerifySvgs(diagramIds, primaryIds, verifyOutDi
   });
 
   try {
-    const page = await browser.newPage();
-    await page.setViewport({ width: CANVAS_W, height: CANVAS_H, deviceScaleFactor: 2 });
-
     const pageErrors = [];
-    page.on('pageerror', (err) => pageErrors.push(err.message));
 
     for (const diagId of diagramIds) {
-      const xmlPath = path.join(DIAGRAMS_DIR, `${diagId}.drawio`);
-      const outPng = path.join(DIAGRAMS_DIR, `${diagId}.drawio.png`);
-      const xmlStr = fs.readFileSync(xmlPath, 'utf8');
+      const page = await browser.newPage();
+      await page.setViewport({ width: CANVAS_W, height: CANVAS_H, deviceScaleFactor: 2 });
+      page.on('pageerror', (err) => pageErrors.push(err.message));
+      try {
+        const xmlPath = path.join(DIAGRAMS_DIR, `${diagId}.drawio`);
+        const outPng = path.join(DIAGRAMS_DIR, `${diagId}.drawio.png`);
+        const xmlStr = fs.readFileSync(xmlPath, 'utf8');
 
-      await page.goto(`${baseUrl}/render.html`, { waitUntil: 'networkidle0', timeout: 30000 });
-      const stats = await page.evaluate(async (xml) => {
-        const wrap = document.getElementById('canvas-wrap');
-        const div = document.createElement('div');
-        div.className = 'mxgraph';
-        div.setAttribute('data-mxgraph', JSON.stringify({
-          highlight: '#1a73e8',
-          nav: false,
-          resize: false,
-          toolbar: '',
-          'toolbar-position': 'none',
-          zoom: 1,
-          border: 0,
-          xml,
-        }));
-        wrap.appendChild(div);
-        if (window.GraphViewer && typeof window.GraphViewer.processElements === 'function') {
-          window.GraphViewer.processElements();
-        }
-        // Wait for SVG + embedded images to finish painting
-        await new Promise((r) => setTimeout(r, 450));
-        const svgEl = wrap.querySelector('svg');
-        const imgs = Array.from(wrap.querySelectorAll('image, img'));
-        let brokenImgs = 0;
-        for (const im of imgs) {
-          if (im.tagName.toLowerCase() === 'img' && (!im.complete || im.naturalWidth === 0)) {
-            brokenImgs++;
+        await page.goto(`${baseUrl}/render.html`, { waitUntil: 'networkidle0', timeout: 30000 });
+        const stats = await page.evaluate(async (xml) => {
+          const wrap = document.getElementById('canvas-wrap');
+          const div = document.createElement('div');
+          div.className = 'mxgraph';
+          div.setAttribute('data-mxgraph', JSON.stringify({
+            highlight: '#1a73e8',
+            nav: false,
+            resize: false,
+            toolbar: '',
+            'toolbar-position': 'none',
+            zoom: 1,
+            border: 0,
+            xml,
+          }));
+          wrap.appendChild(div);
+          if (window.GraphViewer && typeof window.GraphViewer.processElements === 'function') {
+            window.GraphViewer.processElements();
           }
-        }
-        // Ensure container is exactly 1600x900 aligned at (0,0) without scrollbars
-        const ge = wrap.querySelector('.geDiagramContainer');
-        if (ge) {
-          ge.style.width = '1600px';
-          ge.style.height = '900px';
-          ge.style.maxWidth = '1600px';
-          ge.style.maxHeight = '900px';
-        }
-        if (svgEl) {
-          svgEl.setAttribute('viewBox', '0 0 1600 900');
-          svgEl.style.width = '1600px';
-          svgEl.style.height = '900px';
-        }
-        await new Promise((r) => setTimeout(r, 120));
-        return {
-          hasSvg: Boolean(svgEl),
-          imgCount: imgs.length,
-          brokenImgs,
-          svgW: svgEl ? svgEl.getBoundingClientRect().width : 0,
-          svgH: svgEl ? svgEl.getBoundingClientRect().height : 0,
-        };
-      }, xmlStr);
+          // Wait for SVG + embedded images to finish painting
+          await new Promise((r) => setTimeout(r, 450));
+          const svgEl = wrap.querySelector('svg');
+          const imgs = Array.from(wrap.querySelectorAll('image, img'));
+          let brokenImgs = 0;
+          for (const im of imgs) {
+            if (im.tagName.toLowerCase() === 'img' && (!im.complete || im.naturalWidth === 0)) {
+              brokenImgs++;
+            }
+          }
+          // Ensure container is exactly 1600x900 aligned at (0,0) without scrollbars
+          const ge = wrap.querySelector('.geDiagramContainer');
+          if (ge) {
+            ge.style.width = '1600px';
+            ge.style.height = '900px';
+            ge.style.maxWidth = '1600px';
+            ge.style.maxHeight = '900px';
+          }
+          if (svgEl) {
+            svgEl.setAttribute('viewBox', '0 0 1600 900');
+            svgEl.style.width = '1600px';
+            svgEl.style.height = '900px';
+          }
+          await new Promise((r) => setTimeout(r, 120));
+          return {
+            hasSvg: Boolean(svgEl),
+            imgCount: imgs.length,
+            brokenImgs,
+            svgW: svgEl ? svgEl.getBoundingClientRect().width : 0,
+            svgH: svgEl ? svgEl.getBoundingClientRect().height : 0,
+          };
+        }, xmlStr);
 
-      if (!stats.hasSvg || stats.brokenImgs > 0) {
-        throw new Error(`Draw.io render failed for ${diagId}: ${JSON.stringify(stats)}`);
+        if (!stats.hasSvg || stats.brokenImgs > 0) {
+          throw new Error(`Draw.io render failed for ${diagId}: ${JSON.stringify(stats)}`);
+        }
+        await page.screenshot({
+          path: outPng,
+          clip: { x: 0, y: 0, width: CANVAS_W, height: CANVAS_H },
+          omitBackground: false,
+        });
+        const bytes = fs.statSync(outPng).size;
+        console.log(`[render.drawio.png] ${diagId}.drawio.png -> ${bytes.toLocaleString()} B (imgs=${stats.imgCount}, broken=${stats.brokenImgs})`);
+      } finally {
+        await page.close();
       }
-      await page.screenshot({
-        path: outPng,
-        clip: { x: 0, y: 0, width: CANVAS_W, height: CANVAS_H },
-        omitBackground: false,
-      });
-      const bytes = fs.statSync(outPng).size;
-      console.log(`[render.drawio.png] ${diagId}.drawio.png -> ${bytes.toLocaleString()} B (imgs=${stats.imgCount}, broken=${stats.brokenImgs})`);
     }
 
     // Verify all 5 primary standalone SVGs inside BOTH <img> AND <object> (tab_overview.html)
     if (verifyOutDir) {
       fs.mkdirSync(verifyOutDir, { recursive: true });
-      for (const diagId of primaryIds) {
-        for (const mode of ['img', 'object']) {
-          await page.goto(`${baseUrl}/svg-check.html?id=${encodeURIComponent(diagId)}&mode=${mode}`, {
-            waitUntil: 'networkidle0',
-            timeout: 20000,
-          });
-          await new Promise((r) => setTimeout(r, 200));
-          const ok = await page.evaluate((m) => {
-            const el = document.getElementById('target-svg');
-            if (!el) return { ok: false, reason: 'missing' };
-            if (m === 'img') {
-              return { ok: el.complete && el.naturalWidth > 0, w: el.naturalWidth, h: el.naturalHeight };
-            }
-            const doc = el.contentDocument;
-            const svg = doc && doc.querySelector('svg');
-            return { ok: Boolean(svg), texts: svg ? svg.querySelectorAll('text').length : 0 };
-          }, mode);
-          if (!ok.ok) {
-            throw new Error(`Standalone SVG ${mode} check failed for ${diagId}: ${JSON.stringify(ok)}`);
-          }
-          if (mode === 'object') {
-            const outSvgShot = path.join(verifyOutDir, `${diagId}_svg_object_render.png`);
-            await page.screenshot({
-              path: outSvgShot,
-              clip: { x: 0, y: 0, width: CANVAS_W, height: CANVAS_H },
+      const page = await browser.newPage();
+      await page.setViewport({ width: CANVAS_W, height: CANVAS_H, deviceScaleFactor: 2 });
+      page.on('pageerror', (err) => pageErrors.push(err.message));
+      try {
+        for (const diagId of primaryIds) {
+          for (const mode of ['img', 'object']) {
+            await page.goto(`${baseUrl}/svg-check.html?id=${encodeURIComponent(diagId)}&mode=${mode}`, {
+              waitUntil: 'networkidle0',
+              timeout: 20000,
             });
+            await new Promise((r) => setTimeout(r, 200));
+            const ok = await page.evaluate((m) => {
+              const el = document.getElementById('target-svg');
+              if (!el) return { ok: false, reason: 'missing' };
+              if (m === 'img') {
+                return { ok: el.complete && el.naturalWidth > 0, w: el.naturalWidth, h: el.naturalHeight };
+              }
+              const doc = el.contentDocument;
+              const svg = doc && doc.querySelector('svg');
+              return { ok: Boolean(svg), texts: svg ? svg.querySelectorAll('text').length : 0 };
+            }, mode);
+            if (!ok.ok) {
+              throw new Error(`Standalone SVG ${mode} check failed for ${diagId}: ${JSON.stringify(ok)}`);
+            }
+            if (mode === 'object') {
+              const outSvgShot = path.join(verifyOutDir, `${diagId}_svg_object_render.png`);
+              await page.screenshot({
+                path: outSvgShot,
+                clip: { x: 0, y: 0, width: CANVAS_W, height: CANVAS_H },
+              });
+            }
           }
+          console.log(`[verify.svg] ${diagId}.svg PASS inside both <img> and <object>`);
         }
-        console.log(`[verify.svg] ${diagId}.svg PASS inside both <img> and <object>`);
+      } finally {
+        await page.close();
       }
     }
 

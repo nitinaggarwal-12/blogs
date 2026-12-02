@@ -72,7 +72,7 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "key": "WS3",
         "doc_id": "1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0",
         "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 3: Dedicated Silo Architecture (v0.2.0)",
-        "manifest_title": "Part 3 — Pattern B: Dedicated Sovereign Silos (v0.2.0)",
+        "manifest_title": "Part 3 — Pattern B: Dedicated Silo Architecture (v0.2.0)",
         "md_rel": "blogs/ws3-pattern-b-sovereign-silos.md",
         "internal_guide_rel": "docs/internal-guides/part3-siloed-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",

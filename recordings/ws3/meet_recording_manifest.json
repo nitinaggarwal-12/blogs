@@ -46,9 +46,9 @@
       "displayUrl": "https://console.cloud.google.com/run/detail/us-central1/cymbal-ws3-silo-629253/security?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws3/chapters/ch-01.png",
       "metrics": [
-        "Compute: cymbal-ws3-silo-629253",
-        "Network: cymbal-silo-vpc-629253",
-        "Isolation: Dedicated sovereign tenant topology"
+        "Compute: cymbal-ws3-silo-629253 (Starter)",
+        "Network: cymbal-silo-vpc-629253 (cymbal-ge-hub-2026)",
+        "Isolation: Dedicated per-tenant topology"
       ],
       "script": "Hi everyone, let's walk through Pattern B dedicated sovereign silos for regulated workloads live on Google Cloud. Here's dedicated Cloud Run compute deployed alongside an isolated sovereign VPC network and customer-managed key boundaries.",
       "beats": [
@@ -118,8 +118,8 @@
       "displayUrl": "https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-silo-cmek-kr-629253/key?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/ws3/chapters/ch-02.png",
       "metrics": [
-        "Active: sovereign-vault-cmek & finvault-silo-cmek",
-        "Revoked: medcore-revoked-cmek (DISABLED)",
+        "Active: finvault-silo-cmek (Software Sandbox)",
+        "Companion Disabled: medcore-revoked-cmek",
         "Projects: cymbal-ge-hub-2026 & cymbal-ge-silo-2026"
       ],
       "script": "Inside Cloud KMS, every sovereign vault binds to a dedicated symmetric encryption key controlled by the customer. You'll see FinVault remains available while the revoked MedCore key is disabled for instant cryptographic lockout.",
@@ -191,7 +191,7 @@
       "thumbnailUrl": "/recordings/ws3/chapters/ch-03.png",
       "metrics": [
         "Project: cymbal-ge-silo-2026 (us-west1)",
-        "CMEK Key: finvault-silo-cmek (ENABLED)",
+        "CMEK Key: finvault-silo-cmek (Software Tier)",
         "Records: VAULT-FV-9001 & VAULT-FV-9002"
       ],
       "script": "While the FinVault encryption key stays enabled, querying the sovereign BigQuery vault decrypts regulatory records cleanly. We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional sovereign project.",
@@ -256,7 +256,7 @@
       "originalChapterNum": 4,
       "id": "ch04_bigquery_cmek_after_revoked",
       "shortTitle": "CMEK Kill-Switch AFTER",
-      "title": "BigQuery CMEK Vault AFTER: Revoked Key Fails Closed Immediately",
+      "title": "BigQuery CMEK Vault AFTER: Companion Disabled Key Fails Closed",
       "surface": "Google Cloud Console · BigQuery Studio",
       "phaseBadge": "AFTER (CMEK DISABLED)",
       "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-silo-2026",
@@ -264,7 +264,7 @@
       "metrics": [
         "CMEK Key: medcore-revoked-cmek (DISABLED)",
         "Verdict: Cloud KMS Error (key version disabled)",
-        "Outcome: Instant cryptographic lockout"
+        "Runtime SLA: <60s (41.2s) + <=1h BQ KEK Lock"
       ],
       "script": "Now let's query the sovereign vault backed by the disabled MedCore key to test live cryptographic revocation. BigQuery fails closed with a Cloud KMS disabled error, so encrypted tenant records can't be read anymore.",
       "beats": [
@@ -334,8 +334,8 @@
       "displayUrl": "https://console.cloud.google.com/security/kms/key/manage/us-west1/cymbal-multi-tenant-kr/adk-agent-signing-key?project=cymbal-ge-silo-2026",
       "thumbnailUrl": "/recordings/ws3/chapters/ch-05.png",
       "metrics": [
-        "Signing Key: adk-agent-signing-key (ASYMMETRIC_SIGN)",
-        "GCS Bucket: cymbal-ge-hub-2026-silo-vault-629253",
+        "Signing Key: adk-agent-signing-key (cymbal-ge-silo-2026)",
+        "Starter Bucket: cymbal-ge-hub-2026-silo-vault-629253",
         "Controls: CMEK + UBLA + Public Access Prevention"
       ],
       "script": "In the sovereign silo project, our asymmetric Cloud KMS signing key stands ready to sign high-trust agent actions. Paired with our CMEK Cloud Storage vault, every artifact stays private and fail-closed. Thanks for watching.",

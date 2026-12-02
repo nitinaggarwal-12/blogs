@@ -32,7 +32,7 @@ status: "PUBLISH_READY"
   - [0.1 Why multi-tenancy for autonomous agents differs from CRUD SaaS](#01-why-multi-tenancy-for-autonomous-agents-differs-from-crud-saas)
   - [0.2 The three production isolation patterns](#02-the-three-production-isolation-patterns)
   - [0.3 The v0.2.0 4-Layer Disaggregated Brain, 5-Hop Core & 4-Engine Portability](#03-the-v020-4-layer-disaggregated-brain-5-hop-core--4-engine-portability)
-  - [0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps (`Priya`)](#04-anchor-b2b-saas-case-study-cymbal-cloudops-priya)
+  - [0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps & FinVault (`Priya`, SRE)](#04-anchor-b2b-saas-case-study-cymbal-cloudops--finvault-priya-sre)
   - [0.5 Master Map of All 12 Approved Simplified-Header Diagrams](#05-master-map-of-all-12-approved-simplified-header-diagrams)
   - [0.6 Verification & Regeneration Pipeline](#06-verification--regeneration-pipeline)
 - [Part 1 — Reference Architecture, Taxonomy & Disaggregated Brain (Foundation)](#part-1--reference-architecture-taxonomy--disaggregated-brain-foundation)
@@ -91,10 +91,10 @@ Every turn across Patterns A, B, and C separates execution into four operational
 | **4A. AI Guardrails (`Model Armor`)** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline `Model Armor` prompt & egress screening (`<8ms`), tenant semantic NLC enforcement, SDP PII/PHI redaction | `HTTP 422` / Redacted |
 | **4B. Governed Data (`4-Engine Portability`)** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB / Cloud SQL `SET LOCAL app.current_tenant_id` (`FORCE RLS`), Spanner FGAC, BigQuery `SESSION_USER()` RLS, 2LO/3LO MCP broker, zero-PII BigQuery OTel | `0` foreign rows / `HTTP 423` (CMEK) |
 
-### 0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps (`Priya`)
+### 0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps & FinVault (`Priya`, SRE)
 
-- **ISV Operator (`Cymbal CloudOps` · Lead Architect `Priya`)**: Publishes the *Shared Incident Diagnostic Agent* powered by Gemini 2.5 Flash with 32k shared prefix caching (`89.1%` net input savings), dynamic Firestore/Valkey tenant configuration, and 2LO core telemetry.
-- **Enterprise Regulated Tenant (`FinVault`)**: Google OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Agent Alpha` ([`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py)).
+- **ISV Operator (`Cymbal CloudOps`)**: Publishes the *Shared Incident Diagnostic Agent* powered by Gemini 2.5 Flash with 32k shared prefix caching (`89.1%` net input savings), dynamic Firestore/Valkey tenant configuration, and 2LO core telemetry.
+- **Enterprise Regulated Tenant (`FinVault` · Lead SRE `Priya`)**: Okta / Google Workspace OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Agent Alpha` ([`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py)).
 - **Standard Commercial Tenant (`RetailStream`)**: Microsoft Entra ID OIDC federation, SharePoint + ServiceNow 3LO tools, `MEDIUM` `thinkingLevel` (`4,000 maxOutputTokens`) / `120 RPM`, PCI PAN redaction, and strict isolation from FinVault's `Agent Alpha` (`HTTP 403`).
 
 ### 0.5 Master Map of All 12 Approved Simplified-Header Diagrams

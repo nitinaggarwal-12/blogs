@@ -709,7 +709,7 @@ try {
                     for tok in (
                         "--key=finvault-silo-cmek",
                         "cymbal-multi-tenant-kr",
-                        "60s KMS liveness heartbeat",
+                        "<=30s KMS liveness heartbeat",
                         "unlink_valkey_l1(tid) # <5s",
                         "CmekLockedError()",
                         '"error": "CMEK_LOCKED"',

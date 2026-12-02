@@ -887,7 +887,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Yellow Zone (FinVault 3LO Execution)',
         title: 'FinVault Workspace, Jira & Private Agent Alpha',
         logicalNarrative:
-          'For FinVault, the runtime invokes `google_workspace_jira_3lo_mcp.py` (fetching Drive runbooks and Jira tickets) and permits model hot-swapping on private `Agent Alpha` (`gemini-3.8-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`) Provisioned Throughput ↔ shared Pay-As-You-Go `gemini-3.8-flash`).',
+          'For FinVault, the runtime invokes `google_workspace_jira_3lo_mcp.py` (fetching Drive runbooks and Jira tickets) and permits model hot-swapping on private `Agent Alpha` (`gemini-2.5-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`) Provisioned Throughput ↔ shared Pay-As-You-Go `gemini-2.5-flash`).',
         components: 'FinVault 3LO MCP • Private Agent Alpha Model Hot-Swap',
       },
       {
@@ -960,7 +960,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         hopName: 'Private Agent Alpha CLI',
         route: 'Vertex AI Agent Engine & Model Garden (Yellow Zone)',
         protocolAndMechanism:
-          'Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `gcloud alpha agents` CLI and hot-swap between `gemini-3.8-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`) and shared PayGo `gemini-3.8-flash`.',
+          'Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `adk deploy agent_engine` / Vertex AI `reasoningEngines` API and hot-swap between `gemini-2.5-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`) and shared PayGo `gemini-2.5-flash`.',
         codeAndResource: 'core-cymbal-agent/agents/finvault_agent_alpha.py',
         verifiedOutcome: 'Verified F-03: FinVault hot-swap succeeds; RetailStream attempt raises PermissionError',
       },
@@ -1263,7 +1263,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         zone: 'Yellow Zone (Dedicated Inference)',
         title: 'Air-Gapped Gemma 3 on GKE or Provisioned Gemini',
         logicalNarrative:
-          'FinVault runs inference inside its perimeter using either air-gapped Gemma 3 (27B) on private GKE (`--internal-ip`, CMEK boot disks) or dedicated Provisioned Throughput Gemini 2.5 Flash (`gemini-3.8-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`)).',
+          'FinVault runs inference inside its perimeter using either air-gapped Gemma 3 (27B) on private GKE (`--internal-ip`, CMEK boot disks) or dedicated Provisioned Throughput Gemini 2.5 Flash (`gemini-2.5-flash` (`X-Vertex-AI-LLM-Request-Type: dedicated`)).',
         components: 'Air-Gapped Gemma 3 27B on Private GKE • Provisioned Throughput',
       },
       {
@@ -1714,7 +1714,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         protocolAndMechanism:
           'Attaches the tenant’s KMS key URI to BigQuery datasets (`pattern_b_silo_finvault_cmek_vault`), AlloyDB clusters, and Vertex AI Memory Bank.',
         codeAndResource: 'Mandatory CMEK Storage Encryption Binding',
-        verifiedOutcome: 'Disabling the KMS key immediately renders all silo storage unreadable (423)',
+        verifiedOutcome: 'Disabling KMS key halts runtime turns in <60s (HTTP 423) while native DB KEK caches expire async',
       },
       {
         step: 'Step ⑦',

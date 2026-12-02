@@ -763,7 +763,7 @@ def probe_live_gcp_kms() -> Dict[str, Any]:
     url = "https://cloudkms.googleapis.com/v1/projects/ramp-portal-dev/locations/us-west1/keyRings"
     req = urllib.request.Request(
         url,
-        headers={"Authorization": f"Bearer {token}", "User-Agent": "Cymbal-GEAP-KMS-Prober/1.0"}
+        headers={"Authorization": f"Bearer {token}", "User-Agent": "Cymbal-MultiTenant-KMS-Prober/1.0"}
     )
     try:
         with urllib.request.urlopen(req, timeout=3.0) as resp:
@@ -2396,7 +2396,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "application/pdf")
                 self.send_header("Content-Length", str(len(pdf_bytes)))
-                self.send_header("Content-Disposition", f'inline; filename="GEAP-{key}-{mode}.pdf"')
+                self.send_header("Content-Disposition", f'inline; filename="Cymbal-MultiTenant-{key}-{mode}.pdf"')
                 self.send_header("Cache-Control", "no-store")
                 self._send_security_headers()
                 self.end_headers()
@@ -3450,7 +3450,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             "slides": "slides/slides_manifest.json",
             "workstream-2-pattern-a-pooled/2.3-solution-implementation": "workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_agent_service.py",
             "workstream-2-pattern-a-pooled/2.6-terraform-starter": "workstream-2-pattern-a-pooled/2.6-terraform-starter/main.tf",
-            "workstream-3-pattern-b-siloed/3.3-solution-implementation": "workstream-3-pattern-b-siloed/3.3-solution-implementation/siloed_agent_service.py",
+            "workstream-3-pattern-b-siloed/3.3-solution-implementation": "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py",
             "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint": "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf",
             "workstream-4-pattern-c-hybrid": "workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md",
             "workstream-4-pattern-c-hybrid/4.3-solution-implementation": "workstream-4-pattern-c-hybrid/4.3-solution-implementation/hybrid_router_service.py",

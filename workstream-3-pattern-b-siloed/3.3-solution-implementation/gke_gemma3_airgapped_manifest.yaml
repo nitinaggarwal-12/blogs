@@ -1,7 +1,45 @@
 # =============================================================================
-# Workstream 3.3: Air-Gapped Gemma 3 (27B IT) on Private GKE inside VPC-SC
-# Deployed in `cymbal-finvault-silo-prod` for Zero-External-Egress Inference
+# Part 3.3: Air-Gapped Gemma 3 (27B IT) on Private GKE inside VPC-SC
+# Deployed in `cymbal-finvault-silo-prod` for Zero-External-Egress Inference.
+#
+# Hardware & Memory Sizing Ground Truth:
+# 1. Confidential GPU Profile (Default below): `a3-highgpu-1g` combining host CPU
+#    `Intel TDX` (`cloud.google.com/gke-confidential-nodes-instance-type: TDX`)
+#    with `1x nvidia-h100-80gb` (`80 GB` Hopper Confidential GPU VRAM,
+#    `--tensor-parallel-size=1`), fitting BF16 `gemma-3-27b-it` (~54 GB weights
+#    + 32k KV cache) inside hardware-encrypted memory. (Note: `AMD SEV-SNP` on
+#    `n2d-*` protects CPU-only ADK orchestrator & gVisor sandbox node pools.)
+# 2. Non-Confidential L4 Alternative: `g2-standard-48` (`4x nvidia-l4 = 96 GB`
+#    VRAM, `nvidia.com/gpu: "4"`, `--tensor-parallel-size=4`); `2x L4` (48 GB)
+#    cannot fit unquantized BF16 27B weights, and `g2` does not support SEV-SNP/TDX.
+# 3. Multi-Pod Storage: Uses CMEK-encrypted Filestore `ReadOnlyMany` (`ROX`) PVC
+#    so `replicas: 2` pods mount weights concurrently across zones/nodes.
 # =============================================================================
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: finvault-cmek-filestore-rox
+provisioner: filestore.csi.storage.gke.io
+parameters:
+  tier: enterprise
+  network: finvault-sovereign-vpc
+  kms-key-name: projects/cymbal-finvault-silo-prod/locations/us-central1/keyRings/finvault-sovereign-kr/cryptoKeys/finvault-silo-cmek
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: finvault-cmek-model-rox-pvc
+  namespace: finvault-sovereign-agents
+spec:
+  accessModes:
+    - ReadOnlyMany
+  storageClassName: finvault-cmek-filestore-rox
+  resources:
+    requests:
+      storage: 1Ti
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -24,23 +62,32 @@ spec:
     spec:
       serviceAccountName: finvault-gemma3-workload-sa
       nodeSelector:
-        cloud.google.com/gke-accelerator: nvidia-l4
+        cloud.google.com/gke-accelerator: nvidia-h100-80gb
+        cloud.google.com/gke-confidential-nodes-instance-type: TDX
+      # Non-confidential L4 alternative (uncomment if deploying on g2-standard-48):
+      # nodeSelector:
+      #   cloud.google.com/gke-accelerator: nvidia-l4
       containers:
         - name: vllm-gemma3-27b
           image: us-central1-docker.pkg.dev/cymbal-finvault-silo-prod/sovereign-models/vllm-gemma-3-27b-it:v1.0
           args:
             - "--model=/models/gemma-3-27b-it"
-            - "--tensor-parallel-size=2"
+            - "--dtype=bfloat16"
+            - "--tensor-parallel-size=1"
             - "--max-model-len=32768"
             - "--disable-log-requests"
           ports:
             - containerPort: 8000
               name: http-inference
           resources:
+            requests:
+              nvidia.com/gpu: "1"
+              memory: "96Gi"
+              cpu: "12"
             limits:
-              nvidia.com/gpu: "2"
-              memory: "64Gi"
-              cpu: "16"
+              nvidia.com/gpu: "1"
+              memory: "96Gi"
+              cpu: "12"
           volumeMounts:
             - name: cmek-model-weights
               mountPath: /models
@@ -48,7 +95,7 @@ spec:
       volumes:
         - name: cmek-model-weights
           persistentVolumeClaim:
-            claimName: finvault-cmek-model-pvc
+            claimName: finvault-cmek-model-rox-pvc
 ---
 apiVersion: v1
 kind: Service

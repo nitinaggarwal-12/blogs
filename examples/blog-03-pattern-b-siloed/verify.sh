@@ -13,11 +13,13 @@ KEY_NAME="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw kms_key_name)
 BQ_DATASET="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_dataset)"
 BQ_TABLE="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_table)"
 ID_TOKEN="$(gcloud auth print-identity-token)"
+PRIMARY_VER="$(gcloud kms keys describe "${KEY_NAME}" --keyring="${KEYRING}" --location="${REGION}" --project="${PROJECT_ID}" --format="value(primary.name.basename())" 2>/dev/null || echo "1")"
+PRIMARY_VER="${PRIMARY_VER:-1}"
 
 restore_key() {
   echo ""
-  echo "==> [CLEANUP] Re-enabling CMEK key version 1 so the lab remains cleanly re-runnable..."
-  gcloud kms keys versions enable 1 \
+  echo "==> [CLEANUP] Re-enabling primary CMEK key version ${PRIMARY_VER} so the lab remains cleanly re-runnable..."
+  gcloud kms keys versions enable "${PRIMARY_VER}" \
     --key="${KEY_NAME}" --keyring="${KEYRING}" --location="${REGION}" --project="${PROJECT_ID}" --quiet >/dev/null 2>&1 || true
 }
 trap restore_key EXIT
@@ -46,12 +48,12 @@ cat /tmp/blog03_egress.json | jq .
 [[ "${EGRESS_CODE}" == "403" ]] || { echo "FAIL: Expected HTTP 403 on cross-perimeter egress, got ${EGRESS_CODE}" >&2; exit 1; }
 
 echo ""
-echo "==> [TEST 3 — KILL-SWITCH] Disabling customer CMEK key version 1 live via Cloud KMS..."
-gcloud kms keys versions disable 1 \
+echo "==> [TEST 3 — KILL-SWITCH] Disabling customer primary CMEK key version ${PRIMARY_VER} live via Cloud KMS..."
+gcloud kms keys versions disable "${PRIMARY_VER}" \
   --key="${KEY_NAME}" --keyring="${KEYRING}" --location="${REGION}" --project="${PROJECT_ID}" --quiet
 
 echo ""
-echo "==> [TEST 4 — AFTER] Sovereign silo immediately fails closed with HTTP 423 LOCKED:"
+echo "==> [TEST 4 — AFTER] Dedicated silo runtime immediately fails closed with HTTP 423 LOCKED:"
 AFTER_CODE="$(curl -sS -o /tmp/blog03_after.json -w "%{http_code}" -X POST "${SERVICE_URL}/v1/silo/vault" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -63,7 +65,7 @@ echo ""
 echo "==> [TEST 5 — DIRECT BIGQUERY PROOF] BigQuery independently rejects decryption while key is DISABLED:"
 if bq query --project_id="${PROJECT_ID}" --location="${REGION}" --use_legacy_sql=false --nouse_cache \
   "SELECT * FROM \`${PROJECT_ID}.${BQ_DATASET}.${BQ_TABLE}\`" </dev/null 2>&1; then
-  echo "NOTE: KMS revocation propagation can take up to ~60s on BigQuery cache; Cloud Run API already failed closed HTTP 423."
+  echo "NOTE: Native BigQuery KEK metadata/DEK cache propagation can take up to 1 hour on warm slots; the Cloud Run runtime gate already failed closed immediately with HTTP 423."
 else
   echo "PASS: BigQuery directly failed closed with Cloud KMS Error: DISABLED!"
 fi
