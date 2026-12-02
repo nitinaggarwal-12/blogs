@@ -546,6 +546,16 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             f"[Gate U-07] #hub-gslides-menu has {len(menu_items)} items (must stay <= 15 per Rule 25)",
         )
         self.assertNotIn("Agent Engine", tab_ov_txt)
+        self.assertNotIn("Agent Engine", idx_txt)
+        self.assertNotIn("Agent Engine", (ROOT_DIR / "js/data.js").read_text(encoding="utf-8"))
+        self.assertNotIn(
+            "Agent Engine",
+            (ROOT_DIR / "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md").read_text(encoding="utf-8"),
+        )
+        self.assertNotIn(
+            "Agent Engine",
+            (ROOT_DIR / "docs/EXECUTIVE-BLOG-SUMMARIES-AND-CONTENT-DIRECTORY.md").read_text(encoding="utf-8"),
+        )
         self.assertIn("let atlasScopeFilter = 'ARCH_DIAGRAM';", atlas_js_txt)
         self.assertIn("let atlasGlobalViewMode = 'svg';", atlas_js_txt)
 

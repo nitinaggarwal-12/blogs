@@ -11,7 +11,7 @@ status: "PUBLISH_READY"
 # Building Multi-Tenant AI Agents on Google Cloud (v0.2.0) — End-to-End Master Compendium & 12 Approved Diagrams
 
 > **Anchor reference:** [Multi-tenant agentic AI system — Google Cloud Architecture Center](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-> **Scope:** The complete 5-part architecture series extending Google Cloud's Architecture Center reference into three production topologies for B2B ISVs on **Gemini Enterprise**, **Agent Engine**, and **ADK** — **Pattern A (Pooled)**, **Pattern B (Dedicated Silos)**, and **Pattern C (Hybrid Bridge)** — anchored on the **Cymbal CloudOps (`Priya`) / FinVault / RetailStream** case study, the **4-Layer Disaggregated Brain** (`Policy Gateways`, `The Brain`, `The Hands` [`Agent Sandboxes in Gemini`], and `The Vault`), and the **4-Engine Database Portability Matrix** (`AlloyDB`, `Cloud SQL`, `Spanner`, `BigQuery`).
+> **Scope:** The complete 5-part architecture series extending Google Cloud's Architecture Center reference into three production topologies for B2B ISVs on **Gemini Enterprise**, **Cloud Run**, and **ADK** — **Pattern A (Pooled)**, **Pattern B (Dedicated Silos)**, and **Pattern C (Hybrid Bridge)** — anchored on the **Cymbal CloudOps (`Priya`) / FinVault / RetailStream** case study, the **4-Layer Disaggregated Brain** (`Policy Gateways`, `The Brain`, `The Hands` [`Agent Sandboxes in Gemini`], and `The Vault`), and the **4-Engine Database Portability Matrix** (`AlloyDB`, `Cloud SQL`, `Spanner`, `BigQuery`).
 > **Visual standard:** Every embedded figure in this master compendium uses the **12 Approved Simplified-Header `.svg` Diagrams** (`Slide 01/12` through `Slide 12/12`) with explicit `CONTROL`, `COMPUTE`, and `DATA` plane demarcation, synchronized 1:1 with the 5-part customer blog series ([`blogs/ws1..ws5-*.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md)) and internal engineering guides ([`docs/internal-guides/part1..5-*.md`](internal-guides/part1-overview-internal-guide.md) + [`terminology-bible.md`](internal-guides/terminology-bible.md)).
 
 ## How to read this guide
@@ -74,7 +74,7 @@ Autonomous agents introduce four isolation surfaces that stateless CRUD web apps
 | Dimension | **Pattern A — Pooled (Part 2)** | **Pattern B — Dedicated Silos (Part 3)** | **Pattern C — Hybrid Bridge (Part 4)** |
 | :--- | :--- | :--- | :--- |
 | **Isolation model** | Shared GCP project & runtime pools; logical + cryptographic isolation via Disaggregated Brain | Dedicated GCP project, VPC-SC perimeter, IAM PAB & Cloud KMS HSM CMEK per tenant | Unified control plane routing Standard pool + `/28` PSC Enterprise spokes |
-| **Compute plane** | Shared Cloud Run Gen2 / `Agent Sandboxes in Gemini` (Mode A CoW wipe & Mode B sticky latch) | Dedicated `Agent Engine` / Cloud Run or air-gapped **Gemma 3 (27B)** on private GKE | Shared Pool for 950 Standard tenants + Private Service Connect spokes for 50 Enterprise tenants |
+| **Compute plane** | Shared Cloud Run Gen2 / `Agent Sandboxes in Gemini` (Mode A CoW wipe & Mode B sticky latch) | Dedicated Cloud Run / `Agent Sandboxes in Gemini` or air-gapped **Gemma 3 (27B)** on private GKE | Shared Pool for 950 Standard tenants + Private Service Connect spokes for 50 Enterprise tenants |
 | **Data & memory** | Shared `Memory Bank` (`memoryScope` CEL) + AlloyDB / Cloud SQL / Spanner / BigQuery RLS | Dedicated CMEK `Memory Bank`, AlloyDB, Valkey & BigQuery with `<60s` kill-switch (`HTTP 423`) | Shared RLS Pool + live zero-downtime migration (`0ms` cutover) to dedicated CMEK spokes |
 | **Operational profile** | **High Density (Shared Pool)** · 89.1% net input token savings via 32k shared prefix cache | **Dedicated Enclave (Sovereign Silo)** · dedicated quotas, regional residency & zero noisy neighbors | **Tiered Portfolio (Hybrid Bridge)** · pooled efficiency for Standard + sovereign SLA for Enterprise |
 | **Verification** | **Part 2** (`10/10` breach defense PASS) | **Part 3** (`6/6` sovereign tests PASS) | **Part 4** (`4/4` live migration tests PASS) |
@@ -131,7 +131,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 - **Objective & Outcome:** Define the 4-Layer Disaggregated Brain (`Policy Gateways`, `The Brain`, `The Hands`, `The Vault`) decoupling the invariant governance core from per-tenant data-plane topology, align the Cloud Architecture Center reference update, and catalog compensating controls for `GAP-01`..`GAP-05`.
 - **Deliverables Map:**
   - [`1.1-architecture-taxonomy-and-diagrams.md`](../workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md) — Pattern A / B / C taxonomy & boundary matrix
-  - [`1.2-product-team-review-pack.md`](../workstream-1-reference-architecture/1.2-product-team-review-pack.md) — Agent Engine / ADK product review pack
+  - [`1.2-product-team-review-pack.md`](../workstream-1-reference-architecture/1.2-product-team-review-pack.md) — Gemini Enterprise & ADK product review pack
   - [`1.3-cloud-architecture-center-doc-update-pr.md`](../workstream-1-reference-architecture/1.3-cloud-architecture-center-doc-update-pr.md) — Architecture Center canonical reference PR
   - [`1.4-eap-and-product-gap-tracker.md`](../workstream-1-reference-architecture/1.4-eap-and-product-gap-tracker.md) — EAP product gaps (`GAP-01`..`GAP-05`) & compensating controls
   - [`core-cymbal-agent/runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) — Shared 80% Python governance core
@@ -557,7 +557,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 
 | Term | Meaning in this program |
 | :--- | :--- |
-| **Agent Engine, Gemini Enterprise & Auth Manager** | Managed Google Cloud agent runtime, `Agent Sandboxes in Gemini`, Agent Catalog (ARD), `Memory Bank`, and Out-of-Process Credential Broker (`The Vault`) |
+| **Gemini Enterprise, ADK & Auth Manager** | Managed Google Cloud agent runtime, `Agent Sandboxes in Gemini`, Agent Catalog (ARD), `Memory Bank`, and Out-of-Process Credential Broker (`The Vault`) |
 | **ADK** | Agent Development Kit; `before_agent_callback` enforces tenant-scoped tool pruning (Hop 2) |
 | **5-Hop Cryptographic Context Chain** | The 80% reusable governance core in [`core-cymbal-agent/governance/`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) |
 | **OBO / DPoP** | RFC 8693 On-Behalf-Of token exchange and RFC 9449 Demonstration of Proof-of-Possession sender-constrained JWTs (Hop 1) |
