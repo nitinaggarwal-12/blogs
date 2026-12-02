@@ -534,6 +534,11 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertIn('data-testid="blog-top-slides-link"', idx_txt)
         self.assertIn('data-testid="blog-top-gdoc-link"', idx_txt)
         self.assertIn(
+            "v.startsWith('VIEW:')",
+            idx_txt,
+            "[Gate U-07] handleOverviewConsolidatedSelect must handle VIEW:* options from tab_overview.html",
+        )
+        self.assertIn(
             "wrappedSections[0] + summaryCardHtml + meetRecordingSlotHtml",
             idx_txt,
             "[Gate U-07] Blog reader must render wrappedSections[0] (Title + Figure 1) BEFORE meetRecordingSlotHtml",

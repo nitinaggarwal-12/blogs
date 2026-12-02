@@ -237,15 +237,30 @@ async function main() {
           .filter((im) => !im.complete || im.naturalWidth === 0)
           .map((im) => im.getAttribute('src'));
         const bg = window.getComputedStyle(document.body).backgroundColor || '';
-        return { overflowPx, brokenImgs, bg };
+        const stage =
+          document.querySelector('#tab-overview.active #ov-stage-canvas') ||
+          document.querySelector('#tab-patterns.active #hub-blog-reader') ||
+          document.querySelector('main') ||
+          document.body;
+        const stageHeightPx = stage ? Math.round(stage.getBoundingClientRect().height) : 0;
+        const visibleTextLen = stage ? (stage.innerText || '').trim().length : 0;
+        return { overflowPx, brokenImgs, bg, stageHeightPx, visibleTextLen };
       });
       routePage.off('pageerror', onErr);
       const thumbRel = `thumbs/route_${String(i + 1).padStart(2, '0')}.png`;
       await routePage.screenshot({ path: path.join(scratchDir, thumbRel) });
       routeThumbs.push({ label: rt.label, src: `${scratchSrv.baseUrl}/${thumbRel}` });
       report.routesChecked += 1;
-      if (pageErrors.length > 0 || check.overflowPx > 4 || check.brokenImgs.length > 0) {
-        failures.push(`Route ${rt.label}: errors=${pageErrors.length}, overflow=${check.overflowPx}px, broken=${check.brokenImgs.join(',')}`);
+      if (
+        pageErrors.length > 0 ||
+        check.overflowPx > 4 ||
+        check.brokenImgs.length > 0 ||
+        check.stageHeightPx < 240 ||
+        check.visibleTextLen < 80
+      ) {
+        failures.push(
+          `Route ${rt.label}: errors=${pageErrors.length}, overflow=${check.overflowPx}px, broken=${check.brokenImgs.join(',')}, stageH=${check.stageHeightPx}px, textLen=${check.visibleTextLen}`
+        );
       }
     }
     await routePage.close();
