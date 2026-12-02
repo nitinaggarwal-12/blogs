@@ -1,8 +1,9 @@
-"""Universal Repo-Wide Cross-Surface Quality, Domain-Physics & Anti-Drift Gates (U-01 .. U-06).
+"""Universal Repo-Wide Cross-Surface Quality, Domain-Physics & Anti-Drift Gates (U-01 .. U-11).
 
-Closes the 6 structural blindspots that previously allowed defects to survive across
-secondary diagrams, auxiliary PPTX decks, Cloud Shell starters, Terraform blueprints,
-K8s manifests, server.py path aliases, and generator scripts:
+Closes the 11 structural blindspots that previously allowed defects to survive across
+secondary diagrams, derived PNG/GIF/#R caches, auxiliary PPTX decks, Cloud Shell starters,
+Terraform blueprints, K8s manifests, server.py security headers, CI/pre-deploy browser gates,
+and generator scripts:
 
   - Gate U-01: Real `terraform validate` + zero orphaned security/network resources +
                Regional Endpoint (`*.rep.googleapis.com`) DNS/PSC completeness across ALL TF dirs.
@@ -19,6 +20,19 @@ K8s manifests, server.py path aliases, and generator scripts:
                auth bypasses).
   - Gate U-06: Generator-to-Artifact Anti-Drift Gate across `scripts/*.ts` & `scripts/*.mjs` so
                rerunning deck/diagram builders never resurrects retired terms or physics bugs.
+  - Gate U-07: 27-file Codebase Bundle SHA-256 parity, Blog Reader UX/IA invariants, and
+               28-Slides + 7-Docs (3-tab) local manifest SHA-256 parity.
+  - Gate U-08: Audience-Tier Confidentiality Boundary (0 internal leaks across all 28 PPTX & 7 DOCX,
+               0 `Proprietary + Confidential` on the 21 public decks) + Embedded YAML/Bash/JSON
+               fenced code-block syntax validation across all blogs & docs.
+  - Gate U-09: Derived-Asset DAG Freshness & `#R` Hash Parity Gate across all 67 Atlas diagrams
+               (`derivedFromSvgSha256`, `derivedFromDrawioSha256`, `staticPngSha256`,
+               `animatedGifSha256`, 67/67 unique GIFs, exact `#R` XML decode parity, 0 legacy JSONs).
+  - Gate U-10: HTTP Security Header Completeness (`HSTS` + `CSP`), `drawio_live_editor.html`
+               null-safety, `BARE_MIN_12` mirror tracking + zero-orphan fallback guard, and dynamic
+               Cloud Run deploy receipt metrics.
+  - Gate U-11: CI (`.github/workflows/ci.yml`) & Pre-Deploy (`deploy_ge_blogs_cloudrun.py`) Headless
+               Puppeteer Browser Gates + Full Forensic/Unit Pre-Commit Hook Ratchet.
 """
 from __future__ import annotations
 
@@ -585,6 +599,267 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                         d_ent.get(sha_field),
                         f"[Gate U-07] Unsynced {sha_field} for Google Doc {dkey} ({rel_p})",
                     )
+
+    # -------------------------------------------------------------------------
+    # GATE U-08: Audience-Tier Confidentiality Boundary + Embedded Code Syntax
+    # -------------------------------------------------------------------------
+    def test_gate_u08_confidentiality_boundary_and_embedded_code_syntax(self) -> None:
+        import xml.etree.ElementTree as ET
+
+        nda_pptx_allowlist = {
+            "geap-multi-tenancy-all-workstreams-editable-slides.pptx",
+            "ws1-executive-solution-deck.pptx",
+            "ws1-reference-architecture-editable-slides.pptx",
+            "ws2-pattern-a-pooled-editable-slides.pptx",
+            "ws3-pattern-b-siloed-editable-slides.pptx",
+            "ws4-pattern-c-hybrid-editable-slides.pptx",
+            "ws5-wrap-up-editable-slides.pptx",
+        }
+        hard_internal_leak_re = re.compile(
+            r"Google\s+Internal|DO NOT DISTRIBUTE|INTERNAL ONLY|@google\.com|corp\.google\.com|\bb/\d{6,}\b|\bcl/\d{6,}\b",
+            re.I,
+        )
+        proprietary_re = re.compile(r"Proprietary\s*\+\s*Confidential", re.I)
+
+        office_files = sorted(list((ROOT_DIR / "slides").glob("*.pptx")) + list((ROOT_DIR / "docs/word").glob("*.docx")))
+        self.assertGreaterEqual(len(office_files), 35)
+        for of in office_files:
+            texts: list[str] = []
+            with zipfile.ZipFile(of, "r") as zf:
+                for nm in zf.namelist():
+                    if nm.endswith(".xml") and (nm.startswith("ppt/") or nm.startswith("word/")):
+                        try:
+                            root = ET.fromstring(zf.read(nm))
+                            texts.append(" ".join(t.text for t in root.iter() if t.text))
+                        except ET.ParseError:
+                            pass
+            joined = "\n".join(texts)
+            m_leak = hard_internal_leak_re.search(joined)
+            self.assertIsNone(
+                m_leak,
+                f"[Gate U-08] Internal leak `{m_leak.group(0) if m_leak else ''}` in {of.relative_to(ROOT_DIR)}",
+            )
+            if of.name not in nda_pptx_allowlist:
+                m_prop = proprietary_re.search(joined)
+                self.assertIsNone(
+                    m_prop,
+                    f"[Gate U-08] Public customer deck/doc {of.relative_to(ROOT_DIR)} contains NDA footer `Proprietary + Confidential`",
+                )
+
+        # Embedded YAML, Bash & JSON fenced code-block syntax validation across all blogs & docs
+        try:
+            import yaml as _yaml
+        except ImportError:
+            _yaml = None
+
+        fence_re = re.compile(r"```([a-zA-Z0-9_-]*)\n(.*?)```", re.S)
+        md_targets = sorted(list((ROOT_DIR / "blogs").glob("*.md")) + list((ROOT_DIR / "docs").rglob("*.md")))
+        checked_blocks = 0
+        for mf in md_targets:
+            rel = mf.relative_to(ROOT_DIR)
+            for idx, (lang, code) in enumerate(fence_re.findall(mf.read_text(encoding="utf-8")), 1):
+                lang_l = lang.lower().strip()
+                if lang_l in ("yaml", "yml") and _yaml is not None:
+                    checked_blocks += 1
+                    try:
+                        list(_yaml.safe_load_all(code))
+                    except Exception as exc:
+                        self.fail(f"[Gate U-08] Invalid YAML fenced block #{idx} in {rel}: {exc}")
+                elif lang_l in ("bash", "sh", "shell"):
+                    checked_blocks += 1
+                    proc = subprocess.run(["bash", "-n"], input=code, text=True, capture_output=True)
+                    self.assertEqual(
+                        proc.returncode,
+                        0,
+                        f"[Gate U-08] Invalid Bash fenced block #{idx} in {rel}: {proc.stderr.strip()}",
+                    )
+                elif lang_l == "json":
+                    checked_blocks += 1
+                    try:
+                        json.loads(code)
+                    except Exception as exc:
+                        self.fail(f"[Gate U-08] Invalid JSON fenced block #{idx} in {rel}: {exc}")
+        self.assertGreaterEqual(checked_blocks, 30)
+
+    # -------------------------------------------------------------------------
+    # GATE U-09: Derived-Asset DAG Freshness, #R Hash Parity & Manifest Hygiene
+    # -------------------------------------------------------------------------
+    def test_gate_u09_derived_asset_dag_and_r_hash_parity(self) -> None:
+        import base64
+        import hashlib
+        import urllib.parse
+        import zlib
+
+        atlas_json_txt = (ROOT_DIR / "data/slide_diagrams_atlas.json").read_text(encoding="utf-8")
+        atlas_js_txt = (ROOT_DIR / "js/diagrams_atlas_data.js").read_text(encoding="utf-8")
+        atlas = json.loads(atlas_json_txt)
+        m_js = re.search(r"window\.SLIDE_DIAGRAMS_ATLAS\s*=\s*(\{.*\})\s*;?\s*$", atlas_js_txt, re.S)
+        self.assertIsNotNone(m_js, "[Gate U-09] Could not parse js/diagrams_atlas_data.js")
+        self.assertEqual(
+            atlas,
+            json.loads(m_js.group(1)),
+            "[Gate U-09] data/slide_diagrams_atlas.json and js/diagrams_atlas_data.js are out of sync",
+        )
+
+        items = atlas.get("items", [])
+        self.assertEqual(len(items), 67)
+        gif_urls = [it["assets"]["animatedGifUrl"] for it in items]
+        self.assertEqual(
+            len(gif_urls),
+            len(set(gif_urls)),
+            "[Gate U-09] Duplicate animatedGifUrl detected in data/slide_diagrams_atlas.json",
+        )
+
+        for it in items:
+            did = it["diagramId"]
+            a = it["assets"]
+            svg_p = ROOT_DIR / a["svgUrl"].lstrip("/")
+            drw_p = ROOT_DIR / a["drawioXmlUrl"].lstrip("/")
+            png_p = ROOT_DIR / a["staticPngUrl"].lstrip("/")
+            gif_p = ROOT_DIR / a["animatedGifUrl"].lstrip("/")
+            for label, p in (("svg", svg_p), ("drawio", drw_p), ("staticPng", png_p), ("animatedGif", gif_p)):
+                self.assertTrue(p.is_file(), f"[Gate U-09] Missing {label} for {did}: {p}")
+
+            self.assertEqual(
+                hashlib.sha256(svg_p.read_bytes()).hexdigest(),
+                a.get("derivedFromSvgSha256"),
+                f"[Gate U-09] Stale derived PNG/GIF for {did} (run node scripts/sync_derived_diagram_assets.mjs)",
+            )
+            self.assertEqual(
+                hashlib.sha256(drw_p.read_bytes()).hexdigest(),
+                a.get("derivedFromDrawioSha256"),
+                f"[Gate U-09] Stale #R hash metadata for {did} (run node scripts/sync_derived_diagram_assets.mjs)",
+            )
+            self.assertEqual(
+                hashlib.sha256(png_p.read_bytes()).hexdigest(),
+                a.get("staticPngSha256"),
+                f"[Gate U-09] staticPngSha256 drift for {did}",
+            )
+            self.assertEqual(
+                hashlib.sha256(gif_p.read_bytes()).hexdigest(),
+                a.get("animatedGifSha256"),
+                f"[Gate U-09] animatedGifSha256 drift for {did}",
+            )
+
+            hurl = a.get("drawioStandaloneHashUrl", "")
+            self.assertIn("#R", hurl, f"[Gate U-09] Missing #R payload in drawioStandaloneHashUrl for {did}")
+            decoded_xml = urllib.parse.unquote(
+                zlib.decompress(base64.b64decode(hurl.split("#R", 1)[1]), -15).decode("utf-8")
+            )
+            self.assertEqual(
+                re.sub(r">\s+<", "><", decoded_xml.strip()),
+                re.sub(r">\s+<", "><", drw_p.read_text(encoding="utf-8").strip()),
+                f"[Gate U-09] #R drawioStandaloneHashUrl XML drifts from disk .drawio for {did}",
+            )
+
+        # Clean terminology in JSON manifests and SVGs
+        for rel_j in ("data/slide_diagrams_atlas.json", "diagrams/diagram_e2e_flows.json", "diagrams/diagrams_manifest.json"):
+            jtxt = (ROOT_DIR / rel_j).read_text(encoding="utf-8")
+            self.assertNotIn("<60s KMS CMEK", jtxt, f"[Gate U-09] Ambiguous '<60s KMS CMEK' in {rel_j}")
+            if rel_j == "diagrams/diagrams_manifest.json":
+                self.assertIsNone(
+                    re.search(r"\bWorkstream\s+[1-5]\b", jtxt, re.I),
+                    f"[Gate U-09] Legacy 'Workstream 1..5' in {rel_j}",
+                )
+
+        for sf in sorted(list((ROOT_DIR / "diagrams").glob("*.svg")) + list((ROOT_DIR / "diagrams/compendium/drawio").glob("*.svg"))):
+            stxt = sf.read_text(encoding="utf-8")
+            self.assertIsNone(
+                re.search(r"\bWorkstream\s+[1-5]\b", stxt, re.I),
+                f"[Gate U-09] Legacy 'Workstream 1..5' label in {sf.relative_to(ROOT_DIR)}",
+            )
+
+    # -------------------------------------------------------------------------
+    # GATE U-10: Security Headers, Editor Null-Safety, Mirror Tracking & Receipt
+    # -------------------------------------------------------------------------
+    def test_gate_u10_security_headers_editor_null_safety_and_mirror_tracking(self) -> None:
+        srv_txt = (ROOT_DIR / "server.py").read_text(encoding="utf-8")
+        for hdr in (
+            "X-Content-Type-Options",
+            "X-Frame-Options",
+            "Referrer-Policy",
+            "Permissions-Policy",
+            "Strict-Transport-Security",
+            "Content-Security-Policy",
+        ):
+            self.assertIn(hdr, srv_txt, f"[Gate U-10] server.py missing HTTP security header {hdr}")
+
+        ed_txt = (ROOT_DIR / "templates/drawio_live_editor.html").read_text(encoding="utf-8")
+        self.assertIn(
+            "if (btnToggleFault)",
+            ed_txt,
+            "[Gate U-10] templates/drawio_live_editor.html must null-guard btnToggleFault before reading .style",
+        )
+        self.assertNotIn(
+            '"/28"',
+            ed_txt,
+            "[Gate U-10] templates/drawio_live_editor.html still contains stale '/28' denominator",
+        )
+
+        cvm = json.loads((ROOT_DIR / "slides/cloud_viewer_manifest.json").read_text(encoding="utf-8"))
+        bm = cvm["slides"]["BARE_MIN_12"]
+        self.assertIn(
+            "1K7XrzuhVxGDuuj33a3qK4onYXnSHr3Povzuj5LnEEnc",
+            bm.get("mirrorGoogleSlidesIds", []),
+            "[Gate U-10] BARE_MIN_12 mirror ID missing from slides/cloud_viewer_manifest.json",
+        )
+        self.assertEqual(
+            bm.get("mirrorSyncedSha256"),
+            bm.get("sha256"),
+            "[Gate U-10] BARE_MIN_12 mirrorSyncedSha256 does not match primary sha256",
+        )
+
+        bridge_txt = (ROOT_DIR / "scripts/sync_google_workspace_bridge.py").read_text(encoding="utf-8")
+        self.assertIn(
+            "allow_create_fallback=False",
+            bridge_txt,
+            "[Gate U-10] sync_google_workspace_bridge.py must pass allow_create_fallback=False for secondary mirrors",
+        )
+        for dead_id in (
+            "18ntSD7plHarlsERB93n8vLUL2ctaoKuNXMoRptK7lmw",
+            "1RUkSWKaufU1PgLhI7-ufJ_Y7DPlZeLp8REHoXsHc-cI",
+            "1OPrnB1L0iZhVX3bD05vrnvsEEznsSLccdag6Wq_CEd8",
+        ):
+            self.assertNotIn(
+                dead_id,
+                bridge_txt,
+                f"[Gate U-10] Dead/trashed Drive mirror ID {dead_id} still listed in sync_google_workspace_bridge.py",
+            )
+
+        deploy_txt = (ROOT_DIR / "scripts/deploy_ge_blogs_cloudrun.py").read_text(encoding="utf-8")
+        self.assertNotIn(
+            '"verifiedTotalRetinaCount": 17',
+            deploy_txt,
+            "[Gate U-10] deploy_ge_blogs_cloudrun.py must compute verifiedTotalRetinaCount dynamically, not hardcode 17",
+        )
+
+    # -------------------------------------------------------------------------
+    # GATE U-11: CI & Pre-Deploy Headless Puppeteer Gates + Pre-Commit Ratchet
+    # -------------------------------------------------------------------------
+    def test_gate_u11_ci_deploy_browser_gates_and_precommit_ratchet(self) -> None:
+        ci_txt = (ROOT_DIR / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        for script_ref in (
+            "scripts/test_combinatorial_ui_and_network_gates.mjs",
+            "scripts/e2e_puppeteer_functional_test.mjs",
+            "scripts/eval_ui_visual_suite.mjs",
+            "scripts/test_blog_meet_video_playback_e2e.mjs",
+        ):
+            self.assertIn(
+                script_ref,
+                ci_txt,
+                f"[Gate U-11] .github/workflows/ci.yml missing headless browser gate: {script_ref}",
+            )
+
+        deploy_txt = (ROOT_DIR / "scripts/deploy_ge_blogs_cloudrun.py").read_text(encoding="utf-8")
+        self.assertIn(
+            "scripts/test_combinatorial_ui_and_network_gates.mjs",
+            deploy_txt,
+            "[Gate U-11] scripts/deploy_ge_blogs_cloudrun.py must run combinatorial Puppeteer gate before OCI build",
+        )
+
+        hook_txt = (ROOT_DIR / "hooks/pre-commit").read_text(encoding="utf-8")
+        self.assertIn("scripts/run_deep_forensic_audit.py", hook_txt)
+        self.assertIn("unittest discover", hook_txt)
 
 
 if __name__ == "__main__":

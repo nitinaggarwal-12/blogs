@@ -21,18 +21,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.11 & YAML Validator
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Install Python YAML validator (PyYAML)
+        run: python3 -m pip install --quiet pyyaml
 
       - name: Set up Node.js & Install Tooling (tsc / puppeteer-core)
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Install Node dependencies for TS & /drawio-editor parity tests
-        run: npm install --no-audit --no-fund
+      - name: Install Node dependencies for TS & Headless Browser Puppeteer Gates
+        run: npm install --no-fund
+
+      - name: Dependency Supply-Chain Advisory Check (Non-Mutating)
+        run: |
+          node -e "const p=require('./package.json'); console.log('Direct deps:', p.dependencies, 'Dev deps:', p.devDependencies);"
+          if [ -f package-lock.json ]; then npm audit --omit=dev --audit-level=high; else echo "Note: package-lock.json not committed (Dependabot tracks package.json directly)."; fi
 
       - name: Run Pattern A Pooled Breach Simulation Suite
         run: python3 -B workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py
@@ -68,6 +76,30 @@ jobs:
           HEAD_CODE=$(curl -s -o /dev/null -w "%{http_code}" -I http://127.0.0.1:18099/ws1)
           test "$HEAD_CODE" = "302"
           echo "HEAD /ws1 redirect verified: HTTP $HEAD_CODE"
+
+      - name: Run Headless Chrome Puppeteer Gates (Combinatorial UI/Network/Responsive + 50-Check E2E + Visual UX + Meet Video)
+        run: |
+          CHROME_BIN=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$CHROME_BIN" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq chromium-browser || sudo apt-get install -y -qq chromium
+            CHROME_BIN=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          fi
+          export CHROME_PATH="$CHROME_BIN"
+          echo "Using headless browser: $CHROME_PATH"
+          node scripts/test_combinatorial_ui_and_network_gates.mjs
+          GEAP_DISABLE_GCS_SYNC=1 python3 -B server.py --port 8765 >/dev/null 2>&1 &
+          SRV_PID=$!
+          trap "kill $SRV_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8765/api/health >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+          PORTAL_BASE_URL=http://127.0.0.1:8765 node scripts/e2e_puppeteer_functional_test.mjs
+          node scripts/eval_ui_visual_suite.mjs --base-url=http://127.0.0.1:8765
+          kill $SRV_PID 2>/dev/null || true
+          node scripts/test_blog_meet_video_playback_e2e.mjs
 
   deploy-to-cloudrun:
     name: Automated Deploy to Cloud Run (ramp-portal-dev)

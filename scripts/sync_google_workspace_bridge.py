@@ -140,17 +140,6 @@ PREFERRED_WORKSTREAM_SLIDES_IDS: Dict[str, str] = {
 }
 
 SECONDARY_WORKSTREAM_SLIDES_IDS: Dict[str, list[str]] = {
-    "WS5": [
-        "18ntSD7plHarlsERB93n8vLUL2ctaoKuNXMoRptK7lmw",
-    ],
-    "DOC-MT-01": [
-        "1RUkSWKaufU1PgLhI7-ufJ_Y7DPlZeLp8REHoXsHc-cI",
-        "1rBHt-al8JDO9UZY6IIJpOdAR76zZQvvoNhPnX-ae9NY",
-        "1fp-Q21VVhy3hnqWDHBmZu1GLpLD6ts2ylhFfMR7LXsg",
-    ],
-    "DOC-REF-07": ["1WBXxlnExatYy_A1S3Lnv-TM1tt6MNq5RTp3JFGQb_u8"],
-    "DOC-REF-08": ["1sHSR73_osu8Z6UpklKtsa71Y9Z97JVCt_9g6TFlVUfI"],
-    "DOC-REF-09": ["1OPrnB1L0iZhVX3bD05vrnvsEEznsSLccdag6Wq_CEd8"],
     "BARE_MIN_12": ["1K7XrzuhVxGDuuj33a3qK4onYXnSHr3Povzuj5LnEEnc"],
 }
 
@@ -182,6 +171,7 @@ def _upload_or_patch_pptx_bytes(
     title: str,
     tok: str,
     preferred_id: Optional[str] = None,
+    allow_create_fallback: bool = True,
 ) -> Dict[str, Any]:
     boundary = "----GEAPCloudBridgeBoundary" + uuid.uuid4().hex
     meta_bytes = json.dumps(
@@ -217,6 +207,8 @@ def _upload_or_patch_pptx_bytes(
             with urllib.request.urlopen(patch_req, timeout=90) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except Exception as exc:
+            if not allow_create_fallback:
+                raise
             print(f"[CloudBridge] In-place PATCH on {preferred_id} fell back to POST: {exc}")
 
     post_headers = {
@@ -334,7 +326,9 @@ def upload_pptx_to_google_slides(
         for sec_id in SECONDARY_WORKSTREAM_SLIDES_IDS.get(cache_key, []):
             if sec_id != res["id"]:
                 try:
-                    sec_res = _upload_or_patch_pptx_bytes(pptx_bytes, title, tok, preferred_id=sec_id)
+                    sec_res = _upload_or_patch_pptx_bytes(
+                        pptx_bytes, title, tok, preferred_id=sec_id, allow_create_fallback=False
+                    )
                     print(f"   ✓ [Patched Secondary ID] {cache_key} -> {sec_res.get('id', sec_id)} ({slide_count} slides)")
                 except Exception as exc:
                     print(f"   ⚠️ [Secondary Patch Warning] {cache_key} ({sec_id}): {exc}")

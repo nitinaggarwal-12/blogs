@@ -378,13 +378,15 @@
 
         [0, 1, 2, 3].forEach(function (i) {
           const b = document.getElementById("hSt" + i);
-          b.className = (i === hybridState) ? ("st-btn active-" + i) : "st-btn";
+          if (b) b.className = (i === hybridState) ? ("st-btn active-" + i) : "st-btn";
         });
-        btnToggleFault.style.display = (hybridState === 2) ? "inline-flex" : "none";
-        btnToggleFault.textContent = faultDenied ? "⊘ Fault / Denied (403)" : "● Nominal (200 OK)";
-        btnToggleFault.style.color = faultDenied ? "#be123c" : "#047857";
-        btnToggleFault.style.background = faultDenied ? "#fff1f2" : "#ecfdf5";
-        btnToggleFault.style.borderColor = faultDenied ? "#fda4af" : "#6ee7b7";
+        if (btnToggleFault) {
+          btnToggleFault.style.display = (hybridState === 2) ? "inline-flex" : "none";
+          btnToggleFault.textContent = faultDenied ? "⊘ Fault / Denied (403)" : "● Nominal (200 OK)";
+          btnToggleFault.style.color = faultDenied ? "#be123c" : "#047857";
+          btnToggleFault.style.background = faultDenied ? "#fff1f2" : "#ecfdf5";
+          btnToggleFault.style.borderColor = faultDenied ? "#fda4af" : "#6ee7b7";
+        }
 
         const children = Array.from(svgEl.children);
         children.forEach(function (el, idx) {
@@ -484,10 +486,13 @@
 
         const slideNum = data.item.slideNumber || data.item.compendiumSlideNum || 1;
         const pageId = data.item.pageId || ("p" + slideNum);
-        const isExt = slideNum > 54;
+        const totalAtlas = (Array.isArray(data.allDiagrams) && data.allDiagrams.length) ? data.allDiagrams.length : 67;
+        const coreCount = 38;
+        const extCount = Math.max(1, totalAtlas - coreCount);
+        const isExt = slideNum > coreCount;
         const badgeLabel = isExt
-          ? ("Ext #" + String(slideNum - 54).padStart(2, "0") + "/28")
-          : ("Slide #" + String(slideNum).padStart(2, "0") + "/38");
+          ? ("Ext #" + String(slideNum > 54 ? (slideNum - 54) : (slideNum - coreCount)).padStart(2, "0") + "/" + extCount)
+          : ("Slide #" + String(slideNum).padStart(2, "0") + "/" + coreCount);
         uniqueIdBadge.textContent = "🆔 " + currentDiagramId;
         slideBoundBadge.textContent = badgeLabel;
         linkOpenGoogleSlides.href = (data.item.linkages && data.item.linkages.deck1SlideUrl) || ("https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id." + pageId);
@@ -500,14 +505,16 @@
         }
 
         if (all50Select.options.length === 0 && Array.isArray(data.allDiagrams)) {
-          data.allDiagrams.forEach(function (d) {
+          const coreMax = 38;
+          const extTotal = Math.max(1, data.allDiagrams.length - coreMax);
+          data.allDiagrams.forEach(function (d, idx) {
             const dId = d.id || d.diagramId;
-            const sNum = d.slideNumber || d.compendiumSlideNum || 1;
+            const sNum = d.slideNumber || d.compendiumSlideNum || (idx + 1);
             const opt = document.createElement("option");
             opt.value = dId;
-            const prefix = (sNum > 54)
-              ? ("[Ext #" + String(sNum - 54).padStart(2, "0") + "/28] ")
-              : ("[Slide " + String(sNum).padStart(2, "0") + "/38] ");
+            const prefix = (sNum > coreMax)
+              ? ("[Ext #" + String(sNum > 54 ? (sNum - 54) : (sNum - coreMax)).padStart(2, "0") + "/" + extTotal + "] ")
+              : ("[Slide " + String(sNum).padStart(2, "0") + "/" + coreMax + "] ");
             opt.textContent = prefix + dId + " — " + (d.shortTitle || d.title);
             all50Select.appendChild(opt);
           });
