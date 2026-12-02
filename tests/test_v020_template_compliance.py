@@ -577,6 +577,54 @@ class TestV020TemplateCompliance(unittest.TestCase):
         for banned_e2e in ("Vertex AI PT", "Vertex AI Model Garden", "Vertex AI dual-model", "Workstreams 1–5"):
             self.assertNotIn(banned_e2e, e2e_md, f"END-TO-END guide still contains {banned_e2e!r}")
 
+    def test_08_auxiliary_decks_ui_and_workstream_docs_zero_v01_redlines(self) -> None:
+        """All 27 local .pptx decks, secondary UI templates, JS data, and workstream-*.md must have 0 v0.1 redlines or cloud pricing."""
+        banned_rx = re.compile(
+            r"Vertex AI Agent Engine|Vertex AI Memory Bank|Vertex AI Model Armor|"
+            r"\bCOGS\b|\bBLOG\s+[1-5]\b|\bBlog\s+[1-5]\b|\bWorkstreams?\s+[1-5]\b|"
+            r"\$(?:4,100|15,800|6,200|15\.8M|15\.8k|4\.1k)",
+            re.I,
+        )
+        for pptx_path in sorted((ROOT_DIR / "slides").glob("*.pptx")):
+            with zipfile.ZipFile(pptx_path, "r") as zf:
+                for member in zf.namelist():
+                    if re.match(r"^ppt/(?:slides/slide|notesSlides/notesSlide)\d+\.xml$", member):
+                        root = ET.fromstring(zf.read(member))
+                        txt = " ".join(
+                            t.text
+                            for t in root.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}t")
+                            if t.text
+                        )
+                        m = banned_rx.search(txt)
+                        self.assertIsNone(
+                            m,
+                            f"{pptx_path.name} ({member}) still contains legacy v0.1 redline or pricing: {m.group(0) if m else ''!r}",
+                        )
+
+        text_files = [
+            ROOT_DIR / "templates/tab_patterns.html",
+            ROOT_DIR / "templates/tab_screenshots.html",
+            ROOT_DIR / "js/diagrams_atlas_data.js",
+            ROOT_DIR / "js/data.js",
+            ROOT_DIR / "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.deck.json",
+        ]
+        for ws_dir in (
+            "workstream-1-reference-architecture",
+            "workstream-2-pattern-a-pooled",
+            "workstream-3-pattern-b-siloed",
+            "workstream-4-pattern-c-hybrid",
+            "workstream-5-wrap-up-and-backlog",
+        ):
+            text_files.extend(sorted((ROOT_DIR / ws_dir).rglob("*.md")))
+
+        for tf in text_files:
+            txt = tf.read_text(encoding="utf-8")
+            m = banned_rx.search(txt)
+            self.assertIsNone(
+                m,
+                f"{tf.relative_to(ROOT_DIR)} still contains legacy v0.1 redline: {m.group(0) if m else ''!r}",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-# Workstream 3.8: Workshop Deck — Sovereign Silos & Air-Gapped Agentic AI (Pattern B)
+# Part 3.8: Workshop Deck — Sovereign Silos & Air-Gapped Agentic AI (Pattern B)
 
 > **Presentation Format**: 10-Slide Technical Workshop Deck (90-Min Session)  
 > **Milestone**: Milestone 2 • Week 7 Release
