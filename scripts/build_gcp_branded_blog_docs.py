@@ -1231,8 +1231,8 @@ def sync_single_doc(spec: Dict[str, Any], export_pdf_dir: Optional[Path] = None)
     }
 
 
-def refresh_cloud_viewer_manifest() -> None:
-    """Refreshes sha256, sizeBytes, slideCount, docxPath, and preserve-resourcekey URLs in cloud_viewer_manifest.json."""
+def refresh_cloud_viewer_manifest(synced_keys: Optional[set[str]] = None) -> None:
+    """Refreshes sha256, tab2Sha256, tab3Sha256, sizeBytes, slideCount, docxPath, and preserve-resourcekey URLs in cloud_viewer_manifest.json."""
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
@@ -1274,11 +1274,15 @@ def refresh_cloud_viewer_manifest() -> None:
                             sep = "&" if "?" in base else "?"
                             sentry[uk] = f"{base}{sep}{rk}"
 
-    # Refresh all docs entries
+    # Refresh all docs entries (Zero Fake Clock: only bump syncedAt when dkey was actually synced)
     spec_by_key = {s["key"]: s for s in DOC_SPECS}
     for dkey, spec in spec_by_key.items():
         md_p = ROOT_DIR / spec["md_rel"]
         md_b = md_p.read_bytes()
+        tab2_rel = spec.get("internal_guide_rel") or ""
+        tab3_rel = spec.get("terminology_rel") or ""
+        tab2_sha = hashlib.sha256((ROOT_DIR / tab2_rel).read_bytes()).hexdigest() if tab2_rel and (ROOT_DIR / tab2_rel).is_file() else ""
+        tab3_sha = hashlib.sha256((ROOT_DIR / tab3_rel).read_bytes()).hexdigest() if tab3_rel and (ROOT_DIR / tab3_rel).is_file() else ""
         docx_p = ROOT_DIR / spec["docx_rel"]
         d_entry = manifest.setdefault("docs", {}).get(dkey, {})
         share_url = get_shareable_doc_url(spec["doc_id"])
@@ -1291,26 +1295,32 @@ def refresh_cloud_viewer_manifest() -> None:
         preview_url = f"https://docs.google.com/document/d/{spec['doc_id']}/preview" + (f"?{doc_rk}" if doc_rk else "")
         pdf_url = f"https://docs.google.com/document/d/{spec['doc_id']}/export?format=pdf&tab=t.0" + (f"&{doc_rk}" if doc_rk else "")
         docx_url = f"https://docs.google.com/document/d/{spec['doc_id']}/export?format=docx&tab=t.0" + (f"&{doc_rk}" if doc_rk else "")
-        d_entry.update(
-            {
-                "key": dkey,
-                "title": spec["manifest_title"],
-                "mdPath": spec["md_rel"],
-                "sha256": hashlib.sha256(md_b).hexdigest(),
-                "mdSha256": hashlib.sha256(md_b).hexdigest(),
-                "sizeBytes": len(md_b),
-                "bytes": len(md_b),
-                "googleDocsId": spec["doc_id"],
-                "googleDocsEditUrl": final_doc_url,
-                "googleDocsPreviewUrl": preview_url,
-                "googleDocsPdfUrl": pdf_url,
-                "googleDocsDocxUrl": docx_url,
-                "wordDocxPath": spec["docx_rel"],
-                "wordDocxSizeBytes": docx_p.stat().st_size if docx_p.is_file() else 0,
-                "webViewLink": final_view_url,
-                "syncedAt": now_iso,
-            }
-        )
+        was_synced_now = synced_keys is not None and dkey in synced_keys
+        updated_fields: Dict[str, Any] = {
+            "key": dkey,
+            "title": spec["manifest_title"],
+            "mdPath": spec["md_rel"],
+            "tab2Path": tab2_rel,
+            "tab2Sha256": tab2_sha,
+            "tab3Path": tab3_rel,
+            "tab3Sha256": tab3_sha,
+            "sizeBytes": len(md_b),
+            "bytes": len(md_b),
+            "googleDocsId": spec["doc_id"],
+            "googleDocsEditUrl": final_doc_url,
+            "googleDocsPreviewUrl": preview_url,
+            "googleDocsPdfUrl": pdf_url,
+            "googleDocsDocxUrl": docx_url,
+            "wordDocxPath": spec["docx_rel"],
+            "wordDocxSizeBytes": docx_p.stat().st_size if docx_p.is_file() else 0,
+            "webViewLink": final_view_url,
+        }
+        if was_synced_now or not d_entry.get("sha256"):
+            updated_fields["sha256"] = hashlib.sha256(md_b).hexdigest()
+            updated_fields["mdSha256"] = hashlib.sha256(md_b).hexdigest()
+        if was_synced_now or not d_entry.get("syncedAt"):
+            updated_fields["syncedAt"] = now_iso
+        d_entry.update(updated_fields)
         manifest["docs"][dkey] = d_entry
 
     if "ALL" in manifest.get("slides", {}):
@@ -1337,7 +1347,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.manifest_only:
-        refresh_cloud_viewer_manifest()
+        refresh_cloud_viewer_manifest(synced_keys=set())
         return
 
     pdf_dir = Path(args.pdf_dir) if args.pdf_dir else None
@@ -1348,11 +1358,13 @@ def main() -> None:
     if not selected:
         raise SystemExit(f"Unknown --only key: {args.only}")
 
+    synced_keys: set[str] = set()
     for spec in selected:
         sync_single_doc(spec, export_pdf_dir=pdf_dir)
+        synced_keys.add(spec["key"])
 
     if args.refresh_manifest or not args.only:
-        refresh_cloud_viewer_manifest()
+        refresh_cloud_viewer_manifest(synced_keys=synced_keys)
 
 
 if __name__ == "__main__":

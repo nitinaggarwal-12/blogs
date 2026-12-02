@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T19:56:54Z",
+  "updatedAt": "2026-12-02T20:19:04Z",
   "accountEmail": "248990048888-compute@developer.gserviceaccount.com",
   "oauthClientId": "",
   "slides": {
@@ -439,9 +439,13 @@
       "syncedAt": "2026-12-02T19:56:54Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/export?format=docx&tab=t.0",
       "wordDocxPath": "docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx",
-      "wordDocxSizeBytes": 7013447,
+      "wordDocxSizeBytes": 7013441,
       "bytes": 37140,
-      "mdSha256": "78f7b1d53e92a3b4bca2fd730d5f3131c5f54739d2eb99dde5064b0a56f297b7"
+      "mdSha256": "78f7b1d53e92a3b4bca2fd730d5f3131c5f54739d2eb99dde5064b0a56f297b7",
+      "tab2Path": "docs/internal-guides/part1-overview-internal-guide.md",
+      "tab2Sha256": "96189c605236dbdc86bb1b7401be503c22a258e39c1c29002be0f14c9e243bfc",
+      "tab3Path": "docs/internal-guides/terminology-bible.md",
+      "tab3Sha256": "d83e8f9b2051f8eecfc2271969ad3ba5222bd40e5f22b59db79b902924f8008a"
     },
     "WS2": {
       "key": "WS2",
@@ -454,13 +458,17 @@
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/preview?resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/export?format=pdf&tab=t.0&resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "webViewLink": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA",
-      "syncedAt": "2026-12-02T19:56:54Z",
+      "syncedAt": "2026-12-02T20:19:04Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/export?format=docx&tab=t.0&resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "wordDocxPath": "docs/word/ws2-pattern-a-pooled-architecture.docx",
-      "wordDocxSizeBytes": 5343338,
+      "wordDocxSizeBytes": 5343334,
       "resourceKey": "0-lLM1d36y60xMkgO678CtSA",
       "bytes": 48109,
-      "mdSha256": "49ddb2edcf30d28c6104e5265f46784c1ab419c78d17ed6e27bb1086fef25e5a"
+      "mdSha256": "49ddb2edcf30d28c6104e5265f46784c1ab419c78d17ed6e27bb1086fef25e5a",
+      "tab2Path": "docs/internal-guides/part2-pooled-internal-guide.md",
+      "tab2Sha256": "18adaa57f77d1e7fcf807e095556ebecf3f6b090ee0977e2b25545ee87db3314",
+      "tab3Path": "docs/internal-guides/terminology-bible.md",
+      "tab3Sha256": "d83e8f9b2051f8eecfc2271969ad3ba5222bd40e5f22b59db79b902924f8008a"
     },
     "WS3": {
       "key": "WS3",
@@ -479,7 +487,11 @@
       "wordDocxSizeBytes": 5325638,
       "resourceKey": "0-sbdt9Z1LSBbEWQRk8JHYOA",
       "bytes": 32139,
-      "mdSha256": "8fe6d0b01cf2faa814a8479a8c1dba80170ce23b957705c920f4b5c4629ebe7b"
+      "mdSha256": "8fe6d0b01cf2faa814a8479a8c1dba80170ce23b957705c920f4b5c4629ebe7b",
+      "tab2Path": "docs/internal-guides/part3-siloed-internal-guide.md",
+      "tab2Sha256": "29262325383595fd96680a10b1e0a7273cb450734e9347786189dd69aef49a4e",
+      "tab3Path": "docs/internal-guides/terminology-bible.md",
+      "tab3Sha256": "d83e8f9b2051f8eecfc2271969ad3ba5222bd40e5f22b59db79b902924f8008a"
     },
     "WS4": {
       "key": "WS4",
@@ -498,7 +510,11 @@
       "wordDocxSizeBytes": 5462090,
       "resourceKey": "0-I2qSR0LlhnB9ul1V-gZwPw",
       "bytes": 26420,
-      "mdSha256": "4489d8f2c1bc660f93adf7b8cd01da8d3bda559e9604eea86415ac2dce160651"
+      "mdSha256": "4489d8f2c1bc660f93adf7b8cd01da8d3bda559e9604eea86415ac2dce160651",
+      "tab2Path": "docs/internal-guides/part4-hybrid-internal-guide.md",
+      "tab2Sha256": "4b01974eb70388105d8097a26bf13e84069a3b9e2510a8fcfb7db12237196c3c",
+      "tab3Path": "docs/internal-guides/terminology-bible.md",
+      "tab3Sha256": "d83e8f9b2051f8eecfc2271969ad3ba5222bd40e5f22b59db79b902924f8008a"
     },
     "WS5": {
       "key": "WS5",
@@ -517,7 +533,11 @@
       "wordDocxSizeBytes": 6361941,
       "resourceKey": "0-XWkODR5elYC9-fuGO6aBaQ",
       "bytes": 27933,
-      "mdSha256": "953d6d61c19b6debac2ae456f247ed81a1208aa500830cb6c13bf0473ce230af"
+      "mdSha256": "953d6d61c19b6debac2ae456f247ed81a1208aa500830cb6c13bf0473ce230af",
+      "tab2Path": "docs/internal-guides/part5-triad-internal-guide.md",
+      "tab2Sha256": "b1a20c7a7185cd9110788b95f0b189905d767725db6db76d6dae30f9bb061852",
+      "tab3Path": "docs/internal-guides/terminology-bible.md",
+      "tab3Sha256": "d83e8f9b2051f8eecfc2271969ad3ba5222bd40e5f22b59db79b902924f8008a"
     },
     "ALL": {
       "key": "ALL",
@@ -536,7 +556,11 @@
       "wordDocxSizeBytes": 9010574,
       "resourceKey": "0-hSujxBUvoiHkoIFajcWeQg",
       "bytes": 77413,
-      "mdSha256": "3ff33dd3a9b1fce70fe69e4ce2248044a3839ef2a698eb7cabff0769dd5485a4"
+      "mdSha256": "3ff33dd3a9b1fce70fe69e4ce2248044a3839ef2a698eb7cabff0769dd5485a4",
+      "tab2Path": "docs/internal-guides/part1-overview-internal-guide.md",
+      "tab2Sha256": "96189c605236dbdc86bb1b7401be503c22a258e39c1c29002be0f14c9e243bfc",
+      "tab3Path": "docs/internal-guides/terminology-bible.md",
+      "tab3Sha256": "d83e8f9b2051f8eecfc2271969ad3ba5222bd40e5f22b59db79b902924f8008a"
     },
     "ATLAS": {
       "key": "ATLAS",
@@ -555,7 +579,11 @@
       "sizeBytes": 20479,
       "wordDocxSizeBytes": 9494940,
       "bytes": 20479,
-      "mdSha256": "623ef88ec481d7404cd5255d231929b4a43264fe2e47c78a7e04922b4840844c"
+      "mdSha256": "623ef88ec481d7404cd5255d231929b4a43264fe2e47c78a7e04922b4840844c",
+      "tab2Path": "",
+      "tab2Sha256": "",
+      "tab3Path": "",
+      "tab3Sha256": ""
     }
   },
   "verifiedProofs": {
