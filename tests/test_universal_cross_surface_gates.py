@@ -559,6 +559,28 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertIn("let atlasScopeFilter = 'ARCH_DIAGRAM';", atlas_js_txt)
         self.assertIn("let atlasGlobalViewMode = 'svg';", atlas_js_txt)
 
+        # All 28 .pptx slide entries and all 7 multi-tab Google Docs (Tab 1 + Tab 2 + Tab 3) must match SHA-256
+        cvm = json.loads((ROOT_DIR / "slides/cloud_viewer_manifest.json").read_text(encoding="utf-8"))
+        for skey, s_ent in cvm.get("slides", {}).items():
+            sp = ROOT_DIR / s_ent["pptxPath"]
+            self.assertTrue(sp.is_file(), f"[Gate U-07] Missing slide PPTX {s_ent['pptxPath']} for {skey}")
+            self.assertEqual(
+                hashlib.sha256(sp.read_bytes()).hexdigest(),
+                s_ent.get("sha256"),
+                f"[Gate U-07] Unsynced PPTX SHA-256 for {skey} ({s_ent['pptxPath']})",
+            )
+        for dkey, d_ent in cvm.get("docs", {}).items():
+            for path_field, sha_field in (("mdPath", "sha256"), ("tab2Path", "tab2Sha256"), ("tab3Path", "tab3Sha256")):
+                rel_p = d_ent.get(path_field) or ""
+                if rel_p:
+                    fp = ROOT_DIR / rel_p
+                    self.assertTrue(fp.is_file(), f"[Gate U-07] Missing {path_field} {rel_p} for doc {dkey}")
+                    self.assertEqual(
+                        hashlib.sha256(fp.read_bytes()).hexdigest(),
+                        d_ent.get(sha_field),
+                        f"[Gate U-07] Unsynced {sha_field} for Google Doc {dkey} ({rel_p})",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()
