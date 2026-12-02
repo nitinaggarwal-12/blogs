@@ -48,8 +48,8 @@
       '.blog-meet-btn.primary{background:#1a73e8;color:#ffffff;border-color:#1a73e8;}',
       '.blog-meet-btn.primary:hover{background:#1557b0;}',
       '.blog-meet-disclosure{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px 12px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11.5px;color:#334155;}',
-      '.blog-meet-chapters-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 8px 0;font-size:12px;font-weight:800;color:#1e293b;text-transform:uppercase;letter-spacing:0.04em;}',
-      '.blog-meet-chapters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}',
+      '.blog-meet-chapters-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 6px 0;font-size:11.5px;font-weight:800;color:#1e293b;text-transform:uppercase;letter-spacing:0.04em;}',
+      '.blog-meet-chapters-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(195px,220px);gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;}',
       '.blog-meet-ch-btn{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1.5px solid #e2e8f0;background:#f8fafc;color:#0f172a;text-align:left;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s,background 0.15s;}',
       '.blog-meet-ch-btn:hover{border-color:#93c5fd;background:#eff6ff;}',
       '.blog-meet-ch-btn.active{border-color:#1a73e8;background:#eff6ff;box-shadow:0 0 0 2px rgba(26,115,232,0.18);}',
@@ -174,7 +174,7 @@
             'blog-meet-pill saas',
             (manifest.saasTarget.saasId ? manifest.saasTarget.saasId + ' · ' : '') +
               manifest.saasTarget.name +
-              (manifest.saasTarget.mode ? ' (' + manifest.saasTarget.mode + ')' : '')
+              (manifest.saasTarget.mode ? ' · ' + manifest.saasTarget.mode : '')
           )
         );
       }
@@ -430,7 +430,7 @@
             img.className = 'blog-meet-ch-thumb';
             img.src = thumbUrl;
             img.alt = (isSlideTrack ? 'Slide ' : 'Chapter ') + chNum + ' preview: ' + (ch.shortTitle || ch.title || '');
-            img.loading = 'lazy';
+            img.loading = 'eager';
             img.decoding = 'async';
             btn.appendChild(img);
           }

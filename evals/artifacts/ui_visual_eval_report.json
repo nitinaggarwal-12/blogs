@@ -2,7 +2,7 @@
   "pillar": "EVAL-P7-VISUAL-UX",
   "status": "PASS",
   "baseUrl": "http://127.0.0.1:8765",
-  "executedAt": "2026-11-24T06:22:27.424Z",
+  "executedAt": "2026-12-02T19:31:12.201Z",
   "totalCases": 12,
   "passedCases": 12,
   "failedCases": 0,
@@ -10,32 +10,32 @@
     {
       "file": "ui_01_overview_1600.png",
       "relPath": "evals/artifacts/ui_01_overview_1600.png",
-      "sha256": "d762179a7f095c3e453950628536604b5b0b66e7359d2b0b995424e1bc34ffcc",
-      "bytes": 842719
+      "sha256": "b0cfbfe69c83adf84080e6e8587480b42de45ad74feebf53954477e111ef3e98",
+      "bytes": 836222
     },
     {
       "file": "ui_02_patterns_ws2_1600.png",
       "relPath": "evals/artifacts/ui_02_patterns_ws2_1600.png",
-      "sha256": "0036d1a53c795c8285fa98457743038a12baf239c1236aec8c2d6a1072149604",
-      "bytes": 1052776
+      "sha256": "95fe580160069c403542c6fb34566919efd131e895d5558df5765aa57797e65a",
+      "bytes": 679105
     },
     {
       "file": "ui_07_ws2_diagrams_1600.png",
       "relPath": "evals/artifacts/ui_07_ws2_diagrams_1600.png",
-      "sha256": "0c5d46aab88ad45e210ba669b35073032c8480b99b1546df6ca51eb59d63245c",
-      "bytes": 682894
+      "sha256": "667178852414592c571779646233166f25b870e62848293b97735177228d34a9",
+      "bytes": 676853
     },
     {
       "file": "ui_09_atlas_screenshots_1600.png",
       "relPath": "evals/artifacts/ui_09_atlas_screenshots_1600.png",
-      "sha256": "7697f28276bb2e6ef09eafe4f150f1c255724eee52e628f617c719a966f19427",
-      "bytes": 635738
+      "sha256": "7024d08d2e9e56a5fb2192dc0345739a1b17282c5b754c4c9c98c8a06315160f",
+      "bytes": 634005
     },
     {
       "file": "ui_12_mobile_390.png",
       "relPath": "evals/artifacts/ui_12_mobile_390.png",
-      "sha256": "86a5dc38d88b2894985c1e3a4355cbb2cddf01b54991724bc019e0509806c86b",
-      "bytes": 204958
+      "sha256": "a36b55f1a9f0ef9ca0a2825f23f654f0603ad58e942fd35cdc592e687a1004d1",
+      "bytes": 211169
     }
   ],
   "groundedTestCases": [
@@ -47,10 +47,10 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1535,
+      "durationMs": 2177,
       "metrics": {
-        "title": "Gemini Enterprise Agent Platform — Multi-Tenancy Architecture & Live 5-Hop Execution Portal",
-        "h1Text": "Gemini Enterprise Agent Platform (GEAP): Multi-Tenant Agentic AI Architecture",
+        "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
+        "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
@@ -65,7 +65,7 @@
         "foundBanned": [],
         "proof": {
           "file": "ui_01_overview_1600.png",
-          "sha256": "d762179a7f095c3e453950628536604b5b0b66e7359d2b0b995424e1bc34ffcc"
+          "sha256": "b0cfbfe69c83adf84080e6e8587480b42de45ad74feebf53954477e111ef3e98"
         },
         "_failReason": ""
       }
@@ -78,10 +78,10 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2460,
+      "durationMs": 2392,
       "metrics": {
-        "title": "Gemini Enterprise Agent Platform — Multi-Tenancy Architecture & Live 5-Hop Execution Portal",
-        "h1Text": "Gemini Enterprise Agent Platform (GEAP): Multi-Tenant Agentic AI Architecture",
+        "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
+        "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 2: The Pooled Architecture",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
@@ -97,19 +97,19 @@
         "hasBar": true,
         "hasDiagLink": true,
         "hasShotLink": true,
-        "diagBtnText": "📐 All Diagrams Used (3) — Full Edit, Save, Clone, Delete, Draw.io & Slide URLs ↗",
+        "diagBtnText": "📐 All Diagrams Used (3) ↗",
         "diagCountPositive": true,
         "linksSample": [
-          "/blogs/ws1/screenshots?video=slides#blog-meet-recording-slot",
           "/blogs/ws1/screenshots?video=live#blog-meet-recording-slot",
           "/blogs/ws1/screenshots",
+          "/blogs/ws1/screenshots?video=slides#blog-meet-recording-slot",
           "https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
           "/blogs/ws1/screenshots",
           "/blogs/ws1/screenshots"
         ],
         "proof": {
           "file": "ui_02_patterns_ws2_1600.png",
-          "sha256": "0036d1a53c795c8285fa98457743038a12baf239c1236aec8c2d6a1072149604"
+          "sha256": "95fe580160069c403542c6fb34566919efd131e895d5558df5765aa57797e65a"
         },
         "_failReason": ""
       }
@@ -122,10 +122,10 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1716,
+      "durationMs": 1705,
       "metrics": {
-        "title": "Gemini Enterprise Agent Platform — Multi-Tenancy Architecture & Live 5-Hop Execution Portal",
-        "h1Text": "Gemini Enterprise Agent Platform (GEAP): Multi-Tenant Agentic AI Architecture",
+        "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
+        "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
@@ -150,10 +150,10 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1890,
+      "durationMs": 1899,
       "metrics": {
-        "title": "Gemini Enterprise Agent Platform — Multi-Tenancy Architecture & Live 5-Hop Execution Portal",
-        "h1Text": "Gemini Enterprise Agent Platform (GEAP): Multi-Tenant Agentic AI Architecture",
+        "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
+        "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
@@ -178,10 +178,10 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2091,
+      "durationMs": 1969,
       "metrics": {
-        "title": "Gemini Enterprise Agent Platform — Multi-Tenancy Architecture & Live 5-Hop Execution Portal",
-        "h1Text": "Gemini Enterprise Agent Platform (GEAP): Multi-Tenant Agentic AI Architecture",
+        "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
+        "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
@@ -214,7 +214,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1749,
+      "durationMs": 1706,
       "metrics": {
         "xssFired": false,
         "afterReset": "",
@@ -229,7 +229,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1963,
+      "durationMs": 1980,
       "metrics": {
         "title": "WS2 Diagrams — WS2: Pattern A — High-Density Pooled Architecture",
         "h1Text": "All Diagrams Used — WS2: Pattern A — High-Density Pooled Architecture",
@@ -257,7 +257,7 @@
         "hasClone": true,
         "proof": {
           "file": "ui_07_ws2_diagrams_1600.png",
-          "sha256": "0c5d46aab88ad45e210ba669b35073032c8480b99b1546df6ca51eb59d63245c"
+          "sha256": "667178852414592c571779646233166f25b870e62848293b97735177228d34a9"
         },
         "_failReason": ""
       }
@@ -270,7 +270,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1588,
+      "durationMs": 1576,
       "metrics": {
         "title": "ALL Diagrams — Complete Series Master Asset Inventory (All 6 Blogs)",
         "h1Text": "All Diagrams Used — Complete Series Master Asset Inventory (All 6 Blogs)",
@@ -298,7 +298,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2067,
+      "durationMs": 2079,
       "metrics": {
         "title": "ATLAS Before/After Screenshots — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
         "h1Text": "Before vs. After Proof Gallery — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
@@ -318,7 +318,7 @@
         "retinaOk": true,
         "proof": {
           "file": "ui_09_atlas_screenshots_1600.png",
-          "sha256": "7697f28276bb2e6ef09eafe4f150f1c255724eee52e628f617c719a966f19427"
+          "sha256": "7024d08d2e9e56a5fb2192dc0345739a1b17282c5b754c4c9c98c8a06315160f"
         },
         "_failReason": ""
       }
@@ -331,7 +331,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 10815,
+      "durationMs": 10833,
       "metrics": {
         "routesChecked": 14,
         "_failReason": ""
@@ -345,7 +345,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 3102,
+      "durationMs": 2843,
       "metrics": {
         "viewport": "834x1194",
         "_failReason": ""
@@ -359,7 +359,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2617,
+      "durationMs": 2612,
       "metrics": {
         "viewport": "390x844",
         "lastAudit": {
@@ -380,7 +380,7 @@
         },
         "proof": {
           "file": "ui_12_mobile_390.png",
-          "sha256": "86a5dc38d88b2894985c1e3a4355cbb2cddf01b54991724bc019e0509806c86b"
+          "sha256": "a36b55f1a9f0ef9ca0a2825f23f654f0603ad58e942fd35cdc592e687a1004d1"
         },
         "_failReason": ""
       }

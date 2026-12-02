@@ -10,7 +10,6 @@
       <details class="export-dropdown" id="header-utilities-dropdown" style="position:relative;">
         <summary class="sim-btn" style="padding:4px 10px; font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; cursor:pointer; list-style:none;">
           <span>&#9881;&#65039; Utilities &amp; Info</span>
-          <span id="header-telemetry-badge" class="badge badge-blue" style="padding:1px 5px; font-size:9.5px;">0</span>
           <span>&#9662;</span>
         </summary>
         <div class="export-dropdown-menu" style="right:0; left:auto; min-width:235px; padding:6px; display:flex; flex-direction:column; gap:5px; z-index:10050;">
@@ -18,6 +17,7 @@
           <button type="button" class="sim-btn" style="width:100%; justify-content:flex-start; padding:5px 9px; font-size:11.5px; font-weight:700;" onclick="document.getElementById('header-utilities-dropdown')?.removeAttribute('open'); switchTab('changelog');" title="View Portal Edit &amp; Review Change Log">&#128220; Change Log</button>
           <button type="button" id="header-telemetry-btn" class="sim-btn" style="width:100%; justify-content:space-between; padding:5px 9px; font-size:11.5px; display:inline-flex; align-items:center; gap:4px; font-weight:700; color:#1a73e8; border-color:#aecbfa; background:#f8fafd;" onclick="document.getElementById('header-utilities-dropdown')?.removeAttribute('open'); toggleTelemetryDrawer();" title="View Real-Time Portal Access &amp; Clickstream Telemetry">
             <span>&#128202; <span id="header-telemetry-label">Clickstream Telemetry</span></span>
+            <span id="header-telemetry-badge" class="badge badge-blue" style="padding:1px 5px; font-size:9.5px;">0</span>
           </button>
           <button type="button" id="header-active-user-btn" class="sim-btn" style="width:100%; justify-content:space-between; padding:5px 9px; font-size:11.5px; display:inline-flex; align-items:center; gap:4px;" onclick="document.getElementById('header-utilities-dropdown')?.removeAttribute('open'); toggleCommentsDrawer();" title="Unverified Session (Read-Only Viewer) — Open Review Comments Drawer (Admin IAP Required for Mutations)">
             <span style="display:inline-flex; align-items:center; gap:5px;"><span id="header-user-avatar" class="gdocs-avatar" style="width:17px; height:17px; font-size:9px; background:#475569;">RV</span> <span id="header-user-name">Viewer Comments</span></span>

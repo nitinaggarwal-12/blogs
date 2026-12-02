@@ -4,9 +4,9 @@
 // ============================================================================
 
 (function () {
-  let atlasScopeFilter = 'COMPENDIUM_54';
+  let atlasScopeFilter = 'ARCH_DIAGRAM';
   const _atlasFacetState = { topology: 'ALL', pattern: 'ALL', blocker: 'ALL' };
-  let atlasGlobalViewMode = 'static'; // 'static' | 'animated' | 'inline-drawio' | 'svg' | 'side-by-side'
+  let atlasGlobalViewMode = 'svg'; // 'static' | 'animated' | 'inline-drawio' | 'svg' | 'side-by-side'
   let cardViewModes = {}; // diagramId -> mode
   let activeSlideIndex = 0; // Index within filtered items (One-Slide-at-a-Time view)
   let isAtlasStageMaximized = false;
@@ -530,14 +530,14 @@
   };
 
   window.resetAtlasFilters = function resetAtlasFilters() {
-    atlasScopeFilter = 'COMPENDIUM_54';
+    atlasScopeFilter = 'ARCH_DIAGRAM';
     activeSlideIndex = 0;
     _atlasFacetState.topology = 'ALL';
     _atlasFacetState.pattern = 'ALL';
     _atlasFacetState.blocker = 'ALL';
     const consEl = document.getElementById('atlas-filter-consolidated');
     const searchEl = document.getElementById('atlas-filter-search');
-    if (consEl) consEl.value = 'ALL';
+    if (consEl) consEl.value = 'SCOPE:ARCH_DIAGRAM';
     if (searchEl) searchEl.value = '';
     renderDiagramsAtlasGrid();
   };
