@@ -94,6 +94,10 @@ resource "google_cloud_run_v2_service" "cymbal_pooled_gateway" {
         name  = "CONTEXT_CACHE_ID"
         value = "cache://cymbal-operator/shared-diagnostic-system-prefix-v2"
       }
+      env {
+        name  = "FINVAULT_MEMORY_CMEK_KEY"
+        value = google_kms_crypto_key.finvault_memory_cmek.id
+      }
     }
   }
 }

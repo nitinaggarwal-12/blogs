@@ -258,7 +258,7 @@ function buildSlide01() {
     x: 5.4, y: 3.1, w: 7.3, h: 0.5,
     fontSize: 16, bold: true, color: G_BLUE, fontFace: FONT_TITLE
   });
-  slide.addText('Overcoming the SaaS AI Architect’s Dilemma: Deploying Pooled (Pattern A), Sovereign Silo (Pattern B), and Dynamic Hybrid (Pattern C) Topologies via Vertex AI Agent Engine and ADK.', {
+  slide.addText('Overcoming the SaaS AI Architect’s Dilemma: Deploying Pooled (Pattern A), Sovereign Silo (Pattern B), and Dynamic Hybrid (Pattern C) Topologies via Cloud Run / ADK Runtime and ADK.', {
     x: 5.4, y: 3.7, w: 7.3, h: 1.1,
     fontSize: 12, color: TEXT_MUTED, fontFace: FONT_BODY, lineSpacingMultiple: 1.3
   });
@@ -633,7 +633,7 @@ function buildSlide06_PatternA() {
   const cards = [
     { title: 'Ingress & Identity', color: G_BLUE, items: ['Cloud Armor strips caller headers', 'IAM STS mints 5-minute JWTs', 'RFC 9449 DPoP key binding'] },
     { title: 'Shared Execution Core', color: G_GREEN, items: ['Cloud Run Gen2 shared containers', 'Discovery Engine ARD tool filter', 'Memorystore Valkey rate limits'] },
-    { title: 'Inference & Caching', color: G_YELLOW, items: ['Vertex AI Agent Engine', '89.1% prompt prefix cache hit', 'Model Armor inline DLP filters'] },
+    { title: 'Inference & Caching', color: G_YELLOW, items: ['Cloud Run / ADK Runtime', '89.1% prompt prefix cache hit', 'Model Armor inline DLP filters'] },
     { title: 'Data Isolation', color: G_RED, items: ['AlloyDB PostgreSQL engine RLS', 'SET LOCAL current_tenant_id', 'BigQuery OTel FinOps ledger'] }
   ];
 
@@ -691,7 +691,7 @@ function buildSlide07_PatternBC() {
       cost: '$12 / tenant / mo',
       onboard: '0 ms (Instant Provisioning)',
       points: [
-        'Shared Cloud Run + Vertex AI Agent Engine',
+        'Shared Cloud Run + Cloud Run / ADK Runtime',
         'AlloyDB PostgreSQL Row-Level Security (RLS)',
         '89.1% Prompt Cache Cost Reduction',
         'Valkey Token-Bucket Rate Limiter'
@@ -792,7 +792,7 @@ async function buildSlide09_Figure1() {
     xmlContent,
     'WS1',
     'WS1 • ACT II: Figure 1',
-    'Vertex AI Agent Engine Multi-Tenant Taxonomy: Pooled (A), Sovereign Silos (B) & Hybrid (C)',
+    'Cloud Run / ADK Runtime Multi-Tenant Taxonomy: Pooled (A), Sovereign Silos (B) & Hybrid (C)',
     'ws1-multi-tenant-taxonomy-overview',
     undefined,
     [

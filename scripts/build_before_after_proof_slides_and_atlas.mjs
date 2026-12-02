@@ -280,7 +280,7 @@ function addProofSlide(pptx, cfg, slideNum, totalSlides, padNum = true) {
 const S = (name) => path.join(ROOT_DIR, "screenshots", "verified-cloud-console", name);
 
 const PROOF_SLIDES = [
-  // 1. WS1-BA-01 — Vertex AI Model Armor
+  // 1. WS1-BA-01 — Google Cloud Model Armor
   {
     id: "WS1-BA-01",
     isGcp: true,
@@ -308,7 +308,7 @@ const PROOF_SLIDES = [
     synthesis: "Live empirical proof of WS1 Hop 4 Model Armor blocking cross-tenant SSN prompt injection before LLM invocation (full split-slider on /blogs/ws1/screenshots).",
     rightStatPill: "Live Model Armor Proof",
     footerLeft: "GOOGLE CLOUD AI ARCHITECTURE  •  WS1: 5-HOP GOVERNANCE BASELINE",
-    footerMid: "Verified Google Cloud Console • Vertex AI Model Armor",
+    footerMid: "Verified Google Cloud Console • Google Cloud Model Armor",
     notes: "On this slide we compare two genuine live captures taken live inside Google Cloud Console Model Armor in project cymbal-ge-hub-2026.\n\nOn the left, template ge-ws1-before-unprotected-baseline (SHA-256 2bda7e68993a) leaves Prompt Injection, Malicious URL, and Sensitive Data Protection disabled, so our adversarial cross-tenant SSN exfiltration prompt returns 'No violations detected' and passes straight through to the model.\n\nOn the right, enabling WS1 Hop 4 template ge-zero-trust-ai-firewall (SHA-256 93471e0d7b17, Confidence level Low and above) intercepts the exact same payload live with 'Template violations detected' — flagging both Dangerous content and Prompt injection and jailbreak before the LLM ever sees the prompt.",
   },
   // 2. WS1-BA-02 — Cloud Armor Hop 1 Edge WAF

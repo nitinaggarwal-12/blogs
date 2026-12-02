@@ -145,7 +145,7 @@ resource "google_compute_security_policy" "after_hop1_waf" {
   }
 }
 
-# 4. Hop 4 Vertex AI Model Armor Templates — BEFORE (Unprotected) vs. AFTER (Zero-Trust Firewall)
+# 4. Hop 4 Google Cloud Model Armor Templates — BEFORE (Unprotected) vs. AFTER (Zero-Trust Firewall)
 resource "google_model_armor_template" "before_unprotected" {
   location    = var.region
   template_id = "cymbal-ws1-before-unprotected-${local.suffix}"

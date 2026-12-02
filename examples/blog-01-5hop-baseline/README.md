@@ -7,7 +7,7 @@ Self-contained, **zero-modification** deployment for [Blog 1: Reference Architec
 ## What Gets Deployed
 - **Hop 1 Edge WAF:** 2 live Cloud Armor policies (`before-open-edge` vs. `after-hop1-waf` with Priority `1000` `X-Tenant-ID` anti-spoofing `Deny-403` + OWASP SQLi/XSS).
 - **Hop 1 Cryptographic Identity:** Cloud KMS asymmetric `EC_SIGN_P256_SHA256` key signing short-lived `TenantContext` JWTs.
-- **Hop 4 AI Firewall:** 2 live Vertex AI Model Armor templates (`before-unprotected` vs. `after-firewall` blocking Prompt Injection, Malicious URIs, Dangerous content, and SDP PII).
+- **Hop 4 AI Firewall:** 2 live Google Cloud Model Armor templates (`before-unprotected` vs. `after-firewall` blocking Prompt Injection, Malicious URIs, Dangerous content, and SDP PII).
 - **Hop 1–5 Gateway:** Authenticated Cloud Run Gen2 FastAPI service (`--no-allow-unauthenticated`) invoking live Vertex AI `gemini-2.5-flash` with a dedicated least-privilege Service Account.
 
 ## Quickstart (Zero Code Edits)

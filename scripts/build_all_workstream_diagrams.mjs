@@ -411,7 +411,7 @@ const WORKSTREAM_BLUEPRINTS = [
     leftCards: {
       modelArmor: { icon: 'model_armor', title: 'Model Armor', sub: 'Tenant Guardrails & SDP PII' },
       llm: { icon: 'gemini_agent_platform', title: 'Gemini 2.5 Flash', sub: '89.1% Net Input Cache Savings' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'gVisor + Valkey 0.4ms State' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'gVisor + Valkey 0.4ms State' },
       mcp: { icon: 'mcp_servers', title: 'MCP servers', sub: '2LO + 3LO OIDC/Entra' },
       datastore: { icon: 'datastore_alloydb_bq', title: 'AlloyDB & BQ RLS', sub: 'tenant_pooled_rls_policy' },
       step4Label: 'Sanitize request',
@@ -426,7 +426,7 @@ const WORKSTREAM_BLUEPRINTS = [
     rightCards: {
       modelArmor: { icon: 'vpc_sc', title: 'VPC-SC & Model Armor', sub: 'Sovereign Silo Guardrails' },
       llm: { icon: 'gemini_agent_platform', title: 'Gemini / Gemma 3', sub: 'Dedicated PT or Private GKE' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'Dedicated Silo + Agent Alpha' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'Dedicated Silo + Agent Alpha' },
       mcp: { icon: 'mcp_servers', title: 'MCP servers', sub: 'Local Silo 3LO Connectors' },
       datastore: { icon: 'cloud_kms', title: 'CMEK Datastore', sub: 'finvault-silo-cmek & 423 Lock' },
       ragLabel: ['Air-Gapped', 'Silo RAG'],
@@ -479,7 +479,7 @@ const WORKSTREAM_BLUEPRINTS = [
     leftCards: {
       modelArmor: { icon: 'model_armor', title: 'Model Armor', sub: 'Hop 4: Bank SDP & FINRA Filter' },
       llm: { icon: 'gemini_agent_platform', title: 'Gemini 2.5 Flash', sub: 'Agent Engine (8k Cap • 0.10x)' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'Hop 3: Silo gVisor + CMEK' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'Hop 3: Silo gVisor + CMEK' },
       mcp: { icon: 'mcp_servers', title: 'MCP servers', sub: 'Hop 5: Workspace & Jira 3LO' },
       datastore: { icon: 'alloydb', title: 'Datastore', sub: 'BQ RLS, AlloyDB & CMEK' },
       step4Label: 'Sanitize request',
@@ -494,7 +494,7 @@ const WORKSTREAM_BLUEPRINTS = [
     rightCards: {
       modelArmor: { icon: 'model_armor', title: 'Model Armor', sub: 'Hop 4: PCI PAN SDP & Filter' },
       llm: { icon: 'gemini_agent_platform', title: 'Gemini 2.5 Flash', sub: 'Agent Engine (4k Cap • 0.10x)' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'Hop 3: gVisor + Valkey 0.4ms' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'Hop 3: gVisor + Valkey 0.4ms' },
       mcp: { icon: 'mcp_servers', title: 'MCP servers', sub: 'Hop 5: SharePoint & SNOW' },
       datastore: { icon: 'datastore_alloydb_bq', title: 'Datastore', sub: 'BQ RLS, AlloyDB & Valkey' },
       ragLabel: ['Secure', 'RAG'],
@@ -547,7 +547,7 @@ const WORKSTREAM_BLUEPRINTS = [
     dataZoneSub: 'Mandatory Row-Level Security • scoped 2LO/3LO MCP • egress SDP masking',
     runtimeCards: {
       modelArmor: { icon: 'model_armor', title: 'Model Armor (shared)', sub: 'Per-tenant templates: FINRA / PCI' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'ONE gVisor pool • temp:tenant_id' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'ONE gVisor pool • temp:tenant_id' },
       llm: { icon: 'gemini_agent_platform', title: 'Gemini 2.5 Flash', sub: 'Shared 32k prefix • 4k / 8k caps' },
       valkey: { icon: 'valkey_cache', title: 'Memorystore Valkey', sub: 'RPM bulkheads 120 Std / 600 Ent' },
       memory: {
@@ -637,7 +637,7 @@ const WORKSTREAM_BLUEPRINTS = [
     leftCards: {
       modelArmor: { icon: 'model_armor', title: 'Vector 4: HTTP 400', sub: 'Blocks SQLi & Cache Dump' },
       llm: { icon: 'model_armor', title: 'Vector 5: HTTP 422', sub: 'Blocks FINRA Escalation Bypass' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'Executes Only Clean Turns' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'Executes Only Clean Turns' },
       mcp: { icon: 'cloud_sdp_dlp', title: 'Vector 8: SDP Mask', sub: 'Redacts IBAN, SWIFT & PAN' },
       datastore: { icon: 'datastore_alloydb_bq', title: 'Zero Raw PII Egress', sub: '[REDACTED-FINVAULT-*]' },
       step4Label: 'Screen prompt',
@@ -705,7 +705,7 @@ const WORKSTREAM_BLUEPRINTS = [
     leftCards: {
       modelArmor: { icon: 'vpc_sc', title: 'VPC-SC & Model Armor', sub: 'Dedicated FinVault Perimeter' },
       llm: { icon: 'gke', title: 'Gemma 3 (27B) GKE', sub: 'Air-Gapped vLLM + Dedicated PT' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'Dedicated Silo + Agent Alpha' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'Dedicated Silo + Agent Alpha' },
       mcp: { icon: 'mcp_servers', title: 'Local Silo MCP', sub: 'Workspace & Jira (0 Egress)' },
       datastore: { icon: 'cloud_kms', title: 'CMEK Silo Datastore', sub: 'pattern_b_silo_finvault_cmek_vault' },
       step4Label: 'Sanitize request',
@@ -720,7 +720,7 @@ const WORKSTREAM_BLUEPRINTS = [
     rightCards: {
       modelArmor: { icon: 'vpc_sc', title: 'VPC-SC & Model Armor', sub: 'Dedicated Retail PCI Perimeter' },
       llm: { icon: 'gemini_agent_platform', title: 'Gemini 2.5 Flash PT', sub: 'Dedicated Provisioned Quota' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'Dedicated RetailStream Silo' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'Dedicated RetailStream Silo' },
       mcp: { icon: 'mcp_servers', title: 'Local Silo MCP', sub: 'Entra SharePoint & SNOW' },
       datastore: { icon: 'cloud_kms', title: 'CMEK Silo Datastore', sub: 'Key DISABLED → HTTP 423 (medcore test)' },
       ragLabel: ['VPC-SC Bound', 'Secure RAG'],
@@ -773,7 +773,7 @@ const WORKSTREAM_BLUEPRINTS = [
     leftCards: {
       modelArmor: { icon: 'model_armor', title: 'Shared Model Armor', sub: 'Multi-Tenant Prompt & SDP' },
       llm: { icon: 'gemini_agent_platform', title: 'Gemini 2.5 Flash', sub: 'MEDIUM / 4k Out + Cache' },
-      runtime: { icon: 'gemini_agent_platform', title: 'Vertex AI Agent Engine', sub: 'Serves Standard SaaS Tier' },
+      runtime: { icon: 'gemini_agent_platform', title: 'Cloud Run / ADK Runtime', sub: 'Serves Standard SaaS Tier' },
       mcp: { icon: 'mcp_servers', title: 'Pooled MCP Hub', sub: '2LO + Delegated 3LO Tools' },
       datastore: { icon: 'datastore_alloydb_bq', title: 'Shared AlloyDB & BQ RLS', sub: 'pattern_a_pooled_rls_entities' },
       step4Label: 'Sanitize request',

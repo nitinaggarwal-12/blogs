@@ -162,7 +162,7 @@ async function main() {
     });
     s.addNotes(
       "When FinVault's Lead SRE Priya investigates a core-ledger incident under OCC, HIPAA, 21 CFR Part 11, and EU DORA mandates, Cymbal CloudOps doesn't maintain a separate repository.\n\n" +
-      "Instead, all four Disaggregated Brain layers deploy unchanged inside FinVault's dedicated Google Cloud project: Policy Gateways enforce mTLS and VPC-SC, while stateless ADK pods run on AMD SEV-SNP Confidential VMs.\n\n" +
+      "Instead, all four Disaggregated Brain layers deploy unchanged inside FinVault's dedicated Google Cloud project: Policy Gateways enforce mTLS and VPC-SC, while stateless ADK pods run on Intel TDX + H100 Confidential GPUs.\n\n" +
       "Tool execution stays isolated inside per-session gVisor Agent Sandboxes, and The Vault wraps every delegated OAuth token under FinVault's own Cloud HSM key."
     );
   }

@@ -637,7 +637,7 @@ function buildSlide04_ComplianceMatrix() {
       color: G_RED_DEEP,
       tint: G_RED_LIGHT,
       mandate: 'Regulated Banking (OCC), Healthcare GxP, EU DORA, & Defense needing dedicated projects, VPC-SC, or air-gapped compute.',
-      patternBProof: 'Dedicated GCP project, VPC-SC (0.0.0.0/0 denied), IAM PAB, Confidential GKE SEV-SNP (Gemma 3 27B), FIPS HSM CMEK.',
+      patternBProof: 'Dedicated GCP project, VPC-SC (0.0.0.0/0 denied), IAM PAB, Confidential GKE TDX H100 (Gemma 3 27B), FIPS HSM CMEK.',
       auditArtifact: '~15x baseline COGS • 41.2s verified CMEK full enclave halt (HTTP 423) • 0 egress packets.'
     },
     {
@@ -741,7 +741,7 @@ function buildSlide06_PatternBPrinciples() {
       points: [
         'Pattern A: Force RLS + gVisor CoW heap wipes (--max-requests=1) on every turn.',
         'Pattern C: Unidirectional /28 PSC ServiceAttachments (10.10.0.50:443) + spoke CMEK.',
-        'Pattern B: Dedicated project, VPC-SC (0.0.0.0/0 deny), & SEV-SNP (Gemma 3 27B).',
+        'Pattern B: Dedicated project, VPC-SC (0.0.0.0/0 deny), & TDX H100 (Gemma 3 27B).',
         '100% deterministic cross-tenant refusal across all tiers (HTTP 403 / 423).'
       ]
     },

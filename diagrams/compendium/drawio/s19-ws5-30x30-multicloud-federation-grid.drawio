@@ -90,7 +90,7 @@
       <mxCell id="t_main" value="Key multi-cloud enterprise scenarios" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#202124;fontSize=24;fontStyle=1;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
         <mxGeometry x="68" y="26" width="559" height="37" as="geometry"/>
       </mxCell>
-      <mxCell id="t_sub" value="Slide 55 of 54 • 10 enterprise SaaS targets verified across Patterns A, B &amp; C (30/30 READY) via keyless OIDC-to-AWS STS federation" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=14;fontStyle=0;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
+      <mxCell id="t_sub" value="10 enterprise SaaS targets verified across Patterns A, B &amp; C (30/30 READY) via keyless OIDC-to-AWS STS federation" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=14;fontStyle=0;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">
         <mxGeometry x="68" y="69" width="1152" height="21" as="geometry"/>
       </mxCell>
       <mxCell id="s19_t1" value="Conversational BI" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;fillColor=none;strokeColor=none;fontColor=#1967D2;fontSize=19;fontStyle=1;fontFamily=Arial,Helvetica,sans-serif;" vertex="1" parent="1">

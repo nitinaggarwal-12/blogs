@@ -4,7 +4,7 @@ variable "project_id" {
 }
 
 variable "region" {
-  description = "GCP region for Cloud Run, Cloud KMS, Artifact Registry, and Vertex AI Model Armor."
+  description = "GCP region for Cloud Run, Cloud KMS, Artifact Registry, and Google Cloud Model Armor."
   type        = string
   default     = "us-central1"
 }

@@ -4,7 +4,7 @@ Integrates real Google Cloud services deployed by ../terraform/main.tf:
 - Hop 1: Cloud IAM OIDC caller verification + Cloud KMS EC-P256 JWT minting
 - Hop 2: Tenant-scoped Agent Registry Discovery (ARD) authorization
 - Hop 3: Live Vertex AI Gemini 2.5 Flash inference via google-genai SDK
-- Hop 4: Live Vertex AI Model Armor sanitizeUserPrompt API (BEFORE vs AFTER templates)
+- Hop 4: Live Google Cloud Model Armor sanitizeUserPrompt API (BEFORE vs AFTER templates)
 """
 from __future__ import annotations
 
@@ -174,11 +174,9 @@ def _call_vertex_gemini(prompt: str) -> tuple[str, str]:
 
 
 def _verify_authenticated_request(request: Request) -> None:
-    """Enforce Bearer OIDC locally; on IAM-enforced Cloud Run (K_SERVICE set), GFE validates roles/run.invoker and strips raw OIDC headers."""
-    auth = request.headers.get("authorization") or request.headers.get("x-serverless-authorization") or ""
-    if auth.startswith("Bearer "):
-        return
-    if os.environ.get("K_SERVICE") and request.headers.get("x-cloud-trace-context"):
+    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
+    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
+    if auth.startswith("Bearer ") and len(auth) > 16:
         return
     raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
 
@@ -215,7 +213,7 @@ def execute_turn(
     if not h2.allowed:
         raise HTTPException(status_code=h2.http_status, detail={"code": h2.code, "message": h2.detail})
 
-    # Hop 4: Live Vertex AI Model Armor evaluation (BEFORE unprotected vs AFTER firewall)
+    # Hop 4: Live Google Cloud Model Armor evaluation (BEFORE unprotected vs AFTER firewall)
     template_name = BEFORE_TEMPLATE if req.mode == "before" else AFTER_TEMPLATE
     armor = _call_model_armor(template_name, req.prompt)
 
