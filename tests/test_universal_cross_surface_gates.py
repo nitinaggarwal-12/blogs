@@ -519,6 +519,12 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 f"[Gate U-07] Legacy 'Vertex (AI) ADK Runtime' term in {rel}",
             )
 
+        # Every blog reader page & Slides/Specs menu must expose direct 1-click Google Slides links
+        idx_txt = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
+        tab_pat_txt = (ROOT_DIR / "templates/tab_patterns.html").read_text(encoding="utf-8")
+        self.assertIn('data-testid="blog-top-slides-link"', idx_txt)
+        self.assertIn('id="hub-visual-deck-link"', tab_pat_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

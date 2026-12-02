@@ -6,11 +6,11 @@
           <div class="ws-selector-left" style="display:flex; align-items:center; gap:7px; flex-wrap:nowrap; flex:1; min-width:300px;">
             <label for="ws-consolidated-select" style="margin:0; font-size:11px; font-weight:800; color:#1a73e8; text-transform:uppercase; letter-spacing:0.03em; white-space:nowrap;">🧭 Series:</label>
             <select id="ws-consolidated-select" onchange="selectGuidedWorkstream(this.value)" aria-label="Select Workstream Series 1 to 5 or Master Deck" style="width:auto; min-width:255px; max-width:345px; padding:5px 9px; font-size:12px; font-weight:700; border:1px solid #93c5fd; border-radius:6px; background:#f8fafc; color:#0f172a;">
-              <option value="WS1" data-base-label="1. WS1: Foundation &amp; 5-Hop">1. WS1: Foundation &amp; 5-Hop (Slides 1–2)</option>
-              <option value="WS2" data-base-label="2. WS2: Pooled Pattern A (RLS)">2. WS2: Pooled Pattern A (RLS • Slides 3–5)</option>
-              <option value="WS3" data-base-label="3. WS3: Sovereign Silos B (CMEK)">3. WS3: Sovereign Silos B (CMEK • Slides 6–7)</option>
-              <option value="WS4" data-base-label="4. WS4: Hybrid Router C (PSC)">4. WS4: Hybrid Router C (PSC • Slides 8–9)</option>
-              <option value="WS5" data-base-label="5. WS5: Decision Capstone (MCDA)">5. WS5: Decision Capstone (Slides 10–12)</option>
+              <option value="WS1" data-base-label="1. WS1: Foundation &amp; 5-Hop">1. Part 1: Foundation &amp; 5-Hop (12 Slides)</option>
+              <option value="WS2" data-base-label="2. WS2: Pooled Pattern A (RLS)">2. Part 2: Pooled Pattern A (RLS • 10 Slides)</option>
+              <option value="WS3" data-base-label="3. WS3: Sovereign Silos B (CMEK)">3. Part 3: Dedicated Silo Pattern B (CMEK • 9 Slides)</option>
+              <option value="WS4" data-base-label="4. WS4: Hybrid Router C (PSC)">4. Part 4: Hybrid Bridge Pattern C (PSC • 11 Slides)</option>
+              <option value="WS5" data-base-label="5. WS5: Decision Capstone (MCDA)">5. Part 5: Decision Capstone (11 Slides)</option>
               <option value="ALL" data-base-label="6. Master Synthesis Deck (All 12)">6. Master Synthesis Deck (All 12 • 25 Slides)</option>
             </select>
 
@@ -41,7 +41,10 @@
               </button>
               <button type="button" class="pc-split-caret" style="height:26px; padding:0 6px;" onclick="togglePcDropdown(event, 'hub-gslides-menu')" aria-label="Slides, specs, viewer, and exports menu">&#9660;</button>
               <div id="hub-gslides-menu" class="pc-dropdown-menu" style="min-width:300px;">
-                <div class="pc-dropdown-section" id="hub-exec-deck-section-label">13-Slide Executive Narrative Deck</div>
+                <div class="pc-dropdown-section" id="hub-exec-deck-section-label">Google Slides Decks (12-Slide Visual &amp; 13-Slide Exec)</div>
+                <a id="hub-visual-deck-link" class="pc-dropdown-item" href="https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA" target="_blank" rel="noopener noreferrer">
+                  <span class="pc-gpdf-icon" style="background:#f59e0b;">12</span> <span>WS1 Visual Architecture Deck (12 Slides &nearr;)</span>
+                </a>
                 <a id="hub-exec-deck-link" class="pc-dropdown-item" href="https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit" target="_blank" rel="noopener noreferrer">
                   <span class="pc-gpdf-icon" style="background:#1a73e8;">13</span> <span>WS1 Executive Narrative Deck (13 Slides &nearr;)</span>
                 </a>
