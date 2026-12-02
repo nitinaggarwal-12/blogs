@@ -6,35 +6,35 @@
   "buildProject": "ramp-portal-dev",
   "runProject": "ramp-portal-dev",
   "region": "us-west1",
-  "latestReadyRevisionName": "ge-blogs-00211-952",
-  "latestCreatedRevisionName": "ge-blogs-00211-952",
+  "latestReadyRevisionName": "ge-blogs-00212-n2s",
+  "latestCreatedRevisionName": "ge-blogs-00212-n2s",
   "readyStatus": "True",
   "trafficPercent": 100,
-  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-205138-light-clean",
+  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-214444-light-clean",
   "entrypointCmd": [
     "python3",
     "-B",
     "server.py"
   ],
-  "startupProbeLog": "Default STARTUP TCP probe succeeded after 1 attempt for container \"ge-blogs-1\" on port 8080.",
-  "verifiedAt": "2026-12-02T20:54:55Z",
-  "approvedSimplifiedHeaderDiagramsCount": 12,
-  "certifiedDiagramsCount": 12,
+  "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00212-n2s",
+  "verifiedAt": "2026-12-02T21:49:08Z",
+  "atlasDiagramsCount": 67,
+  "certifiedDiagramsCount": 14,
   "workstreamsCount": 5,
-  "verifiedLiveGcpConsoleRetinaCount": 13,
-  "verifiedLiveCommercialSaasRetinaCount": 4,
-  "verifiedTotalRetinaCount": 17,
+  "verifiedLiveGcpConsoleRetinaCount": 22,
+  "verifiedLiveCommercialSaasRetinaCount": 3,
+  "verifiedTotalRetinaCount": 25,
   "gcpConsoleCapturesPendingSsoCount": 0,
   "currentRevisionVerification": {
-    "revision": "ge-blogs-00211-952",
-    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-205138-light-clean",
-    "verifiedAt": "2026-12-02T20:54:55Z",
+    "revision": "ge-blogs-00212-n2s",
+    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-214444-light-clean",
+    "verifiedAt": "2026-12-02T21:49:08Z",
     "controlPlaneReady": true,
     "startupProbeSucceeded": true,
-    "startupProbeLog": "Default STARTUP TCP probe succeeded after 1 attempt for container \"ge-blogs-1\" on port 8080.",
+    "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00212-n2s",
     "beyondCorpEdgeUrl": "https://ge-blogs-248990048888.cr.gclb.goog",
     "beyondCorpEdgeStatus": 302,
-    "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite executed before OCI layer packaging",
+    "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-11) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
     "inVpcOidcJobStatus": "RUN_JOBS_RUN_GRANTED_READY",
     "inVpcOidcJobNote": "run.jobs.run is granted on ramp-portal-dev/jobs/cloudrun-live-e2e-verifier."
   },
@@ -93,6 +93,6 @@
       }
     ],
     "historicalRevision": true,
-    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00211-952."
+    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00212-n2s."
   }
 }
