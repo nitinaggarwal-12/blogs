@@ -1,4 +1,4 @@
-# Workstream 2.8: Workshop Deck — High-Density Pooled Multi-Tenant Agentic AI (Pattern A)
+# Part 2.8: Workshop Deck — High-Density Pooled Multi-Tenant Agentic AI (Pattern A)
 
 > **Presentation Format**: 12-Slide Executive & Technical Workshop Deck (90-Min Session)  
 > **Milestone**: Milestone 1 • Week 4 Release
@@ -7,11 +7,11 @@
 
 ## Slide 1: Title Slide
 * **Title**: High-Density Pooled Multi-Tenant Agentic AI on Gemini Enterprise Agent Platform
-* **Subtitle**: Serving Competing Enterprise Customers from a Shared Runtime with Zero Cross-Tenant Bleed & 90% COGS Savings
+* **Subtitle**: Serving Competing Enterprise Customers from a Shared Runtime with Zero Cross-Tenant Bleed & 90% compute overhead Savings
 * **Speaker Notes**: Welcome to the Pattern A (Pooled Architecture) technical workshop. Today we'll examine how B2B SaaS providers can run shared and private autonomous AI agents at high tenant density without sacrificing security or gross margins.
 
 ## Slide 2: The B2B SaaS Agent Economics Problem
-* **Key Visual**: Unit COGS vs. Tenant Isolation Trade-off Curve
+* **Key Visual**: Unit compute overhead vs. Tenant Isolation Trade-off Curve
 * **Bullets**:
   * Provisioning 1 GCP Project per $500/mo SaaS customer breaks cloud quotas and engineering velocity.
   * Yet sharing a naive agent runtime risks cross-tenant tool discovery, prompt cache bleed, and noisy-neighbor outages.
@@ -19,7 +19,7 @@
 
 ## Slide 3: Anchor Case Study — The "Cymbal" SaaS Scenario
 * **Columns**:
-  * **Platform Operator (Cymbal)**: Publishes Shared Incident Diagnostic Agent (Gemini 2.5 Flash + `ContextCacheConfig` 90% COGS savings) + 2LO Core Telemetry API.
+  * **Platform Operator (Cymbal)**: Publishes Shared Incident Diagnostic Agent (Gemini 2.5 Flash + `ContextCacheConfig` 90% compute overhead savings) + 2LO Core Telemetry API.
   * **Tenant Alpha (FinVault Bank • Enterprise)**: Google Workspace + Jira stack, `HIGH` thinkingLevel (`8,000` maxOutputTokens), builds private `Agent Alpha` (Gemini 2.5 Flash (Dedicated PT) on Model Garden), CMEK memory.
   * **Tenant Beta (RetailStream Corp • Standard)**: 100% Microsoft Entra ID + SharePoint/ServiceNow stack, `MEDIUM` (`4,000 maxOutputTokens`) cap, Redis bulkhead, inline 3LO OAuth consent.
 
@@ -50,7 +50,7 @@
   * `ContextCacheConfig` (`READ_ONLY_IMMUTABLE_PREFIX`) saves 90% on shared system prompt tokens.
   * Memorystore for Redis enforces `4,000` vs `8,000` `thinkingLevel`/`maxOutputTokens` caps and RPM rate bulkheads.
 
-## Slide 9: Deep Dive — Hop 4 (Vertex AI Model Armor & Semantic NLCs)
+## Slide 9: Deep Dive — Hop 4 (Model Armor & Semantic NLCs)
 * **Key Controls**:
   * Ingress prompt-injection & cache-extraction screening.
   * Egress Sensitive Data Protection (SDP) with per-tenant detectors (`US_BANK_ACCOUNT_NUMBER`/`SWIFT` vs `CREDIT_CARD_NUMBER`).

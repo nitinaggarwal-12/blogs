@@ -1,4 +1,4 @@
-# Workstream 2.6: 1-Click Terraform Starter — Pattern A (Pooled Architecture)
+# Part 2.6: 1-Click Terraform Starter — Pattern A (Pooled Architecture)
 
 Deploys the shared **Cymbal Multi-Tenant Pooled Architecture** on Google Cloud:
 * **Hop 1**: Google Cloud Armor WAF (`cymbal-pooled-edge-waf`)

@@ -1,4 +1,4 @@
-# Workstream 4.6: Terraform Blueprint — Pattern C (Dynamic Hybrid & Private Service Connect Spokes)
+# Part 4.6: Terraform Blueprint — Pattern C (Dynamic Hybrid & Private Service Connect Spokes)
 
 Provisions the **Cymbal Hub-and-Spoke Private Service Connect (PSC) Bridge**:
 * **Central Ingress Hub VPC** (`cymbal-hybrid-hub-vpc`), consumer PSC endpoint (`psc-consumer-<tenant>`), and **Firestore Dynamic Tenant Routing Rule** (`cymbal_tenant_routing_rules`).

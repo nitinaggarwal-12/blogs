@@ -1,6 +1,6 @@
 # 90-Minute Master Codelab: Complete Multi-Pattern Hybrid Architecture & Live Tier Migration on GEAP (Pattern C)
 
-> **Workstream 4.8 • Codelab Guide ("Complete Multi-Pattern Master Lab")**  
+> **Part 4.8 • Codelab Guide ("Complete Multi-Pattern Master Lab")**  
 > **Duration**: 90 Minutes  
 > **Level**: Master Architect (L400)  
 > **Scenario**: Cymbal SaaS Platform — Unifying Pooled & Sovereign Spokes via Private Service Connect (PSC) and Executing a Live Zero-Downtime Tenant Tier Upgrade

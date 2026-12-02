@@ -1,6 +1,6 @@
 # 90-Minute Hands-On Codelab: Regulated Air-Gapped Sovereign Silos on GEAP (Pattern B)
 
-> **Workstream 3.8 • Codelab Guide**  
+> **Part 3.8 • Codelab Guide**  
 > **Duration**: 90 Minutes  
 > **Level**: Advanced Security & Infrastructure (L300–L400)  
 > **Scenario**: Cymbal SaaS Platform — Provisioning Air-Gapped Sovereign Silos for FinVault Bank & RetailStream Corp

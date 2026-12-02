@@ -1,4 +1,4 @@
-# Workstream 3.6: Terraform Blueprint — Pattern B (Sovereign Silos & Air-Gapped GKE)
+# Part 3.6: Terraform Blueprint — Pattern B (Sovereign Silos & Air-Gapped GKE)
 
 Provisions a dedicated **Zero-Trust Sovereign Tenant Silo** on Google Cloud:
 * Dedicated **Cloud KMS CMEK** key ring & crypto key (`agent-memory-cmek`) with customer kill-switch support.

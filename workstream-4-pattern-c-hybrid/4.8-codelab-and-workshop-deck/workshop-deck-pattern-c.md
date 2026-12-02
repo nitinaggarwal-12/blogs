@@ -1,4 +1,4 @@
-# Workstream 4.8: Workshop Deck — Dynamic Hybrid Architecture & Live Tier Migration (Pattern C)
+# Part 4.8: Workshop Deck — Dynamic Hybrid Architecture & Live Tier Migration (Pattern C)
 
 > **Presentation Format**: 10-Slide Master Workshop Deck (90-Min Session)  
 > **Milestone**: Milestone 3 • Week 10 Release
