@@ -6,18 +6,18 @@
   "buildProject": "ramp-portal-dev",
   "runProject": "ramp-portal-dev",
   "region": "us-west1",
-  "latestReadyRevisionName": "ge-blogs-00205-j5f",
-  "latestCreatedRevisionName": "ge-blogs-00205-j5f",
+  "latestReadyRevisionName": "ge-blogs-00206-pmv",
+  "latestCreatedRevisionName": "ge-blogs-00206-pmv",
   "readyStatus": "True",
   "trafficPercent": 100,
-  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-152508-light-clean",
+  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-175553-light-clean",
   "entrypointCmd": [
     "python3",
     "-B",
     "server.py"
   ],
-  "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00205-j5f",
-  "verifiedAt": "2026-12-02T15:28:16Z",
+  "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00206-pmv",
+  "verifiedAt": "2026-12-02T17:59:10Z",
   "approvedSimplifiedHeaderDiagramsCount": 12,
   "certifiedDiagramsCount": 12,
   "workstreamsCount": 5,
@@ -26,12 +26,12 @@
   "verifiedTotalRetinaCount": 17,
   "gcpConsoleCapturesPendingSsoCount": 0,
   "currentRevisionVerification": {
-    "revision": "ge-blogs-00205-j5f",
-    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-152508-light-clean",
-    "verifiedAt": "2026-12-02T15:28:16Z",
+    "revision": "ge-blogs-00206-pmv",
+    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-175553-light-clean",
+    "verifiedAt": "2026-12-02T17:59:10Z",
     "controlPlaneReady": true,
     "startupProbeSucceeded": true,
-    "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00205-j5f",
+    "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00206-pmv",
     "beyondCorpEdgeUrl": "https://ge-blogs-248990048888.cr.gclb.goog",
     "beyondCorpEdgeStatus": 302,
     "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite executed before OCI layer packaging",
@@ -93,6 +93,6 @@
       }
     ],
     "historicalRevision": true,
-    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00205-j5f."
+    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00206-pmv."
   }
 }
