@@ -368,8 +368,8 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             rel = sf.relative_to(ROOT_DIR)
             self.assertNotRegex(
                 st,
-                r"Slide\s+\d+\s+of\s+54|Compendium\s+S\d+/54|54\s+Compendium",
-                f"[Gate U-04] Stale '54-slide Compendium' watermark found in {rel}",
+                r"Slide\s+\d+\s+of\s+54|Compendium\s+S\d+/54|54[\s-]+(?:Slide|Compendium)|Argolis|/diagrams/compendium/static/",
+                f"[Gate U-04] Stale '54-slide / Argolis' watermark or legacy static-PNG wrapper found in {rel}",
             )
             vw_m = re.search(r'viewBox="0 0 ([0-9.]+) ([0-9.]+)"', st)
             if not vw_m:
