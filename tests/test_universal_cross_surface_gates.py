@@ -889,6 +889,19 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertIn('path == "/api/blogs/catalog"', srv_txt)
         self.assertIn('"/catalog"', srv_txt)
 
+        # Bare /create-blog (without ?slug=) must open the Outline & Diagram Planner, never hijacking to state.blogs[0]
+        cb_js = (ROOT_DIR / "js/create_blog1.js").read_text(encoding="utf-8")
+        self.assertNotIn(
+            "? urlSlug : state.blogs[0].slug",
+            cb_js,
+            "[Gate U-12] Bare /create-blog must default to the Outline & Diagram Planner instead of auto-selecting state.blogs[0]",
+        )
+        self.assertIn("openOutlinePlannerView();", cb_js)
+
+        # Zero legacy GEAP prose leak in tab_patterns.html or Argolis in runbook
+        self.assertNotIn("GEAP MCP tool", (ROOT_DIR / "templates/tab_patterns.html").read_text(encoding="utf-8"))
+        self.assertNotIn("Argolis", (ROOT_DIR / "docs/GOOGLE-CLOUD-CONSOLE-END-TO-END-RUNBOOK.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

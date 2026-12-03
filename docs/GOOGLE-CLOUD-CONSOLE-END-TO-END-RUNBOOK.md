@@ -1,7 +1,7 @@
 # End-to-End Google Cloud Console, Cloud Run `Source` & Docked Cloud Shell SSH Process Runbook
 
 > **100% Cloud-Native Execution & Visual Proof (Zero Local Desktop Dependency & Zero Synthetic Blue Cards)**
-> This runbook documents the exact end-to-end Setup, Execution, Validation, and Deployment workflow inside **Google Cloud Console (`console.cloud.google.com`)** for the **Cymbal Multi-Tenant Agentic AI Platform (`cymbal-multi-tenant-patterns`)** in portal/control-plane host project **`ramp-portal-dev`** (`#248990048888`, region `us-west1`, backing both `cymbal-control-plane` and `cymbal-build-sandbox` logical namespaces alongside dedicated Argolis verification projects `cymbal-ge-hub-2026` `#252968359259` and `cymbal-ge-silo-2026` `#495457819919`). Every stage below is paired with a full-resolution **Google Cloud Console Cloud Run (`Source` / `Revision History` / `Networking`) + Docked `CLOUD SHELL Terminal` (`root@localhost:/app#`)** screenshot.
+> This runbook documents the exact end-to-end Setup, Execution, Validation, and Deployment workflow inside **Google Cloud Console (`console.cloud.google.com`)** for the **Cymbal Multi-Tenant Agentic AI Platform (`cymbal-multi-tenant-patterns`)** in portal/control-plane host project **`ramp-portal-dev`** (`#248990048888`, region `us-west1`, backing both `cymbal-control-plane` and `cymbal-build-sandbox` logical namespaces alongside dedicated Google Cloud verification projects `cymbal-ge-hub-2026` `#252968359259` and `cymbal-ge-silo-2026` `#495457819919`). Every stage below is paired with a full-resolution **Google Cloud Console Cloud Run (`Source` / `Revision History` / `Networking`) + Docked `CLOUD SHELL Terminal` (`root@localhost:/app#`)** screenshot.
 
 ---
 

@@ -473,7 +473,7 @@ def main() -> None:
 
     # Dynamically compute artifact counts from live repo manifests & verified captures (zero hardcoded drift)
     verified_pngs = sorted((BLOGS_ROOT / "screenshots" / "verified-cloud-console").glob("*.png"))
-    saas_pngs = [p for p in verified_pngs if p.name.startswith(("saas_", "thoughtspot_", "jira_"))]
+    saas_pngs = [p for p in verified_pngs if any(tok in p.name.lower() for tok in ("saas_", "thoughtspot", "jira"))]
     gcp_pngs = [p for p in verified_pngs if p not in saas_pngs]
     atlas_items_count = len(
         json.loads((BLOGS_ROOT / "data" / "slide_diagrams_atlas.json").read_text(encoding="utf-8")).get("items", [])

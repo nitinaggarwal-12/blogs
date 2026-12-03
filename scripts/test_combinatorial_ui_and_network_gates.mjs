@@ -192,6 +192,23 @@ async function main() {
       }
     }
 
+    // 3B. Verify bare /create-blog shows the Interactive Outline & Diagram Planner (not auto-selected saved blog)
+    ctx = 'create-blog:bare-planner-default';
+    await page.goto(`${BASE_URL}/create-blog`, { waitUntil: 'networkidle2', timeout: 25000 });
+    await new Promise((r) => setTimeout(r, 350));
+    const cbState = await page.evaluate(() => {
+      const empty = document.getElementById('empty-state');
+      const active = document.getElementById('active-blog-view');
+      return {
+        url: window.location.href,
+        plannerVisible: Boolean(empty && !empty.classList.contains('hidden')),
+        activeHidden: Boolean(active && active.classList.contains('hidden')),
+      };
+    });
+    if (!cbState.plannerVisible || !cbState.activeHidden || cbState.url.includes('slug=')) {
+      failures.push(`Bare /create-blog did not stay on Outline Planner: ${JSON.stringify(cbState)}`);
+    }
+
     // 4. Multi-Viewport Responsive Gate (Mobile 390x844 + Tablet 834x1194) across all 7 primary routes
     const responsiveRoutes = [
       '/',
