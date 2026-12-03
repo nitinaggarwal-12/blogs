@@ -995,6 +995,80 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertEqual(bp["sections"][0]["callout"], "Preserve custom metadata")
         self.assertTrue(any("Edit / New Version" in d for d in drift))
 
+    # -------------------------------------------------------------------------
+    # GATE U-14: Safe DOM, Dead-ID Hygiene, Extra-File Traversal & Ext Badges
+    # -------------------------------------------------------------------------
+    def test_gate_u14_safe_dom_traversal_guard_head_framing_and_ext_badges(self) -> None:
+        import sys
+        scripts_dir = str(ROOT_DIR / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import create_blog_iteration as it_mod
+
+        # Zero .innerHTML in telemetry.js and navigation.js
+        tel_js = (ROOT_DIR / "js/telemetry.js").read_text(encoding="utf-8")
+        nav_js = (ROOT_DIR / "js/navigation.js").read_text(encoding="utf-8")
+        self.assertNotIn(".innerHTML", tel_js, "[Gate U-14] js/telemetry.js must not use .innerHTML")
+        self.assertNotIn(".innerHTML", nav_js, "[Gate U-14] js/navigation.js must not use .innerHTML")
+        for dead_id in ("btn-view-mode-guide", "btn-view-mode-eap", "btn-view-mode-proofs", "btn-view-mode-deliverables", "dt-target-pill-strip"):
+            self.assertNotIn(dead_id, nav_js, f"[Gate U-14] Dead element ID {dead_id} still referenced in js/navigation.js")
+
+        # Zero hardcoded stale '/28' or raw 'sNum - 54' negative badge math in diagrams_atlas.js / drawio_live_editor.html
+        da_js = (ROOT_DIR / "js/diagrams_atlas.js").read_text(encoding="utf-8")
+        dle_html = (ROOT_DIR / "templates/drawio_live_editor.html").read_text(encoding="utf-8")
+        self.assertNotIn("}/28", da_js, "[Gate U-14] Stale /28 extended diagram denominator in js/diagrams_atlas.js")
+        self.assertNotIn("sNum - 54", da_js, "[Gate U-14] Negative extended badge math in js/diagrams_atlas.js")
+        self.assertNotIn("it.slideNumber - 54", da_js, "[Gate U-14] Negative extended badge math in js/diagrams_atlas.js")
+        self.assertIn("extOrdinalById", dle_html, "[Gate U-14] drawio_live_editor.html must compute dynamic ordinal extended badges")
+
+        # HEAD framing partitions on CRLFCRLF so combined writes cannot leak bodies
+        srv_py = (ROOT_DIR / "server.py").read_text(encoding="utf-8")
+        self.assertIn('data.partition(b"\\r\\n\\r\\n")', srv_py, "[Gate U-14] _HeadWriter must partition on CRLFCRLF")
+
+        # Catalog popstate support
+        cat_html = (ROOT_DIR / "templates/blogs_catalog_page.html").read_text(encoding="utf-8")
+        self.assertIn("popstate", cat_html, "[Gate U-14] blogs_catalog_page.html missing popstate handler")
+
+        # Block '.' / '..' / '..foo' extra code filenames & skip unchanged faq/slides/code/diagram_lock edits
+        bp = {
+            "faq": [{"question": "Q1", "answer": "A1"}],
+            "slides": [{"number": 1, "title": "Intro", "subtitle": "Sub", "bullets": ["B1"], "speakerNotes": "Hi"}],
+            "codeStarter": {"pythonApp": "print(1)\n"},
+        }
+        manifest = {"diagrams": {"concept": {"customEdited": True}}}
+        c_trav, _, _ = it_mod.apply_manual_edit_patch(
+            bp, manifest,
+            {"target": "code", "files": {"..": "bad", ".": "bad", "foo..bar": "bad", "app.py": "print(1)\n"}},
+            sanitize_fn=lambda s: s, strip_emoji_fn=lambda s: s, allowed_tags=(),
+            normalize_outline_fn=lambda *a, **k: [], compute_slide_plan_fn=lambda *a, **k: {},
+        )
+        self.assertEqual(c_trav, [], f"Expected traversal & unchanged code ignored, got {c_trav}")
+        self.assertNotIn("extraFiles", bp["codeStarter"])
+
+        c_faq, _, _ = it_mod.apply_manual_edit_patch(
+            bp, manifest,
+            {"target": "blog", "faq": [{"question": "Q1", "answer": "A1"}]},
+            sanitize_fn=lambda s: s, strip_emoji_fn=lambda s: s, allowed_tags=(),
+            normalize_outline_fn=lambda *a, **k: [], compute_slide_plan_fn=lambda *a, **k: {},
+        )
+        self.assertEqual(c_faq, [])
+
+        c_sl, _, _ = it_mod.apply_manual_edit_patch(
+            bp, manifest,
+            {"target": "slides", "slides": [{"number": 1, "title": "Intro", "subtitle": "Sub", "bullets": ["B1"], "speakerNotes": "Hi"}]},
+            sanitize_fn=lambda s: s, strip_emoji_fn=lambda s: s, allowed_tags=(),
+            normalize_outline_fn=lambda *a, **k: [], compute_slide_plan_fn=lambda *a, **k: {},
+        )
+        self.assertEqual(c_sl, [])
+
+        c_lk, _, _ = it_mod.apply_manual_edit_patch(
+            bp, manifest,
+            {"target": "diagram_lock", "kind": "concept", "customEdited": True},
+            sanitize_fn=lambda s: s, strip_emoji_fn=lambda s: s, allowed_tags=(),
+            normalize_outline_fn=lambda *a, **k: [], compute_slide_plan_fn=lambda *a, **k: {},
+        )
+        self.assertEqual(c_lk, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -137,34 +137,51 @@
       const visitors = _telemetryStore.visitors || {};
       const emails = Object.keys(visitors);
       if (emails.length === 0) {
-        container.innerHTML = '<div style="padding:16px; text-align:center; color:#94a3b8; font-size:12px;">No visitors recorded yet. Events stream in real-time as users open the portal.</div>';
+        const empty = document.createElement('div');
+        empty.style.cssText = 'padding:16px; text-align:center; color:#94a3b8; font-size:12px;';
+        empty.textContent = 'No visitors recorded yet. Events stream in real-time as users open the portal.';
+        container.replaceChildren(empty);
         return;
       }
       // Sort by lastSeen descending
       emails.sort((a, b) => (visitors[b].lastSeen || '').localeCompare(visitors[a].lastSeen || ''));
-      container.innerHTML = emails.map(email => {
+      const frag = document.createDocumentFragment();
+      emails.forEach(email => {
         const v = visitors[email] || {};
-        const initial = escapeHtml(String(v.actorName || email).slice(0, 2).toUpperCase());
-        const safeName = escapeHtml(v.actorName || email);
-        const safeEmail = escapeHtml(email);
-        const safeCount = Number(v.eventCount) || 1;
-        const safeLast = escapeHtml(v.lastSeenEst ? v.lastSeenEst.split(' ')[1] : 'Recent');
-        return `
-          <div style="padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-              <div style="width:28px; height:28px; border-radius:50%; background:#1a73e8; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${initial}</div>
-              <div style="min-width:0;">
-                <div style="font-size:12px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${safeName}</div>
-                <div style="font-size:11px; color:#64748b; font-family:monospace;">${safeEmail}</div>
-              </div>
-            </div>
-            <div style="text-align:right; flex-shrink:0;">
-              <span class="badge badge-blue" style="font-size:10px; font-weight:700;">${safeCount} Actions</span>
-              <div style="font-size:10px; color:#94a3b8; margin-top:2px;">Last: ${safeLast}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
+        const row = document.createElement('div');
+        row.style.cssText = 'padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:10px;';
+
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex; align-items:center; gap:8px; min-width:0;';
+        const avatar = document.createElement('div');
+        avatar.style.cssText = 'width:28px; height:28px; border-radius:50%; background:#1a73e8; color:#ffffff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;';
+        avatar.textContent = String(v.actorName || email).slice(0, 2).toUpperCase();
+        const meta = document.createElement('div');
+        meta.style.minWidth = '0';
+        const nameEl = document.createElement('div');
+        nameEl.style.cssText = 'font-size:12px; font-weight:700; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;';
+        nameEl.textContent = String(v.actorName || email);
+        const emailEl = document.createElement('div');
+        emailEl.style.cssText = 'font-size:11px; color:#64748b; font-family:monospace;';
+        emailEl.textContent = String(email);
+        meta.append(nameEl, emailEl);
+        left.append(avatar, meta);
+
+        const right = document.createElement('div');
+        right.style.cssText = 'text-align:right; flex-shrink:0;';
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-blue';
+        badge.style.cssText = 'font-size:10px; font-weight:700;';
+        badge.textContent = `${Number(v.eventCount) || 1} Actions`;
+        const lastEl = document.createElement('div');
+        lastEl.style.cssText = 'font-size:10px; color:#94a3b8; margin-top:2px;';
+        lastEl.textContent = `Last: ${v.lastSeenEst ? (v.lastSeenEst.split(' ')[1] || v.lastSeenEst) : 'Recent'}`;
+        right.append(badge, lastEl);
+
+        row.append(left, right);
+        frag.appendChild(row);
+      });
+      container.replaceChildren(frag);
     }
 
     function renderTelemetryEventsList() {
@@ -185,7 +202,10 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = '<div style="padding:16px; text-align:center; color:#94a3b8; font-size:12px;">No matching clickstream events found.</div>';
+        const empty = document.createElement('div');
+        empty.style.cssText = 'padding:16px; text-align:center; color:#94a3b8; font-size:12px;';
+        empty.textContent = 'No matching clickstream events found.';
+        container.replaceChildren(empty);
         return;
       }
 
@@ -198,20 +218,39 @@
         return 'badge-blue';
       };
 
-      container.innerHTML = filtered.slice(0, 60).map(e => `
-        <div style="padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:11px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="badge ${getBadgeClass(e.eventType)}" style="font-size:9.5px; font-weight:700;">${escapeHtml(e.eventType || '')}</span>
-              <span style="font-weight:700; color:#0f172a;">${escapeHtml(e.actorEmail || '')}</span>
-            </div>
-            <span style="color:#94a3b8; font-size:10px;">${escapeHtml(e.timestampEst ? e.timestampEst.split(' ')[1] : '')}</span>
-          </div>
-          <div style="color:#334155; margin-top:2px;">
-            <span style="color:#64748b; font-weight:600;">[${escapeHtml(e.tab || '')}]</span> ${escapeHtml(e.targetTitle || e.targetId || '')}
-          </div>
-        </div>
-      `).join('');
+      const frag = document.createDocumentFragment();
+      filtered.slice(0, 60).forEach(e => {
+        const card = document.createElement('div');
+        card.style.cssText = 'padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:11px;';
+
+        const top = document.createElement('div');
+        top.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;';
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex; align-items:center; gap:6px;';
+        const badge = document.createElement('span');
+        badge.className = `badge ${getBadgeClass(e.eventType)}`;
+        badge.style.cssText = 'font-size:9.5px; font-weight:700;';
+        badge.textContent = String(e.eventType || '');
+        const actor = document.createElement('span');
+        actor.style.cssText = 'font-weight:700; color:#0f172a;';
+        actor.textContent = String(e.actorEmail || '');
+        left.append(badge, actor);
+        const ts = document.createElement('span');
+        ts.style.cssText = 'color:#94a3b8; font-size:10px;';
+        ts.textContent = String(e.timestampEst ? (e.timestampEst.split(' ')[1] || e.timestampEst) : '');
+        top.append(left, ts);
+
+        const body = document.createElement('div');
+        body.style.cssText = 'color:#334155; margin-top:2px;';
+        const tabSpan = document.createElement('span');
+        tabSpan.style.cssText = 'color:#64748b; font-weight:600;';
+        tabSpan.textContent = `[${String(e.tab || '')}] `;
+        body.append(tabSpan, document.createTextNode(String(e.targetTitle || e.targetId || '')));
+
+        card.append(top, body);
+        frag.appendChild(card);
+      });
+      container.replaceChildren(frag);
     }
 
     function toggleTelemetryAutoRefresh(enabled) {

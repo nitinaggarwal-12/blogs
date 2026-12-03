@@ -182,6 +182,12 @@ async function main() {
         }
         const svgCount = await page.evaluate(() => document.querySelectorAll('#hybridStage svg').length);
         if (svgCount < 1) failures.push(`Missing rendered SVG in #hybridStage on ${drawioRt}`);
+        const badDrawioOpts = await page.evaluate(() => {
+          const sel = document.getElementById('all50Select');
+          if (!sel) return [];
+          return [...sel.options].map((o) => o.textContent || '').filter((t) => /Ext #-/.test(t) || /\/28\]/.test(t));
+        });
+        if (badDrawioOpts.length) failures.push(`Invalid Ext badge(s) in /drawio dropdown: ${JSON.stringify(badDrawioOpts.slice(0, 5))}`);
       }
       if (drawioRt.includes('mode=anim')) {
         const imgOk = await page.evaluate(() => {
@@ -190,6 +196,25 @@ async function main() {
         });
         if (!imgOk) failures.push(`Animated GIF did not load cleanly on ${drawioRt}`);
       }
+    }
+
+    // 3A. Verify deep-link & non-negative Ext #01/29..29/29 badges on extended diagram sharing core slideNumber=30
+    ctx = 'atlas:ext-deeplink-ws4-swimlane';
+    await page.goto(`${BASE_URL}/?tab=diagrams&diagram=ws4-c4-l3-live-tier-promotion-swimlane`, { waitUntil: 'networkidle2', timeout: 25000 });
+    await new Promise((r) => setTimeout(r, 250));
+    const atlasExtCheck = await page.evaluate(() => {
+      const stage = document.getElementById('atlas-single-slide-stage');
+      const sel = document.getElementById('atlas-slide-select');
+      const opts = sel ? [...sel.options].map((o) => o.textContent || '') : [];
+      const badOpts = opts.filter((t) => /Ext #-/.test(t) || /\/28\]/.test(t));
+      return {
+        diagramId: stage ? stage.getAttribute('data-diagram-id') : '',
+        optCount: opts.length,
+        badOpts: badOpts.slice(0, 5),
+      };
+    });
+    if (atlasExtCheck.diagramId !== 'ws4-c4-l3-live-tier-promotion-swimlane' || atlasExtCheck.badOpts.length > 0) {
+      failures.push(`Atlas extended diagram deep-link / badge invariant failed: ${JSON.stringify(atlasExtCheck)}`);
     }
 
     // 3B. Verify 3-Mode /create-blog UX:

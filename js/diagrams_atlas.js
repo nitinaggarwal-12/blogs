@@ -43,13 +43,31 @@
       .replace(/"/g, '&quot;');
   }
 
-  function formatSlideOrExtBadge(item) {
-    if (!item) return 'Slide #01/38';
+  function getAtlasScopeCounts() {
+    const all = (typeof getAtlasItems === 'function') ? getAtlasItems() : [];
+    const coreItems = all.filter(x => x && x.inCompendium54 === true);
+    const extItems = all.filter(x => x && x.inCompendium54 === false);
+    const extOrdinalById = {};
+    extItems.forEach((x, idx) => {
+      if (x.diagramId) extOrdinalById[x.diagramId] = idx + 1;
+    });
+    return {
+      coreTotal: coreItems.length || 38,
+      extTotal: extItems.length || 29,
+      extOrdinalById,
+    };
+  }
+
+  function formatSlideOrExtBadge(item, withHash) {
+    const counts = getAtlasScopeCounts();
+    const hashMark = withHash === false ? '' : '#';
+    if (!item) return `Slide ${hashMark}01/${counts.coreTotal}`;
     const num = Number(item.slideNumber) || 1;
-    if (num > 54 || item.inCompendium54 === false) {
-      return `Ext #${String(Math.max(1, num - 54)).padStart(2, '0')}/28`;
+    if (item.inCompendium54 === false || num > counts.coreTotal) {
+      const ord = (item.diagramId && counts.extOrdinalById[item.diagramId]) || Math.max(1, num > 54 ? (num - 54) : (num > counts.coreTotal ? (num - counts.coreTotal) : 1));
+      return `Ext #${String(ord).padStart(2, '0')}/${counts.extTotal}`;
     }
-    return `Slide #${String(num).padStart(2, '0')}/38`;
+    return `Slide ${hashMark}${String(num).padStart(2, '0')}/${counts.coreTotal}`;
   }
 
   function getRoleBadgeHtml(role) {
@@ -149,9 +167,8 @@
     const totalFiltered = filteredList.length;
 
     const slideSelectOptions = filteredList.map((it, idx) => {
-      const sn = String(it.slideNumber).padStart(2, '0');
       const sel = idx === currentIdx ? ' selected' : '';
-      const prefix = it.inCompendium54 ? `Slide ${sn}/38` : `Ext #${String(it.slideNumber - 54).padStart(2, '0')}/28`;
+      const prefix = formatSlideOrExtBadge(it, false);
       return `<option value="${idx}"${sel}>[${prefix}] ${escHtml(it.shortTitle || it.title)}</option>`;
     }).join('');
 
@@ -405,19 +422,27 @@
 
     if (topSlideSelect) {
       if (filtered.length > 0) {
-        topSlideSelect.innerHTML = filtered.map((it, idx) => {
+        const frag = document.createDocumentFragment();
+        filtered.forEach((it, idx) => {
           const sn = String(it.slideNumber).padStart(2, '0');
-          const sel = idx === activeSlideIndex ? ' selected' : '';
           const prefix = (atlasScopeFilter === 'BARE_MIN_12' && it.bareMinSlideNumber)
             ? `Bare-Min ${String(it.bareMinSlideNumber).padStart(2, '0')}/12 • S${sn}`
-            : (it.inCompendium54 ? `Slide ${sn}/38` : `Ext #${String(it.slideNumber - 54).padStart(2, '0')}/28`);
+            : formatSlideOrExtBadge(it, false);
           const rawLabel = String(it.shortTitle || it.title || '').replace(/\s*[:—–-]\s*Enterprise Multi-Tenancy.*$/i, '');
           const cleanLabel = rawLabel.length > 36 ? rawLabel.slice(0, 34).trim() + '…' : rawLabel;
-          return `<option value="${idx}"${sel}>[${prefix}] ${escHtml(cleanLabel)}</option>`;
-        }).join('');
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.selected = (idx === activeSlideIndex);
+          opt.textContent = `[${prefix}] ${cleanLabel}`;
+          frag.appendChild(opt);
+        });
+        topSlideSelect.replaceChildren(frag);
         topSlideSelect.disabled = false;
       } else {
-        topSlideSelect.innerHTML = '<option value="0">0 Matching Slides</option>';
+        const emptyOpt = document.createElement('option');
+        emptyOpt.value = '0';
+        emptyOpt.textContent = '0 Matching Slides';
+        topSlideSelect.replaceChildren(emptyOpt);
         topSlideSelect.disabled = true;
       }
     }
@@ -425,12 +450,25 @@
     if (nextBtn) nextBtn.disabled = (activeSlideIndex >= filtered.length - 1 || filtered.length === 0);
 
     if (filtered.length === 0) {
-      gridEl.innerHTML = `
-        <div class="card" style="text-align:center; padding:32px; background:#ffffff; border:1px dashed #cbd5e1;">
-          <div style="font-size:15px; font-weight:700; color:#0f172a; margin-bottom:6px;">No diagrams match the active filter conditions</div>
-          <p class="muted" style="margin:0 0 12px 0; font-size:12.5px;">Try clearing the search query or resetting the Topology, Pattern, or Blocker dropdowns.</p>
-          <button type="button" class="sim-btn primary" onclick="resetAtlasFilters()">Reset All Filters</button>
-        </div>`;
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.cssText = 'text-align:center; padding:32px; background:#ffffff; border:1px dashed #cbd5e1;';
+      const titleDiv = document.createElement('div');
+      titleDiv.style.cssText = 'font-size:15px; font-weight:700; color:#0f172a; margin-bottom:6px;';
+      titleDiv.textContent = 'No diagrams match the active filter conditions';
+      const hintP = document.createElement('p');
+      hintP.className = 'muted';
+      hintP.style.cssText = 'margin:0 0 12px 0; font-size:12.5px;';
+      hintP.textContent = 'Try clearing the search query or resetting the Topology, Pattern, or Blocker dropdowns.';
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'sim-btn primary';
+      resetBtn.textContent = 'Reset All Filters';
+      resetBtn.addEventListener('click', () => {
+        if (typeof resetAtlasFilters === 'function') resetAtlasFilters();
+      });
+      card.append(titleDiv, hintP, resetBtn);
+      gridEl.replaceChildren(card);
       return;
     }
 
@@ -820,8 +858,7 @@
   function buildBlankPlaceholderPickerHtml(canvasId) {
     const items = getAtlasItems();
     const optionsHtml = items.map(it => {
-      const sNum = String(it.slideNumber).padStart(2, '0');
-      const prefix = it.inCompendium54 ? `[Slide ${sNum}/38]` : `[Ext #${sNum - 54}]`;
+      const prefix = `[${formatSlideOrExtBadge(it, false)}]`;
       return `<option value="${escHtml(it.diagramId)}">${escHtml(prefix)} ${escHtml(it.shortTitle || it.title)} (${escHtml(it.diagramId)})</option>`;
     }).join('');
 
@@ -882,11 +919,14 @@
       return true;
     });
 
-    selEl.innerHTML = items.map(it => {
-      const sNum = String(it.slideNumber).padStart(2, '0');
-      const prefix = it.inCompendium54 ? `[Slide ${sNum}/38]` : `[Ext #${sNum - 54}]`;
-      return `<option value="${escHtml(it.diagramId)}">${escHtml(prefix)} ${escHtml(it.shortTitle || it.title)} (${escHtml(it.diagramId)})</option>`;
-    }).join('');
+    const frag = document.createDocumentFragment();
+    items.forEach(it => {
+      const opt = document.createElement('option');
+      opt.value = String(it.diagramId || '');
+      opt.textContent = `[${formatSlideOrExtBadge(it, false)}] ${it.shortTitle || it.title} (${it.diagramId})`;
+      frag.appendChild(opt);
+    });
+    selEl.replaceChildren(frag);
   };
 
   window.insertBlankDiagramCanvasInBlog = function insertBlankDiagramCanvasInBlog(afterCardId, initialDiagramId, initialDisplayMode) {
@@ -1188,18 +1228,23 @@
       const allItems = getAtlasItems();
       let matchedItem = null;
 
-      if (slideParam && /^\d+$/.test(String(slideParam).replace(/^slide-?/i, ''))) {
-        const sNum = parseInt(String(slideParam).replace(/^slide-?/i, ''), 10);
-        matchedItem = allItems.find(it => Number(it.slideNumber) === sNum) || null;
-      }
-      if (!matchedItem && diagParam) {
+      // Match unique diagramId first so extended items sharing a core slideNumber (e.g., slide 30) resolve accurately
+      if (diagParam) {
         const cleanDiag = String(diagParam).trim().toLowerCase();
         matchedItem = allItems.find(it => String(it.diagramId || '').toLowerCase() === cleanDiag) || null;
       }
+      if (!matchedItem && slideParam && /^\d+$/.test(String(slideParam).replace(/^slide-?/i, ''))) {
+        const sNum = parseInt(String(slideParam).replace(/^slide-?/i, ''), 10);
+        matchedItem = allItems.find(it => it.inCompendium54 === true && Number(it.slideNumber) === sNum)
+          || allItems.find(it => Number(it.slideNumber) === sNum)
+          || null;
+      }
 
       if (matchedItem) {
-        if (!matchedItem.inCompendium54 && Number(matchedItem.slideNumber) > 54) {
+        if (!matchedItem.inCompendium54) {
           atlasScopeFilter = 'ALL_82';
+          const cSel = document.getElementById('atlas-filter-consolidated');
+          if (cSel) cSel.value = 'SCOPE:ALL_82';
         }
         if (modeParam && ['static', 'animated', 'inline-drawio', 'svg', 'side-by-side'].includes(modeParam)) {
           cardViewModes[matchedItem.diagramId] = modeParam;
