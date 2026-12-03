@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "styleName": "Executive Navy Slate (Canonical WS4 v0.2.0)",
+  "sourceGoogleDocId": "1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I",
+  "sourceGoogleDocUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
+  "sourceTabId": "t.0",
+  "capturedAt": "2026-12-03T22:25:00Z",
+  "documentMode": "PAGELESS",
+  "tabIcons": {
+    "tab1_customer_blog": "📝",
+    "tab2_internal_guide": "🏗️",
+    "tab3_terminology_bible": "📖"
+  },
+  "fonts": {
+    "heading": "Montserrat",
+    "body": "Roboto",
+    "mono": "Roboto Mono"
+  },
+  "colors": {
+    "primaryNavy": "#1B365D",
+    "h3Slate": "#334E68",
+    "h4SubtitleSlate": "#475569",
+    "bodyText": "#2D3748",
+    "inkDark": "#0F172A",
+    "linkBlue": "#1D4ED8",
+    "h2Border": "#CBD5E1",
+    "tableRowBorder": "#E2E8F0",
+    "tableHeaderBg": "#1B365D",
+    "tableHeaderText": "#FFFFFF",
+    "tableZebraOddBg": "#FFFFFF",
+    "tableZebraEvenBg": "#F8FAFC",
+    "metaBannerBg": "#F1F5F9",
+    "metaBannerBar": "#1B365D",
+    "calloutImportantBg": "#EFF6FF",
+    "calloutImportantBar": "#1D4ED8",
+    "inlineCodeBg": "#EEF2F7",
+    "inlineCodeText": "#0F172A",
+    "codeCardBg": "#F1F3F4",
+    "codeSyntax": {
+      "keyword": "#1967D2",
+      "string": "#188038",
+      "comment": "#B80672",
+      "identifier": "#37474F",
+      "numberError": "#C5221F",
+      "punctuation": "#9334E6"
+    }
+  },
+  "typography": {
+    "title": { "font": "Montserrat", "sizePt": 22.0, "bold": true, "color": "#1B365D", "spaceBeforePt": 0, "spaceAfterPt": 8, "lineSpacingPct": 115, "bottomBorderPt": 1.5, "bottomBorderColor": "#1B365D" },
+    "subtitle": { "font": "Roboto", "sizePt": 11.5, "bold": false, "italic": true, "color": "#475569", "spaceBeforePt": 0, "spaceAfterPt": 8, "lineSpacingPct": 125 },
+    "heading1": { "font": "Montserrat", "sizePt": 20.0, "bold": true, "color": "#1B365D", "spaceBeforePt": 0, "spaceAfterPt": 8, "lineSpacingPct": 115, "bottomBorderPt": 1.5, "bottomBorderColor": "#1B365D" },
+    "heading2": { "font": "Montserrat", "sizePt": 14.0, "bold": true, "color": "#1B365D", "spaceBeforePt": 18, "spaceAfterPt": 6, "lineSpacingPct": 115, "bottomBorderPt": 1.0, "bottomBorderColor": "#CBD5E1" },
+    "heading3": { "font": "Montserrat", "sizePt": 12.0, "bold": true, "color": "#334E68", "spaceBeforePt": 14, "spaceAfterPt": 4, "lineSpacingPct": 115 },
+    "heading4": { "font": "Montserrat", "sizePt": 10.5, "bold": true, "color": "#475569", "spaceBeforePt": 10, "spaceAfterPt": 3, "lineSpacingPct": 115 },
+    "normal": { "font": "Roboto", "sizePt": 10.0, "color": "#2D3748", "spaceAfterPt": 6, "lineSpacingPct": 118 },
+    "inlineCode": { "font": "Roboto Mono", "sizePt": 9.0, "color": "#0F172A", "bg": "#EEF2F7" },
+    "codeBlock": { "font": "Roboto Mono", "sizePt": 9.0, "color": "#37474F", "bg": "#F1F3F4", "lineSpacingPct": 118 }
+  },
+  "tables": {
+    "headerRepeat": true,
+    "rowCantSplit": true,
+    "headerPaddingPt": { "top": 7, "bottom": 7, "left": 8, "right": 8 },
+    "bodyPaddingPt": { "top": 6, "bottom": 6, "left": 8, "right": 8 },
+    "headerBottomBorderPt": 1.5,
+    "rowBottomBorderPt": 0.5,
+    "outerBottomBorderPt": 1.0,
+    "verticalBorders": false
+  },
+  "callouts": {
+    "metaBanner": { "bg": "#F1F5F9", "leftBorderPt": 3.0, "leftBorderColor": "#1B365D" },
+    "important": { "bg": "#EFF6FF", "leftBorderPt": 3.5, "leftBorderColor": "#1D4ED8" },
+    "scopeNote": { "bg": "#F1F5F9", "leftBorderPt": 3.0, "leftBorderColor": "#1B365D" }
+  }
+}

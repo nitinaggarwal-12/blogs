@@ -145,7 +145,7 @@ _SYNTAX_TOKEN_RE = re.compile(
 )
 
 
-def _docx_code_line_runs(line: str, font: str = "Consolas", size_hp: int = 17) -> str:
+def _docx_code_line_runs(line: str, font: str = "Roboto Mono", size_hp: int = 18) -> str:
     if not line:
         return f'<w:r><w:rPr><w:rFonts w:ascii="{font}" w:hAnsi="{font}"/><w:sz w:val="{size_hp}"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r>'
     # Preserve leading indentation with non-breaking spaces so Word/Google Docs never collapse indent
@@ -421,39 +421,53 @@ def _build_styles_xml() -> str:
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
         "<w:docDefaults>"
-        '<w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'
-        '<w:color w:val="1E293B"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:rPrDefault>'
-        '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="288" w:lineRule="auto"/></w:pPr></w:pPrDefault>'
+        '<w:rPrDefault><w:rPr><w:rFonts w:ascii="Roboto" w:hAnsi="Roboto" w:cs="Roboto"/>'
+        '<w:color w:val="2D3748"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:rPrDefault>'
+        '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="283" w:lineRule="auto"/></w:pPr></w:pPrDefault>'
         "</w:docDefaults>"
         '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
         '<w:name w:val="Normal"/><w:qFormat/>'
         "</w:style>"
         '<w:style w:type="paragraph" w:styleId="Title">'
         '<w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
-        '<w:pPr><w:keepNext/><w:spacing w:before="120" w:after="100" w:line="264" w:lineRule="auto"/></w:pPr>'
-        '<w:rPr><w:b/><w:color w:val="0F172A"/><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr>'
+        '<w:pPr><w:keepNext/><w:spacing w:before="0" w:after="160" w:line="276" w:lineRule="auto"/>'
+        '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="5" w:color="1B365D"/></w:pBdr></w:pPr>'
+        '<w:rPr><w:rFonts w:ascii="Montserrat" w:hAnsi="Montserrat" w:cs="Montserrat"/>'
+        '<w:b/><w:color w:val="1B365D"/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr>'
+        "</w:style>"
+        '<w:style w:type="paragraph" w:styleId="Subtitle">'
+        '<w:name w:val="Subtitle"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
+        '<w:pPr><w:spacing w:before="0" w:after="160" w:line="300" w:lineRule="auto"/></w:pPr>'
+        '<w:rPr><w:rFonts w:ascii="Roboto" w:hAnsi="Roboto" w:cs="Roboto"/>'
+        '<w:i/><w:color w:val="475569"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr>'
         "</w:style>"
         '<w:style w:type="paragraph" w:styleId="Heading1">'
         '<w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
-        '<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="100"/>'
-        '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="BFDBFE"/></w:pBdr>'
+        '<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="360" w:after="120" w:line="276" w:lineRule="auto"/>'
+        '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="5" w:color="CBD5E1"/></w:pBdr>'
         '<w:outlineLvl w:val="0"/></w:pPr>'
-        '<w:rPr><w:b/><w:color w:val="174EA6"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>'
+        '<w:rPr><w:rFonts w:ascii="Montserrat" w:hAnsi="Montserrat" w:cs="Montserrat"/>'
+        '<w:b/><w:color w:val="1B365D"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr>'
         "</w:style>"
         '<w:style w:type="paragraph" w:styleId="Heading2">'
         '<w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
-        '<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="70"/><w:outlineLvl w:val="1"/></w:pPr>'
-        '<w:rPr><w:b/><w:color w:val="0F172A"/><w:sz w:val="23"/><w:szCs w:val="23"/></w:rPr>'
+        '<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="280" w:after="80" w:line="276" w:lineRule="auto"/>'
+        '<w:outlineLvl w:val="1"/></w:pPr>'
+        '<w:rPr><w:rFonts w:ascii="Montserrat" w:hAnsi="Montserrat" w:cs="Montserrat"/>'
+        '<w:b/><w:color w:val="334E68"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>'
         "</w:style>"
         '<w:style w:type="paragraph" w:styleId="Heading3">'
         '<w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>'
-        '<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="140" w:after="50"/><w:outlineLvl w:val="2"/></w:pPr>'
-        '<w:rPr><w:b/><w:color w:val="1967D2"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr>'
+        '<w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="60" w:line="276" w:lineRule="auto"/>'
+        '<w:outlineLvl w:val="2"/></w:pPr>'
+        '<w:rPr><w:rFonts w:ascii="Montserrat" w:hAnsi="Montserrat" w:cs="Montserrat"/>'
+        '<w:b/><w:color w:val="475569"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr>'
         "</w:style>"
         '<w:style w:type="paragraph" w:styleId="CodeBlock">'
         '<w:name w:val="CodeBlock"/><w:basedOn w:val="Normal"/>'
-        '<w:pPr><w:spacing w:before="0" w:after="20" w:line="248" w:lineRule="auto"/></w:pPr>'
-        '<w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:color w:val="0F172A"/><w:sz w:val="17"/></w:rPr>'
+        '<w:pPr><w:spacing w:before="0" w:after="20" w:line="283" w:lineRule="auto"/></w:pPr>'
+        '<w:rPr><w:rFonts w:ascii="Roboto Mono" w:hAnsi="Roboto Mono" w:cs="Roboto Mono"/>'
+        '<w:color w:val="37474F"/><w:sz w:val="18"/></w:rPr>'
         "</w:style>"
         "</w:styles>"
     )
@@ -464,10 +478,10 @@ def _build_header_xml(domain: str, title: str) -> str:
     return (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-        '<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="E2E8F0"/></w:pBdr>'
+        '<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="CBD5E1"/></w:pBdr>'
         '<w:spacing w:after="60"/></w:pPr>'
-        '<w:r><w:rPr><w:b/><w:color w:val="1A73E8"/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">GOOGLE CLOUD ARCHITECTURE CENTER  ·  </w:t></w:r>'
-        f'<w:r><w:rPr><w:color w:val="64748B"/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">{xml_esc(domain.upper())}  ·  REFERENCE ARCHITECTURE</w:t></w:r>'
+        '<w:r><w:rPr><w:rFonts w:ascii="Montserrat" w:hAnsi="Montserrat"/><w:b/><w:color w:val="1B365D"/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">GOOGLE CLOUD ARCHITECTURE CENTER  ·  </w:t></w:r>'
+        f'<w:r><w:rPr><w:rFonts w:ascii="Roboto" w:hAnsi="Roboto"/><w:color w:val="475569"/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">{xml_esc(domain.upper())}  ·  REFERENCE ARCHITECTURE</w:t></w:r>'
         "</w:p></w:hdr>"
     )
 
@@ -594,7 +608,7 @@ def compile_publication_docx_bytes(
         italic: bool = False,
         size_hp: int = 21,
         color: str = "1E293B",
-        font: str = "Calibri",
+        font: str = "Roboto",
     ) -> str:
         cleaned = denoise_prose_backticks(strip_emojis_fn(str(text or "")))
         out: List[str] = []
@@ -621,8 +635,9 @@ def compile_publication_docx_bytes(
                 inner = tok[1:-1]
                 c_sz = max(16, size_hp - 3)
                 out.append(
-                    f'<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>'
-                    f'<w:color w:val="174EA6"/><w:sz w:val="{c_sz}"/></w:rPr>'
+                    f'<w:r><w:rPr><w:rFonts w:ascii="Roboto Mono" w:hAnsi="Roboto Mono"/>'
+                    f'<w:shd w:val="clear" w:color="auto" w:fill="EEF2F7"/>'
+                    f'<w:color w:val="0F172A"/><w:sz w:val="{c_sz}"/></w:rPr>'
                     f'<w:t xml:space="preserve">{xml_esc(inner)}</w:t></w:r>'
                 )
             elif tok.startswith("[") and "](" in tok and tok.endswith(")"):
@@ -630,7 +645,7 @@ def compile_publication_docx_bytes(
                 rid_l = _alloc_ext_link(u_part)
                 out.append(
                     f'<w:hyperlink r:id="{rid_l}"><w:r><w:rPr><w:rFonts w:ascii="{font}" w:hAnsi="{font}"/>'
-                    f'<w:color w:val="1155CC"/><w:u w:val="single"/><w:sz w:val="{size_hp}"/></w:rPr>'
+                    f'<w:color w:val="1D4ED8"/><w:u w:val="single"/><w:sz w:val="{size_hp}"/></w:rPr>'
                     f'<w:t xml:space="preserve">{xml_esc(lbl.replace("`", ""))}</w:t></w:r></w:hyperlink>'
                 )
             pos = m.end()
@@ -672,7 +687,7 @@ def compile_publication_docx_bytes(
             b_t = "<w:b/>" if bold else ""
             i_t = "<w:i/>" if italic else ""
             runs = (
-                f'<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>{b_t}{i_t}'
+                f'<w:r><w:rPr><w:rFonts w:ascii="Roboto" w:hAnsi="Roboto"/>{b_t}{i_t}'
                 f'<w:color w:val="{color}"/><w:sz w:val="{size_hp}"/></w:rPr>'
                 f'<w:t xml:space="preserve">{xml_esc(strip_emojis_fn(text))}</w:t></w:r>'
             )
@@ -691,7 +706,7 @@ def compile_publication_docx_bytes(
             '<w:ind w:left="380" w:hanging="200"/>'
             f'<w:spacing w:before="20" w:after="{sp_after}" w:line="276" w:lineRule="auto"/>'
             '</w:pPr>'
-            f'<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="1A73E8"/><w:sz w:val="{size_hp}"/></w:rPr>'
+            f'<w:r><w:rPr><w:rFonts w:ascii="Roboto" w:hAnsi="Roboto"/><w:b/><w:color w:val="1B365D"/><w:sz w:val="{size_hp}"/></w:rPr>'
             '<w:t xml:space="preserve">•  </w:t></w:r>'
             f"{runs}</w:p>"
         )
@@ -705,7 +720,7 @@ def compile_publication_docx_bytes(
 
         left_paras = (
             '<w:p><w:pPr><w:spacing w:before="0" w:after="20"/></w:pPr>'
-            '<w:r><w:rPr><w:b/><w:color w:val="1A73E8"/><w:sz w:val="17"/></w:rPr><w:t>GOOGLE CLOUD</w:t></w:r></w:p>'
+            '<w:r><w:rPr><w:b/><w:color w:val="1B365D"/><w:sz w:val="17"/></w:rPr><w:t>GOOGLE CLOUD</w:t></w:r></w:p>'
             '<w:p><w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>'
             '<w:r><w:rPr><w:b/><w:color w:val="0F172A"/><w:sz w:val="25"/></w:rPr><w:t>Architecture Center</w:t></w:r></w:p>'
             '<w:p><w:pPr><w:spacing w:before="0" w:after="20"/></w:pPr>'
@@ -715,7 +730,7 @@ def compile_publication_docx_bytes(
         )
         right_paras = (
             '<w:p><w:pPr><w:spacing w:before="0" w:after="30"/></w:pPr>'
-            '<w:r><w:rPr><w:b/><w:color w:val="1A73E8"/><w:sz w:val="17"/></w:rPr><w:t>EXECUTIVE ARCHITECTURE BRIEF &amp; COMPANION ASSETS</w:t></w:r></w:p>'
+            '<w:r><w:rPr><w:b/><w:color w:val="1B365D"/><w:sz w:val="17"/></w:rPr><w:t>EXECUTIVE ARCHITECTURE BRIEF &amp; COMPANION ASSETS</w:t></w:r></w:p>'
             '<w:p><w:pPr><w:spacing w:before="0" w:after="35" w:line="256" w:lineRule="auto"/></w:pPr>'
             f'<w:r><w:rPr><w:color w:val="1E293B"/><w:sz w:val="18"/></w:rPr><w:t>{xml_esc(strip_emojis_fn(bp["subtitle"]))}</w:t></w:r></w:p>'
             '<w:p><w:pPr><w:spacing w:before="0" w:after="35"/></w:pPr>'
@@ -731,14 +746,14 @@ def compile_publication_docx_bytes(
         )
         cell_bdr = (
             '<w:tcBorders>'
-            '<w:top w:val="single" w:sz="24" w:space="0" w:color="1A73E8"/>'
+            '<w:top w:val="single" w:sz="24" w:space="0" w:color="1B365D"/>'
             '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="CBD5E1"/>'
             '<w:left w:val="none"/><w:right w:val="none"/>'
             "</w:tcBorders>"
         )
         return (
             '<w:tbl><w:tblPr><w:tblW w:w="9936" w:type="dxa"/>'
-            '<w:tblBorders><w:top w:val="single" w:sz="24" w:space="0" w:color="1A73E8"/>'
+            '<w:tblBorders><w:top w:val="single" w:sz="24" w:space="0" w:color="1B365D"/>'
             '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="CBD5E1"/>'
             '<w:left w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>'
             '</w:tblPr><w:tblGrid><w:gridCol w:w="3100"/><w:gridCol w:w="6836"/></w:tblGrid>'
@@ -752,7 +767,7 @@ def compile_publication_docx_bytes(
             "</w:tr></w:tbl>"
         )
 
-    def _callout_card(label: str, paragraphs: List[str], *, accent: str = "1A73E8", fill: str = "F8FAFD") -> str:
+    def _callout_card(label: str, paragraphs: List[str], *, accent: str = "1D4ED8", fill: str = "EFF6FF") -> str:
         inner_ps: List[str] = [
             '<w:p><w:pPr><w:keepNext/><w:spacing w:before="0" w:after="60"/></w:pPr>'
             f'<w:r><w:rPr><w:b/><w:color w:val="{accent}"/><w:sz w:val="18"/></w:rPr><w:t>{xml_esc(label.upper())}</w:t></w:r></w:p>'
@@ -776,7 +791,7 @@ def compile_publication_docx_bytes(
     def _formula_card(caption: str, raw_code: str) -> str:
         inner_ps: List[str] = [
             '<w:p><w:pPr><w:keepNext/><w:spacing w:before="0" w:after="65"/></w:pPr>'
-            f'<w:r><w:rPr><w:b/><w:color w:val="174EA6"/><w:sz w:val="17"/></w:rPr><w:t>{xml_esc("SCIENTIFIC FORMULA & QUANTITATIVE LAW · " + strip_emojis_fn(caption))}</w:t></w:r></w:p>'
+            f'<w:r><w:rPr><w:b/><w:color w:val="1B365D"/><w:sz w:val="17"/></w:rPr><w:t>{xml_esc("SCIENTIFIC FORMULA & QUANTITATIVE LAW · " + strip_emojis_fn(caption))}</w:t></w:r></w:p>'
         ]
         lines = [ln.strip() for ln in str(raw_code or "").splitlines() if ln.strip()]
         for idx_l, s_ln in enumerate(lines):
@@ -801,7 +816,7 @@ def compile_publication_docx_bytes(
         return (
             '<w:tbl><w:tblPr><w:tblW w:w="9936" w:type="dxa"/>'
             '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="DBEAFE"/><w:bottom w:val="single" w:sz="4" w:color="DBEAFE"/>'
-            '<w:left w:val="single" w:sz="24" w:color="1A73E8"/><w:right w:val="single" w:sz="4" w:color="DBEAFE"/></w:tblBorders>'
+            '<w:left w:val="single" w:sz="24" w:color="1B365D"/><w:right w:val="single" w:sz="4" w:color="DBEAFE"/></w:tblBorders>'
             '</w:tblPr><w:tblGrid><w:gridCol w:w="9936"/></w:tblGrid>'
             '<w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="9936" w:type="dxa"/>'
             '<w:shd w:val="clear" w:color="auto" w:fill="F8FBFF"/>'
@@ -816,20 +831,20 @@ def compile_publication_docx_bytes(
             sp_a = 0 if idx_c == len(code_lines) - 1 else 12
             code_ps.append(
                 f'<w:p><w:pPr><w:pStyle w:val="CodeBlock"/><w:spacing w:before="0" w:after="{sp_a}" w:line="244" w:lineRule="auto"/></w:pPr>'
-                f'{_docx_code_line_runs(cl, font="Consolas", size_hp=17)}</w:p>'
+                f'{_docx_code_line_runs(cl, font="Roboto Mono", size_hp=17)}</w:p>'
             )
         cant_split = "<w:trPr><w:cantSplit/></w:trPr>" if len(code_lines) <= 22 else ""
         return (
             '<w:tbl><w:tblPr><w:tblW w:w="9936" w:type="dxa"/>'
             '<w:tblBorders><w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/>'
-            '<w:left w:val="single" w:sz="20" w:color="1A73E8"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>'
+            '<w:left w:val="single" w:sz="20" w:color="1B365D"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>'
             '<w:insideH w:val="single" w:sz="4" w:color="E2E8F0"/></w:tblBorders>'
             '</w:tblPr><w:tblGrid><w:gridCol w:w="9936"/></w:tblGrid>'
             '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="9936" w:type="dxa"/>'
             '<w:shd w:val="clear" w:color="auto" w:fill="EFF6FF"/>'
             '<w:tcMar><w:top w:w="70" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:left w:w="150" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tcMar></w:tcPr>'
             '<w:p><w:pPr><w:keepNext/><w:spacing w:before="0" w:after="0"/></w:pPr>'
-            f'<w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:b/><w:color w:val="1D4ED8"/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">{xml_esc(lang_l.upper())}  ·  </w:t></w:r>'
+            f'<w:r><w:rPr><w:rFonts w:ascii="Roboto Mono" w:hAnsi="Roboto Mono"/><w:b/><w:color w:val="1D4ED8"/><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">{xml_esc(lang_l.upper())}  ·  </w:t></w:r>'
             f'<w:r><w:rPr><w:b/><w:color w:val="1E293B"/><w:sz w:val="17"/></w:rPr><w:t>{xml_esc(strip_emojis_fn(caption))}</w:t></w:r></w:p></w:tc></w:tr>'
             f'<w:tr>{cant_split}<w:tc><w:tcPr><w:tcW w:w="9936" w:type="dxa"/>'
             '<w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/>'
@@ -864,30 +879,31 @@ def compile_publication_docx_bytes(
             is_enum_tag = bool(re.fullmatch(r"[A-Z][A-Z0-9_]{8,}", raw_t.strip()))
             sz = 16 if is_enum_tag else (18 if is_hdr else 18)
             runs = _rich_runs(raw_t, bold=bold, size_hp=sz, color=fg)
-            b_bot = '<w:tcBorders><w:bottom w:val="single" w:sz="12" w:color="1A73E8"/></w:tcBorders>' if is_hdr else ""
+            b_bot = '<w:tcBorders><w:bottom w:val="single" w:sz="12" w:color="1B365D"/></w:tcBorders>' if is_hdr else ""
+            pad_v = "140" if is_hdr else "120"
             return (
                 f'<w:tc><w:tcPr><w:tcW w:w="{cw_dxa}" w:type="dxa"/>{b_bot}'
                 f'<w:shd w:val="clear" w:color="auto" w:fill="{fill}"/>'
-                '<w:tcMar><w:top w:w="90" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar>'
+                f'<w:tcMar><w:top w:w="{pad_v}" w:type="dxa"/><w:bottom w:w="{pad_v}" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tcMar>'
                 "</w:tcPr>"
-                f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="256" w:lineRule="auto"/></w:pPr>{runs}</w:p></w:tc>'
+                f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="276" w:lineRule="auto"/></w:pPr>{runs}</w:p></w:tc>'
             )
 
         out = [
             f'<w:tbl><w:tblPr><w:tblW w:w="{total_w}" w:type="dxa"/>'
-            '<w:tblBorders><w:top w:val="single" w:sz="6" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="8" w:color="94A3B8"/>'
-            '<w:left w:val="single" w:sz="4" w:color="E2E8F0"/><w:right w:val="single" w:sz="4" w:color="E2E8F0"/>'
-            '<w:insideH w:val="single" w:sz="4" w:color="E2E8F0"/><w:insideV w:val="single" w:sz="4" w:color="E2E8F0"/></w:tblBorders>'
+            '<w:tblBorders><w:top w:val="single" w:sz="12" w:color="1B365D"/><w:bottom w:val="single" w:sz="8" w:color="1B365D"/>'
+            '<w:left w:val="none" w:sz="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:color="auto"/>'
+            '<w:insideH w:val="single" w:sz="4" w:color="E2E8F0"/><w:insideV w:val="none" w:sz="0" w:color="auto"/></w:tblBorders>'
             f"</w:tblPr><w:tblGrid>{grid}</w:tblGrid>"
         ]
         out.append(
             "<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>"
-            + "".join(_tc(h, "E8F0FE", "174EA6", True, col_ws[ci], is_hdr=True) for ci, h in enumerate(headers))
+            + "".join(_tc(h, "1B365D", "FFFFFF", True, col_ws[ci], is_hdr=True) for ci, h in enumerate(headers))
             + "</w:tr>"
         )
         for ri, rr in enumerate(rows):
             bg = "F8FAFC" if ri % 2 == 1 else "FFFFFF"
-            cells = [_tc(rr[ci] if ci < len(rr) else "", bg, "1E293B", ci == 0, col_ws[ci]) for ci in range(ncols)]
+            cells = [_tc(rr[ci] if ci < len(rr) else "", bg, "2D3748", ci == 0, col_ws[ci]) for ci in range(ncols)]
             out.append("<w:tr><w:trPr><w:cantSplit/></w:trPr>" + "".join(cells) + "</w:tr>")
         out.append("</w:tbl>")
         return "".join(out)
@@ -968,7 +984,7 @@ def compile_publication_docx_bytes(
         if isinstance(s, dict)
     )
     if not has_uc_sec_docx and str(bp.get("useCase") or "").strip():
-        body.append(_p("Use Case", style="Heading1", bold=True, size_hp=28, color="174EA6", sp_before=220, sp_after=80, keep_next=True, rich=False))
+        body.append(_p("Use Case", style="Heading1", bold=True, size_hp=28, color="1B365D", sp_before=220, sp_after=80, keep_next=True, rich=False))
         for uc_p in normalize_paragraph_breaks(str(bp["useCase"])):
             body.append(_p(uc_p, size_hp=21, sp_before=20, sp_after=100))
 
@@ -1037,10 +1053,10 @@ def compile_publication_docx_bytes(
                 "<w:t>Open interactive diagram ↗</w:t></w:r></w:hyperlink></w:p>"
             )
         else:
-            body.append(_p(f_label, bold=True, size_hp=19, color="174EA6", sp_before=80, sp_after=60, rich=False))
+            body.append(_p(f_label, bold=True, size_hp=19, color="1B365D", sp_before=80, sp_after=60, rich=False))
 
     def _append_section(sec: Dict[str, Any]) -> None:
-        body.append(_p(sec["heading"], style="Heading1", bold=True, size_hp=28, color="174EA6", sp_before=260, sp_after=95, keep_next=True, rich=False))
+        body.append(_p(sec["heading"], style="Heading1", bold=True, size_hp=28, color="1B365D", sp_before=260, sp_after=95, keep_next=True, rich=False))
         for p_raw in sec.get("paragraphs") or []:
             for sub_p in normalize_paragraph_breaks(p_raw):
                 body.append(_p(sub_p, size_hp=21, sp_before=20, sp_after=105))
@@ -1085,7 +1101,7 @@ def compile_publication_docx_bytes(
                 _append_figure(f_key)
                 placed_figs.add(f_key)
     else:
-        body.append(_p("Architecture Diagrams & Interactive Blueprints", style="Heading1", bold=True, size_hp=28, color="174EA6", sp_before=220, sp_after=80, keep_next=True, rich=False))
+        body.append(_p("Architecture Diagrams & Interactive Blueprints", style="Heading1", bold=True, size_hp=28, color="1B365D", sp_before=220, sp_after=80, keep_next=True, rich=False))
         for f_key, _, _ in ordered_figs:
             _append_figure(f_key)
         for sec in bp["sections"]:
@@ -1097,7 +1113,7 @@ def compile_publication_docx_bytes(
         sql_note = "`schema.sql` (database DDL & access policies), " if has_sql else ""
         docx_ef = cs.get("extraFiles") if isinstance(cs.get("extraFiles"), dict) else {}
         docx_ef_keys = [f"`{k}`" for k in docx_ef.keys() if str(k).strip()]
-        body.append(_p("Conclusion: Deploy and Test the Architecture", style="Heading1", bold=True, size_hp=28, color="174EA6", sp_before=240, sp_after=85, keep_next=True, rich=False))
+        body.append(_p("Conclusion: Deploy and Test the Architecture", style="Heading1", bold=True, size_hp=28, color="1B365D", sp_before=240, sp_after=85, keep_next=True, rich=False))
         body.append(_p("The companion reference starter archive (`starter.zip`) packages the complete infrastructure and verification scaffold matching this guide:", size_hp=21, sp_after=70))
         body.append(_bullet_p("**Infrastructure & Guardrails:** `main.tf` and `variables.tf` provision zero-trust Cloud Run v2, IAM bindings, and network controls (review variables and run `terraform plan` in a sandbox project before applying)."))
         body.append(_bullet_p(f"**Runtime & Data Contracts:** {sql_note}`app.py`, `Dockerfile`, and `requirements.txt` implement the hardened Python service container."))
@@ -1125,19 +1141,19 @@ def compile_publication_docx_bytes(
             body.extend(_inline_image_with_caption(rid_p, 100 + pi, mname, int(pf["width"]), int(pf["height"]), f"[{pf['stage']}] {pf['caption']}"))
 
     if bp.get("faq"):
-        body.append(_p("Frequently Asked Questions", style="Heading1", bold=True, size_hp=28, color="174EA6", sp_before=240, sp_after=85, keep_next=True, rich=False))
+        body.append(_p("Frequently Asked Questions", style="Heading1", bold=True, size_hp=28, color="1B365D", sp_before=240, sp_after=85, keep_next=True, rich=False))
         for f in bp["faq"]:
             body.append(_p(f["question"], style="Heading3", bold=True, size_hp=21, color="1967D2", sp_before=120, sp_after=40, keep_next=True))
             body.append(_p(f["answer"], size_hp=20, sp_before=0, sp_after=85))
 
     if bp.get("references"):
-        body.append(_p("References & Primary Sources", style="Heading1", bold=True, size_hp=28, color="174EA6", sp_before=220, sp_after=80, keep_next=True, rich=False))
+        body.append(_p("References & Primary Sources", style="Heading1", bold=True, size_hp=28, color="1B365D", sp_before=220, sp_after=80, keep_next=True, rich=False))
         for rf in bp["references"]:
             r_rid = _alloc_ext_link(rf["url"])
             r_host = re.sub(r"^https?://(?:www\.)?", "", str(rf["url"])).split("/")[0]
             body.append(
                 '<w:p><w:pPr><w:ind w:left="380" w:hanging="200"/><w:spacing w:before="15" w:after="50" w:line="264" w:lineRule="auto"/></w:pPr>'
-                '<w:r><w:rPr><w:b/><w:color w:val="1A73E8"/><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">•  </w:t></w:r>'
+                '<w:r><w:rPr><w:b/><w:color w:val="1B365D"/><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">•  </w:t></w:r>'
                 f'<w:hyperlink r:id="{r_rid}"><w:r><w:rPr><w:b/><w:color w:val="1155CC"/><w:u w:val="single"/><w:sz w:val="19"/></w:rPr>'
                 f'<w:t>{xml_esc(strip_emojis_fn(rf["title"]))}</w:t></w:r></w:hyperlink>'
                 f'<w:r><w:rPr><w:color w:val="64748B"/><w:sz w:val="17"/></w:rPr><w:t xml:space="preserve">  ({xml_esc(r_host)})</w:t></w:r></w:p>'

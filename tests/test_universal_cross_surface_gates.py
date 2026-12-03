@@ -1115,6 +1115,22 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertRegex(ws4_sql, r"AS\s+RESTRICTIVE\s+FOR\s+INSERT")
         self.assertRegex(ws4_sql, r"AS\s+RESTRICTIVE\s+FOR\s+UPDATE")
 
+        # Canonical Executive Navy Slate Word (.docx) style invariant across ALL docs/word/*.docx files
+        style_spec_p = ROOT_DIR / "docs/word/canonical_executive_navy_style.json"
+        self.assertTrue(style_spec_p.is_file(), "[Gate U-14] Missing canonical_executive_navy_style.json")
+        import zipfile as _zf
+        import xml.etree.ElementTree as _ET
+        docx_files = sorted((ROOT_DIR / "docs/word").glob("*.docx"))
+        self.assertGreaterEqual(len(docx_files), 7)
+        for dxp in docx_files:
+            with _zf.ZipFile(dxp, "r") as zf:
+                sxml = zf.read("word/styles.xml").decode("utf-8", "replace")
+                dxml = zf.read("word/document.xml").decode("utf-8", "replace")
+                _ET.fromstring(dxml.encode("utf-8"))
+                self.assertIn("Montserrat", sxml, f"[Gate U-14] {dxp.name} missing Montserrat heading font")
+                self.assertIn("Roboto", sxml, f"[Gate U-14] {dxp.name} missing Roboto body font")
+                self.assertIn("1B365D", (sxml + dxml).upper(), f"[Gate U-14] {dxp.name} missing #1B365D Executive Navy accent")
+
 
 if __name__ == "__main__":
     unittest.main()
