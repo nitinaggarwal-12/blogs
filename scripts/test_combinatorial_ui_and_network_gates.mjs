@@ -273,6 +273,53 @@ async function main() {
       if (!directState.hasSaveBtn || directState.titleLen < 5 || directState.summaryLen < 20) {
         failures.push(`Direct Content Edit tab failed to pre-fill fields for ${firstSlug}: ${JSON.stringify(directState)}`);
       }
+      // No-op save guard: clicking Save without editing should show hint and NOT fire mutation POST
+      await page.click('#btn-save-direct-version');
+      await new Promise((r) => setTimeout(r, 100));
+      const noopMsg = await page.evaluate(() => document.getElementById('iterate-drawer')?.textContent || '');
+      if (!noopMsg.includes('No changes detected')) {
+        failures.push(`Direct Content Edit no-op guard missing for ${firstSlug}`);
+      }
+      // Closing Edit drawer must strip ?edit=1 from URL & flip header back to Architecture Blog
+      await page.click('#btn-toggle-iterate');
+      await new Promise((r) => setTimeout(r, 120));
+      const closedState = await page.evaluate(() => ({
+        url: window.location.href,
+        brandTitle: document.getElementById('studio-brand-title')?.textContent?.trim() || '',
+      }));
+      if (closedState.url.includes('edit=1') || closedState.brandTitle !== 'Architecture Blog') {
+        failures.push(`Closing Edit drawer failed URL/header sync: ${JSON.stringify(closedState)}`);
+      }
+      // SSR initial-paint header must match Read / Edit mode (zero Create Blog flash)
+      const ssrRead = await (await fetch(`${BASE_URL}/create-blog?slug=${encodeURIComponent(firstSlug)}`)).text();
+      const ssrEdit = await (await fetch(`${BASE_URL}/create-blog?slug=${encodeURIComponent(firstSlug)}&edit=1`)).text();
+      if (!ssrRead.includes('<span id="studio-brand-title">Architecture Blog</span>')) {
+        failures.push(`SSR ?slug= flashed static Create Blog header`);
+      }
+      if (!ssrEdit.includes('<span id="studio-brand-title">Edit Blog</span>')) {
+        failures.push(`SSR ?slug=&edit=1 did not pre-render Edit Blog header`);
+      }
+      // + New Blog pushes history and browser Back restores the blog via popstate
+      await page.click('#btn-new-blog-planner');
+      await new Promise((r) => setTimeout(r, 150));
+      await page.goBack();
+      await new Promise((r) => setTimeout(r, 400));
+      const backState = await page.evaluate(() => ({
+        url: window.location.href,
+        brandTitle: document.getElementById('studio-brand-title')?.textContent?.trim() || '',
+        activeVisible: Boolean(document.getElementById('active-blog-view') && !document.getElementById('active-blog-view').classList.contains('hidden')),
+      }));
+      if (!backState.url.includes('slug=') || !backState.activeVisible || backState.brandTitle !== 'Architecture Blog') {
+        failures.push(`Browser Back popstate failed on /create-blog: ${JSON.stringify(backState)}`);
+      }
+      // Missing/deleted ?slug= must show clear notice banner instead of silent drop
+      ctx = 'create-blog:missing-slug-notice';
+      await page.goto(`${BASE_URL}/create-blog?slug=missing-deleted-slug-999`, { waitUntil: 'networkidle2', timeout: 25000 });
+      await new Promise((r) => setTimeout(r, 250));
+      const missingBanner = await page.evaluate(() => document.getElementById('composer-msg')?.textContent?.trim() || '');
+      if (!missingBanner.includes('missing-deleted-slug-999') || !missingBanner.toLowerCase().includes('not found')) {
+        failures.push(`Missing ?slug= did not display not-found banner: ${JSON.stringify(missingBanner)}`);
+      }
     }
 
     // 4. Multi-Viewport Responsive Gate (Mobile 390x844 + Tablet 834x1194) across all 7 primary routes

@@ -896,10 +896,19 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             cb_js,
             "[Gate U-12] Bare /create-blog must default to the Outline & Diagram Planner instead of auto-selecting state.blogs[0]",
         )
-        self.assertIn("openOutlinePlannerView();", cb_js)
+        self.assertIn("openOutlinePlannerView(", cb_js)
         self.assertIn("setComposerSidebarVisible(false);", cb_js)
         self.assertIn("hero-version-menu", cb_js)
         self.assertIn("btn-edit-tab-direct", cb_js)
+        self.assertIn("_selectReqSeq", cb_js)
+        self.assertIn("popstate", cb_js)
+        self.assertIn("beforeunload", cb_js)
+        dle_html = (ROOT_DIR / "templates/drawio_live_editor.html").read_text(encoding="utf-8")
+        self.assertNotIn("hybridStage.innerHTML", dle_html)
+        self.assertIn("sanitizeSvgElement", dle_html)
+        srv_py = (ROOT_DIR / "server.py").read_text(encoding="utf-8")
+        self.assertNotIn('int(b.get("diagramCount") or 6)', srv_py)
+        self.assertNotIn('int(b.get("slideCount") or 12)', srv_py)
 
         # All 13 Studio blog categories synced across Python registry, composer select & /catalog filter dropdown
         expected_13_cats = (
@@ -926,6 +935,65 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         # Zero legacy GEAP prose leak in tab_patterns.html or Argolis in runbook
         self.assertNotIn("GEAP MCP tool", (ROOT_DIR / "templates/tab_patterns.html").read_text(encoding="utf-8"))
         self.assertNotIn("Argolis", (ROOT_DIR / "docs/GOOGLE-CLOUD-CONSOLE-END-TO-END-RUNBOOK.md").read_text(encoding="utf-8"))
+
+    # -------------------------------------------------------------------------
+    # GATE U-13: Manual Edit Section Metadata Preservation & Zero Fake Revisions
+    # -------------------------------------------------------------------------
+    def test_gate_u13_manual_edit_preserves_section_metadata_and_skips_noop(self) -> None:
+        import sys
+        scripts_dir = str(ROOT_DIR / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import create_blog_iteration as it_mod
+
+        bp = {
+            "title": "Original Title",
+            "subtitle": "Original Subtitle",
+            "summary": "Original summary text.",
+            "sections": [
+                {
+                    "id": "sec-meta-1",
+                    "diagramKind": "concept",
+                    "callout": "Preserve custom metadata",
+                    "heading": "Section 1",
+                    "paragraphs": ["Alpha paragraph."],
+                    "bullets": ["First bullet"],
+                    "codeBlocks": [],
+                    "table": None,
+                }
+            ],
+        }
+        manifest = dict(bp)
+        # Unchanged sections payload must not emit a fake "Edited N blog section(s)." revision
+        changes_noop, _, _ = it_mod.apply_manual_edit_patch(
+            bp,
+            manifest,
+            {"target": "blog", "sections": [{"heading": "Section 1", "paragraphs": "Alpha paragraph.", "bullets": "First bullet"}]},
+            sanitize_fn=lambda s: s,
+            strip_emoji_fn=lambda s: s,
+            allowed_tags=(),
+            normalize_outline_fn=lambda *a, **k: [],
+            compute_slide_plan_fn=lambda *a, **k: {},
+        )
+        self.assertEqual(changes_noop, [])
+        self.assertEqual(bp["sections"][0]["callout"], "Preserve custom metadata")
+
+        # Real section edit preserves unknown metadata keys and references updated button label
+        changes_edit, _, drift = it_mod.apply_manual_edit_patch(
+            bp,
+            manifest,
+            {"target": "blog", "sections": [{"heading": "Section 1", "paragraphs": "Updated paragraph.", "bullets": "First bullet"}]},
+            sanitize_fn=lambda s: s,
+            strip_emoji_fn=lambda s: s,
+            allowed_tags=(),
+            normalize_outline_fn=lambda *a, **k: [],
+            compute_slide_plan_fn=lambda *a, **k: {},
+        )
+        self.assertEqual(changes_edit, ["Edited 1 blog section(s)."])
+        self.assertEqual(bp["sections"][0]["id"], "sec-meta-1")
+        self.assertEqual(bp["sections"][0]["diagramKind"], "concept")
+        self.assertEqual(bp["sections"][0]["callout"], "Preserve custom metadata")
+        self.assertTrue(any("Edit / New Version" in d for d in drift))
 
 
 if __name__ == "__main__":

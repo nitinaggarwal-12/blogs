@@ -1525,8 +1525,8 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
         slides_url = ws_sync.get("slidesUrl") or ""
         doc_url = ws_sync.get("docUrl") or ""
         audio_tracks = int(b.get("audioTracks") or 0)
-        q_pass = int(b.get("qualityPassed") or 0)
-        q_tot = int(b.get("qualityTotal") or 13)
+        q_pass = int(b["qualityPassed"]) if b.get("qualityPassed") is not None else 0
+        q_tot = int(b["qualityTotal"]) if b.get("qualityTotal") is not None else 14
         judge_score = b.get("judgeScore")
         q_badge = f"Gate {q_pass}/{q_tot}" + (f" · Judge {judge_score}/100" if judge_score else "")
         items.append(
@@ -1542,8 +1542,8 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
                 "audience": str(b.get("audience") or "Solutions Architects & Engineers"),
                 "createdAt": str(b.get("createdAt") or ""),
                 "updatedAt": str(b.get("updatedAt") or b.get("createdAt") or ""),
-                "diagramCount": int(b.get("diagramCount") or 6),
-                "slideCount": int(b.get("slideCount") or 12),
+                "diagramCount": int(b["diagramCount"]) if b.get("diagramCount") is not None else 0,
+                "slideCount": int(b["slideCount"]) if b.get("slideCount") is not None else 0,
                 "hasVideo": audio_tracks > 0,
                 "videoLabel": f"{audio_tracks} Narrated Slides" if audio_tracks > 0 else "",
                 "hasStarterCode": bool(b.get("includeStarterCode", True)),
@@ -2004,6 +2004,25 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(404, {"ok": False, "error": "Template missing: create_blog1_page.html"})
                 return
             html_out = tpl_path.read_text(encoding="utf-8").replace("__CSRF_TOKEN__", _PORTAL_CSRF_TOKEN)
+            req_slug = (qs.get("slug") or [""])[0].strip()
+            req_edit = (qs.get("edit") or [""])[0].strip() == "1"
+            if req_slug:
+                if req_edit:
+                    html_out = (
+                        html_out
+                        .replace("<title>Create Blog — Live Architecture Center Blog &amp; Full Asset Studio</title>", "<title>Edit Blog · Google Cloud Architecture Guides</title>", 1)
+                        .replace('id="studio-brand-mark" aria-label="Back to Portal Home" style="text-decoration:none;">CB</a>', 'id="studio-brand-mark" aria-label="Back to Portal Home" style="text-decoration:none;">ED</a>', 1)
+                        .replace('<span id="studio-brand-title">Create Blog</span>', '<span id="studio-brand-title">Edit Blog</span>', 1)
+                        .replace('<span class="pill pill-blue" id="studio-brand-badge">Live Gemini Studio</span>', '<span class="pill pill-purple" id="studio-brand-badge">Loading editor…</span>', 1)
+                    )
+                else:
+                    html_out = (
+                        html_out
+                        .replace("<title>Create Blog — Live Architecture Center Blog &amp; Full Asset Studio</title>", "<title>Architecture Blog · Google Cloud Architecture Guides</title>", 1)
+                        .replace('id="studio-brand-mark" aria-label="Back to Portal Home" style="text-decoration:none;">CB</a>', 'id="studio-brand-mark" aria-label="Back to Portal Home" style="text-decoration:none;">GC</a>', 1)
+                        .replace('<span id="studio-brand-title">Create Blog</span>', '<span id="studio-brand-title">Architecture Blog</span>', 1)
+                        .replace('<span class="pill pill-blue" id="studio-brand-badge">Live Gemini Studio</span>', '<span class="pill pill-green" id="studio-brand-badge">Loading guide…</span>', 1)
+                    )
             self._send_html(200, html_out.encode("utf-8"))
             return
 
