@@ -2951,12 +2951,12 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
           if (typeof window.parent.setHubDiagramRenderMode === 'function') {{
             window.parent.setHubDiagramRenderMode('drawio');
           }}
-          window.parent.postMessage({{ type: 'EXIT_INLINE_DRAWIO', diagId: currentDiagramId }}, '*');
+          window.parent.postMessage({{ type: 'EXIT_INLINE_DRAWIO', diagId: currentDiagramId }}, window.location.origin);
           return;
         }}
       }} catch (err) {{
         try {{
-          window.parent.postMessage({{ type: 'EXIT_INLINE_DRAWIO', diagId: currentDiagramId }}, '*');
+          window.parent.postMessage({{ type: 'EXIT_INLINE_DRAWIO', diagId: currentDiagramId }}, window.location.origin);
           return;
         }} catch (_) {{}}
       }}
@@ -3084,7 +3084,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if (!frame.src || frame.src === 'about:blank') {{
           frame.src = 'https://embed.diagrams.net/?embed=1&ui=kennedy&spin=1&proto=json&configure=1&saveAndExit=0&noSaveBtn=0';
         }} else if (iframeReady && latestXml) {{
-          frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), '*');
+          frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), 'https://embed.diagrams.net');
         }}
       }} else {{
         if (cloudWatchdogTimer) clearTimeout(cloudWatchdogTimer);
@@ -3139,7 +3139,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 grp.label = 'Active Create Blog Diagram';
                 selEl.insertBefore(grp, selEl.firstChild);
               }}
-              grp.innerHTML = '';
+              grp.replaceChildren();
               const opt = document.createElement('option');
               opt.value = diagId;
               opt.textContent = displayLabel + ' (' + diagId + ')';
@@ -3155,15 +3155,16 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
               dnEl.style.display = 'inline-flex';
             }}
             if (backEl && (itemMeta.origin === 'create-blog' || itemMeta.origin === 'create-blog1')) {{
-              backEl.href = '/create-blog';
-              backEl.textContent = '← Back to Create Blog';
+              const backSlug = String(itemMeta.slug || '').trim();
+              backEl.href = backSlug ? ('/create-blog?slug=' + encodeURIComponent(backSlug)) : '/create-blog';
+              backEl.textContent = backSlug ? '← Back to Blog' : '← Back to Create Blog';
             }}
           }}
           renderInteractiveMxGraph(latestXml);
           if (statusEl) statusEl.textContent = '🟢 Ready — ' + verticesMap.size + ' Shapes & ' + edgesList.length + ' Connectors (' + diagId + ')';
           const frame = document.getElementById('drawio-studio-iframe');
           if (frame && frame.contentWindow && iframeReady) {{
-            frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), '*');
+            frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), 'https://embed.diagrams.net');
           }}
         }} else {{
           if (statusEl) statusEl.textContent = '⚠️ Diagram not found: ' + diagId;
@@ -3200,8 +3201,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
       const tbBadgeEl = document.getElementById('tb-topology-badge');
       const bgLayer = document.getElementById('drawio-bg-layer');
       const fgLayer = document.getElementById('drawio-fg-layer');
-      bgLayer.innerHTML = '';
-      fgLayer.innerHTML = '';
+      bgLayer.replaceChildren();
+      fgLayer.replaceChildren();
 
       const cells = Array.from(xmlDoc.querySelectorAll('mxCell'));
       const rawCellById = new Map();
@@ -3423,7 +3424,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
     function redrawEdgesAndInspector() {{
       const g = document.getElementById('drawio-edges-group');
-      g.innerHTML = '';
+      g.replaceChildren();
       const boundEdges = [];
 
       edgesList.forEach(eObj => {{
@@ -3507,13 +3508,36 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
       }}
       document.getElementById('insp-edge-count').textContent = String(boundEdges.length);
       const listEl = document.getElementById('insp-edges-list');
-      listEl.innerHTML = boundEdges.map(e => {{
-        const ex = escHtml(e.styleMap.exitX ?? '0.5');
-        const ey = escHtml(e.styleMap.exitY ?? '0.5');
-        const nx = escHtml(e.styleMap.entryX ?? '0.5');
-        const ny = escHtml(e.styleMap.entryY ?? '0.5');
-        return '<div class="edge-pill"><div><code>' + escHtml(e.id) + '</code></div><div><code>' + escHtml(e.source) + '</code> (' + ex + ',' + ey + ') &#8594; <code>' + escHtml(e.target) + '</code> (' + nx + ',' + ny + ')</div></div>';
-      }}).join('') || '<div style="font-size:11px;color:#64748b;">Select a component card to inspect its vertex-bound connectors.</div>';
+      if (boundEdges.length === 0) {{
+        const hint = document.createElement('div');
+        hint.style.cssText = 'font-size:11px;color:#64748b;';
+        hint.textContent = 'Select a component card to inspect its vertex-bound connectors.';
+        listEl.replaceChildren(hint);
+      }} else {{
+        const frag = document.createDocumentFragment();
+        boundEdges.forEach(e => {{
+          const pill = document.createElement('div');
+          pill.className = 'edge-pill';
+          const row1 = document.createElement('div');
+          const cId = document.createElement('code');
+          cId.textContent = String(e.id || '');
+          row1.appendChild(cId);
+          const row2 = document.createElement('div');
+          const cSrc = document.createElement('code');
+          cSrc.textContent = String(e.source || '');
+          const cTgt = document.createElement('code');
+          cTgt.textContent = String(e.target || '');
+          row2.append(
+            cSrc,
+            document.createTextNode(' (' + String(e.styleMap.exitX ?? '0.5') + ',' + String(e.styleMap.exitY ?? '0.5') + ') → '),
+            cTgt,
+            document.createTextNode(' (' + String(e.styleMap.entryX ?? '0.5') + ',' + String(e.styleMap.entryY ?? '0.5') + ')')
+          );
+          pill.append(row1, row2);
+          frag.appendChild(pill);
+        }});
+        listEl.replaceChildren(frag);
+      }}
     }}
 
     function onVertexMouseDown(e, id) {{
@@ -3664,7 +3688,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
     }}
 
     window.addEventListener('message', (evt) => {{
-      if (evt.origin && evt.origin !== window.location.origin && evt.origin !== 'https://embed.diagrams.net') return;
+      if (evt.origin !== window.location.origin && evt.origin !== 'https://embed.diagrams.net') return;
       if (!evt.data || typeof evt.data !== 'string') return;
       const frame = document.getElementById('drawio-studio-iframe');
       if (frame && frame.contentWindow && evt.source !== frame.contentWindow) return;
@@ -3675,12 +3699,12 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         frame.contentWindow.postMessage(JSON.stringify({{
           action: 'configure',
           config: {{ defaultFonts: ['Google Sans', 'Roboto', 'Inter', 'Arial'] }}
-        }}), '*');
+        }}), 'https://embed.diagrams.net');
       }} else if (msg.event === 'init') {{
         if (cloudWatchdogTimer) clearTimeout(cloudWatchdogTimer);
         iframeReady = true;
         if (latestXml && frame && frame.contentWindow) {{
-          frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), '*');
+          frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), 'https://embed.diagrams.net');
         }}
       }} else if (msg.event === 'autosave' && msg.xml) {{
         latestXml = msg.xml;

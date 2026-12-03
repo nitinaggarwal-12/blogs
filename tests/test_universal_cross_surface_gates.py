@@ -1017,13 +1017,21 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         da_js = (ROOT_DIR / "js/diagrams_atlas.js").read_text(encoding="utf-8")
         dle_html = (ROOT_DIR / "templates/drawio_live_editor.html").read_text(encoding="utf-8")
         self.assertNotIn("}/28", da_js, "[Gate U-14] Stale /28 extended diagram denominator in js/diagrams_atlas.js")
+        self.assertNotIn("28 Extended Blueprints", da_js, "[Gate U-14] Stale '28 Extended Blueprints' label in js/diagrams_atlas.js")
         self.assertNotIn("sNum - 54", da_js, "[Gate U-14] Negative extended badge math in js/diagrams_atlas.js")
         self.assertNotIn("it.slideNumber - 54", da_js, "[Gate U-14] Negative extended badge math in js/diagrams_atlas.js")
         self.assertIn("extOrdinalById", dle_html, "[Gate U-14] drawio_live_editor.html must compute dynamic ordinal extended badges")
 
-        # HEAD framing partitions on CRLFCRLF so combined writes cannot leak bodies
+        # HEAD framing partitions on CRLFCRLF so combined writes cannot leak bodies; strict postMessage origin pinning & slug back-link
         srv_py = (ROOT_DIR / "server.py").read_text(encoding="utf-8")
         self.assertIn('data.partition(b"\\r\\n\\r\\n")', srv_py, "[Gate U-14] _HeadWriter must partition on CRLFCRLF")
+        self.assertNotRegex(
+            srv_py,
+            r"postMessage\([^;]*,\s*['\"]\*['\"]\s*\)",
+            "[Gate U-14] Wildcard postMessage(..., '*') forbidden in server.py",
+        )
+        self.assertIn("if (evt.origin !== window.location.origin && evt.origin !== 'https://embed.diagrams.net') return;", srv_py)
+        self.assertIn("'/create-blog?slug=' + encodeURIComponent(backSlug)", srv_py)
 
         # Catalog popstate support
         cat_html = (ROOT_DIR / "templates/blogs_catalog_page.html").read_text(encoding="utf-8")
