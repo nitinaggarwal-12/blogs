@@ -1070,12 +1070,30 @@
       const bottomBar = document.createElement('div');
       bottomBar.id = 'blog-bottom-insert-canvas-bar';
       bottomBar.style.cssText = 'margin:16px 0; padding:10px 14px; background:#f8fafc; border:1px dashed #93c5fd; border-radius:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;';
-      bottomBar.innerHTML = `
-        <span style="font-size:12px; color:#334155; font-weight:600;">📐 Insert a Blank Diagram Placeholder Canvas and select from 38 Architecture Slides or 28 Extended Blueprints:</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="sim-btn primary" onclick="insertBlankDiagramCanvasInBlog()" style="font-size:11.5px; font-weight:700; padding:5px 11px;">➕ Insert Blank Diagram Canvas</button>
-          <button type="button" class="sim-btn" onclick="switchTab('diagrams', document.getElementById('tab-btn-diagrams'))" style="font-size:11.5px; font-weight:600; padding:5px 11px;">📐 Open Slide Diagrams Atlas &rarr;</button>
-        </div>`;
+      const counts = getAtlasScopeCounts();
+      const labelSpan = document.createElement('span');
+      labelSpan.style.cssText = 'font-size:12px; color:#334155; font-weight:600;';
+      labelSpan.textContent = `📐 Insert a Blank Diagram Placeholder Canvas and select from ${counts.coreTotal} Architecture Slides or ${counts.extTotal} Extended Blueprints:`;
+      const btnWrap = document.createElement('div');
+      btnWrap.style.cssText = 'display:flex; gap:8px; flex-wrap:wrap;';
+      const insertBtn = document.createElement('button');
+      insertBtn.type = 'button';
+      insertBtn.className = 'sim-btn primary';
+      insertBtn.style.cssText = 'font-size:11.5px; font-weight:700; padding:5px 11px;';
+      insertBtn.textContent = '➕ Insert Blank Diagram Canvas';
+      insertBtn.addEventListener('click', () => {
+        if (typeof insertBlankDiagramCanvasInBlog === 'function') insertBlankDiagramCanvasInBlog();
+      });
+      const openAtlasBtn = document.createElement('button');
+      openAtlasBtn.type = 'button';
+      openAtlasBtn.className = 'sim-btn';
+      openAtlasBtn.style.cssText = 'font-size:11.5px; font-weight:600; padding:5px 11px;';
+      openAtlasBtn.textContent = '📐 Open Slide Diagrams Atlas →';
+      openAtlasBtn.addEventListener('click', () => {
+        if (typeof switchTab === 'function') switchTab('diagrams', document.getElementById('tab-btn-diagrams'));
+      });
+      btnWrap.append(insertBtn, openAtlasBtn);
+      bottomBar.replaceChildren(labelSpan, btnWrap);
       reader.appendChild(bottomBar);
     }
 
