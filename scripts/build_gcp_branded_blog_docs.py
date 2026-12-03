@@ -1206,6 +1206,12 @@ def sync_single_doc(spec: Dict[str, Any], export_pdf_dir: Optional[Path] = None)
     restored_n = restore_lossless_verified_proof_pngs_in_docx(docx_out)
     if restored_n:
         print(f"   🔐 [{key}] Restored {restored_n} lossless 2880x1620 verified Retina PNG(s) in {docx_out.name}")
+    try:
+        from apply_executive_navy_docx_style import apply_executive_navy_style as _apply_exec_navy
+    except ImportError:
+        from scripts.apply_executive_navy_docx_style import apply_executive_navy_style as _apply_exec_navy
+    _navy_stats = _apply_exec_navy(docx_out)
+    print(f"   🎨 [{key}] Applied canonical Executive Navy Slate style to {docx_out.name} (tbls={_navy_stats['tables']}, media={_navy_stats['media']})")
 
     # Optional Tab-1 PDF export to scratch for visual inspection
     if export_pdf_dir is not None:
