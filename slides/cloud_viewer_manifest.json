@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T21:32:00Z",
+  "updatedAt": "2026-12-03T23:52:56Z",
   "accountEmail": "248990048888-compute@developer.gserviceaccount.com",
   "oauthClientId": "",
   "slides": {
@@ -61,14 +61,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/embed?start=false&loop=false&delayms=5000&resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/export/pdf?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
       "webViewLink": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?usp=drivesdk&resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
-      "syncedAt": "2026-12-02T21:13:25.615Z"
+      "syncedAt": "2026-12-03T23:50:07.876Z"
     },
     "WS5": {
       "key": "WS5",
       "title": "WS5 — Executive Decision Guide & Multi-Tenant Agentic Triad",
       "pptxPath": "slides/ws5-12slide-visual-deck.pptx",
-      "sha256": "bdd397248460d49b4cb86f4e62947a7b23bdb85bcc458b18e11eee48b59667b5",
-      "sizeBytes": 1279239,
+      "sha256": "7023cde10225d48e71554b1ace0c4388f82b434be50de7c9c6ca2f721990b31f",
+      "sizeBytes": 1279238,
       "slideCount": 11,
       "googleSlidesId": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit",
@@ -76,7 +76,7 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T15:07:33Z"
+      "syncedAt": "2026-12-03T23:50:22.082Z"
     },
     "ALL": {
       "key": "ALL",
@@ -337,8 +337,8 @@
       "key": "BARE_MIN_12",
       "title": "[12-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1–5)",
       "pptxPath": "slides/geap-bare-minimum-12slide-architecture-deck.pptx",
-      "sha256": "e21ab994938222212b410ff8da0963f76dee8550cb2384cb5311b704e9919929",
-      "sizeBytes": 3220261,
+      "sha256": "029c95665df6e6304c28dd2830c8b479f91e9fb752b2c0d49013258a49f3d30b",
+      "sizeBytes": 3220253,
       "slideCount": 12,
       "googleSlidesId": "1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit",
@@ -346,12 +346,12 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T07:49:07Z",
+      "syncedAt": "2026-12-03T23:50:35.672Z",
       "mirrorGoogleSlidesIds": [
         "1K7XrzuhVxGDuuj33a3qK4onYXnSHr3Povzuj5LnEEnc"
       ],
-      "mirrorSyncedSha256": "e21ab994938222212b410ff8da0963f76dee8550cb2384cb5311b704e9919929",
-      "mirrorSyncedAt": "2026-12-02T20:37:16Z"
+      "mirrorSyncedSha256": "029c95665df6e6304c28dd2830c8b479f91e9fb752b2c0d49013258a49f3d30b",
+      "mirrorSyncedAt": "2026-12-03T23:50:42.562Z"
     },
     "WS2_EXEC": {
       "key": "WS2_EXEC",
@@ -396,14 +396,14 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T21:13:31.575Z"
+      "syncedAt": "2026-12-03T23:50:15.083Z"
     },
     "WS5_EXEC": {
       "key": "WS5_EXEC",
       "title": "Part 5 Executive Architecture (12-Slide Executive Deck)",
       "pptxPath": "slides/ws5-executive-architecture-10slide-deck.pptx",
-      "sha256": "df7d228c1b46131104856a8226dde2d6ff3c461f1f837e99043d55bfbe47c707",
-      "sizeBytes": 750141,
+      "sha256": "cd9535c45a02e83c4a82a16782c10ae28e794b6fd29f3a78e89a22b03c1af81a",
+      "sizeBytes": 750140,
       "slideCount": 12,
       "googleSlidesId": "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit",
@@ -411,7 +411,7 @@
       "googleSlidesEmbedUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/embed?start=false&loop=false&delayms=5000",
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit?usp=drivesdk",
-      "syncedAt": "2026-12-02T15:07:52Z"
+      "syncedAt": "2026-12-03T23:50:28.481Z"
     },
     "WS1_SOLUTION": {
       "key": "WS1_SOLUTION",
@@ -509,10 +509,10 @@
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/preview?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/export?format=pdf&tab=t.0&resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
       "webViewLink": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
-      "syncedAt": "2026-12-03T22:17:59Z",
+      "syncedAt": "2026-12-03T23:46:09Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/export?format=docx&tab=t.0&resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
       "wordDocxPath": "docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx",
-      "wordDocxSizeBytes": 2708447,
+      "wordDocxSizeBytes": 2708795,
       "resourceKey": "0-I2qSR0LlhnB9ul1V-gZwPw",
       "bytes": 40565,
       "mdSha256": "686e6a697f4fa50db5fa6b26d6c312054fb7df56aa0ba60dd78be4b2562b12cd",
@@ -525,8 +525,8 @@
       "key": "WS5",
       "title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog (v0.2.0)",
       "mdPath": "blogs/ws5-decision-guide-and-agentic-triad.md",
-      "sha256": "953d6d61c19b6debac2ae456f247ed81a1208aa500830cb6c13bf0473ce230af",
-      "sizeBytes": 27933,
+      "sha256": "ed8c33083159e1ec778a6b42c403e22d572ef763794b0b2a1fd3bc44e34b6271",
+      "sizeBytes": 30334,
       "googleDocsId": "1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU",
       "googleDocsEditUrl": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/preview?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
@@ -535,10 +535,10 @@
       "syncedAt": "2026-12-02T04:45:59.547Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/export?format=docx&tab=t.0&resourcekey=0-XWkODR5elYC9-fuGO6aBaQ",
       "wordDocxPath": "docs/word/ws5-decision-guide-and-agentic-triad.docx",
-      "wordDocxSizeBytes": 6362919,
+      "wordDocxSizeBytes": 5869018,
       "resourceKey": "0-XWkODR5elYC9-fuGO6aBaQ",
-      "bytes": 27933,
-      "mdSha256": "953d6d61c19b6debac2ae456f247ed81a1208aa500830cb6c13bf0473ce230af",
+      "bytes": 30334,
+      "mdSha256": "ed8c33083159e1ec778a6b42c403e22d572ef763794b0b2a1fd3bc44e34b6271",
       "tab2Path": "docs/internal-guides/part5-triad-internal-guide.md",
       "tab2Sha256": "b1a20c7a7185cd9110788b95f0b189905d767725db6db76d6dae30f9bb061852",
       "tab3Path": "docs/internal-guides/terminology-bible.md",

@@ -1396,7 +1396,7 @@ export function buildWs5Spec() {
         lines: [
           { text: 'Gate 1 · Shared Pool Baseline', bold: true, size: 12.5, color: '#202124' },
           { text: '• q_spoke = 0, q_silo = 0 (no silo mandate)', size: 10.5, color: '#5F6368', gapTop: 6 },
-          { text: '• AlloyDB FORCE RLS + Valkey 120 RPM', size: 10.5, color: '#5F6368', gapTop: 3 },
+          { text: '• AlloyDB FORCE RLS + Memorystore 120 RPM', size: 10.5, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
@@ -1429,7 +1429,7 @@ export function buildWs5Spec() {
         lines: [
           { text: 'Gate 2 · Shared Hub + Private Spoke?', bold: true, size: 12.5, color: '#202124' },
           { text: '• q_spoke = 1, q_silo = 0 (CMEK spoke VPC)', size: 10.5, color: '#5F6368', gapTop: 6 },
-          { text: '• 0ms atomic CAS promotion from Pattern A', size: 10.5, color: '#5F6368', gapTop: 3 },
+          { text: '• Atomic CAS live promotion from Pattern A', size: 10.5, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
@@ -1444,7 +1444,7 @@ export function buildWs5Spec() {
         id: 'out_c', x: 1280, y: 270, w: 268, h: 100, fill: '#FFFFFF', stroke: '#60A5FA', strokeWidth: 1.5, shadow: true, align: 'center',
         lines: [
           { text: '1.8x–2.8x COGS', bold: true, size: 13.5, color: '#1E3A8A' },
-          { text: '0ms Live Cutover', bold: true, size: 12, color: '#1D4ED8', gapTop: 4 },
+          { text: 'Zero-Downtime Cutover', bold: true, size: 12, color: '#1D4ED8', gapTop: 4 },
           { text: 'Unidirectional /28 PSC Spokes', size: 10.8, color: '#334155', gapTop: 4 },
         ],
       },
@@ -1489,7 +1489,7 @@ export function buildWs5Spec() {
           { text: 'Invariant 1 · Dual Agent Gateways & Identity', bold: true, size: 12.2, color: '#174EA6' },
           { text: '• Inbound Client-to-Agent Gateway (OIDC/DPoP + Model Armor)', size: 10.2, color: '#3C4043', gapTop: 8 },
           { text: '• Outbound Agent-to-Target Gateway (2LO/3LO OBO + Output DLP)', size: 10.2, color: '#3C4043', gapTop: 5 },
-          { text: '• Non-spoofable KMS P-256 STS JWT (<0.15ms JWKS verify)', size: 10.2, color: '#3C4043', gapTop: 5 },
+          { text: '• Non-spoofable KMS P-256 STS JWT (cached JWKS verify)', size: 10.2, color: '#3C4043', gapTop: 5 },
         ],
       },
       {
@@ -1509,7 +1509,7 @@ export function buildWs5Spec() {
           { text: 'Invariant 3 · Deterministic Security & FinOps', bold: true, size: 12.2, color: '#174EA6' },
           { text: '• Zero-PII SHA-256 OpenTelemetry spans to BigQuery FinOps ledger', size: 10.2, color: '#3C4043', gapTop: 8 },
           { text: '• Fail-closed HTTP 401 / 403 / 429 / 422 circuit breakers', size: 10.2, color: '#3C4043', gapTop: 5 },
-          { text: '• ARD -94% schema pruning & Valkey 120/600 RPM fairness', size: 10.2, color: '#3C4043', gapTop: 5 },
+          { text: '• ARD -94% schema pruning & Memorystore 120/600 RPM', size: 10.2, color: '#3C4043', gapTop: 5 },
         ],
       },
     ],
@@ -1534,7 +1534,7 @@ export function buildWs5Spec() {
       { id: 'e8', source: 'pat_c', target: 'out_c', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
       { id: 'e9', source: 'pat_b', target: 'out_b', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
       // Tier graduation vertical links
-      { id: 'e10', source: 'pat_a', target: 'pat_c', dashed: true, stroke: '#1A73E8', label: '0ms CAS', exitX: 0.5, exitY: 1, entryX: 0.5, entryY: 0 },
+      { id: 'e10', source: 'pat_a', target: 'pat_c', dashed: true, stroke: '#1A73E8', label: 'Atomic CAS', exitX: 0.5, exitY: 1, entryX: 0.5, entryY: 0 },
       { id: 'e11', source: 'pat_c', target: 'pat_b', dashed: true, stroke: '#7C3AED', label: 'Terraform', exitX: 0.5, exitY: 1, entryX: 0.5, entryY: 0 },
       // Razor-straight vertical downward links from selector tiers into the 3 invariant pillars
       { id: 'e12', source: 'tier_b', target: 'triad_1', dashed: true, stroke: '#94A3B8', exitX: 0.50, exitY: 1, entryX: 0.2845, entryY: 0 },
