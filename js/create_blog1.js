@@ -1366,8 +1366,11 @@
       renderLibrary();
       if (selectFirst && !state.activeSlug && state.blogs.length) {
         const urlSlug = new URLSearchParams(window.location.search).get('slug');
-        const target = urlSlug && state.blogs.some((x) => x.slug === urlSlug) ? urlSlug : state.blogs[0].slug;
-        await selectBlog(target);
+        if (urlSlug && state.blogs.some((x) => x.slug === urlSlug)) {
+          await selectBlog(urlSlug);
+        } else {
+          openOutlinePlannerView();
+        }
       }
     } catch (err) {
       const msg = String(err && err.message ? err.message : err || '');
