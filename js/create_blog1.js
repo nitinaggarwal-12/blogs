@@ -1417,6 +1417,7 @@
 
   async function selectBlog(slug, opts) {
     const openEdit = Boolean(opts && opts.openEdit);
+    const switchingBlog = Boolean(state.activeSlug && state.activeSlug !== slug);
     stopAudioPlayer();
     try {
       const data = await apiGet('/api/create-blog/blogs/' + encodeURIComponent(slug));
@@ -1451,7 +1452,11 @@
         else u.searchParams.delete('edit');
         window.history.replaceState(null, '', u.pathname + u.search);
       } catch (_) {}
-      if (openEdit) {
+      if (switchingBlog) {
+        state.iterateDrawerOpen = openEdit;
+        state.iterateDiffSummary = [];
+        state.editPanelMode = 'ai';
+      } else if (openEdit) {
         state.iterateDrawerOpen = true;
       }
       // Read Mode: hide the left Generate Blog composer by default so existing blogs open distraction-free full-width
@@ -3552,6 +3557,8 @@
         if (pop) pop.removeAttribute('open');
         const menu = document.getElementById('hero-export-menu');
         if (menu) menu.removeAttribute('open');
+        const vMenu = document.getElementById('hero-version-menu');
+        if (vMenu) vMenu.removeAttribute('open');
       }
     });
 
