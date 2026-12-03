@@ -62,7 +62,7 @@ resource "google_compute_service_attachment" "enterprise_spoke_psc_attachment" {
   provider              = google.spoke
   name                  = "${var.enterprise_tenant_id}-agent-spoke-psc"
   region                = var.region
-  description           = "PSC Producer Attachment exposing ${var.enterprise_tenant_id} GEAP Spoke to Cymbal Hub"
+  description           = "PSC Producer Attachment exposing ${var.enterprise_tenant_id} Hybrid Spoke to Cymbal Hub"
   enable_proxy_protocol = false
   connection_preference = "ACCEPT_MANUAL"
   nat_subnets           = [google_compute_subnetwork.enterprise_spoke_psc_nat.id]
@@ -75,6 +75,7 @@ resource "google_compute_service_attachment" "enterprise_spoke_psc_attachment" {
 }
 
 # 3. Consumer PSC Endpoint in Central Ingress Hub VPC
+# Note: Production multi-spoke fleets allocate consumer IPs via `for_each` over a tenant map.
 resource "google_compute_address" "hub_psc_consumer_ip" {
   provider     = google.hub
   name         = "psc-endpoint-${var.enterprise_tenant_id}-ip"

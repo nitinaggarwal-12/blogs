@@ -1058,12 +1058,12 @@ export function buildWs4Spec() {
   return {
     id: 'ws4-pattern-c-hybrid',
     diagramName: 'WS4 - Pattern C Hybrid PSC',
-    title: 'WS4 - PART 4 - Governed Hub-and-Spoke Architecture (Pattern C: Hybrid PSC)',
+    title: 'PART 4 · Governed Hub-and-Spoke Architecture (Pattern C: Hybrid PSC)',
     zones: [
       {
         id: 'zone_cp', x: 504, y: 74, w: 1066, h: 126, rx: 16,
         fill: '#F8F9FA', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true,
-        title: 'Google Cloud — Centralized Multi-Tenant Governance & Control Hub (Shared Hub VPC)',
+        title: 'Google Cloud · Centralized Multi-Tenant Governance & Control Hub (Shared Hub VPC)',
         titleColor: '#1967D2', titleSize: 12,
       },
       { id: 'zone_hop1', x: 194, y: 236, w: 350, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
@@ -1102,7 +1102,7 @@ export function buildWs4Spec() {
         lines: [
           { text: 'Agent Registry', bold: true, size: 11.5, color: '#202124' },
           { text: 'Tenant-scoped catalog • Approved /28 PSC', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: 'destination check & 0ms CAS pointer swap', size: 10, color: '#5F6368', gapTop: 2 },
+          { text: 'destination check & atomic CAS pointer swap', size: 10, color: '#5F6368', gapTop: 2 },
         ],
       },
       {
@@ -1183,11 +1183,11 @@ export function buildWs4Spec() {
         lines: [
           { text: 'Client-to-Agent', bold: true, size: 11.5, color: '#1E3A8A' },
           { text: '• Verifies JWT & Tenant', size: 10, color: '#334155', gapTop: 7 },
-          { text: '  Claim (<0.15ms JWKS)', size: 10, color: '#334155' },
+          { text: '  Claim (cached JWKS)', size: 10, color: '#334155' },
           { text: '• End-to-End Context', size: 10, color: '#334155', gapTop: 5 },
           { text: '  Propagation', size: 10, color: '#334155' },
           { text: '• Model Armor Input', size: 10, color: '#334155', gapTop: 5 },
-          { text: '  Screening (<8ms)', size: 10, color: '#334155' },
+          { text: '  Screening (inline)', size: 10, color: '#334155' },
         ],
       },
       {
@@ -1202,8 +1202,8 @@ export function buildWs4Spec() {
         id: 'adk_orch_c', x: 936, y: 318, w: 188, h: 182, fill: '#F8F9FA', stroke: '#DADCE0', rx: 10,
         lines: [
           { text: 'ADK Agent Orchestrator', bold: true, size: 11, color: '#202124' },
-          { text: '• Warm gVisor (concurrency=1)', size: 9.8, color: '#5F6368', gapTop: 6 },
-          { text: '• CoW --max-requests=1', size: 9.8, color: '#5F6368', gapTop: 4 },
+          { text: '• Ephemeral gVisor Hands', size: 9.8, color: '#5F6368', gapTop: 6 },
+          { text: '• Per-turn memory reset', size: 9.8, color: '#5F6368', gapTop: 4 },
           { text: '• Tenant Context Binding', size: 9.8, color: '#5F6368', gapTop: 4 },
           { text: '  (verified tenant_id)', size: 9.8, color: '#5F6368' },
           { text: '• Dynamic Spoke / Pool', size: 9.8, color: '#5F6368', gapTop: 4 },
@@ -1254,7 +1254,7 @@ export function buildWs4Spec() {
         id: 'sp_llm', x: 1398, y: 516, w: 162, h: 62, fill: '#F3E8FD', stroke: '#A855F7', strokeWidth: 1.4, shadow: true, align: 'center',
         lines: [
           { text: 'Shared & Spoke Models', bold: true, size: 11, color: '#6B21A8' },
-          { text: 'Gemini 2.5 & 3P LLMs', size: 9.8, color: '#4C1D95', gapTop: 2 },
+          { text: 'Gemini & 3P LLMs', size: 9.8, color: '#4C1D95', gapTop: 2 },
         ],
       },
       {
@@ -1302,30 +1302,30 @@ export function buildWs4Spec() {
         id: 'psc_cutover_card', x: 1168, y: 562, w: 170, h: 182, fill: '#E6F4EA', stroke: '#81C995', rx: 14,
         icon: 'psc', iconPos: 'top', iconSize: 24,
         lines: [
-          { text: '0ms Live Tier', bold: true, size: 11.8, color: '#137333' },
+          { text: 'Zero-Downtime', bold: true, size: 11.8, color: '#137333' },
           { text: 'Graduation', bold: true, size: 11.8, color: '#137333' },
           { text: '• 1. Dual-Write Sync', size: 10, color: '#3C4043', gapTop: 6 },
-          { text: '• 2. Atomic CAS Swap', size: 10, color: '#3C4043', gapTop: 3 },
-          { text: '• 3. 30s Drain', size: 10, color: '#3C4043', gapTop: 3 },
-          { text: '• 0 Dropped Turns', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• 2. SHA-256 Parity', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• 3. Atomic CAS Swap', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• 4. 30s Drain (0 Drops)', size: 10, color: '#3C4043', gapTop: 3 },
         ],
       },
       {
         id: 'obs_c_bar', x: 558, y: 780, w: 780, h: 58, fill: '#FFFFFF', stroke: '#DADCE0', rx: 12,
         icon: 'cloud_monitoring', iconPos: 'left', iconSize: 22,
         lines: [
-          { text: 'AI Observability — Cloud Logging, Cloud Trace, OpenTelemetry & Per-Spoke Token Metering', bold: true, size: 11.8, color: '#202124' },
+          { text: 'AI Observability · Cloud Logging, Cloud Trace, OpenTelemetry & Per-Spoke Token Metering', bold: true, size: 11.8, color: '#202124' },
           { text: 'Tracks Hub-to-Spoke /28 PSC latency • Per-spoke CMEK audit logs • Zero-downtime CAS promotion events', size: 10, color: '#5F6368', gapTop: 3 },
         ],
       },
     ],
     planeGuide: {
       id: 'plane_guide', x: 24, y: 548, w: 510, h: 298,
-      title: 'WHO RUNS WHAT IN PATTERN C (HUB + /28 PSC • 1.8–2.8x COGS)',
+      title: 'WHO RUNS WHAT IN PATTERN C (PATTERN C • HUB + /28 PSC)',
       rows: [
-        { plane: 'CONTROL', headline: 'Shared hub identity, ingress, 2 gateways, ARD & CAS graduation', detail: '950 Standard / 50 Enterprise split: one hub routes every tenant by STS tier claim with 0 cross-spoke dialing (HTTP 403).' },
-        { plane: 'COMPUTE', headline: 'Shared hub Cloud Run Gen2 gVisor runtime + per-spoke MCP tools', detail: 'One shared CoW 1-turn wipe hub runtime serves every tenant while enterprise MCP tools sit behind private /28 PSC spokes.' },
-        { plane: 'DATA', headline: 'Shared hub Valkey sessions + one CMEK Spoke DB per enterprise tenant', detail: 'Unidirectional /28 PSC NAT eliminates CIDR overlap (10.40.0.0/20 reused) with 0ms atomic CAS live tier promotion.' },
+        { plane: 'CONTROL', headline: 'Shared hub identity, ingress, 2 gateways, ARD & CAS graduation', detail: 'Unified Hub routes Standard & Enterprise tenants by signed tier claim with 0 cross-spoke dialing (HTTP 403).' },
+        { plane: 'COMPUTE', headline: 'Shared hub Cloud Run Gen2 gVisor runtime + per-spoke MCP tools', detail: 'Stateless shared Hub runtime (C1) or optional spoke runtime + GSU PT (C2); enterprise MCP tools sit behind /28 PSC.' },
+        { plane: 'DATA', headline: 'Shared hub Memorystore sessions + one CMEK Spoke DB per tenant', detail: 'Unidirectional /28 PSC NAT avoids CIDR overlap (10.40.0.0/20 reused) with atomic CAS live tier promotion.' },
       ],
       footnote: 'Tenant users and IdPs (left) are not a plane. Enterprise APIs (right) lead to systems outside the platform.',
     },

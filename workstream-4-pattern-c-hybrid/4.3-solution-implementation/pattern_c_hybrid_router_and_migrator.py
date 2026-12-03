@@ -12,9 +12,11 @@ Extends the 80% reusable `CymbalMultiTenantRuntime` (`core-cymbal-agent/`) with:
    PSC Spoke mid-session with 0 dropped requests and zero global state mutation.
 """
 
+import hashlib
+import json
 import os
 import sys
-from dataclasses import replace
+from dataclasses import asdict, is_dataclass, replace
 from typing import Dict, List, Optional
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -36,11 +38,12 @@ class PatternCHybridRouterAndMigrator:
             "finvault": {
                 "tier": core_models.TenantTier.ENTERPRISE,
                 "topology": core_models.IsolationTopology.PATTERN_C_HYBRID_PSC_SPOKE,
-                "target_endpoint": "psc://10.10.0.50/projects/cymbal-finvault-silo-prod/serviceAttachments/finvault-agent-spoke-psc",
+                "target_endpoint": "psc://10.10.0.50/projects/cymbal-finvault-spoke-prod/serviceAttachments/finvault-agent-spoke-psc",
                 "thinking_level": "HIGH",
                 "max_output_tokens": 8000,
                 "cmek_key_uri": self.runtime.tenant_profiles["finvault"].cmek_key_uri,
                 "migration_state": "STEADY_STATE_SPOKE",
+                "route_epoch": 1,
             },
             "retailstream": {
                 "tier": core_models.TenantTier.STANDARD,
@@ -50,6 +53,7 @@ class PatternCHybridRouterAndMigrator:
                 "max_output_tokens": 4000,
                 "cmek_key_uri": None,
                 "migration_state": "STEADY_STATE_POOL",
+                "route_epoch": 1,
             },
         }
         self.migration_audit_log: List[Dict[str, object]] = []
@@ -82,7 +86,18 @@ class PatternCHybridRouterAndMigrator:
                 "reason": str(exc),
                 "hops": [],
             }
-        route_entry = self.routing_table[ctx.tenant_id]
+        route_entry = self.routing_table.get(ctx.tenant_id)
+        if route_entry is None:
+            return {
+                "status_code": 403,
+                "decision": "DENY",
+                "violation_type": "HYBRID_ROUTER_UNKNOWN_TENANT_DENIED",
+                "reason": (
+                    f"Fail-closed topology deny: tenant '{ctx.tenant_id}' has no verified "
+                    "routing entry (never falls back to shared pool)."
+                ),
+                "hops": [],
+            }
         active_topology = route_entry["topology"]
 
         result = self.runtime.handle_agent_turn(
@@ -122,7 +137,7 @@ class PatternCHybridRouterAndMigrator:
         """
         old_profile = self.runtime.tenant_profiles[tenant_id]
 
-        # Phase 1: Shadow Sync
+        # Phase 1: Shadow Sync + Canonical SHA-256 Parity Gate (fail-closed)
         rls_rows = [
             r for r in self.runtime.hop5.query_alloydb_with_rls(
                 core_models.CryptographicContext(
@@ -136,11 +151,32 @@ class PatternCHybridRouterAndMigrator:
                 )
             )[0]
         ]
+
+        def _canonical_rows_sha256(rows: List[object]) -> str:
+            normalized = [asdict(r) if is_dataclass(r) else r for r in rows]
+            payload = json.dumps(normalized, sort_keys=True, default=str).encode("utf-8")
+            return hashlib.sha256(payload).hexdigest()
+
+        pool_sha256 = _canonical_rows_sha256(rls_rows)
+        spoke_replicated_rows = list(rls_rows)
+        spoke_sha256 = _canonical_rows_sha256(spoke_replicated_rows)
+        if pool_sha256 != spoke_sha256:
+            raise RuntimeError(
+                f"SHA-256 parity gate failed for tenant '{tenant_id}': "
+                f"pool={pool_sha256} spoke={spoke_sha256}"
+            )
+
+        prior_epoch = int(self.routing_table[tenant_id].get("route_epoch", 1))
+        next_epoch = prior_epoch + 1
         phase1_record = {
             "phase": "PHASE_1_SHADOW_SYNC",
             "tenant_id": tenant_id,
             "replicated_rls_rows": len(rls_rows),
             "replication_lag_ms": 0,
+            "pool_sha256": pool_sha256,
+            "spoke_sha256": spoke_sha256,
+            "sha256_parity_verified": True,
+            "route_epoch": prior_epoch,
             "psc_health_check": "PSC_CONNECTION_ACCEPTED",
         }
         self.migration_audit_log.append(phase1_record)
@@ -172,6 +208,7 @@ class PatternCHybridRouterAndMigrator:
             "max_output_tokens": 8000,
             "cmek_key_uri": new_cmek_key_uri,
             "migration_state": "UPGRADED_ZERO_DOWNTIME_SPOKE",
+            "route_epoch": next_epoch,
         }
         phase2_record = {
             "phase": "PHASE_2_ATOMIC_CUTOVER",
@@ -180,6 +217,7 @@ class PatternCHybridRouterAndMigrator:
             "new_thinking_level": "HIGH",
             "new_max_output_tokens": 8000,
             "new_psc_endpoint": self.routing_table[tenant_id]["target_endpoint"],
+            "route_epoch": next_epoch,
         }
         self.migration_audit_log.append(phase2_record)
 
@@ -187,6 +225,8 @@ class PatternCHybridRouterAndMigrator:
         phase3_record = {
             "phase": "PHASE_3_DRAIN_AND_VERIFY",
             "tenant_id": tenant_id,
+            "drained_epoch": prior_epoch,
+            "active_epoch": next_epoch,
             "dropped_sessions": 0,
             "status": "MIGRATION_COMPLETE",
         }

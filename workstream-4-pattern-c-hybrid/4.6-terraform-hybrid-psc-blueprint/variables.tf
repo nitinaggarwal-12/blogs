@@ -4,7 +4,7 @@ variable "hub_project_id" {
 }
 
 variable "enterprise_spoke_project_id" {
-  description = "Dedicated Google Cloud Project ID for the Enterprise Tenant Spoke (e.g., cymbal-finvault-silo-prod)"
+  description = "Dedicated Google Cloud Project ID for the Enterprise Tenant Spoke (e.g., cymbal-finvault-spoke-prod)"
   type        = string
 }
 
