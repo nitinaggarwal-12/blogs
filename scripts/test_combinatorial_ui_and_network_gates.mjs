@@ -192,21 +192,74 @@ async function main() {
       }
     }
 
-    // 3B. Verify bare /create-blog shows the Interactive Outline & Diagram Planner (not auto-selected saved blog)
+    // 3B. Verify 3-Mode /create-blog UX:
+    //   (a) Bare /create-blog -> Create Mode (composer visible + Outline & Diagram Planner visible)
+    //   (b) ?slug=<dmta> -> Read Mode (composer auto-collapsed full-width + vN History pill visible)
+    //   (c) ?slug=<dmta>&edit=1 -> Edit Mode (unified 2-tab Edit & Save v(N+1) panel open)
     ctx = 'create-blog:bare-planner-default';
     await page.goto(`${BASE_URL}/create-blog`, { waitUntil: 'networkidle2', timeout: 25000 });
     await new Promise((r) => setTimeout(r, 350));
     const cbState = await page.evaluate(() => {
       const empty = document.getElementById('empty-state');
       const active = document.getElementById('active-blog-view');
+      const shell = document.querySelector('main.shell');
+      const catOpts = document.querySelectorAll('#inp-category option').length;
       return {
         url: window.location.href,
+        catOpts,
+        sidebarVisible: Boolean(shell && !shell.classList.contains('shell-collapsed')),
         plannerVisible: Boolean(empty && !empty.classList.contains('hidden')),
         activeHidden: Boolean(active && active.classList.contains('hidden')),
       };
     });
-    if (!cbState.plannerVisible || !cbState.activeHidden || cbState.url.includes('slug=')) {
-      failures.push(`Bare /create-blog did not stay on Outline Planner: ${JSON.stringify(cbState)}`);
+    if (!cbState.plannerVisible || !cbState.activeHidden || !cbState.sidebarVisible || cbState.url.includes('slug=') || cbState.catOpts !== 13) {
+      failures.push(`Bare /create-blog Create Mode invariant failed: ${JSON.stringify(cbState)}`);
+    }
+
+    const catApi = await (await fetch(`${BASE_URL}/api/create-blog/blogs`)).json();
+    const firstSlug = (catApi.blogs || [])[0]?.slug;
+    if (firstSlug) {
+      ctx = `create-blog:read-mode:${firstSlug}`;
+      await page.goto(`${BASE_URL}/create-blog?slug=${encodeURIComponent(firstSlug)}`, { waitUntil: 'networkidle2', timeout: 25000 });
+      await new Promise((r) => setTimeout(r, 400));
+      const readState = await page.evaluate(() => {
+        const shell = document.querySelector('main.shell');
+        const active = document.getElementById('active-blog-view');
+        const verMenu = document.getElementById('hero-version-menu');
+        return {
+          sidebarCollapsed: Boolean(shell && shell.classList.contains('shell-collapsed')),
+          activeVisible: Boolean(active && !active.classList.contains('hidden')),
+          hasVersionMenu: Boolean(verMenu),
+        };
+      });
+      if (!readState.sidebarCollapsed || !readState.activeVisible || !readState.hasVersionMenu) {
+        failures.push(`Read Mode invariant failed for ${firstSlug}: ${JSON.stringify(readState)}`);
+      }
+
+      ctx = `create-blog:edit-mode:${firstSlug}`;
+      await page.goto(`${BASE_URL}/create-blog?slug=${encodeURIComponent(firstSlug)}&edit=1`, { waitUntil: 'networkidle2', timeout: 25000 });
+      await new Promise((r) => setTimeout(r, 400));
+      const editState = await page.evaluate(() => {
+        const drawer = document.getElementById('iterate-drawer');
+        return {
+          drawerOpen: Boolean(drawer && !drawer.classList.contains('hidden')),
+          hasAiTab: Boolean(document.getElementById('btn-edit-tab-ai')),
+          hasDirectTab: Boolean(document.getElementById('btn-edit-tab-direct')),
+        };
+      });
+      if (!editState.drawerOpen || !editState.hasAiTab || !editState.hasDirectTab) {
+        failures.push(`Edit Mode invariant failed for ${firstSlug}: ${JSON.stringify(editState)}`);
+      }
+      await page.click('#btn-edit-tab-direct');
+      await new Promise((r) => setTimeout(r, 120));
+      const directState = await page.evaluate(() => ({
+        hasSaveBtn: Boolean(document.getElementById('btn-save-direct-version')),
+        titleLen: (document.getElementById('direct-edit-title')?.value || '').trim().length,
+        summaryLen: (document.getElementById('direct-edit-summary')?.value || '').trim().length,
+      }));
+      if (!directState.hasSaveBtn || directState.titleLen < 5 || directState.summaryLen < 20) {
+        failures.push(`Direct Content Edit tab failed to pre-fill fields for ${firstSlug}: ${JSON.stringify(directState)}`);
+      }
     }
 
     // 4. Multi-Viewport Responsive Gate (Mobile 390x844 + Tablet 834x1194) across all 7 primary routes

@@ -889,7 +889,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertIn('path == "/api/blogs/catalog"', srv_txt)
         self.assertIn('"/catalog"', srv_txt)
 
-        # Bare /create-blog (without ?slug=) must open the Outline & Diagram Planner, never hijacking to state.blogs[0]
+        # Bare /create-blog (without ?slug=) must open the Outline & Diagram Planner; Read Mode auto-collapses composer
         cb_js = (ROOT_DIR / "js/create_blog1.js").read_text(encoding="utf-8")
         self.assertNotIn(
             "? urlSlug : state.blogs[0].slug",
@@ -897,6 +897,31 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             "[Gate U-12] Bare /create-blog must default to the Outline & Diagram Planner instead of auto-selecting state.blogs[0]",
         )
         self.assertIn("openOutlinePlannerView();", cb_js)
+        self.assertIn("setComposerSidebarVisible(false);", cb_js)
+        self.assertIn("hero-version-menu", cb_js)
+        self.assertIn("btn-edit-tab-direct", cb_js)
+
+        # All 13 Studio blog categories synced across Python registry, composer select & /catalog filter dropdown
+        expected_13_cats = (
+            "reference_architecture",
+            "ai_agent_workflow",
+            "industry_solution",
+            "security_deep_dive",
+            "hands_on_runbook",
+            "competitive_migration",
+            "compliance_governance",
+            "llmops_eval_pipeline",
+            "pattern_tradeoff",
+            "finops_tco_guide",
+            "executive_brief",
+            "product_launch",
+            "case_study_postmortem",
+        )
+        cat_py = (ROOT_DIR / "scripts/create_blog_categories.py").read_text(encoding="utf-8")
+        for cid in expected_13_cats:
+            self.assertIn(f'"{cid}"', cat_py, f"[Gate U-12] Missing category {cid} in create_blog_categories.py")
+            self.assertIn(f'value="{cid}"', cb_html, f"[Gate U-12] Missing category {cid} in create_blog1_page.html")
+            self.assertIn(f'value="{cid}"', cat_html, f"[Gate U-12] Missing category {cid} in blogs_catalog_page.html")
 
         # Zero legacy GEAP prose leak in tab_patterns.html or Argolis in runbook
         self.assertNotIn("GEAP MCP tool", (ROOT_DIR / "templates/tab_patterns.html").read_text(encoding="utf-8"))

@@ -425,10 +425,18 @@
         <select id="catalog-filter-category" class="filter-select">
           <option value="ALL">All Categories</option>
           <option value="reference_architecture">Reference Architecture</option>
+          <option value="ai_agent_workflow">Multi-Agent &amp; AI Workflow</option>
+          <option value="industry_solution">Industry / Vertical Solution</option>
+          <option value="security_deep_dive">Security &amp; Zero-Trust</option>
           <option value="hands_on_runbook">Hands-On Runbook</option>
-          <option value="security_deep_dive">Security Deep Dive</option>
+          <option value="competitive_migration">Cross-Cloud Migration</option>
+          <option value="compliance_governance">Compliance &amp; Regulatory</option>
+          <option value="llmops_eval_pipeline">LLMOps &amp; Eval Pipeline</option>
           <option value="pattern_tradeoff">Pattern Trade-Off</option>
+          <option value="finops_tco_guide">FinOps, TCO &amp; Economics</option>
           <option value="executive_brief">Executive Brief / Synthesis</option>
+          <option value="product_launch">Product Launch / What&#39;s New</option>
+          <option value="case_study_postmortem">Benchmark &amp; Incident RCA</option>
           <option value="verification_atlas">Verification Atlas</option>
         </select>
       </div>
@@ -634,9 +642,10 @@
 
           const actions = el('div', { className: 'card-actions' },
             el('a', { className: 'btn btn-primary', href: it.readerUrl }, 'Read Blog'),
+            it.source === 'studio' ? el('a', { className: 'btn', href: it.readerUrl + '&edit=1', title: 'Edit blog and save a new immutable version v(N+1)' }, 'Edit / New Version') : null,
             it.slidesUrl ? el('a', { className: 'btn', href: it.slidesUrl, target: '_blank', rel: 'noopener' }, 'Google Slides ↗') : null,
             it.docUrl ? el('a', { className: 'btn', href: it.docUrl, target: '_blank', rel: 'noopener' }, 'Google Doc ↗') : null,
-            it.diagramsUrl ? el('a', { className: 'btn', href: it.diagramsUrl }, 'Diagrams') : null
+            it.source !== 'studio' && it.diagramsUrl ? el('a', { className: 'btn', href: it.diagramsUrl }, 'Diagrams') : null
           );
 
           return el('article', { className: 'blog-card', 'data-slug': it.slug, 'data-source': it.source },
@@ -683,6 +692,7 @@
           el('td', null,
             el('div', { className: 'badge-row', style: { flexWrap: 'nowrap' } },
               el('a', { className: 'btn btn-primary', style: { padding: '4px 8px', fontSize: '11px' }, href: it.readerUrl }, 'Read'),
+              it.source === 'studio' ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.readerUrl + '&edit=1', title: 'Open Edit & New Version panel' }, 'Edit') : null,
               it.slidesUrl ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.slidesUrl, target: '_blank', rel: 'noopener' }, 'Slides ↗') : null,
               it.docUrl ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.docUrl, target: '_blank', rel: 'noopener' }, 'Doc ↗') : null
             )

@@ -1587,22 +1587,34 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         self.assertFalse(cb1.verify_stateless_csrf_token(tok[:-1] + ("0" if tok[-1] != "0" else "1"), "dev@example.com", secret_bytes=sec, now_ts=1700000100))
 
     def test_18_milestone_a_categories_dynamic_outline_and_preflight(self) -> None:
-        """Verifies 7 blog categories, reordered outlines, dynamic 7..11-slide decks without starter code, and prompt preflight."""
+        """Verifies all 13 blog categories, Reference-First Figure 1, reordered outlines, dynamic slide plans, and preflight."""
         st_cap, _, body_cap = self._req("/api/create-blog/capabilities")
         self.assertEqual(st_cap, 200)
         cap = json.loads(body_cap.decode("utf-8"))
         cats = cap.get("categories") or []
-        self.assertEqual(len(cats), 7)
+        self.assertEqual(len(cats), 13)
         cat_map = {c["id"]: c for c in cats}
-        self.assertEqual(cat_map["reference_architecture"]["recommendedSlideCount"], 12)
-        self.assertEqual(cat_map["reference_architecture"]["recommendedDiagramCount"], 6)
-        self.assertEqual(cat_map["pattern_tradeoff"]["recommendedSlideCount"], 9)
-        self.assertEqual(cat_map["hands_on_runbook"]["recommendedSlideCount"], 10)
-        self.assertEqual(cat_map["executive_brief"]["recommendedSlideCount"], 8)
-        self.assertEqual(cat_map["security_deep_dive"]["recommendedSlideCount"], 11)
-        self.assertEqual(cat_map["security_deep_dive"]["recommendedDiagramCount"], 5)
-        self.assertEqual(cat_map["product_launch"]["recommendedSlideCount"], 8)
-        self.assertEqual(cat_map["case_study_postmortem"]["recommendedSlideCount"], 8)
+        expected_specs = {
+            "reference_architecture": (6, 12),
+            "ai_agent_workflow": (5, 11),
+            "industry_solution": (5, 11),
+            "security_deep_dive": (5, 11),
+            "hands_on_runbook": (4, 10),
+            "competitive_migration": (4, 10),
+            "compliance_governance": (4, 10),
+            "llmops_eval_pipeline": (4, 10),
+            "pattern_tradeoff": (4, 9),
+            "finops_tco_guide": (4, 9),
+            "executive_brief": (3, 8),
+            "product_launch": (3, 8),
+            "case_study_postmortem": (3, 8),
+        }
+        for cid, (exp_d, exp_s) in expected_specs.items():
+            self.assertIn(cid, cat_map, f"Missing category {cid}")
+            self.assertEqual(cat_map[cid]["recommendedDiagramCount"], exp_d, cid)
+            self.assertEqual(cat_map[cid]["recommendedSlideCount"], exp_s, cid)
+            enabled_diags = [x["kind"] for x in cat_map[cid]["recommendedOutline"] if x.get("type") == "diagram" and x.get("enabled")]
+            self.assertEqual(enabled_diags[0], "architecture", f"{cid} must open with Figure 1 = architecture")
 
         # 1. Compile executive_brief (2 diagrams: security FIRST then architecture; NO sequence, NO starter code -> 7 slides)
         custom_outline = [

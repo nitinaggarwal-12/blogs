@@ -518,18 +518,32 @@
     listEl.replaceChildren(...rows);
   }
 
+  function setComposerSidebarVisible(visible) {
+    const sh = document.querySelector('main.shell');
+    const sbBtn = document.getElementById('btn-toggle-sidebar');
+    if (sh) sh.classList.toggle('shell-collapsed', !visible);
+    if (sbBtn) {
+      sbBtn.textContent = visible ? 'Full-Width' : 'Show Composer';
+      sbBtn.title = visible
+        ? 'Hide Prompt Composer sidebar for full-width reading'
+        : 'Show Prompt Composer & Created Blogs Library sidebar';
+    }
+  }
+
   function openOutlinePlannerView() {
     stopAudioPlayer();
     state.activeSlug = null;
     state.activeBlog = null;
     state.editingTab = null;
+    state.iterateDrawerOpen = false;
     state.dirtyUnsaved = false;
+    setComposerSidebarVisible(true);
     try {
       const u = new URL(window.location.href);
-      if (u.searchParams.has('slug')) {
-        u.searchParams.delete('slug');
-        window.history.replaceState(null, '', u.pathname + (u.search || ''));
-      }
+      let changed = false;
+      if (u.searchParams.has('slug')) { u.searchParams.delete('slug'); changed = true; }
+      if (u.searchParams.has('edit')) { u.searchParams.delete('edit'); changed = true; }
+      if (changed) window.history.replaceState(null, '', u.pathname + (u.search || ''));
     } catch (_) {}
     if (!state.pollTimer) {
       const jp = document.getElementById('job-panel');
@@ -1365,9 +1379,11 @@
       state.blogs = Array.isArray(res.blogs) ? res.blogs : [];
       renderLibrary();
       if (selectFirst && !state.activeSlug && state.blogs.length) {
-        const urlSlug = new URLSearchParams(window.location.search).get('slug');
+        const params = new URLSearchParams(window.location.search);
+        const urlSlug = params.get('slug');
+        const wantEdit = params.get('edit') === '1';
         if (urlSlug && state.blogs.some((x) => x.slug === urlSlug)) {
-          await selectBlog(urlSlug);
+          await selectBlog(urlSlug, { openEdit: wantEdit });
         } else {
           openOutlinePlannerView();
         }
@@ -1399,7 +1415,8 @@
     }
   }
 
-  async function selectBlog(slug) {
+  async function selectBlog(slug, opts) {
+    const openEdit = Boolean(opts && opts.openEdit);
     stopAudioPlayer();
     try {
       const data = await apiGet('/api/create-blog/blogs/' + encodeURIComponent(slug));
@@ -1430,8 +1447,15 @@
       try {
         const u = new URL(window.location.href);
         u.searchParams.set('slug', slug);
+        if (openEdit) u.searchParams.set('edit', '1');
+        else u.searchParams.delete('edit');
         window.history.replaceState(null, '', u.pathname + u.search);
       } catch (_) {}
+      if (openEdit) {
+        state.iterateDrawerOpen = true;
+      }
+      // Read Mode: hide the left Generate Blog composer by default so existing blogs open distraction-free full-width
+      setComposerSidebarVisible(false);
       document.getElementById('empty-state').classList.add('hidden');
       document.getElementById('active-blog-view').classList.remove('hidden');
       renderLibrary();
@@ -1530,11 +1554,33 @@
       type: 'button',
       className: 'btn btn-primary btn-sm',
       id: 'btn-toggle-iterate',
+      title: 'Edit this blog with AI refinement or direct content editing — saves a new immutable version v(N+1)',
       onClick: () => {
         state.iterateDrawerOpen = !state.iterateDrawerOpen;
         renderIterateDrawer(blog);
       },
-    }, state.iterateDrawerOpen ? 'Close Iterate' : 'Iterate / Refine');
+    }, state.iterateDrawerOpen ? 'Close Editor' : 'Edit / New Version');
+
+    const revsList = (blog.revisions || []).slice().reverse();
+    const versionMenu = el('details', { className: 'action-menu', id: 'hero-version-menu' },
+      el('summary', { className: 'btn btn-sm', title: 'View saved versions and 1-click restore any prior revision' }, `v${revNum} History ▾`),
+      el('div', { className: 'action-menu-panel' },
+        el('div', { style: { fontSize: '10.5px', fontWeight: '800', color: '#64748b', padding: '4px 10px' } }, `SAVED VERSIONS (${revsList.length || 1})`),
+        ...(revsList.length
+          ? revsList.slice(0, 10).map((rv) => {
+              const isCur = Number(rv.revision) === revNum;
+              const ts = String(rv.savedAt || rv.createdAt || '').slice(0, 16).replace('T', ' ');
+              return el('button', {
+                type: 'button',
+                className: 'action-menu-item',
+                disabled: isCur,
+                title: (rv.summary || '') + (ts ? ` (${ts}Z)` : ''),
+                onClick: () => restoreBlogRevision(slug, rv.revision),
+              }, `v${rv.revision}${isCur ? ' (Current)' : ' — Restore'} · ${String(rv.summary || 'Saved revision').slice(0, 28)}`);
+            })
+          : [el('div', { style: { fontSize: '11.5px', color: '#64748b', padding: '6px 10px' } }, `v${revNum} (Initial version)`)])
+      )
+    );
 
     const menuItems = [
       el('button', {
@@ -1579,7 +1625,7 @@
       el('div', { className: 'action-menu-panel' }, ...menuItems)
     );
 
-    document.getElementById('hero-actions').replaceChildren(openSlidesBtn, openDocsBtn, iterateBtn, exportMenu);
+    document.getElementById('hero-actions').replaceChildren(iterateBtn, versionMenu, openSlidesBtn, openDocsBtn, exportMenu);
     renderIterateDrawer(blog);
 
     const syncBanner = document.getElementById('workspace-sync-banner');
@@ -1674,7 +1720,7 @@
   function renderIterateDrawer(blog, prefillText) {
     const drawer = document.getElementById('iterate-drawer');
     const toggleBtn = document.getElementById('btn-toggle-iterate');
-    if (toggleBtn) toggleBtn.textContent = state.iterateDrawerOpen ? 'Close Iterate' : 'Iterate / Refine';
+    if (toggleBtn) toggleBtn.textContent = state.iterateDrawerOpen ? 'Close Editor' : 'Edit / New Version';
     if (!drawer) return;
     if (!state.iterateDrawerOpen) {
       drawer.classList.add('hidden');
@@ -1683,7 +1729,136 @@
     }
     drawer.classList.remove('hidden');
     const slug = blog.slug;
+    const curRev = Number(blog.revision || 1);
+    const nextRev = curRev + 1;
+    if (!state.editPanelMode) state.editPanelMode = 'ai';
+    const isDirect = state.editPanelMode === 'direct';
     const lockedDiags = Object.keys(blog.diagrams || {}).filter((k) => blog.diagrams[k] && blog.diagrams[k].customEdited);
+    const catInfo = getCategoryById(blog.category);
+
+    const tabAiBtn = el('button', {
+      type: 'button',
+      id: 'btn-edit-tab-ai',
+      className: 'btn btn-sm' + (!isDirect ? ' btn-primary' : ''),
+      onClick: () => { state.editPanelMode = 'ai'; renderIterateDrawer(blog, prefillText); },
+    }, `AI Prompt Refine → v${nextRev}`);
+    const tabDirectBtn = el('button', {
+      type: 'button',
+      id: 'btn-edit-tab-direct',
+      className: 'btn btn-sm' + (isDirect ? ' btn-primary' : ''),
+      onClick: () => { state.editPanelMode = 'direct'; renderIterateDrawer(blog, prefillText); },
+    }, `Direct Content Edit → v${nextRev}`);
+
+    const prevRev = (blog.revisions || []).length > 1
+      ? (blog.revisions || [])[(blog.revisions || []).length - 2]
+      : null;
+    const undoBtn = prevRev
+      ? el('button', {
+          type: 'button',
+          className: 'btn btn-sm',
+          id: 'btn-undo-revision',
+          onClick: () => restoreBlogRevision(slug, prevRev.revision),
+        }, 'Undo to v' + prevRev.revision)
+      : null;
+
+    const headerRow = el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' } },
+      el('div', { style: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' } },
+        el('strong', { style: { fontSize: '13px', color: '#0f172a', marginRight: '4px' } }, `Edit Blog · Saves as v${nextRev}`),
+        tabAiBtn,
+        tabDirectBtn
+      ),
+      el('div', { style: { display: 'flex', gap: '6px' } },
+        undoBtn,
+        el('button', { type: 'button', className: 'btn btn-sm', onClick: () => { state.iterateDrawerOpen = false; renderIterateDrawer(blog); } }, 'Close')
+      )
+    );
+
+    const contextStrip = el('div', { style: { fontSize: '11.5px', color: '#475569', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '7px', padding: '6px 10px', marginBottom: '8px', display: 'flex', gap: '10px', flexWrap: 'wrap' } },
+      el('span', null, `Current: v${curRev}`),
+      el('span', null, `Category: ${catInfo ? catInfo.shortName : (blog.category || 'Reference Architecture')}`),
+      blog.domain ? el('span', null, `Domain: ${blog.domain}`) : null,
+      el('span', { style: { color: '#137333', fontWeight: '700' } }, `Prior v1..v${curRev} preserved for 1-click restore`)
+    );
+
+    if (isDirect) {
+      const bp = blog.blueprint || {};
+      const titleInp = el('input', {
+        type: 'text',
+        id: 'direct-edit-title',
+        value: blog.title || bp.title || '',
+        style: { width: '100%', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontSize: '12.5px', marginBottom: '7px' },
+      });
+      const subInp = el('input', {
+        type: 'text',
+        id: 'direct-edit-subtitle',
+        value: blog.subtitle || bp.subtitle || '',
+        style: { width: '100%', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontSize: '12.5px', marginBottom: '7px' },
+      });
+      const sumInp = el('textarea', {
+        id: 'direct-edit-summary',
+        style: { width: '100%', minHeight: '92px', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontFamily: 'inherit', fontSize: '12.5px', marginBottom: '8px' },
+      });
+      sumInp.value = bp.summary || blog.summary || bp.executiveSummary || blog.executiveSummary || '';
+      const statusDirect = el('div', { className: 'hint', style: { fontWeight: '600', color: '#1e3a8a' } }, '');
+      const saveMetaBtn = el('button', {
+        type: 'button',
+        className: 'btn btn-primary btn-sm',
+        id: 'btn-save-direct-version',
+        onClick: async () => {
+          saveMetaBtn.disabled = true;
+          saveMetaBtn.textContent = `Saving v${nextRev}...`;
+          statusDirect.textContent = 'Saving new immutable revision and recompiling assets...';
+          try {
+            const existingSecs = (bp.sections || []).map((sec) => ({
+              heading: sec.heading || '',
+              paragraphs: Array.isArray(sec.paragraphs) ? sec.paragraphs.join('\n\n') : String(sec.paragraphs || ''),
+              bullets: Array.isArray(sec.bullets) ? sec.bullets.join('\n') : String(sec.bullets || ''),
+            }));
+            await apiPost('/api/create-blog/blogs/' + encodeURIComponent(slug) + '/edit', {
+              target: 'blog',
+              expectedRevision: curRev,
+              title: titleInp.value.trim(),
+              subtitle: subInp.value.trim(),
+              summary: sumInp.value.trim(),
+              sections: existingSecs,
+            });
+            state.iterateDrawerOpen = false;
+            await selectBlog(slug);
+            await refreshLibrary(false);
+          } catch (err) {
+            statusDirect.textContent = 'Error: ' + err.message;
+            saveMetaBtn.disabled = false;
+            saveMetaBtn.textContent = `Save as v${nextRev}`;
+          }
+        },
+      }, `Save Changes as v${nextRev}`);
+      const fullSecBtn = el('button', {
+        type: 'button',
+        className: 'btn btn-sm',
+        id: 'btn-open-full-section-editor',
+        onClick: () => {
+          state.iterateDrawerOpen = false;
+          state.editingTab = 'reader';
+          renderIterateDrawer(blog);
+          switchTab('reader');
+          renderAllTabs(blog);
+        },
+      }, 'Open Full Section-by-Section Editor');
+
+      setChildren(
+        drawer,
+        headerRow,
+        contextStrip,
+        el('div', { style: { fontSize: '11px', fontWeight: '700', color: '#475569', marginBottom: '2px' } }, 'Title'),
+        titleInp,
+        el('div', { style: { fontSize: '11px', fontWeight: '700', color: '#475569', marginBottom: '2px' } }, 'Subtitle'),
+        subInp,
+        el('div', { style: { fontSize: '11px', fontWeight: '700', color: '#475569', marginBottom: '2px' } }, 'Executive Summary'),
+        sumInp,
+        el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, saveMetaBtn, fullSecBtn, statusDirect)
+      );
+      return;
+    }
 
     const scopeSel = el('select', {
       id: 'iter-scope',
@@ -1731,14 +1906,14 @@
         }
         state.iterateBusy = true;
         applyBtn.disabled = true;
-        applyBtn.textContent = 'Refining with Gemini...';
+        applyBtn.textContent = `Refining → v${nextRev}...`;
         statusLine.textContent = 'Submitting surgical iteration job...';
         const extraHdrs = {};
         try {
           const res = await apiPost('/api/create-blog/blogs/' + encodeURIComponent(slug) + '/iterate', {
             instruction: txt,
             scope: scopeSel.value,
-            expectedRevision: blog.revision || 1,
+            expectedRevision: curRev,
             unlockCustomDiagrams: unlockCustom,
             model: (document.getElementById('inp-model') ? document.getElementById('inp-model').value : 'gemini-4-neon'),
           }, extraHdrs);
@@ -1748,42 +1923,26 @@
         } catch (err) {
           state.iterateBusy = false;
           applyBtn.disabled = false;
-          applyBtn.textContent = 'Apply AI Iteration';
+          applyBtn.textContent = `Apply AI Edit & Save v${nextRev}`;
           statusLine.textContent = 'Error: ' + err.message;
         }
       },
-    }, state.iterateBusy ? 'Refining...' : 'Apply AI Iteration');
+    }, state.iterateBusy ? 'Refining...' : `Apply AI Edit & Save v${nextRev}`);
 
     const diffBox = (state.iterateDiffSummary && state.iterateDiffSummary.length)
       ? el('div', { className: 'banner banner-ok', style: { marginTop: '8px', marginBottom: '0', fontSize: '11.5px' } },
-          el('strong', null, 'Last Change (v' + (blog.revision || 1) + '): '),
+          el('strong', null, 'Last Change (v' + curRev + '): '),
           state.iterateDiffSummary.join(' · ')
         )
       : null;
 
-    const prevRev = (blog.revisions || []).length > 1
-      ? (blog.revisions || [])[(blog.revisions || []).length - 2]
-      : null;
-    const undoBtn = prevRev
-      ? el('button', {
-          type: 'button',
-          className: 'btn btn-sm',
-          id: 'btn-undo-revision',
-          onClick: () => restoreBlogRevision(slug, prevRev.revision),
-        }, 'Undo to v' + prevRev.revision)
-      : null;
-
     setChildren(
       drawer,
-      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } },
-        el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } },
-          el('strong', { style: { fontSize: '13px', color: '#5b21b6' } }, 'Iterate with Gemini (v' + (blog.revision || 1) + ')'),
-          scopeSel
-        ),
-        el('div', { style: { display: 'flex', gap: '6px' } },
-          undoBtn,
-          el('button', { type: 'button', className: 'btn btn-sm', onClick: () => { state.iterateDrawerOpen = false; renderIterateDrawer(blog); } }, 'Close')
-        )
+      headerRow,
+      contextStrip,
+      el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } },
+        el('span', { style: { fontSize: '11.5px', fontWeight: '700', color: '#475569' } }, 'Regeneration Scope:'),
+        scopeSel
       ),
       instrArea,
       unlockRow,

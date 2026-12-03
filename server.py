@@ -1338,10 +1338,18 @@ def sanitize_html_fragment_allowlist(raw_html: str, max_len: int = 200_000) -> s
 
 _STUDIO_CATEGORY_LABELS = {
     "reference_architecture": "Reference Architecture",
-    "hands_on_runbook": "Hands-On Runbook",
-    "security_deep_dive": "Security Deep Dive",
+    "ai_agent_workflow": "Multi-Agent Workflow",
+    "industry_solution": "Industry Solution",
     "pattern_tradeoff": "Pattern Trade-Off",
+    "hands_on_runbook": "Hands-On Runbook",
+    "security_deep_dive": "Security & Zero-Trust",
+    "compliance_governance": "Compliance & Reg",
+    "finops_tco_guide": "FinOps & TCO",
+    "competitive_migration": "Cross-Cloud Migration",
+    "llmops_eval_pipeline": "LLMOps & Evals",
     "executive_brief": "Executive Brief / Synthesis",
+    "product_launch": "Product Launch",
+    "case_study_postmortem": "Benchmark & RCA",
     "verification_atlas": "Verification Atlas",
 }
 
