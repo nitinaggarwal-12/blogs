@@ -1,8 +1,9 @@
 # Part 4.6: Terraform Blueprint — Pattern C (Dynamic Hybrid & Private Service Connect Spokes)
 
 Provisions the **Cymbal Hub-and-Spoke Private Service Connect (PSC) Bridge**:
-* **Central Ingress Hub VPC** (`cymbal-hybrid-hub-vpc`), consumer PSC endpoint (`psc-consumer-<tenant>`), and **Firestore Dynamic Tenant Routing Rule** (`cymbal_tenant_routing_rules`).
+* **Central Ingress Hub VPC** (`cymbal-hybrid-hub-vpc`), consumer PSC endpoint (`psc-consumer-<tenant>`), and **Firestore Dynamic Tenant Routing Rule** (`cymbal_tenant_routing_table`).
 * **Enterprise Tenant Spoke VPC**, `/28` producer PSC NAT subnet (`10.240.0.0/28`, `purpose = PRIVATE_SERVICE_CONNECT`), and **PSC Service Attachment** (`<tenant>-agent-spoke-psc`) explicitly allowlisting only the Cymbal Hub project.
+* **Issuer-Bound Hub WIF & Spoke Memory Bank IAM CEL** ([`wif_and_memory_cel.tf`](wif_and_memory_cel.tf)): deterministic `sha256()` WIF provider (`idp-<hash>`) + 2LO spoke workload SA (`ct-<hash>`, never `md5()`) bound to `roles/aiplatform.memoryUser` with per-agent `aiplatform.googleapis.com/memoryScope` CEL.
 
 ## Quickstart (1-Click Automated Script or Manual CLI)
 

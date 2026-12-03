@@ -983,13 +983,17 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
     return len(replacements)
 
 
-def _run_gdocs_retry(cmd: List[str], timeout_s: int = 90, attempts: int = 4) -> subprocess.CompletedProcess:
+def _run_gdocs_retry(cmd: List[str], timeout_s: int = 260, attempts: int = 4) -> subprocess.CompletedProcess:
     last_err: Optional[Exception] = None
     for attempt in range(1, attempts + 1):
         try:
             return subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=timeout_s)
         except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
             last_err = exc
+            err_tail = ""
+            if isinstance(exc, subprocess.CalledProcessError) and exc.stderr:
+                err_tail = f" stderr={exc.stderr.strip()[-180:]!r}"
+            print(f"[gdocs-retry] attempt {attempt}/{attempts} failed ({type(exc).__name__}, timeout={timeout_s}s){err_tail}", flush=True)
             if attempt < attempts:
                 time.sleep(2.5 * attempt)
     assert last_err is not None
@@ -1081,8 +1085,8 @@ def _import_markdown_into_tab(
                 "--register-golink=false",
                 "--ignore-sharing-checks",
             ],
-            timeout_s=150,
-            attempts=4,
+            timeout_s=360,
+            attempts=3,
         )
         return expected_images
 

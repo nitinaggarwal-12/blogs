@@ -1102,12 +1102,18 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         for wif_tf in (
             ROOT_DIR / "workstream-2-pattern-a-pooled/2.6-terraform-starter/wif_and_memory_cel.tf",
             ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/wif_and_memory_cel.tf",
+            ROOT_DIR / "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf",
         ):
             self.assertTrue(wif_tf.is_file(), f"[Gate U-14] Missing {wif_tf.relative_to(ROOT_DIR)}")
             wt = wif_tf.read_text(encoding="utf-8")
             self.assertIn("sha256(", wt)
             self.assertNotIn("md5(", wt, f"[Gate U-14] Replace md5() with sha256() in {wif_tf.relative_to(ROOT_DIR)}")
             self.assertIn("aiplatform.googleapis.com/memoryScope", wt)
+
+        # WS4 Hybrid Spoke SQL must enforce AS RESTRICTIVE on INSERT as well as UPDATE where INSERT is granted
+        ws4_sql = (ROOT_DIR / "workstream-4-pattern-c-hybrid/4.3-solution-implementation/hybrid_spoke_rbac_rls.sql").read_text(encoding="utf-8")
+        self.assertRegex(ws4_sql, r"AS\s+RESTRICTIVE\s+FOR\s+INSERT")
+        self.assertRegex(ws4_sql, r"AS\s+RESTRICTIVE\s+FOR\s+UPDATE")
 
 
 if __name__ == "__main__":

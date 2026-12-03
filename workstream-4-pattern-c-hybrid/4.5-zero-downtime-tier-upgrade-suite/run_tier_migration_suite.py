@@ -8,7 +8,7 @@ Verifies:
    - `retailstream` (Standard Tier) routes to `PATTERN_C_HYBRID_POOL` (`pool://...`)
      with a MEDIUM (4,000 maxOutputTokens) cap.
    - `finvault` (Enterprise Tier) routes over Private Service Connect (`psc://...`)
-     to `PATTERN_C_HYBRID_PSC_SPOKE` (`cymbal-finvault-silo-prod`) with a HIGH (8,000 maxOutputTokens) budget.
+     to `PATTERN_C_HYBRID_PSC_SPOKE` (`cymbal-finvault-spoke-prod`) with a HIGH (8,000 maxOutputTokens) budget.
 2. Live Zero-Downtime Tenant Tier Upgrade (`Standard Pool -> Enterprise PSC Spoke`):
    - Promotes `retailstream` mid-session while continuous synthetic traffic is flowing.
    - Verifies 0 dropped requests, atomic cutover to `psc://10.10.0.51/...`,
@@ -100,8 +100,11 @@ def run_tier_migration_suite() -> None:
     )
     assert len(mig_receipt["phases"]) == 3
     assert mig_receipt["phases"][0]["replication_lag_ms"] == 0
+    assert mig_receipt["phases"][0]["sha256_parity_verified"] is True
+    assert mig_receipt["phases"][0]["pool_sha256"] == mig_receipt["phases"][0]["spoke_sha256"]
+    assert mig_receipt["phases"][1]["route_epoch"] == mig_receipt["phases"][0]["route_epoch"] + 1
     assert mig_receipt["phases"][2]["dropped_sessions"] == 0
-    print("[PASS] TEST 2 (3-Phase Silent Migration): Shadow Sync -> Atomic Cutover -> Drain completed with 0 dropped sessions.")
+    print("[PASS] TEST 2 (3-Phase Silent Migration): Shadow Sync + SHA-256 parity -> Atomic Cutover -> Drain completed with 0 dropped sessions.")
 
     # -------------------------------------------------------------------------
     # STEP 3: Verify Post-Upgrade Routing on the Same Session ID
@@ -125,6 +128,23 @@ def run_tier_migration_suite() -> None:
     assert post_rs["runtime_config"]["hop3_finops_clamped"] is False
     assert "rs-agent-cmek" in str(post_rs["runtime_config"]["cmek_key_uri"])
     print("[PASS] TEST 3 (Post-Upgrade Verification): RetailStream seamlessly routed via PSC Spoke with 8,000 reasoning output tokens & CMEK.")
+
+    # Fail-closed routing registry check: removing an authenticated tenant's route denies (403) instead of KeyError/pool fallback
+    saved_entry = engine.routing_table.pop("finvault")
+    try:
+        missing_route = engine.route_and_invoke(
+            raw_headers={},
+            jwt_claims=finvault_jwt,
+            dpop_proof_jkt="dpop_jkt_fv_403",
+            session_id="sess-fv-missing-route",
+            requested_agent_uri="agent://cymbal/shared-incident-diagnostic-v2",
+            user_prompt="Should fail closed with HTTP 403.",
+        )
+        assert missing_route["status_code"] == 403
+        assert missing_route["violation_type"] == "HYBRID_ROUTER_UNKNOWN_TENANT_DENIED"
+        print("[PASS] TEST 4 (Fail-Closed Topology Registry): Missing tenant route returns HTTP 403 (zero pool fallback).")
+    finally:
+        engine.routing_table["finvault"] = saved_entry
 
     print("=" * 80)
     print("ALL 4 PATTERN C (DYNAMIC HYBRID & LIVE TIER UPGRADE) TESTS PASSED (100% VERIFIED)")
