@@ -210,9 +210,11 @@ async function main() {
         sidebarVisible: Boolean(shell && !shell.classList.contains('shell-collapsed')),
         plannerVisible: Boolean(empty && !empty.classList.contains('hidden')),
         activeHidden: Boolean(active && active.classList.contains('hidden')),
+        brandTitle: document.getElementById('studio-brand-title')?.textContent?.trim() || '',
+        brandBadge: document.getElementById('studio-brand-badge')?.textContent?.trim() || '',
       };
     });
-    if (!cbState.plannerVisible || !cbState.activeHidden || !cbState.sidebarVisible || cbState.url.includes('slug=') || cbState.catOpts !== 13) {
+    if (!cbState.plannerVisible || !cbState.activeHidden || !cbState.sidebarVisible || cbState.url.includes('slug=') || cbState.catOpts !== 13 || cbState.brandTitle !== 'Create Blog' || cbState.brandBadge !== 'Live Gemini Studio') {
       failures.push(`Bare /create-blog Create Mode invariant failed: ${JSON.stringify(cbState)}`);
     }
 
@@ -226,13 +228,21 @@ async function main() {
         const shell = document.querySelector('main.shell');
         const active = document.getElementById('active-blog-view');
         const verMenu = document.getElementById('hero-version-menu');
+        const brandTitle = document.getElementById('studio-brand-title')?.textContent?.trim() || '';
+        const brandMark = document.getElementById('studio-brand-mark')?.textContent?.trim() || '';
+        const sbLabel = document.getElementById('btn-toggle-sidebar')?.textContent?.trim() || '';
+        const docTitle = document.title || '';
         return {
           sidebarCollapsed: Boolean(shell && shell.classList.contains('shell-collapsed')),
           activeVisible: Boolean(active && !active.classList.contains('hidden')),
           hasVersionMenu: Boolean(verMenu),
+          brandTitle,
+          brandMark,
+          sbLabel,
+          docTitleHasSuffix: docTitle.includes('Google Cloud Architecture Guides') && !docTitle.startsWith('Create Blog'),
         };
       });
-      if (!readState.sidebarCollapsed || !readState.activeVisible || !readState.hasVersionMenu) {
+      if (!readState.sidebarCollapsed || !readState.activeVisible || !readState.hasVersionMenu || readState.brandTitle !== 'Architecture Blog' || readState.brandMark !== 'GC' || readState.sbLabel !== 'Show Library' || !readState.docTitleHasSuffix) {
         failures.push(`Read Mode invariant failed for ${firstSlug}: ${JSON.stringify(readState)}`);
       }
 
@@ -245,9 +255,12 @@ async function main() {
           drawerOpen: Boolean(drawer && !drawer.classList.contains('hidden')),
           hasAiTab: Boolean(document.getElementById('btn-edit-tab-ai')),
           hasDirectTab: Boolean(document.getElementById('btn-edit-tab-direct')),
+          brandTitle: document.getElementById('studio-brand-title')?.textContent?.trim() || '',
+          brandMark: document.getElementById('studio-brand-mark')?.textContent?.trim() || '',
+          docTitleStartsEditing: (document.title || '').startsWith('Editing: '),
         };
       });
-      if (!editState.drawerOpen || !editState.hasAiTab || !editState.hasDirectTab) {
+      if (!editState.drawerOpen || !editState.hasAiTab || !editState.hasDirectTab || editState.brandTitle !== 'Edit Blog' || editState.brandMark !== 'ED' || !editState.docTitleStartsEditing) {
         failures.push(`Edit Mode invariant failed for ${firstSlug}: ${JSON.stringify(editState)}`);
       }
       await page.click('#btn-edit-tab-direct');

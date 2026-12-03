@@ -518,15 +518,46 @@
     listEl.replaceChildren(...rows);
   }
 
+  function updateStudioHeaderMode(mode, blog) {
+    const markEl = document.getElementById('studio-brand-mark');
+    const titleEl = document.getElementById('studio-brand-title');
+    const badgeEl = document.getElementById('studio-brand-badge');
+    const subEl = document.getElementById('studio-brand-sub');
+    if (mode === 'edit' && blog) {
+      const curRev = Number(blog.revision || 1);
+      if (markEl) markEl.textContent = 'ED';
+      if (titleEl) titleEl.textContent = 'Edit Blog';
+      if (badgeEl) { badgeEl.textContent = `Editing v${curRev} → v${curRev + 1}`; badgeEl.className = 'pill pill-purple'; }
+      if (subEl) subEl.textContent = 'AI-guided refinement or direct content edits save as a new immutable version with 1-click restore.';
+      document.title = `Editing: ${blog.title || blog.slug} · Google Cloud Architecture Guides`;
+      return;
+    }
+    if (mode === 'read' && blog) {
+      const curRev = Number(blog.revision || 1);
+      const catInfo = getCategoryById(blog.category);
+      if (markEl) markEl.textContent = 'GC';
+      if (titleEl) titleEl.textContent = 'Architecture Blog';
+      if (badgeEl) { badgeEl.textContent = `${catInfo ? catInfo.shortName : 'Published'} · v${curRev}`; badgeEl.className = 'pill pill-green'; }
+      if (subEl) subEl.textContent = 'Published Google Cloud Architecture Guide · Interactive diagrams, native Google Slides & Docs, audio & starter code.';
+      document.title = `${blog.title || blog.slug} · Google Cloud Architecture Guides`;
+      return;
+    }
+    if (markEl) markEl.textContent = 'CB';
+    if (titleEl) titleEl.textContent = 'Create Blog';
+    if (badgeEl) { badgeEl.textContent = 'Live Gemini Studio'; badgeEl.className = 'pill pill-blue'; }
+    if (subEl) subEl.textContent = 'Category-guided Google Cloud blogs, editable Draw.io diagrams, native Google Slides & Docs, Chirp3-HD audio & hardened starters.';
+    document.title = 'Create Blog · Live Gemini Studio';
+  }
+
   function setComposerSidebarVisible(visible) {
     const sh = document.querySelector('main.shell');
     const sbBtn = document.getElementById('btn-toggle-sidebar');
     if (sh) sh.classList.toggle('shell-collapsed', !visible);
     if (sbBtn) {
-      sbBtn.textContent = visible ? 'Full-Width' : 'Show Composer';
+      sbBtn.textContent = visible ? 'Full-Width' : 'Show Library';
       sbBtn.title = visible
-        ? 'Hide Prompt Composer sidebar for full-width reading'
-        : 'Show Prompt Composer & Created Blogs Library sidebar';
+        ? 'Hide sidebar for full-width reading'
+        : 'Show Saved Blogs Library & Prompt Composer sidebar';
     }
   }
 
@@ -538,6 +569,7 @@
     state.iterateDrawerOpen = false;
     state.dirtyUnsaved = false;
     setComposerSidebarVisible(true);
+    updateStudioHeaderMode('create', null);
     try {
       const u = new URL(window.location.href);
       let changed = false;
@@ -1461,6 +1493,7 @@
       }
       // Read Mode: hide the left Generate Blog composer by default so existing blogs open distraction-free full-width
       setComposerSidebarVisible(false);
+      updateStudioHeaderMode(state.iterateDrawerOpen ? 'edit' : 'read', data);
       document.getElementById('empty-state').classList.add('hidden');
       document.getElementById('active-blog-view').classList.remove('hidden');
       renderLibrary();
@@ -1726,6 +1759,9 @@
     const drawer = document.getElementById('iterate-drawer');
     const toggleBtn = document.getElementById('btn-toggle-iterate');
     if (toggleBtn) toggleBtn.textContent = state.iterateDrawerOpen ? 'Close Editor' : 'Edit / New Version';
+    if (blog && state.activeSlug === blog.slug) {
+      updateStudioHeaderMode(state.iterateDrawerOpen ? 'edit' : 'read', blog);
+    }
     if (!drawer) return;
     if (!state.iterateDrawerOpen) {
       drawer.classList.add('hidden');
@@ -3542,8 +3578,8 @@
       sbBtn.addEventListener('click', () => {
         const sh = document.querySelector('main.shell');
         if (!sh) return;
-        const collapsed = sh.classList.toggle('shell-collapsed');
-        sbBtn.textContent = collapsed ? 'Show Composer' : 'Full-Width';
+        const currentlyCollapsed = sh.classList.contains('shell-collapsed');
+        setComposerSidebarVisible(currentlyCollapsed);
       });
     }
     const lb = document.getElementById('diag-lightbox');
