@@ -101,9 +101,9 @@ class ExhaustiveCombinatorialMatrixTests(unittest.TestCase):
         return man
 
     def test_01_category_diagram_union_and_ui_sync_gate(self) -> None:
-        """All 7 diagram kinds MUST be covered across category defaults, and `architecture` MUST be enabled in 7/7."""
+        """All 7 diagram kinds MUST be covered across category defaults, and `architecture` MUST be enabled in 13/13."""
         cats = cbc.get_categories_catalog()
-        self.assertEqual(len(cats), 7)
+        self.assertEqual(len(cats), 13)
 
         union_enabled_kinds: set[str] = set()
         for cat in cats:
@@ -184,7 +184,7 @@ class ExhaustiveCombinatorialMatrixTests(unittest.TestCase):
                         self.assertEqual(len(slide_xmls), expected_slides)
                     compiled_count += 1
 
-        self.assertEqual(compiled_count, 14)
+        self.assertEqual(compiled_count, 26)
 
     def test_03_all_7_single_diagram_and_maximal_7_diagram_topologies(self) -> None:
         """Tests all 7 individual 1-diagram outlines + maximal 7/7 all-diagrams-enabled outlines (code=True/False)."""
