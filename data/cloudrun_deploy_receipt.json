@@ -6,18 +6,18 @@
   "buildProject": "ramp-portal-dev",
   "runProject": "ramp-portal-dev",
   "region": "us-west1",
-  "latestReadyRevisionName": "ge-blogs-00212-n2s",
-  "latestCreatedRevisionName": "ge-blogs-00212-n2s",
+  "latestReadyRevisionName": "ge-blogs-00213-j47",
+  "latestCreatedRevisionName": "ge-blogs-00213-j47",
   "readyStatus": "True",
   "trafficPercent": 100,
-  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-214444-light-clean",
+  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261203-004027-light-clean",
   "entrypointCmd": [
     "python3",
     "-B",
     "server.py"
   ],
-  "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00212-n2s",
-  "verifiedAt": "2026-12-02T21:49:08Z",
+  "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00213-j47",
+  "verifiedAt": "2026-12-03T00:45:00Z",
   "atlasDiagramsCount": 67,
   "certifiedDiagramsCount": 14,
   "workstreamsCount": 5,
@@ -26,12 +26,12 @@
   "verifiedTotalRetinaCount": 25,
   "gcpConsoleCapturesPendingSsoCount": 0,
   "currentRevisionVerification": {
-    "revision": "ge-blogs-00212-n2s",
-    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261202-214444-light-clean",
-    "verifiedAt": "2026-12-02T21:49:08Z",
+    "revision": "ge-blogs-00213-j47",
+    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261203-004027-light-clean",
+    "verifiedAt": "2026-12-03T00:45:00Z",
     "controlPlaneReady": true,
     "startupProbeSucceeded": true,
-    "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00212-n2s",
+    "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00213-j47",
     "beyondCorpEdgeUrl": "https://ge-blogs-248990048888.cr.gclb.goog",
     "beyondCorpEdgeStatus": 302,
     "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-11) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
@@ -93,6 +93,6 @@
       }
     ],
     "historicalRevision": true,
-    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00212-n2s."
+    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00213-j47."
   }
 }
