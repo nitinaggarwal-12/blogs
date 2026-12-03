@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Blogs Catalog · Google Cloud Architecture Guides</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a73e8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Arial' font-weight='bold' fill='%23fff'%3EC%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --blue: #1a73e8;
+      --blue-bg: #e8f0fe;
+      --blue-bd: #aecbfa;
+      --green: #137333;
+      --green-bg: #e6f4ea;
+      --green-bd: #a8dab5;
+      --purple: #6d28d9;
+      --purple-bg: #f3e8ff;
+      --purple-bd: #d8b4fe;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-bd: #fde68a;
+      --font: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .portal-top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px clamp(12px, 2vw, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .nav-pill:hover { background: var(--surface-alt); border-color: #94a3b8; }
+    .nav-pill.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+    .nav-pill.cta {
+      background: #1a73e8;
+      color: #ffffff;
+      border-color: #1a73e8;
+      font-weight: 700;
+    }
+    .nav-pill.cta:hover { background: #1557b0; }
+
+    .catalog-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px clamp(14px, 2.2vw, 28px) 48px;
+    }
+    .catalog-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .catalog-hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .catalog-hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+      line-height: 1.5;
+    }
+    .kpi-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .kpi-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 98px;
+    }
+    .kpi-chip .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+    .kpi-chip .kpi-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-wrap {
+      flex: 1 1 240px;
+      min-width: 200px;
+    }
+    .search-input, .filter-select {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      outline: none;
+    }
+    .search-input:focus, .filter-select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 158px;
+      flex: 0 1 auto;
+    }
+    .filter-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.active {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: var(--blue-bd);
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+    .btn-primary:hover { background: #1557b0; }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-bd); }
+    .pill-purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-bd); }
+    .pill-green { background: var(--green-bg); color: var(--green); border-color: var(--green-bd); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-bd); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+      gap: 14px;
+    }
+    .blog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .blog-card:hover {
+      border-color: var(--blue-bd);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08);
+    }
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .date-meta {
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--blue); text-decoration: underline; }
+    .card-summary {
+      margin: 0;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .card-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--subtle);
+      padding-top: 4px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .card-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table.catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.catalog-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.catalog-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.catalog-table tr:last-child td { border-bottom: none; }
+    table.catalog-table tr:hover td { background: #f8fafd; }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .filter-group { flex: 1 1 140px; min-width: 130px; }
+      .toolbar-actions { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-top-header">
+    <nav class="nav-group" aria-label="Portal Navigation">
+      <a class="nav-pill" href="/">&#127968; Overview</a>
+      <a class="nav-pill" href="/?tab=patterns">&#128216; Blog Series (5)</a>
+      <a class="nav-pill" href="/?tab=diagrams">&#128208; Diagrams Atlas (67)</a>
+      <a class="nav-pill" href="/?tab=screenshots">&#128444;&#65039; Live Proofs &amp; Code</a>
+      <a class="nav-pill active" id="nav-link-blogs-catalog" href="/catalog" aria-current="page">&#128218; All Blogs Catalog</a>
+    </nav>
+    <div class="nav-group">
+      <a class="nav-pill cta" id="nav-link-create-blog" href="/create-blog">&#10024; Create Blog</a>
+    </div>
+  </header>
+
+  <main class="catalog-shell">
+    <section class="catalog-hero">
+      <div>
+        <h1>All Architecture Blogs &amp; Guides Catalog</h1>
+        <p>
+          Unified, date-sorted directory combining the 5-Part Multi-Tenant Agentic AI Flagship Series, Companion Synthesis &amp; Red-Team Atlas, and all live AI Studio blogs (including Autonomous DMTA Drug Discovery, Voice/Vision Live Agents, MCP Tool Gateways, and Spanner Graph Memory).
+        </p>
+      </div>
+      <div class="kpi-strip" id="catalog-kpi-strip">
+        <div class="kpi-chip"><div class="kpi-val" id="kpi-total">--</div><div class="kpi-lbl">Total Blogs</div></div>
+        <div class="kpi-chip"><div class="kpi-val" id="kpi-series">--</div><div class="kpi-lbl">Flagship Series</div></div>
+        <div class="kpi-chip"><div class="kpi-val" id="kpi-studio">--</div><div class="kpi-lbl">Studio Blogs</div></div>
+        <div class="kpi-chip"><div class="kpi-val" id="kpi-synced">--</div><div class="kpi-lbl">Slides &amp; Docs</div></div>
+      </div>
+    </section>
+
+    <section class="toolbar-card" aria-label="Catalog Search, Filters and Date Sorting">
+      <div class="filter-group search-wrap">
+        <label class="filter-label" for="catalog-search-input">Search Blogs</label>
+        <input type="search" id="catalog-search-input" class="search-input" placeholder="Search DMTA, Pattern B, CMEK, Spanner, MCP, Voice, RAG..." autocomplete="off" />
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="catalog-filter-source">Collection</label>
+        <select id="catalog-filter-source" class="filter-select">
+          <option value="ALL">All Collections</option>
+          <option value="studio">AI Studio Blogs (DMTA &amp; Custom)</option>
+          <option value="series">Multi-Tenant Flagship Series</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="catalog-filter-category">Category</label>
+        <select id="catalog-filter-category" class="filter-select">
+          <option value="ALL">All Categories</option>
+          <option value="reference_architecture">Reference Architecture</option>
+          <option value="hands_on_runbook">Hands-On Runbook</option>
+          <option value="security_deep_dive">Security Deep Dive</option>
+          <option value="pattern_tradeoff">Pattern Trade-Off</option>
+          <option value="executive_brief">Executive Brief / Synthesis</option>
+          <option value="verification_atlas">Verification Atlas</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="catalog-filter-assets">Assets &amp; Sync</label>
+        <select id="catalog-filter-assets" class="filter-select">
+          <option value="ALL">Any Assets</option>
+          <option value="synced">Google Slides &amp; Docs Synced</option>
+          <option value="video">Includes Video / Audio</option>
+          <option value="code">Includes Starter Code / TF</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="catalog-sort-select">Sort By Date / Field</label>
+        <select id="catalog-sort-select" class="filter-select">
+          <option value="updated_desc">Newest Updated First</option>
+          <option value="created_desc">Newest Published First</option>
+          <option value="created_asc">Oldest Published First</option>
+          <option value="title_asc">Title (A &rarr; Z)</option>
+          <option value="assets_desc">Most Diagrams &amp; Slides</option>
+        </select>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="btn active" id="catalog-view-cards" title="Grid Card View">Cards</button>
+        <button type="button" class="btn" id="catalog-view-table" title="Compact Table View">Table</button>
+        <button type="button" class="btn" id="catalog-reset-btn">Reset</button>
+        <button type="button" class="btn" id="catalog-refresh-btn" title="Refresh live GCS Studio blogs">&#8635; Reload</button>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <div><span class="pill pill-blue" id="catalog-match-count">Loading catalog...</span></div>
+      <div id="catalog-sort-summary" style="font-size:12px; color:var(--subtle);"></div>
+    </div>
+
+    <div id="catalog-cards-container" class="cards-grid"></div>
+    <div id="catalog-table-container" class="table-wrap hidden"></div>
+    <div id="catalog-empty-state" class="empty-box hidden"></div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        items: [],
+        viewMode: 'cards',
+      };
+
+      const searchInput = document.getElementById('catalog-search-input');
+      const sourceSel = document.getElementById('catalog-filter-source');
+      const catSel = document.getElementById('catalog-filter-category');
+      const assetsSel = document.getElementById('catalog-filter-assets');
+      const sortSel = document.getElementById('catalog-sort-select');
+      const btnCards = document.getElementById('catalog-view-cards');
+      const btnTable = document.getElementById('catalog-view-table');
+      const btnReset = document.getElementById('catalog-reset-btn');
+      const btnRefresh = document.getElementById('catalog-refresh-btn');
+      const matchPill = document.getElementById('catalog-match-count');
+      const sortSummary = document.getElementById('catalog-sort-summary');
+      const cardsBox = document.getElementById('catalog-cards-container');
+      const tableBox = document.getElementById('catalog-table-container');
+      const emptyBox = document.getElementById('catalog-empty-state');
+
+      function el(tag, attrs, ...children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === null || v === undefined || v === false) continue;
+            if (k === 'className') node.className = v;
+            else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
+            else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+            else node.setAttribute(k, String(v));
+          }
+        }
+        for (const ch of children.flat()) {
+          if (ch === null || ch === undefined || ch === false) continue;
+          node.appendChild(typeof ch === 'string' ? document.createTextNode(ch) : ch);
+        }
+        return node;
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        return String(iso).slice(0, 10);
+      }
+
+      function parseTs(iso) {
+        const t = Date.parse(iso || '');
+        return Number.isFinite(t) ? t : 0;
+      }
+
+      function applyQueryParamsToControls() {
+        const p = new URLSearchParams(window.location.search);
+        if (p.get('q')) searchInput.value = p.get('q');
+        if (p.get('source') && sourceSel.querySelector(`option[value="${CSS.escape(p.get('source'))}"]`)) {
+          sourceSel.value = p.get('source');
+        }
+        if (p.get('category') && catSel.querySelector(`option[value="${CSS.escape(p.get('category'))}"]`)) {
+          catSel.value = p.get('category');
+        }
+        if (p.get('assets') && assetsSel.querySelector(`option[value="${CSS.escape(p.get('assets'))}"]`)) {
+          assetsSel.value = p.get('assets');
+        }
+        if (p.get('sort') && sortSel.querySelector(`option[value="${CSS.escape(p.get('sort'))}"]`)) {
+          sortSel.value = p.get('sort');
+        }
+        if (p.get('view') === 'table') {
+          state.viewMode = 'table';
+          btnTable.classList.add('active');
+          btnCards.classList.remove('active');
+        }
+      }
+
+      function syncUrlFromControls() {
+        try {
+          const u = new URL(window.location.href);
+          const setOrDel = (k, val, defVal) => {
+            if (val && val !== defVal) u.searchParams.set(k, val);
+            else u.searchParams.delete(k);
+          };
+          setOrDel('q', searchInput.value.trim(), '');
+          setOrDel('source', sourceSel.value, 'ALL');
+          setOrDel('category', catSel.value, 'ALL');
+          setOrDel('assets', assetsSel.value, 'ALL');
+          setOrDel('sort', sortSel.value, 'updated_desc');
+          setOrDel('view', state.viewMode, 'cards');
+          history.replaceState(null, '', u.pathname + u.search);
+        } catch (_) {}
+      }
+
+      function getFilteredAndSorted() {
+        const q = searchInput.value.trim().toLowerCase();
+        const src = sourceSel.value;
+        const cat = catSel.value;
+        const assets = assetsSel.value;
+        const sortBy = sortSel.value;
+
+        let list = state.items.filter((it) => {
+          if (src !== 'ALL' && it.source !== src) return false;
+          if (cat !== 'ALL' && it.category !== cat) return false;
+          if (assets === 'synced' && !it.workspaceSynced) return false;
+          if (assets === 'video' && !it.hasVideo) return false;
+          if (assets === 'code' && !it.hasStarterCode) return false;
+          if (q) {
+            const hay = [
+              it.title, it.subtitle, it.slug, it.categoryLabel, it.domain, it.audience, it.collectionLabel,
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list = list.slice().sort((a, b) => {
+          if (sortBy === 'updated_desc') {
+            return (parseTs(b.updatedAt) - parseTs(a.updatedAt)) || (parseTs(b.createdAt) - parseTs(a.createdAt)) || a.title.localeCompare(b.title);
+          }
+          if (sortBy === 'created_desc') {
+            return (parseTs(b.createdAt) - parseTs(a.createdAt)) || (parseTs(b.updatedAt) - parseTs(a.updatedAt)) || a.title.localeCompare(b.title);
+          }
+          if (sortBy === 'created_asc') {
+            return (parseTs(a.createdAt) - parseTs(b.createdAt)) || a.title.localeCompare(b.title);
+          }
+          if (sortBy === 'title_asc') {
+            return a.title.localeCompare(b.title);
+          }
+          if (sortBy === 'assets_desc') {
+            const scoreA = (a.diagramCount || 0) + (a.slideCount || 0);
+            const scoreB = (b.diagramCount || 0) + (b.slideCount || 0);
+            return (scoreB - scoreA) || (parseTs(b.updatedAt) - parseTs(a.updatedAt));
+          }
+          return 0;
+        });
+        return list;
+      }
+
+      function renderCards(items) {
+        const nodes = items.map((it) => {
+          const srcPill = el(
+            'span',
+            { className: 'pill ' + (it.source === 'studio' ? 'pill-purple' : 'pill-blue') },
+            it.source === 'studio' ? 'Studio Blog' : 'Flagship Series'
+          );
+          const catPill = el('span', { className: 'pill' }, it.categoryLabel || it.category);
+          const syncPill = it.workspaceSynced
+            ? el('span', { className: 'pill pill-green' }, 'Slides & Docs Synced')
+            : null;
+          const dateEl = el(
+            'span',
+            { className: 'date-meta', title: 'Published: ' + fmtDate(it.createdAt) + ' · Updated: ' + fmtDate(it.updatedAt) },
+            'Pub ' + fmtDate(it.createdAt) + ' · Upd ' + fmtDate(it.updatedAt)
+          );
+
+          const stats = el('div', { className: 'card-stats' },
+            el('span', null, `${it.diagramCount || 0} Diagrams`),
+            el('span', null, `${it.slideCount || 0} Slides`),
+            it.hasVideo ? el('span', null, it.videoLabel || 'Video / Audio') : null,
+            it.qualityBadge ? el('span', null, it.qualityBadge) : null
+          );
+
+          const actions = el('div', { className: 'card-actions' },
+            el('a', { className: 'btn btn-primary', href: it.readerUrl }, 'Read Blog'),
+            it.slidesUrl ? el('a', { className: 'btn', href: it.slidesUrl, target: '_blank', rel: 'noopener' }, 'Google Slides ↗') : null,
+            it.docUrl ? el('a', { className: 'btn', href: it.docUrl, target: '_blank', rel: 'noopener' }, 'Google Doc ↗') : null,
+            it.diagramsUrl ? el('a', { className: 'btn', href: it.diagramsUrl }, 'Diagrams') : null
+          );
+
+          return el('article', { className: 'blog-card', 'data-slug': it.slug, 'data-source': it.source },
+            el('div', { className: 'card-top-row' },
+              el('div', { className: 'badge-row' }, srcPill, catPill, syncPill),
+              dateEl
+            ),
+            el('h2', { className: 'card-title' }, el('a', { href: it.readerUrl }, it.title)),
+            el('p', { className: 'card-summary' }, it.subtitle || ''),
+            stats,
+            actions
+          );
+        });
+        cardsBox.replaceChildren(...nodes);
+      }
+
+      function renderTable(items) {
+        const thead = el('thead', null, el('tr', null,
+          el('th', null, 'Published'),
+          el('th', null, 'Updated'),
+          el('th', null, 'Blog Title & Summary'),
+          el('th', null, 'Collection & Category'),
+          el('th', null, 'Assets'),
+          el('th', null, 'Direct Links')
+        ));
+        const rows = items.map((it) => el('tr', { 'data-slug': it.slug },
+          el('td', { style: { fontFamily: 'var(--mono)', fontSize: '11.5px', whiteSpace: 'nowrap' } }, fmtDate(it.createdAt)),
+          el('td', { style: { fontFamily: 'var(--mono)', fontSize: '11.5px', whiteSpace: 'nowrap' } }, fmtDate(it.updatedAt)),
+          el('td', null,
+            el('div', { style: { fontWeight: '800', marginBottom: '2px' } },
+              el('a', { href: it.readerUrl, style: { color: 'var(--ink)', textDecoration: 'none' } }, it.title)
+            ),
+            el('div', { style: { fontSize: '11.5px', color: 'var(--muted)' } }, it.subtitle || '')
+          ),
+          el('td', null,
+            el('div', { className: 'badge-row' },
+              el('span', { className: 'pill ' + (it.source === 'studio' ? 'pill-purple' : 'pill-blue') }, it.source === 'studio' ? 'Studio' : 'Series'),
+              el('span', { className: 'pill' }, it.categoryLabel || it.category)
+            )
+          ),
+          el('td', { style: { whiteSpace: 'nowrap', fontSize: '11.5px', color: 'var(--muted)' } },
+            `${it.diagramCount || 0}d · ${it.slideCount || 0}s` + (it.hasVideo ? ' · Video' : '')
+          ),
+          el('td', null,
+            el('div', { className: 'badge-row', style: { flexWrap: 'nowrap' } },
+              el('a', { className: 'btn btn-primary', style: { padding: '4px 8px', fontSize: '11px' }, href: it.readerUrl }, 'Read'),
+              it.slidesUrl ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.slidesUrl, target: '_blank', rel: 'noopener' }, 'Slides ↗') : null,
+              it.docUrl ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.docUrl, target: '_blank', rel: 'noopener' }, 'Doc ↗') : null
+            )
+          )
+        ));
+        tableBox.replaceChildren(el('table', { className: 'catalog-table' }, thead, el('tbody', null, ...rows)));
+      }
+
+      function render() {
+        syncUrlFromControls();
+        const filtered = getFilteredAndSorted();
+        matchPill.textContent = `Showing ${filtered.length} of ${state.items.length} blogs`;
+        const sortLabel = sortSel.options[sortSel.selectedIndex]?.textContent || '';
+        sortSummary.textContent = `Sorted by: ${sortLabel}`;
+
+        if (!filtered.length) {
+          cardsBox.classList.add('hidden');
+          tableBox.classList.add('hidden');
+          emptyBox.classList.remove('hidden');
+          emptyBox.replaceChildren(
+            el('div', { style: { fontWeight: '700', marginBottom: '6px', color: 'var(--ink)' } }, 'No blogs match your current filters.'),
+            el('div', { style: { fontSize: '12.5px' } }, 'Try clearing the search query or clicking Reset to view all Flagship Series and Studio blogs.')
+          );
+          return;
+        }
+        emptyBox.classList.add('hidden');
+        if (state.viewMode === 'table') {
+          cardsBox.classList.add('hidden');
+          tableBox.classList.remove('hidden');
+          renderTable(filtered);
+        } else {
+          tableBox.classList.add('hidden');
+          cardsBox.classList.remove('hidden');
+          renderCards(filtered);
+        }
+      }
+
+      async function loadCatalog(refreshGcs) {
+        matchPill.textContent = 'Loading catalog...';
+        try {
+          const url = '/api/blogs/catalog' + (refreshGcs ? '?refresh=1' : '');
+          const res = await fetch(url);
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+          state.items = Array.isArray(data.items) ? data.items : [];
+          document.getElementById('kpi-total').textContent = String(state.items.length);
+          document.getElementById('kpi-series').textContent = String(data.counts?.series ?? state.items.filter((x) => x.source === 'series').length);
+          document.getElementById('kpi-studio').textContent = String(data.counts?.studio ?? state.items.filter((x) => x.source === 'studio').length);
+          document.getElementById('kpi-synced').textContent = String(data.counts?.synced ?? state.items.filter((x) => x.workspaceSynced).length);
+          render();
+        } catch (err) {
+          matchPill.textContent = 'Catalog load error';
+          cardsBox.classList.add('hidden');
+          tableBox.classList.add('hidden');
+          emptyBox.classList.remove('hidden');
+          emptyBox.replaceChildren(el('div', null, 'Failed to load blog catalog: ' + String(err.message || err)));
+        }
+      }
+
+      searchInput.addEventListener('input', render);
+      sourceSel.addEventListener('change', render);
+      catSel.addEventListener('change', render);
+      assetsSel.addEventListener('change', render);
+      sortSel.addEventListener('change', render);
+      btnCards.addEventListener('click', () => {
+        state.viewMode = 'cards';
+        btnCards.classList.add('active');
+        btnTable.classList.remove('active');
+        render();
+      });
+      btnTable.addEventListener('click', () => {
+        state.viewMode = 'table';
+        btnTable.classList.add('active');
+        btnCards.classList.remove('active');
+        render();
+      });
+      btnReset.addEventListener('click', () => {
+        searchInput.value = '';
+        sourceSel.value = 'ALL';
+        catSel.value = 'ALL';
+        assetsSel.value = 'ALL';
+        sortSel.value = 'updated_desc';
+        render();
+      });
+      btnRefresh.addEventListener('click', () => loadCatalog(true));
+
+      applyQueryParamsToControls();
+      loadCatalog(false);
+    })();
+  </script>
+</body>
+</html>

@@ -1122,6 +1122,7 @@
           </details>
           <button type="button" class="btn btn-sm" id="btn-new-blog-planner" title="Open the interactive Outline & Diagram Planner to start a new blog">+ New Blog</button>
           <button type="button" class="btn btn-sm" id="btn-toggle-sidebar" title="Toggle prompt composer sidebar for full-width diagrams">Full-Width</button>
+          <a class="btn btn-sm" id="nav-link-blogs-catalog" href="/catalog" title="Browse All Blogs Catalog sorted by date with filters">&#128218; All Blogs</a>
           <a class="btn btn-sm" href="/">&larr; Portal</a>
         </div>
       </div>
@@ -1285,6 +1286,25 @@
           </div>
         </div>
         <div class="card-body">
+          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:9px;">
+            <input type="search" id="lib-search-input" placeholder="Filter blogs (e.g. DMTA, MCP, Spanner)..." style="width:100%; padding:6px 9px; font-size:11.5px; border:1px solid #cbd5e1; border-radius:7px; color:#0f172a; background:#ffffff;" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <select id="lib-filter-category" aria-label="Filter library by category" style="padding:5px 7px; font-size:11px; border:1px solid #cbd5e1; border-radius:7px; color:#0f172a; background:#ffffff;">
+                <option value="ALL">All Categories</option>
+                <option value="reference_architecture">Reference Arch</option>
+                <option value="hands_on_runbook">Hands-On Runbook</option>
+                <option value="security_deep_dive">Security Deep Dive</option>
+                <option value="pattern_tradeoff">Pattern Trade-Off</option>
+                <option value="executive_brief">Executive Brief</option>
+              </select>
+              <select id="lib-sort-select" aria-label="Sort library by date" style="padding:5px 7px; font-size:11px; border:1px solid #cbd5e1; border-radius:7px; color:#0f172a; background:#ffffff;">
+                <option value="created_desc">Newest Created</option>
+                <option value="updated_desc">Newest Updated</option>
+                <option value="created_asc">Oldest Created</option>
+                <option value="title_asc">Title (A-Z)</option>
+              </select>
+            </div>
+          </div>
           <div class="lib-list" id="library-list">
             <div class="hint">No generated blogs yet. Enter a prompt above to generate your first complete asset bundle.</div>
           </div>

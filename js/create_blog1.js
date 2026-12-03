@@ -1264,12 +1264,37 @@
     const container = document.getElementById('library-list');
     const countPill = document.getElementById('lib-count');
     if (!container) return;
-    if (countPill) countPill.textContent = String(state.blogs.length);
     if (!state.blogs.length) {
+      if (countPill) countPill.textContent = '0';
       container.replaceChildren(el('div', { className: 'hint' }, 'No created blogs saved yet. Compose a prompt above and generate your first complete asset bundle.'));
       return;
     }
-    const items = state.blogs.map((b) => {
+    const q = ((document.getElementById('lib-search-input')?.value) || '').trim().toLowerCase();
+    const catFilter = (document.getElementById('lib-filter-category')?.value) || 'ALL';
+    const sortBy = (document.getElementById('lib-sort-select')?.value) || 'created_desc';
+    const toTs = (s) => { const t = Date.parse(s || ''); return Number.isFinite(t) ? t : 0; };
+    const filtered = state.blogs
+      .filter((b) => {
+        if (catFilter !== 'ALL' && (b.category || 'reference_architecture') !== catFilter) return false;
+        if (q) {
+          const hay = [b.title, b.slug, b.subtitle, b.category, b.domain].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .slice()
+      .sort((a, b) => {
+        if (sortBy === 'updated_desc') return (toTs(b.updatedAt) - toTs(a.updatedAt)) || (toTs(b.createdAt) - toTs(a.createdAt));
+        if (sortBy === 'created_asc') return toTs(a.createdAt) - toTs(b.createdAt);
+        if (sortBy === 'title_asc') return String(a.title || a.slug).localeCompare(String(b.title || b.slug));
+        return (toTs(b.createdAt) - toTs(a.createdAt)) || (toTs(b.updatedAt) - toTs(a.updatedAt));
+      });
+    if (countPill) countPill.textContent = filtered.length === state.blogs.length ? String(state.blogs.length) : `${filtered.length}/${state.blogs.length}`;
+    if (!filtered.length) {
+      container.replaceChildren(el('div', { className: 'hint' }, 'No studio blogs match the current filter.'));
+      return;
+    }
+    const items = filtered.map((b) => {
       const isAct = b.slug === state.activeSlug;
       const isConfirm = state.confirmDeleteSlug === b.slug;
       const card = el('div', {
@@ -3290,6 +3315,12 @@
 
     document.getElementById('btn-refresh-caps').addEventListener('click', refreshCapabilities);
     document.getElementById('btn-refresh-lib').addEventListener('click', () => refreshLibrary(false, true));
+    const libSearchEl = document.getElementById('lib-search-input');
+    if (libSearchEl) libSearchEl.addEventListener('input', renderLibrary);
+    const libCatEl = document.getElementById('lib-filter-category');
+    if (libCatEl) libCatEl.addEventListener('change', renderLibrary);
+    const libSortEl = document.getElementById('lib-sort-select');
+    if (libSortEl) libSortEl.addEventListener('change', renderLibrary);
 
     document.querySelectorAll('#asset-tablist .wtab').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));

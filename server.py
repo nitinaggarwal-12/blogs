@@ -1336,6 +1336,231 @@ def sanitize_html_fragment_allowlist(raw_html: str, max_len: int = 200_000) -> s
     return "".join(parser.out)
 
 
+_STUDIO_CATEGORY_LABELS = {
+    "reference_architecture": "Reference Architecture",
+    "hands_on_runbook": "Hands-On Runbook",
+    "security_deep_dive": "Security Deep Dive",
+    "pattern_tradeoff": "Pattern Trade-Off",
+    "executive_brief": "Executive Brief / Synthesis",
+    "verification_atlas": "Verification Atlas",
+}
+
+
+def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
+    """Build the unified All-Blogs Catalog merging the Flagship Series + Companion Guides + Live AI Studio Blogs."""
+    cvm_path = ROOT_DIR / "slides" / "cloud_viewer_manifest.json"
+    cvm: Dict[str, Any] = {}
+    if cvm_path.is_file():
+        try:
+            cvm = json.loads(cvm_path.read_text(encoding="utf-8"))
+        except Exception:
+            cvm = {}
+    slides_map = cvm.get("slides", {}) if isinstance(cvm, dict) else {}
+    docs_map = cvm.get("docs", {}) if isinstance(cvm, dict) else {}
+
+    series_specs = [
+        {
+            "slug": "ws1-reference-architecture-taxonomy-and-5hop-baseline",
+            "manifestKey": "WS1",
+            "title": "Part 1 · Reference Architecture, Taxonomy & 5-Hop Control Plane Baseline",
+            "subtitle": "Architectural taxonomy decoupling the 80% shared cryptographic 5-Hop control plane (ALB, STS/DPoP, ARD, Model Armor, ADK) from the 20% perimeter delta.",
+            "category": "reference_architecture",
+            "createdAt": "2026-10-15T00:00:00Z",
+            "diagramCount": 14,
+            "hasVideo": True,
+            "videoLabel": "2 Videos (Slides + Live Meet)",
+            "hasStarterCode": True,
+            "readerUrl": "/?tab=patterns&ws=WS1&doc=blogs%2Fws1-reference-architecture-taxonomy-and-5hop-baseline.md",
+            "diagramsUrl": "/blogs/ws1/diagrams",
+            "qualityBadge": "5-Part Flagship · Verified",
+        },
+        {
+            "slug": "ws2-pattern-a-pooled-architecture",
+            "manifestKey": "WS2",
+            "title": "Part 2 · Pattern A: High-Density Pooled Multi-Tenant Architecture",
+            "subtitle": "Shared Cloud Run Gen2 gVisor runtime, Gemini 2.5 Flash 89.1% prefix cache efficiency, AlloyDB FORCE RLS, and 10/10 breach simulation proofs.",
+            "category": "pattern_tradeoff",
+            "createdAt": "2026-10-18T00:00:00Z",
+            "diagramCount": 12,
+            "hasVideo": True,
+            "videoLabel": "2 Videos (Slides + Live Meet)",
+            "hasStarterCode": True,
+            "readerUrl": "/?tab=patterns&ws=WS2&doc=blogs%2Fws2-pattern-a-pooled-architecture.md",
+            "diagramsUrl": "/blogs/ws2/diagrams",
+            "qualityBadge": "5-Part Flagship · 10/10 Breach Proofs",
+        },
+        {
+            "slug": "ws3-pattern-b-sovereign-silos",
+            "manifestKey": "WS3",
+            "title": "Part 3 · Pattern B: Zero-Trust Sovereign Silos (VPC-SC, Confidential GKE & CMEK)",
+            "subtitle": "Dedicated tenant projects with IAM Principal Access Boundaries, VPC-SC + REP PSC, AMD SEV-SNP CPU + Intel TDX/H100 GPU, and <=30s Cloud KMS kill-switch (<60s SLA).",
+            "category": "security_deep_dive",
+            "createdAt": "2026-10-21T00:00:00Z",
+            "diagramCount": 11,
+            "hasVideo": True,
+            "videoLabel": "2 Videos (Slides + Live Meet)",
+            "hasStarterCode": True,
+            "readerUrl": "/?tab=patterns&ws=WS3&doc=blogs%2Fws3-pattern-b-sovereign-silos.md",
+            "diagramsUrl": "/blogs/ws3/diagrams",
+            "qualityBadge": "5-Part Flagship · Sovereign Silo",
+        },
+        {
+            "slug": "ws4-pattern-c-hybrid-dynamic-tiering",
+            "manifestKey": "WS4",
+            "title": "Part 4 · Pattern C: Dynamic Hybrid Bridge & Zero-Downtime Tier Graduation",
+            "subtitle": "Hub-and-spoke Private Service Connect (PSC) routing 950 pooled + 50 dedicated spoke tenants with atomic dual-write graduation and zero downtime.",
+            "category": "pattern_tradeoff",
+            "createdAt": "2026-10-24T00:00:00Z",
+            "diagramCount": 12,
+            "hasVideo": True,
+            "videoLabel": "2 Videos (Slides + Live Meet)",
+            "hasStarterCode": True,
+            "readerUrl": "/?tab=patterns&ws=WS4&doc=blogs%2Fws4-pattern-c-hybrid-dynamic-tiering.md",
+            "diagramsUrl": "/blogs/ws4/diagrams",
+            "qualityBadge": "5-Part Flagship · Zero-Downtime",
+        },
+        {
+            "slug": "ws5-decision-guide-and-agentic-triad",
+            "manifestKey": "WS5",
+            "title": "Part 5 · Executive Decision Guide & Multi-Tenant Agentic Triad Capstone",
+            "subtitle": "2-question CISO topology decision tree, Pattern A/B/C MCDA scoring matrix, dynamic skill delegation, and 10-week GA production rollout roadmap.",
+            "category": "executive_brief",
+            "createdAt": "2026-10-27T00:00:00Z",
+            "diagramCount": 11,
+            "hasVideo": True,
+            "videoLabel": "2 Videos (Slides + Live Meet)",
+            "hasStarterCode": True,
+            "readerUrl": "/?tab=patterns&ws=WS5&doc=blogs%2Fws5-decision-guide-and-agentic-triad.md",
+            "diagramsUrl": "/blogs/ws5/diagrams",
+            "qualityBadge": "5-Part Flagship · Capstone",
+        },
+        {
+            "slug": "all-end-to-end-workstream-and-diagram-guide",
+            "manifestKey": "ALL",
+            "title": "Master Synthesis · End-to-End Multi-Tenant Agentic AI Architecture Guide",
+            "subtitle": "Unified executive synthesis spanning Parts 1–5, all 12 approved blueprints, 25-slide program deck, and cross-pattern governance baselines.",
+            "category": "executive_brief",
+            "createdAt": "2026-10-30T00:00:00Z",
+            "diagramCount": 67,
+            "hasVideo": False,
+            "videoLabel": "",
+            "hasStarterCode": True,
+            "readerUrl": "/?tab=patterns&ws=ALL&doc=docs%2FEND-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
+            "diagramsUrl": "/?tab=diagrams",
+            "qualityBadge": "Master Compendium · 67 Diagrams",
+        },
+        {
+            "slug": "saas-10-visual-verification-and-redteam-atlas",
+            "manifestKey": "ATLAS",
+            "title": "10-SaaS Multi-Cloud Visual Verification & Red-Team Atlas",
+            "subtitle": "Live verified GCP Cloud Console & Commercial SaaS UI proofs (ThoughtSpot, Jira, AWS Bedrock AgentCore MCP federation) across 30/30 cross-pattern flows.",
+            "category": "verification_atlas",
+            "createdAt": "2026-11-18T00:00:00Z",
+            "diagramCount": 20,
+            "hasVideo": False,
+            "videoLabel": "",
+            "hasStarterCode": True,
+            "readerUrl": "/?tab=patterns&ws=ALL&doc=blogs%2Fsaas-10-visual-verification-and-redteam-atlas.md",
+            "diagramsUrl": "/?tab=screenshots",
+            "qualityBadge": "Live Proofs · 25 Retina Captures",
+        },
+    ]
+
+    items: list[Dict[str, Any]] = []
+    for sp in series_specs:
+        mk = sp["manifestKey"]
+        s_ent = slides_map.get(mk, {})
+        d_ent = docs_map.get(mk, {})
+        slides_url = s_ent.get("googleSlidesEditUrl") or s_ent.get("webViewLink") or ""
+        doc_url = d_ent.get("googleDocsEditUrl") or d_ent.get("webViewLink") or ""
+        upd_candidates = [x for x in (s_ent.get("syncedAt"), d_ent.get("syncedAt"), sp["createdAt"]) if x]
+        updated_at = max(upd_candidates) if upd_candidates else sp["createdAt"]
+        items.append(
+            {
+                "slug": sp["slug"],
+                "title": sp["title"],
+                "subtitle": sp["subtitle"],
+                "source": "series",
+                "collectionLabel": "Multi-Tenant Flagship Series",
+                "category": sp["category"],
+                "categoryLabel": _STUDIO_CATEGORY_LABELS.get(sp["category"], "Reference Architecture"),
+                "domain": "Multi-Tenant Agentic AI",
+                "audience": "Enterprise Architects, CISOs & Platform Engineers",
+                "createdAt": sp["createdAt"],
+                "updatedAt": updated_at,
+                "diagramCount": sp["diagramCount"],
+                "slideCount": int(s_ent.get("slideCount") or 12),
+                "hasVideo": sp["hasVideo"],
+                "videoLabel": sp["videoLabel"],
+                "hasStarterCode": sp["hasStarterCode"],
+                "workspaceSynced": bool(slides_url and doc_url),
+                "readerUrl": sp["readerUrl"],
+                "slidesUrl": slides_url,
+                "docUrl": doc_url,
+                "diagramsUrl": sp["diagramsUrl"],
+                "qualityBadge": sp["qualityBadge"],
+            }
+        )
+
+    studio_blogs: list[Dict[str, Any]] = []
+    try:
+        studio_blogs = create_blog1_mod.list_blogs(refresh_gcs=refresh_gcs)
+    except Exception:
+        studio_blogs = []
+
+    for b in studio_blogs:
+        slug = str(b.get("slug") or "").strip()
+        if not slug:
+            continue
+        cat_id = str(b.get("category") or "reference_architecture").strip()
+        ws_sync = b.get("workspaceSync") if isinstance(b.get("workspaceSync"), dict) else {}
+        slides_url = ws_sync.get("slidesUrl") or ""
+        doc_url = ws_sync.get("docUrl") or ""
+        audio_tracks = int(b.get("audioTracks") or 0)
+        q_pass = int(b.get("qualityPassed") or 0)
+        q_tot = int(b.get("qualityTotal") or 13)
+        judge_score = b.get("judgeScore")
+        q_badge = f"Gate {q_pass}/{q_tot}" + (f" · Judge {judge_score}/100" if judge_score else "")
+        items.append(
+            {
+                "slug": slug,
+                "title": str(b.get("title") or slug),
+                "subtitle": str(b.get("subtitle") or ""),
+                "source": "studio",
+                "collectionLabel": "AI Studio Blog",
+                "category": cat_id,
+                "categoryLabel": _STUDIO_CATEGORY_LABELS.get(cat_id, cat_id.replace("_", " ").title()),
+                "domain": str(b.get("domain") or "Google Cloud Architecture"),
+                "audience": str(b.get("audience") or "Solutions Architects & Engineers"),
+                "createdAt": str(b.get("createdAt") or ""),
+                "updatedAt": str(b.get("updatedAt") or b.get("createdAt") or ""),
+                "diagramCount": int(b.get("diagramCount") or 6),
+                "slideCount": int(b.get("slideCount") or 12),
+                "hasVideo": audio_tracks > 0,
+                "videoLabel": f"{audio_tracks} Narrated Slides" if audio_tracks > 0 else "",
+                "hasStarterCode": bool(b.get("includeStarterCode", True)),
+                "workspaceSynced": bool(ws_sync.get("status") == "SYNCED" and slides_url and doc_url),
+                "readerUrl": f"/create-blog?slug={urllib.parse.quote(slug)}",
+                "slidesUrl": slides_url,
+                "docUrl": doc_url,
+                "diagramsUrl": f"/create-blog?slug={urllib.parse.quote(slug)}",
+                "qualityBadge": q_badge,
+            }
+        )
+
+    items.sort(key=lambda x: (x.get("updatedAt") or "", x.get("createdAt") or "", x.get("title") or ""), reverse=True)
+    return {
+        "ok": True,
+        "total": len(items),
+        "counts": {
+            "series": sum(1 for x in items if x["source"] == "series"),
+            "studio": sum(1 for x in items if x["source"] == "studio"),
+            "synced": sum(1 for x in items if x["workspaceSynced"]),
+        },
+        "items": items,
+    }
+
+
 class PortalRequestHandler(BaseHTTPRequestHandler):
     def _send_security_headers(self) -> None:
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -1748,6 +1973,22 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_html(200, html_text.encode("utf-8"))
             return
 
+
+        if path in ("/catalog", "/catalog/", "/blogs", "/blogs/"):
+            tpl_path = ROOT_DIR / "templates" / "blogs_catalog_page.html"
+            if not tpl_path.is_file():
+                self._send_json(404, {"ok": False, "error": "Template missing: blogs_catalog_page.html"})
+                return
+            self._send_html(200, tpl_path.read_text(encoding="utf-8").encode("utf-8"))
+            return
+
+        if path == "/api/blogs/catalog":
+            want_refresh = qs.get("refresh", [""])[0] == "1"
+            try:
+                self._send_json(200, _build_unified_blogs_catalog(refresh_gcs=want_refresh))
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "code": "CATALOG_ERROR", "error": str(exc)[:220]})
+            return
 
         if path in ("/create-blog", "/create-blog/"):
             tpl_path = ROOT_DIR / "templates" / "create_blog1_page.html"

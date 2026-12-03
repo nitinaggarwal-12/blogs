@@ -861,6 +861,34 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertIn("scripts/run_deep_forensic_audit.py", hook_txt)
         self.assertIn("unittest discover", hook_txt)
 
+    # -------------------------------------------------------------------------
+    # GATE U-12: Unified All-Blogs Catalog (`/catalog`, `/api/blogs/catalog`)
+    # -------------------------------------------------------------------------
+    def test_gate_u12_unified_all_blogs_catalog_and_studio_date_filters(self) -> None:
+        cat_html = (ROOT_DIR / "templates/blogs_catalog_page.html").read_text(encoding="utf-8")
+        for req_id in (
+            'id="catalog-search-input"',
+            'id="catalog-filter-source"',
+            'id="catalog-filter-category"',
+            'id="catalog-filter-assets"',
+            'id="catalog-sort-select"',
+            'id="catalog-view-cards"',
+            'id="catalog-view-table"',
+        ):
+            self.assertIn(req_id, cat_html, f"[Gate U-12] blogs_catalog_page.html missing {req_id}")
+        self.assertNotIn("innerHTML", cat_html, "[Gate U-12] blogs_catalog_page.html must use safe DOM nodes (0 innerHTML)")
+
+        hdr_html = (ROOT_DIR / "templates/header.html").read_text(encoding="utf-8")
+        self.assertIn('id="nav-link-blogs-catalog"', hdr_html, "[Gate U-12] header.html missing 1-click All Blogs catalog link")
+
+        cb_html = (ROOT_DIR / "templates/create_blog1_page.html").read_text(encoding="utf-8")
+        for sid in ('id="lib-search-input"', 'id="lib-filter-category"', 'id="lib-sort-select"'):
+            self.assertIn(sid, cb_html, f"[Gate U-12] create_blog1_page.html sidebar library missing {sid}")
+
+        srv_txt = (ROOT_DIR / "server.py").read_text(encoding="utf-8")
+        self.assertIn('path == "/api/blogs/catalog"', srv_txt)
+        self.assertIn('"/catalog"', srv_txt)
+
 
 if __name__ == "__main__":
     unittest.main()
