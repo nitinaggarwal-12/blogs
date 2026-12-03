@@ -122,7 +122,7 @@ In Pattern B, FinVault operates on **Control 3B** (a dedicated regional single-t
 
 A critical blindspot in sovereign designs is assuming that disabling a Cloud KMS key halts every Google Cloud storage engine instantaneously. In reality, native GCP storage services validate cached Key Encryption Keys (`KEKs`) asynchronously (up to `5 minutes` on **AlloyDB**, `10 minutes` on **Cloud SQL** and **Cloud Firestore**, up to `1 hour` for full **BigQuery** metadata/cache eviction after uncached reads fail, and up to `3 hours` on **Spanner**, while mounted GKE persistent disks and in-memory **Memorystore** clusters continue serving warm RAM). Pattern B closes that gap at the **agent runtime gateway** via four deterministic steps to guarantee a sub-60-second (`41.2s` verified) full enclave halt:
 
-1. **Instant HSM Key Disablement (`~0.5s`):** FinVault's CISO disables `finvault-silo-cmek` (`gcloud kms keys versions disable`) in FinVault's **FIPS 140-3 Level 3 Cloud HSM** keyring, immediately rejecting all new KMS `Decrypt`/`Encrypt` calls.
+1. **Instant HSM Key Disablement (sub-second):** FinVault's CISO disables `finvault-silo-cmek` (`gcloud kms keys versions disable`) in FinVault's **FIPS 140-3 Level 3 Cloud HSM** keyring, immediately rejecting all new KMS `Decrypt`/`Encrypt` calls.
 2. **Active KMS Liveness Heartbeat (`<= 30s` poll within `60s` SLA):** Every active orchestrator and inference worker executes a `<= 30s` `kms.encrypt(ping)` heartbeat (plus per-turn preflight) against `finvault-silo-cmek` and trips its local `CMEK_LOCKED` circuit breaker immediately on `FAILED_PRECONDITION` (`<= 30s` poll + `<5s` cache unlink + `~5.7s` drain stays strictly below `60s`).
 3. **Scoped L1 Cache Eviction (`<5s`):** Because **Memorystore** CMEK encrypts persistence rather than live RAM, the runtime controller runs cursor-based `SCAN + UNLINK` across FinVault's dedicated **Memorystore** instance in `<5s` so zero cached prompt or session tokens survive in memory.
 4. **Deterministic `HTTP 423 Locked` & SCC Audit:** In-flight turns halt (`41.2s` total elapsed), returning `HTTP 423 Locked` on all subsequent requests and writing an immutable compliance finding to **Security Command Center (`SCC`)** while underlying databases finish asynchronous KEK shutdown as a defense-in-depth backstop.
@@ -131,7 +131,7 @@ A critical blindspot in sovereign designs is assuming that disabling a Cloud KMS
 
 ### VPC Service Controls, Regional PSC Endpoints & 4-Engine Data Locks
 
-Inside the **VPC-SC** perimeter (`0.0.0.0/0` internet egress denied by VPC firewall), outbound calls from the **Agent-to-Anywhere Egress Agent Gateway** route standard Google APIs (`storage.googleapis.com`, `bigquery.googleapis.com`, `dlp.googleapis.com`) over `restricted.googleapis.com` (`199.36.153.4/30`), while multi-label regional endpoints (`modelarmor.<region>.rep.googleapis.com`, `aiplatform.<region>.rep.googleapis.com`) traverse a **regional Private Service Connect (`PSC`) endpoint for Google APIs** paired with an explicit VPC-SC template ingress rule so TLS hostname verification and regional **Model Armor** screening succeed cleanly. Approved third-party SaaS endpoints (`21 CFR Part 11` ECDSA-signed clinical workflows, Jira, and cross-cloud gateways) traverse an explicit mTLS egress proxy over Private PSC or Cloud VPN. Single-tenant **context caching in Gemini** (above the **4,096-token minimum** floor for **up to a 90% discount on cached input tokens**) warms FinVault's regional Gemini instructions within FinVault's dedicated project.
+Inside the **VPC-SC** perimeter (`0.0.0.0/0` internet egress denied by VPC firewall), outbound calls from the **Agent-to-Anywhere Egress Agent Gateway** route standard Google APIs (`storage.googleapis.com`, `bigquery.googleapis.com`, `dlp.googleapis.com`) over `restricted.googleapis.com` (`199.36.153.4/30`), while multi-label regional endpoints (`modelarmor.<region>.rep.googleapis.com`, `aiplatform.<region>.rep.googleapis.com`) traverse a **regional Private Service Connect (`PSC`) endpoint for Google APIs** paired with an explicit VPC-SC template ingress rule so TLS hostname verification and regional **Model Armor** screening succeed cleanly. Approved third-party SaaS endpoints (`21 CFR Part 11` ECDSA-signed clinical workflows, Jira, and cross-cloud gateways) traverse an explicit mTLS egress proxy over Private PSC or Cloud VPN. Single-tenant **context caching in Gemini** (as of November 2026, above the **4,096-token minimum** floor for **up to a 90% discount on cached input tokens** per Google Cloud documentation) warms FinVault's regional Gemini instructions within FinVault's dedicated project.
 
 All four Google Cloud database engines support Pattern B's dedicated Cloud HSM CMEK + runtime kill-switch + intra-tenant RBAC contract:
 
@@ -141,6 +141,41 @@ All four Google Cloud database engines support Pattern B's dedicated Cloud HSM C
 | **Spanner** | Dedicated regional CMEK instance with **Fine-Grained Access Control (FGAC)** roles (`sre_admin`, `compliance_officer`); runtime heartbeat locks turns in `<60s` ahead of native Spanner KEK propagation (`<= 3 hrs`; re-enable within 7 days). |
 | **Cloud Firestore** | Dedicated regional CMEK database partitioning `{tenant_id}:{user_id}:{session_id}` with AEAD envelope encryption; runtime heartbeat + `<5s` Memorystore `UNLINK` lock turns ahead of native `<= 10 min` Firestore KEK poll. |
 | **BigQuery** | Dedicated CMEK datasets (`pattern_b_silo_finvault_cmek_vault`) + policy tags; uncached queries fail closed with `Cloud KMS Error: DISABLED` while runtime heartbeat blocks cached pathways in `<60s` (`<= 1 hr` full metadata/cache SLA). |
+
+Even inside a single-tenant project, **AlloyDB for PostgreSQL** enforces intra-tenant `Tenant ∩ User ∩ Agent` least privilege under a non-bypass (`NOBYPASSRLS`) role so read-only analysts and the SRE Diagnostic Agent cannot mutate restricted Regulatory Compliance Agent dockets *(always pair a `PERMISSIVE` base policy with any `AS RESTRICTIVE` write-RBAC policy; `RESTRICTIVE`-only tables return 0 rows in PostgreSQL)*:
+
+```sql
+CREATE ROLE cymbal_silo_mcp_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
+
+ALTER TABLE regulatory_examination_dockets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE regulatory_examination_dockets FORCE ROW LEVEL SECURITY;
+
+-- 1. PERMISSIVE base policy: restricts reads to verified tenant + Regulatory Compliance Agent
+CREATE POLICY silo_docket_base_rls_policy ON regulatory_examination_dockets
+  AS PERMISSIVE
+  FOR ALL
+  USING (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin', 'read_only_analyst')
+    AND current_setting('app.current_agent_id', true) = 'finvault_regulatory_escalation_agent'
+  )
+  WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''));
+
+-- 2. RESTRICTIVE write RBAC policy: only compliance_officer may UPDATE examination dockets
+CREATE POLICY silo_docket_write_rbac_policy ON regulatory_examination_dockets
+  AS RESTRICTIVE
+  FOR UPDATE
+  USING (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) = 'compliance_officer'
+    AND current_setting('app.current_agent_id', true) = 'finvault_regulatory_escalation_agent'
+  )
+  WITH CHECK (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) = 'compliance_officer'
+    AND current_setting('app.current_agent_id', true) = 'finvault_regulatory_escalation_agent'
+  );
+```
 
 - **Multi-Region Disaster Recovery & Regional Cloud KMS Non-Replication Rule:** Because regional **Cloud KMS** and **Cloud HSM** keys are never replicated across Google Cloud regions, multi-region disaster recovery (`DR`) silos provision an independent customer-held regional KMS keyring in the standby region (for example, `us-east4` paired with primary `us-central1`) and re-encrypt cross-region **AlloyDB** read pools, **Spanner** multi-region configurations, and **Cloud Storage** backups under the standby regional CMEK key. During a sovereign incident, FinVault's revocation runbook disables both the primary and standby regional CMEK key versions in parallel.
 
@@ -185,7 +220,7 @@ Figure 2 traces the sovereign execution and CISO revocation lifecycle across all
 2. **Verify Intra-Tenant Lock & Broker Sovereign Credentials:** **The Vault** verifies `finvault ∩ priya ∩ finvault_regulatory_compliance_agent` before vending short-lived `2LO` HSM-scoped tokens and Priya's `3LO` Jira token.
 3. **Execute Confidential Inference & Sandbox Parsing:** **The Brain** (`AMD SEV-SNP`) hydrates FinVault's dedicated **Cloud Firestore** session and **Memory Bank**, parses settlement logs inside a zero-credential **Agent Sandbox**, and runs inference on Confidential H100 **Gemma 3 (27B)** (`Intel TDX`) or regional **Gemini**.
 4. **Enforce VPC-SC & Regional PSC Egress Screening:** Outbound calls screen prompts and outputs through regional **Model Armor** (via regional PSC endpoint) and **Cloud DLP** (`0.0.0.0/0` internet egress denied).
-5. **Trigger Unilateral CISO Kill-Switch (`gcloud kms keys versions disable`):** When FinVault's CISO disables `finvault-silo-cmek`, Cloud KMS denies DEK unwraps (`~0.5s`), emits a Cloud Audit Log event, and trips `CMEK_LOCKED` on active workers' `<= 30s` `kms.encrypt(ping)` heartbeat.
+5. **Trigger Unilateral CISO Kill-Switch (`gcloud kms keys versions disable`):** When FinVault's CISO disables `finvault-silo-cmek`, Cloud KMS denies DEK unwraps immediately (sub-second), emits a Cloud Audit Log event, and trips `CMEK_LOCKED` on active workers' `<= 30s` `kms.encrypt(ping)` heartbeat.
 6. **Purge L1 Cache (`<5s`) & Attest `HTTP 423 Locked` (`41.2s`):** Dedicated **Memorystore** keys are unlinked in `<5s`, subsequent API calls return `HTTP 423 Locked` within `41.2s` (`<60s` SLA), and **Security Command Center** logs the cryptographic receipt while underlying databases complete KEK shutdown.
 
 ## 5. Key Takeaways, Upcoming Posts & Conclusion
@@ -204,6 +239,8 @@ Figure 2 traces the sovereign execution and CISO revocation lifecycle across all
 - **[Part 5: Topology Decision Guide & Multi-Agent Catalog](ws5-decision-guide-and-agentic-triad.md):** Applying a 2-question compliance selector across Patterns A, B, and C, delegating across shared and private catalog agents (`A2A`) with **Dynamic Runtime Skills**, and federating across multi-cloud SaaS tools.
 
 ### Conclusion: Deploy and Test the Dedicated Silo Architecture
+
+With **VPC Service Controls**, **IAM Principal Access Boundaries**, single-tenant **WIF + Memory Bank CEL**, and a customer-held **Cloud HSM** kill-switch enforced outside the model, SaaS providers can stamp the exact same **Disaggregated Brain** agent codebase into dedicated regulated enclaves under a **shared responsibility model** (where customers govern their own corporate IdPs, HSM key lifecycle/revocation drills, IAM/RLS policies, and compliance sign-offs). For the shared zero-GCP local-first FastAPI runtime (`ES256`, RFC 9449 DPoP, AES-256-GCM AEAD, optional live **Gemini**, and 14 `pytest` isolation tests) that underpins Pattern A and stamps cleanly into Pattern B with zero application forks, also explore the official Apache-2.0 [`GoogleCloudPlatform/generative-ai` Multi-Tenant Agents Sample](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents).
 
 Deploy and test the live Cloud KMS CMEK sovereign vault and `HTTP 423` kill-switch on the exact same key (`ENABLED -> DISABLED -> re-ENABLED`) in your own Google Cloud project with zero code edits ([examples/blog-03-pattern-b-siloed/README.md](../examples/blog-03-pattern-b-siloed/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/blog-03-pattern-b-siloed)):
 
@@ -227,6 +264,8 @@ cd ge-blogs/examples/blog-03-pattern-b-siloed
 - [Confidential GKE Nodes (`AMD SEV-SNP` CPU & `Intel TDX / H100` Confidential GPU)](https://cloud.google.com/kubernetes-engine/docs/how-to/confidential-gke-nodes)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
+- [Official Shared Runtime Sample: `GoogleCloudPlatform/generative-ai` — Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
+- [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)
 
 ## What's next
 
@@ -236,7 +275,7 @@ cd ge-blogs/examples/blog-03-pattern-b-siloed
   - [Figure 1 Pattern B Silo (`.drawio`)](../diagrams/ws3-pattern-b-silo.drawio) · [Figure 2 CMEK Revocation Swimlane (`.drawio`)](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.drawio)
 - **Implementation Guide, Security Suite & Multi-Tab Google Doc:**
   - [Part 3 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part3-siloed-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
-  - [Pattern B Silo Runtime (`pattern_b_siloed_service.py`)](../workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py) · [Air-Gapped Gemma 3 Manifest (`gke_gemma3_airgapped_manifest.yaml`)](../workstream-3-pattern-b-siloed/3.3-solution-implementation/gke_gemma3_airgapped_manifest.yaml) · [Revocation Test Suite (`run_silo_security_tests.py`)](../workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py)
+  - [Pattern B Silo Runtime (`pattern_b_siloed_service.py`)](../workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py) · [Intra-Tenant AlloyDB RLS DDL (`silo_intra_tenant_rbac_rls.sql`)](../workstream-3-pattern-b-siloed/3.3-solution-implementation/silo_intra_tenant_rbac_rls.sql) · [Air-Gapped Gemma 3 Manifest (`gke_gemma3_airgapped_manifest.yaml`)](../workstream-3-pattern-b-siloed/3.3-solution-implementation/gke_gemma3_airgapped_manifest.yaml) · [Revocation Test Suite (`run_silo_security_tests.py`)](../workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py) · [Silo WIF & Memory Bank CEL (`wif_and_memory_cel.tf`)](../workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/wif_and_memory_cel.tf)
   - [Open Part 3 Multi-Tab Google Doc ↗](https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA) · [Download Clean Customer `.docx`](../docs/word/ws3-pattern-b-sovereign-silos.docx)
 - **Series Navigation:**
   - **Previous:** [Part 2: Pattern A Pooled Architecture](ws2-pattern-a-pooled-architecture.md) · **Next:** [Part 4: Pattern C Hybrid Bridge](ws4-pattern-c-hybrid-dynamic-tiering.md) · [Part 5: Topology Decision Guide & Multi-Agent Catalog](ws5-decision-guide-and-agentic-triad.md) · [Verification Atlas](saas-10-visual-verification-and-redteam-atlas.md)

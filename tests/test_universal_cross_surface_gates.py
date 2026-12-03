@@ -1077,6 +1077,38 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         )
         self.assertEqual(c_lk, [])
 
+        # PostgreSQL RLS invariant: any SQL/blog using AS RESTRICTIVE MUST pair with a PERMISSIVE policy on the same table
+        for sql_p in list(ROOT_DIR.glob("workstream-*/*/*.sql")) + list(ROOT_DIR.glob("blogs/ws*.md")):
+            txt = sql_p.read_text(encoding="utf-8")
+            if "AS RESTRICTIVE" not in txt:
+                continue
+            pols = re.findall(
+                r"CREATE\s+POLICY\s+\S+\s+ON\s+([A-Za-z0-9_]+)\s+(.*?);",
+                txt,
+                flags=re.S | re.I,
+            )
+            by_tbl: dict[str, list[str]] = {}
+            for tbl, body in pols:
+                by_tbl.setdefault(tbl.lower(), []).append(body.upper())
+            for tbl, bodies in by_tbl.items():
+                if any("AS RESTRICTIVE" in b for b in bodies):
+                    has_perm = any("AS RESTRICTIVE" not in b for b in bodies)
+                    self.assertTrue(
+                        has_perm,
+                        f"[Gate U-14] PostgreSQL RLS bug in {sql_p.relative_to(ROOT_DIR)}: table `{tbl}` has ONLY AS RESTRICTIVE policy (returns 0 rows for everyone)",
+                    )
+
+        # WIF & Memory Bank CEL Terraform invariant: deterministic sha256() naming (never md5())
+        for wif_tf in (
+            ROOT_DIR / "workstream-2-pattern-a-pooled/2.6-terraform-starter/wif_and_memory_cel.tf",
+            ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/wif_and_memory_cel.tf",
+        ):
+            self.assertTrue(wif_tf.is_file(), f"[Gate U-14] Missing {wif_tf.relative_to(ROOT_DIR)}")
+            wt = wif_tf.read_text(encoding="utf-8")
+            self.assertIn("sha256(", wt)
+            self.assertNotIn("md5(", wt, f"[Gate U-14] Replace md5() with sha256() in {wif_tf.relative_to(ROOT_DIR)}")
+            self.assertIn("aiplatform.googleapis.com/memoryScope", wt)
+
 
 if __name__ == "__main__":
     unittest.main()
