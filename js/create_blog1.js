@@ -103,6 +103,7 @@
     editingTab: null,
     dirtyUnsaved: false,
     driftHint: '',
+    _selectReqSeq: 0,
   };
 
   function makeSvgBadgeIcon(kind) {
@@ -561,7 +562,9 @@
     }
   }
 
-  function openOutlinePlannerView() {
+  function openOutlinePlannerView(opts) {
+    const pushHistory = Boolean(opts && opts.pushHistory);
+    state._selectReqSeq = (state._selectReqSeq || 0) + 1;
     stopAudioPlayer();
     state.activeSlug = null;
     state.activeBlog = null;
@@ -575,7 +578,11 @@
       let changed = false;
       if (u.searchParams.has('slug')) { u.searchParams.delete('slug'); changed = true; }
       if (u.searchParams.has('edit')) { u.searchParams.delete('edit'); changed = true; }
-      if (changed) window.history.replaceState(null, '', u.pathname + (u.search || ''));
+      if (changed) {
+        const nextUrl = u.pathname + (u.search || '');
+        if (pushHistory) window.history.pushState({ slug: null, edit: false }, '', nextUrl);
+        else window.history.replaceState({ slug: null, edit: false }, '', nextUrl);
+      }
     } catch (_) {}
     if (!state.pollTimer) {
       const jp = document.getElementById('job-panel');
@@ -1350,18 +1357,18 @@
         'aria-label': 'Open blog ' + b.title,
         onClick: (ev) => {
           if (ev.target.closest('button')) return;
-          selectBlog(b.slug);
+          selectBlog(b.slug, { pushHistory: true });
         },
         onKeydown: (ev) => {
           if (ev.key === 'Enter' || ev.key === ' ') {
             ev.preventDefault();
-            selectBlog(b.slug);
+            selectBlog(b.slug, { pushHistory: true });
           }
         },
       });
       card.appendChild(el('div', { className: 'lib-title' }, b.title || b.slug));
-      const diagCnt = Number(b.diagramCount || 0) || (Number(b.slideCount || 9) >= 12 ? 6 : 2);
-      const slideCnt = Number(b.slideCount || 9);
+      const diagCnt = b.diagramCount != null ? Number(b.diagramCount) : 0;
+      const slideCnt = b.slideCount != null ? Number(b.slideCount) : 0;
       const catInfo = getCategoryById(b.category);
       const revNum = Number(b.revision || 1);
       card.appendChild(el('div', { className: 'hint', style: { fontFamily: 'var(--mono)', fontSize: '10.5px', margin: '2px 0 5px', wordBreak: 'break-all' } }, b.slug));
@@ -1410,14 +1417,21 @@
       const res = await apiGet('/api/create-blog/blogs' + (forceGcs ? '?refresh=1' : ''));
       state.blogs = Array.isArray(res.blogs) ? res.blogs : [];
       renderLibrary();
-      if (selectFirst && !state.activeSlug && state.blogs.length) {
+      if (selectFirst && !state.activeSlug) {
         const params = new URLSearchParams(window.location.search);
-        const urlSlug = params.get('slug');
+        const urlSlug = (params.get('slug') || '').trim();
         const wantEdit = params.get('edit') === '1';
         if (urlSlug && state.blogs.some((x) => x.slug === urlSlug)) {
           await selectBlog(urlSlug, { openEdit: wantEdit });
         } else {
-          openOutlinePlannerView();
+          openOutlinePlannerView({ pushHistory: false });
+          if (urlSlug) {
+            setBanner(
+              document.getElementById('composer-msg'),
+              'banner-err',
+              'Blog "' + urlSlug + '" was not found or may have been deleted. Pick another saved blog from the library or generate a new one.'
+            );
+          }
         }
       }
     } catch (err) {
@@ -1435,11 +1449,12 @@
       await apiPost('/api/create-blog/blogs/' + encodeURIComponent(slug) + '/delete', {});
       state.confirmDeleteSlug = null;
       if (state.activeSlug === slug) {
-        stopAudioPlayer();
-        state.activeSlug = null;
-        state.activeBlog = null;
-        document.getElementById('active-blog-view').classList.add('hidden');
-        document.getElementById('empty-state').classList.remove('hidden');
+        if (state.iteratePollTimer) {
+          clearInterval(state.iteratePollTimer);
+          state.iteratePollTimer = null;
+          state.iterateBusy = false;
+        }
+        openOutlinePlannerView({ pushHistory: false });
       }
       await refreshLibrary(false);
     } catch (err) {
@@ -1449,10 +1464,14 @@
 
   async function selectBlog(slug, opts) {
     const openEdit = Boolean(opts && opts.openEdit);
+    const pushHistory = Boolean(opts && opts.pushHistory);
+    const reqSeq = ++state._selectReqSeq;
     const switchingBlog = Boolean(state.activeSlug && state.activeSlug !== slug);
     stopAudioPlayer();
     try {
       const data = await apiGet('/api/create-blog/blogs/' + encodeURIComponent(slug));
+      // Ignore stale responses if the user switched blogs or opened the planner while fetching
+      if (reqSeq !== state._selectReqSeq) return;
       state.activeSlug = slug;
       state.activeBlog = data;
       const existIdx = state.blogs.findIndex((x) => x.slug === slug);
@@ -1462,35 +1481,42 @@
         state.blogs[existIdx] = Object.assign({}, state.blogs[existIdx], {
           title: data.title || state.blogs[existIdx].title,
           revision: Number(data.revision || 1),
-          diagramCount: Number(genS.diagramCount || Object.keys(data.diagrams || {}).length || state.blogs[existIdx].diagramCount || 0),
+          diagramCount: Number(genS.diagramCount != null ? genS.diagramCount : Object.keys(data.diagrams || {}).length),
           slideCount: getSlideCount(data),
           qualityPassed: Number(detS.passed != null ? detS.passed : state.blogs[existIdx].qualityPassed),
           qualityTotal: Number(detS.total != null ? detS.total : state.blogs[existIdx].qualityTotal),
           workspaceSync: data.workspaceSync || state.blogs[existIdx].workspaceSync,
         });
       }
-      state.activeSlide = Math.min(state.activeSlide || 1, getSlideCount(data));
-      state.playerSlide = Math.min(state.playerSlide || 1, getSlideCount(data));
+      const totalSlides = Math.max(1, getSlideCount(data));
+      state.activeSlide = switchingBlog ? 1 : Math.min(state.activeSlide || 1, totalSlides);
+      state.playerSlide = switchingBlog ? 1 : Math.min(state.playerSlide || 1, totalSlides);
       state.editingTab = null;
       state.dirtyUnsaved = false;
       state.slideCacheBust = Date.now();
       const files = (data.starterMeta && data.starterMeta.files) || {};
       const keys = Object.keys(files);
       state.activeCodeFile = keys.includes('README.md') ? 'README.md' : (keys[0] || '');
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set('slug', slug);
-        if (openEdit) u.searchParams.set('edit', '1');
-        else u.searchParams.delete('edit');
-        window.history.replaceState(null, '', u.pathname + u.search);
-      } catch (_) {}
       if (switchingBlog) {
         state.iterateDrawerOpen = openEdit;
         state.iterateDiffSummary = [];
         state.editPanelMode = 'ai';
-      } else if (openEdit) {
-        state.iterateDrawerOpen = true;
+      } else if (opts && 'openEdit' in opts) {
+        state.iterateDrawerOpen = openEdit;
       }
+      try {
+        const u = new URL(window.location.href);
+        const prevUrl = u.pathname + u.search;
+        u.searchParams.set('slug', slug);
+        if (state.iterateDrawerOpen) u.searchParams.set('edit', '1');
+        else u.searchParams.delete('edit');
+        const nextUrl = u.pathname + u.search;
+        if (pushHistory && nextUrl !== prevUrl) {
+          window.history.pushState({ slug, edit: state.iterateDrawerOpen }, '', nextUrl);
+        } else {
+          window.history.replaceState({ slug, edit: state.iterateDrawerOpen }, '', nextUrl);
+        }
+      } catch (_) {}
       // Read Mode: hide the left Generate Blog composer by default so existing blogs open distraction-free full-width
       setComposerSidebarVisible(false);
       updateStudioHeaderMode(state.iterateDrawerOpen ? 'edit' : 'read', data);
@@ -1636,26 +1662,10 @@
       el('a', { className: 'action-menu-item', href: assetUrl(slug, a.pptx, true) }, 'Download .pptx Deck'),
       el('a', { className: 'action-menu-item', href: assetUrl(slug, a.docx, true) }, 'Download .docx Whitepaper'),
       el('div', { className: 'action-menu-sep' }),
-      ...((blog.revisions || []).length > 1
-        ? [
-            el('div', { style: { fontSize: '10.5px', fontWeight: '800', color: '#64748b', padding: '4px 10px' } }, 'VERSION HISTORY (1-CLICK UNDO)'),
-            ...(blog.revisions || []).slice().reverse().slice(0, 6).map((rv) => {
-              const isCur = Number(rv.revision) === Number(blog.revision || 1);
-              return el('button', {
-                type: 'button',
-                className: 'action-menu-item',
-                disabled: isCur,
-                title: rv.summary || '',
-                onClick: () => restoreBlogRevision(slug, rv.revision),
-              }, 'v' + rv.revision + (isCur ? ' (Current)' : ' — Restore') + ' · ' + String(rv.summary || '').slice(0, 26));
-            }),
-            el('div', { className: 'action-menu-sep' }),
-          ]
-        : []),
       el('button', {
         type: 'button',
         className: 'action-menu-item',
-        onClick: () => openOutlinePlannerView(),
+        onClick: () => openOutlinePlannerView({ pushHistory: true }),
       }, '+ New Blog / Outline Planner'),
     ];
     const exportMenu = el('details', { className: 'action-menu', id: 'hero-export-menu' },
@@ -1724,33 +1734,42 @@
 
   function pollIterationJob(slug, jobId, statusEl, applyBtn) {
     if (state.iteratePollTimer) clearInterval(state.iteratePollTimer);
+    const idleLabel = (applyBtn && applyBtn.dataset && applyBtn.dataset.idleLabel) || 'Apply AI Edit';
     state.iteratePollTimer = setInterval(async () => {
       try {
         const res = await apiGet('/api/create-blog/jobs/' + encodeURIComponent(jobId));
         const job = res.job || res;
-        if (statusEl) statusEl.textContent = (job.progress || 0) + '% · ' + (job.message || job.stage || 'Working...');
+        if (statusEl && state.activeSlug === slug) {
+          statusEl.textContent = (job.progress || 0) + '% · ' + (job.message || job.stage || 'Working...');
+        }
         if (job.status === 'COMPLETED') {
           clearInterval(state.iteratePollTimer);
           state.iteratePollTimer = null;
           state.iterateBusy = false;
           state.driftHint = '';
-          state.iterateDiffSummary = Array.isArray(job.changes) ? job.changes : [job.message || 'Iteration applied.'];
-          if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = 'Apply AI Iteration'; }
-          await selectBlog(slug);
+          if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = idleLabel; }
+          if (state.activeSlug === slug) {
+            state.iterateDiffSummary = Array.isArray(job.changes) ? job.changes : [job.message || 'Iteration applied.'];
+            await selectBlog(slug);
+          }
           await refreshLibrary(false);
         } else if (job.status === 'FAILED') {
           clearInterval(state.iteratePollTimer);
           state.iteratePollTimer = null;
           state.iterateBusy = false;
-          if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = 'Apply AI Iteration'; }
-          if (statusEl) statusEl.textContent = 'Failed: ' + (job.error || job.message || 'Iteration error');
+          if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = idleLabel; }
+          if (statusEl && state.activeSlug === slug) {
+            statusEl.textContent = 'Failed: ' + (job.error || job.message || 'Iteration error');
+          }
         }
       } catch (err) {
         clearInterval(state.iteratePollTimer);
         state.iteratePollTimer = null;
         state.iterateBusy = false;
-        if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = 'Apply AI Iteration'; }
-        if (statusEl) statusEl.textContent = 'Poll error: ' + err.message;
+        if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = idleLabel; }
+        if (statusEl && state.activeSlug === slug) {
+          statusEl.textContent = 'Poll error: ' + err.message;
+        }
       }
     }, 1200);
   }
@@ -1761,6 +1780,17 @@
     if (toggleBtn) toggleBtn.textContent = state.iterateDrawerOpen ? 'Close Editor' : 'Edit / New Version';
     if (blog && state.activeSlug === blog.slug) {
       updateStudioHeaderMode(state.iterateDrawerOpen ? 'edit' : 'read', blog);
+      try {
+        const u = new URL(window.location.href);
+        const hadEdit = u.searchParams.get('edit') === '1';
+        if (state.iterateDrawerOpen && !hadEdit) {
+          u.searchParams.set('edit', '1');
+          window.history.replaceState({ slug: blog.slug, edit: true }, '', u.pathname + u.search);
+        } else if (!state.iterateDrawerOpen && u.searchParams.has('edit')) {
+          u.searchParams.delete('edit');
+          window.history.replaceState({ slug: blog.slug, edit: false }, '', u.pathname + u.search);
+        }
+      } catch (_) {}
     }
     if (!drawer) return;
     if (!state.iterateDrawerOpen) {
@@ -1823,53 +1853,73 @@
 
     if (isDirect) {
       const bp = blog.blueprint || {};
+      const origTitle = String(blog.title || bp.title || '').trim();
+      const origSub = String(blog.subtitle || bp.subtitle || '').trim();
+      const origSum = String(bp.summary || blog.summary || bp.executiveSummary || blog.executiveSummary || '').trim();
+      const markDirectDirty = () => {
+        state.dirtyUnsaved = (
+          titleInp.value.trim() !== origTitle ||
+          subInp.value.trim() !== origSub ||
+          sumInp.value.trim() !== origSum
+        );
+      };
       const titleInp = el('input', {
         type: 'text',
         id: 'direct-edit-title',
-        value: blog.title || bp.title || '',
+        value: origTitle,
+        onInput: markDirectDirty,
         style: { width: '100%', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontSize: '12.5px', marginBottom: '7px' },
       });
       const subInp = el('input', {
         type: 'text',
         id: 'direct-edit-subtitle',
-        value: blog.subtitle || bp.subtitle || '',
+        value: origSub,
+        onInput: markDirectDirty,
         style: { width: '100%', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontSize: '12.5px', marginBottom: '7px' },
       });
       const sumInp = el('textarea', {
         id: 'direct-edit-summary',
+        onInput: markDirectDirty,
         style: { width: '100%', minHeight: '92px', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontFamily: 'inherit', fontSize: '12.5px', marginBottom: '8px' },
       });
-      sumInp.value = bp.summary || blog.summary || bp.executiveSummary || blog.executiveSummary || '';
+      sumInp.value = origSum;
       const statusDirect = el('div', { className: 'hint', style: { fontWeight: '600', color: '#1e3a8a' } }, '');
       const saveMetaBtn = el('button', {
         type: 'button',
         className: 'btn btn-primary btn-sm',
         id: 'btn-save-direct-version',
         onClick: async () => {
+          const nextTitle = titleInp.value.trim();
+          const nextSub = subInp.value.trim();
+          const nextSum = sumInp.value.trim();
+          if (!nextTitle) {
+            statusDirect.textContent = 'Title cannot be empty.';
+            return;
+          }
+          if (nextTitle === origTitle && nextSub === origSub && nextSum === origSum) {
+            statusDirect.textContent = 'No changes detected — edit Title, Subtitle, or Executive Summary first.';
+            return;
+          }
           saveMetaBtn.disabled = true;
           saveMetaBtn.textContent = `Saving v${nextRev}...`;
           statusDirect.textContent = 'Saving new immutable revision and recompiling assets...';
           try {
-            const existingSecs = (bp.sections || []).map((sec) => ({
-              heading: sec.heading || '',
-              paragraphs: Array.isArray(sec.paragraphs) ? sec.paragraphs.join('\n\n') : String(sec.paragraphs || ''),
-              bullets: Array.isArray(sec.bullets) ? sec.bullets.join('\n') : String(sec.bullets || ''),
-            }));
+            // Send only metadata fields edited in this drawer so existing sections & metadata stay untouched
             await apiPost('/api/create-blog/blogs/' + encodeURIComponent(slug) + '/edit', {
               target: 'blog',
               expectedRevision: curRev,
-              title: titleInp.value.trim(),
-              subtitle: subInp.value.trim(),
-              summary: sumInp.value.trim(),
-              sections: existingSecs,
+              title: nextTitle,
+              subtitle: nextSub,
+              summary: nextSum,
             });
+            state.dirtyUnsaved = false;
             state.iterateDrawerOpen = false;
-            await selectBlog(slug);
+            await selectBlog(slug, { openEdit: false });
             await refreshLibrary(false);
           } catch (err) {
             statusDirect.textContent = 'Error: ' + err.message;
             saveMetaBtn.disabled = false;
-            saveMetaBtn.textContent = `Save as v${nextRev}`;
+            saveMetaBtn.textContent = `Save Changes as v${nextRev}`;
           }
         },
       }, `Save Changes as v${nextRev}`);
@@ -1959,6 +2009,7 @@
             model: (document.getElementById('inp-model') ? document.getElementById('inp-model').value : 'gemini-4-neon'),
           }, extraHdrs);
           const job = res.job || res;
+          applyBtn.dataset.idleLabel = `Apply AI Edit & Save v${nextRev}`;
           statusLine.textContent = 'Running job ' + job.jobId + '...';
           pollIterationJob(slug, job.jobId, statusLine, applyBtn);
         } catch (err) {
@@ -3513,7 +3564,7 @@
     }
     const newBlogBtn = document.getElementById('btn-new-blog-planner');
     if (newBlogBtn) {
-      newBlogBtn.addEventListener('click', openOutlinePlannerView);
+      newBlogBtn.addEventListener('click', () => openOutlinePlannerView({ pushHistory: true }));
     }
 
     document.getElementById('btn-refresh-caps').addEventListener('click', refreshCapabilities);
@@ -3610,6 +3661,23 @@
       const tbEl = document.querySelector('header.topbar');
       if (tbEl) new ResizeObserver(syncTopbarHeight).observe(tbEl);
     }
+
+    window.addEventListener('beforeunload', (ev) => {
+      if (state.dirtyUnsaved) {
+        ev.preventDefault();
+        ev.returnValue = '';
+      }
+    });
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlSlug = (params.get('slug') || '').trim();
+      const wantEdit = params.get('edit') === '1';
+      if (urlSlug) {
+        selectBlog(urlSlug, { openEdit: wantEdit, pushHistory: false });
+      } else {
+        openOutlinePlannerView({ pushHistory: false });
+      }
+    });
 
     renderOutlinePlanner();
     refreshCapabilities();

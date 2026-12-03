@@ -907,13 +907,14 @@ def apply_manual_edit_patch(
                     buls_l = [sanitize_fn(str(b)).strip() for b in buls if str(b).strip()]
                 else:
                     buls_l = list(old_sec.get("bullets") or [])
-                new_sec_obj: Dict[str, Any] = {
+                new_sec_obj: Dict[str, Any] = dict(old_sec) if isinstance(old_sec, dict) else {}
+                new_sec_obj.update({
                     "heading": strip_emoji_fn(sanitize_fn(str(rs.get("heading") or old_sec.get("heading") or f"Section {idx + 1}"))).strip()[:140],
                     "paragraphs": paras_l[:14],
                     "bullets": buls_l[:14],
                     "codeBlocks": rs.get("codeBlocks") if isinstance(rs.get("codeBlocks"), list) else (old_sec.get("codeBlocks") or []),
                     "table": rs.get("table") if isinstance(rs.get("table"), dict) else old_sec.get("table"),
-                }
+                })
                 vis_in = rs.get("visuals") if isinstance(rs.get("visuals"), list) else old_sec.get("visuals")
                 if isinstance(vis_in, list) and vis_in:
                     new_sec_obj["visuals"] = [
@@ -925,11 +926,11 @@ def apply_manual_edit_patch(
                         if isinstance(v, dict) and str(v.get("relPath") or "").strip() and ".." not in str(v.get("relPath") or "").split("/")
                     ]
                 new_secs.append(new_sec_obj)
-            if new_secs:
+            if new_secs and new_secs != (bp.get("sections") or []):
                 bp["sections"] = new_secs
                 changes.append(f"Edited {len(new_secs)} blog section(s).")
                 affected.update(["blog.md", "docx"])
-                drift_hints.append("Blog prose updated — click 'Iterate / Refine' to propagate narrative changes into Slides & Diagrams if needed.")
+                drift_hints.append("Blog prose updated — click 'Edit / New Version' to propagate narrative changes into Slides & Diagrams if needed.")
         if isinstance(payload.get("faq"), list):
             new_faq = [
                 {
