@@ -1799,11 +1799,19 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
             def write(self, data: bytes) -> int:
                 if not self.headers_ended:
+                    if b"\r\n\r\n" in data:
+                        head, sep, _ = data.partition(b"\r\n\r\n")
+                        try:
+                            self.real_wfile.write(head + sep)
+                        except Exception:
+                            pass
+                        self.headers_ended = True
+                        return len(data)
                     try:
                         self.real_wfile.write(data)
                     except Exception:
                         pass
-                    if b"\r\n\r\n" in data or data == b"\r\n":
+                    if data == b"\r\n":
                         self.headers_ended = True
                     return len(data)
                 # Drop response body for HEAD requests

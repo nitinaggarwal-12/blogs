@@ -551,6 +551,10 @@
           state.viewMode = 'table';
           btnTable.classList.add('active');
           btnCards.classList.remove('active');
+        } else {
+          state.viewMode = 'cards';
+          btnCards.classList.add('active');
+          btnTable.classList.remove('active');
         }
       }
 
@@ -778,6 +782,16 @@
         render();
       });
       btnRefresh.addEventListener('click', () => loadCatalog(true));
+
+      window.addEventListener('popstate', () => {
+        searchInput.value = '';
+        sourceSel.value = 'ALL';
+        catSel.value = 'ALL';
+        assetsSel.value = 'ALL';
+        sortSel.value = 'updated_desc';
+        applyQueryParamsToControls();
+        render();
+      });
 
       applyQueryParamsToControls();
       loadCatalog(false);

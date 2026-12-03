@@ -514,12 +514,16 @@
 
         const slideNum = data.item.slideNumber || data.item.compendiumSlideNum || 1;
         const pageId = data.item.pageId || ("p" + slideNum);
-        const totalAtlas = (Array.isArray(data.allDiagrams) && data.allDiagrams.length) ? data.allDiagrams.length : 67;
-        const coreCount = 38;
-        const extCount = Math.max(1, totalAtlas - coreCount);
-        const isExt = slideNum > coreCount;
+        const allList = Array.isArray(data.allDiagrams) ? data.allDiagrams : [];
+        const coreCount = allList.filter(function (d) { return d.inCompendium54 === true; }).length || 38;
+        const extList = allList.filter(function (d) { return d.inCompendium54 === false || (d.inCompendium54 == null && (d.slideNumber || d.compendiumSlideNum || 0) > coreCount); });
+        const extCount = Math.max(1, extList.length || (allList.length > coreCount ? (allList.length - coreCount) : 29));
+        const extOrdinalById = {};
+        extList.forEach(function (d, i) { extOrdinalById[d.id || d.diagramId] = i + 1; });
+        const isExt = data.item.inCompendium54 === false || Object.prototype.hasOwnProperty.call(extOrdinalById, currentDiagramId) || slideNum > coreCount;
+        const extOrd = extOrdinalById[currentDiagramId] || Math.max(1, slideNum > coreCount ? (slideNum - coreCount) : 1);
         const badgeLabel = isExt
-          ? ("Ext #" + String(slideNum > 54 ? (slideNum - 54) : (slideNum - coreCount)).padStart(2, "0") + "/" + extCount)
+          ? ("Ext #" + String(extOrd).padStart(2, "0") + "/" + extCount)
           : ("Slide #" + String(slideNum).padStart(2, "0") + "/" + coreCount);
         uniqueIdBadge.textContent = "🆔 " + currentDiagramId;
         slideBoundBadge.textContent = badgeLabel;
@@ -532,17 +536,17 @@
           history.replaceState(null, "", "/drawio/" + encodeURIComponent(currentDiagramId) + "?" + slidePart + "mode=" + activeMode + "#" + data.selfContainedHash);
         }
 
-        if (all50Select.options.length === 0 && Array.isArray(data.allDiagrams)) {
-          const coreMax = 38;
-          const extTotal = Math.max(1, data.allDiagrams.length - coreMax);
-          data.allDiagrams.forEach(function (d, idx) {
+        if (all50Select.options.length === 0 && allList.length > 0) {
+          allList.forEach(function (d, idx) {
             const dId = d.id || d.diagramId;
             const sNum = d.slideNumber || d.compendiumSlideNum || (idx + 1);
             const opt = document.createElement("option");
             opt.value = dId;
-            const prefix = (sNum > coreMax)
-              ? ("[Ext #" + String(sNum > 54 ? (sNum - 54) : (sNum - coreMax)).padStart(2, "0") + "/" + extTotal + "] ")
-              : ("[Slide " + String(sNum).padStart(2, "0") + "/" + coreMax + "] ");
+            const dIsExt = d.inCompendium54 === false || Object.prototype.hasOwnProperty.call(extOrdinalById, dId) || sNum > coreCount;
+            const dOrd = extOrdinalById[dId] || Math.max(1, sNum > coreCount ? (sNum - coreCount) : 1);
+            const prefix = dIsExt
+              ? ("[Ext #" + String(dOrd).padStart(2, "0") + "/" + extCount + "] ")
+              : ("[Slide " + String(sNum).padStart(2, "0") + "/" + coreCount + "] ");
             opt.textContent = prefix + dId + " — " + (d.shortTitle || d.title);
             all50Select.appendChild(opt);
           });

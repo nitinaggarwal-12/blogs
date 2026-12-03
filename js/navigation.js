@@ -660,32 +660,27 @@
     }
     window.handleHubViewModeSelect = handleHubViewModeSelect;
 
+    function safeNavHref(rawUrl, fallback) {
+      const s = String(rawUrl || '').trim();
+      if (s.startsWith('https://') || s.startsWith('http://') || s.startsWith('/')) return s;
+      return fallback || '#';
+    }
+
     function setHubViewMode(mode, targetId, skipHistoryReplace) {
       const blogSec = document.getElementById('hub-blog-section');
       const proofsSec = document.getElementById('hub-proofs-section');
-      const btnGuide = document.getElementById('btn-view-mode-guide');
-      const btnEap = document.getElementById('btn-view-mode-eap');
-      const btnProofs = document.getElementById('btn-view-mode-proofs');
-      const btnDeliverables = document.getElementById('btn-view-mode-deliverables');
       const selMode = document.getElementById('hub-view-mode-select');
       if (selMode && ['guide', 'eap', 'proofs', 'deliverables'].includes(mode || 'guide')) {
         selMode.value = mode || 'guide';
       }
 
-      // Clear all active primary classes
-      [btnGuide, btnEap, btnProofs, btnDeliverables].forEach(btn => {
-        if (btn) btn.classList.remove('primary');
-      });
-
       if (mode === 'proofs') {
         if (blogSec) blogSec.style.display = 'none';
         if (proofsSec) proofsSec.style.display = 'block';
-        if (btnProofs) btnProofs.classList.add('primary');
         initDtProofsStudio(targetId);
       } else if (mode === 'eap') {
         if (blogSec) blogSec.style.display = 'block';
         if (proofsSec) proofsSec.style.display = 'none';
-        if (btnEap) btnEap.classList.add('primary');
         setTimeout(() => {
           const readerEl = document.getElementById('hub-blog-reader');
           if (readerEl) {
@@ -706,7 +701,6 @@
       } else if (mode === 'deliverables') {
         if (blogSec) blogSec.style.display = 'block';
         if (proofsSec) proofsSec.style.display = 'none';
-        if (btnDeliverables) btnDeliverables.classList.add('primary');
         setTimeout(() => {
           const readerEl = document.getElementById('hub-blog-reader');
           if (readerEl) {
@@ -728,7 +722,6 @@
       } else { // 'guide' (default)
         if (blogSec) blogSec.style.display = 'block';
         if (proofsSec) proofsSec.style.display = 'none';
-        if (btnGuide) btnGuide.classList.add('primary');
         const tocLinks = document.querySelectorAll('#hub-blog-toc .series-toc-link');
         if (targetId) {
           const targetEl = document.getElementById(targetId);
@@ -780,19 +773,21 @@
     }
     window.setHubViewMode = setHubViewMode;
 
+    function populateDtSelectOptions(selEl, items) {
+      const frag = document.createDocumentFragment();
+      items.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = String(p.index);
+        opt.textContent = `SAAS-${String(p.index).padStart(2, '0')}: ${p.true_product_name} — ${p.enterprise_saas_domain} (${p.agentcore_target_id})`;
+        frag.appendChild(opt);
+      });
+      selEl.replaceChildren(frag);
+    }
+
     function initDtProofsStudio(targetId) {
-      const strip = document.getElementById('dt-target-pill-strip');
-      if (strip && strip.children.length === 0) {
-        strip.innerHTML = DT_PROOFS_DATA.map((p, idx) => {
-          const isAct = p.index === 1 ? ' active' : '';
-          return `<button type="button" class="genuine-3p-filter-btn${isAct}" id="dt-pill-btn-${p.index}" onclick="selectDtTarget(${p.index})" style="padding:4px 9px; font-size:11px; white-space:nowrap; border-radius:6px;">SAAS-${String(p.index).padStart(2, '0')}: ${p.true_product_name} (<code>${p.agentcore_target_id}</code>)</button>`;
-        }).join('');
-      }
       const dtSel = document.getElementById('dt-target-select');
       if (dtSel && dtSel.options.length === 0) {
-        dtSel.innerHTML = DT_PROOFS_DATA.map(p =>
-          `<option value="${p.index}">SAAS-${String(p.index).padStart(2, '0')}: ${p.true_product_name} — ${p.enterprise_saas_domain} (${p.agentcore_target_id})</option>`
-        ).join('');
+        populateDtSelectOptions(dtSel, DT_PROOFS_DATA);
       }
 
       let targetIdx = 1;
@@ -814,9 +809,7 @@
         return hay.includes(clean);
       });
       const listToRender = matches.length > 0 ? matches : DT_PROOFS_DATA;
-      dtSel.innerHTML = listToRender.map(p =>
-        `<option value="${p.index}">SAAS-${String(p.index).padStart(2, '0')}: ${p.true_product_name} — ${p.enterprise_saas_domain} (${p.agentcore_target_id})</option>`
-      ).join('');
+      populateDtSelectOptions(dtSel, listToRender);
       if (matches.length > 0 && !matches.some(m => m.index === dtActiveIndex)) {
         selectDtTarget(matches[0].index);
       } else {
@@ -833,15 +826,6 @@
         dtSel.value = String(data.index);
       }
 
-      // Update pills
-      DT_PROOFS_DATA.forEach(p => {
-        const btn = document.getElementById(`dt-pill-btn-${p.index}`);
-        if (btn) {
-          if (p.index === dtActiveIndex) btn.classList.add('active');
-          else btn.classList.remove('active');
-        }
-      });
-
       // Update metadata card
       const bSaas = document.getElementById('dt-meta-saas-badge');
       if (bSaas) bSaas.textContent = `SAAS-${String(data.index).padStart(2, '0')}`;
@@ -854,7 +838,7 @@
       const mAction = document.getElementById('dt-meta-action');
       if (mAction) mAction.textContent = data.agentic_action_executed;
       const lS3 = document.getElementById('dt-meta-s3-link');
-      if (lS3) lS3.href = data.s3_ledger_outcome_url;
+      if (lS3) lS3.href = safeNavHref(data.s3_ledger_outcome_url, '#');
       const lRunbook = document.getElementById('dt-meta-runbook-link');
       if (lRunbook) lRunbook.href = 'docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md';
 
@@ -913,70 +897,134 @@
       const container = document.getElementById('dt-stage-display-container');
       if (!container) return;
       const data = DT_PROOFS_DATA.find(p => p.index === dtActiveIndex) || DT_PROOFS_DATA[0];
-      const safeTitle = String(data.enterprise_saas_domain || '').replace(/'/g, "\\'");
+      const domainTitle = String(data.enterprise_saas_domain || '');
+
+      const mkSingleCard = (imgPath, headerBg, headerColor, headerBorder, headerText, altText, lightboxTitle) => {
+        const card = document.createElement('div');
+        card.style.cssText = 'background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; overflow:hidden; cursor:zoom-in;';
+        card.addEventListener('click', () => {
+          if (typeof openGenuineScreenshotLightbox === 'function') {
+            openGenuineScreenshotLightbox(imgPath, lightboxTitle);
+          }
+        });
+        const hdr = document.createElement('div');
+        hdr.style.cssText = `padding:4px 8px; background:${headerBg}; font-size:10.5px; font-weight:700; color:${headerColor}; border-bottom:1px solid ${headerBorder};`;
+        hdr.textContent = headerText;
+        const img = document.createElement('img');
+        img.src = imgPath;
+        img.alt = altText;
+        img.style.cssText = 'width:100%; aspect-ratio:16/9; object-fit:contain; background:#f8fafc; display:block;';
+        card.append(hdr, img);
+        return card;
+      };
 
       if (!data.before || !data.after) {
-        container.innerHTML = `
-          <div style="background:#f8fafc; border:1.5px dashed #93c5fd; border-radius:8px; padding:24px 20px; text-align:left; color:#1e293b;">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-              <span class="badge badge-blue text-2xs">${escapeHtml(data.billing_mode || 'Marketplace / Trial')}</span>
-              <code style="font-size:11px; color:#475569;">Target ${escapeHtml(data.agentcore_target_id)}</code>
-            </div>
-            <strong style="font-size:14.5px; color:#0f172a; display:block; margin-bottom:6px;">Live Commercial SaaS Capture Pending Interactive Trial / SSO</strong>
-            <p style="margin:0 0 10px 0; font-size:12.5px; color:#334155; line-height:1.5;">
-              All screenshots are captured directly from live Google Cloud Console and commercial SaaS tenants.
-              Provisioning channel: <strong>${escapeHtml(data.provisioning_channel || 'Google Cloud Marketplace')}</strong>.
-            </p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a class="sim-btn primary" style="font-size:11.5px; padding:5px 10px; text-decoration:none;" href="${escapeHtml(data.marketplace_url || '/blogs/atlas/screenshots')}" target="_blank" rel="noopener noreferrer">Open Marketplace / Trial &nearr;</a>
-              <a class="sim-btn" style="font-size:11.5px; padding:5px 10px; text-decoration:none;" href="/blogs/atlas/screenshots" target="_blank" rel="noopener noreferrer">Open Verified Atlas &nearr;</a>
-            </div>
-          </div>`;
+        const box = document.createElement('div');
+        box.style.cssText = 'background:#f8fafc; border:1.5px dashed #93c5fd; border-radius:8px; padding:24px 20px; text-align:left; color:#1e293b;';
+        const badges = document.createElement('div');
+        badges.style.cssText = 'display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;';
+        const bSpan = document.createElement('span');
+        bSpan.className = 'badge badge-blue text-2xs';
+        bSpan.textContent = String(data.billing_mode || 'Marketplace / Trial');
+        const tCode = document.createElement('code');
+        tCode.style.cssText = 'font-size:11px; color:#475569;';
+        tCode.textContent = `Target ${String(data.agentcore_target_id || '')}`;
+        badges.append(bSpan, tCode);
+
+        const strong = document.createElement('strong');
+        strong.style.cssText = 'font-size:14.5px; color:#0f172a; display:block; margin-bottom:6px;';
+        strong.textContent = 'Live Commercial SaaS Capture Pending Interactive Trial / SSO';
+
+        const p = document.createElement('p');
+        p.style.cssText = 'margin:0 0 10px 0; font-size:12.5px; color:#334155; line-height:1.5;';
+        p.append(document.createTextNode('All screenshots are captured directly from live Google Cloud Console and commercial SaaS tenants. Provisioning channel: '));
+        const chan = document.createElement('strong');
+        chan.textContent = String(data.provisioning_channel || 'Google Cloud Marketplace');
+        p.append(chan, document.createTextNode('.'));
+
+        const links = document.createElement('div');
+        links.style.cssText = 'display:flex; gap:8px; flex-wrap:wrap;';
+        const aMkt = document.createElement('a');
+        aMkt.className = 'sim-btn primary';
+        aMkt.style.cssText = 'font-size:11.5px; padding:5px 10px; text-decoration:none;';
+        aMkt.href = safeNavHref(data.marketplace_url, '/blogs/atlas/screenshots');
+        aMkt.target = '_blank';
+        aMkt.rel = 'noopener noreferrer';
+        aMkt.textContent = 'Open Marketplace / Trial ↗';
+        const aAtlas = document.createElement('a');
+        aAtlas.className = 'sim-btn';
+        aAtlas.style.cssText = 'font-size:11.5px; padding:5px 10px; text-decoration:none;';
+        aAtlas.href = '/blogs/atlas/screenshots';
+        aAtlas.target = '_blank';
+        aAtlas.rel = 'noopener noreferrer';
+        aAtlas.textContent = 'Open Verified Atlas ↗';
+        links.append(aMkt, aAtlas);
+
+        box.append(badges, strong, p, links);
+        container.replaceChildren(box);
         return;
       }
 
-      const beforeLabel = escapeHtml(data.before.page_title || 'Live View 1 (BEFORE)');
-      const afterLabel = escapeHtml(data.after.page_title || 'Live View 2 (AFTER)');
+      const beforeLabel = String(data.before.page_title || 'Live View 1 (BEFORE)');
+      const afterLabel = String(data.after.page_title || 'Live View 2 (AFTER)');
       if (dtSliderMode === 'slider') {
-        container.innerHTML = `
-          <div style="border:1px solid #cbd5e1; border-radius:6px; overflow:hidden; background:#f8fafc;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 10px; background:#f1f5f9; border-bottom:1px solid #cbd5e1; flex-wrap:wrap;">
-              <span style="background:#1d4ed8; color:#ffffff; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:4px;">&#9989; BEFORE: ${beforeLabel}</span>
-              <span style="font-size:10.5px; color:#475569; font-weight:600;">Click canvas to zoom &bull; Drag slider below to compare</span>
-              <span style="background:#059669; color:#ffffff; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:4px;">&#9989; AFTER: ${afterLabel}</span>
-            </div>
-            <div style="position:relative; width:100%; aspect-ratio:16/9; max-height:560px; background:#f8fafc; overflow:hidden; cursor:ew-resize;" onclick="openGenuineScreenshotLightbox('${data.after.rel_path}', '${safeTitle}')">
-              <img src="${data.before.rel_path}" alt="${beforeLabel}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f8fafc;" />
-              <img id="dt-split-after-img" src="${data.after.rel_path}" alt="${afterLabel}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f8fafc; clip-path:polygon(50% 0, 100% 0, 100% 100%, 50% 100%);" />
-              <div id="dt-split-divider-line" style="position:absolute; top:0; bottom:0; left:50%; width:3px; background:#3b82f6; box-shadow:0 0 8px rgba(59,130,246,0.8); pointer-events:none;">
-                <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:28px; height:28px; border-radius:50%; background:#2563eb; color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; border:2px solid #ffffff; box-shadow:0 2px 6px rgba(0,0,0,0.3);">&#8596;</div>
-              </div>
-            </div>
-          </div>`;
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'border:1px solid #cbd5e1; border-radius:6px; overflow:hidden; background:#f8fafc;';
+        const bar = document.createElement('div');
+        bar.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 10px; background:#f1f5f9; border-bottom:1px solid #cbd5e1; flex-wrap:wrap;';
+        const bPill = document.createElement('span');
+        bPill.style.cssText = 'background:#1d4ed8; color:#ffffff; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:4px;';
+        bPill.textContent = `✅ BEFORE: ${beforeLabel}`;
+        const midHint = document.createElement('span');
+        midHint.style.cssText = 'font-size:10.5px; color:#475569; font-weight:600;';
+        midHint.textContent = 'Click canvas to zoom • Drag slider below to compare';
+        const aPill = document.createElement('span');
+        aPill.style.cssText = 'background:#059669; color:#ffffff; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:4px;';
+        aPill.textContent = `✅ AFTER: ${afterLabel}`;
+        bar.append(bPill, midHint, aPill);
+
+        const stage = document.createElement('div');
+        stage.style.cssText = 'position:relative; width:100%; aspect-ratio:16/9; max-height:560px; background:#f8fafc; overflow:hidden; cursor:ew-resize;';
+        stage.addEventListener('click', () => {
+          if (typeof openGenuineScreenshotLightbox === 'function') {
+            openGenuineScreenshotLightbox(data.after.rel_path, domainTitle);
+          }
+        });
+        const imgB = document.createElement('img');
+        imgB.src = data.before.rel_path;
+        imgB.alt = beforeLabel;
+        imgB.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f8fafc;';
+        const imgA = document.createElement('img');
+        imgA.id = 'dt-split-after-img';
+        imgA.src = data.after.rel_path;
+        imgA.alt = afterLabel;
+        imgA.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f8fafc; clip-path:polygon(50% 0, 100% 0, 100% 100%, 50% 100%);';
+        const divLine = document.createElement('div');
+        divLine.id = 'dt-split-divider-line';
+        divLine.style.cssText = 'position:absolute; top:0; bottom:0; left:50%; width:3px; background:#3b82f6; box-shadow:0 0 8px rgba(59,130,246,0.8); pointer-events:none;';
+        const knob = document.createElement('div');
+        knob.style.cssText = 'position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:28px; height:28px; border-radius:50%; background:#2563eb; color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; border:2px solid #ffffff; box-shadow:0 2px 6px rgba(0,0,0,0.3);';
+        knob.textContent = '↔';
+        divLine.appendChild(knob);
+        stage.append(imgB, imgA, divLine);
+        wrap.append(bar, stage);
+        container.replaceChildren(wrap);
       } else if (dtSliderMode === 'side-by-side') {
-        container.innerHTML = `
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; overflow:hidden; cursor:zoom-in;" onclick="openGenuineScreenshotLightbox('${data.before.rel_path}', 'BEFORE: ${safeTitle}')">
-              <div style="padding:4px 8px; background:#eff6ff; font-size:10.5px; font-weight:700; color:#1d4ed8; border-bottom:1px solid #bfdbfe;">&#9989; BEFORE: ${beforeLabel}</div>
-              <img src="${data.before.rel_path}" alt="${beforeLabel}" style="width:100%; aspect-ratio:16/9; object-fit:contain; background:#f8fafc; display:block;" />
-            </div>
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; overflow:hidden; cursor:zoom-in;" onclick="openGenuineScreenshotLightbox('${data.after.rel_path}', 'AFTER: ${safeTitle}')">
-              <div style="padding:4px 8px; background:#ecfdf5; font-size:10.5px; font-weight:700; color:#065f46; border-bottom:1px solid #a7f3d0;">&#9989; AFTER: ${afterLabel}</div>
-              <img src="${data.after.rel_path}" alt="${afterLabel}" style="width:100%; aspect-ratio:16/9; object-fit:contain; background:#f8fafc; display:block;" />
-            </div>
-          </div>`;
+        const grid = document.createElement('div');
+        grid.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:10px;';
+        grid.append(
+          mkSingleCard(data.before.rel_path, '#eff6ff', '#1d4ed8', '#bfdbfe', `✅ BEFORE: ${beforeLabel}`, beforeLabel, `BEFORE: ${domainTitle}`),
+          mkSingleCard(data.after.rel_path, '#ecfdf5', '#065f46', '#a7f3d0', `✅ AFTER: ${afterLabel}`, afterLabel, `AFTER: ${domainTitle}`)
+        );
+        container.replaceChildren(grid);
       } else if (dtSliderMode === 'before') {
-        container.innerHTML = `
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; overflow:hidden; cursor:zoom-in;" onclick="openGenuineScreenshotLightbox('${data.before.rel_path}', 'LIVE VIEW 1: ${safeTitle}')">
-            <div style="padding:4px 8px; background:#eff6ff; font-size:10.5px; font-weight:700; color:#1d4ed8; border-bottom:1px solid #bfdbfe;">&#9989; LIVE VIEW 1 &bull; 16:9 Verified</div>
-            <img src="${data.before.rel_path}" alt="Live View 1" style="width:100%; aspect-ratio:16/9; object-fit:contain; background:#f8fafc; display:block;" />
-          </div>`;
+        container.replaceChildren(
+          mkSingleCard(data.before.rel_path, '#eff6ff', '#1d4ed8', '#bfdbfe', '✅ LIVE VIEW 1 • 16:9 Verified', 'Live View 1', `LIVE VIEW 1: ${domainTitle}`)
+        );
       } else {
-        container.innerHTML = `
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; overflow:hidden; cursor:zoom-in;" onclick="openGenuineScreenshotLightbox('${data.after.rel_path}', 'LIVE VIEW 2: ${safeTitle}')">
-            <div style="padding:4px 8px; background:#ecfdf5; font-size:10.5px; font-weight:700; color:#065f46; border-bottom:1px solid #a7f3d0;">&#9989; LIVE VIEW 2 &bull; 16:9 Verified</div>
-            <img src="${data.after.rel_path}" alt="Live View 2" style="width:100%; aspect-ratio:16/9; object-fit:contain; background:#f8fafc; display:block;" />
-          </div>`;
+        container.replaceChildren(
+          mkSingleCard(data.after.rel_path, '#ecfdf5', '#065f46', '#a7f3d0', '✅ LIVE VIEW 2 • 16:9 Verified', 'Live View 2', `LIVE VIEW 2: ${domainTitle}`)
+        );
       }
     }
     window.renderDtStage = renderDtStage;

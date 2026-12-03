@@ -889,7 +889,7 @@ def apply_manual_edit_patch(
                 affected.update(["blog.md", "docx", "slides"])
         if isinstance(payload.get("sections"), list) and payload["sections"]:
             new_secs = []
-            for idx, rs in enumerate(payload["sections"][:14]):
+            for idx, rs in enumerate(payload["sections"][:32]):
                 if not isinstance(rs, dict):
                     continue
                 old_sec = (bp.get("sections") or [])[idx] if idx < len(bp.get("sections") or []) else {}
@@ -910,8 +910,8 @@ def apply_manual_edit_patch(
                 new_sec_obj: Dict[str, Any] = dict(old_sec) if isinstance(old_sec, dict) else {}
                 new_sec_obj.update({
                     "heading": strip_emoji_fn(sanitize_fn(str(rs.get("heading") or old_sec.get("heading") or f"Section {idx + 1}"))).strip()[:140],
-                    "paragraphs": paras_l[:14],
-                    "bullets": buls_l[:14],
+                    "paragraphs": paras_l[:40],
+                    "bullets": buls_l[:40],
                     "codeBlocks": rs.get("codeBlocks") if isinstance(rs.get("codeBlocks"), list) else (old_sec.get("codeBlocks") or []),
                     "table": rs.get("table") if isinstance(rs.get("table"), dict) else old_sec.get("table"),
                 })
@@ -937,16 +937,17 @@ def apply_manual_edit_patch(
                     "question": strip_emoji_fn(sanitize_fn(str(f.get("question") or ""))).strip(),
                     "answer": sanitize_fn(str(f.get("answer") or "")).strip(),
                 }
-                for f in payload["faq"][:10]
+                for f in payload["faq"][:24]
                 if isinstance(f, dict) and str(f.get("question") or "").strip()
             ]
-            bp["faq"] = new_faq
-            changes.append(f"Edited FAQ ({len(new_faq)} entries).")
-            affected.update(["blog.md", "docx"])
+            if new_faq != (bp.get("faq") or []):
+                bp["faq"] = new_faq
+                changes.append(f"Edited FAQ ({len(new_faq)} entries).")
+                affected.update(["blog.md", "docx"])
         if isinstance(payload.get("references"), list):
             new_refs = []
             seen_u = set()
-            for rr in payload["references"][:18]:
+            for rr in payload["references"][:40]:
                 if not isinstance(rr, dict):
                     continue
                 u = str(rr.get("url") or "").strip()
@@ -957,13 +958,13 @@ def apply_manual_edit_patch(
                     "title": strip_emoji_fn(sanitize_fn(str(rr.get("title") or u))).strip()[:160],
                     "url": u,
                 })
-            if new_refs:
+            if new_refs and new_refs != (bp.get("references") or []):
                 bp["references"] = new_refs
                 changes.append(f"Edited References ({len(new_refs)} entries).")
                 affected.update(["blog.md", "docx"])
         if isinstance(payload.get("claimLedger"), list):
             new_cl = []
-            for ci, rc in enumerate(payload["claimLedger"][:32], 1):
+            for ci, rc in enumerate(payload["claimLedger"][:48], 1):
                 if not isinstance(rc, dict):
                     continue
                 prov = str(rc.get("provenance") or "EXAMPLE_TARGET").strip().upper()
@@ -976,7 +977,7 @@ def apply_manual_edit_patch(
                     "provenance": prov,
                     "basis": strip_emoji_fn(sanitize_fn(str(rc.get("basis") or ""))).strip(),
                 })
-            if new_cl:
+            if new_cl and new_cl != (bp.get("claimLedger") or []):
                 bp["claimLedger"] = new_cl
                 changes.append(f"Edited Claim Ledger ({len(new_cl)} entries).")
                 affected.update(["blog.md", "docx"])
@@ -991,6 +992,7 @@ def apply_manual_edit_patch(
             if not isinstance(num, int) or not (1 <= num <= len(slides)):
                 continue
             sl = slides[num - 1]
+            before_snapshot = copy.deepcopy(sl)
             for sf, max_l in (("kicker", 44), ("title", 88), ("subtitle", 160), ("calloutLabel", 48), ("calloutValue", 80)):
                 if sf in ed and isinstance(ed[sf], str):
                     nv = strip_emoji_fn(sanitize_fn(ed[sf])).strip()[:max_l]
@@ -1019,8 +1021,9 @@ def apply_manual_edit_patch(
                     rows = [[strip_emoji_fn(sanitize_fn(str(c))).strip() for c in rr[:len(hdrs)]] for rr in rt["rows"][:10] if isinstance(rr, list)]
                     if rows:
                         sl["table"] = {"headers": hdrs, "rows": rows}
-            changes.append(f"Edited Slide {num}.")
-            affected.add("slides")
+            if sl != before_snapshot:
+                changes.append(f"Edited Slide {num}.")
+                affected.add("slides")
         if changes:
             drift_hints.append("Slides updated — audio narration automatically delta-synced for edited speaker notes.")
 
@@ -1039,16 +1042,26 @@ def apply_manual_edit_patch(
         cs = bp.setdefault("codeStarter", {})
         files_in = payload.get("files") if isinstance(payload.get("files"), dict) else {}
         for fname, content in files_in.items():
-            key = file_map.get(str(fname), str(fname))
-            if key in file_map.values() and isinstance(content, str):
-                cs[key] = sanitize_fn(content)
-                changes.append(f"Edited starter file '{fname}'.")
-                affected.update(["starter.zip", "blog.md", "docx", "slides"])
-            elif re.match(r"^[A-Za-z0-9_.-]{1,64}$", str(fname)) and isinstance(content, str):
+            fname_s = str(fname)
+            if not isinstance(content, str):
+                continue
+            clean_content = sanitize_fn(content)
+            key = file_map.get(fname_s, fname_s)
+            if key in file_map.values():
+                if clean_content != cs.get(key):
+                    cs[key] = clean_content
+                    changes.append(f"Edited starter file '{fname_s}'.")
+                    affected.update(["starter.zip", "blog.md", "docx", "slides"])
+            elif (
+                fname_s not in (".", "..")
+                and ".." not in fname_s
+                and re.match(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$", fname_s)
+            ):
                 extra_f = cs.setdefault("extraFiles", {})
-                extra_f[str(fname)] = sanitize_fn(content)
-                changes.append(f"Edited extra starter file '{fname}'.")
-                affected.update(["starter.zip", "blog.md", "docx", "slides"])
+                if clean_content != extra_f.get(fname_s):
+                    extra_f[fname_s] = clean_content
+                    changes.append(f"Edited extra starter file '{fname_s}'.")
+                    affected.update(["starter.zip", "blog.md", "docx", "slides"])
 
     elif target == "outline":
         cat_id = str(manifest.get("category") or "reference_architecture")
@@ -1071,10 +1084,11 @@ def apply_manual_edit_patch(
         locked = bool(payload.get("customEdited", False))
         d_meta = manifest.get("diagrams") or {}
         if dk in d_meta and isinstance(d_meta[dk], dict):
-            d_meta[dk]["customEdited"] = locked
-            changes.append(f"{'Locked' if locked else 'Unlocked'} diagram '{dk}' for AI regeneration.")
-            if not locked:
-                affected.update(["diagrams", "slides", "docx"])
+            if bool(d_meta[dk].get("customEdited", False)) != locked:
+                d_meta[dk]["customEdited"] = locked
+                changes.append(f"{'Locked' if locked else 'Unlocked'} diagram '{dk}' for AI regeneration.")
+                if not locked:
+                    affected.update(["diagrams", "slides", "docx"])
 
     return changes, sorted(affected), drift_hints
 
