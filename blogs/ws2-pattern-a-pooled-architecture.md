@@ -230,11 +230,9 @@ Both Standard and Enterprise tiers run on a shared default **Gemini** model conf
 
 At the bottom of the call path sit enterprise telemetry stores and customer SaaS workflows, both verified independently against the signed context envelope.
 
-**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, opens a zero-password per-tenant IAM database connection under a non-bypass (`NOBYPASSRLS`) database role, and sets transaction-scoped session claims under forced row-level security. *(PostgreSQL requires at least one `PERMISSIVE` base policy alongside any `AS RESTRICTIVE` write-RBAC policy; a table with only `RESTRICTIVE` policies denies all rows.)*
+**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, opens a zero-password per-tenant IAM database connection under a non-bypass database role (defined in [`pooled_gateway_and_rls.sql`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql)), and sets transaction-scoped session claims under forced row-level security. *(PostgreSQL requires at least one `PERMISSIVE` base policy alongside any `AS RESTRICTIVE` write-RBAC policy; a table with only `RESTRICTIVE` policies denies all rows.)*
 
 ```sql
-CREATE ROLE cymbal_mcp_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
-
 ALTER TABLE agent_episodic_memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE agent_episodic_memory FORCE ROW LEVEL SECURITY;
 
@@ -363,7 +361,7 @@ cd ge-blogs/examples/blog-02-pattern-a-pooled
 ## References
 
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-- [Official Companion Sample: `GoogleCloudPlatform/generative-ai` — Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
+- [Official Companion Sample: `GoogleCloudPlatform/generative-ai` Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)
 - [Identity Platform Multi-Tenancy Overview](https://docs.cloud.google.com/identity-platform/docs/multi-tenancy)
