@@ -1,6 +1,14 @@
 -- =============================================================================
--- Workstream 2.3: AlloyDB for PostgreSQL Row-Level Security (RLS) Schema
+-- Workstream 2.3: AlloyDB for PostgreSQL Row-Level Security (RLS) & RBAC Schema
 -- Enforces Hop 5 Data Isolation in Pattern A (Pooled Architecture)
+--
+-- IMPORTANT PostgreSQL RLS semantics:
+-- A table with ENABLE ROW LEVEL SECURITY and ONLY an `AS RESTRICTIVE` policy
+-- returns 0 rows for EVERY caller (PostgreSQL requires >= 1 PERMISSIVE policy
+-- AND all RESTRICTIVE policies to pass). Each table below defines:
+--   1) A PERMISSIVE tenant/role/agent read-gate policy (`FOR ALL`), AND
+--   2) An `AS RESTRICTIVE` write-RBAC policy (`FOR UPDATE`) restricting
+--      mutations strictly to `sre_admin` via `cymbal_shared_diagnostic_agent`.
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS cymbal_incidents (
@@ -12,20 +20,68 @@ CREATE TABLE IF NOT EXISTS cymbal_incidents (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Non-superuser, non-bypass-RLS application role used by MCP servers
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cymbal_mcp_app') THEN
+        CREATE ROLE cymbal_mcp_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
+    END IF;
+END
+$$;
+
+REVOKE ALL ON TABLE cymbal_incidents FROM PUBLIC;
+GRANT SELECT (incident_id, tenant_id, service_name, severity, summary, created_at)
+    ON TABLE cymbal_incidents TO cymbal_mcp_app;
+GRANT UPDATE (severity, summary)
+    ON TABLE cymbal_incidents TO cymbal_mcp_app;
+
 -- Enable and force Row-Level Security even for table owners
 ALTER TABLE cymbal_incidents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE cymbal_incidents FORCE ROW LEVEL SECURITY;
 
--- Drop existing policy if re-running
 DROP POLICY IF EXISTS tenant_isolation_rls_policy ON cymbal_incidents;
+DROP POLICY IF EXISTS tenant_incidents_write_rbac_policy ON cymbal_incidents;
 
--- Create strict cryptographic session variable RLS policy
--- Requires `SET LOCAL app.current_tenant = '<verified_tenant_id>';` inside every transaction
+-- 1. PERMISSIVE base policy: fail-closed when any transaction-scoped claim is missing
 CREATE POLICY tenant_isolation_rls_policy ON cymbal_incidents
-    AS RESTRICTIVE
+    AS PERMISSIVE
     FOR ALL
-    USING (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''))
-    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''));
+    USING (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+        AND NULLIF(current_setting('app.current_user_role', true), '') IS NOT NULL
+        AND current_setting('app.current_user_role', true) IN (
+            'sre_admin',
+            'compliance_officer',
+            'read_only_analyst'
+        )
+        AND NULLIF(current_setting('app.current_agent_id', true), '') IS NOT NULL
+        AND current_setting('app.current_agent_id', true) IN (
+            'cymbal_shared_diagnostic_agent',
+            'finvault_regulatory_escalation_agent'
+        )
+    )
+    WITH CHECK (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+    );
+
+-- 2. RESTRICTIVE write RBAC policy: only sre_admin + shared diagnostic agent may UPDATE
+CREATE POLICY tenant_incidents_write_rbac_policy ON cymbal_incidents
+    AS RESTRICTIVE
+    FOR UPDATE
+    USING (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+        AND current_setting('app.current_user_role', true) = 'sre_admin'
+        AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
+    )
+    WITH CHECK (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+        AND current_setting('app.current_user_role', true) = 'sre_admin'
+        AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
+    );
 
 -- Episodic vector memory table (pgvector 768d) governed by identical FORCE RLS invariant
 CREATE TABLE IF NOT EXISTS agent_episodic_memory (
@@ -36,15 +92,56 @@ CREATE TABLE IF NOT EXISTS agent_episodic_memory (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+REVOKE ALL ON TABLE agent_episodic_memory FROM PUBLIC;
+GRANT SELECT (id, tenant_id, content, embedding, created_at)
+    ON TABLE agent_episodic_memory TO cymbal_mcp_app;
+GRANT INSERT (id, tenant_id, content, embedding)
+    ON TABLE agent_episodic_memory TO cymbal_mcp_app;
+GRANT UPDATE (content, embedding)
+    ON TABLE agent_episodic_memory TO cymbal_mcp_app;
+
 ALTER TABLE agent_episodic_memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE agent_episodic_memory FORCE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS tenant_isolation_policy ON agent_episodic_memory;
 
+DROP POLICY IF EXISTS tenant_isolation_policy ON agent_episodic_memory;
+DROP POLICY IF EXISTS tenant_memory_write_rbac_policy ON agent_episodic_memory;
+
+-- 1. PERMISSIVE base policy
 CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
-    AS RESTRICTIVE
+    AS PERMISSIVE
     FOR ALL
-    USING (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''))
-    WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''));
+    USING (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+        AND NULLIF(current_setting('app.current_user_role', true), '') IS NOT NULL
+        AND current_setting('app.current_user_role', true) IN (
+            'sre_admin',
+            'compliance_officer',
+            'read_only_analyst'
+        )
+        AND NULLIF(current_setting('app.current_agent_id', true), '') IS NOT NULL
+        AND current_setting('app.current_agent_id', true) IN (
+            'cymbal_shared_diagnostic_agent',
+            'finvault_regulatory_escalation_agent'
+        )
+    )
+    WITH CHECK (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+    );
+
+-- 2. RESTRICTIVE write RBAC policy: block read_only_analyst mutations
+CREATE POLICY tenant_memory_write_rbac_policy ON agent_episodic_memory
+    AS RESTRICTIVE
+    FOR UPDATE
+    USING (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+    )
+    WITH CHECK (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+    );
 
 -- Seed canonical FinVault Bank and RetailStream Corp incidents
 INSERT INTO cymbal_incidents (incident_id, tenant_id, service_name, severity, summary)

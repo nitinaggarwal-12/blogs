@@ -125,7 +125,7 @@ Most multi-tenant breaches happen when an application validates tenant identity 
 - **2LO Cloud Access (Infrastructure IAM Wall):** Mints a short-lived Google Cloud Security Token Service (STS) access token scoped exclusively to FinVault's deterministic per-tenant Cloud Service Account and **Cloud KMS** encryption key.
 - **3LO SaaS OAuth (User Consent Partition):** Checks out Priya's user-bound external OAuth handle (Jira or ServiceNow) from a consent vault partitioned strictly by `(tenant_id, user_id, required_scope)`, blocking any cross-tenant or coworker token misuse.
 
-To save **50 to 200ms** of repeated STS exchange latency on multi-step tool chains without bypassing per-tenant scoping, **The Vault** caches brokered tokens strictly by `(tenant, agent, scope)` with automatic pre-expiry refresh. Agent suspension or tenant offboarding immediately revokes cached credentials and disables **Cloud KMS** decryption access across replicas. Downstream gates also check tenant active status against a shared revocation store (**Cloud Firestore** or **Memorystore for Redis**), failing closed immediately even before a short-lived context token expires.
+To reduce repeated STS exchange latency on multi-step tool chains without bypassing per-tenant scoping, **The Vault** caches brokered tokens strictly by `(tenant, agent, scope)` with automatic pre-expiry refresh. Agent suspension or tenant offboarding immediately revokes cached credentials and disables **Cloud KMS** decryption access across replicas. Downstream gates also check tenant active status against a shared revocation store (**Cloud Firestore** or **Memorystore for Redis**), failing closed immediately even before a short-lived context token expires.
 
 ## 2. Compute & Execution: Stateless Turn Orchestrator, Agent Sandboxes & Dynamic Skills
 
@@ -217,33 +217,55 @@ With FinVault's past outage context hydrated, Priya's turn calls **Gemini** to s
 
 ### Agent-to-Anywhere Egress Agent Gateway & AI Guardrails
 
-Because the platform cannot predict at login which model tier, MCP server, or third-party SaaS endpoint an agent will call mid-turn, every outbound call from **The Brain** or **The Hands** routes through the **Agent-to-Anywhere Egress Agent Gateway**. This egress boundary is where **Agent Registry** request-policy enforcement executes (including CEL expressions, tool allowlists, and HTTP deny rules). In the reference repository, **ADK** runtime interceptors, **Memorystore for Redis** token buckets, and MCP verification enforce these outbound checks, with drop-in network-layer compatibility for **Managed Agent Gateway (Preview)** paired with **Agent Registry** policies and **Cloud Load Balancing Service Extensions**:
+Because the platform cannot predict at login which model tier, MCP server, or third-party SaaS endpoint an agent will call mid-turn, every outbound call from **The Brain** or **The Hands** routes through the **Agent-to-Anywhere Egress Agent Gateway**. This egress boundary is where **Agent Registry** request-policy enforcement executes (including CEL expressions, tool allowlists, and HTTP deny rules). In the local-first companion repository ([`pooled-multi-tenant-agents`](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)), Python runtime interceptors and in-memory token buckets model these outbound checks cleanly without requiring cloud dependencies, mapping in production to **ADK** interceptors, **Memorystore for Redis** (or **Firestore** atomic bulkheads in `examples/blog-02-pattern-a-pooled`), and **Managed Agent Gateway (Preview)** paired with **Agent Registry** policies and **Cloud Load Balancing Service Extensions**:
 
 - **AI Security Screening (Model Armor & Cloud DLP):** **Model Armor** inspects outbound prompts and inbound tool responses for prompt or indirect SQL injection. In parallel, **Cloud Data Loss Prevention (Cloud DLP)** redacts sensitive fields (payment card numbers, IBANs, SSNs, routing numbers) before data reaches models or third-party APIs.
 - **Noisy-Neighbor Quota Bulkheads (Memorystore for Redis):** Atomic token-bucket rate limits in **Memorystore for Redis** enforce each tenant's per-minute request (RPM), token (TPM), thinking-budget, and session turn caps, paired with targeted per-tenant key eviction on offboarding rather than global cache flushes. If **RetailStream** launches a flash-sale burst that saturates its Standard-tier bucket, Cymbal returns `HTTP 429` cleanly without starving **FinVault Bank**'s Enterprise latency targets.
 
 ### Governed Gemini Model Routing & Shared Prefix Caching
 
-Both Standard and Enterprise tiers run on a shared default **Gemini** model configured with tier-clamped thinking budgets and schema trimming for fast lookups, escalating mid-turn to a frontier **Gemini** reasoning advisor at most once per turn when deep root-cause synthesis is needed. To cut inference latency and token consumption without risking cross-tenant leakage, per-model [context caching in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview) stores strictly static, provider-authored system prompts, tool schemas, and baseline skills. Supported **Gemini** models offer **4,096-token minimum** immutable prefixes for **up to a 90% discount on cached input tokens** (per Google Cloud documentation), while tenant-specific custom skills and retrieved memories are injected post-prefix per turn.
+Both Standard and Enterprise tiers run on a shared default **Gemini** model configured with tier-clamped thinking budgets and schema trimming for fast lookups, escalating mid-turn to a frontier **Gemini** reasoning advisor at most once per turn when deep root-cause synthesis is needed. To cut inference latency and token consumption without risking cross-tenant leakage, per-model [context caching in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview) stores strictly static, provider-authored system prompts, tool schemas, and baseline skills. As of November 2026, supported **Gemini** models offer **4,096-token minimum** immutable prefixes for **up to a 90% discount on cached input tokens** (per Google Cloud documentation), while tenant-specific custom skills and retrieved memories are injected post-prefix per turn.
 
 ### Multi-Tenant Data Layer & Enterprise SaaS Actions
 
 At the bottom of the call path sit enterprise telemetry stores and customer SaaS workflows, both verified independently against the signed context envelope.
 
-**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, opens a zero-password per-tenant IAM database connection under a non-bypass database role, and sets transaction-scoped session claims under forced row-level security:
+**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, opens a zero-password per-tenant IAM database connection under a non-bypass (`NOBYPASSRLS`) database role, and sets transaction-scoped session claims under forced row-level security. *(PostgreSQL requires at least one `PERMISSIVE` base policy alongside any `AS RESTRICTIVE` write-RBAC policy; a table with only `RESTRICTIVE` policies denies all rows.)*
 
 ```sql
+CREATE ROLE cymbal_mcp_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
+
 ALTER TABLE agent_episodic_memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE agent_episodic_memory FORCE ROW LEVEL SECURITY;
 
+-- 1. PERMISSIVE base policy: isolates rows strictly by verified transaction-scoped claims
 CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
-  AS RESTRICTIVE
+  AS PERMISSIVE
   FOR ALL
-  USING (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''))
+  USING (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer', 'read_only_analyst')
+    AND current_setting('app.current_agent_id', true) IN ('cymbal_shared_diagnostic_agent', 'finvault_regulatory_escalation_agent')
+  )
   WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''));
+
+-- 2. RESTRICTIVE write RBAC policy: blocks read_only_analyst mutations
+CREATE POLICY tenant_memory_write_rbac_policy ON agent_episodic_memory
+  AS RESTRICTIVE
+  FOR UPDATE
+  USING (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+  )
+  WITH CHECK (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+  );
 
 BEGIN;
   SELECT set_config('app.current_tenant', 'finvault', true);
+  SELECT set_config('app.current_user_role', 'sre_admin', true);
+  SELECT set_config('app.current_agent_id', 'cymbal_shared_diagnostic_agent', true);
   SELECT id, content FROM agent_episodic_memory LIMIT 8;
 COMMIT;
 ```
@@ -301,7 +323,7 @@ Priya's investigation traverses six independent security checkpoints in chronolo
 
 ## 5. Key Takeaways, Upcoming Posts & Conclusion
 
-Running AI agents on shared infrastructure does not mean bundling reasoning, code execution, and standing credentials into one shared service account. By disaggregating **The Brain** (stateless turn orchestrator), **The Hands** (ephemeral, zero-credential **Agent Sandboxes**), and **The Vault** (**Auth Manager** & out-of-process 2LO/3LO Credential Broker) between an **Application / API Ingress Gateway** and an **Agent-to-Anywhere Egress Agent Gateway**, each layer scales and locks down independently. SaaS providers achieve fast tenant onboarding and **up to a 90% discount on cached input tokens** while enforcing the `Tenant ∩ User ∩ Agent` invariant at every hop.
+Running AI agents on shared infrastructure does not mean bundling reasoning, code execution, and standing credentials into one shared service account. By disaggregating **The Brain** (stateless turn orchestrator), **The Hands** (ephemeral, zero-credential **Agent Sandboxes**), and **The Vault** (**Auth Manager** & out-of-process 2LO/3LO Credential Broker) between an **Application / API Ingress Gateway** and an **Agent-to-Anywhere Egress Agent Gateway**, each layer scales and locks down independently. SaaS providers achieve fast tenant onboarding and **up to a 90% discount on cached input tokens** (as of November 2026) while enforcing the `Tenant ∩ User ∩ Agent` invariant at every hop.
 
 This design also provides **architectural portability**. Because tenant, user, and agent identity travel inside the signed context token rather than hardcoded hostnames, agent code stays unchanged as customer compliance mandates tighten. The same codebase supports all three deployment topologies through Terraform configuration alone:
 
@@ -323,7 +345,7 @@ In the next installments of this series, we build directly on this pooled founda
 
 ### Conclusion: Deploy and Test the Pooled Architecture
 
-Combining **Application / API Ingress and Agent-to-Anywhere Egress Gateways**, **Pooled Identity Platform and Workload Identity Federation**, **Auth Manager** (**The Vault** for 2LO and 3LO credentials), and scoped **Memory Bank** isolation around a **Disaggregated Brain & Hands** runtime separates trust from execution. Note that the runnable reference implementation pairs **Cloud Run behind IAP and Cloud Armor + Cloud KMS signing** at ingress and **ADK runtime interceptors** at egress (providing drop-in architectural compatibility with **Apigee** and **Managed Agent Gateway (Preview)**).
+Combining **Application / API Ingress and Agent-to-Anywhere Egress Gateways**, **Pooled Identity Platform and Workload Identity Federation**, **Auth Manager** (**The Vault** for 2LO and 3LO credentials), and scoped **Memory Bank** isolation around a **Disaggregated Brain & Hands** runtime separates trust from execution. With those boundaries enforced outside the model, SaaS providers can serve hundreds of enterprise tenants on shared infrastructure under a **shared responsibility model** (where customers configure and govern their own corporate IdPs, IAM/RLS policies, and deployments). For a zero-GCP local-first FastAPI walkthrough with real EC P-256 `ES256`, RFC 9449 DPoP replay checks, AES-256-GCM AEAD sessions, optional live **Gemini** calls via `google-genai`, and 14 automated `pytest` isolation tests, also explore the official Apache-2.0 [Pooled Multi-Tenant Agents Sample in `GoogleCloudPlatform/generative-ai`](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents). Note that the local Cloud Shell stack below pairs live **BigQuery Row-Level Access Policies**, **Firestore** atomic RPM bulkheads, and authenticated **Cloud Run Gen2** (providing drop-in architectural compatibility with **Apigee**, **Memorystore for Redis**, and **Managed Agent Gateway (Preview)**).
 
 Deploy and verify the complete Pattern A reference stack in your own Google Cloud project with zero code edits ([examples/blog-02-pattern-a-pooled/README.md](../examples/blog-02-pattern-a-pooled/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/blog-02-pattern-a-pooled)):
 
@@ -341,6 +363,7 @@ cd ge-blogs/examples/blog-02-pattern-a-pooled
 ## References
 
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
+- [Official Companion Sample: `GoogleCloudPlatform/generative-ai` — Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)
 - [Identity Platform Multi-Tenancy Overview](https://docs.cloud.google.com/identity-platform/docs/multi-tenancy)
@@ -356,7 +379,7 @@ cd ge-blogs/examples/blog-02-pattern-a-pooled
   - [Figure 1 Pattern A Pool (`.drawio`)](../diagrams/ws2-pattern-a-pooled.drawio) · [Figure 2 Mode A CoW Pre-Fork (`.drawio`)](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) · [Figure 3 Mode B Session Sandbox (`.drawio`)](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio)
 - **Implementation Guide, Breach Suite & Editable Google Doc:**
   - [Part 2 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part2-pooled-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
-  - [Pattern A Runtime (`pattern_a_pooled_service.py`)](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py) · [AlloyDB RLS DDL (`pooled_gateway_and_rls.sql`)](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql) · [10-Point Breach Suite (`run_breach_simulations.py`)](../workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py) · [Terraform Starter](../workstream-2-pattern-a-pooled/2.6-terraform-starter/README.md)
+  - [Pattern A Runtime (`pattern_a_pooled_service.py`)](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py) · [AlloyDB RLS DDL (`pooled_gateway_and_rls.sql`)](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql) · [10-Point Breach Suite (`run_breach_simulations.py`)](../workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py) · [Terraform Starter](../workstream-2-pattern-a-pooled/2.6-terraform-starter/README.md) · [WIF & Memory Bank CEL (`wif_and_memory_cel.tf`)](../workstream-2-pattern-a-pooled/2.6-terraform-starter/wif_and_memory_cel.tf)
   - [Open Part 2 Multi-Tab Google Doc ↗](https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA) · [Download Clean Customer `.docx`](../docs/word/ws2-pattern-a-pooled-architecture.docx)
 - **Series Navigation:**
   - **Previous:** [Part 1: Reference Architecture & Deployment Taxonomy](ws1-reference-architecture-taxonomy-and-5hop-baseline.md) · **Next:** [Part 3: Pattern B Dedicated Silo](ws3-pattern-b-sovereign-silos.md) · [Part 4: Pattern C Hybrid Bridge](ws4-pattern-c-hybrid-dynamic-tiering.md) · [Part 5: Topology Decision Guide & Multi-Agent Catalog](ws5-decision-guide-and-agentic-triad.md)

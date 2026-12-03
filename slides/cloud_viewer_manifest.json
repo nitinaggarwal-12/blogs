@@ -5,7 +5,7 @@
   "slides": {
     "WS1": {
       "key": "WS1",
-      "title": "Part 1 \u00b7 Reference Architecture, Taxonomy & Disaggregated Brain (12-Slide Lean Visual Deck)",
+      "title": "Part 1 · Reference Architecture, Taxonomy & Disaggregated Brain (12-Slide Lean Visual Deck)",
       "pptxPath": "slides/ws1-12slide-visual-deck.pptx",
       "sha256": "f6d1e27ac7fcc78fe6cf280e98802f210fdf8c8eb527212d0123fa0a0827e00d",
       "sizeBytes": 2174076,
@@ -20,7 +20,7 @@
     },
     "WS2": {
       "key": "WS2",
-      "title": "Part 2 \u00b7 Pattern A: The Pooled Architecture (10-Slide Lean Visual Deck)",
+      "title": "Part 2 · Pattern A: The Pooled Architecture (10-Slide Lean Visual Deck)",
       "pptxPath": "slides/ws2-12slide-visual-deck.pptx",
       "sha256": "4b284b50fed6e3099f63340d9be0923d0d431b25904fc518fbb6b64b545738e2",
       "sizeBytes": 651306,
@@ -35,7 +35,7 @@
     },
     "WS3": {
       "key": "WS3",
-      "title": "WS3 \u2014 Pattern B: Zero-Trust Sovereign Silos",
+      "title": "WS3 — Pattern B: Zero-Trust Sovereign Silos",
       "pptxPath": "slides/ws3-12slide-visual-deck.pptx",
       "sha256": "0477577dc1ee8f8f1f2cbded05cf7d6c634e40729e04cee3ad4ba52487e40e64",
       "sizeBytes": 623454,
@@ -50,7 +50,7 @@
     },
     "WS4": {
       "key": "WS4",
-      "title": "Part 4 \u00b7 Pattern C: The Hybrid Bridge Architecture (11-Slide Lean Visual Deck)",
+      "title": "Part 4 · Pattern C: The Hybrid Bridge Architecture (11-Slide Lean Visual Deck)",
       "pptxPath": "slides/ws4-12slide-visual-deck.pptx",
       "sha256": "ccb7bbb834124500b0d78e9dd9b746f97a634632c880a88570b6e02286184fd2",
       "sizeBytes": 1086695,
@@ -65,7 +65,7 @@
     },
     "WS5": {
       "key": "WS5",
-      "title": "WS5 \u2014 Executive Decision Guide & Multi-Tenant Agentic Triad",
+      "title": "WS5 — Executive Decision Guide & Multi-Tenant Agentic Triad",
       "pptxPath": "slides/ws5-12slide-visual-deck.pptx",
       "sha256": "bdd397248460d49b4cb86f4e62947a7b23bdb85bcc458b18e11eee48b59667b5",
       "sizeBytes": 1279239,
@@ -80,7 +80,7 @@
     },
     "ALL": {
       "key": "ALL",
-      "title": "ALL Workstreams 1\u20135 Master Deck (25 Slides \u2022 12 Approved Diagrams)",
+      "title": "ALL Workstreams 1–5 Master Deck (25 Slides • 12 Approved Diagrams)",
       "pptxPath": "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx",
       "sha256": "f6784145151f63c9d4b10d3c3d558d6575ab86913d7736c976e9760a8fa53669",
       "sizeBytes": 1430582,
@@ -95,7 +95,7 @@
     },
     "BP-78": {
       "key": "BP-78",
-      "title": "BP-78 \u2014 WS1 Reference Architecture, Taxonomy & 5-Hop Baseline (15-Slide Editable Deck)",
+      "title": "BP-78 — WS1 Reference Architecture, Taxonomy & 5-Hop Baseline (15-Slide Editable Deck)",
       "pptxPath": "slides/ws1-reference-architecture-editable-slides.pptx",
       "sha256": "feb39b62b4ee5d9c92c8a1e6fabca101af4d3395cb6ff073a414ff5e03ec1414",
       "sizeBytes": 2738552,
@@ -110,7 +110,7 @@
     },
     "DOC-MT-01": {
       "key": "DOC-MT-01",
-      "title": "DOC-MT-01 \u2014 Building Multi-Tenant Agents: Core Challenges, Cryptographic Identity & Token Propagation (Editable Diagram #78 + Blog Guide)",
+      "title": "DOC-MT-01 — Building Multi-Tenant Agents: Core Challenges, Cryptographic Identity & Token Propagation (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-01-editable-slides.pptx",
       "sha256": "b79370b135d4ff2431dd7547316e67ea273693ed318a3add8da5a81fc700948a",
       "sizeBytes": 185876,
@@ -125,7 +125,7 @@
     },
     "DOC-MT-02": {
       "key": "DOC-MT-02",
-      "title": "DOC-MT-02 \u2014 Agent Deployment Models: Navigating the Agentic Trilemma Across Pool, Bridge & Silo (Editable Diagram #78 + Blog Guide)",
+      "title": "DOC-MT-02 — Agent Deployment Models: Navigating the Agentic Trilemma Across Pool, Bridge & Silo (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-02-editable-slides.pptx",
       "sha256": "cfe48329a2617f7386a57fa8b53c49ded5c99b4e3db8ec28de4bed642220eafe",
       "sizeBytes": 170888,
@@ -140,7 +140,7 @@
     },
     "DOC-MT-03": {
       "key": "DOC-MT-03",
-      "title": "DOC-MT-03 \u2014 Building the High-Density Pool Tier: An End-to-End Implementation Blueprint (Editable Diagram #78 + Blog Guide)",
+      "title": "DOC-MT-03 — Building the High-Density Pool Tier: An End-to-End Implementation Blueprint (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-03-editable-slides.pptx",
       "sha256": "18263a25f61a83813d15c4a05e45832668a28f8323e34fecc7bfe5fc28449f68",
       "sizeBytes": 171420,
@@ -155,7 +155,7 @@
     },
     "DOC-MT-04": {
       "key": "DOC-MT-04",
-      "title": "DOC-MT-04 \u2014 Building the Hybrid Bridge Tier: Private Service Connect (PSC) Spokes & Live Tier Graduation (Editable Diagram #78 + Blog Guide)",
+      "title": "DOC-MT-04 — Building the Hybrid Bridge Tier: Private Service Connect (PSC) Spokes & Live Tier Graduation (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-04-editable-slides.pptx",
       "sha256": "046f86974583a08bf64901250ef40e03162e782f1abd10962e614748665e0916",
       "sizeBytes": 164040,
@@ -170,7 +170,7 @@
     },
     "DOC-MT-05": {
       "key": "DOC-MT-05",
-      "title": "DOC-MT-05 \u2014 Building the Sovereign Silo Tier: VPC Service Controls, Customer CMEK & Crypto-Shredding (Editable Diagram #78 + Blog Guide)",
+      "title": "DOC-MT-05 — Building the Sovereign Silo Tier: VPC Service Controls, Customer CMEK & Crypto-Shredding (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-05-editable-slides.pptx",
       "sha256": "7b0f575086426b3d600e304b3c9c6413b7c221172319493ccc907c20cc2f2f53",
       "sizeBytes": 39399,
@@ -185,7 +185,7 @@
     },
     "DOC-MT-06": {
       "key": "DOC-MT-06",
-      "title": "DOC-MT-06 \u2014 Production Verification: 10-Point Red-Team Breach Simulation & Cloud Console Runbook (Editable Diagram #78 + Blog Guide)",
+      "title": "DOC-MT-06 — Production Verification: 10-Point Red-Team Breach Simulation & Cloud Console Runbook (Editable Diagram #78 + Blog Guide)",
       "pptxPath": "slides/doc-mt-06-editable-slides.pptx",
       "sha256": "773af100b16258832bc4f004ba5bd7d3ff0203908b8cd65f3b43a1a93811859a",
       "sizeBytes": 174750,
@@ -245,7 +245,7 @@
     },
     "BP-78-A": {
       "key": "BP-78-A",
-      "title": "BP-78-A \u2014 WS2 Pattern A: High-Density Pooled Architecture (12-Slide Editable Deck)",
+      "title": "BP-78-A — WS2 Pattern A: High-Density Pooled Architecture (12-Slide Editable Deck)",
       "pptxPath": "slides/ws2-pattern-a-pooled-editable-slides.pptx",
       "sha256": "26a266172353aef93a0e1f98d9910cb17e5205c76a3bdbf2e116503cf6424a01",
       "sizeBytes": 754416,
@@ -260,7 +260,7 @@
     },
     "BP-78-B": {
       "key": "BP-78-B",
-      "title": "BP-78-B \u2014 WS3 Pattern B: Zero-Trust Sovereign Silos (12-Slide Editable Deck)",
+      "title": "BP-78-B — WS3 Pattern B: Zero-Trust Sovereign Silos (12-Slide Editable Deck)",
       "pptxPath": "slides/ws3-pattern-b-siloed-editable-slides.pptx",
       "sha256": "1cc6c82ee5d682265cc0f4a33b7550fcde834a2ffb8b6fc25192102b06a53792",
       "sizeBytes": 755306,
@@ -275,7 +275,7 @@
     },
     "BP-78-C": {
       "key": "BP-78-C",
-      "title": "BP-78-C \u2014 WS4 Pattern C: Dynamic Hybrid Hub-and-Spoke (12-Slide Editable Deck)",
+      "title": "BP-78-C — WS4 Pattern C: Dynamic Hybrid Hub-and-Spoke (12-Slide Editable Deck)",
       "pptxPath": "slides/ws4-pattern-c-hybrid-editable-slides.pptx",
       "sha256": "618a4c7213ccb2fa13c7bf5450c2a674dad9ef5c12b5457ca60be0c9fb195fd4",
       "sizeBytes": 754600,
@@ -290,7 +290,7 @@
     },
     "BP-78-E": {
       "key": "BP-78-E",
-      "title": "BP-78-E \u2014 WS5 Executive Decision Guide & Agentic Triad (12-Slide Editable Deck)",
+      "title": "BP-78-E — WS5 Executive Decision Guide & Agentic Triad (12-Slide Editable Deck)",
       "pptxPath": "slides/ws5-wrap-up-editable-slides.pptx",
       "sha256": "52d7c3a066c71f0fab6cbe10fc89bba732e223b5bb6d813c36f6da4203d41d95",
       "sizeBytes": 715507,
@@ -335,7 +335,7 @@
     },
     "BARE_MIN_12": {
       "key": "BARE_MIN_12",
-      "title": "[12-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1\u20135)",
+      "title": "[12-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1–5)",
       "pptxPath": "slides/geap-bare-minimum-12slide-architecture-deck.pptx",
       "sha256": "54f6c85e810f94d4d81f93fffc19c037757c1bd7fc14784ec5f0176f6b383390",
       "sizeBytes": 3220306,
@@ -415,7 +415,7 @@
     },
     "WS1_SOLUTION": {
       "key": "WS1_SOLUTION",
-      "title": "WS1 \u2014 Executive Solution Architecture Deck (16-Slide Editable Deck)",
+      "title": "WS1 — Executive Solution Architecture Deck (16-Slide Editable Deck)",
       "pptxPath": "slides/ws1-executive-solution-deck.pptx",
       "sha256": "81a14e89d21ac485e86675fe837e757931a106e82aed9c81c17b9cde92a0380c",
       "sizeBytes": 2616255,
@@ -432,7 +432,7 @@
   "docs": {
     "WS1": {
       "key": "WS1",
-      "title": "Part 1 \u2014 Reference Architecture, Taxonomy & Disaggregated Brain (v0.2.0)",
+      "title": "Part 1 — Reference Architecture, Taxonomy & Disaggregated Brain (v0.2.0)",
       "mdPath": "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
       "sha256": "78f7b1d53e92a3b4bca2fd730d5f3131c5f54739d2eb99dde5064b0a56f297b7",
       "sizeBytes": 37140,
@@ -454,16 +454,16 @@
     },
     "WS2": {
       "key": "WS2",
-      "title": "Part 2 \u2014 Pattern A: The Pooled Architecture (v0.2.0)",
+      "title": "Part 2 — Pattern A: The Pooled Architecture (v0.2.0)",
       "mdPath": "blogs/ws2-pattern-a-pooled-architecture.md",
-      "sha256": "49ddb2edcf30d28c6104e5265f46784c1ab419c78d17ed6e27bb1086fef25e5a",
+      "sha256": "910ae6bda342765b9688345eed74bf06cf0f2c984c07cacc4407a6d5581f96a2",
       "sizeBytes": 48109,
       "googleDocsId": "15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0",
       "googleDocsEditUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/preview?resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/export?format=pdf&tab=t.0&resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "webViewLink": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA",
-      "syncedAt": "2026-12-02T20:19:04Z",
+      "syncedAt": "2026-12-03T17:52:58Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/export?format=docx&tab=t.0&resourcekey=0-lLM1d36y60xMkgO678CtSA",
       "wordDocxPath": "docs/word/ws2-pattern-a-pooled-architecture.docx",
       "wordDocxSizeBytes": 5343334,
@@ -477,16 +477,16 @@
     },
     "WS3": {
       "key": "WS3",
-      "title": "Part 3 \u2014 Pattern B: Dedicated Silo Architecture (v0.2.0)",
+      "title": "Part 3 — Pattern B: Dedicated Silo Architecture (v0.2.0)",
       "mdPath": "blogs/ws3-pattern-b-sovereign-silos.md",
-      "sha256": "8fe6d0b01cf2faa814a8479a8c1dba80170ce23b957705c920f4b5c4629ebe7b",
+      "sha256": "47b97db8df051c1fe166379e7380707c7ef652deb16d15b8ee26dab132b10447",
       "sizeBytes": 32139,
       "googleDocsId": "1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0",
       "googleDocsEditUrl": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/preview?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/export?format=pdf&tab=t.0&resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
       "webViewLink": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
-      "syncedAt": "2026-12-02T21:29:07.149Z",
+      "syncedAt": "2026-12-03T17:52:58Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/export?format=docx&tab=t.0&resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA",
       "wordDocxPath": "docs/word/ws3-pattern-b-sovereign-silos.docx",
       "wordDocxSizeBytes": 5014334,
@@ -500,7 +500,7 @@
     },
     "WS4": {
       "key": "WS4",
-      "title": "Part 4 \u2014 Pattern C: Hybrid Hub-and-Spoke & Live Tiering (v0.2.0)",
+      "title": "Part 4 — Pattern C: Hybrid Hub-and-Spoke & Live Tiering (v0.2.0)",
       "mdPath": "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
       "sha256": "4489d8f2c1bc660f93adf7b8cd01da8d3bda559e9604eea86415ac2dce160651",
       "sizeBytes": 26420,
@@ -523,7 +523,7 @@
     },
     "WS5": {
       "key": "WS5",
-      "title": "Part 5 \u2014 Topology Decision Guide & Multi-Agent Catalog (v0.2.0)",
+      "title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog (v0.2.0)",
       "mdPath": "blogs/ws5-decision-guide-and-agentic-triad.md",
       "sha256": "953d6d61c19b6debac2ae456f247ed81a1208aa500830cb6c13bf0473ce230af",
       "sizeBytes": 27933,
@@ -546,7 +546,7 @@
     },
     "ALL": {
       "key": "ALL",
-      "title": "ALL Parts 1\u20135 End-to-End Architecture & Verification Compendium (25 Slides \u2022 12 Approved Diagrams)",
+      "title": "ALL Parts 1–5 End-to-End Architecture & Verification Compendium (25 Slides • 12 Approved Diagrams)",
       "mdPath": "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
       "sha256": "3ff33dd3a9b1fce70fe69e4ce2248044a3839ef2a698eb7cabff0769dd5485a4",
       "sizeBytes": 77413,
@@ -569,7 +569,7 @@
     },
     "ATLAS": {
       "key": "ATLAS",
-      "title": "ATLAS \u2014 10-SaaS Multi-Cloud Verified Visual Verification & Red-Team Atlas (19/19 Verified Retina UI Proofs \u2022 9/9 Pairs)",
+      "title": "ATLAS — 10-SaaS Multi-Cloud Verified Visual Verification & Red-Team Atlas (19/19 Verified Retina UI Proofs • 9/9 Pairs)",
       "mdPath": "blogs/saas-10-visual-verification-and-redteam-atlas.md",
       "wordDocxPath": "docs/word/saas-10-visual-verification-and-redteam-atlas.docx",
       "googleDocsId": "1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY",
@@ -593,7 +593,7 @@
   },
   "verifiedProofs": {
     "folderId": "1N6aByavJf7S81AxZSpJ7ElMij8GQMFGK",
-    "folderName": "Google Cloud \u00b7 Verified SaaS UI Proofs & Receipts",
+    "folderName": "Google Cloud · Verified SaaS UI Proofs & Receipts",
     "folderUrl": "https://drive.google.com/drive/folders/1N6aByavJf7S81AxZSpJ7ElMij8GQMFGK?resourcekey=0-LPDX-to2nUvwVkbYlC5SYw",
     "files": {
       "ws1_thoughtspot_before": {

@@ -5,6 +5,7 @@ Provisions a dedicated **Zero-Trust Tenant Silo** on Google Cloud:
 * **VPC Service Controls (VPC-SC)** service perimeter (`perimeter_<tenant>_sovereign`) locking down 21 Google Cloud APIs (Vertex AI, Discovery Engine, Model Armor, DLP, AlloyDB, Cloud SQL, Spanner, Firestore, Memorystore, BigQuery, Cloud Storage, Filestore, Artifact Registry, Cloud KMS, GKE, Cloud Run, Secret Manager, Logging, STS, and IAM Credentials) with optional CI/CD access levels and regional Model Armor REP ingress.
 * Isolated Silo VPC with `0.0.0.0/0` internet egress deny, `restricted.googleapis.com` (`199.36.153.4/30`) private Cloud DNS routing, regional PSC endpoint reservation for `modelarmor.<region>.rep.googleapis.com`, and a **Standard Private GKE Cluster** (`n2d` `AMD SEV-SNP` Confidential CPU pool + optional `a3-highgpu-1g` `Intel TDX` / `NVIDIA H100 80GB` Confidential GPU pool for local **Gemma 3 27B IT** serving).
 * Opt-in **IAM Principal Access Boundary (PAB)** allowlist policy and **Cloud Access Approval** enrollment.
+* Dedicated single-tenant issuer-locked **Workload Identity Federation (WIF)** pool (`0` peer tenants), deterministic `sha256` 2LO workload SA bound to the Cloud HSM CMEK kill-switch, and per-agent **Memory Bank in Gemini** `roles/aiplatform.memoryUser` IAM `memoryScope` **CEL** conditions (`wif_and_memory_cel.tf`).
 
 ## Quickstart (1-Click Automated Script or Manual CLI)
 
