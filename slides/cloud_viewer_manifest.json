@@ -52,8 +52,8 @@
       "key": "WS4",
       "title": "Part 4 · Pattern C: The Hybrid Bridge Architecture (11-Slide Lean Visual Deck)",
       "pptxPath": "slides/ws4-12slide-visual-deck.pptx",
-      "sha256": "4c3c7241aa073b4c439275ac3bcf5b0fcb2796d545afb647a10c29b1fa1a5469",
-      "sizeBytes": 1086640,
+      "sha256": "5364d1f8e07d6c9df90084e6bc601e1fff15fd24a2ae5a5da24817a5cd9e10ce",
+      "sizeBytes": 1086649,
       "slideCount": 11,
       "googleSlidesId": "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
@@ -337,8 +337,8 @@
       "key": "BARE_MIN_12",
       "title": "[12-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1–5)",
       "pptxPath": "slides/geap-bare-minimum-12slide-architecture-deck.pptx",
-      "sha256": "fdfc57b16d49a4bc57938ff47a2eb6b3d14837f302824be493dd7287d912c685",
-      "sizeBytes": 3220252,
+      "sha256": "e21ab994938222212b410ff8da0963f76dee8550cb2384cb5311b704e9919929",
+      "sizeBytes": 3220261,
       "slideCount": 12,
       "googleSlidesId": "1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit",
@@ -350,7 +350,7 @@
       "mirrorGoogleSlidesIds": [
         "1K7XrzuhVxGDuuj33a3qK4onYXnSHr3Povzuj5LnEEnc"
       ],
-      "mirrorSyncedSha256": "fdfc57b16d49a4bc57938ff47a2eb6b3d14837f302824be493dd7287d912c685",
+      "mirrorSyncedSha256": "e21ab994938222212b410ff8da0963f76dee8550cb2384cb5311b704e9919929",
       "mirrorSyncedAt": "2026-12-02T20:37:16Z"
     },
     "WS2_EXEC": {
@@ -387,8 +387,8 @@
       "key": "WS4_EXEC",
       "title": "Part 4 Executive Architecture (12-Slide Narrative Deck)",
       "pptxPath": "slides/ws4-executive-architecture-10slide-deck.pptx",
-      "sha256": "5cdbd0f757a01abf1417f8a7120e7a59fa4fad1efbc8c811e729a52898a082af",
-      "sizeBytes": 552587,
+      "sha256": "f9934d64e025e98bafa6053dfe9531b3cbff11aac2a00dc54fe14fdf2ef87790",
+      "sizeBytes": 552596,
       "slideCount": 12,
       "googleSlidesId": "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s",
       "googleSlidesEditUrl": "https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit",
