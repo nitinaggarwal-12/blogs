@@ -142,11 +142,9 @@ All four Google Cloud database engines support Pattern B's dedicated Cloud HSM C
 | **Cloud Firestore** | Dedicated regional CMEK database partitioning `{tenant_id}:{user_id}:{session_id}` with AEAD envelope encryption; runtime heartbeat + `<5s` Memorystore `UNLINK` lock turns ahead of native `<= 10 min` Firestore KEK poll. |
 | **BigQuery** | Dedicated CMEK datasets (`pattern_b_silo_finvault_cmek_vault`) + policy tags; uncached queries fail closed with `Cloud KMS Error: DISABLED` while runtime heartbeat blocks cached pathways in `<60s` (`<= 1 hr` full metadata/cache SLA). |
 
-Even inside a single-tenant project, **AlloyDB for PostgreSQL** enforces intra-tenant `Tenant ∩ User ∩ Agent` least privilege under a non-bypass (`NOBYPASSRLS`) role so read-only analysts and the SRE Diagnostic Agent cannot mutate restricted Regulatory Compliance Agent dockets *(always pair a `PERMISSIVE` base policy with any `AS RESTRICTIVE` write-RBAC policy; `RESTRICTIVE`-only tables return 0 rows in PostgreSQL)*:
+Even inside a single-tenant project, **AlloyDB for PostgreSQL** enforces intra-tenant `Tenant ∩ User ∩ Agent` least privilege under a non-bypass database role (defined in [`silo_intra_tenant_rbac_rls.sql`](../workstream-3-pattern-b-siloed/3.3-solution-implementation/silo_intra_tenant_rbac_rls.sql)) so read-only analysts and the SRE Diagnostic Agent cannot mutate restricted Regulatory Compliance Agent dockets *(always pair a `PERMISSIVE` base policy with any `AS RESTRICTIVE` write-RBAC policy; `RESTRICTIVE`-only tables return 0 rows in PostgreSQL)*:
 
 ```sql
-CREATE ROLE cymbal_silo_mcp_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
-
 ALTER TABLE regulatory_examination_dockets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE regulatory_examination_dockets FORCE ROW LEVEL SECURITY;
 
@@ -264,7 +262,7 @@ cd ge-blogs/examples/blog-03-pattern-b-siloed
 - [Confidential GKE Nodes (`AMD SEV-SNP` CPU & `Intel TDX / H100` Confidential GPU)](https://cloud.google.com/kubernetes-engine/docs/how-to/confidential-gke-nodes)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-- [Official Shared Runtime Sample: `GoogleCloudPlatform/generative-ai` — Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
+- [Official Shared Runtime Sample: `GoogleCloudPlatform/generative-ai` Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
 - [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)
 
 ## What's next
