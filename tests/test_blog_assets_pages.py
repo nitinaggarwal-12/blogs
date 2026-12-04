@@ -1057,13 +1057,19 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
                 f"Active step {sid} receipt_sha256 mismatch (zero exemptions)",
             )
 
-        # 5. Live GET / HTML and all /blogs/<slug>/screenshots pages: zero legacy/hygiene leaks & every rendered screenshot matches manifest SHA-256
-        st_home, _, raw_home = self._get("/")
+        # 5. Live GET / (landing page), GET /hub (4-tab portal) and all /blogs/<slug>/screenshots pages: zero legacy/hygiene leaks & every rendered screenshot matches manifest SHA-256
+        st_root, _, raw_root = self._get("/")
+        self.assertEqual(st_root, 200)
+        root_low = raw_root.decode("utf-8").lower()
+        for tok in banned_ref_tokens:
+            self.assertNotIn(tok, root_low, f"Legacy/hygiene token '{tok}' rendered in GET /")
+
+        st_home, _, raw_home = self._get("/hub")
         self.assertEqual(st_home, 200)
         home_html = raw_home.decode("utf-8")
         home_low = home_html.lower()
         for tok in banned_ref_tokens:
-            self.assertNotIn(tok, home_low, f"Legacy/hygiene token '{tok}' rendered in GET /")
+            self.assertNotIn(tok, home_low, f"Legacy/hygiene token '{tok}' rendered in GET /hub")
         img_srcs = re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', home_html, flags=re.IGNORECASE)
         checked_shots: set[str] = set()
         for src in img_srcs:
