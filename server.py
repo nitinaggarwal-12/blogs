@@ -1982,6 +1982,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             import html as _html
             lp_html = tpl_path.read_text(encoding="utf-8")
             for tok, val in (
+                ("__CSRF_TOKEN__", _html.escape(_PORTAL_CSRF_TOKEN)),
                 ("__REVISION__", _html.escape(revision)),
                 ("__ATLAS_COUNT__", str(atlas_count)),
                 ("__CERTIFIED_COUNT__", str(certified_count)),

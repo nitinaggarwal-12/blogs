@@ -1177,6 +1177,8 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 for h in req_headers:
                     self.assertTrue(resp.getheader(h), f"[Gate U-15] GET {rt} missing security header {h}")
                 self.assertIn('id="limitations"', body, f"[Gate U-15] GET {rt} did not render landing_page.html")
+                self.assertRegex(body, r'<meta\s+name="csrf-token"\s+content="[^"]+"', f"[Gate U-15] Missing csrf-token meta on {rt}")
+                self.assertNotIn("__CSRF_TOKEN__", body, f"[Gate U-15] Unsubstituted __CSRF_TOKEN__ on {rt}")
                 self.assertNotIn("__REVISION__", body, f"[Gate U-15] Unsubstituted __REVISION__ on {rt}")
                 self.assertNotIn("__ATLAS_COUNT__", body, f"[Gate U-15] Unsubstituted __ATLAS_COUNT__ on {rt}")
                 conn.close()
