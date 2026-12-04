@@ -1145,6 +1145,8 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             self.assertIn(sec_id, raw, f"[Gate U-15] Missing required section {sec_id}")
         for route in ('href="/"', 'href="/hub"', 'href="/catalog"', 'href="/create-blog"', 'href="/diagrams-atlas"', 'href="/drawio"', 'href="/changelog"'):
             self.assertIn(route, raw, f"[Gate U-15] Missing real portal route link {route}")
+        self.assertIn('href="/catalog" class="btn btn-sm btn-primary">Browse Catalog', raw, "[Gate U-15] Header primary CTA must route to /catalog")
+        self.assertIn('href="/catalog" class="btn btn-lg btn-navy">Browse All Blogs', raw, "[Gate U-15] Hero primary CTA must route to /catalog")
 
         # Verify header navigation links back to / (root landing page)
         hdr = (ROOT_DIR / "templates" / "header.html").read_text(encoding="utf-8")
