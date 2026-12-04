@@ -785,7 +785,7 @@
           </div>
 
           <p class="hero-meta">
-            <span>Internal BeyondCorp Portal</span>
+            <span>Internal Load-Balanced Portal</span>
             <span aria-hidden="true">·</span>
             <span>Fail-Closed QA Gates (<code class="pill">F-01</code>–<code class="pill">F-13</code>)</span>
             <span aria-hidden="true">·</span>
@@ -1081,7 +1081,7 @@
       <div class="limits-grid">
         <article class="limit-card limit-amber">
           <div class="limit-head">
-            <h3>1. Internal BeyondCorp Access Only</h3>
+            <h3>1. Internal Identity-Aware Access Only</h3>
             <span class="route-tag tag-amber">Access</span>
           </div>
           <p>Deployed under org policy <code class="pill">internal-and-cloud-load-balancing</code>. Direct <code class="pill">*.run.app</code> URLs return HTTP 404. External customers cannot browse the live portal directly—share exported Tab-1 <code class="pill">.docx</code>, PDFs, or Google Slides copies instead.</p>
@@ -1175,7 +1175,7 @@
             <span class="faq-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="faq-body">
-            Project <code class="pill">ramp-portal-dev</code> enforces <code class="pill">constraints/run.allowedIngress = internal-and-cloud-load-balancing</code>. Always use the canonical BeyondCorp Global Cloud Load Balancer URL (<code class="pill">ge-blogs-248990048888.cr.gclb.goog</code>).
+            The hosting Google Cloud project enforces <code class="pill">constraints/run.allowedIngress = internal-and-cloud-load-balancing</code>. Always open the portal through the canonical Global Cloud Load Balancer URL (the current origin shown in your browser address bar).
           </div>
         </div>
       </div>

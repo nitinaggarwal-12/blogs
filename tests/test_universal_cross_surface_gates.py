@@ -1139,6 +1139,8 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertNotIn(".innerHTML", raw, "[Gate U-15] landing_page.html must not use .innerHTML")
         self.assertNotRegex(raw, r'<script[^>]+src="https?://', "[Gate U-15] landing_page.html must not load external script CDNs (strict CSP)")
         self.assertNotIn("MOCK A", raw, "[Gate U-15] landing_page.html must not contain draft mock banner text")
+        for banned in ("beyondcorp", ".cr.gclb.goog", "ramp-portal-dev"):
+            self.assertNotIn(banned, raw.lower(), f"[Gate U-15] landing_page.html must not hardcode internal edge token {banned!r}")
         for sec_id in ('id="overview"', 'id="features"', 'id="how-to-use"', 'id="outputs"', 'id="limitations"', 'id="faq"'):
             self.assertIn(sec_id, raw, f"[Gate U-15] Missing required section {sec_id}")
         for route in ('href="/"', 'href="/catalog"', 'href="/create-blog"', 'href="/diagrams-atlas"', 'href="/drawio"', 'href="/changelog"'):
