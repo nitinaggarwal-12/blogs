@@ -1131,6 +1131,63 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 self.assertIn("Roboto", sxml, f"[Gate U-14] {dxp.name} missing Roboto body font")
                 self.assertIn("1B365D", (sxml + dxml).upper(), f"[Gate U-14] {dxp.name} missing #1B365D Executive Navy accent")
 
+    def test_15_product_landing_page_csp_safe_zero_innerhtml_and_live_ssr(self) -> None:
+        """Gate U-15: /landing (+ /about alias) serves CSP-safe, zero-innerHTML Editorial product guide."""
+        tpl = ROOT_DIR / "templates" / "landing_page.html"
+        self.assertTrue(tpl.is_file(), "[Gate U-15] Missing templates/landing_page.html")
+        raw = tpl.read_text(encoding="utf-8")
+        self.assertNotIn(".innerHTML", raw, "[Gate U-15] landing_page.html must not use .innerHTML")
+        self.assertNotRegex(raw, r'<script[^>]+src="https?://', "[Gate U-15] landing_page.html must not load external script CDNs (strict CSP)")
+        self.assertNotIn("MOCK A", raw, "[Gate U-15] landing_page.html must not contain draft mock banner text")
+        for sec_id in ('id="overview"', 'id="features"', 'id="how-to-use"', 'id="outputs"', 'id="limitations"', 'id="faq"'):
+            self.assertIn(sec_id, raw, f"[Gate U-15] Missing required section {sec_id}")
+        for route in ('href="/"', 'href="/catalog"', 'href="/create-blog"', 'href="/diagrams-atlas"', 'href="/drawio"', 'href="/changelog"'):
+            self.assertIn(route, raw, f"[Gate U-15] Missing real portal route link {route}")
+
+        # Verify header navigation links to /landing
+        hdr = (ROOT_DIR / "templates" / "header.html").read_text(encoding="utf-8")
+        self.assertIn('href="/landing"', hdr, "[Gate U-15] templates/header.html missing link to /landing")
+
+        # Verify live HTTP GET & HEAD on /landing and /about with all 6 security headers and SSR substitution
+        import http.client
+        import threading
+        import server as srv_mod
+        httpd = srv_mod.ThreadingHTTPServer(("127.0.0.1", 0), srv_mod.PortalRequestHandler)
+        port = httpd.server_address[1]
+        t = threading.Thread(target=httpd.serve_forever, daemon=True)
+        t.start()
+        try:
+            req_headers = (
+                "X-Content-Type-Options",
+                "X-Frame-Options",
+                "Referrer-Policy",
+                "Permissions-Policy",
+                "Strict-Transport-Security",
+                "Content-Security-Policy",
+            )
+            for rt in ("/landing", "/about"):
+                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+                conn.request("GET", rt)
+                resp = conn.getresponse()
+                body = resp.read().decode("utf-8", errors="replace")
+                self.assertEqual(resp.status, 200, f"[Gate U-15] GET {rt} returned {resp.status}")
+                for h in req_headers:
+                    self.assertTrue(resp.getheader(h), f"[Gate U-15] GET {rt} missing security header {h}")
+                self.assertNotIn("__REVISION__", body, f"[Gate U-15] Unsubstituted __REVISION__ on {rt}")
+                self.assertNotIn("__ATLAS_COUNT__", body, f"[Gate U-15] Unsubstituted __ATLAS_COUNT__ on {rt}")
+                conn.close()
+
+                conn_h = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+                conn_h.request("HEAD", rt)
+                resp_h = conn_h.getresponse()
+                body_h = resp_h.read()
+                self.assertEqual(resp_h.status, 200, f"[Gate U-15] HEAD {rt} returned {resp_h.status}")
+                self.assertEqual(body_h, b"", f"[Gate U-15] HEAD {rt} leaked response body")
+                conn_h.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

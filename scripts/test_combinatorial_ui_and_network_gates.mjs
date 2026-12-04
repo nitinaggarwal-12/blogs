@@ -118,6 +118,7 @@ async function main() {
       '/blogs/ws1/diagrams',
       '/blogs/ws3/diagrams',
       '/blogs/ws3/screenshots',
+      '/landing',
       '/catalog',
       '/create-blog',
     ];
@@ -355,6 +356,7 @@ async function main() {
       '/?tab=screenshots',
       '/blogs/ws3/diagrams',
       '/blogs/ws3/screenshots',
+      '/landing',
       '/catalog',
       '/create-blog',
     ];
