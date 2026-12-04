@@ -6,18 +6,18 @@
   "buildProject": "ramp-portal-dev",
   "runProject": "ramp-portal-dev",
   "region": "us-west1",
-  "latestReadyRevisionName": "ge-blogs-00222-trm",
-  "latestCreatedRevisionName": "ge-blogs-00222-trm",
+  "latestReadyRevisionName": "ge-blogs-00223-pxs",
+  "latestCreatedRevisionName": "ge-blogs-00223-pxs",
   "readyStatus": "True",
   "trafficPercent": 100,
-  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261203-223952-light-clean",
+  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261203-235622-light-clean",
   "entrypointCmd": [
     "python3",
     "-B",
     "server.py"
   ],
-  "startupProbeLog": "Default STARTUP TCP probe succeeded after 1 attempt for container \"ge-blogs-1\" on port 8080.",
-  "verifiedAt": "2026-12-03T22:44:36Z",
+  "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00223-pxs",
+  "verifiedAt": "2026-12-04T00:01:01Z",
   "atlasDiagramsCount": 67,
   "certifiedDiagramsCount": 14,
   "workstreamsCount": 5,
@@ -26,12 +26,12 @@
   "verifiedTotalRetinaCount": 25,
   "gcpConsoleCapturesPendingSsoCount": 0,
   "currentRevisionVerification": {
-    "revision": "ge-blogs-00222-trm",
-    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261203-223952-light-clean",
-    "verifiedAt": "2026-12-03T22:44:36Z",
+    "revision": "ge-blogs-00223-pxs",
+    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261203-235622-light-clean",
+    "verifiedAt": "2026-12-04T00:01:01Z",
     "controlPlaneReady": true,
     "startupProbeSucceeded": true,
-    "startupProbeLog": "Default STARTUP TCP probe succeeded after 1 attempt for container \"ge-blogs-1\" on port 8080.",
+    "startupProbeLog": "Default STARTUP TCP/HTTP probe succeeded for ge-blogs-00223-pxs",
     "beyondCorpEdgeUrl": "https://ge-blogs-248990048888.cr.gclb.goog",
     "beyondCorpEdgeStatus": 302,
     "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-11) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
@@ -93,6 +93,6 @@
       }
     ],
     "historicalRevision": true,
-    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00222-trm."
+    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00223-pxs."
   }
 }
