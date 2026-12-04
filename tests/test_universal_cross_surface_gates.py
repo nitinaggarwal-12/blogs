@@ -1143,14 +1143,15 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             self.assertNotIn(banned, raw.lower(), f"[Gate U-15] landing_page.html must not hardcode internal edge token {banned!r}")
         for sec_id in ('id="overview"', 'id="features"', 'id="how-to-use"', 'id="outputs"', 'id="limitations"', 'id="faq"'):
             self.assertIn(sec_id, raw, f"[Gate U-15] Missing required section {sec_id}")
-        for route in ('href="/"', 'href="/catalog"', 'href="/create-blog"', 'href="/diagrams-atlas"', 'href="/drawio"', 'href="/changelog"'):
+        for route in ('href="/"', 'href="/hub"', 'href="/catalog"', 'href="/create-blog"', 'href="/diagrams-atlas"', 'href="/drawio"', 'href="/changelog"'):
             self.assertIn(route, raw, f"[Gate U-15] Missing real portal route link {route}")
 
-        # Verify header navigation links to /landing
+        # Verify header navigation links back to / (root landing page)
         hdr = (ROOT_DIR / "templates" / "header.html").read_text(encoding="utf-8")
-        self.assertIn('href="/landing"', hdr, "[Gate U-15] templates/header.html missing link to /landing")
+        self.assertIn('id="nav-link-product-guide" href="/"', hdr, "[Gate U-15] templates/header.html missing Guide link to /")
 
-        # Verify live HTTP GET & HEAD on /landing and /about with all 6 security headers and SSR substitution
+        # Verify live HTTP GET & HEAD on / (root landing), /landing, and /about with all 6 security headers and SSR substitution,
+        # plus /hub and /?tab=patterns&ws=WS4 serving the 4-tab Reference Architecture Hub.
         import http.client
         import threading
         import server as srv_mod
@@ -1167,7 +1168,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 "Strict-Transport-Security",
                 "Content-Security-Policy",
             )
-            for rt in ("/landing", "/about"):
+            for rt in ("/", "/landing", "/about"):
                 conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
                 conn.request("GET", rt)
                 resp = conn.getresponse()
@@ -1175,6 +1176,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 self.assertEqual(resp.status, 200, f"[Gate U-15] GET {rt} returned {resp.status}")
                 for h in req_headers:
                     self.assertTrue(resp.getheader(h), f"[Gate U-15] GET {rt} missing security header {h}")
+                self.assertIn('id="limitations"', body, f"[Gate U-15] GET {rt} did not render landing_page.html")
                 self.assertNotIn("__REVISION__", body, f"[Gate U-15] Unsubstituted __REVISION__ on {rt}")
                 self.assertNotIn("__ATLAS_COUNT__", body, f"[Gate U-15] Unsubstituted __ATLAS_COUNT__ on {rt}")
                 conn.close()
@@ -1186,6 +1188,15 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 self.assertEqual(resp_h.status, 200, f"[Gate U-15] HEAD {rt} returned {resp_h.status}")
                 self.assertEqual(body_h, b"", f"[Gate U-15] HEAD {rt} leaked response body")
                 conn_h.close()
+
+            for hub_rt in ("/hub", "/?tab=patterns&ws=WS4"):
+                conn_hub = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+                conn_hub.request("GET", hub_rt)
+                resp_hub = conn_hub.getresponse()
+                body_hub = resp_hub.read().decode("utf-8", errors="replace")
+                self.assertEqual(resp_hub.status, 200, f"[Gate U-15] GET {hub_rt} returned {resp_hub.status}")
+                self.assertIn('id="tab-btn-overview"', body_hub, f"[Gate U-15] GET {hub_rt} did not render 4-tab Reference Hub")
+                conn_hub.close()
         finally:
             httpd.shutdown()
             httpd.server_close()

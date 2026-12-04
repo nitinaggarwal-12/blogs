@@ -106,6 +106,7 @@ async function main() {
     // 2. Combinatorial route + every visible <select> <option> sweep
     const desktopRoutes = [
       '/',
+      '/hub',
       '/?tab=patterns&ws=WS1',
       '/?tab=patterns&ws=WS2',
       '/?tab=patterns&ws=WS3',
@@ -351,6 +352,7 @@ async function main() {
     // 4. Multi-Viewport Responsive Gate (Mobile 390x844 + Tablet 834x1194) across all 7 primary routes
     const responsiveRoutes = [
       '/',
+      '/hub',
       '/?tab=patterns&ws=WS3',
       '/?tab=diagrams',
       '/?tab=screenshots',

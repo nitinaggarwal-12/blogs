@@ -93,7 +93,7 @@
           newHash = currentUrl.hash || '';
         }
 
-        const targetUrl = (tab === 'overview' && !newQuery && !newHash) ? '/' : (currentUrl.pathname + newQuery + newHash);
+        const targetUrl = (tab === 'overview' && !newQuery && !newHash) ? '/hub' : (currentUrl.pathname + newQuery + newHash);
         const currentFullUrl = window.location.pathname + window.location.search + window.location.hash;
 
         const stateObj = {
@@ -123,8 +123,8 @@
         switchTab('overview', targetBtn);
       }
       try {
-        if (window.location.search || window.location.hash) {
-          history.pushState({ tab: 'overview', ws: null, doc: null, wb: null }, '', '/');
+        if (window.location.search || window.location.hash || window.location.pathname === '/') {
+          history.pushState({ tab: 'overview', ws: null, doc: null, wb: null }, '', '/hub');
         }
         const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, left: 0, behavior: prefersReduced ? 'auto' : 'smooth' });

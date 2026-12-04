@@ -1933,7 +1933,70 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return
 
-        if path in ("/", "/index.html", "/admin/feedback"):
+        _HUB_QUERY_KEYS = ("tab", "ws", "wb", "doc", "view", "diagram", "slide", "compSlide")
+        _is_bare_root_landing = (path == "/" and not any((qs.get(k) or [""])[0].strip() for k in _HUB_QUERY_KEYS))
+        if _is_bare_root_landing or path in ("/landing", "/landing/", "/landing.html", "/about", "/about/", "/product", "/product/", "/welcome", "/welcome/"):
+            tpl_path = ROOT_DIR / "templates" / "landing_page.html"
+            if not tpl_path.is_file():
+                self._send_json(404, {"ok": False, "error": "Template missing: landing_page.html"})
+                return
+            revision = os.environ.get("K_REVISION", "").strip() or "live"
+            atlas_count = 67
+            certified_count = 14
+            series_count = 5
+            gcp_retina = 19
+            saas_retina = 6
+            total_retina = 25
+            decks_count = 28
+            docs_count = 7
+            try:
+                rcpt_path = ROOT_DIR / "data" / "cloudrun_deploy_receipt.json"
+                if rcpt_path.is_file():
+                    rcpt = json.loads(rcpt_path.read_text(encoding="utf-8"))
+                    if revision == "live":
+                        revision = str(rcpt.get("latestReadyRevisionName") or revision)
+                    if rcpt.get("atlasDiagramsCount") is not None:
+                        atlas_count = int(rcpt["atlasDiagramsCount"])
+                    if rcpt.get("certifiedDiagramsCount") is not None:
+                        certified_count = int(rcpt["certifiedDiagramsCount"])
+                    if rcpt.get("workstreamsCount") is not None:
+                        series_count = int(rcpt["workstreamsCount"])
+                    if rcpt.get("verifiedLiveGcpConsoleRetinaCount") is not None:
+                        gcp_retina = int(rcpt["verifiedLiveGcpConsoleRetinaCount"])
+                    if rcpt.get("verifiedLiveCommercialSaasRetinaCount") is not None:
+                        saas_retina = int(rcpt["verifiedLiveCommercialSaasRetinaCount"])
+                    if rcpt.get("verifiedTotalRetinaCount") is not None:
+                        total_retina = int(rcpt["verifiedTotalRetinaCount"])
+            except Exception:
+                pass
+            try:
+                cv_path = ROOT_DIR / "slides" / "cloud_viewer_manifest.json"
+                if cv_path.is_file():
+                    cv = json.loads(cv_path.read_text(encoding="utf-8"))
+                    if isinstance(cv.get("slides"), dict):
+                        decks_count = len(cv["slides"])
+                    if isinstance(cv.get("docs"), dict):
+                        docs_count = len(cv["docs"])
+            except Exception:
+                pass
+            import html as _html
+            lp_html = tpl_path.read_text(encoding="utf-8")
+            for tok, val in (
+                ("__REVISION__", _html.escape(revision)),
+                ("__ATLAS_COUNT__", str(atlas_count)),
+                ("__CERTIFIED_COUNT__", str(certified_count)),
+                ("__SERIES_COUNT__", str(series_count)),
+                ("__GCP_RETINA_COUNT__", str(gcp_retina)),
+                ("__SAAS_RETINA_COUNT__", str(saas_retina)),
+                ("__RETINA_COUNT__", str(total_retina)),
+                ("__DECKS_COUNT__", str(decks_count)),
+                ("__DOCS_COUNT__", str(docs_count)),
+            ):
+                lp_html = lp_html.replace(tok, val)
+            self._send_html(200, lp_html.encode("utf-8"))
+            return
+
+        if path in ("/", "/hub", "/hub/", "/portal", "/portal/", "/index.html", "/admin/feedback"):
             html_text = render_assembled_portal_html()
             if "universal_feedback_widget.js" not in html_text and "</body>" in html_text:
                 head_part, sep, tail_part = html_text.rpartition("</body>")
@@ -1989,66 +2052,6 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_html(200, html_text.encode("utf-8"))
             return
 
-
-        if path in ("/landing", "/landing/", "/landing.html", "/about", "/about/", "/product", "/product/", "/welcome", "/welcome/"):
-            tpl_path = ROOT_DIR / "templates" / "landing_page.html"
-            if not tpl_path.is_file():
-                self._send_json(404, {"ok": False, "error": "Template missing: landing_page.html"})
-                return
-            revision = "live"
-            atlas_count = 67
-            certified_count = 14
-            series_count = 5
-            gcp_retina = 19
-            saas_retina = 6
-            total_retina = 25
-            decks_count = 28
-            docs_count = 7
-            try:
-                rcpt_path = ROOT_DIR / "data" / "cloudrun_deploy_receipt.json"
-                if rcpt_path.is_file():
-                    rcpt = json.loads(rcpt_path.read_text(encoding="utf-8"))
-                    revision = str(rcpt.get("latestReadyRevisionName") or revision)
-                    if rcpt.get("atlasDiagramsCount") is not None:
-                        atlas_count = int(rcpt["atlasDiagramsCount"])
-                    if rcpt.get("certifiedDiagramsCount") is not None:
-                        certified_count = int(rcpt["certifiedDiagramsCount"])
-                    if rcpt.get("workstreamsCount") is not None:
-                        series_count = int(rcpt["workstreamsCount"])
-                    if rcpt.get("verifiedLiveGcpConsoleRetinaCount") is not None:
-                        gcp_retina = int(rcpt["verifiedLiveGcpConsoleRetinaCount"])
-                    if rcpt.get("verifiedLiveCommercialSaasRetinaCount") is not None:
-                        saas_retina = int(rcpt["verifiedLiveCommercialSaasRetinaCount"])
-                    if rcpt.get("verifiedTotalRetinaCount") is not None:
-                        total_retina = int(rcpt["verifiedTotalRetinaCount"])
-            except Exception:
-                pass
-            try:
-                cv_path = ROOT_DIR / "slides" / "cloud_viewer_manifest.json"
-                if cv_path.is_file():
-                    cv = json.loads(cv_path.read_text(encoding="utf-8"))
-                    if isinstance(cv.get("slides"), dict):
-                        decks_count = len(cv["slides"])
-                    if isinstance(cv.get("docs"), dict):
-                        docs_count = len(cv["docs"])
-            except Exception:
-                pass
-            import html as _html
-            lp_html = tpl_path.read_text(encoding="utf-8")
-            for tok, val in (
-                ("__REVISION__", _html.escape(revision)),
-                ("__ATLAS_COUNT__", str(atlas_count)),
-                ("__CERTIFIED_COUNT__", str(certified_count)),
-                ("__SERIES_COUNT__", str(series_count)),
-                ("__GCP_RETINA_COUNT__", str(gcp_retina)),
-                ("__SAAS_RETINA_COUNT__", str(saas_retina)),
-                ("__RETINA_COUNT__", str(total_retina)),
-                ("__DECKS_COUNT__", str(decks_count)),
-                ("__DOCS_COUNT__", str(docs_count)),
-            ):
-                lp_html = lp_html.replace(tok, val)
-            self._send_html(200, lp_html.encode("utf-8"))
-            return
 
         if path in ("/catalog", "/catalog/", "/blogs", "/blogs/"):
             tpl_path = ROOT_DIR / "templates" / "blogs_catalog_page.html"
