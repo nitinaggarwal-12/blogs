@@ -667,13 +667,13 @@ def apply_executive_navy_to_gdoc_tab(doc_id: str, tab_id: str, spec: Optional[Di
                 "--ignore-sharing-checks",
             ], timeout_s=180)
     stats["rawRequests"] = len(reqs)
-    # 3. Snap all data tables cleanly to the 468pt (6.5") default Google Docs prose column width
-    # so tables never overhang past headings/body text in Pageless Medium view.
+    # 3. Snap all data tables cleanly to the 540pt (7.5") Google Docs Pageless Medium prose column width
+    # (measured directly against the blue Pageless ruler & code-block margins: 536-540pt).
     if stats["tables"] > 0:
         run_gdocs([
             "mutate", "optimize-table-widths", doc_id,
             "--tab", tab_id,
-            "--width-budget", "468",
+            "--width-budget", "540",
             "--ignore-sharing-checks",
         ], timeout_s=120)
     return stats
@@ -725,7 +725,7 @@ def main() -> None:
     parser.add_argument("--doc-id", default="", help="Single Google Doc ID to style")
     parser.add_argument("--tab", default="", help="Single tab ID (default: all tabs)")
     parser.add_argument("--all-master-docs", action="store_true", help="Apply to all 6 DOC_SPECS in build_gcp_branded_blog_docs.py")
-    parser.add_argument("--widths-only", action="store_true", help="Only run 468pt table width alignment across tabs")
+    parser.add_argument("--widths-only", action="store_true", help="Only run 540pt table width alignment across tabs")
     args = parser.parse_args()
 
     if args.all_master_docs:
@@ -738,8 +738,8 @@ def main() -> None:
                 tabs_raw = json.loads(tabs_res.stdout) if tabs_res.stdout.strip() else []
                 tids = [str(t["tabId"]) for t in tabs_raw if isinstance(t, dict) and t.get("tabId")] or ["t.0"]
                 for tid in tids:
-                    run_gdocs(["mutate", "optimize-table-widths", sp["doc_id"], "--tab", tid, "--width-budget", "468", "--ignore-sharing-checks"], timeout_s=120)
-                    print(f"   📐 [gdocs:{sp['key']}:{tid}] Snapped all tables to 468pt prose width", flush=True)
+                    run_gdocs(["mutate", "optimize-table-widths", sp["doc_id"], "--tab", tid, "--width-budget", "540", "--ignore-sharing-checks"], timeout_s=120)
+                    print(f"   📐 [gdocs:{sp['key']}:{tid}] Snapped all tables to 540pt Pageless prose width", flush=True)
             else:
                 apply_executive_navy_to_gdoc(sp["doc_id"], all_tabs=True)
     elif args.doc_id:
