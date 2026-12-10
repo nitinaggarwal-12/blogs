@@ -739,6 +739,9 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
         pub_src = (ROOT_DIR / "scripts/build_gcp_branded_blog_docs.py").read_text(encoding="utf-8")
         self.assertIn("apply_executive_navy_to_gdoc_tab", pub_src, "build_gcp_branded_blog_docs.py must apply Executive Navy Slate natively to live Google Docs")
+        self.assertIn('"--target-width",\n                "468"', pub_src, "build_gcp_branded_blog_docs.py must lock table width to 468pt prose column")
+        styler_src = (ROOT_DIR / "scripts/apply_executive_navy_gdocs_style.py").read_text(encoding="utf-8")
+        self.assertIn('"--width-budget", "468"', styler_src, "apply_executive_navy_gdocs_style.py must snap tables to 468pt prose column")
 
         spec = gdoc_navy.load_spec()
         sample_body = {
