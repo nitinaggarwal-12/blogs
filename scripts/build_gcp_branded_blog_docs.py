@@ -41,88 +41,74 @@ GITHUB_BLOB_BASE = "https://github.com/cloud-ai-fde/ge-blogs/blob/main"
 
 DOC_SPECS: List[Dict[str, Any]] = [
     {
-        "key": "WS1",
-        "doc_id": "1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Taxonomy (v0.2.0)",
-        "manifest_title": "Part 1 — Reference Architecture, Taxonomy & Disaggregated Brain (v0.2.0)",
-        "md_rel": "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-        "internal_guide_rel": "docs/internal-guides/part1-overview-internal-guide.md",
+        "key": "PATTERN_A",
+        "doc_id": "15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 1: Foundations & Pattern A Pooled Architecture (v0.2.0)",
+        "manifest_title": "Part 1 — Foundations & Pattern A: The Pooled Architecture (v0.2.0)",
+        "md_rel": "blogs/pattern-a-pooled.md",
+        "internal_guide_rel": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
         "tab1_title": "1. Customer-Facing Blog",
-        "docx_rel": "docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx",
-        "series_badge": "Part 1 of 5 • Foundation",
-        "slides_id": "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w",
+        "docx_rel": "docs/word/pattern-a-pooled.docx",
+        "series_badge": "Part 1 of 4 • Foundations & Pattern A (Pooled)",
+        "slides_id": "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ",
         "slides_label": "12 Slides",
     },
     {
-        "key": "WS2",
-        "doc_id": "15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 2: Pooled Architecture (v0.2.0)",
-        "manifest_title": "Part 2 — Pattern A: The Pooled Architecture (v0.2.0)",
-        "md_rel": "blogs/ws2-pattern-a-pooled-architecture.md",
-        "internal_guide_rel": "docs/internal-guides/part2-pooled-internal-guide.md",
-        "terminology_rel": "docs/internal-guides/terminology-bible.md",
-        "tab1_title": "1. Customer-Facing Blog",
-        "docx_rel": "docs/word/ws2-pattern-a-pooled-architecture.docx",
-        "series_badge": "Part 2 of 5 • Pattern A (Pooled)",
-        "slides_id": "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ",
-        "slides_label": "11 Slides",
-    },
-    {
-        "key": "WS3",
+        "key": "PATTERN_B",
         "doc_id": "1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 3: Dedicated Silo Architecture (v0.2.0)",
-        "manifest_title": "Part 3 — Pattern B: Dedicated Silo Architecture (v0.2.0)",
-        "md_rel": "blogs/ws3-pattern-b-sovereign-silos.md",
-        "internal_guide_rel": "docs/internal-guides/part3-siloed-internal-guide.md",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 2: Pattern B Dedicated Silo Architecture (v0.2.0)",
+        "manifest_title": "Part 2 — Pattern B: Dedicated Silo Architecture (v0.2.0)",
+        "md_rel": "blogs/pattern-b-sovereign-silo.md",
+        "internal_guide_rel": "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
         "tab1_title": "1. Customer-Facing Blog",
-        "docx_rel": "docs/word/ws3-pattern-b-sovereign-silos.docx",
-        "series_badge": "Part 3 of 5 • Pattern B (Silos)",
+        "docx_rel": "docs/word/pattern-b-sovereign-silo.docx",
+        "series_badge": "Part 2 of 4 • Pattern B (Silos)",
         "slides_id": "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac",
-        "slides_label": "9 Slides",
+        "slides_label": "12 Slides",
     },
     {
-        "key": "WS4",
+        "key": "PATTERN_C",
         "doc_id": "1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 4: Hybrid Bridge Architecture (v0.2.0)",
-        "manifest_title": "Part 4 — Pattern C: Hybrid Hub-and-Spoke & Live Tiering (v0.2.0)",
-        "md_rel": "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
-        "internal_guide_rel": "docs/internal-guides/part4-hybrid-internal-guide.md",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 3: Pattern C Hybrid Bridge Architecture (v0.2.0)",
+        "manifest_title": "Part 3 — Pattern C: Hybrid Hub-and-Spoke & Live Tiering (v0.2.0)",
+        "md_rel": "blogs/pattern-c-hybrid-psc.md",
+        "internal_guide_rel": "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
         "tab1_title": "1. Customer-Facing Blog",
-        "docx_rel": "docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx",
-        "series_badge": "Part 4 of 5 • Pattern C (Hybrid)",
+        "docx_rel": "docs/word/pattern-c-hybrid-psc.docx",
+        "series_badge": "Part 3 of 4 • Pattern C (Hybrid)",
         "slides_id": "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c",
-        "slides_label": "11 Slides",
+        "slides_label": "12 Slides",
     },
     {
-        "key": "WS5",
+        "key": "DECISION_GUIDE",
         "doc_id": "1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 5: Decision Guide & Agent Catalog (v0.2.0)",
-        "manifest_title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog (v0.2.0)",
-        "md_rel": "blogs/ws5-decision-guide-and-agentic-triad.md",
-        "internal_guide_rel": "docs/internal-guides/part5-triad-internal-guide.md",
+        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 4: Decision Guide & Multi-Agent Catalog (v0.2.0)",
+        "manifest_title": "Part 4 — Topology Decision Guide & Multi-Agent Catalog (v0.2.0)",
+        "md_rel": "blogs/decision-guide-agentic-triad.md",
+        "internal_guide_rel": "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
         "tab1_title": "1. Customer-Facing Blog",
-        "docx_rel": "docs/word/ws5-decision-guide-and-agentic-triad.docx",
-        "series_badge": "Part 5 of 5 • Capstone Guide",
+        "docx_rel": "docs/word/decision-guide-agentic-triad.docx",
+        "series_badge": "Part 4 of 4 • Capstone Guide",
         "slides_id": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
-        "slides_label": "11 Slides",
+        "slides_label": "12 Slides",
     },
     {
         "key": "ALL",
         "doc_id": "150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM",
-        "drive_title": "[Clean Customer-Facing Compendium] Building Multi-Tenant AI Agents on Google Cloud, Parts 1–5 (v0.2.0)",
-        "manifest_title": "ALL Parts 1–5 End-to-End Architecture & Verification Compendium (25 Slides • 12 Approved Diagrams)",
-        "md_rel": "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
-        "internal_guide_rel": "docs/internal-guides/part1-overview-internal-guide.md",
+        "drive_title": "[Clean Customer-Facing Compendium] Building Multi-Tenant AI Agents on Google Cloud, Parts 1–4 (v0.2.0)",
+        "manifest_title": "ALL Parts 1–4 End-to-End Architecture & Verification Compendium (26 Slides • 12 Approved Diagrams)",
+        "md_rel": "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
+        "internal_guide_rel": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
         "tab1_title": "1. Customer-Facing Compendium",
-        "docx_rel": "docs/word/all-end-to-end-workstream-and-diagram-guide.docx",
-        "series_badge": "Master Compendium • Parts 1–5",
+        "docx_rel": "docs/word/multi-tenant-ai-architecture-guide.docx",
+        "series_badge": "Master Compendium • Parts 1–4",
         "slides_id": "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc",
-        "slides_label": "25 Slides",
+        "slides_label": "26 Slides",
     },
     {
         "key": "ATLAS",
@@ -191,8 +177,8 @@ def build_curated_master_compendium_markdown() -> str:
     exec_md = exec_summary_path.read_text(encoding="utf-8") if exec_summary_path.is_file() else ""
     _, exec_body = parse_frontmatter(exec_md)
 
-    # Pull Section 0 Foundations from modernized END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md
-    e2e_raw = (ROOT_DIR / "docs" / "END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md").read_text(encoding="utf-8")
+    # Pull Section 0 Foundations from modernized MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md
+    e2e_raw = (ROOT_DIR / "docs" / "MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md").read_text(encoding="utf-8")
     _, e2e_body = parse_frontmatter(e2e_raw)
     sec0_match = re.search(
         r"(## 0\. Program Foundations.*?)(?=\n## (?:Part|Workstream) 1)",
@@ -202,18 +188,18 @@ def build_curated_master_compendium_markdown() -> str:
     sec0_text = sec0_match.group(1).strip() if sec0_match else ""
 
     approved_gallery = [
-        ("ws1-5hop-governance-baseline.drawio.png", "Slide 01/12 (Part 1 Figure 1) · Shared Multi-Tenant Agent Platform Architecture"),
-        ("ws1-c4-l3-process-sequence-swimlane.drawio.png", "Slide 02/12 (Part 1 Figure 2) · Cryptographic Request & Token Exchange Swimlane"),
-        ("ws2-pattern-a-pooled.drawio.png", "Slide 03/12 (Part 2 Figure 1) · Pattern A: Pooled Multi-Tenant Architecture"),
-        ("ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio.png", "Slide 04/12 (Part 2 Figure 2) · Pattern A Mode A: Stateless CoW Pre-Fork & 1-Turn Heap Wipe"),
-        ("ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio.png", "Slide 05/12 (Part 2 Figure 3) · Pattern A Mode B: Session-Sticky Sandbox & Tenant Latch"),
-        ("ws3-pattern-b-silo.drawio.png", "Slide 06/12 (Part 3 Figure 1) · Pattern B: Dedicated Sovereign Silos (VPC-SC, IAM PAB, CMEK & Gemma 3)"),
-        ("ws3-c4-l3-cmek-killswitch-swimlane.drawio.png", "Slide 07/12 (Part 3 Figure 2) · Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement"),
-        ("ws4-pattern-c-hybrid.drawio.png", "Slide 08/12 (Part 4 Figure 1) · Pattern C: Hybrid Bridge & Cross-Project /28 PSC"),
-        ("ws4-c4-l3-live-tier-promotion-swimlane.drawio.png", "Slide 09/12 (Part 4 Figure 2) · Pattern C 3-Phase Zero-Downtime Live Tier Promotion (SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY)"),
-        ("ws5-decision-tree-and-triad.drawio.png", "Slide 10/12 (Part 5 Figure 1) · Architecture Pattern Selector & Multi-Agent Catalog"),
+        ("pattern-a-5hop-governance-baseline.drawio.png", "Slide 01/12 (Part 1 Figure 1) · Shared Multi-Tenant Agent Platform Architecture"),
+        ("pattern-a-5hop-process-swimlane.drawio.png", "Slide 02/12 (Part 1 Figure 2) · Cryptographic Request & Token Exchange Swimlane"),
+        ("pattern-a-pooled.drawio.png", "Slide 03/12 (Part 2 Figure 1) · Pattern A: Pooled Multi-Tenant Architecture"),
+        ("pattern-a-cow-prefork-swimlane.drawio.png", "Slide 04/12 (Part 2 Figure 2) · Pattern A Mode A: Stateless CoW Pre-Fork & 1-Turn Heap Wipe"),
+        ("pattern-a-session-sandbox-swimlane.drawio.png", "Slide 05/12 (Part 2 Figure 3) · Pattern A Mode B: Session-Sticky Sandbox & Tenant Latch"),
+        ("pattern-b-sovereign-silo.drawio.png", "Slide 06/12 (Part 3 Figure 1) · Pattern B: Dedicated Sovereign Silos (VPC-SC, IAM PAB, CMEK & Gemma 3)"),
+        ("pattern-b-cmek-killswitch-swimlane.drawio.png", "Slide 07/12 (Part 3 Figure 2) · Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement"),
+        ("pattern-c-hybrid-psc.drawio.png", "Slide 08/12 (Part 4 Figure 1) · Pattern C: Hybrid Bridge & Cross-Project /28 PSC"),
+        ("pattern-c-live-tier-promotion-swimlane.drawio.png", "Slide 09/12 (Part 4 Figure 2) · Pattern C 3-Phase Zero-Downtime Live Tier Promotion (SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY)"),
+        ("decision-guide-pattern-selector.drawio.png", "Slide 10/12 (Part 5 Figure 1) · Architecture Pattern Selector & Multi-Agent Catalog"),
         ("saas10-multicloud-a2a-mcp-bridge.drawio.png", "Slide 11/12 (Part 5 Figure 3) · Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS"),
-        ("ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio.png", "Slide 12/12 (Part 5 Figure 2) · Shared + Private Agents, Dynamic GCS Skills & Zero-PII OTel"),
+        ("decision-guide-dynamic-skill-delegation-swimlane.drawio.png", "Slide 12/12 (Part 5 Figure 2) · Shared + Private Agents, Dynamic GCS Skills & Zero-PII OTel"),
     ]
 
     gallery_lines = [
@@ -231,8 +217,8 @@ def build_curated_master_compendium_markdown() -> str:
         gallery_lines.append("")
 
     # Pull 10-SaaS Matrix from Part 1 Internal Implementation Guide (or fallback to WS1 blog if present)
-    part1_ig = ROOT_DIR / "docs" / "internal-guides" / "part1-overview-internal-guide.md"
-    saas_src_raw = part1_ig.read_text(encoding="utf-8") if part1_ig.is_file() else (ROOT_DIR / "blogs" / "ws1-reference-architecture-taxonomy-and-5hop-baseline.md").read_text(encoding="utf-8")
+    part1_ig = ROOT_DIR / "docs" / "internal-guides" / "pattern-a-pooled-internal-guide.md"
+    saas_src_raw = part1_ig.read_text(encoding="utf-8") if part1_ig.is_file() else (ROOT_DIR / "blogs" / "pattern-a-pooled.md").read_text(encoding="utf-8")
     saas_match = re.search(
         r"(## (?:\d+\.\s+)?Live [Mm]ulti-[Cc]loud.*?10-SaaS [Vv]erification [Mm]atrix.*)",
         saas_src_raw,
@@ -248,25 +234,25 @@ def build_curated_master_compendium_markdown() -> str:
         "",
         "- **Part 1 BEFORE to AFTER (Model Armor & Cloud Armor WAF in `cymbal-ge-hub-2026`):** Unprotected baseline vs. active `ge-zero-trust-ai-firewall`, plus open default-allow edge vs. `cymbal-pooled-edge-waf` Priority 1000/1100 Deny-403.",
         "",
-        "![WS1 AFTER: Live GCP Model Armor ge-zero-trust-ai-firewall blocking prompt injection](../screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png)",
+        "![WS1 AFTER: Live GCP Model Armor ge-zero-trust-ai-firewall blocking prompt injection](../screenshots/verified-cloud-console/pattern_a_after_model_armor_blocked.png)",
         "",
         "*Figure 13. Part 1 AFTER: Live Google Cloud Model Armor `ge-zero-trust-ai-firewall` blocking cross-tenant prompt injection.*",
         "",
         "- **Part 2 BEFORE to AFTER (Pattern A BigQuery Kernel RLS in `cymbal-ge-hub-2026`):** Unscoped pooled query (7 rows across 6 competing tenants) vs. signed tenant-scoped RLS returning strictly 2 FinVault rows (`ENT-FV-1001`, `ENT-FV-1003`).",
         "",
-        "![WS2 AFTER: Live BigQuery Console Pattern A JWT tenant RLS isolating FinVault rows](../screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png)",
+        "![WS2 AFTER: Live BigQuery Console Pattern A JWT tenant RLS isolating FinVault rows](../screenshots/verified-cloud-console/pattern_a_after_pooled_rls_tenant_isolated.png)",
         "",
         "*Figure 14. Part 2 AFTER: Live BigQuery Studio Pattern A RLS returning strictly 2 FinVault rows (`ENT-FV-1001`, `ENT-FV-1003`).*",
         "",
         "- **Part 3 BEFORE to AFTER (Pattern B Sovereign CMEK Kill-Switch in `cymbal-ge-silo-2026`):** Active `finvault-silo-cmek` vault decryption vs. `medcore-revoked-cmek` (`DISABLED`) failing closed + Cloud KMS keyring state.",
         "",
-        "![WS3 AFTER: Live BigQuery Console failing closed on DISABLED Cloud KMS CMEK kill-switch](../screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png)",
+        "![WS3 AFTER: Live BigQuery Console failing closed on DISABLED Cloud KMS CMEK kill-switch](../screenshots/verified-cloud-console/pattern_b_after_cmek_revoked_killswitch_denied.png)",
         "",
         "*Figure 15. Part 3 AFTER: Live Pattern B CMEK Kill-Switch failing closed after disabling `medcore-revoked-cmek` (`Cloud KMS Error: DISABLED`).*",
         "",
         "- **Part 4 BEFORE to AFTER (`SAAS-05` Atlassian Jira Cloud 3LO + Pattern C Hub to Spoke VPC):** Unfiltered Jira board (6 mixed issues) vs. `'3LO'` scoped query (`SCRUM-5` & `SCRUM-6`), plus shared Hub VPC vs. dedicated FinVault Spoke VPC.",
         "",
-        "![WS4 AFTER: Live Atlassian Jira Cloud Scrum board enforcing 3LO scope filter](../screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png)",
+        "![WS4 AFTER: Live Atlassian Jira Cloud Scrum board enforcing 3LO scope filter](../screenshots/verified-cloud-console/pattern_c_after_jira_3lo_scoped_issue.png)",
         "",
         "*Figure 16. Part 4 AFTER: Live Commercial Atlassian Jira Cloud Scrum Board enforcing 3LO scope isolation on `gcp-team-sbiarllr.atlassian.net` (`SCRUM-5` & `SCRUM-6`).*",
         "",
@@ -276,7 +262,7 @@ def build_curated_master_compendium_markdown() -> str:
         "",
         "*Figure 17. Live Commercial ThoughtSpot Cloud Liveboard (`team2.thoughtspot.cloud`).*",
         "",
-        "![WS5 AFTER: Live GCP Cloud Run Multi-Cloud A2A & OAuth 2.1 OBO Federation Hub](../screenshots/verified-cloud-console/ws5_after_a2a_gateway_federation.png)",
+        "![WS5 AFTER: Live GCP Cloud Run Multi-Cloud A2A & OAuth 2.1 OBO Federation Hub](../screenshots/verified-cloud-console/decision_guide_after_a2a_gateway_federation.png)",
         "",
         "*Figure 18. Part 5 AFTER: Live Google Cloud Run A2A Enterprise Gateway & OAuth 2.1 OBO Federation Hub in `cymbal-ge-hub-2026` (`a2a-gateway`, `mcp-oauth21-obo-gateway`).*",
         "",
@@ -460,7 +446,7 @@ def preprocess_markdown_for_gdocs(
                 slug = re.sub(r"[^a-zA-Z0-9]+", "-", src_img.stem.replace(".drawio", "")).strip("-").lower()
                 staged_name = f"fig-{img_counter:02d}-{slug[:48].strip('-')}.png"
                 staged_path = assets_dir / staged_name
-                if spec_md_rel in ("docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md", "blogs/saas-10-visual-verification-and-redteam-atlas.md") and src_img.stat().st_size > 180_000 and shutil.which("convert"):
+                if spec_md_rel in ("docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md", "blogs/saas-10-visual-verification-and-redteam-atlas.md") and src_img.stat().st_size > 180_000 and shutil.which("convert"):
                     subprocess.run(
                         [
                             "convert",
@@ -905,49 +891,49 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
                         break
                     # Runnable Stack Live Execution Proofs (6 new exec_*.png captures — match BEFORE generic ws1..ws5 rules!)
                     if ("cymbal-ws1-after-firewall-ba7ddd" in sem) or ("cymbal-ws1-before-unprotected-ba7ddd" in sem) or ("ws1 runnable deployment proof" in sem and "model armor" in sem):
-                        target_bytes = bytes_by_name.get("exec_blog01_model_armor_templates.png")
+                        target_bytes = bytes_by_name.get("exec_pattern_a_model_armor_templates.png")
                     elif ("all 5 runnable blog stacks deployed live" in sem) or ("all 9 runnable blog cloud run" in sem) or ("all 9 `cymbal-ws1..ws5" in sem) or ("cymbal-ws1..ws5-*" in sem):
-                        target_bytes = bytes_by_name.get("exec_all5_cloudrun_services.png")
+                        target_bytes = bytes_by_name.get("exec_all_patterns_cloudrun_services.png")
                     elif ("ws2 runnable deployment proof" in sem) or ("cymbal_pattern_a_pooled_ab385c" in sem) or ("finvault_tenant_rls_policy" in sem):
-                        target_bytes = bytes_by_name.get("exec_blog02_bigquery_rls_pooled.png")
+                        target_bytes = bytes_by_name.get("exec_pattern_a_bigquery_rls_pooled.png")
                     elif ("ws3 runnable deployment proof" in sem) or ("cymbal-silo-cmek-kr-629253" in sem) or ("sovereign-vault-cmek" in sem):
-                        target_bytes = bytes_by_name.get("exec_blog03_kms_cmek_silo.png")
+                        target_bytes = bytes_by_name.get("exec_pattern_b_kms_cmek_silo.png")
                     elif ("ws4 runnable deployment proof" in sem) or ("cymbal-patc-spoke-psc-686975" in sem) or ("connected forwarding rules 1" in sem) or ("connected forwarding rules: 1" in sem):
-                        target_bytes = bytes_by_name.get("exec_blog04_psc_service_attachment.png")
+                        target_bytes = bytes_by_name.get("exec_pattern_c_psc_service_attachment.png")
                     elif ("ws5 runnable deployment proof" in sem) or ("cymbal_triad_finops_2590db" in sem) or ("otel_finops_chargeback" in sem):
-                        target_bytes = bytes_by_name.get("exec_blog05_bigquery_finops_ledger.png")
+                        target_bytes = bytes_by_name.get("exec_decision_guide_bigquery_finops_ledger.png")
                     # WS1 Model Armor
                     elif "ge-ws1-before-unprotected-baseline" in sem or ("ws1-ba-01 before" in sem) or ("ws1 before" in sem and ("model armor" in sem or "unprotected" in sem or "no violations detected" in sem)):
-                        target_bytes = bytes_by_name.get("ws1_before_model_armor_unprotected.png")
+                        target_bytes = bytes_by_name.get("pattern_a_before_model_armor_unprotected.png")
                     elif "ge-zero-trust-ai-firewall" in sem or ("ws1-ba-01 after" in sem) or ("ws1 after" in sem and ("model armor" in sem or "template violations detected" in sem or "prompt injection" in sem)):
-                        target_bytes = bytes_by_name.get("ws1_after_model_armor_blocked.png")
+                        target_bytes = bytes_by_name.get("pattern_a_after_model_armor_blocked.png")
                     # WS1 Cloud Armor WAF
                     elif "cymbal-ws1-before-open-edge" in sem or ("ws1-ba-02 before" in sem) or ("open edge policy" in sem and "before" in sem):
-                        target_bytes = bytes_by_name.get("ws1_before_open_edge_baseline.png")
+                        target_bytes = bytes_by_name.get("pattern_a_before_open_edge_baseline.png")
                     elif "cymbal-pooled-edge-waf" in sem or ("ws1-ba-02 after" in sem) or ("cloud armor" in sem and "priority" in sem):
-                        target_bytes = bytes_by_name.get("ws1_after_cloud_armor_hop1_waf.png")
+                        target_bytes = bytes_by_name.get("pattern_a_after_cloud_armor_hop1_waf.png")
                     # WS2 BigQuery RLS
                     elif ("ws2-ba-01 before" in sem) or ("unscoped pooled query" in sem) or ("1 – 7 of 7" in sem) or ("1 - 7 of 7" in sem):
-                        target_bytes = bytes_by_name.get("ws2_before_pooled_rls_cross_tenant_bleed.png")
+                        target_bytes = bytes_by_name.get("pattern_a_before_pooled_rls_cross_tenant_bleed.png")
                     elif ("ws2-ba-01 after" in sem) or ("ent-fv-1001" in sem) or ("1 – 2 of 2" in sem) or ("strictly 2 finvault" in sem) or ("pattern a rls" in sem and "after" in sem):
-                        target_bytes = bytes_by_name.get("ws2_after_pooled_rls_tenant_isolated.png")
+                        target_bytes = bytes_by_name.get("pattern_a_after_pooled_rls_tenant_isolated.png")
                     # WS3 CMEK Kill-Switch + KMS Keyring
                     elif ("ws3-ctrl-02" in sem) or ("ws3 control plane" in sem) or ("cymbal-multi-tenant-kr" in sem and "keyring" in sem and "available" in sem):
-                        target_bytes = bytes_by_name.get("ws3_after_kms_cmek_keyring_state.png")
+                        target_bytes = bytes_by_name.get("pattern_b_after_kms_cmek_keyring_state.png")
                     elif ("ws3-ba-01 before" in sem) or ("vault-fv-9001" in sem) or ("finvault-silo-cmek" in sem and ("decrypts" in sem or "before" in sem)):
-                        target_bytes = bytes_by_name.get("ws3_before_cmek_enabled_vault_access.png")
+                        target_bytes = bytes_by_name.get("pattern_b_before_cmek_enabled_vault_access.png")
                     elif ("ws3-ba-01 after" in sem) or ("medcore-revoked-cmek" in sem and ("disabled" in sem or "fail" in sem or "after" in sem)):
-                        target_bytes = bytes_by_name.get("ws3_after_cmek_revoked_killswitch_denied.png")
+                        target_bytes = bytes_by_name.get("pattern_b_after_cmek_revoked_killswitch_denied.png")
                     # WS4 Hub -> Spoke VPC
                     elif "cymbal-pattern-c-hub-vpc" in sem or ("ws4-ba-02 before" in sem) or ("shared hub vpc" in sem) or ("10.240.0.0/24" in sem):
-                        target_bytes = bytes_by_name.get("ws4_before_shared_hub_vpc.png")
+                        target_bytes = bytes_by_name.get("pattern_c_before_shared_hub_vpc.png")
                     elif "cymbal-pattern-c-finvault-spoke-vpc" in sem or ("ws4-ba-02 after" in sem) or ("finvault spoke vpc" in sem) or ("10.140.0.0/24" in sem):
-                        target_bytes = bytes_by_name.get("ws4_after_dedicated_finvault_spoke_vpc.png")
+                        target_bytes = bytes_by_name.get("pattern_c_after_dedicated_finvault_spoke_vpc.png")
                     # WS5 Connectors -> Cloud Run A2A Hub
                     elif ("ws5-ba-02 before" in sem) or ("standalone integration connectors" in sem) or ("integration connectors" in sem and "before" in sem):
-                        target_bytes = bytes_by_name.get("ws5_before_connectors_baseline.png")
+                        target_bytes = bytes_by_name.get("decision_guide_before_connectors_baseline.png")
                     elif ("ws5-ba-02 after" in sem) or ("a2a-gateway" in sem) or ("mcp-oauth21-obo-gateway" in sem) or ("cloud run a2a" in sem and "after" in sem):
-                        target_bytes = bytes_by_name.get("ws5_after_a2a_gateway_federation.png")
+                        target_bytes = bytes_by_name.get("decision_guide_after_a2a_gateway_federation.png")
                     # ThoughtSpot Cloud
                     elif "thoughtspot" in sem:
                         if "saved answer" in sem or "saas_02" in sem or "3fcab795d1e5" in sem or "ws5-ba-01 after" in sem or "ws5 after" in sem:
@@ -957,7 +943,7 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
                     # Atlassian Jira Cloud
                     elif "atlassian jira" in sem or "jira cloud" in sem or "gcp-team-sbiarllr" in sem or "ws4-ba-01" in sem or "scrum-5" in sem:
                         if "45e833e4909f" in sem or "ws4_after_jira" in sem or "scrum-5 & scrum-6" in sem or "scrum-5` & `scrum-6" in sem or "to do 0" in sem or "ws4 after" in sem or "ws4-ba-01 after" in sem or "after:" in sem:
-                            target_bytes = bytes_by_name.get("ws4_after_jira_3lo_scoped_issue.png")
+                            target_bytes = bytes_by_name.get("pattern_c_after_jira_3lo_scoped_issue.png")
                         else:
                             target_bytes = bytes_by_name.get("saas_06_atlassian_jira_confluence.png")
                     else:

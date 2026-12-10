@@ -547,7 +547,7 @@ def _sync_markdown_into_existing_google_doc(fid: str, md_path: Path, title: str,
     if len(raw_md) > 280_000:
         raw_md = (
             raw_md[:280_000]
-            + "\n\n---\n[Full End-to-End Compendium & 12 Approved Blueprints available in docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md on https://github.com/cloud-ai-fde/ge-blogs]\n"
+            + "\n\n---\n[Full End-to-End Compendium & 12 Approved Blueprints available in docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md on https://github.com/cloud-ai-fde/ge-blogs]\n"
         )
     full_text, style_requests = _compile_markdown_for_native_docs_batch(raw_md, title)
 
@@ -707,33 +707,13 @@ def export_google_file_pdf_bytes(file_id: str, mode: str = "slides") -> bytes:
 
 
 WORKSTREAM_DECK_SPECS = [
-    ("WS1", "WS1 — Reference Architecture, Taxonomy & 5-Hop Baseline", "slides/ws1-12slide-visual-deck.pptx", "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md"),
-    ("WS2", "WS2 — Pattern A: High-Density Pooled Architecture", "slides/ws2-12slide-visual-deck.pptx", "blogs/ws2-pattern-a-pooled-architecture.md"),
-    ("WS3", "WS3 — Pattern B: Zero-Trust Sovereign Silos", "slides/ws3-12slide-visual-deck.pptx", "blogs/ws3-pattern-b-sovereign-silos.md"),
-    ("WS4", "WS4 — Pattern C: Dynamic Hybrid Hub-and-Spoke & Tier Upgrade", "slides/ws4-12slide-visual-deck.pptx", "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md"),
-    ("WS5", "WS5 — Executive Decision Guide & Multi-Tenant Agentic Triad", "slides/ws5-12slide-visual-deck.pptx", "blogs/ws5-decision-guide-and-agentic-triad.md"),
-    ("ALL", "ALL Workstreams 1–5 Master Deck (25 Slides • 12 Approved Diagrams)", "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx", "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md"),
-    ("DOC-MT-01", "DOC-MT-01 — Building Multi-Tenant Agents: Core Challenges, Cryptographic Identity & Token Propagation (Editable Diagram #78 + Blog Guide)", "slides/doc-mt-01-editable-slides.pptx", ""),
-    ("DOC-MT-02", "DOC-MT-02 — Agent Deployment Models: Navigating the Agentic Trilemma Across Pool, Bridge & Silo (Editable Diagram #78 + Blog Guide)", "slides/doc-mt-02-editable-slides.pptx", ""),
-    ("DOC-MT-03", "DOC-MT-03 — Building the High-Density Pool Tier: An End-to-End Implementation Blueprint (Editable Diagram #78 + Blog Guide)", "slides/doc-mt-03-editable-slides.pptx", ""),
-    ("DOC-MT-04", "DOC-MT-04 — Building the Hybrid Bridge Tier: Private Service Connect (PSC) Spokes & Live Tier Graduation (Editable Diagram #78 + Blog Guide)", "slides/doc-mt-04-editable-slides.pptx", ""),
-    ("DOC-MT-05", "DOC-MT-05 — Building the Sovereign Silo Tier: VPC Service Controls, Customer CMEK & Crypto-Shredding (Editable Diagram #78 + Blog Guide)", "slides/doc-mt-05-editable-slides.pptx", ""),
-    ("DOC-MT-06", "DOC-MT-06 — Production Verification: 10-Point Red-Team Breach Simulation & Cloud Console Runbook (Editable Diagram #78 + Blog Guide)", "slides/doc-mt-06-editable-slides.pptx", ""),
-    ("DOC-REF-07", "Ref Arch 1: Enterprise Multimodal GraphRAG with Spanner Graph & Vertex AI", "slides/doc-ref-07-editable-slides.pptx", ""),
-    ("DOC-REF-08", "Ref Arch 2: Zero-Trust Enterprise Agent Mesh with Model Armor & VPC-SC", "slides/doc-ref-08-editable-slides.pptx", ""),
-    ("DOC-REF-09", "Ref Arch 3: Scalable MCP Tool Server & A2A Ecosystem on Cloud Run", "slides/doc-ref-09-editable-slides.pptx", ""),
-    ("BP-78", "BP-78 — WS1 Reference Architecture, Taxonomy & 5-Hop Baseline (15-Slide Editable Deck)", "slides/ws1-reference-architecture-editable-slides.pptx", ""),
-    ("BP-78-A", "BP-78-A — WS2 Pattern A: High-Density Pooled Architecture (12-Slide Editable Deck)", "slides/ws2-pattern-a-pooled-editable-slides.pptx", ""),
-    ("BP-78-B", "BP-78-B — WS3 Pattern B: Zero-Trust Sovereign Silos (12-Slide Editable Deck)", "slides/ws3-pattern-b-siloed-editable-slides.pptx", ""),
-    ("BP-78-C", "BP-78-C — WS4 Pattern C: Dynamic Hybrid Hub-and-Spoke (12-Slide Editable Deck)", "slides/ws4-pattern-c-hybrid-editable-slides.pptx", ""),
-    ("BP-78-E", "BP-78-E — WS5 Executive Decision Guide & Agentic Triad (12-Slide Editable Deck)", "slides/ws5-wrap-up-editable-slides.pptx", ""),
-    ("WS1_SOLUTION", "WS1 — Executive Solution Architecture Deck (16-Slide Editable Deck)", "slides/ws1-executive-solution-deck.pptx", ""),
-    ("WS1_EXEC", "Part 1 Executive Architecture (13-Slide Executive Deck)", "slides/ws1-executive-architecture-11slide-deck.pptx", ""),
-    ("WS3_EXEC", "Part 3 Executive Architecture (12-Slide Executive Deck)", "slides/ws3-executive-architecture-10slide-deck.pptx", ""),
-    ("WS4_EXEC", "Part 4 Executive Architecture (12-Slide Executive Deck)", "slides/ws4-executive-architecture-10slide-deck.pptx", ""),
-    ("WS5_EXEC", "Part 5 Executive Architecture (12-Slide Executive Deck)", "slides/ws5-executive-architecture-10slide-deck.pptx", ""),
-    ("ATLAS", "10-SaaS Multi-Cloud Visual Verification Atlas (16-Slide Editable Deck)", "slides/saas-10-visual-verification-atlas-16slide-deck.pptx", ""),
-    ("BARE_MIN_12", "[12-Slide Bare-Minimum Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (WS1–WS5)", "slides/geap-bare-minimum-12slide-architecture-deck.pptx", ""),
+    ("PATTERN_A", "Part 1 · Pattern A: Foundations & High-Density Pooled Architecture (12-Slide Unified Master Deck)", "slides/pattern-a-pooled-12slide-master-deck.pptx", "blogs/pattern-a-pooled.md"),
+    ("PATTERN_B", "Part 2 · Pattern B: Dedicated Sovereign Silo Architecture (12-Slide Unified Master Deck)", "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", "blogs/pattern-b-sovereign-silo.md"),
+    ("PATTERN_C", "Part 3 · Pattern C: Hybrid Hub-and-Spoke & Dynamic Tiering (12-Slide Unified Master Deck)", "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx", "blogs/pattern-c-hybrid-psc.md"),
+    ("DECISION_GUIDE", "Part 4 · Executive Decision Guide & Multi-Agent A2A Triad (12-Slide Unified Master Deck)", "slides/decision-guide-agentic-triad-12slide-master-deck.pptx", "blogs/decision-guide-agentic-triad.md"),
+    ("COMPENDIUM", "Multi-Tenant AI Agents on Google Cloud — Architecture Compendium Deck", "slides/multi-tenant-ai-architecture-compendium.pptx", ""),
+    ("ALL", "Multi-Tenant AI Agents on Google Cloud — Master Program Deck", "slides/multi-tenant-ai-master-deck.pptx", "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md"),
+    ("ATLAS", "10-SaaS Multi-Cloud Visual Verification Atlas (17-Slide Editable Deck)", "slides/saas-10-visual-verification-atlas-17slide-deck.pptx", "blogs/saas-10-visual-verification-and-redteam-atlas.md"),
 ]
 
 

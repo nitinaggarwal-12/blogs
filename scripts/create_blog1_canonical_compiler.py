@@ -359,12 +359,18 @@ def render_inline_svg_icon(icon_key: str, x: float, y: float, size: float) -> st
     ic = icons.get(icon_key) or icons.get("gcp_cloud")
     if not ic:
         return f'<rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="4" fill="#E8F0FE" stroke="#1A73E8"/>'
-    vb = ic.get("viewBox", "0 0 24 24")
+    vb = str(ic.get("viewBox", "0 0 24 24")).strip()
+    parts = [float(p) for p in re.split(r"[\s,]+", vb) if p]
+    if len(parts) == 4 and parts[2] > 0 and parts[3] > 0:
+        vx, vy, vw, vh = parts
+    else:
+        vx, vy, vw, vh = 0.0, 0.0, 24.0, 24.0
+    sx = size / vw
+    sy = size / vh
+    tx = x - vx * sx
+    ty = y - vy * sy
     inner = ic.get("inner", "")
-    return (
-        f'<svg x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" '
-        f'viewBox="{esc_xml(vb)}" overflow="visible">{inner}</svg>'
-    )
+    return f'<g transform="translate({tx:.2f},{ty:.2f}) scale({sx:.4f},{sy:.4f})">{inner}</g>'
 
 
 def make_diagram_public_id(slug: str, kind: str) -> str:

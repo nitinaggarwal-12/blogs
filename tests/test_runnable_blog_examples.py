@@ -12,11 +12,11 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 EXAMPLES_DIR = ROOT_DIR / "examples"
 
 EXPECTED_STACKS = (
-    "blog-01-5hop-baseline",
-    "blog-02-pattern-a-pooled",
-    "blog-03-pattern-b-siloed",
-    "blog-04-pattern-c-hybrid",
-    "blog-05-agentic-triad",
+    "pattern-a-pooled/baseline-5hop",
+    "pattern-a-pooled",
+    "pattern-b-sovereign-silo",
+    "pattern-c-hybrid-psc",
+    "decision-guide-agentic-triad",
 )
 
 FORBIDDEN_HARDCODED_STRINGS = (
@@ -89,12 +89,12 @@ class TestRunnableBlogExamples(unittest.TestCase):
                 self.assertEqual(proc.returncode, 0, f"bash -n failed for {sh_p}: {proc.stderr}")
 
         # Blog 2 BigQuery query must use parameterized ScalarQueryParameter (zero SQL interpolation)
-        b2_main = (EXAMPLES_DIR / "blog-02-pattern-a-pooled/app/main.py").read_text(encoding="utf-8")
+        b2_main = (EXAMPLES_DIR / "pattern-a-pooled/app/main.py").read_text(encoding="utf-8")
         self.assertIn("ScalarQueryParameter", b2_main)
         self.assertIn("WHERE tenant_id = @tenant_id", b2_main)
 
     def test_02_blog01_five_hop_core_policy_enforcement(self) -> None:
-        m = _load_module("ex_blog01_core", EXAMPLES_DIR / "blog-01-5hop-baseline/app/core.py")
+        m = _load_module("ex_blog01_core", EXAMPLES_DIR / "pattern-a-pooled/baseline-5hop/app/core.py")
         self.assertFalse(m.enforce_hop1_anti_spoofing("retailstream", "finvault").allowed)
         self.assertEqual(m.enforce_hop1_anti_spoofing("retailstream", "finvault").http_status, 403)
         self.assertTrue(m.enforce_hop1_anti_spoofing("finvault", None).allowed)
@@ -115,7 +115,7 @@ class TestRunnableBlogExamples(unittest.TestCase):
         self.assertEqual(len(m.hash_prompt_zero_pii("secret prompt")), 64)
 
     def test_03_blog02_pattern_a_pooled_core_isolation_and_bulkhead(self) -> None:
-        m = _load_module("ex_blog02_core", EXAMPLES_DIR / "blog-02-pattern-a-pooled/app/core.py")
+        m = _load_module("ex_blog02_core", EXAMPLES_DIR / "pattern-a-pooled/app/core.py")
         self.assertEqual(m.clamp_output_tokens("STANDARD", 16000), 4000)
         self.assertEqual(m.clamp_output_tokens("ENTERPRISE", 16000), 16000)
 
@@ -154,11 +154,11 @@ class TestRunnableBlogExamples(unittest.TestCase):
             self.assertNotIn("/healthz", verify_src, f"{stack}/verify.sh must not poll GFE-reserved /healthz")
             self.assertIn('@app.get("/health")', main_src, f"{stack}/app/main.py must expose /health")
             self.assertIn('/health"', verify_src, f"{stack}/verify.sh must poll /health")
-        blog02_src = (EXAMPLES_DIR / "blog-02-pattern-a-pooled/app/main.py").read_text(encoding="utf-8")
+        blog02_src = (EXAMPLES_DIR / "pattern-a-pooled/app/main.py").read_text(encoding="utf-8")
         self.assertIn("google_id_token.verify_oauth2_token", blog02_src)
 
     def test_04_blog03_pattern_b_silo_cmek_killswitch_and_egress(self) -> None:
-        m = _load_module("ex_blog03_core", EXAMPLES_DIR / "blog-03-pattern-b-siloed/app/core.py")
+        m = _load_module("ex_blog03_core", EXAMPLES_DIR / "pattern-b-sovereign-silo/app/core.py")
         self.assertTrue(m.evaluate_cmek_key_state("ENABLED").allowed)
         for revoked in ("DISABLED", "DESTROY_SCHEDULED", "DESTROYED", ""):
             v = m.evaluate_cmek_key_state(revoked)
@@ -169,7 +169,7 @@ class TestRunnableBlogExamples(unittest.TestCase):
         self.assertEqual(m.evaluate_vpc_sc_egress_boundary("my-silo-proj", "attacker-proj").http_status, 403)
 
     def test_05_blog04_pattern_c_atomic_cutover_immutability(self) -> None:
-        m = _load_module("ex_blog04_core", EXAMPLES_DIR / "blog-04-pattern-c-hybrid/app/core.py")
+        m = _load_module("ex_blog04_core", EXAMPLES_DIR / "pattern-c-hybrid-psc/app/core.py")
         orig = {
             "tenant_id": "retailstream",
             "tier": "STANDARD",
@@ -187,7 +187,7 @@ class TestRunnableBlogExamples(unittest.TestCase):
         self.assertEqual(plan.next_route["psc_endpoint"], "10.10.0.50")
 
     def test_06_blog05_agentic_triad_a2a_mcp_obo_and_zero_pii_finops(self) -> None:
-        m = _load_module("ex_blog05_core", EXAMPLES_DIR / "blog-05-agentic-triad/app/core.py")
+        m = _load_module("ex_blog05_core", EXAMPLES_DIR / "decision-guide-agentic-triad/app/core.py")
         card = m.build_a2a_agent_card("https://spec.example.run.app")
         self.assertEqual(card["name"], "cymbal-enterprise-specialist")
         self.assertEqual(len(card["skills"]), 3)

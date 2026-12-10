@@ -116,7 +116,7 @@ function makeTargetEcoTiles(baseY) {
  * ============================================================================ */
 export function buildWs1Spec() {
   return {
-    id: 'ws1-5hop-governance-baseline',
+    id: 'pattern-a-5hop-governance-baseline',
     diagramName: 'WS1 - 5-Hop Governance Baseline',
     title: 'WS1 - PART 1 - Shared 5-Hop Multi-Tenant Agent Platform Architecture',
     zones: [
@@ -419,7 +419,7 @@ export function buildWs1Spec() {
  * ============================================================================ */
 export function buildWs2Spec() {
   return {
-    id: 'ws2-pattern-a-pooled',
+    id: 'pattern-a-pooled',
     diagramName: 'WS2 - Pattern A Pooled',
     title: 'WS2 - PART 2 - Pooled Multi-Tenant Agent Platform Architecture (Pattern A: Pool)',
     zones: [
@@ -715,9 +715,9 @@ export function buildWs2Spec() {
  * ============================================================================ */
 export function buildWs3Spec() {
   return {
-    id: 'ws3-pattern-b-silo',
-    diagramName: 'Part 3 - Pattern B Dedicated Silo',
-    title: 'PART 3 · Dedicated Silo Agent Platform Architecture (Pattern B: Silo)',
+    id: 'pattern-b-sovereign-silo',
+    diagramName: 'Part 2 - Pattern B Dedicated Silo',
+    title: 'PART 2 · Dedicated Silo Agent Platform Architecture (Pattern B: Silo)',
     zones: [
       {
         id: 'zone_enclave_a', x: 196, y: 74, w: 1378, h: 610, rx: 18,
@@ -728,13 +728,13 @@ export function buildWs3Spec() {
       {
         id: 'zone_cp_b', x: 496, y: 106, w: 1062, h: 98, rx: 14,
         fill: '#FFFFFF', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true,
-        title: 'Dedicated Tenant A Project Governance & Control Plane (Inside VPC-SC)',
+        title: 'Dedicated Tenant A Project Governance, Vault & Policy Plane (Inside VPC-SC)',
         titleColor: '#1967D2', titleSize: 11.2,
       },
-      { id: 'zone_hop1_a', x: 210, y: 230, w: 326, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
-      { id: 'zone_fe_a', x: 548, y: 230, w: 134, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.COMPUTE.zoneStroke, dashed: true },
-      { id: 'zone_gwin_a', x: 694, y: 230, w: 190, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
-      { id: 'zone_rt_a', x: 896, y: 230, w: 232, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.COMPUTE.zoneStroke, dashed: true },
+      { id: 'zone_fe_a', x: 206, y: 230, w: 124, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.COMPUTE.zoneStroke, dashed: true },
+      { id: 'zone_hop1_a', x: 344, y: 230, w: 332, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
+      { id: 'zone_gwin_a', x: 692, y: 230, w: 188, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
+      { id: 'zone_rt_a', x: 896, y: 230, w: 230, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.COMPUTE.zoneStroke, dashed: true },
       { id: 'zone_gwout_a', x: 1140, y: 230, w: 190, h: 248, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
       {
         id: 'zone_tgts_b', x: 1370, y: 230, w: 190, h: 440, rx: 14,
@@ -754,6 +754,7 @@ export function buildWs3Spec() {
     labels: [
       { id: 'lbl_users_b1', x: 20, y: 200, w: 162, h: 18, text: 'Enterprise Tenant Users', size: 12, align: 'center' },
       { id: 'lbl_users_b2', x: 20, y: 218, w: 162, h: 16, text: '(Physically Isolated)', size: 10.5, bold: false, color: '#5F6368', align: 'center' },
+      { id: 'lbl_idp_b_call', x: 522, y: 363, w: 136, h: 14, text: 'verify BYO IdP / JWKS', size: 8.2, bold: true, color: '#92400E', align: 'left' },
       { id: 'lbl_tgts_b_sub', x: 1376, y: 636, w: 178, h: 14, text: 'Google • Google Cloud • SaaS', size: 9, bold: false, color: '#5F6368', align: 'center' },
     ],
     cards: [
@@ -762,24 +763,24 @@ export function buildWs3Spec() {
         id: 'cp_b_auth', x: 510, y: 134, w: 334, h: 60, fill: '#F8FAFC', stroke: '#DADCE0',
         icon: 'cloud_iam', iconPos: 'left', iconSize: 20,
         lines: [
-          { text: 'Auth Manager & Identity', bold: true, size: 11.2, color: '#202124' },
-          { text: 'Dedicated tenant IdP • Principal Access Boundary (PAB)', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: 'The Vault · Auth Manager & PAB', bold: true, size: 11.0, color: '#202124' },
+          { text: '2LO Cloud STS (Workload Id.) • IAM PAB & 3LO', size: 9.2, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
         id: 'cp_b_reg', x: 860, y: 134, w: 334, h: 60, fill: '#F8FAFC', stroke: '#DADCE0',
         icon: 'agent_registry', iconPos: 'left', iconSize: 20,
         lines: [
-          { text: 'Agent Registry', bold: true, size: 11.2, color: '#202124' },
-          { text: 'Dedicated tenant catalog • Isolated tool & endpoint list', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: 'Agent Registry (Catalog & Policy PDP)', bold: true, size: 11.0, color: '#202124' },
+          { text: 'Dedicated tenant catalog • Isolated tool & endpoint list', size: 9.2, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
         id: 'cp_b_sec', x: 1210, y: 134, w: 334, h: 60, fill: '#F8FAFC', stroke: '#DADCE0',
         icon: 'model_armor', iconPos: 'left', iconSize: 20,
         lines: [
-          { text: 'AI Security & Semantic Governance', bold: true, size: 11.2, color: '#202124' },
-          { text: 'Dedicated Model Armor & DLP • Provisioned throughput', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: 'AI Security & Semantic Governance', bold: true, size: 11.0, color: '#202124' },
+          { text: 'Dedicated Model Armor, Cloud DLP & GSU quota', size: 9.2, color: '#5F6368', gapTop: 3 },
         ],
       },
       // Left Tenant A Users
@@ -791,78 +792,75 @@ export function buildWs3Spec() {
           { text: 'Project A (1 Silo)', size: 10, color: '#1D4ED8', gapTop: 2 },
         ],
       },
-      // Middle Enclave Pipeline
+      // Front End UPSTREAM of API Ingress Gateway (mirrors WS2 Nithin review!)
       {
-        id: 'idp_a', x: 218, y: 246, w: 148, h: 224, fill: '#FFFFFF', stroke: '#DADCE0',
-        icon: 'cloud_iam', iconPos: 'top', iconSize: 22,
+        id: 'fe_a', x: 212, y: 246, w: 112, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, align: 'center', padT: 12,
         lines: [
-          { text: 'Dedicated Tenant', bold: true, size: 11, color: '#202124' },
-          { text: 'IdP (OIDC / WIF)', bold: true, size: 11, color: '#202124' },
-          { text: '• Dedicated WIF pool', size: 9.8, color: '#5F6368', gapTop: 5 },
-          { text: '• SPIFFE mTLS pin', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '• KMS-signed JWT', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '• 0 peer tenants', size: 9.8, color: '#5F6368', gapTop: 3 },
-        ],
-      },
-      {
-        id: 'ingress_a', x: 380, y: 246, w: 148, h: 224, fill: '#FFFFFF', stroke: '#DADCE0',
-        icon: 'cloud_load_balancing', iconPos: 'top', iconSize: 22,
-        lines: [
-          { text: 'Dedicated Silo', bold: true, size: 11, color: '#202124' },
-          { text: 'Ingress Gateway', bold: true, size: 11, color: '#202124' },
-          { text: '• Dedicated ALB/WAF', size: 9.8, color: '#5F6368', gapTop: 5 },
-          { text: '• Per-silo VPC-SC', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '• Dedicated quota', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '• Project billing', size: 9.8, color: '#5F6368', gapTop: 3 },
-        ],
-      },
-      {
-        id: 'fe_a', x: 556, y: 246, w: 118, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, align: 'center', padT: 12,
-        lines: [
-          { text: 'Front End', bold: true, size: 12, color: '#202124' },
-          { text: 'Dedicated App', size: 9.8, color: '#5F6368', gapTop: 2 },
+          { text: 'Front End', bold: true, size: 11.8, color: '#202124' },
+          { text: 'Dedicated App', size: 9.4, color: '#5F6368', gapTop: 2 },
         ],
         tiles: [
-          { id: 'badge_fe_a1', x: 566, y: 312, w: 45, h: 48, icon: 'gemini', iconSize: 22, label: 'Gemini', fill: '#EFF6FF', stroke: '#93C5FD' },
-          { id: 'badge_fe_a2', x: 619, y: 312, w: 45, h: 48, icon: 'adk', iconSize: 22, label: 'ADK', fill: '#EFF6FF', stroke: '#93C5FD' },
-          { id: 'badge_fe_a3', x: 566, y: 372, w: 45, h: 48, icon: 'gke', iconSize: 22, label: 'GKE', fill: '#ECFDF5', stroke: '#86EFAC' },
-          { id: 'badge_fe_a4', x: 619, y: 372, w: 45, h: 48, icon: 'cloud_run', iconSize: 22, label: 'Run', fill: '#EFF6FF', stroke: '#93C5FD' },
+          { id: 'badge_fe_a1', x: 219, y: 312, w: 45, h: 48, icon: 'gemini', iconSize: 22, label: 'Gemini', fill: '#EFF6FF', stroke: '#93C5FD' },
+          { id: 'badge_fe_a2', x: 272, y: 312, w: 45, h: 48, icon: 'adk', iconSize: 22, label: 'ADK', fill: '#EFF6FF', stroke: '#93C5FD' },
+          { id: 'badge_fe_a3', x: 219, y: 372, w: 45, h: 48, icon: 'gke', iconSize: 22, label: 'GKE', fill: '#ECFDF5', stroke: '#86EFAC' },
+          { id: 'badge_fe_a4', x: 272, y: 372, w: 45, h: 48, icon: 'cloud_run', iconSize: 22, label: 'Run', fill: '#EFF6FF', stroke: '#93C5FD' },
         ],
       },
-      { id: 'gw_in_a_box', x: 702, y: 246, w: 174, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14, lines: [] },
+      // Dedicated Silo API Ingress Gateway (TOP) + BYO IdP Federation Sidecar (BOTTOM dashed amber)
       {
-        id: 'gw_in_a_hdr', x: 702, y: 246, w: 174, h: 40, fill: '#1A73E8', stroke: 'none', rx: 12,
-        icon: 'agent_gateway', iconPos: 'header-left', iconSize: 22, align: 'left', padL: 42,
-        lines: [{ text: 'Agent Gateway', bold: true, size: 12, color: '#FFFFFF' }],
+        id: 'ingress_a', x: 356, y: 246, w: 308, h: 112, fill: '#FFFFFF', stroke: '#93C5FD', strokeWidth: 1.4, rx: 12,
+        icon: 'cloud_load_balancing', iconPos: 'left', iconSize: 22, padL: 10, padR: 10,
+        lines: [
+          { text: 'Dedicated Silo API Ingress', bold: true, size: 11.0, color: '#174EA6' },
+          { text: 'ALB + WAF + TrustConfig (mTLS)', bold: true, size: 9.0, color: '#1967D2', gapTop: 1 },
+          { text: '• Invokes BYO IdP JWKS & verifies mTLS', size: 9.0, color: '#334155', gapTop: 4 },
+          { text: '• Per-silo VPC-SC, KMS ctx+jwt & quota', size: 9.0, color: '#334155', gapTop: 2 },
+        ],
       },
       {
-        id: 'gw_in_a_body', x: 710, y: 292, w: 158, h: 170, fill: '#F8FAFC', stroke: '#BFDBFE', rx: 10,
+        id: 'idp_a', x: 356, y: 382, w: 308, h: 88, fill: '#FFFBEB', stroke: '#F59E0B', strokeWidth: 1.3, dashed: true, rx: 12,
+        icon: 'cloud_iam', iconPos: 'left', iconSize: 22, padL: 10, padR: 10,
         lines: [
-          { text: 'Client-to-Agent', bold: true, size: 11, color: '#1E3A8A' },
-          { text: '• Verified Tenant A Claim', size: 9.8, color: '#334155', gapTop: 6 },
-          { text: '• Project-Scoped IAM &', size: 9.8, color: '#334155', gapTop: 4 },
-          { text: '  PAB Enforcement', size: 9.8, color: '#334155' },
-          { text: '• Model Armor Input', size: 9.8, color: '#334155', gapTop: 4 },
-          { text: '  Screening', size: 9.8, color: '#334155' },
+          { text: 'Customer BYO IdP Federation', bold: true, size: 10.6, color: '#78350F' },
+          { text: 'Invoked by API Ingress (Sidecar)', bold: true, size: 8.6, color: '#B45309', gapTop: 1 },
+          { text: '• Okta · Entra · Ping (OIDC/SAML) · 0 peers', size: 8.8, color: '#5F6368', gapTop: 3 },
+        ],
+      },
+      // Optional CTA Edge Content Screen (dashed)
+      { id: 'gw_in_a_box', x: 702, y: 246, w: 170, h: 224, fill: '#F8FAFC', stroke: '#93C5FD', strokeWidth: 1.3, dashed: true, isContainer: true, rx: 14, lines: [] },
+      {
+        id: 'gw_in_a_hdr', x: 702, y: 246, w: 170, h: 40, fill: '#EFF6FF', stroke: '#93C5FD', dashed: true, rx: 12,
+        icon: 'agent_gateway', iconPos: 'header-left', iconSize: 20, align: 'left', padL: 38,
+        lines: [{ text: 'CTA Gateway (Opt.)', bold: true, size: 10.6, color: '#1E3A8A' }],
+      },
+      {
+        id: 'gw_in_a_body', x: 710, y: 292, w: 154, h: 170, fill: '#FFFFFF', stroke: '#BFDBFE', dashed: true, rx: 10,
+        lines: [
+          { text: 'Client-to-Agent (Opt.)', bold: true, size: 10.2, color: '#1E3A8A' },
+          { text: '• Optional edge Model', size: 9.4, color: '#334155', gapTop: 6 },
+          { text: '  Armor input screen', size: 9.4, color: '#334155' },
+          { text: '• mTLS & KMS signing', size: 9.4, color: '#334155', gapTop: 4 },
+          { text: '  stay in API Ingress', size: 9.4, color: '#334155' },
+          { text: '• Project-scoped PAB', size: 9.4, color: '#334155', gapTop: 4 },
         ],
       },
       // Dedicated Silo Runtime: n2d AMD SEV-SNP CPU Brain + gVisor Agent Sandboxes + <=30s KMS Heartbeat
       {
-        id: 'rt_a', x: 904, y: 246, w: 216, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14,
+        id: 'rt_a', x: 904, y: 246, w: 214, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14,
         icon: 'gke', iconPos: 'top-left', iconSize: 24, padL: 44, padT: 10,
         lines: [
-          { text: 'Dedicated Silo Runtime', bold: true, size: 11.8, color: '#202124' },
-          { text: 'SEV-SNP CPU + Sandboxes', size: 9.6, color: '#137333', gapTop: 1 },
+          { text: 'Dedicated Silo Runtime', bold: true, size: 11.6, color: '#202124' },
+          { text: 'SEV-SNP CPU + Sandboxes', size: 9.4, color: '#137333', gapTop: 1 },
         ],
       },
       {
-        id: 'adk_orch_a', x: 914, y: 304, w: 196, h: 158, fill: '#F8F9FA', stroke: '#DADCE0', rx: 10,
+        id: 'adk_orch_a', x: 914, y: 304, w: 194, h: 158, fill: '#F8F9FA', stroke: '#DADCE0', rx: 10,
         lines: [
-          { text: 'ADK Brain & Sandboxes', bold: true, size: 10.8, color: '#202124' },
-          { text: '• n2d AMD SEV-SNP CPU Brain', size: 9.4, color: '#5F6368', gapTop: 6 },
-          { text: '• Agent Sandboxes (gVisor)', size: 9.4, color: '#5F6368', gapTop: 4 },
-          { text: '• <=30s KMS Probe -> HTTP 423', size: 9.4, color: '#5F6368', gapTop: 4 },
-          { text: '• Isolated Identity (SPIFFE)', size: 9.4, color: '#5F6368', gapTop: 4 },
+          { text: 'ADK Brain & Sandboxes', bold: true, size: 10.6, color: '#202124' },
+          { text: '• n2d AMD SEV-SNP CPU Brain', size: 9.2, color: '#5F6368', gapTop: 6 },
+          { text: '• Agent Sandboxes (gVisor)', size: 9.2, color: '#5F6368', gapTop: 4 },
+          { text: '• <=30s KMS Probe -> HTTP 423', size: 9.2, color: '#5F6368', gapTop: 4 },
+          { text: '• Isolated Identity (SPIFFE)', size: 9.2, color: '#5F6368', gapTop: 4 },
         ],
       },
       { id: 'gw_out_a_box', x: 1148, y: 246, w: 174, h: 224, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14, lines: [] },
@@ -874,12 +872,12 @@ export function buildWs3Spec() {
       {
         id: 'gw_out_a_body', x: 1156, y: 292, w: 158, h: 170, fill: '#F8FAFC', stroke: '#BFDBFE', rx: 10,
         lines: [
-          { text: 'Agent-to-Target (VPC-SC)', bold: true, size: 10.6, color: '#1E3A8A' },
-          { text: '• VPC Service Controls', size: 9.8, color: '#334155', gapTop: 6 },
-          { text: '  Perimeter Check', size: 9.8, color: '#334155' },
-          { text: '• User-Scoped OBO', size: 9.8, color: '#334155', gapTop: 4 },
-          { text: '  Token Binding', size: 9.8, color: '#334155' },
-          { text: '• Output DLP & Audit', size: 9.8, color: '#334155', gapTop: 4 },
+          { text: 'Agent-to-Anywhere PEP', bold: true, size: 10.4, color: '#1E3A8A' },
+          { text: '• VPC Service Controls', size: 9.6, color: '#334155', gapTop: 6 },
+          { text: '  Perimeter Check', size: 9.6, color: '#334155' },
+          { text: '• 2LO STS / 3LO OBO', size: 9.6, color: '#334155', gapTop: 4 },
+          { text: '  Token Binding', size: 9.6, color: '#334155' },
+          { text: '• Model Armor & DLP', size: 9.6, color: '#334155', gapTop: 4 },
         ],
       },
       // Dedicated Targets (Inside VPC-SC)
@@ -900,8 +898,8 @@ export function buildWs3Spec() {
       {
         id: 'llm_b_srv', x: 1384, y: 422, w: 162, h: 60, fill: '#F3E8FD', stroke: '#C4B5FD', strokeWidth: 1.4, shadow: true, align: 'center',
         lines: [
-          { text: 'Dedicated Models', bold: true, size: 11.2, color: '#6B21A8' },
-          { text: 'Gemini PT / TDX H100 Gemma', size: 9.0, color: '#4C1D95', gapTop: 2 },
+          { text: 'AI GW · Model Garden', bold: true, size: 10.8, color: '#6B21A8' },
+          { text: 'Apigee/LiteLLM · GSU · TDX', size: 8.8, color: '#4C1D95', gapTop: 2 },
         ],
       },
       {
@@ -921,10 +919,10 @@ export function buildWs3Spec() {
         id: 'sess_a', x: 218, y: 518, w: 206, h: 142, fill: '#FFFFFF', stroke: '#DADCE0', rx: 12,
         icon: 'memorystore', iconPos: 'top', iconSize: 22,
         lines: [
-          { text: 'Sessions & Memory Bank', bold: true, size: 11.0, color: '#202124' },
-          { text: '• Firestore + Memorystore', size: 9.6, color: '#5F6368', gapTop: 5 },
-          { text: '• Memory Bank (3B Scope)', size: 9.6, color: '#5F6368', gapTop: 3 },
-          { text: '• <5s UNLINK on Revoke', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: 'Firestore & Memory Bank', bold: true, size: 10.6, color: '#202124' },
+          { text: '• Firestore CMEK (Opt: AlloyDB)', size: 9.0, color: '#5F6368', gapTop: 5 },
+          { text: '• Memory Bank (3B HSM)', size: 9.2, color: '#5F6368', gapTop: 3 },
+          { text: '• <5s Memorystore UNLINK', size: 9.2, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
@@ -937,7 +935,7 @@ export function buildWs3Spec() {
           { text: '• HTTP 423 + Async DB KEK Lock', size: 9.6, color: '#5F6368', gapTop: 3 },
         ],
       },
-      // 3 Datastore cards cleanly inside zone_store_a (with top-border pills — ZERO clipping!)
+      // 3 Datastore cards cleanly inside zone_store_a
       {
         id: 'enclave_store_1', x: 756, y: 540, w: 186, h: 118, fill: '#ECFDF5', stroke: '#86EFAC', rx: 10, align: 'center',
         icon: 'alloydb', iconPos: 'top', iconSize: 22,
@@ -964,7 +962,7 @@ export function buildWs3Spec() {
         lines: [
           { text: 'Customer-Held', bold: true, size: 11, color: '#78350F' },
           { text: 'Cloud HSM CMEK', bold: true, size: 11, color: '#78350F' },
-          { text: 'FIPS 140-3 Level 3 HSM', size: 9.5, color: '#B45309', gapTop: 3 },
+          { text: 'FIPS 140-2 Level 3 HSM', size: 9.5, color: '#B45309', gapTop: 3 },
           { text: 'Access Approval (CAA)', size: 9.5, color: '#B45309' },
         ],
       },
@@ -1004,18 +1002,18 @@ export function buildWs3Spec() {
       id: 'plane_guide', x: 886, y: 696, w: 688, h: 152,
       title: 'WHO RUNS WHAT IN PATTERN B (DEDICATED SILO) · ZERO SHARED INFRASTRUCTURE',
       rows: [
-        { plane: 'CONTROL', headline: 'Per-tenant GCP project, VPC-SC, PAB, 2 gateways & HSM CMEK', detail: 'Dedicated stack per tenant; <=30s KMS probe + <5s UNLINK halts runtime in 41.2s (<60s SLA).' },
-        { plane: 'COMPUTE', headline: 'Dedicated front end, SEV-SNP Brain, gVisor Sandboxes & TDX H100 / PT', detail: 'Zero shared compute pods or KV caches; CPU SEV-SNP & Hopper TDX Confidential GPU per silo.' },
-        { plane: 'DATA', headline: 'Dedicated Memorystore, Firestore, Memory Bank, 4 SQL Engines & HNSW', detail: 'Physical DBs & HNSW index encrypted under customer CMEK; native DB KEK caches shut down async.' },
+        { plane: 'CONTROL', headline: 'Per-tenant GCP project, VPC-SC, PAB, Egress + AI GW (Opt. CTA) & HSM CMEK', detail: 'Dedicated stack per tenant; API Ingress invokes BYO IdP; <=30s KMS probe halts runtime in 41.2s (<60s SLA).' },
+        { plane: 'COMPUTE', headline: 'Dedicated Front End, SEV-SNP Brain, gVisor Sandboxes & Model Garden / TDX', detail: 'Zero shared compute pods or KV caches; CPU SEV-SNP & Hopper TDX Confidential GPU per silo.' },
+        { plane: 'DATA', headline: 'Dedicated Firestore (Opt: AlloyDB), Memory Bank (3B), 4 SQL Engines & HNSW', detail: 'Physical DBs & HNSW index encrypted under FIPS 140-2 L3 HSM CMEK; native DB KEK caches shut down async.' },
       ],
     },
     pills: [
       { id: 'plane_pill_cp_b', plane: 'CONTROL', text: 'CONTROL · per-silo governance', x: 1384, y: 65, w: 174, h: 18 },
-      { id: 'plane_pill_hop1_a', plane: 'CONTROL', text: 'CONTROL · dedicated IdP + ingress', x: 220, y: 221, w: 186, h: 18 },
-      { id: 'plane_pill_fe_a', plane: 'COMPUTE', text: 'COMPUTE', x: 582, y: 221, w: 66, h: 18 },
-      { id: 'plane_pill_gwin_a', plane: 'CONTROL', text: 'CONTROL · PEP', x: 780, y: 221, w: 96, h: 18 },
-      { id: 'plane_pill_rt_a', plane: 'COMPUTE', text: 'COMPUTE', x: 1052, y: 221, w: 66, h: 18 },
-      { id: 'plane_pill_gwout_a', plane: 'CONTROL', text: 'CONTROL · PEP', x: 1226, y: 221, w: 96, h: 18 },
+      { id: 'plane_pill_fe_a', plane: 'COMPUTE', text: 'COMPUTE · client', x: 214, y: 221, w: 108, h: 18 },
+      { id: 'plane_pill_hop1_a', plane: 'CONTROL', text: 'CONTROL · ingress + BYO IdP', x: 356, y: 221, w: 168, h: 18 },
+      { id: 'plane_pill_gwin_a', plane: 'CONTROL', text: 'OPTIONAL · CTA screen', x: 750, y: 221, w: 126, h: 18 },
+      { id: 'plane_pill_rt_a', plane: 'COMPUTE', text: 'COMPUTE · runtime', x: 1006, y: 221, w: 112, h: 18 },
+      { id: 'plane_pill_gwout_a', plane: 'CONTROL', text: 'CONTROL · Egress PEP', x: 1200, y: 221, w: 122, h: 18 },
       { id: 'plane_pill_tgts_comp', plane: 'COMPUTE', text: 'COMPUTE · dedicated', x: 1402, y: 258, w: 126, h: 16 },
       { id: 'plane_pill_tgts_data', plane: 'DATA', text: 'DATA · tenant systems', x: 1398, y: 658, w: 134, h: 18 },
       { id: 'plane_pill_sess_a', plane: 'DATA', text: 'DATA · dedicated sessions', x: 218, y: 495, w: 144, h: 18 },
@@ -1024,22 +1022,23 @@ export function buildWs3Spec() {
       { id: 'plane_pill_store_c', plane: 'CONTROL', text: 'CONTROL · customer key', x: 1196, y: 495, w: 146, h: 18 },
     ],
     edges: [
-      { id: 'e1', source: 'u_a', target: 'idp_a', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
-      { id: 'e2', source: 'idp_a', target: 'ingress_a', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
-      { id: 'e3', source: 'ingress_a', target: 'fe_a', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
-      { id: 'e4', source: 'fe_a', target: 'gw_in_a_box', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
+      // Users -> Front End -> API Ingress Gateway -> Optional CTA -> Dedicated Runtime -> Egress Gateway
+      { id: 'e1', source: 'u_a', target: 'fe_a', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.48 },
+      { id: 'e2', source: 'fe_a', target: 'ingress_a', exitX: 1, exitY: 0.25, entryX: 0, entryY: 0.5 },
+      { id: 'e2b', source: 'ingress_a', target: 'idp_a', dashed: true, stroke: '#D97706', exitX: 0.5, exitY: 1, entryX: 0.5, entryY: 0 },
+      { id: 'e3', source: 'ingress_a', target: 'gw_in_a_box', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.25 },
       { id: 'e5', source: 'gw_in_a_box', target: 'rt_a', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
       { id: 'e6', source: 'rt_a', target: 'gw_out_a_box', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
-      // Governance drops (strictly clearing top-border CONTROL · PEP pills!)
-      { id: 'e7', source: 'cp_b_auth', target: 'gw_in_a_box', dashed: true, stroke: '#1A73E8', exitX: 0.69, exitY: 1, entryX: 0.22, entryY: 0 },
+      // Governance drops (strictly clearing top-border pills!)
+      { id: 'e7', source: 'cp_b_auth', target: 'gw_in_a_box', dashed: true, stroke: '#1A73E8', exitX: 0.68, exitY: 1, entryX: 0.20, entryY: 0 },
       { id: 'e7b', source: 'cp_b_auth', target: 'rt_a', stroke: '#5F6368', exitX: 0.90, exitY: 1, entryX: 0.25, entryY: 0, points: [{ x: 810, y: 212 }, { x: 958, y: 212 }] },
       { id: 'e8', source: 'cp_b_reg', target: 'rt_a', stroke: '#5F6368', exitX: 0.50, exitY: 1, entryX: 0.569, entryY: 0 },
-      { id: 'e9', source: 'cp_b_sec', target: 'gw_out_a_box', dashed: true, stroke: '#1A73E8', exitX: 0.14, exitY: 1, entryX: 0.22, entryY: 0, points: [{ x: 1256, y: 210 }, { x: 1186, y: 210 }] },
-      // Lower enclave connections (e10 from rt_a @ y=480, e11 from rt_a @ y=489, razor-straight e12 @ x=1016 — clearing all pills!)
+      { id: 'e9', source: 'cp_b_sec', target: 'gw_out_a_box', dashed: true, stroke: '#1A73E8', exitX: 0.14, exitY: 1, entryX: 0.20, entryY: 0, points: [{ x: 1256, y: 210 }, { x: 1183, y: 210 }] },
+      // Lower enclave connections
       { id: 'e10', source: 'rt_a', target: 'sess_a', bidirectional: true, exitX: 0.12, exitY: 1, entryX: 0.80, entryY: 0, points: [{ x: 930, y: 480 }, { x: 383, y: 480 }] },
       { id: 'e11', source: 'rt_a', target: 'obs_a', dashed: true, stroke: '#595959', exitX: 0.25, exitY: 1, entryX: 0.78, entryY: 0, points: [{ x: 958, y: 489 }, { x: 662, y: 489 }] },
       { id: 'e12', source: 'rt_a', target: 'zone_store_a', bidirectional: true, exitX: 0.519, exitY: 1, entryX: 0.450, entryY: 0 },
-      // Right Fan-Out into Dedicated Targets (clean diverging #595959 elbows across x=1346 gutter!)
+      // Right Fan-Out into Dedicated Targets
       { id: 'e13', source: 'gw_out_a_box', target: 'mcp_b_srv', exitX: 1, exitY: 0.30, entryX: 0, entryY: 0.5 },
       { id: 'e14', source: 'gw_out_a_box', target: 'a2a_b_srv', exitX: 1, exitY: 0.54, entryX: 0, entryY: 0.5, points: [{ x: 1348, y: 367 }, { x: 1348, y: 384 }] },
       { id: 'e15', source: 'gw_out_a_box', target: 'llm_b_srv', exitX: 1, exitY: 0.72, entryX: 0, entryY: 0.5, points: [{ x: 1348, y: 407 }, { x: 1348, y: 452 }] },
@@ -1056,19 +1055,19 @@ export function buildWs3Spec() {
  * ============================================================================ */
 export function buildWs4Spec() {
   return {
-    id: 'ws4-pattern-c-hybrid',
-    diagramName: 'WS4 - Pattern C Hybrid PSC',
-    title: 'PART 4 · Governed Hub-and-Spoke Architecture (Pattern C: Hybrid PSC)',
+    id: 'pattern-c-hybrid-psc',
+    diagramName: 'Part 3 - Pattern C Hybrid PSC',
+    title: 'PART 3 · Governed Hub-and-Spoke Architecture (Pattern C: Hybrid PSC)',
     zones: [
       {
         id: 'zone_cp', x: 504, y: 74, w: 1066, h: 126, rx: 16,
         fill: '#F8F9FA', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true,
-        title: 'Google Cloud · Centralized Multi-Tenant Governance & Control Hub (Shared Hub VPC)',
+        title: 'Google Cloud · Centralized Multi-Tenant Governance, Vault & Policy Hub (Shared Hub VPC)',
         titleColor: '#1967D2', titleSize: 12,
       },
-      { id: 'zone_hop1', x: 194, y: 236, w: 350, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
-      { id: 'zone_fe', x: 556, y: 236, w: 136, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.COMPUTE.zoneStroke, dashed: true },
-      { id: 'zone_gw_in', x: 708, y: 236, w: 194, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
+      { id: 'zone_fe', x: 190, y: 236, w: 128, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.COMPUTE.zoneStroke, dashed: true },
+      { id: 'zone_hop1', x: 338, y: 236, w: 348, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
+      { id: 'zone_gw_in', x: 706, y: 236, w: 192, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
       { id: 'zone_rt', x: 918, y: 236, w: 224, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.COMPUTE.zoneStroke, dashed: true },
       { id: 'zone_gw_out', x: 1158, y: 236, w: 194, h: 282, rx: 14, fill: 'none', stroke: PLANE_PALETTE.CONTROL.zoneStroke, dashed: true },
       {
@@ -1084,6 +1083,7 @@ export function buildWs4Spec() {
     ],
     labels: [
       { id: 'lbl_users', x: 24, y: 228, w: 142, h: 20, text: 'Users', size: 13, align: 'center' },
+      { id: 'lbl_idp_c_call', x: 522, y: 388, w: 136, h: 14, text: 'verify BYO IdP / JWKS', size: 8.2, bold: true, color: '#92400E', align: 'left' },
       { id: 'lbl_tgts_sub', x: 1390, y: 754, w: 178, h: 14, text: 'Google • Google Cloud • SaaS', size: 9, bold: false, color: '#5F6368', align: 'center' },
     ],
     cards: [
@@ -1091,103 +1091,102 @@ export function buildWs4Spec() {
         id: 'cp_c_auth', x: 518, y: 108, w: 334, h: 80, fill: '#FFFFFF', stroke: '#DADCE0',
         icon: 'cloud_iam', iconPos: 'left', iconSize: 22,
         lines: [
-          { text: 'Auth Manager & Identity', bold: true, size: 11.5, color: '#202124' },
-          { text: 'Access auth • IAM default-deny & IAP', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: 'Per-tenant OBO & DPoP token exchange', size: 10, color: '#5F6368', gapTop: 2 },
+          { text: 'The Vault · Auth Manager & Broker', bold: true, size: 11.2, color: '#202124' },
+          { text: 'Short-lived 2LO Cloud STS (Workload Id.) + 3LO', size: 9.4, color: '#5F6368', gapTop: 3 },
+          { text: 'IAM default-deny • SPIFFE mTLS • DPoP binding', size: 9.4, color: '#5F6368', gapTop: 2 },
         ],
       },
       {
         id: 'cp_c_reg', x: 868, y: 108, w: 334, h: 80, fill: '#FFFFFF', stroke: '#DADCE0',
         icon: 'agent_registry', iconPos: 'left', iconSize: 22,
         lines: [
-          { text: 'Agent Registry', bold: true, size: 11.5, color: '#202124' },
-          { text: 'Tenant-scoped catalog • Approved /28 PSC', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: 'destination check & atomic CAS pointer swap', size: 10, color: '#5F6368', gapTop: 2 },
+          { text: 'Agent Registry (Catalog & Policy PDP)', bold: true, size: 11.2, color: '#202124' },
+          { text: 'Tenant-scoped catalog • Approved /28 PSC', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: 'destination check & atomic CAS pointer swap', size: 9.6, color: '#5F6368', gapTop: 2 },
         ],
       },
       {
         id: 'cp_c_sec', x: 1218, y: 108, w: 338, h: 80, fill: '#FFFFFF', stroke: '#DADCE0',
         icon: 'model_armor', iconPos: 'left', iconSize: 22,
         lines: [
-          { text: 'AI Security & Governance', bold: true, size: 11.5, color: '#202124' },
-          { text: 'Inline Model Armor & DLP inspection', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: 'Per-spoke LLM & PSC token quotas', size: 10, color: '#5F6368', gapTop: 2 },
+          { text: 'AI Security & Semantic Governance', bold: true, size: 11.2, color: '#202124' },
+          { text: 'Inline Model Armor & Cloud DLP inspection', size: 9.6, color: '#5F6368', gapTop: 3 },
+          { text: 'Per-spoke AI GW routing & Redis token quotas', size: 9.6, color: '#5F6368', gapTop: 2 },
         ],
       },
       {
         id: 'u_a', x: 24, y: 256, w: 142, h: 74, fill: '#E8F0FE', stroke: '#93C5FD', strokeWidth: 1.5, shadow: true, align: 'center',
         lines: [
           { text: 'Tenant A', bold: true, size: 13.5, color: '#1E3A8A' },
-          { text: 'IdP: non-google', size: 10.5, color: '#1D4ED8', gapTop: 3 },
+          { text: 'Enterprise · Okta', size: 10.2, color: '#1D4ED8', gapTop: 3 },
         ],
       },
       {
         id: 'u_b', x: 24, y: 346, w: 142, h: 74, fill: '#FEF7E0', stroke: '#FCD34D', strokeWidth: 1.5, shadow: true, align: 'center',
         lines: [
           { text: 'Tenant B', bold: true, size: 13.5, color: '#78350F' },
-          { text: 'IdP: Google', size: 10.5, color: '#B45309', gapTop: 3 },
+          { text: 'Standard · Entra ID', size: 10.2, color: '#B45309', gapTop: 3 },
         ],
       },
       {
         id: 'u_c', x: 24, y: 436, w: 142, h: 74, fill: '#F3E8FD', stroke: '#C4B5FD', strokeWidth: 1.5, shadow: true, align: 'center',
         lines: [
           { text: 'Tenant C', bold: true, size: 13.5, color: '#4C1D95' },
-          { text: 'IdP: non-google', size: 10.5, color: '#6D28D9', gapTop: 3 },
+          { text: 'Enterprise · Ping', size: 10.2, color: '#6D28D9', gapTop: 3 },
         ],
       },
+      // Front End UPSTREAM of API Ingress Gateway: STRICTLY ZERO GKE in WS4!
       {
-        id: 'idp_c', x: 202, y: 256, w: 156, h: 254, fill: '#FFFFFF', stroke: '#DADCE0',
-        icon: 'cloud_iam', iconPos: 'top', iconSize: 24,
+        id: 'fe_c', x: 196, y: 256, w: 116, h: 254, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, align: 'center', padT: 14,
         lines: [
-          { text: 'Google Identity', bold: true, size: 11.8, color: '#202124' },
-          { text: 'Platform', bold: true, size: 11.8, color: '#202124' },
-          { text: '• Multi-tenant OIDC', size: 10, color: '#5F6368', gapTop: 6 },
-          { text: '• Verified tenant_id', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: '• OIDC / SAML Fed.', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: '• Tier claim routing', size: 10, color: '#5F6368', gapTop: 3 },
-        ],
-      },
-      {
-        id: 'ingress_c', x: 378, y: 256, w: 158, h: 254, fill: '#FFFFFF', stroke: '#DADCE0',
-        icon: 'cloud_load_balancing', iconPos: 'top', iconSize: 24,
-        lines: [
-          { text: 'Shared Hub Ingress', bold: true, size: 11.5, color: '#202124' },
-          { text: 'API Gateway', bold: true, size: 11.5, color: '#202124' },
-          { text: '• Strips X-Tenant-ID', size: 10, color: '#5F6368', gapTop: 6 },
-          { text: '• Hub rate limiting', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: '• Per-spoke metering', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: '• Dynamic tier router', size: 10, color: '#5F6368', gapTop: 3 },
-        ],
-      },
-      // Front End: STRICTLY ZERO GKE in WS4 (Shared Hub Cloud Run Gen2 gVisor only!)
-      {
-        id: 'fe_c', x: 564, y: 256, w: 120, h: 254, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, align: 'center', padT: 14,
-        lines: [
-          { text: 'Front End', bold: true, size: 12.5, color: '#202124' },
-          { text: 'Shared Hub Layer', size: 9.8, color: '#5F6368', gapTop: 2 },
+          { text: 'Front End', bold: true, size: 12.0, color: '#202124' },
+          { text: 'Hub Console & SDK', size: 8.8, color: '#5F6368', gapTop: 2 },
         ],
         tiles: [
-          { id: 'badge_fec_1', x: 574, y: 326, w: 46, h: 52, icon: 'gemini', iconSize: 24, label: 'Gemini', fill: '#EFF6FF', stroke: '#93C5FD' },
-          { id: 'badge_fec_2', x: 628, y: 326, w: 46, h: 52, icon: 'adk', iconSize: 24, label: 'ADK', fill: '#EFF6FF', stroke: '#93C5FD' },
-          { id: 'badge_fec_3', x: 574, y: 392, w: 100, h: 52, icon: 'cloud_run', iconSize: 24, label: 'Cloud Run Gen2', fill: '#EFF6FF', stroke: '#93C5FD' },
+          { id: 'badge_fec_1', x: 205, y: 326, w: 46, h: 52, icon: 'gemini', iconSize: 24, label: 'Gemini', fill: '#EFF6FF', stroke: '#93C5FD' },
+          { id: 'badge_fec_2', x: 258, y: 326, w: 46, h: 52, icon: 'adk', iconSize: 24, label: 'ADK', fill: '#EFF6FF', stroke: '#93C5FD' },
+          { id: 'badge_fec_3', x: 205, y: 392, w: 99, h: 52, icon: 'cloud_run', iconSize: 24, label: 'Cloud Run Gen2', fill: '#EFF6FF', stroke: '#93C5FD' },
         ],
       },
-      { id: 'gw_in_c_box', x: 716, y: 256, w: 178, h: 254, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14, lines: [] },
+      // Shared Hub API Ingress Gateway (TOP) + BYO IdP Federation Sidecar (BOTTOM dashed amber)
       {
-        id: 'gw_in_c_hdr', x: 716, y: 256, w: 178, h: 42, fill: '#1A73E8', stroke: 'none', rx: 12,
-        icon: 'agent_gateway', iconPos: 'header-left', iconSize: 24, align: 'left', padL: 44,
-        lines: [{ text: 'Agent Gateway', bold: true, size: 12.5, color: '#FFFFFF' }],
+        id: 'ingress_c', x: 350, y: 256, w: 324, h: 124, fill: '#FFFFFF', stroke: '#93C5FD', strokeWidth: 1.4, rx: 12,
+        icon: 'cloud_load_balancing', iconPos: 'left', iconSize: 22, padL: 10, padR: 10,
+        lines: [
+          { text: 'Shared Hub API Ingress Gateway', bold: true, size: 11.0, color: '#174EA6' },
+          { text: 'Cloud Run / Apigee (opt. IAP) · DPoP', bold: true, size: 9.0, color: '#1967D2', gapTop: 1 },
+          { text: '• Invokes BYO IdP JWKS & strips spoofed headers', size: 8.8, color: '#334155', gapTop: 4 },
+          { text: '• Inline Service PDP signs KMS ctx+jwt & CAS tier', size: 8.8, color: '#334155', gapTop: 2 },
+          { text: '• Admin Control Plane updates quotas out-of-band', size: 8.8, color: '#334155', gapTop: 2 },
+        ],
       },
       {
-        id: 'gw_in_c_body', x: 724, y: 306, w: 162, h: 196, fill: '#F8FAFC', stroke: '#BFDBFE', rx: 10,
+        id: 'idp_c', x: 350, y: 410, w: 324, h: 100, fill: '#FFFBEB', stroke: '#F59E0B', strokeWidth: 1.3, dashed: true, rx: 12,
+        icon: 'cloud_iam', iconPos: 'left', iconSize: 22, padL: 10, padR: 10,
         lines: [
-          { text: 'Client-to-Agent', bold: true, size: 11.5, color: '#1E3A8A' },
-          { text: '• Verifies JWT & Tenant', size: 10, color: '#334155', gapTop: 7 },
-          { text: '  Claim (cached JWKS)', size: 10, color: '#334155' },
-          { text: '• End-to-End Context', size: 10, color: '#334155', gapTop: 5 },
-          { text: '  Propagation', size: 10, color: '#334155' },
-          { text: '• Model Armor Input', size: 10, color: '#334155', gapTop: 5 },
-          { text: '  Screening (inline)', size: 10, color: '#334155' },
+          { text: 'Customer BYO IdP Federation', bold: true, size: 10.8, color: '#78350F' },
+          { text: 'Invoked by API Ingress (Not Direct Runtime Path)', bold: true, size: 8.5, color: '#B45309', gapTop: 1 },
+          { text: '• Okta · Entra · Ping (OIDC/SAML) · Identity Platform', size: 8.8, color: '#5F6368', gapTop: 3 },
+          { text: '• Issuer-bound tenant_id & tier claim · 0 human IAM', size: 8.8, color: '#5F6368', gapTop: 2 },
+        ],
+      },
+      // Optional CTA Edge Content Screen (dashed)
+      { id: 'gw_in_c_box', x: 716, y: 256, w: 174, h: 254, fill: '#F8FAFC', stroke: '#93C5FD', strokeWidth: 1.3, dashed: true, isContainer: true, rx: 14, lines: [] },
+      {
+        id: 'gw_in_c_hdr', x: 716, y: 256, w: 174, h: 42, fill: '#EFF6FF', stroke: '#93C5FD', dashed: true, rx: 12,
+        icon: 'agent_gateway', iconPos: 'header-left', iconSize: 20, align: 'left', padL: 38,
+        lines: [{ text: 'CTA Gateway (Opt.)', bold: true, size: 10.8, color: '#1E3A8A' }],
+      },
+      {
+        id: 'gw_in_c_body', x: 724, y: 306, w: 158, h: 196, fill: '#FFFFFF', stroke: '#BFDBFE', dashed: true, rx: 10,
+        lines: [
+          { text: 'Client-to-Agent (Opt.)', bold: true, size: 10.5, color: '#1E3A8A' },
+          { text: '• Optional edge Model', size: 9.6, color: '#334155', gapTop: 6 },
+          { text: '  Armor input screen', size: 9.6, color: '#334155' },
+          { text: '• Auth, DPoP & KMS', size: 9.6, color: '#334155', gapTop: 5 },
+          { text: '  stay in API Ingress', size: 9.6, color: '#334155' },
+          { text: '• End-to-End Context', size: 9.6, color: '#334155', gapTop: 5 },
+          { text: '  Propagation', size: 9.6, color: '#334155' },
         ],
       },
       {
@@ -1201,13 +1200,13 @@ export function buildWs4Spec() {
       {
         id: 'adk_orch_c', x: 936, y: 318, w: 188, h: 182, fill: '#F8F9FA', stroke: '#DADCE0', rx: 10,
         lines: [
-          { text: 'ADK Agent Orchestrator', bold: true, size: 11, color: '#202124' },
-          { text: '• Ephemeral gVisor Hands', size: 9.8, color: '#5F6368', gapTop: 6 },
-          { text: '• Per-turn memory reset', size: 9.8, color: '#5F6368', gapTop: 4 },
-          { text: '• Tenant Context Binding', size: 9.8, color: '#5F6368', gapTop: 4 },
-          { text: '  (verified tenant_id)', size: 9.8, color: '#5F6368' },
-          { text: '• Dynamic Spoke / Pool', size: 9.8, color: '#5F6368', gapTop: 4 },
-          { text: '  Tool & Model Routing', size: 9.8, color: '#5F6368' },
+          { text: 'Stateless Brain & Hands', bold: true, size: 10.8, color: '#202124' },
+          { text: '• Ephemeral gVisor Hands', size: 9.6, color: '#5F6368', gapTop: 6 },
+          { text: '• Per-turn memory reset', size: 9.6, color: '#5F6368', gapTop: 4 },
+          { text: '• Tenant Context Binding', size: 9.6, color: '#5F6368', gapTop: 4 },
+          { text: '  (verified tenant_id)', size: 9.6, color: '#5F6368' },
+          { text: '• Dynamic Spoke / Pool', size: 9.6, color: '#5F6368', gapTop: 4 },
+          { text: '  Tool & Model Routing', size: 9.6, color: '#5F6368' },
         ],
       },
       { id: 'gw_out_c_box', x: 1166, y: 256, w: 178, h: 254, fill: '#FFFFFF', stroke: '#DADCE0', isContainer: true, rx: 14, lines: [] },
@@ -1222,13 +1221,13 @@ export function buildWs4Spec() {
           { text: 'Agent-to-Spoke / PSC', bold: true, size: 11, color: '#1E3A8A' },
           { text: '• Approved /28 PSC', size: 10, color: '#334155', gapTop: 7 },
           { text: '  Spoke Routing', size: 10, color: '#334155' },
-          { text: '• User-Scoped OBO', size: 10, color: '#334155', gapTop: 5 },
+          { text: '• 2LO STS / 3LO OBO', size: 10, color: '#334155', gapTop: 5 },
           { text: '  Token Binding', size: 10, color: '#334155' },
-          { text: '• Output DLP & Token', size: 10, color: '#334155', gapTop: 5 },
-          { text: '  Metering', size: 10, color: '#334155' },
+          { text: '• Model Armor, DLP &', size: 10, color: '#334155', gapTop: 5 },
+          { text: '  Redis Metering', size: 10, color: '#334155' },
         ],
       },
-      // Right Isolated Spokes (/28 PSC) — ZERO pill overlap, ZERO Gemini 3.8!
+      // Right Isolated Spokes (/28 PSC)
       {
         id: 'sp_a', x: 1398, y: 294, w: 162, h: 60, fill: '#ECFDF5', stroke: '#34D399', strokeWidth: 1.4, shadow: true, align: 'center',
         lines: [
@@ -1253,15 +1252,15 @@ export function buildWs4Spec() {
       {
         id: 'sp_llm', x: 1398, y: 516, w: 162, h: 62, fill: '#F3E8FD', stroke: '#A855F7', strokeWidth: 1.4, shadow: true, align: 'center',
         lines: [
-          { text: 'Shared & Spoke Models', bold: true, size: 11, color: '#6B21A8' },
-          { text: 'Gemini & 3P LLMs', size: 9.8, color: '#4C1D95', gapTop: 2 },
+          { text: 'AI GW · Model Garden', bold: true, size: 10.6, color: '#6B21A8' },
+          { text: 'Apigee/LiteLLM · Multi-LLM', size: 8.6, color: '#4C1D95', gapTop: 2 },
         ],
       },
       {
         id: 'sp_api', x: 1398, y: 590, w: 162, h: 62, fill: '#FFFBEB', stroke: '#FBBF24', strokeWidth: 1.4, shadow: true, align: 'center',
         lines: [
           { text: 'Shared & Spoke APIs', bold: true, size: 11.2, color: '#78350F' },
-          { text: 'Enterprise APIs', size: 9.8, color: '#B45309', gapTop: 2 },
+          { text: 'Enterprise 3LO SaaS', size: 9.6, color: '#B45309', gapTop: 2 },
         ],
         tiles: [
           { id: 'badge_tgc_1', x: 1404, y: 696, w: 44, h: 44, icon: 'google_g', iconSize: 26, fill: '#FFFFFF', stroke: '#CBD5E1' },
@@ -1274,12 +1273,12 @@ export function buildWs4Spec() {
         id: 'sess_c', x: 558, y: 562, w: 168, h: 182, fill: '#FFFFFF', stroke: '#DADCE0', rx: 14,
         icon: 'memorystore', iconPos: 'top', iconSize: 24,
         lines: [
-          { text: 'Sessions', bold: true, size: 12, color: '#202124' },
-          { text: '(Tenant-Scoped)', bold: true, size: 11.5, color: '#202124' },
-          { text: '• Ephemeral turn state', size: 9.8, color: '#5F6368', gapTop: 6 },
-          { text: '• Scoped {tenant}:{user}', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '• Connects to Hub', size: 9.8, color: '#5F6368', gapTop: 3 },
-          { text: '  Runtime (0 DB bypass)', size: 9.8, color: '#5F6368' },
+          { text: 'Cloud Firestore', bold: true, size: 11.6, color: '#202124' },
+          { text: '(Active Sessions)', bold: true, size: 10.6, color: '#202124' },
+          { text: '• AEAD DEK + native TTL', size: 9.2, color: '#5F6368', gapTop: 6 },
+          { text: '• Opt: Managed / AlloyDB', size: 9.2, color: '#5F6368', gapTop: 3 },
+          { text: '• Scoped {tenant}:{user}', size: 9.2, color: '#5F6368', gapTop: 3 },
+          { text: '• Redis RPM/TPM quotas', size: 9.2, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
@@ -1321,21 +1320,21 @@ export function buildWs4Spec() {
     ],
     planeGuide: {
       id: 'plane_guide', x: 24, y: 548, w: 510, h: 298,
-      title: 'WHO RUNS WHAT IN PATTERN C (PATTERN C • HUB + /28 PSC)',
+      title: 'WHO RUNS WHAT IN PATTERN C (HUB + /28 PSC SPOKES)',
       rows: [
-        { plane: 'CONTROL', headline: 'Shared hub identity, ingress, 2 gateways, ARD & CAS graduation', detail: 'Unified Hub routes Standard & Enterprise tenants by signed tier claim with 0 cross-spoke dialing (HTTP 403).' },
-        { plane: 'COMPUTE', headline: 'Shared hub Cloud Run Gen2 gVisor runtime + per-spoke MCP tools', detail: 'Stateless shared Hub runtime (C1) or optional spoke runtime + GSU PT (C2); enterprise MCP tools sit behind /28 PSC.' },
-        { plane: 'DATA', headline: 'Shared hub Memorystore sessions + one CMEK Spoke DB per tenant', detail: 'Unidirectional /28 PSC NAT avoids CIDR overlap (10.40.0.0/20 reused) with atomic CAS live tier promotion.' },
+        { plane: 'CONTROL', headline: 'Shared Hub API Ingress, BYO IdP, Egress + AI GW (Opt. CTA) & CAS', detail: 'Unified Hub invokes BYO IdP & routes Standard/Enterprise tenants via atomic route_epoch CAS with 0 cross-spoke dialing (HTTP 403).' },
+        { plane: 'COMPUTE', headline: 'Front End, Shared Cloud Run Gen2 Brain/Hands + Spoke MCP & Models', detail: 'Stateless shared Hub runtime (C1) or optional dedicated tier runtime + GSU (C2); AI Gateway routes Model Garden.' },
+        { plane: 'DATA', headline: 'Hub Firestore Sessions (Opt: Managed / AlloyDB) + Spoke CMEK DBs', detail: 'Unidirectional /28 PSC NAT avoids CIDR overlap (10.40.0.0/20 reused) with atomic CAS live tier promotion.' },
       ],
-      footnote: 'Tenant users and IdPs (left) are not a plane. Enterprise APIs (right) lead to systems outside the platform.',
+      footnote: 'Runtime calls hit API Ingress first (headless APIs bypass Front End). Admin Control Plane updates quotas out-of-band.',
     },
     pills: [
       { id: 'plane_pill_cp_c', plane: 'CONTROL', text: 'CONTROL · hub governance', x: 1396, y: 65, w: 162, h: 18 },
-      { id: 'plane_pill_hop1_c', plane: 'CONTROL', text: 'CONTROL · identity + ingress', x: 204, y: 227, w: 170, h: 18 },
-      { id: 'plane_pill_fe_c', plane: 'COMPUTE', text: 'COMPUTE', x: 590, y: 227, w: 68, h: 18 },
-      { id: 'plane_pill_gwin_c', plane: 'CONTROL', text: 'CONTROL · PEP', x: 794, y: 227, w: 98, h: 18 },
-      { id: 'plane_pill_rt_c', plane: 'COMPUTE', text: 'COMPUTE', x: 1064, y: 227, w: 68, h: 18 },
-      { id: 'plane_pill_gwout_c', plane: 'CONTROL', text: 'CONTROL · PEP', x: 1244, y: 227, w: 98, h: 18 },
+      { id: 'plane_pill_fe_c', plane: 'COMPUTE', text: 'COMPUTE · client', x: 200, y: 227, w: 108, h: 18 },
+      { id: 'plane_pill_hop1_c', plane: 'CONTROL', text: 'CONTROL · ingress + BYO IdP', x: 350, y: 227, w: 168, h: 18 },
+      { id: 'plane_pill_gwin_c', plane: 'CONTROL', text: 'OPTIONAL · CTA screen', x: 764, y: 227, w: 128, h: 18 },
+      { id: 'plane_pill_rt_c', plane: 'COMPUTE', text: 'COMPUTE · runtime', x: 1020, y: 227, w: 112, h: 18 },
+      { id: 'plane_pill_gwout_c', plane: 'CONTROL', text: 'CONTROL · Egress PEP', x: 1220, y: 227, w: 124, h: 18 },
       { id: 'plane_pill_sp_c', plane: 'COMPUTE', text: 'COMPUTE', x: 1412, y: 266, w: 66, h: 16 },
       { id: 'plane_pill_sp_d', plane: 'DATA', text: 'DATA · CMEK', x: 1482, y: 266, w: 76, h: 16 },
       { id: 'plane_pill_llm_c', plane: 'COMPUTE', text: 'COMPUTE · models', x: 1424, y: 498, w: 110, h: 16 },
@@ -1346,9 +1345,26 @@ export function buildWs4Spec() {
       { id: 'plane_pill_obs_c', plane: 'CONTROL', text: 'CONTROL · audit + metering', x: 1184, y: 763, w: 152, h: 18 },
     ],
     edges: [
-      ...makeStdLeftFanInEdges('idp_c'),
-      ...makeStdPipelineEdges('idp_c', 'ingress_c', 'fe_c', 'gw_in_c_box', 'rt_c', 'gw_out_c_box', 'cp_c_auth', 'cp_c_reg', 'cp_c_sec', 'sess_c', 'spoke_store_zone', 'psc_cutover_card', 'obs_c_bar'),
-      // Right Fan-Out into 3 PSC Spokes + Models + APIs (clean diverging #595959 elbows across x=1370 gutter!)
+      ...makeStdLeftFanInEdges('fe_c'),
+      { id: 'e4', source: 'fe_c', target: 'ingress_c', exitX: 1, exitY: 0.244, entryX: 0, entryY: 0.5 },
+      { id: 'e4b', source: 'ingress_c', target: 'idp_c', dashed: true, stroke: '#D97706', exitX: 0.5, exitY: 1, entryX: 0.5, entryY: 0 },
+      { id: 'e5', source: 'ingress_c', target: 'gw_in_c_box', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.244 },
+      { id: 'e7', source: 'gw_in_c_box', target: 'rt_c', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
+      { id: 'e8', source: 'rt_c', target: 'gw_out_c_box', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
+      // Governance drops
+      { id: 'e9', source: 'cp_c_auth', target: 'gw_in_c_box', dashed: true, stroke: '#1A73E8', exitX: 0.69, exitY: 1, entryX: 0.20, entryY: 0 },
+      { id: 'e9b', source: 'cp_c_auth', target: 'rt_c', stroke: '#5F6368', exitX: 0.88, exitY: 1, entryX: 0.22, entryY: 0, points: [{ x: 812, y: 214 }, { x: 972, y: 214 }] },
+      { id: 'e10', source: 'cp_c_reg', target: 'rt_c', stroke: '#5F6368', exitX: 0.50, exitY: 1, entryX: 0.524, entryY: 0 },
+      { id: 'e11', source: 'cp_c_sec', target: 'gw_out_c_box', dashed: true, stroke: '#1A73E8', exitX: 0.14, exitY: 1, entryX: 0.20, entryY: 0, points: [{ x: 1265, y: 212 }, { x: 1202, y: 212 }] },
+      // Bottom data & observability flows
+      { id: 'e12', source: 'rt_c', target: 'sess_c', bidirectional: true, exitX: 0.15, exitY: 1, entryX: 0.22, entryY: 0, points: [{ x: 957, y: 528 }, { x: 595, y: 528 }] },
+      { id: 'e13', source: 'sess_c', target: 'spoke_store_zone', exitX: 1, exitY: 0.5, entryX: 0, entryY: 0.5 },
+      { id: 'e14', source: 'rt_c', target: 'spoke_store_zone', bidirectional: true, exitX: 0.606, exitY: 1, entryX: 0.781, entryY: 0 },
+      { id: 'e15', source: 'rt_c', target: 'psc_cutover_card', exitX: 0.80, exitY: 1, entryX: 0.141, entryY: 0, points: [{ x: 1092, y: 528 }, { x: 1192, y: 528 }] },
+      { id: 'e16a', source: 'gw_in_c_box', target: 'obs_c_bar', dashed: true, stroke: '#595959', exitX: 0.15, exitY: 1, entryX: 0.237, entryY: 0, points: [{ x: 743, y: 524 }, { x: 743, y: 768 }] },
+      { id: 'e16', source: 'rt_c', target: 'obs_c_bar', dashed: true, stroke: '#595959', exitX: 0.96, exitY: 1, entryX: 0.76, entryY: 0, points: [{ x: 1126, y: 522 }, { x: 1151, y: 522 }, { x: 1151, y: 768 }] },
+      { id: 'e16b', source: 'gw_out_c_box', target: 'obs_c_bar', dashed: true, stroke: '#595959', exitX: 0.94, exitY: 1, entryX: 1, entryY: 0.5, points: [{ x: 1333, y: 522 }, { x: 1356, y: 522 }, { x: 1356, y: 809 }] },
+      // Right Fan-Out into 3 PSC Spokes + AI GW Model Garden + APIs
       { id: 'e17', source: 'gw_out_c_box', target: 'sp_a', exitX: 1, exitY: 0.27, entryX: 0, entryY: 0.5 },
       { id: 'e18', source: 'gw_out_c_box', target: 'sp_b', exitX: 1, exitY: 0.48, entryX: 0, entryY: 0.5, points: [{ x: 1370, y: 378 }, { x: 1370, y: 392 }] },
       { id: 'e19', source: 'gw_out_c_box', target: 'sp_c', exitX: 1, exitY: 0.64, entryX: 0, entryY: 0.5, points: [{ x: 1370, y: 419 }, { x: 1370, y: 460 }] },
@@ -1363,9 +1379,9 @@ export function buildWs4Spec() {
  * ============================================================================ */
 export function buildWs5Spec() {
   return {
-    id: 'ws5-decision-tree-and-triad',
-    diagramName: 'WS5 - Architecture Pattern Selector',
-    title: 'WS5 - PART 5 - Architecture Pattern Selector: Pool (A) vs. Hybrid (C) vs. Silo (B)',
+    id: 'decision-guide-pattern-selector',
+    diagramName: 'Part 4 - Architecture Pattern Selector',
+    title: 'PART 4 · Architecture Pattern Selector: Pool (A) vs. Hybrid (C) vs. Silo (B)',
     zones: [
       {
         id: 'zone_selector', x: 32, y: 74, w: 1536, h: 466, rx: 16,
@@ -1402,17 +1418,17 @@ export function buildWs5Spec() {
       {
         id: 'pat_a', x: 850, y: 122, w: 356, h: 112, fill: '#ECFDF5', stroke: '#34D399', strokeWidth: 1.6, shadow: true,
         lines: [
-          { text: 'Pattern A: Pool (WS2)', bold: true, size: 13, color: '#065F46' },
-          { text: '• Shared Cloud Run / WarmPool, Gateways & RLS', size: 10.5, color: '#047857', gapTop: 6 },
-          { text: '• 1,000+ tenants at 1.0x baseline COGS', size: 10.5, color: '#047857', gapTop: 3 },
+          { text: 'Pattern A: Pool (Part 1)', bold: true, size: 13, color: '#065F46' },
+          { text: '• Shared Cloud Run Gen2, Sandboxes & RLS', size: 10.4, color: '#047857', gapTop: 6 },
+          { text: '• 1,000+ tenants on shared pooled runtime', size: 10.4, color: '#047857', gapTop: 3 },
         ],
       },
       {
         id: 'out_a', x: 1280, y: 128, w: 268, h: 100, fill: '#FFFFFF', stroke: '#34D399', strokeWidth: 1.5, shadow: true, align: 'center',
         lines: [
           { text: '1,000+ Tenants', bold: true, size: 13.5, color: '#065F46' },
-          { text: '1.0x Baseline COGS', bold: true, size: 12, color: '#047857', gapTop: 4 },
-          { text: '~85% Prefix Cache', size: 10.8, color: '#334155', gapTop: 4 },
+          { text: 'Pooled Baseline Density', bold: true, size: 11.6, color: '#047857', gapTop: 4 },
+          { text: 'Prefix Cache: Up to 90% Cached Input (>=4k)', size: 10.0, color: '#334155', gapTop: 4 },
         ],
       },
       // Row 2 — Enterprise Hybrid -> Gate 2 -> Pattern C Hybrid
@@ -1435,17 +1451,17 @@ export function buildWs5Spec() {
       {
         id: 'pat_c', x: 850, y: 264, w: 356, h: 112, fill: '#EFF6FF', stroke: '#60A5FA', strokeWidth: 1.6, shadow: true,
         lines: [
-          { text: 'Pattern C: Governed Hub & Spoke (WS4)', bold: true, size: 13, color: '#1E3A8A' },
-          { text: '• Shared Hub + Isolated /28 PSC Spokes', size: 10.5, color: '#1D4ED8', gapTop: 6 },
-          { text: '• 1.8x–2.8x COGS • 0 dropped turns on upgrade', size: 10.5, color: '#1D4ED8', gapTop: 3 },
+          { text: 'Pattern C: Governed Hub & Spoke (Part 3)', bold: true, size: 12.6, color: '#1E3A8A' },
+          { text: '• Shared Hub + Isolated /28 PSC Spokes', size: 10.4, color: '#1D4ED8', gapTop: 6 },
+          { text: '• Shared Hub + PSC • 0 dropped turns on upgrade', size: 10.2, color: '#1D4ED8', gapTop: 3 },
         ],
       },
       {
         id: 'out_c', x: 1280, y: 270, w: 268, h: 100, fill: '#FFFFFF', stroke: '#60A5FA', strokeWidth: 1.5, shadow: true, align: 'center',
         lines: [
-          { text: '1.8x–2.8x COGS', bold: true, size: 13.5, color: '#1E3A8A' },
+          { text: 'Hub + Spoke Split', bold: true, size: 13.5, color: '#1E3A8A' },
           { text: 'Zero-Downtime Cutover', bold: true, size: 12, color: '#1D4ED8', gapTop: 4 },
-          { text: 'Unidirectional /28 PSC Spokes', size: 10.8, color: '#334155', gapTop: 4 },
+          { text: 'Unidirectional /28 PSC Spokes', size: 10.6, color: '#334155', gapTop: 4 },
         ],
       },
       // Row 3 — Regulated Sovereign -> Gate 3 -> Pattern B Silo
@@ -1468,54 +1484,54 @@ export function buildWs5Spec() {
       {
         id: 'pat_b', x: 850, y: 406, w: 356, h: 112, fill: '#FAF5FF', stroke: '#A855F7', strokeWidth: 1.6, shadow: true,
         lines: [
-          { text: 'Pattern B: Sovereign Silo (WS3)', bold: true, size: 13, color: '#5B21B6' },
-          { text: '• Dedicated GCP Project, VPC-SC & IAM PAB', size: 10.5, color: '#6D28D9', gapTop: 6 },
-          { text: '• ~15x COGS • 0 cross-tenant blast radius', size: 10.5, color: '#6D28D9', gapTop: 3 },
+          { text: 'Pattern B: Sovereign Silo (Part 2)', bold: true, size: 13, color: '#5B21B6' },
+          { text: '• Dedicated GCP Project, VPC-SC & IAM PAB', size: 10.4, color: '#6D28D9', gapTop: 6 },
+          { text: '• Dedicated project • 0 cross-tenant blast radius', size: 10.2, color: '#6D28D9', gapTop: 3 },
         ],
       },
       {
         id: 'out_b', x: 1280, y: 412, w: 268, h: 100, fill: '#FFFFFF', stroke: '#A855F7', strokeWidth: 1.5, shadow: true, align: 'center',
         lines: [
-          { text: '~15x COGS · Full Silo', bold: true, size: 13.5, color: '#5B21B6' },
+          { text: '1:1 Enclave · Full Silo', bold: true, size: 13.5, color: '#5B21B6' },
           { text: '41.2s CMEK Halt', bold: true, size: 12, color: '#6D28D9', gapTop: 4 },
           { text: 'Confidential GKE SEV-SNP', size: 10.8, color: '#334155', gapTop: 4 },
         ],
       },
-      // Universal Platform Invariants Triad (clean top clearance below top-border CONTROL/COMPUTE/CONTROL pills!)
+      // Universal Platform Invariants Triad
       {
         id: 'triad_1', x: 54, y: 584, w: 464, h: 168, fill: '#FFFFFF', stroke: '#DADCE0', rx: 14, shadow: true,
         icon: 'cloud_iam', iconPos: 'left', iconSize: 26, padL: 50,
         lines: [
-          { text: 'Invariant 1 · Dual Agent Gateways & Identity', bold: true, size: 12.2, color: '#174EA6' },
-          { text: '• Inbound Client-to-Agent Gateway (OIDC/DPoP + Model Armor)', size: 10.2, color: '#3C4043', gapTop: 8 },
-          { text: '• Outbound Agent-to-Target Gateway (2LO/3LO OBO + Output DLP)', size: 10.2, color: '#3C4043', gapTop: 5 },
-          { text: '• Non-spoofable KMS P-256 STS JWT (cached JWKS verify)', size: 10.2, color: '#3C4043', gapTop: 5 },
+          { text: 'Invariant 1 · API Ingress, BYO IdP & Egress PEP', bold: true, size: 11.8, color: '#174EA6' },
+          { text: '• API Ingress invokes BYO IdP (JWKS) + DPoP & KMS ctx+jwt (opt. CTA)', size: 9.4, color: '#3C4043', gapTop: 8 },
+          { text: '• Mandatory Egress Agent Gateway (2LO Cloud STS / 3LO OBO + DLP)', size: 9.4, color: '#3C4043', gapTop: 5 },
+          { text: '• AI Gateway (Apigee / LiteLLM) -> Model Garden (Gemini, Claude, Open)', size: 9.4, color: '#3C4043', gapTop: 5 },
         ],
       },
       {
         id: 'triad_2', x: 568, y: 584, w: 464, h: 168, fill: '#FFFFFF', stroke: '#DADCE0', rx: 14, shadow: true,
         icon: 'adk', iconPos: 'left', iconSize: 26, padL: 50,
         lines: [
-          { text: 'Invariant 2 · 80% Reusable ADK Core Package', bold: true, size: 12.2, color: '#137333' },
-          { text: '• Identical core-cymbal-agent/ Python code across Patterns A, B & C', size: 10.2, color: '#3C4043', gapTop: 8 },
-          { text: '• Only 20% Terraform perimeter variables change per tenant tier', size: 10.2, color: '#3C4043', gapTop: 5 },
-          { text: '• Eliminates multi-branch security, guardrail & prompt drift', size: 10.2, color: '#3C4043', gapTop: 5 },
+          { text: 'Invariant 2 · 80% Reusable Core Orchestrator', bold: true, size: 11.8, color: '#137333' },
+          { text: '• Framework-agnostic core (ADK / LangGraph / BYO) across A, B & C', size: 9.5, color: '#3C4043', gapTop: 8 },
+          { text: '• Only 20% Terraform perimeter variables change per tenant tier', size: 9.5, color: '#3C4043', gapTop: 5 },
+          { text: '• Eliminates multi-branch security, guardrail & prompt drift', size: 9.5, color: '#3C4043', gapTop: 5 },
         ],
       },
       {
         id: 'triad_3', x: 1082, y: 584, w: 464, h: 168, fill: '#FFFFFF', stroke: '#DADCE0', rx: 14, shadow: true,
         icon: 'cloud_monitoring', iconPos: 'left', iconSize: 26, padL: 50,
         lines: [
-          { text: 'Invariant 3 · Deterministic Security & FinOps', bold: true, size: 12.2, color: '#174EA6' },
-          { text: '• Zero-PII SHA-256 OpenTelemetry spans to BigQuery FinOps ledger', size: 10.2, color: '#3C4043', gapTop: 8 },
-          { text: '• Fail-closed HTTP 401 / 403 / 429 / 422 circuit breakers', size: 10.2, color: '#3C4043', gapTop: 5 },
-          { text: '• ARD -94% schema pruning & Memorystore 120/600 RPM', size: 10.2, color: '#3C4043', gapTop: 5 },
+          { text: 'Invariant 3 · Deterministic Security & FinOps', bold: true, size: 11.8, color: '#174EA6' },
+          { text: '• Zero-PII SHA-256 OpenTelemetry spans to BigQuery FinOps ledger', size: 9.5, color: '#3C4043', gapTop: 8 },
+          { text: '• Fail-closed HTTP 401 / 403 / 429 / 422 circuit breakers', size: 9.5, color: '#3C4043', gapTop: 5 },
+          { text: '• Agent Registry dynamic tool pruning & Memorystore 120/600 RPM', size: 9.5, color: '#3C4043', gapTop: 5 },
         ],
       },
     ],
     planeLegend: [
       { id: 'legend_key_CONTROL', plane: 'CONTROL', text: 'shared in A & C; dedicated project, VPC-SC & PAB per tenant in B', x: 32, y: 792, w: 500, h: 46 },
-      { id: 'legend_key_COMPUTE', plane: 'COMPUTE', text: 'shared Cloud Run/WarmPool in A; shared hub in C; Conf. GKE in B', x: 550, y: 792, w: 500, h: 46 },
+      { id: 'legend_key_COMPUTE', plane: 'COMPUTE', text: 'shared Cloud Run Gen2 + gVisor in A; shared hub in C; Conf. GKE in B', x: 550, y: 792, w: 500, h: 46 },
       { id: 'legend_key_DATA', plane: 'DATA', text: 'shared RLS in A; isolated /28 PSC spoke in C; dedicated + HSM CMEK in B', x: 1068, y: 792, w: 500, h: 46 },
     ],
     pills: [

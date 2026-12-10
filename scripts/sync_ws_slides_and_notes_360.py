@@ -18,7 +18,7 @@ Enforces (100% idempotent & 1:1 local .pptx <-> live Google Slides parity):
     (`Thanks for watching.`) on final slide
   - >= 4 natural spoken contractions per deck, >= 3 distinct paragraphs & >= 420 chars per note
   - Zero false `Zero Flattened Images` claims on decks containing `<p:pic>` / `<a:blip>` screenshots
-  - 1:1 WS3 Slide 1/2/5 alignment with `blogs/ws3-pattern-b-sovereign-silos.md`
+  - 1:1 WS3 Slide 1/2/5 alignment with `blogs/pattern-b-sovereign-silo.md`
 """
 
 from __future__ import annotations
@@ -115,27 +115,27 @@ V020_SLIDE_REPLACEMENTS: list[tuple[str, str]] = [
 ]
 
 LIVE_GSLIDES_PAIRS: list[tuple[str, str, list[tuple[str, str]]]] = [
-    ("ws1-12slide-visual-deck.pptx", "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w", V020_SLIDE_REPLACEMENTS),
-    ("ws2-12slide-visual-deck.pptx", "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", V020_SLIDE_REPLACEMENTS),
-    ("ws3-12slide-visual-deck.pptx", "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac", WS3_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
-    ("ws4-12slide-visual-deck.pptx", "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
-    ("ws5-12slide-visual-deck.pptx", "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("pattern-a-pooled-12slide-master-deck.pptx", "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w", V020_SLIDE_REPLACEMENTS),
+    ("pattern-a-pooled-12slide-master-deck.pptx", "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", V020_SLIDE_REPLACEMENTS),
+    ("pattern-b-sovereign-silo-12slide-master-deck.pptx", "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac", WS3_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("pattern-c-hybrid-psc-12slide-master-deck.pptx", "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("decision-guide-agentic-triad-12slide-master-deck.pptx", "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
     ("ws1-executive-architecture-11slide-deck.pptx", "1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg", WS1_EXEC_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
     ("ws3-executive-architecture-10slide-deck.pptx", "1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A", V020_SLIDE_REPLACEMENTS),
     ("ws4-executive-architecture-10slide-deck.pptx", "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s", V020_SLIDE_REPLACEMENTS),
     ("ws5-executive-architecture-10slide-deck.pptx", "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA", V020_SLIDE_REPLACEMENTS),
-    ("geap-multi-tenancy-all-workstreams-editable-slides.pptx", "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc", []),
-    ("geap-bare-minimum-12slide-architecture-deck.pptx", "1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk", []),
-    ("saas-10-visual-verification-atlas-16slide-deck.pptx", "1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs", []),
+    ("multi-tenant-ai-master-deck.pptx", "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc", []),
+    ("multi-tenant-ai-architecture-compendium.pptx", "1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk", []),
+    ("saas-10-visual-verification-atlas-17slide-deck.pptx", "1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs", []),
     ("ws1-executive-solution-deck.pptx", "1zbmx5k6_i4yy2NuMO9d4g8r73_ZOOGuyI1J_DI2nLkA", []),
 ]
 
 LEAN_TWIN_MANIFEST_MAP = {
-    "ws1-12slide-visual-deck.pptx": ROOT_DIR / "recordings/ws1/slide_deck_delivery_manifest.json",
-    "ws2-12slide-visual-deck.pptx": ROOT_DIR / "recordings/ws2/slide_deck_delivery_manifest.json",
-    "ws3-12slide-visual-deck.pptx": ROOT_DIR / "recordings/ws3/slide_deck_delivery_manifest.json",
-    "ws4-12slide-visual-deck.pptx": ROOT_DIR / "recordings/ws4/slide_deck_delivery_manifest.json",
-    "ws5-12slide-visual-deck.pptx": ROOT_DIR / "recordings/ws5/slide_deck_delivery_manifest.json",
+    "pattern-a-pooled-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-a-pooled/slide_deck_delivery_manifest.json",
+    "pattern-a-pooled-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-a-pooled/slide_deck_delivery_manifest.json",
+    "pattern-b-sovereign-silo-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-b-sovereign-silo/slide_deck_delivery_manifest.json",
+    "pattern-c-hybrid-psc-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-c-hybrid-psc/slide_deck_delivery_manifest.json",
+    "decision-guide-agentic-triad-12slide-master-deck.pptx": ROOT_DIR / "recordings/decision-guide-agentic-triad/slide_deck_delivery_manifest.json",
 }
 
 CONTRACTION_RE = re.compile(

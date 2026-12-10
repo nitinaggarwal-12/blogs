@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,000
+Two binary questions route each account to Pattern A, B, or C while sharing one A2A delegation plane and Egress Agent Gateway.
+
+2
+00:00:06,000 --> 00:00:12,000
+Private specialist agents publish a fail-closed A2A Agent Card enforcing tenant entitlements and Cloud KMS public-key verification.
+
+3
+00:00:12,000 --> 00:00:19,000
+Automated verification validates A2A discovery, authorized OBO execution, cross-tenant HTTP 403 denial, skill hashes, and Zero-PII telemetry.
+
+4
+00:00:19,000 --> 00:00:26,000
+Authenticated Cloud Run Gen2 services replace manual point-to-point connections across multi-agent and cross-cloud hops.

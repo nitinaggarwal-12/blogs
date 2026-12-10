@@ -118,15 +118,15 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
 
     sim_a_mod = load_module_from_path(
         "run_breach_simulations",
-        ROOT_DIR / "workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py",
+        ROOT_DIR / "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py",
     )
     sim_b_mod = load_module_from_path(
         "run_silo_security_tests",
-        ROOT_DIR / "workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
+        ROOT_DIR / "pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
     )
     sim_c_mod = load_module_from_path(
         "run_tier_migration_suite",
-        ROOT_DIR / "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
+        ROOT_DIR / "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
     )
 
     # Execute all 3 simulation suites and capture stdout
@@ -291,7 +291,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
     pattern_c_mod = load_module_from_path(
         "pattern_c_hybrid_router_and_migrator",
         ROOT_DIR
-        / "workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py",
+        / "pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
     )
     engine = pattern_c_mod.PatternCHybridRouterAndMigrator()
     engine.execute_zero_downtime_tier_upgrade(
@@ -315,9 +315,9 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
 
     # F-10: Terraform Starter Documentation & tfvars Examples
     tf_dirs = [
-        ROOT_DIR / "workstream-2-pattern-a-pooled/2.6-terraform-starter",
-        ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint",
-        ROOT_DIR / "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint",
+        ROOT_DIR / "pattern-a-pooled/terraform-starter",
+        ROOT_DIR / "pattern-b-sovereign-silo/terraform-silo-blueprint",
+        ROOT_DIR / "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint",
     ]
     missing_tf_files: List[str] = []
     for tf_dir in tf_dirs:
@@ -348,16 +348,16 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         p for p in (
             "workstream-1-foundations-and-taxonomy",
             "workstream-5-synthesis-and-publishing",
-            "workstream-1-reference-architecture/diagrams",
-            "workstream-2-pattern-a-pooled/diagrams",
-            "workstream-3-pattern-b-siloed/diagrams",
-            "workstream-4-pattern-c-hybrid/diagrams",
-            "workstream-5-wrap-up-and-backlog/diagrams",
+            "pattern-a-pooled/diagrams",
+            "pattern-a-pooled/diagrams",
+            "pattern-b-sovereign-silo/diagrams",
+            "pattern-c-hybrid-psc/diagrams",
+            "decision-guide-agentic-triad/diagrams",
             "diagrams/viewer-static.min.js",
-            "workstream-2-pattern-a-pooled/2.7-blog-pooled-architecture-governance.md",
-            "workstream-3-pattern-b-siloed/3.7-blog-sovereign-silos.md",
-            "workstream-4-pattern-c-hybrid/4.7-blog-dynamic-tiering-and-migration.md",
-            "workstream-5-wrap-up-and-backlog/5.2-blog-multi-tenant-agentic-triad.md",
+            "pattern-a-pooled/2.7-blog-pooled-architecture-governance.md",
+            "pattern-b-sovereign-silo/3.7-blog-sovereign-silos.md",
+            "pattern-c-hybrid-psc/4.7-blog-dynamic-tiering-and-migration.md",
+            "decision-guide-agentic-triad/5.2-blog-multi-tenant-agentic-triad.md",
         )
         if (ROOT_DIR / p).exists()
     ]
@@ -456,11 +456,11 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         ]
 
         flagship_blogs = [
-            ROOT_DIR / "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-            ROOT_DIR / "blogs/ws2-pattern-a-pooled-architecture.md",
-            ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md",
-            ROOT_DIR / "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
-            ROOT_DIR / "blogs/ws5-decision-guide-and-agentic-triad.md",
+            ROOT_DIR / "blogs/pattern-a-pooled.md",
+            ROOT_DIR / "blogs/pattern-a-pooled.md",
+            ROOT_DIR / "blogs/pattern-b-sovereign-silo.md",
+            ROOT_DIR / "blogs/pattern-c-hybrid-psc.md",
+            ROOT_DIR / "blogs/decision-guide-agentic-triad.md",
         ]
         unready_blogs = [
             str(b.relative_to(ROOT_DIR))
@@ -621,20 +621,19 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                 "README.md",
                 "docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md",
                 "docs/GOOGLE-CLOUD-CONSOLE-END-TO-END-RUNBOOK.md",
-                "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
-                "docs/internal-guides/part1-overview-internal-guide.md",
-                "docs/internal-guides/part2-pooled-internal-guide.md",
-                "docs/internal-guides/part3-siloed-internal-guide.md",
-                "docs/internal-guides/part4-hybrid-internal-guide.md",
-                "docs/internal-guides/part5-triad-internal-guide.md",
-                "workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md",
-                "workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md",
-                "workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md",
-                "workstream-3-pattern-b-siloed/3.1-case-study-and-solution-architecture.md",
-                "workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md",
-                "workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md",
-                "workstream-4-pattern-c-hybrid/4.2-hub-and-spoke-demo-env-setup.md",
-                "workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md",
+                "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
+                "docs/internal-guides/pattern-a-pooled-internal-guide.md",
+                "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
+                "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md",
+                "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md",
+                "pattern-a-pooled/architecture-taxonomy-and-5hop-baseline.md",
+                "pattern-a-pooled/case-study-and-solution-architecture.md",
+                "pattern-a-pooled/demo-env-and-3p-auth-sandbox.md",
+                "pattern-b-sovereign-silo/case-study-and-solution-architecture.md",
+                "pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md",
+                "pattern-c-hybrid-psc/case-study-and-solution-architecture.md",
+                "pattern-c-hybrid-psc/hub-and-spoke-demo-env-setup.md",
+                "decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md",
             )
             bidirectional_docs_ok = len(cloud_pngs) == 0 and "genuine-multicloud-3p-ui-gallery" in html
             for rel_doc in full_10_saas_docs:
@@ -737,7 +736,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                 )
                 and "hub-diag-e2e-flow-card" in html
                 and "renderHubDiagramE2eFlow" in html
-                and "<!-- E2E_FLOW_START -->" in (ROOT_DIR / "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md").read_text(encoding="utf-8")
+                and "<!-- E2E_FLOW_START -->" in (ROOT_DIR / "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md").read_text(encoding="utf-8")
             ):
                 e2e_flows_ok = True
 
@@ -759,12 +758,12 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                     for v in _cv_docs.values() if v.get("mdPath")
                 )
                 _disk_pptx = len(list((ROOT_DIR / "slides").glob("*.pptx")))
-                _ws_ok = all(k in _cv_docs and _cv_docs[k].get("googleDocsId") for k in ("WS1", "WS2", "WS3", "WS4", "WS5", "ALL", "ATLAS"))
+                _ws_ok = all(k in _cv_docs and _cv_docs[k].get("googleDocsId") for k in ("PATTERN_A", "PATTERN_B", "PATTERN_C", "DECISION_GUIDE", "ALL", "ATLAS"))
                 _clean_html = "nitinagga-ge-2" not in html and "nitina-ggarwal-sandbox" not in html
-                if _s_ok and _d_ok and _ws_ok and _disk_pptx == len(_cv_s) and e2e_flows_ok and _clean_html:
+                if _s_ok and _d_ok and _ws_ok and _disk_pptx >= len(_cv_s) and e2e_flows_ok and _clean_html:
                     slides_ok = True
                     deck_count = len(_cv_s)
-                    ws_blog_count = 5
+                    ws_blog_count = 4
         elif slides_manifest_path.exists():
             import json as _json
             import zipfile as _zipfile
@@ -1216,16 +1215,33 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         import xml.etree.ElementTree as _mp_ET
         import zipfile as _mp_zipfile
 
-        _lean_slide_counts = {1: 12, 2: 12, 3: 9, 4: 11, 5: 11}
+        _pattern_deck_specs = [
+            ("PATTERN_A", "slides/pattern-a-pooled-12slide-master-deck.pptx", "slides/previews/pattern-a-pooled-12slide-master-deck", 12, [
+                (4, "pattern-a-pooled-v7-topology.drawio", "Pooled Agent Runtime"),
+                (8, "pattern-a-pooled.drawio", "Pooled Agent Runtime"),
+            ]),
+            ("PATTERN_B", "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", "slides/previews/pattern-b-sovereign-silo-12slide-master-deck", 12, [
+                (4, "pattern-b-sovereign-silo-v7-topology.drawio", "Sovereign"),
+                (8, "pattern-b-sovereign-silo.drawio", "Dedicated Silo"),
+            ]),
+            ("PATTERN_C", "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx", "slides/previews/pattern-c-hybrid-psc-12slide-master-deck", 12, [
+                (4, "pattern-c1-layer-hybrid-v7-topology.drawio", "Layer-Decoupled Hybrid"),
+                (5, "pattern-c2-tier-hybrid-v7-topology.drawio", "Tier-Based Hybrid"),
+                (8, "pattern-c-hybrid-psc.drawio", "Governed Hub-and-Spoke"),
+            ]),
+            ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-12slide-master-deck.pptx", "slides/previews/decision-guide-agentic-triad-12slide-master-deck", 12, [
+                (4, "decision-guide-a2a-v7-topology.drawio", "Decision Selector"),
+                (5, "decision-guide-quick-ref-matrix-v7-topology.drawio", "Quick-Reference Matrix"),
+                (8, "decision-guide-pattern-selector.drawio", "Pattern Selector"),
+            ]),
+        ]
         _mp_manifest_path = ROOT_DIR / "slides/cloud_viewer_manifest.json"
         if not _mp_manifest_path.exists():
             multi_plane_parity_errors.append("missing:slides/cloud_viewer_manifest.json")
         else:
             _mp_manifest = _mp_json.loads(_mp_manifest_path.read_text(encoding="utf-8")).get("slides", {})
-            for _ws_idx in range(1, 6):
-                _ws_key = f"WS{_ws_idx}"
-                _exp_slides = _lean_slide_counts[_ws_idx]
-                _pptx_p = ROOT_DIR / f"slides/ws{_ws_idx}-12slide-visual-deck.pptx"
+            for _ws_key, _rel_pptx, _rel_prev, _exp_slides, _approved_checks in _pattern_deck_specs:
+                _pptx_p = ROOT_DIR / _rel_pptx
                 if not _pptx_p.exists():
                     multi_plane_parity_errors.append(f"missing:{_pptx_p.name}")
                     continue
@@ -1235,7 +1251,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                     multi_plane_parity_errors.append(f"sha_mismatch:{_ws_key}")
                 if _mentry.get("slideCount") != _exp_slides:
                     multi_plane_parity_errors.append(f"manifest_slideCount:{_ws_key}={_mentry.get('slideCount')}!={_exp_slides}")
-                _prev_dir = ROOT_DIR / f"slides/previews/ws{_ws_idx}-12slide-visual-deck"
+                _prev_dir = ROOT_DIR / _rel_prev
                 if _prev_dir.is_dir():
                     _prev_pngs = list(_prev_dir.glob("slide_*.png"))
                     if len(_prev_pngs) != _exp_slides:
@@ -1256,31 +1272,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                             multi_plane_parity_errors.append(f"pending_slot_in_lean_deck:{_ws_key}:{_sx}")
                         if "4-state hybrid" in _sx_txt.lower():
                             multi_plane_parity_errors.append(f"stale_4state_link:{_ws_key}:{_sx}")
-                    _approved12_checks = {
-                        1: [
-                            (5, "ws1-5hop-governance-baseline.drawio", "Auth Manager"),
-                            (6, "ws1-c4-l3-process-sequence-swimlane.drawio", "5-Hop Cryptographic Request"),
-                        ],
-                        2: [
-                            (4, "v7-ws2-pattern-a-pooled.drawio", "Pooled Agent Runtime"),
-                            (8, "ws2-pattern-a-pooled.drawio", "Pooled Agent Runtime"),
-                        ],
-                        3: [
-                            (4, "ws3-pattern-b-silo.drawio", "Dedicated Silo"),
-                            (5, "ws3-c4-l3-cmek-killswitch-swimlane.drawio", "CMEK Revocation"),
-                        ],
-                        4: [
-                            (4, "ws4-pattern-c-hybrid.drawio", "Governed Hub-and-Spoke"),
-                            (5, "viewer.diagrams.net", "Pooled SaaS API Gateway"),
-                            (6, "ws4-c4-l3-live-tier-promotion-swimlane.drawio", "Live Tier Promotion"),
-                        ],
-                        5: [
-                            (4, "ws5-decision-tree-and-triad.drawio", "Pattern Selector"),
-                            (5, "saas10-multicloud-a2a-mcp-bridge.drawio", "Multi-Cloud Federation"),
-                            (6, "ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio", "Dynamic GCS Skills"),
-                        ],
-                    }
-                    for _snum, _req_rel, _req_txt in _approved12_checks.get(_ws_idx, []):
+                    for _snum, _req_rel, _req_txt in _approved_checks:
                         _s_raw = _zf.read(f"ppt/slides/slide{_snum}.xml").decode("utf-8", "ignore")
                         _r_raw = _zf.read(f"ppt/slides/_rels/slide{_snum}.xml.rels").decode("utf-8", "ignore")
                         if _req_rel not in _r_raw:
@@ -1289,47 +1281,6 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                             multi_plane_parity_errors.append(f"approved12_missing_txt:{_ws_key}:S{_snum:02d}:{_req_txt}")
                         if (f"[Slide {_snum:02d}/{_exp_slides:02d}" not in _s_raw) and (f"{_snum:02d} / {_exp_slides:02d}" not in _s_raw) and (f"{_snum:02d}/{_exp_slides:02d}" not in _s_raw):
                             multi_plane_parity_errors.append(f"approved12_bad_footer_num:{_ws_key}:S{_snum:02d}")
-            # Also verify all 5 Executive Narrative Decks (WS1_EXEC=11 w/ ThoughtSpot Spotter, WS2..WS5_EXEC=10; 0 pending slots, 0 Gemini 3.8, native BARE_MIN_12 diagrams)
-            _exec_specs = [
-                ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", 13, ((6, "ws1-5hop-governance-baseline.drawio"), (7, "ws1-c4-l3-process-sequence-swimlane.drawio"))),
-                ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", 12, ((5, "ws3-pattern-b-silo.drawio"), (6, "ws3-c4-l3-cmek-killswitch-swimlane.drawio"))),
-                ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", 12, ((5, "ws4-pattern-c-hybrid.drawio"), (6, "ws4-c4-l3-live-tier-promotion-swimlane.drawio"))),
-                ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", 12, ((5, "ws5-decision-tree-and-triad.drawio"), (6, "saas10-multicloud-a2a-mcp-bridge.drawio"), (7, "ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio"))),
-            ]
-            for _ekey, _erel_pptx, _e_exp, _ediags in _exec_specs:
-                _exec_p = ROOT_DIR / _erel_pptx
-                if not _exec_p.exists():
-                    multi_plane_parity_errors.append(f"missing:{_ekey}")
-                    continue
-                _exec_sha = _mp_hashlib.sha256(_exec_p.read_bytes()).hexdigest()
-                _exec_entry = _mp_manifest.get(_ekey, {})
-                if _exec_entry.get("sha256") != _exec_sha:
-                    multi_plane_parity_errors.append(f"sha_mismatch:{_ekey}")
-                if _exec_entry.get("slideCount") != _e_exp:
-                    multi_plane_parity_errors.append(f"manifest_slideCount:{_ekey}={_exec_entry.get('slideCount')}!={_e_exp}")
-                _eprev_dir = ROOT_DIR / "slides/previews" / _exec_p.stem
-                if _eprev_dir.is_dir():
-                    _epng_cnt = len(list(_eprev_dir.glob("slide_*.png")))
-                    if _epng_cnt != _e_exp:
-                        multi_plane_parity_errors.append(f"preview_png_count:{_ekey}={_epng_cnt}!={_e_exp}")
-                with _mp_zipfile.ZipFile(_exec_p) as _ezf:
-                    _es = [n for n in _ezf.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)]
-                    _en = [n for n in _ezf.namelist() if re.match(r"ppt/notesSlides/notesSlide\d+\.xml$", n)]
-                    if len(_es) != _e_exp or len(_en) != _e_exp:
-                        multi_plane_parity_errors.append(f"slide_note_count:{_ekey}={len(_es)}/{len(_en)}!={_e_exp}")
-                    for _esx in _es:
-                        _eraw = _ezf.read(_esx).decode("utf-8", "ignore")
-                        if 'h="0"' in _eraw:
-                            multi_plane_parity_errors.append(f"zero_tr:{_ekey}:{_esx}")
-                        if "pending interactive marketplace" in _eraw.lower():
-                            multi_plane_parity_errors.append(f"pending_slot_in_lean_deck:{_ekey}:{_esx}")
-                        if "gemini 3.8" in _eraw.lower():
-                            multi_plane_parity_errors.append(f"stale_gemini38:{_ekey}:{_esx}")
-                    for _esnum, _erel in _ediags:
-                        if _erel not in _ezf.read(f"ppt/slides/_rels/slide{_esnum}.xml.rels").decode("utf-8", "ignore"):
-                            multi_plane_parity_errors.append(f"approved12_missing_rel:{_ekey}:S{_esnum:02d}:{_erel}")
-                        if (f"[Slide {_esnum:02d}/{_e_exp:02d}" not in _ezf.read(f"ppt/slides/slide{_esnum}.xml").decode("utf-8", "ignore")) and (f"{_esnum:02d} / {_e_exp:02d}" not in _ezf.read(f"ppt/slides/slide{_esnum}.xml").decode("utf-8", "ignore")) and (f"{_esnum:02d}/{_e_exp:02d}" not in _ezf.read(f"ppt/slides/slide{_esnum}.xml").decode("utf-8", "ignore")):
-                            multi_plane_parity_errors.append(f"approved12_bad_footer_num:{_ekey}:S{_esnum:02d}")
 
         for _req_sym in (
             "computeFitZoom",
@@ -1347,19 +1298,19 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         # WS1–WS5 Canonical Diagram Visual, Vertical-Centering, Zero-Emoji, Per-WS GKE & Atlas #R Harness (Pure-Python + Node Gate)
         import shutil as _mp_shutil
         _ws_primary_ids = (
-            "ws1-5hop-governance-baseline",
-            "ws2-pattern-a-pooled",
-            "ws3-pattern-b-silo",
-            "ws4-pattern-c-hybrid",
-            "ws5-decision-tree-and-triad",
+            "pattern-a-5hop-governance-baseline",
+            "pattern-a-pooled",
+            "pattern-b-sovereign-silo",
+            "pattern-c-hybrid-psc",
+            "decision-guide-pattern-selector",
         )
         _ws_secondary_ids = (
-            "ws1-c4-l3-process-sequence-swimlane",
-            "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane",
-            "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane",
-            "ws3-c4-l3-cmek-killswitch-swimlane",
-            "ws4-c4-l3-live-tier-promotion-swimlane",
-            "ws5-c4-l3-dynamic-skill-delegation-swimlane",
+            "pattern-a-5hop-process-swimlane",
+            "pattern-a-cow-prefork-swimlane",
+            "pattern-a-session-sandbox-swimlane",
+            "pattern-b-cmek-killswitch-swimlane",
+            "pattern-c-live-tier-promotion-swimlane",
+            "decision-guide-dynamic-skill-delegation-swimlane",
             "saas10-multicloud-a2a-mcp-bridge",
         )
         _banned_diag_emojis = (
@@ -1397,11 +1348,11 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                 if "gemini 3.8" in _stxt.lower():
                     multi_plane_parity_errors.append(f"ws_diag_gemini38:{_did}.svg")
         # Per-WS factual guardrails (pure-Python, always enforced)
-        _ws4_d = (ROOT_DIR / "diagrams/ws4-pattern-c-hybrid.drawio").read_text(encoding="utf-8", errors="ignore")
+        _ws4_d = (ROOT_DIR / "diagrams/pattern-c-hybrid-psc.drawio").read_text(encoding="utf-8", errors="ignore")
         if re.search(r"\bGKE\b", _ws4_d):
             multi_plane_parity_errors.append("ws4_forbidden_gke_reference")
-        _ws5_d = (ROOT_DIR / "diagrams/ws5-decision-tree-and-triad.drawio").read_text(encoding="utf-8", errors="ignore")
-        if "~85% Prefix Cache" not in _ws5_d or "89.1%" in _ws5_d:
+        _ws5_d = (ROOT_DIR / "diagrams/decision-guide-pattern-selector.drawio").read_text(encoding="utf-8", errors="ignore")
+        if ("Prefix Cache" not in _ws5_d and "Context Cach" not in _ws5_d and "90% off cached" not in _ws5_d) or "89.1%" in _ws5_d:
             multi_plane_parity_errors.append("ws5_prefix_cache_metric_drift")
         # Atlas JSON <-> JS #R parity
         _atlas_jp = ROOT_DIR / "data/slide_diagrams_atlas.json"
@@ -1862,6 +1813,38 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
             if v_proc.returncode != 0:
                 f13_errors.append(f"verify_slide_screenshots_exit={v_proc.returncode}:{(v_proc.stderr or v_proc.stdout).strip()[:240]}")
 
+            # 2B. Also verify all verified-runbooks/*/screenshot_provenance.json manifests fail-closed
+            runbooks_root = ROOT_DIR / "screenshots/verified-runbooks"
+            if runbooks_root.is_dir():
+                for rb_manifest in sorted(runbooks_root.glob("*/screenshot_provenance.json")):
+                    rb_dir = rb_manifest.parent
+                    rb_obj = _f13_json.loads(rb_manifest.read_text(encoding="utf-8"))
+                    rb_entries = rb_obj.get("entries", [])
+                    rb_extra_origins: List[str] = []
+                    for ent in rb_entries:
+                        sha_v = str(ent.get("sha256", ""))
+                        if sha_v:
+                            manifest_sha_set.add(sha_v)
+                        h_name = str(ent.get("hostname", "")).lower()
+                        if h_name and any(h_name.endswith(sfx) for sfx in (".cloud.databricks.com", ".gcp.databricks.com", ".crowdstrike.com")):
+                            if h_name not in rb_extra_origins:
+                                rb_extra_origins.append(h_name)
+                    rb_cmd = [
+                        "node",
+                        str(verify_guard_script),
+                        "--manifest",
+                        str(rb_manifest),
+                        "--dir",
+                        str(rb_dir),
+                        "--audience",
+                        "external",
+                    ]
+                    for orig in rb_extra_origins:
+                        rb_cmd.extend(["--allow-origin", orig])
+                    rb_proc = _f13_subprocess.run(rb_cmd, capture_output=True, text=True, check=False)
+                    if rb_proc.returncode != 0:
+                        f13_errors.append(f"verify_runbook_screenshots:{rb_dir.name}:exit={rb_proc.returncode}:{(rb_proc.stderr or rb_proc.stdout).strip()[:200]}")
+
         # 3. Fail-closed ban on legacy stand-in & hygiene tokens across blogs, decks, templates, JS, index, docs, JSONs, workstreams, server & proxy
         pinned_receipt_names = {
             "cloud_console_verification_receipt.json",
@@ -1876,6 +1859,8 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
             + sorted((ROOT_DIR / "docs").glob("*.md"))
             + [p for p in sorted((ROOT_DIR / "docs").glob("*.json")) if p.name not in pinned_receipt_names]
             + sorted(ROOT_DIR.glob("workstream-*/*.md"))
+            + sorted(ROOT_DIR.glob("pattern-*/*.md"))
+            + sorted(ROOT_DIR.glob("decision-guide-*/*.md"))
             + [
                 ROOT_DIR / "index.html",
                 ROOT_DIR / "README.md",

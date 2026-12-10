@@ -9,7 +9,7 @@ Deterministic, idempotent OOXML splicer that synchronizes ALL live verified
        - WS4: 7 -> 9 slides (inserts WS4-BA-01 Jira '3LO' + WS4-BA-02 Hub->Spoke VPC before S09 Scorecard)
        - WS5: 7 -> 9 slides (inserts WS5-BA-01 ThoughtSpot BI + WS5-BA-02 Connectors->Cloud Run before S09 Scorecard)
      Preserves every existing BARE_MIN_12 native DrawingML diagram at its EXACT original slide index!
-  2. 16-Slide Live Visual Verification Atlas (`slides/saas-10-visual-verification-atlas-16slide-deck.pptx`):
+  2. 16-Slide Live Visual Verification Atlas (`slides/saas-10-visual-verification-atlas-17slide-deck.pptx`):
        - Splices BARE_MIN_12 S11 (native DrawingML Multi-Cloud A2A/MCP Bridge) into S03,
          keeping all 9 live Retina proof slides (17/17 verified PNGs) on S05..S13!
 """
@@ -114,31 +114,31 @@ def main() -> int:
     lean_plans: List[Tuple[str, Path, int, List[Tuple[str, int]]]] = [
         (
             "WS1",
-            SLIDES_DIR / "ws1-12slide-visual-deck.pptx",
+            SLIDES_DIR / "pattern-a-pooled-12slide-master-deck.pptx",
             7,
             [("BASE", 1), ("BASE", 2), ("BASE", 3), ("BASE", 4), ("BASE", 5), ("BASE", 6), ("BA", 1), ("BA", 2), ("BASE", 7)],
         ),
         (
             "WS2",
-            SLIDES_DIR / "ws2-12slide-visual-deck.pptx",
+            SLIDES_DIR / "pattern-a-pooled-12slide-master-deck.pptx",
             7,
             [("BASE", 1), ("BASE", 2), ("BASE", 3), ("BASE", 4), ("BASE", 5), ("BASE", 6), ("BA", 3), ("BASE", 7)],
         ),
         (
             "WS3",
-            SLIDES_DIR / "ws3-12slide-visual-deck.pptx",
+            SLIDES_DIR / "pattern-b-sovereign-silo-12slide-master-deck.pptx",
             6,
             [("BASE", 1), ("BASE", 2), ("BASE", 3), ("BASE", 4), ("BASE", 5), ("BA", 4), ("BASE", 6)],
         ),
         (
             "WS4",
-            SLIDES_DIR / "ws4-12slide-visual-deck.pptx",
+            SLIDES_DIR / "pattern-c-hybrid-psc-12slide-master-deck.pptx",
             7,
             [("BASE", 1), ("BASE", 2), ("BASE", 3), ("BASE", 4), ("BASE", 5), ("BASE", 6), ("BA", 6), ("BA", 7), ("BASE", 7)],
         ),
         (
             "WS5",
-            SLIDES_DIR / "ws5-12slide-visual-deck.pptx",
+            SLIDES_DIR / "decision-guide-agentic-triad-12slide-master-deck.pptx",
             7,
             [("BASE", 1), ("BASE", 2), ("BASE", 3), ("BASE", 4), ("BASE", 5), ("BASE", 6), ("BA", 8), ("BA", 9), ("BASE", 7)],
         ),
@@ -156,7 +156,7 @@ def main() -> int:
         print(f"✅ Synced {key:6s} ({base_n} -> {n} slides, {out_p.stat().st_size:,} bytes) -> {out_p.name}")
 
     # Assemble 16-Slide Live Visual Verification Atlas (S03 <- BARE_MIN_12 S11 native DrawingML!)
-    atlas_out = SLIDES_DIR / "saas-10-visual-verification-atlas-16slide-deck.pptx"
+    atlas_out = SLIDES_DIR / "saas-10-visual-verification-atlas-17slide-deck.pptx"
     atlas_plan = [("BASE", i) if i != 3 else ("BM", 11) for i in range(1, 17)]
     n, sz = assemble_deck(
         base_pptx=ATLAS_DRAFT,

@@ -271,28 +271,28 @@ class TestAgenticEvalFrameworkMeta(unittest.TestCase):
         """Anti-regression: Pillar 5 must pass on rebuilt v2 blogs and fail closed if legacy prose or .drawio.png diagrams reappear."""
         ok_cnt, total_cnt, errs = aef.validate_rebuilt_blogs_v2_and_12slide_diagrams(ROOT_DIR / "blogs")
         self.assertEqual(errs, [], f"Live rebuilt blogs failed anti-regression check: {errs}")
-        self.assertEqual(ok_cnt, 6)
-        self.assertEqual(total_cnt, 6)
+        self.assertEqual(ok_cnt, 5)
+        self.assertEqual(total_cnt, 5)
 
         with tempfile.TemporaryDirectory() as tmp:
             td = Path(tmp)
             for md in sorted((ROOT_DIR / "blogs").glob("*.md")):
                 shutil.copy2(md, td / md.name)
-            ws1 = td / "ws1-reference-architecture-taxonomy-and-5hop-baseline.md"
+            ws1 = td / "pattern-a-pooled.md"
             ws1.write_text(
                 ws1.read_text(encoding="utf-8").replace(
-                    "../diagrams/ws1-5hop-governance-baseline.svg",
-                    "../diagrams/ws1-multi-tenant-taxonomy-overview.drawio.png",
+                    "../diagrams/pattern-a-5hop-governance-baseline.svg",
+                    "../diagrams/pattern-a-multi-tenant-taxonomy-overview.drawio.png",
                 ) + "\n$$C_{total} = \\text{legacy}$$\nZone 1 — Blue container\n",
                 encoding="utf-8",
             )
             ok2, _, errs2 = aef.validate_rebuilt_blogs_v2_and_12slide_diagrams(td)
-            self.assertLess(ok2, 6)
+            self.assertLess(ok2, 5)
             joined = " | ".join(errs2)
             self.assertIn("legacy raw LaTeX", joined)
             self.assertIn("Zone 1 hex container prose", joined)
             self.assertIn("reverted legacy WS1 .drawio.png", joined)
-            self.assertIn("missing approved 12-slide diagram ../diagrams/ws1-5hop-governance-baseline.svg", joined)
+            self.assertIn("missing approved 12-slide diagram ../diagrams/pattern-a-5hop-governance-baseline.svg", joined)
 
 
     def test_09_pillar5_rejects_legacy_docx_clobber(self) -> None:
@@ -301,7 +301,7 @@ class TestAgenticEvalFrameworkMeta(unittest.TestCase):
 
         ok_cnt, total_cnt, errs = aef.validate_docx_rebuilt_v2_content(ROOT_DIR / "docs" / "word")
         self.assertEqual(errs, [], f"Live docs/word/*.docx failed anti-regression check: {errs}")
-        self.assertGreaterEqual(ok_cnt, 7)
+        self.assertGreaterEqual(ok_cnt, 6)
         self.assertEqual(ok_cnt, total_cnt)
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -310,7 +310,7 @@ class TestAgenticEvalFrameworkMeta(unittest.TestCase):
             with zipfile.ZipFile(poisoned, "w") as zf:
                 zf.writestr(
                     "word/document.xml",
-                    "<w:document><w:body><w:p><w:r><w:t>Zone 1 — Blue container $$C = \\text{legacy}$$ ws1-multi-tenant-taxonomy-overview</w:t></w:r></w:p></w:body></w:document>",
+                    "<w:document><w:body><w:p><w:r><w:t>Zone 1 — Blue container $$C = \\text{legacy}$$ pattern-a-multi-tenant-taxonomy-overview</w:t></w:r></w:p></w:body></w:document>",
                 )
             ok2, tot2, errs2 = aef.validate_docx_rebuilt_v2_content(td)
             self.assertEqual(tot2, 1)

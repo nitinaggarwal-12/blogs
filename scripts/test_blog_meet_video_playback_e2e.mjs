@@ -26,25 +26,41 @@ let puppeteer;
 try {
   puppeteer = require(path.join(REPO_ROOT, "node_modules/puppeteer-core"));
 } catch {
-  puppeteer = require(path.resolve(REPO_ROOT, "../Demoes-GE/node_modules/puppeteer-core"));
+  puppeteer = require("puppeteer-core");
 }
 
+const CANONICAL_SLUGS = [
+  "pattern-a-pooled",
+  "pattern-b-sovereign-silo",
+  "pattern-c-hybrid-psc",
+  "decision-guide-agentic-triad",
+];
+
+const SLUG_TO_WS = {
+  "pattern-a-pooled": "PATTERN_A",
+  "pattern-b-sovereign-silo": "PATTERN_B",
+  "pattern-c-hybrid-psc": "PATTERN_C",
+  "decision-guide-agentic-triad": "DECISION_GUIDE",
+};
+
 function parseArgs(argv) {
-  const out = { slugs: [], port: 18940 + Math.floor(Math.random() * 400) };
+  const out = { slugs: [], port: 18940 + Math.floor(Math.random() * 400), baseUrl: "" };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--slugs" && argv[i + 1]) {
       out.slugs = argv[++i].split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
     } else if (a === "--all") {
-      out.slugs = ["ws1", "ws2", "ws3", "ws4", "ws5"];
+      out.slugs = [...CANONICAL_SLUGS];
     } else if (a === "--port" && argv[i + 1]) {
       out.port = Number(argv[++i]);
+    } else if (a === "--base-url" && argv[i + 1]) {
+      out.baseUrl = argv[++i].replace(/\/+$/, "");
     }
   }
   if (out.slugs.length === 0) {
     const recRoot = path.join(REPO_ROOT, "recordings");
     if (fs.existsSync(recRoot)) {
-      for (const s of ["ws1", "ws2", "ws3", "ws4", "ws5"]) {
+      for (const s of CANONICAL_SLUGS) {
         if (
           fs.existsSync(path.join(recRoot, s, "meet_recording_manifest.json")) ||
           fs.existsSync(path.join(recRoot, s, "slide_deck_delivery_manifest.json"))
@@ -256,18 +272,20 @@ async function verifySlugOnUrl(browser, baseUrl, slug, urlPath, label) {
 }
 
 async function main() {
-  const { slugs, port } = parseArgs(process.argv);
+  const { slugs, port, baseUrl: cliBaseUrl } = parseArgs(process.argv);
   if (slugs.length === 0) {
-    console.error("No recorded blog slugs found under recordings/. Pass --slugs ws4 or record first.");
+    console.error("No recorded blog slugs found under recordings/. Pass --slugs pattern-a-pooled or record first.");
     process.exit(1);
   }
 
-  const baseUrl = `http://127.0.0.1:${port}`;
-  const srv = spawn("python3", ["-B", path.join(REPO_ROOT, "server.py"), "--port", String(port)], {
-    cwd: REPO_ROOT,
-    env: { ...process.env, GEAP_DISABLE_GCS_SYNC: "1", PORT: String(port) },
-    stdio: ["ignore", "pipe", "pipe"]
-  });
+  const baseUrl = cliBaseUrl || `http://127.0.0.1:${port}`;
+  const srv = cliBaseUrl
+    ? null
+    : spawn("python3", ["-B", path.join(REPO_ROOT, "server.py"), "--port", String(port)], {
+        cwd: REPO_ROOT,
+        env: { ...process.env, GEAP_DISABLE_GCS_SYNC: "1", PORT: String(port) },
+        stdio: ["ignore", "pipe", "pipe"]
+      });
 
   let browser;
   try {
@@ -279,14 +297,14 @@ async function main() {
     });
 
     for (const slug of slugs) {
-      const wsKey = slug.toUpperCase();
+      const wsKey = SLUG_TO_WS[slug] || slug.toUpperCase();
       await verifySlugOnUrl(browser, baseUrl, slug, `/?tab=patterns&ws=${wsKey}`, "Blog Reader Page");
       await verifySlugOnUrl(browser, baseUrl, slug, `/blogs/${slug}/screenshots`, "Dedicated Screenshots Page");
     }
     console.log(`🎉 Gate 6b E2E Playback Verification PASSED for: ${slugs.join(", ")}`);
   } finally {
     if (browser) await browser.close().catch(() => {});
-    srv.kill("SIGTERM");
+    if (srv) srv.kill("SIGTERM");
   }
 }
 

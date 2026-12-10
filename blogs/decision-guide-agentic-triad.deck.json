@@ -1,0 +1,454 @@
+{
+  "workstream": "WS5",
+  "deckTitle": "Pooled, Siloed, or Hybrid? Executive Decision Guide & Multi-Tenant Agentic Triad (Part 5)",
+  "deckSubtitle": "Part 5 capstone: 2-question topology decision tree, side-by-side Well-Architected comparison matrix, 1,000-tenant FinOps TCO model, and 3-stage elastic tenant tier lifecycle",
+  "tldr": [
+    "2-Question Pattern Selector: Q1 checks if 100% of tenants require dedicated projects (Pattern B); Q2 separates single-tier (A) from multi-tier (C).",
+    "80% Reusable 5-Hop Codebase: Engineering writes the 5-hop ADK security pipeline once; Patterns A, B, and C parameterize the cloud boundary.",
+    "Multi-Tenant Agentic Triad: Balances Zero-Trust 5-Hop Security, Predictable FinOps Unit Economics, and Zero-PII BigQuery OTel Chargeback.",
+    "1,000-Tenant Portfolio TCO: Across 950 Standard and 50 Enterprise tenants, Pattern C cuts token spend by 89.1% and total cloud TCO by 74%.",
+    "Elastic 3-Stage Tenant Tier Lifecycle: Onboard commercial tenants in <50ms into Pattern A (120 RPM Pool), promote expanding enterprises live into Pattern C PSC spokes (0ms lag, 0 dropped turns), and enforce <60s HTTP 423 CMEK kill-switches in Pattern B silos."
+  ],
+  "tldrSpecs": [
+    {
+      "stack": "Q1: Regulatory Silo Mandate? (Yes -> B) • Q2: Multi-Tier Packaging? (No -> A, Yes -> C)",
+      "sla": "Deterministic Mapping from Legal/Product Requirements to Cloud Topology",
+      "tag": "2-Question Decision Tree"
+    },
+    {
+      "stack": "core-cymbal-agent/ (Python ADK) • 5-Hop Security Pipeline • Terraform (2.6, 3.6, 4.6)",
+      "sla": "80% Identical Application Code Across Pooled, Siloed & Hybrid Deployments",
+      "tag": "Unified Engineering Leverage"
+    },
+    {
+      "stack": "Pillar 1: 5-Hop Zero Trust • Pillar 2: 90% Cache & Quotas • Pillar 3: BigQuery OTel",
+      "sla": "Eliminates the False Trade-Off Between CISO Security and CFO Gross Margin",
+      "tag": "Multi-Tenant Agentic Triad"
+    },
+    {
+      "stack": "950 Standard Pooled (120 RPM Pool) + 50 Enterprise PSC Spokes (600 RPM Silo)",
+      "sla": "74% Lower Total Cloud Spend vs. 1,000 Silos • 89.1% Net Token Cost Reduction",
+      "tag": "1,000-Tenant FinOps Model"
+    },
+    {
+      "stack": "Stage 1: Pooled (120 RPM Pool) -> Stage 2: Live PSC Promotion (0ms Lag) -> Stage 3: CMEK Silo",
+      "sla": "13/13 Forensic Gates & 20/20 Automated Simulations Verified Across All 3 Tiers",
+      "tag": "3-Stage Tenant Lifecycle"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Use cases · 2-Question Topology Selector, Competing Tenant Profiles & Unified Google Cloud Stack",
+      "layout": "cards",
+      "bullets": [
+        "Decision Gate 1 (Universal Regulatory Sovereignty Mandate): Do 100% of your customers legally require dedicated GCP projects, VPC Service Controls, IAM PAB, and customer-revocable CMEK kill-switches? If YES, standardize on Pattern B (600 RPM Silo).",
+        "Decision Gate 2 (Single-Tier vs. Multi-Tier SaaS Packaging): If not all customers require physical silos, choose Pattern A (120 RPM Pool shared pool, 90% prefix cache) for one uniform commercial tier, or Pattern C (74% TCO savings) for multi-tier portfolios.",
+        "Competing Tenant Profiles (FinVault Bank vs. RetailStream Corp): Co-host RetailStream in the 120 RPM Pool Standard pool (Entra ID, 4k cap, 120 RPM) and isolate FinVault in a 600 RPM Silo Enterprise spoke/silo (Workspace, 8k cap, 600 RPM, Agent Alpha, CMEK).",
+        "One 80% Reusable 5-Hop Google Cloud Stack: Cloud Armor, IAP OBO/DPoP, Agent Engine Registry, Memorystore Valkey, Gemini 2.5 Flash / Gemma 3, Model Armor, Cloud DLP, AlloyDB RLS/CMEK, and BigQuery OTel power all three patterns without code forks."
+      ],
+      "specs": [
+        {
+          "stack": "Mandate: OCC / HIPAA / FedRAMP High / EU DORA Across 100% of Customer Contracts",
+          "sla": "Gate 1: YES -> Select Pattern B (Sovereign Silos • 600 RPM Silo • VPC-SC + PAB + CMEK)",
+          "tag": "1. Decision Gate 1: Sovereignty"
+        },
+        {
+          "stack": "Uniform Commercial B2B SaaS -> Pattern A • Multi-Tier Standard + Enterprise -> Pattern C",
+          "sla": "Gate 2: Select Pattern A (120 RPM Pool) or Pattern C (Pool + PSC Spokes + 0ms Live Upgrade)",
+          "tag": "2. Decision Gate 2: Packaging"
+        },
+        {
+          "stack": "FinVault Bank (600 RPM Silo Enterprise Spoke/Silo) vs. RetailStream (120 RPM Pool Standard Pool)",
+          "sla": "Zero Cross-Tenant Bleed + Live Mid-Conversation Promotion from Pool to PSC Spoke",
+          "tag": "3. Competing Enterprise Tenants"
+        },
+        {
+          "stack": "Cloud Armor • IAP • Agent Engine • Gemini 2.5 Flash • Valkey • Model Armor • AlloyDB • BigQuery",
+          "sla": "80% Identical Python ADK Codebase • 13/13 Forensic Gates & 20/20 Simulations PASS",
+          "tag": "4. Unified 5-Hop Google Cloud Stack"
+        }
+      ]
+    },
+    {
+      "heading": "Design alternatives · Multi-Tenant Topology Comparison Matrix (A, B & C)",
+      "layout": "table",
+      "tableHeaders": [
+        "Evaluation Criterion",
+        "Pattern A: High-Density Pooled (WS2)",
+        "Pattern B: Sovereign Silos (WS3)",
+        "Pattern C: Dynamic Hybrid PSC (WS4)"
+      ],
+      "tableColW": [
+        2.25,
+        3.35,
+        3.45,
+        3.483
+      ],
+      "tableRows": [
+        [
+          "Tenant Isolation & Network Boundary",
+          "Logical isolation in 1 shared GCP project via signed OBO/DPoP JWTs & AlloyDB RLS",
+          "Physical isolation in dedicated per-tenant GCP projects with VPC-SC & IAM PAB",
+          "Central Ingress Hub + Shared Pool (Std) + Unidirectional PSC Spokes (Ent)"
+        ],
+        [
+          "Model Hosting & Prefix Caching",
+          "Shared Gemini 2.5 Flash with 90% ContextCacheConfig discount (4k/8k token caps)",
+          "Dedicated Gemini 2.5 Flash PT or air-gapped Gemma 3 (27B) on private GKE GPUs",
+          "90% shared prefix cache for Standard pool; dedicated PT / Gemma 3 in Enterprise spokes"
+        ],
+        [
+          "Encryption Sovereignty & Kill-Switch",
+          "Project/envelope KMS encryption + L1–L5 Memory Bank namespace separation",
+          "Dedicated tenant Cloud KMS CMEK with <60s `HTTP 423` kill-switch across all stores",
+          "Pooled RLS for Standard; dedicated CMEK kill-switch + 0ms live upgrade for Enterprise"
+        ],
+        [
+          "1,000-Tenant Portfolio Monthly TCO",
+          "`950 Pooled / mo` (1,000 Pooled tenants @ `120 RPM / MEDIUM 4k Cap`; `89.1%` net token cost reduction)",
+          "`1,000 Siloed / mo` (1,000 Dedicated Silo projects @ `600 RPM / HIGH 8k Cap` sovereign floor)",
+          "`950 Pool + 50 Spoke / mo` (950 Pooled + 50 PSC Spokes -> `74%` lower TCO vs. all-siloed)"
+        ],
+        [
+          "Automated Verification Gate",
+          "`10/10 PASS` (`run_breach_simulations.py` · header spoof, ARD, NLC, DLP, RLS)",
+          "`6/6 PASS` (`run_silo_security_tests.py` · mTLS, PAB, VPC-SC, HTTP 423 CMEK)",
+          "`4/4 PASS` (`run_tier_migration_suite.py` · 0ms CDC lag, 0 dropped sessions)"
+        ]
+      ],
+      "bullets": [],
+      "specs": []
+    },
+    {
+      "heading": "Design considerations · Unified 5-Hop Module Mapping & 20/20 Verification Matrix Across Patterns A, B & C",
+      "layout": "table",
+      "tableHeaders": [
+        "5-Hop Runtime Module (80% Shared)",
+        "Pattern A: High-Density Pooled (WS2)",
+        "Pattern B: Sovereign Silos (WS3)",
+        "Pattern C: Dynamic Hybrid PSC (WS4)"
+      ],
+      "tableColW": [
+        2.4,
+        3.3,
+        3.4,
+        3.433
+      ],
+      "tableRows": [
+        [
+          "Hop 1: Edge & Identity\n`Hop1EdgeAndIdentity`",
+          "Cloud Armor WAF strips `X-Tenant-Id` + IAP OIDC + RFC 8693 OBO & RFC 9449 DPoP (`Test 1 PASS`)",
+          "Chrome Enterprise Premium mTLS cert pinning (`HTTP 401`) + IAM Principal Access Boundary (`Tests 1–2 PASS`)",
+          "Hub ALB OIDC/DPoP verification + Firestore authoritative route lookup (`Hybrid Test 1 PASS`)"
+        ],
+        [
+          "Hop 2: Registry Discovery\n`Hop2AgentRegistryDiscovery`",
+          "Shared Agent Engine Registry filtered by `tenant_id` visibility predicate (`Tests 2–3 PASS`)",
+          "Silo-local Agent Registry wrapped inside per-tenant VPC-SC perimeter (`Test 3 PASS`)",
+          "Federated Hub-and-Spoke Agent Registry across Pool & PSC Spokes (`Hybrid Test 2 PASS`)"
+        ],
+        [
+          "Hop 3: Runtime & Memory\n`Hop3RuntimeAndMemory`",
+          "Cloud Run v2 + Valkey RPM (`120`/`600`, `429`) + L1–L5 Memory namespaces (`Tests 6–7 PASS`)",
+          "Live Cloud KMS CMEK heartbeat (`<60s HTTP 423`) + private GKE Gemma 3 27B (`Tests 4A–5 PASS`)",
+          "Tiered dispatch: `pool://` (`4k` cap) vs. unidirectional `psc://10.10.0.50` (`8k` cap, `Test 3 PASS`)"
+        ],
+        [
+          "Hop 4: Safety & DLP\n`Hop4ModelArmorAndDlp`",
+          "Model Armor (`400` injection / `422` NLC) + Cloud DLP PII masking + `-32042` 3LO (`Tests 4,5,8,10 PASS`)",
+          "In-perimeter silo Model Armor & regulatory NLC templates (OCC/HIPAA) (`Silo Gate PASS`)",
+          "Shared pool safety floor for Standard; dedicated spoke DLP/NLCs for Enterprise (`Spoke Gate PASS`)"
+        ],
+        [
+          "Hop 5: Data & FinOps\n`Hop5DataAndFinOps`",
+          "Shared AlloyDB `FORCE ROW LEVEL SECURITY` (`0` leaked rows) + BigQuery OTel (`Test 9 & F-08 PASS`)",
+          "Dedicated CMEK AlloyDB + Dual-Silo RetailStream/FinVault parity (`Test 6 & F-08 PASS`)",
+          "3-phase zero-downtime CDC live migrator (`0ms` lag, `0` dropped turns, `Hybrid Test 4 & F-09 PASS`)"
+        ]
+      ],
+      "bullets": [],
+      "specs": []
+    },
+    {
+      "heading": "Design considerations · Multi-Tenant Agentic Triad (Security, FinOps & OTel)",
+      "layout": "cards",
+      "bullets": [
+        "Triad Pillar 1 · Zero-Trust Cryptographic Tenant Security: Enforces non-bypassable identity, tool discovery, memory namespace, prompt safety, and SQL RLS boundaries so tenant assets never commingle.",
+        "Triad Pillar 2 · Predictable Unit Economics & Quota Bulkheads: Combines 90% Gemini 2.5 Flash shared prefix caching discounts with Memorystore for Valkey RPM rate limiters and per-tier thinkingLevel/maxOutputTokens caps.",
+        "Triad Pillar 3 · Privacy-Safe FinOps Chargeback Telemetry: Streams zero-PII OpenTelemetry spans (`tenant_id`, `cached_tokens`, `thinking_tokens`, `silo_cmek_verify_ms`) into BigQuery for 3-model billing.",
+        "1,000-Tenant Portfolio Financial Proof: Across 950 Standard and 50 Enterprise tenants, the Agentic Triad reduces 1,000-tenant cloud infrastructure TCO by 74% and per-turn LLM token costs by 89.1%."
+      ],
+      "specs": [
+        {
+          "stack": "Cloud Armor • IAP (RFC 8693/9449) • Agent Registry • Model Armor • AlloyDB RLS",
+          "sla": "0 Cross-Tenant Data, Tool, Cache or Memory Leaks Across All 20 Simulations",
+          "tag": "Pillar 1: Zero-Trust Security"
+        },
+        {
+          "stack": "Gemini 2.5 Flash ContextCacheConfig (90% Discount) • Valkey RPM • Output Caps",
+          "sla": "Caps Worst-Case Tenant Token Spend & Protects Shared Pool p99 Latency",
+          "tag": "Pillar 2: Unit Economics"
+        },
+        {
+          "stack": "OpenTelemetry Collector -> BigQuery (`cymbal_finops_telemetry.tenant_token_ledger`)",
+          "sla": "Powers Token-Pass-Through, Tiered-Subscription & Outcome-Based Chargeback SQL",
+          "tag": "Pillar 3: Zero-PII FinOps"
+        },
+        {
+          "stack": "950 Standard Pooled Tenants + 50 Dedicated Enterprise PSC Spokes = 74% Lower Cloud TCO vs. 1,000 Silos",
+          "sla": "Delivers 82%+ Blended SaaS Gross Margin with Full Regulatory Compliance",
+          "tag": "Portfolio Financial Impact"
+        }
+      ]
+    },
+    {
+      "heading": "Design considerations · Invariant 5-Hop Pipeline Across All Three Patterns",
+      "layout": "pipeline",
+      "pipelineSteps": [
+        {
+          "hop": "HOP 01",
+          "stage": "Edge & Identity",
+          "title": "Perimeter WAF, Federated OIDC & DPoP Token Binding",
+          "service": "Cloud Armor • IAP • IAM STS",
+          "mechanism": "Strips unauthenticated X-Tenant-Id headers at the L7 load balancer, verifies Google Workspace or Microsoft Entra ID OIDC JWTs, and exchanges credentials via RFC 8693 OBO.",
+          "invariant": "Cryptographic Claim: tenant_id + tier + DPoP (RFC 9449 jkt)",
+          "gate": "HTTP 401 on Spoofed Header or Replayed Bearer Token"
+        },
+        {
+          "hop": "HOP 02",
+          "stage": "Registry Discovery",
+          "title": "Tenant-Scoped Agent & MCP Tool Catalog Filtering",
+          "service": "Agent Engine Registry",
+          "mechanism": "Evaluates the signed TenantSecurityContext against Agent Engine Registry metadata before LLM tool-binding, returning only shared platform tools and tenant-owned private agents.",
+          "invariant": "Catalog Predicate: resource.visibility IN (\"shared\", ctx.tenant_id)",
+          "gate": "HTTP 403 Forbidden on Cross-Tenant Agent or MCP Discovery"
+        },
+        {
+          "hop": "HOP 03",
+          "stage": "Runtime & Memory",
+          "title": "Sandboxed ADK Execution, L1–L5 Memory & Quota Bulkheads",
+          "service": "Agent Engine • Memorystore Valkey",
+          "mechanism": "Executes agent reasoning inside gVisor-isolated Cloud Run v2 / Agent Engine sandboxes, partitions L1–L5 Memory Bank namespaces, and enforces per-tenant RPM and thinkingLevel / maxOutputTokens caps.",
+          "invariant": "Namespace: mem://{tenant_id}/L1..L5 • Cap: 4k (Std) / 8k (Ent)",
+          "gate": "HTTP 429 on RPM Burst • HTTP 403 on Cross-Namespace Read"
+        },
+        {
+          "hop": "HOP 04",
+          "stage": "Safety & DLP",
+          "title": "Bidirectional Model Armor Screening & Sensitive Data Redaction",
+          "service": "Model Armor • Sensitive Data Protection",
+          "mechanism": "Screens ingress prompts and retrieved RAG chunks for prompt injection/jailbreaks, enforces tenant Natural Language Constraints (NLCs), and redacts egress PII/PCI/IBAN tokens.",
+          "invariant": "Policy: inspectContent + deidentifyContent + Tenant NLC Rules",
+          "gate": "HTTP 400 on Prompt Injection • HTTP 422 on NLC Policy Breach"
+        },
+        {
+          "hop": "HOP 05",
+          "stage": "Data & FinOps",
+          "title": "Transactional Row-Level Security, CMEK & Zero-PII Telemetry",
+          "service": "AlloyDB RLS • Cloud KMS • BigQuery",
+          "mechanism": "Binds parameterized PostgreSQL session context (app.current_tenant_id) for mandatory Row-Level Security, verifies Cloud KMS CMEK liveness, and streams zero-PII OTel spans to BigQuery.",
+          "invariant": "SQL: SET LOCAL app.current_tenant_id • OTel Chargeback Ledger",
+          "gate": "0 Unauthorized Rows • HTTP 423 Locked on CMEK Revocation"
+        }
+      ],
+      "bullets": [
+        "Hop 1 · Edge WAF & Identity Binding: Cloud Armor and IAP/STS mint a DPoP-bound TenantSecurityContext across Pooled, Siloed, and Hybrid deployments.",
+        "Hop 2 · Registry Discovery Filtering: Agent Engine Registry filters shared and private agents by tenant visibility before prompt assembly.",
+        "Hop 3 · Sandboxed Runtime, Memory & Quotas: Enforces L1–L5 Memory Bank namespaces, Valkey RPM bulkheads, and MEDIUM/4k vs HIGH/8k reasoning caps (plus CMEK heartbeat in Silos).",
+        "Hop 4 · Bidirectional Model Armor & DLP: Blocks prompt injection (400) and semantic NLC violations (422) while masking egress IBAN/SWIFT/PAN PII.",
+        "Hop 5 · Transactional RLS, CMEK & FinOps: Enforces AlloyDB Row-Level Security or dedicated CMEK spoke storage and logs zero-PII OTel spans to BigQuery."
+      ]
+    },
+    {
+      "heading": "What’s next · 3-Stage Technical Solution Lifecycle & GA Feature Drop-In Continuity",
+      "layout": "cards",
+      "bullets": [
+        "Stage 1 (Commercial Self-Service Onboarding · Pattern A Pool): Provision Standard tenants in <50ms via Firestore metadata into the 120 RPM Pool shared pool with 90% prefix caching, AlloyDB RLS, and 10/10 breach defenses.",
+        "Stage 2 (Zero-Downtime Enterprise Tier Promotion · Pattern C PSC Spoke): Upgrade expanding tenants live via the 3-phase state machine (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) over Private Service Connect (`0` dropped sessions).",
+        "Stage 3 (Regulated Sovereign Vault & <60s Kill-Switch · Pattern B Silo): Stamp out dedicated per-tenant GCP projects (`3.6-terraform-silo-blueprint`) with VPC-SC, IAM PAB, air-gapped Gemma 3 27B, and `<60s` `HTTP 423` CMEK revocation.",
+        "Seamless EAP-to-GA Drop-In Continuity (`GAP-01..05`): All 5 compensating controls in `core-cymbal-agent/` protect production workloads today and swap cleanly as native Agent Registry tenant ACLs and per-tenant Memory CMEK reach GA."
+      ],
+      "specs": [
+        {
+          "stack": "Deliverables: WS1 Taxonomy + WS2 Pooled Runtime + 2.6 Terraform Starter",
+          "sla": "Gate: 10/10 Breach Simulations PASS & 89.1% Prefix Cache Savings Verified (120 RPM Pool Floor)",
+          "tag": "Stage 1: Pattern A Pooled Tier"
+        },
+        {
+          "stack": "Deliverables: WS4 Hybrid PSC Router + 3-Phase Migrator + 4.6 Terraform PSC",
+          "sla": "Gate: 4/4 Zero-Downtime Tier Promotion Tests PASS (0ms Lag, 0 Dropped Chats, 74% TCO Savings)",
+          "tag": "Stage 2: Pattern C Hybrid PSC Tier"
+        },
+        {
+          "stack": "Deliverables: WS3 Sovereign Silo Engine + 3.6 Terraform Silo Blueprint",
+          "sla": "Gate: 6/6 Sovereign Perimeter & Sub-60s HTTP 423 CMEK Kill-Switch Tests PASS (600 RPM Silo Floor)",
+          "tag": "Stage 3: Pattern B Sovereign Tier"
+        },
+        {
+          "stack": "pattern-a-pooled/eap-and-product-gap-tracker.md",
+          "sla": "All Compensating Controls Active Today; Seamless Drop-In Swap as GA Features Ship",
+          "tag": "Product Roadmap Continuity"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "decision-guide-tree-and-agentic-triad",
+      "figure": "Figure 1",
+      "title": "Part 5 Capstone: Executive Topology Decision Guide & The Multi-Tenant Agentic Triad",
+      "talkingPoints": [
+        "Zone 1 (1. The 2-Question Executive Topology Selector): Evaluates `Decision inputs` (`Step 1`), `Q1 · Compliance gate` (`100% mandate VPC-SC or air-gap?` at `Step 2`), and `Q2 · Tier gate` (`Multi-tier Standard + Enterprise?` at `Step 3`).",
+        "Zone 2 (2. The Agentic Triad · 80% Reusable Core): Unifies `Pillar 1 • Zero-Trust 5-Hop`, `Pillar 2 • Predictable FinOps`, and `Pillar 3 • Zero-PII OTel Chargeback` (`Step 7`) above the `AGENTIC TRIAD CORE` banner.",
+        "Pattern B Outcome Column (`Q1 = YES` -> `Step 4`): Provisions `Per-Tenant Project & VPC-SC` (`IAM PAB + KMS CMEK 423`) and `Dedicated Agent & Gemma 3` (`600 RPM • HIGH/8k maxOut • 6/6 tests`).",
+        "Pattern A Outcome Column (`Q2 = NO` -> `Step 5`): Provisions `Shared Agent Engine Pool` (`120 RPM • MEDIUM/4k maxOut • 90% cache`) and `Shared AlloyDB & BigQuery RLS` (`FORCE RLS • 10/10 breach tests`).",
+        "Pattern C Outcome Column (`Q2 = YES` -> `Step 6`): Provisions `Hybrid Router & PSC Hub` (`Pool + PSC 10.10.0.50`) and `3-Phase Live Tier Migrator` (`0-downtime upgrade • 4/4 tests`)."
+      ]
+    }
+  ],
+  "takeaways": [
+    "Resolve Regulatory Mandates Before Product Packaging: Always evaluate whether compliance requires physical per-tenant projects (Gate 1 -> Pattern B) before choosing between single-tier (Pattern A) and multi-tier (Pattern C).",
+    "Standardize on One 5-Hop Security Pipeline Across All Tiers: Keep 80% of your Python ADK application code identical across Pooled, Siloed, and Hybrid environments.",
+    "Treat Pooled (Tier 1), Hybrid (Tier 2), and Siloed (Tier 3) as One Continuous Platform: Use Firestore routing metadata and Private Service Connect to move tenants across tiers without changing URLs or rewriting agents.",
+    "Balance All Three Pillars of the Agentic Triad: Combining 5-hop zero-trust security, 90% prefix caching + Valkey bulkheads, and zero-PII BigQuery OTel chargeback protects both CISO compliance and CFO margins.",
+    "Gate Every Production Release on the 13-Point Forensic & 20-Test Simulation Suite: Run `python3 -B scripts/run_deep_forensic_audit.py` to certify code, diagrams, Terraform blueprints, and live GCP resources."
+  ],
+  "takeawaySpecs": [
+    {
+      "stack": "Gate 1: Physical Silo Mandate? -> Gate 2: Single vs. Multi-Tier SaaS Packaging?",
+      "sla": "Provides CISO, CFO & VP Engineering Alignment in Under 15 Minutes",
+      "tag": "Takeaway 1: Executive Decision Tree"
+    },
+    {
+      "stack": "core-cymbal-agent/ • Hops 1–5 Enforced Identically in Patterns A, B & C",
+      "sla": "Eliminates Multi-Branch Maintenance & Guarantees Uniform Security Posture",
+      "tag": "Takeaway 2: 80% Reusable Core"
+    },
+    {
+      "stack": "Private Service Connect (PSC) + 3-Phase Live Tier Migration Engine",
+      "sla": "Zero-Downtime Tenant Promotion from 120 RPM Pool to 600 RPM Silo Dedicated Spoke",
+      "tag": "Takeaway 3: Elastic Tier Mobility"
+    },
+    {
+      "stack": "Security (5 Hops) + Economics (90% Cache / Valkey) + FinOps (BigQuery OTel)",
+      "sla": "89.1% Token Cost Reduction • 74% Portfolio Cloud Savings • 99.99% Uptime SLA",
+      "tag": "Takeaway 4: The Agentic Triad"
+    },
+    {
+      "stack": "scripts/run_deep_forensic_audit.py • 13/13 Forensic Gates • 20/20 Simulations",
+      "sla": "100% Automated Verification Across Code, Diagrams, Slides & Live GCP Resources",
+      "tag": "Takeaway 5: Continuous Governance"
+    }
+  ],
+  "callToAction": "Walk through the 2-question topology decision tree with your architecture and security review boards, execute the 20-assertion verification suite, and deploy the 3-stage elastic multi-tenant architecture.",
+  "slideSpeakerNotes": [
+    {
+      "slide": 1,
+      "totalSlides": 12,
+      "title": "Act I · Executive Title Cover & 3-Act Briefing Map",
+      "whyHere": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.",
+      "whatIsHappening": "Welcome to Part 5, the capstone session of our multi-tenant agentic AI series. Here we bring Patterns A, B, and C together into a practical executive decision framework and show how your engineering team can support all three deployment models while maintaining a single, unified codebase.",
+      "whatComesNext": "With that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture.",
+      "fullText": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.\n\nWelcome to Part 5, the capstone session of our multi-tenant agentic AI series. Here we bring Patterns A, B, and C together into a practical executive decision framework and show how your engineering team can support all three deployment models while maintaining a single, unified codebase.\n\nWith that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture."
+    },
+    {
+      "slide": 2,
+      "totalSlides": 12,
+      "title": "Act I · Customer Use Cases, Competing Tenant Profiles & Cloud Stack",
+      "whyHere": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.",
+      "whatIsHappening": "Look at the portfolio view on this slide: as an enterprise AI platform scales, you are no longer choosing just one pattern, you are running a portfolio. You have hundreds of commercial accounts running profitably in Pattern A’s shared pool, regulated financial and healthcare accounts isolated in Pattern B’s sovereign vaults, and growing mid-market accounts graduating through Pattern C’s hybrid bridge. The business imperative is serving all of them without tripling your engineering headcount or splitting your product into incompatible forks.",
+      "whatComesNext": "Now that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3.",
+      "fullText": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.\n\nLook at the portfolio view on this slide: as an enterprise AI platform scales, you are no longer choosing just one pattern, you are running a portfolio. You have hundreds of commercial accounts running profitably in Pattern A’s shared pool, regulated financial and healthcare accounts isolated in Pattern B’s sovereign vaults, and growing mid-market accounts graduating through Pattern C’s hybrid bridge. The business imperative is serving all of them without tripling your engineering headcount or splitting your product into incompatible forks.\n\nNow that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3."
+    },
+    {
+      "slide": 3,
+      "totalSlides": 12,
+      "title": "Act I · Architectural Options & Decision Matrix",
+      "whyHere": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.",
+      "whatIsHappening": "This master decision matrix is the single reference chart for your leadership, sales engineering, and architecture teams. Across twelve critical dimensions, from blast radius, encryption control, and regulatory posture to unit economics, onboarding speed, and live tier mobility, it compares Pattern A, Pattern B, and Pattern C side-by-side, paired with the four deterministic rules at the bottom for picking the right topology for every customer contract.",
+      "whatComesNext": "With our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint.",
+      "fullText": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.\n\nThis master decision matrix is the single reference chart for your leadership, sales engineering, and architecture teams. Across twelve critical dimensions, from blast radius, encryption control, and regulatory posture to unit economics, onboarding speed, and live tier mobility, it compares Pattern A, Pattern B, and Pattern C side-by-side, paired with the four deterministic rules at the bottom for picking the right topology for every customer contract.\n\nWith our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint."
+    },
+    {
+      "slide": 4,
+      "totalSlides": 12,
+      "title": "Act II (Level 1 Zoom) · 3-Zone Logical Security & Trust Boundary",
+      "whyHere": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.",
+      "whatIsHappening": "How do we support three distinct infrastructure topologies without maintaining three separate software products? This diagram illustrates our 80/20 code-reuse architecture across three logical zones. Eighty percent of our platform, shown across Zone 1 and Zone 2, including the entire five-hop identity, registry, memory, guardrail, and ADK agent reasoning engine, is 100% identical Python code. Only the bottom twenty percent infrastructure adapter in Zone 3 swaps between shared AlloyDB Row-Level Security, dedicated sovereign CMEK silos, or Private Service Connect endpoints via environment configuration.",
+      "whatComesNext": "Now that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone.",
+      "fullText": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.\n\nHow do we support three distinct infrastructure topologies without maintaining three separate software products? This diagram illustrates our 80/20 code-reuse architecture across three logical zones. Eighty percent of our platform, shown across Zone 1 and Zone 2, including the entire five-hop identity, registry, memory, guardrail, and ADK agent reasoning engine, is 100% identical Python code. Only the bottom twenty percent infrastructure adapter in Zone 3 swaps between shared AlloyDB Row-Level Security, dedicated sovereign CMEK silos, or Private Service Connect endpoints via environment configuration.\n\nNow that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone."
+    },
+    {
+      "slide": 5,
+      "totalSlides": 12,
+      "title": "Act II (Level 2 Zoom) · Figure 1 Official Google Cloud Physical Blueprint",
+      "whyHere": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.",
+      "whatIsHappening": "Zooming into Figure 1, our capstone Google Cloud physical blueprint unites two core innovations in one view. On the left and center, you see our two-question topology decision router and five-hop governance hub. On the right, inside the execution spokes, you see what we call the Multi-Tenant Agentic Triad: combining Shared Platform Agents built by your core team, Private Tenant-Only Agents provisioned by enterprise customers like FinVault, and Dynamic Cloud Storage Skills that inject custom domain runbooks at runtime without redeploying containers.",
+      "whatComesNext": "While this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time.",
+      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into Figure 1, our capstone Google Cloud physical blueprint unites two core innovations in one view. On the left and center, you see our two-question topology decision router and five-hop governance hub. On the right, inside the execution spokes, you see what we call the Multi-Tenant Agentic Triad: combining Shared Platform Agents built by your core team, Private Tenant-Only Agents provisioned by enterprise customers like FinVault, and Dynamic Cloud Storage Skills that inject custom domain runbooks at runtime without redeploying containers.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
+    },
+    {
+      "slide": 6,
+      "totalSlides": 12,
+      "title": "Act II (Level 3 Zoom) · 5-Actor Chronological Request Lifeline",
+      "whyHere": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.",
+      "whatIsHappening": "Following a customer request chronologically across this five-actor sequence shows how the Agentic Triad and our five-hop guardrails work in harmony. At Hop 1 and Hop 2, the platform verifies the caller’s identity and dynamically filters the agent catalog so FinVault sees both the shared diagnostic agent and its private regulatory agent, while RetailStream sees only the shared agent. At Hop 3, the runtime loads tenant-specific skills from Cloud Storage and locks into the five-level memory hierarchy. At Hop 4, active natural-language compliance rules block any prompt that violates company policy before the model or Hop 5 data tools ever execute.",
+      "whatComesNext": "Having watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7.",
+      "fullText": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.\n\nFollowing a customer request chronologically across this five-actor sequence shows how the Agentic Triad and our five-hop guardrails work in harmony. At Hop 1 and Hop 2, the platform verifies the caller’s identity and dynamically filters the agent catalog so FinVault sees both the shared diagnostic agent and its private regulatory agent, while RetailStream sees only the shared agent. At Hop 3, the runtime loads tenant-specific skills from Cloud Storage and locks into the five-level memory hierarchy. At Hop 4, active natural-language compliance rules block any prompt that violates company policy before the model or Hop 5 data tools ever execute.\n\nHaving watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7."
+    },
+    {
+      "slide": 7,
+      "totalSlides": 12,
+      "title": "Act II (Level 4 Zoom) · Wire-Level Payload & Cryptographic Context Transformation",
+      "whyHere": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.",
+      "whatIsHappening": "Opening up the wire-level governance payload here shows how all of those capstone controls travel inside a single immutable context object. From left to right, the untrusted caller payload is transformed into a sealed passport carrying the tenant’s tier, their visible agent catalog, their dynamic skill URIs, their five-level memory namespace lock, and a zero-PII SHA-256 audit hash, ensuring that every log line streamed to BigQuery is 100% traceable without ever leaking sensitive customer text.",
+      "whatComesNext": "On Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?",
+      "fullText": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.\n\nOpening up the wire-level governance payload here shows how all of those capstone controls travel inside a single immutable context object. From left to right, the untrusted caller payload is transformed into a sealed passport carrying the tenant’s tier, their visible agent catalog, their dynamic skill URIs, their five-level memory namespace lock, and a zero-PII SHA-256 audit hash, ensuring that every log line streamed to BigQuery is 100% traceable without ever leaking sensitive customer text.\n\nOn Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?"
+    },
+    {
+      "slide": 8,
+      "totalSlides": 12,
+      "title": "Act III · Deterministic Fail-Closed Circuit Breakers & Recovery Loop",
+      "whyHere": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?",
+      "whatIsHappening": "In Day-2 production operations, this closed-loop circuit breaker protects all three patterns continuously. Whether a user attempts to invoke a private agent belonging to another company, submits a prompt that violates a regulated customer’s natural-language compliance rule, exceeds their thinkingLevel/maxOutputTokens budget, or revokes a sovereign encryption key, the pipeline fails closed with a specific HTTP status code and streams a redacted OpenTelemetry alert to BigQuery in real time.",
+      "whatComesNext": "Now that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them.",
+      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nIn Day-2 production operations, this closed-loop circuit breaker protects all three patterns continuously. Whether a user attempts to invoke a private agent belonging to another company, submits a prompt that violates a regulated customer’s natural-language compliance rule, exceeds their thinkingLevel/maxOutputTokens budget, or revokes a sovereign encryption key, the pipeline fails closed with a specific HTTP status code and streams a redacted OpenTelemetry alert to BigQuery in real time.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
+    },
+    {
+      "slide": 9,
+      "totalSlides": 12,
+      "title": "Act III · Adversarial Breach Matrix & Compensating Controls",
+      "whyHere": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.",
+      "whatIsHappening": "This master verification ledger consolidates all twenty automated simulation tests across the entire program, combining the ten Shared Pool breach tests from Part 2, the six Sovereign Silo and kill-switch tests from Part 3, and the four Hybrid Private Service Connect and live tier migration tests from Part 4 into one continuous integration gate.",
+      "whatComesNext": "A verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console.",
+      "fullText": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.\n\nThis master verification ledger consolidates all twenty automated simulation tests across the entire program, combining the ten Shared Pool breach tests from Part 2, the six Sovereign Silo and kill-switch tests from Part 3, and the four Hybrid Private Service Connect and live tier migration tests from Part 4 into one continuous integration gate.\n\nA verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console."
+    },
+    {
+      "slide": 10,
+      "totalSlides": 12,
+      "title": "Act III · Live Google Cloud Console & Commercial SaaS BEFORE vs. AFTER Verification Proof",
+      "whyHere": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.",
+      "whatIsHappening": "Here are the capstone Dual-Plane receipts from our live Google Cloud Console captures (13/13 verified 2880x1620 Retina screenshots across Model Armor, Cloud Armor WAF, BigQuery Pattern A RLS, BigQuery Pattern B CMEK Kill-Switch, Cloud KMS Keyring, Pattern C Hub and Spoke VPCs, Integration Connectors, and Cloud Run Federation Hub) paired with 6/6 live commercial Atlassian Jira Cloud and ThoughtSpot Cloud captures (19/19 total verified proofs across 9/9 BEFORE-to-AFTER pairs) confirming that the entire 27-file codebase, all fourteen official architecture blueprints, all 20/20 Intra-Cloud GCP runtime simulations, all 30/30 Inter-Cloud 10-SaaS AWS AgentCore MCP flows (60/60 assertions), and all 13/13 forensic gates pass at 100%.",
+      "whatComesNext": "With the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways.",
+      "fullText": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.\n\nHere are the capstone Dual-Plane receipts from our live Google Cloud Console captures (13/13 verified 2880x1620 Retina screenshots across Model Armor, Cloud Armor WAF, BigQuery Pattern A RLS, BigQuery Pattern B CMEK Kill-Switch, Cloud KMS Keyring, Pattern C Hub and Spoke VPCs, Integration Connectors, and Cloud Run Federation Hub) paired with 6/6 live commercial Atlassian Jira Cloud and ThoughtSpot Cloud captures (19/19 total verified proofs across 9/9 BEFORE-to-AFTER pairs) confirming that the entire 27-file codebase, all fourteen official architecture blueprints, all 20/20 Intra-Cloud GCP runtime simulations, all 30/30 Inter-Cloud 10-SaaS AWS AgentCore MCP flows (60/60 assertions), and all 13/13 forensic gates pass at 100%.\n\nWith the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways."
+    },
+    {
+      "slide": 11,
+      "totalSlides": 12,
+      "title": "Act III · 3-Pillar Well-Architected Solution Summary",
+      "whyHere": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.",
+      "whatIsHappening": "As we wrap up the series for our executive, business, and technical leaders, remember these three foundational takeaways. First, you never have to choose between SaaS gross margins and enterprise compliance, Patterns A, B, and C let you offer both from one platform. Second, the Agentic Triad lets every customer customize their AI agents and skills safely without forking your codebase. And third, our 80/20 architecture and automated twenty-test harness keep engineering velocity high and operational risk near zero.",
+      "whatComesNext": "With those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next.",
+      "fullText": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.\n\nAs we wrap up the series for our executive, business, and technical leaders, remember these three foundational takeaways. First, you never have to choose between SaaS gross margins and enterprise compliance, Patterns A, B, and C let you offer both from one platform. Second, the Agentic Triad lets every customer customize their AI agents and skills safely without forking your codebase. And third, our 80/20 architecture and automated twenty-test harness keep engineering velocity high and operational risk near zero.\n\nWith those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next."
+    },
+    {
+      "slide": 12,
+      "totalSlides": 12,
+      "title": "Act III · What's Next: Series Roadmap & Engineering Deliverables",
+      "whyHere": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.",
+      "whatIsHappening": "To put this architecture to work immediately, your team has full access to our 27-file production codebase, the three Terraform infrastructure starters for Patterns A, B, and C, and the eight-stage Google Cloud Shell runbook. Thank you all, let’s open the floor for executive and technical questions or jump directly into a live run of the simulation workbench.",
+      "whatComesNext": "That completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench.",
+      "fullText": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.\n\nTo put this architecture to work immediately, your team has full access to our 27-file production codebase, the three Terraform infrastructure starters for Patterns A, B, and C, and the eight-stage Google Cloud Shell runbook. Thank you all, let’s open the floor for executive and technical questions or jump directly into a live run of the simulation workbench.\n\nThat completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench."
+    }
+  ]
+}

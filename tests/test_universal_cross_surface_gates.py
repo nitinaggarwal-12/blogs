@@ -54,8 +54,8 @@ TERRAFORM_BIN = Path(shutil.which("terraform") or "/usr/bin/terraform")
 def _find_cached_tf_plugin_dir() -> Path | None:
     """Locate an already-initialized local `.terraform/providers` tree for offline `terraform init`."""
     candidates = [
-        ROOT_DIR / "examples/blog-01-5hop-baseline/terraform/.terraform/providers",
-        ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/.terraform/providers",
+        ROOT_DIR / "examples/pattern-a-pooled/baseline-5hop/terraform/.terraform/providers",
+        ROOT_DIR / "pattern-b-sovereign-silo/terraform-silo-blueprint/.terraform/providers",
     ]
     for c in candidates:
         if c.is_dir():
@@ -336,7 +336,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
 
         # Also enforce across ALL 28 PPTX slide decks
         pptx_files = sorted((ROOT_DIR / "slides").glob("*.pptx"))
-        self.assertGreaterEqual(len(pptx_files), 10)
+        self.assertGreaterEqual(len(pptx_files), 7)
         for pptx in pptx_files:
             with zipfile.ZipFile(pptx, "r") as zf:
                 for sn in sorted(zf.namelist()):
@@ -435,7 +435,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
     # -------------------------------------------------------------------------
     def test_gate_u05_all_28_pptx_decks_and_all_5_cloud_shell_starters(self) -> None:
         pptx_files = sorted((ROOT_DIR / "slides").glob("*.pptx"))
-        self.assertGreaterEqual(len(pptx_files), 10)
+        self.assertGreaterEqual(len(pptx_files), 7)
         for pptx in pptx_files:
             with zipfile.ZipFile(pptx, "r") as zf:
                 for sn in sorted(zf.namelist()):
@@ -454,7 +454,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                         )
 
         # All 5 Cloud Shell runnable starters must enforce strict Bearer auth with 0 trace-header bypasses
-        starters = sorted((ROOT_DIR / "examples").glob("blog-*/app/main.py"))
+        starters = sorted((ROOT_DIR / "examples").rglob("app/main.py"))
         self.assertEqual(len(starters), 5)
         for mp in starters:
             src = mp.read_text(encoding="utf-8")
@@ -550,16 +550,16 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertIn('data-testid="blog-top-gdoc-link"', idx_txt)
         meet_js_txt = (ROOT_DIR / "js/blog_meet_player.js").read_text(encoding="utf-8")
         self.assertIn('blog-meet-runbook-slides-link', meet_js_txt)
-        ws2_manifest = json.loads((ROOT_DIR / "recordings/ws2/meet_recording_manifest.json").read_text(encoding="utf-8"))
+        ws2_manifest = json.loads((ROOT_DIR / "recordings/pattern-a-pooled/meet_recording_manifest.json").read_text(encoding="utf-8"))
         self.assertIn(
             "1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s",
             str(ws2_manifest.get("runbookSlidesUrl", "")),
             "[Gate U-07] WS2 meet_recording_manifest.json must link the 20-Slide Live Implementation Runbook",
         )
         self.assertIn(
-            'data-testid="ov-ws2-live-runbook-chip"',
+            'data-testid="ov-pattern-a-live-runbook-chip"',
             tab_ov_txt,
-            "[Gate U-07] Overview WS2 card header must surface the Live Runbook (20) chip directly",
+            "[Gate U-07] Overview Pattern A card header must surface the Live Runbook (20) chip directly",
         )
         self.assertIn(
             "v.startsWith('VIEW:')",
@@ -583,7 +583,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertNotIn("Agent Engine", (ROOT_DIR / "js/data.js").read_text(encoding="utf-8"))
         self.assertNotIn(
             "Agent Engine",
-            (ROOT_DIR / "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md").read_text(encoding="utf-8"),
+            (ROOT_DIR / "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md").read_text(encoding="utf-8"),
         )
         self.assertNotIn(
             "Agent Engine",
@@ -621,12 +621,12 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         import xml.etree.ElementTree as ET
 
         nda_pptx_allowlist = {
-            "geap-multi-tenancy-all-workstreams-editable-slides.pptx",
+            "multi-tenant-ai-master-deck.pptx",
             "ws1-executive-solution-deck.pptx",
             "ws1-reference-architecture-editable-slides.pptx",
-            "ws2-pattern-a-pooled-editable-slides.pptx",
-            "ws3-pattern-b-siloed-editable-slides.pptx",
-            "ws4-pattern-c-hybrid-editable-slides.pptx",
+            "pattern-a-pooled-editable-slides.pptx",
+            "pattern-b-sovereign-siloed-editable-slides.pptx",
+            "pattern-c-hybrid-psc-editable-slides.pptx",
             "ws5-wrap-up-editable-slides.pptx",
         }
         hard_internal_leak_re = re.compile(
@@ -636,7 +636,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         proprietary_re = re.compile(r"Proprietary\s*\+\s*Confidential", re.I)
 
         office_files = sorted(list((ROOT_DIR / "slides").glob("*.pptx")) + list((ROOT_DIR / "docs/word").glob("*.docx")))
-        self.assertGreaterEqual(len(office_files), 18)
+        self.assertGreaterEqual(len(office_files), 13)
         for of in office_files:
             texts: list[str] = []
             with zipfile.ZipFile(of, "r") as zf:
@@ -709,7 +709,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
 
         atlas = json.loads((ROOT_DIR / "data/slide_diagrams_atlas.json").read_text(encoding="utf-8"))
         items = atlas.get("items", [])
-        self.assertEqual(len(items), 68)
+        self.assertEqual(len(items), 73)
         gif_urls = [it["assets"]["animatedGifUrl"] for it in items]
         self.assertEqual(
             len(gif_urls),
@@ -804,16 +804,16 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         )
 
         cvm = json.loads((ROOT_DIR / "slides/cloud_viewer_manifest.json").read_text(encoding="utf-8"))
-        bm = cvm["slides"]["BARE_MIN_12"]
+        bm = cvm["slides"]["COMPENDIUM"]
         self.assertIn(
             "1K7XrzuhVxGDuuj33a3qK4onYXnSHr3Povzuj5LnEEnc",
             bm.get("mirrorGoogleSlidesIds", []),
-            "[Gate U-10] BARE_MIN_12 mirror ID missing from slides/cloud_viewer_manifest.json",
+            "[Gate U-10] COMPENDIUM mirror ID missing from slides/cloud_viewer_manifest.json",
         )
         self.assertRegex(
             str(bm.get("mirrorSyncedSha256") or ""),
             r"^[0-9a-f]{64}$",
-            "[Gate U-10] BARE_MIN_12 mirrorSyncedSha256 must be a valid SHA-256 hex digest",
+            "[Gate U-10] COMPENDIUM mirrorSyncedSha256 must be a valid SHA-256 hex digest",
         )
 
         bridge_txt = (ROOT_DIR / "scripts/sync_google_workspace_bridge.py").read_text(encoding="utf-8")
@@ -1107,9 +1107,9 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
 
         # WIF & Memory Bank CEL Terraform invariant: deterministic sha256() naming (never md5())
         for wif_tf in (
-            ROOT_DIR / "workstream-2-pattern-a-pooled/2.6-terraform-starter/wif_and_memory_cel.tf",
-            ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/wif_and_memory_cel.tf",
-            ROOT_DIR / "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf",
+            ROOT_DIR / "pattern-a-pooled/terraform-starter/wif_and_memory_cel.tf",
+            ROOT_DIR / "pattern-b-sovereign-silo/terraform-silo-blueprint/wif_and_memory_cel.tf",
+            ROOT_DIR / "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf",
         ):
             self.assertTrue(wif_tf.is_file(), f"[Gate U-14] Missing {wif_tf.relative_to(ROOT_DIR)}")
             wt = wif_tf.read_text(encoding="utf-8")
@@ -1118,7 +1118,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             self.assertIn("aiplatform.googleapis.com/memoryScope", wt)
 
         # WS4 Hybrid Spoke SQL must enforce AS RESTRICTIVE on INSERT as well as UPDATE where INSERT is granted
-        ws4_sql = (ROOT_DIR / "workstream-4-pattern-c-hybrid/4.3-solution-implementation/hybrid_spoke_rbac_rls.sql").read_text(encoding="utf-8")
+        ws4_sql = (ROOT_DIR / "pattern-c-hybrid-psc/solution-implementation/hybrid_spoke_rbac_rls.sql").read_text(encoding="utf-8")
         self.assertRegex(ws4_sql, r"AS\s+RESTRICTIVE\s+FOR\s+INSERT")
         self.assertRegex(ws4_sql, r"AS\s+RESTRICTIVE\s+FOR\s+UPDATE")
 
@@ -1128,7 +1128,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         import zipfile as _zf
         import xml.etree.ElementTree as _ET
         docx_files = sorted((ROOT_DIR / "docs/word").glob("*.docx"))
-        self.assertGreaterEqual(len(docx_files), 7)
+        self.assertGreaterEqual(len(docx_files), 6)
         for dxp in docx_files:
             with _zf.ZipFile(dxp, "r") as zf:
                 sxml = zf.read("word/styles.xml").decode("utf-8", "replace")
@@ -1231,7 +1231,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             (r"(?i)\b4-key\s+(?:IAM\s+)?CEL\b", "conflates Control 1 4-key scope with Control 2 IAM memoryScope CEL"),
         )
         targets = sorted((root / "blogs").glob("*.md")) + sorted((root / "docs" / "internal-guides").glob("*.md")) + [
-            root / "docs" / "END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
+            root / "docs" / "MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
             root / "docs" / "EXECUTIVE-BLOG-SUMMARIES-AND-CONTENT-DIRECTORY.md",
         ]
         for fp in targets:
@@ -1244,7 +1244,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             self.assertNotIn("app.current_tenant_id", txt, f"[Gate U-16] {rel}: SQL GUC mismatch (use app.current_tenant)")
 
         docx_files = sorted((root / "docs" / "word").glob("*.docx"))
-        self.assertGreaterEqual(len(docx_files), 7, "[Gate U-16] expected 7 exported docs/word/*.docx files")
+        self.assertGreaterEqual(len(docx_files), 6, "[Gate U-16] expected 6 exported docs/word/*.docx files")
         for dp in docx_files:
             with zipfile.ZipFile(dp, "r") as zf:
                 xml_raw = zf.read("word/document.xml").decode("utf-8", errors="replace")
@@ -1260,7 +1260,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 self.assertGreater(dq1, 0, f"[Gate U-16] {rel}: missing Q1 Full Silo selector")
                 self.assertGreater(dq2, dq1, f"[Gate U-16] {rel}: Q1 Sovereignty must precede Q2 Data & Network Residency")
 
-        ws5 = (root / "blogs" / "ws5-decision-guide-and-agentic-triad.md").read_text(encoding="utf-8")
+        ws5 = (root / "blogs" / "decision-guide-agentic-triad.md").read_text(encoding="utf-8")
         q1_pos = ws5.find("Question 1 (Full Silo & Project Sovereignty)")
         q2_pos = ws5.find("Question 2 (Data & Network Residency")
         self.assertGreater(q1_pos, 0, "[Gate U-16] ws5 missing Q1 Full Silo & Project Sovereignty")

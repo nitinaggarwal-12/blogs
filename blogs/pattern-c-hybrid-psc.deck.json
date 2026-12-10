@@ -1,0 +1,458 @@
+{
+  "workstream": "WS4",
+  "deckTitle": "Pattern C · Dynamic Hybrid Hub-and-Spoke, PSC & Zero-Downtime Tier Migration (Part 4)",
+  "deckSubtitle": "Unifying high-margin Pooled Standard tenants and sovereign Enterprise spokes behind one SaaS URL using Private Service Connect (PSC) and a 3-phase zero-downtime live tier upgrade engine",
+  "tldr": [
+    "Unified SaaS Front Door: Pattern C fronts Standard pooled tenants (120 RPM) and Enterprise PSC spokes (600 RPM) behind one Global ALB URL.",
+    "Cryptographic Tier Routing: Cloud Armor, IAP, and the Hybrid Router verify OBO/DPoP tokens and query Firestore to dispatch per tenant tier.",
+    "Unidirectional PSC Bridges: Enterprise turns traverse NAT PSC endpoints (`10.10.0.50`) into dedicated spoke projects with zero VPC peering.",
+    "Zero-Downtime Tier Promotion: `SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY` promotes live tenants to Enterprise spokes with 0 dropped turns.",
+    "4/4 Automated Migration & Isolation Assertions Verified: Proves 0ms replication lag at cutover, 0 dropped active sessions, immediate MEDIUM/4k → HIGH/8k thinkingLevel & maxOutputTokens unlock, and zero global state bleed across instances."
+  ],
+  "tldrSpecs": [
+    {
+      "stack": "Central Hub Project (cymbal-hybrid-hub-prod) • Global External ALB + Cloud Armor + IAP",
+      "sla": "Single SaaS Hostname (`agents.cymbal.cloud`) Serving 10,000+ Multi-Tier Tenants",
+      "tag": "Unified SaaS Control Plane"
+    },
+    {
+      "stack": "Firestore Tenant Routing Table • Cross-Project Agent Engine Registry",
+      "sla": "Routes Standard -> pool://shared-runtime & Enterprise -> psc://tenant-spoke",
+      "tag": "Dynamic Tier Dispatch"
+    },
+    {
+      "stack": "Consumer PSC ForwardingRule (10.10.0.50) -> Producer ServiceAttachment (ACCEPT_MANUAL)",
+      "sla": "Unidirectional Hub-to-Spoke NAT • Spokes Reuse 10.40.0.0/20 with 0 CIDR Collisions",
+      "tag": "Private Service Connect (PSC)"
+    },
+    {
+      "stack": "pattern_c_hybrid_router_and_migrator.py • 3-Phase Live Tier Upgrade State Machine",
+      "sla": "Upgrades Active Standard Tenants to Enterprise Spokes with 0 Dropped Sessions",
+      "tag": "Zero-Downtime Tier Promotion"
+    },
+    {
+      "stack": "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/",
+      "sla": "4/4 Migration Assertions PASS • Instance-Scoped Profile Mutation (F-09 Verified)",
+      "tag": "Automated Cutover Proof"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Products used · Hub-and-Spoke Control Plane & Private Service Connect (PSC)",
+      "layout": "cards",
+      "bullets": [
+        "Central Ingress & Routing Hub (`cymbal-hybrid-hub-prod`): Hosts the Global External ALB, Cloud Armor WAF, IAP OIDC verifier, Cross-Project Agent Registry, and Firestore Tenant Routing Table.",
+        "Consumer PSC Endpoint in the Hub (`10.10.0.50`): The Hub VPC (`10.10.0.0/20`) binds an internal Private Service Connect forwarding rule directly to each Enterprise tenant’s spoke ServiceAttachment URI.",
+        "Producer ServiceAttachment in Each Spoke (`ACCEPT_MANUAL`): Each Enterprise spoke project exposes its private Cloud Run / GKE agent runtime via a `/24` PSC NAT subnet (`10.40.240.0/24`) whitelisting only the Hub project.",
+        "Zero CIDR Overlap & Unidirectional Security: Because PSC performs source NAT at the attachment boundary, all 1,000+ Enterprise spokes can reuse identical `10.40.0.0/20` VPC CIDRs and can never initiate reverse connections into the Hub."
+      ],
+      "specs": [
+        {
+          "stack": "Hub VPC: cymbal-pattern-c-hub-vpc (10.10.0.0/20) • Cloud Run Hybrid Router",
+          "sla": "Sub-2ms Tier Lookup in Firestore • Enforces Hop 1 OBO/DPoP & Hop 2 Catalog Filter",
+          "tag": "Zone 1: Central Routing Hub"
+        },
+        {
+          "stack": "google_compute_address (10.10.0.50) + google_compute_forwarding_rule (PSC Consumer)",
+          "sla": "Private Layer-4/7 Tunnel Across Project Boundaries Without Public IP Exposure",
+          "tag": "Hub Consumer PSC Endpoint"
+        },
+        {
+          "stack": "google_compute_service_attachment (connection_preference = ACCEPT_MANUAL)",
+          "sla": "Explicitly Whitelists Only cymbal-hybrid-hub-prod (Connection Limit = 10)",
+          "tag": "Spoke Producer Attachment"
+        },
+        {
+          "stack": "PSC NAT Subnet (cymbal-psc-nat-us-west1 / 10.40.240.0/24) • Identical Spoke CIDRs",
+          "sla": "Bypasses 25-Peer VPC Peering Quota & Guarantees One-Way Hub -> Spoke Traffic",
+          "tag": "Infinite Spoke Scalability"
+        }
+      ]
+    },
+    {
+      "heading": "Use cases · Multi-Tier SaaS Serving Standard Pool & Enterprise Spokes on One Google Cloud Stack",
+      "layout": "cards",
+      "bullets": [
+        "Unified SaaS Front Door (`cymbal-hybrid-hub-prod`): Standard and Enterprise customers connect to one public ALB hostname (`agents.cymbal.cloud`), where Cloud Armor, IAP, and the Cloud Run Hybrid Router resolve tier routes in Firestore.",
+        "Standard Commercial Tier Profile (RetailStream Baseline -> Live Promotion): Starts in the shared Pattern A pool (120 RPM Pool, 4,000-token cap, 120 RPM, AlloyDB RLS) and upgrades live mid-conversation into a dedicated Enterprise PSC spoke (`0` dropped turns).",
+        "Regulated Enterprise Spoke Profile (FinVault Spoke `10.10.0.50`): Traverses a unidirectional Private Service Connect endpoint into a dedicated VPC-SC & Cloud KMS CMEK spoke project (600 RPM Silo, 8,000-token budget, 600 RPM, private Agent Alpha).",
+        "Unified Hybrid Google Cloud Stack (`4.6` Dual-Provider Terraform): Combines Cloud Armor, IAP OBO/DPoP, Federated Agent Registry, Firestore Route Table, PSC `ServiceAttachment` (`/24` NAT), Datastream CDC, AlloyDB, and BigQuery OTel."
+      ],
+      "specs": [
+        {
+          "stack": "Global ALB • Cloud Armor • IAP STS • Cloud Run Hybrid Router • Firestore Route Table",
+          "sla": "Single SaaS Codebase & URL • Sub-2ms Cryptographic Tier Lookup (pool:// vs. psc://)",
+          "tag": "1. Unified Hybrid Control Plane"
+        },
+        {
+          "stack": "Route: pool://shared-runtime -> Live 3-Phase Promotion -> psc://10.10.0.51 (RetailStream)",
+          "sla": "Starts at 120 RPM Pool (4k Cap / 120 RPM) • Upgrades Live to Enterprise Spoke with 0 Dropped Chats",
+          "tag": "2. Land-and-Expand Tenant (RetailStream)"
+        },
+        {
+          "stack": "Route: psc://10.10.0.50 -> finvault-agent-spoke-psc (ACCEPT_MANUAL) • VPC-SC & CMEK",
+          "sla": "Tier: ENTERPRISE (600 RPM Silo) • 600 RPM • HIGH / 8k Token Cap • Reuses 10.40.0.0/20 CIDR",
+          "tag": "3. Sovereign Spoke Tenant (FinVault)"
+        },
+        {
+          "stack": "Private Service Connect (PSC) • Datastream CDC • AlloyDB RLS/CMEK • 4.6 Terraform Blueprint",
+          "sla": "74% Lower Portfolio Cloud TCO (950 Pool + 50 Spokes) • 4/4 Live Migration Tests PASS",
+          "tag": "4. Unified Pattern C Hybrid Stack"
+        }
+      ]
+    },
+    {
+      "heading": "Design alternatives · Cross-Project Connectivity & Live Tier Migration Comparison (Pattern C vs. Legacy)",
+      "layout": "table",
+      "tableHeaders": [
+        "Hybrid Connectivity Dimension",
+        "Dual Disconnected Products (Pool + Silo Fork)",
+        "Legacy VPC Network Peering Hub-and-Spoke",
+        "Pattern C: Private Service Connect (PSC) + Live Migrator"
+      ],
+      "tableColW": [
+        2.25,
+        3.25,
+        3.45,
+        3.583
+      ],
+      "tableRows": [
+        [
+          "SaaS front door & API surface",
+          "Two separate URLs & codebases (`app.cymbal.cloud` vs. `{tenant}.cymbal.cloud`)",
+          "Single Hub ALB, but flat Layer-3 routed network across tenant projects",
+          "Single SaaS URL (`agents.cymbal.cloud`) + Hop 1 Firestore cryptographic tier router"
+        ],
+        [
+          "Cross-project network topology",
+          "Public internet egress or manual per-customer IPsec VPN tunnels",
+          "Bidirectional VPC Peering (hard `25-peer` quota limit per Hub VPC)",
+          "Unidirectional PSC Consumer (`10.10.0.50`) -> Spoke `ServiceAttachment` (`1,000+` spokes)"
+        ],
+        [
+          "IP address & CIDR management",
+          "Manual non-overlapping CIDR spreadsheet per enterprise customer",
+          "Every spoke requires globally unique RFC 1918 subnets (CIDR exhaustion)",
+          "Zero CIDR overlap: `/24` PSC NAT allows all spokes to reuse identical `10.40.0.0/20`"
+        ],
+        [
+          "Lateral movement blast radius",
+          "Compromised shared control plane can reach external endpoints",
+          "Bidirectional L3 routes allow spoke-to-hub packet initiation if spoke is breached",
+          "Strictly unidirectional Hub -> Spoke NAT (`ACCEPT_MANUAL`, hub project allowlist)"
+        ],
+        [
+          "Standard -> Enterprise upgrade",
+          "Offline DB dump/restore window; new URL, new API keys & OAuth 3LO re-consent",
+          "Manual DB migration + DNS cutover; active user chat sessions dropped",
+          "3-phase live migrator (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `0` dropped sessions)"
+        ],
+        [
+          "1,000-tenant portfolio FinOps",
+          "2x engineering maintenance overhead + high customer churn on upgrade friction",
+          "Hard scaling ceiling at 25 Enterprise tenants per Hub VPC network",
+          "`74%` lower TCO (`950 Pooled + 50 Spokes` vs. `1,000 All-Siloed`) + `4/4` migration tests PASS"
+        ]
+      ],
+      "bullets": [],
+      "specs": []
+    },
+    {
+      "heading": "Design considerations · 5-Hop Pipeline Across Hybrid Pooled & PSC Paths",
+      "layout": "pipeline",
+      "pipelineSteps": [
+        {
+          "hop": "HOP 01",
+          "stage": "Hub Ingress & Tier",
+          "title": "Edge WAF, OBO/DPoP Minting & Firestore Tier Lookup",
+          "service": "Cloud Armor • IAP • Firestore Router",
+          "mechanism": "Strips spoofed headers at the Hub ALB, verifies Workspace or Entra ID OIDC tokens, and resolves the tenant’s live routing descriptor (`POOLED` vs. `PSC_SPOKE`) from Firestore.",
+          "invariant": "Signed JWT tenant_id -> Firestore Route (pool:// vs. psc://)",
+          "gate": "HTTP 401 on Spoofed Header • Zero Client-Controlled Route Override"
+        },
+        {
+          "hop": "HOP 02",
+          "stage": "Federated Catalog",
+          "title": "Cross-Project Agent Engine Registry & Tool Filtering",
+          "service": "Federated Agent Engine Registry",
+          "mechanism": "Merges shared pooled capabilities and tenant-owned PSC spoke agents into a single discovery view while hiding Enterprise-only agents from Standard callers.",
+          "invariant": "Visibility Filter Across Hub & Spoke Agent Descriptors",
+          "gate": "HTTP 403 on Cross-Tenant or Unlicensed Tier Tool Discovery"
+        },
+        {
+          "hop": "HOP 03",
+          "stage": "Tiered Dispatch",
+          "title": "Pooled Runtime (4k Cap) vs. Unidirectional PSC Spoke (8k Cap)",
+          "service": "Shared Cloud Run vs. PSC Spoke",
+          "mechanism": "Dispatches Standard turns to the shared pool (120 RPM, MEDIUM/4k maxOut) and tunnels Enterprise turns across `10.10.0.50` into the dedicated PSC spoke (600 RPM, HIGH/8k maxOut).",
+          "invariant": "Standard: 4k/120 RPM Pool • Enterprise: 8k/600 RPM PSC Spoke",
+          "gate": "Unidirectional PSC NAT Prevents Spoke-to-Hub Lateral Movement"
+        },
+        {
+          "hop": "HOP 04",
+          "stage": "Tiered Guardrails",
+          "title": "Pooled Model Armor Floor vs. Spoke Custom Regulatory DLP",
+          "service": "Model Armor • Sensitive Data Protection",
+          "mechanism": "Applies baseline prompt-injection and PCI screening in the shared pool while executing custom regulatory NLCs (OCC/HIPAA) and dedicated DLP templates inside each spoke.",
+          "invariant": "Per-Tier Safety Templates + Egress IBAN/SWIFT/PAN Redaction",
+          "gate": "HTTP 400 on Prompt Injection • HTTP 422 on Regulatory NLC Breach"
+        },
+        {
+          "hop": "HOP 05",
+          "stage": "State & Live Sync",
+          "title": "AlloyDB RLS / CMEK Spoke Vault & CDC Shadow Replication",
+          "service": "AlloyDB RLS • CMEK Spoke • Datastream",
+          "mechanism": "Isolates Standard rows via AlloyDB RLS, isolates Enterprise state in CMEK spoke databases, and streams CDC state during live tier promotions with unified BigQuery OTel billing.",
+          "invariant": "Pooled RLS <-> Spoke CMEK Vault • 0ms Lag CDC Cutover",
+          "gate": "0 Unauthorized Rows • HTTP 423 on Spoke CMEK Revocation"
+        }
+      ],
+      "bullets": [
+        "Hop 1 · Central Hub Authentication & Tier Resolution: Verifies OIDC identity at the Hub edge and looks up the authoritative pool:// or psc:// route in Firestore.",
+        "Hop 2 · Cross-Project Federated Agent Catalog: Resolves shared tools and private spoke agents while enforcing strict tenant visibility.",
+        "Hop 3 · Tiered Compute & PSC Dispatch: Routes Standard tenants to the shared 4k-cap pool and tunnels Enterprise tenants over Private Service Connect to their 8k-cap spoke.",
+        "Hop 4 · Tiered Model Armor & DLP: Enforces shared safety floors in the pool and custom regulatory NLC/DLP policies inside each Enterprise spoke.",
+        "Hop 5 · Hybrid Storage & Unified FinOps: Pairs pooled AlloyDB RLS and dedicated CMEK spoke databases with continuous BigQuery OTel chargeback."
+      ]
+    },
+    {
+      "heading": "Design considerations · Zero-Downtime Live Tier Migration Protocol (4/4 PASS)",
+      "layout": "table",
+      "tableHeaders": [
+        "Migration Phase & Test Gate",
+        "Control Plane & Infrastructure Action",
+        "Data, Session & Quota State Transition",
+        "Verified SLA & Assertion (4/4 PASS)"
+      ],
+      "tableColW": [
+        2.45,
+        3.25,
+        3.65,
+        3.183
+      ],
+      "tableRows": [
+        [
+          "Baseline (Pre-Upgrade)\nTest 1: Dual-Tier Routing",
+          "RetailStream (`STANDARD`) and FinVault (`ENTERPRISE`) send concurrent turns through the Hub Router.",
+          "RetailStream routes to `pool://shared-runtime` (4,000 token cap); FinVault routes via `psc://finvault-spoke` (8,000 cap).",
+          "Test 1 PASS: Verified deterministic tier routing & quota clamping prior to migration"
+        ],
+        [
+          "Phase 1: SHADOW_SYNC\nTest 2: Spoke Provision & CDC",
+          "Terraform provisions `cymbal-retailstream-silo-prod`, KMS CMEK, and PSC ServiceAttachment (`ACCEPT_MANUAL`).",
+          "Background CDC replicates RetailStream’s AlloyDB RLS rows and L1–L5 Memory Bank into the new CMEK spoke.",
+          "Test 2 PASS: `replication_lag_ms == 0` and PSC connection status `ACCEPTED` before cutover"
+        ],
+        [
+          "Phase 2: ATOMIC_CUTOVER\nTest 3: Firestore Route Flip",
+          "Single atomic transaction in Firestore updates RetailStream’s profile from `POOLED` to `HYBRID_PSC_SPOKE`.",
+          "Atomically binds `psc://retailstream-agent-spoke-psc`, `agent-memory-cmek`, 600 RPM, and HIGH thinkingLevel (8,000 token cap).",
+          "Test 3 PASS: Sub-10ms atomic route flip with instance-scoped isolation (0 global state bleed)"
+        ],
+        [
+          "Phase 3: DRAIN_AND_VERIFY\nTest 4: Mid-Session Continuity",
+          "In-flight pooled turn completes gracefully while the next turn on the same `session_id` hits the Hub Router.",
+          "Active conversation `sess-live-upgrade-99` seamlessly routes across PSC into the new CMEK spoke.",
+          "Test 4 PASS: `dropped_sessions == 0`, HIGH thinkingLevel / 8,000 cap active, CMEK encryption verified"
+        ]
+      ],
+      "bullets": [],
+      "specs": []
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "pattern-c-hybrid-psc-and-migration",
+      "figure": "Figure 1",
+      "title": "Pattern C: Dynamic Hybrid Hub-and-Spoke, Private Service Connect & Live Tier Migration",
+      "talkingPoints": [
+        "Standard and Enterprise tenants connect to one unified SaaS URL at Step 1 and receive a tier-isolated response at Step 7 (`0` dropped sessions).",
+        "Zone 1 (Central Routing Hub): Cloud Armor, IAP OBO/DPoP, Federated Agent Registry, and Firestore Route Table resolve each tenant’s live tier.",
+        "Zone 2 (Zero-Downtime Migration Engine): Orchestrates Phase 1 `SHADOW_SYNC` (0ms lag), Phase 2 `ATOMIC_CUTOVER`, and Phase 3 `DRAIN_AND_VERIFY` (`4/4 PASS`).",
+        "Zone 3 (Pattern A Shared Pooled Spoke): Serves Standard tenants with a 4,000-token cap, 90% shared prefix cache, and AlloyDB RLS while streaming CDC state.",
+        "Zone 4 (Pattern B Dedicated PSC Spoke): Serves Enterprise tenants across unidirectional Private Service Connect (`10.10.0.50`) with an 8,000-token budget and CMEK."
+      ]
+    },
+    {
+      "id": "pattern-c-hub-and-spoke-demo-env-setup-topology",
+      "figure": "Figure 2",
+      "title": "Pattern C Demo Environment: Central Ingress Hub, Shared Pool & PSC ServiceAttachment Spokes",
+      "talkingPoints": [
+        "One central Hub project (`cymbal-hybrid-hub-prod`, `10.10.0.0/20`) fronts both tiers behind a single Global External Application Load Balancer.",
+        "Zone 1 (Hub Tier Router): Reads verified OBO/DPoP claims and dispatches Standard to `pool://shared-runtime` and Enterprise to `psc://10.10.0.50`.",
+        "Zone 2 (PSC Consumer & Migration Control): Binds internal IP `10.10.0.50` to the spoke’s `ServiceAttachment` URI and tracks Firestore cutover state.",
+        "Zone 3 (Pooled Runtime Environment): Hosts high-density commercial tenants with Memorystore Valkey rate bulkheads and AlloyDB Row-Level Security.",
+        "Zone 4 (Producer PSC Spoke Project): Dedicated `/24` PSC NAT subnet (`10.40.240.0/24`) + `finvault-agent-spoke-psc` (`ACCEPT_MANUAL`, hub limit = 10)."
+      ]
+    },
+    {
+      "id": "pattern-c-zero-downtime-tier-upgrade-sequence",
+      "figure": "Figure 3",
+      "title": "Zero-Downtime Tier Upgrade Sequence: SHADOW_SYNC → ATOMIC_CUTOVER → DRAIN_AND_VERIFY (4/4 PASS)",
+      "talkingPoints": [
+        "Traces the 4 automated assertions in `run_tier_migration_suite.py` as RetailStream upgrades live from Standard (Pooled) to Enterprise (PSC Spoke).",
+        "Zone 1 (Pre- & Post-Cutover Router): Routes `sess-live-upgrade-99` to the shared pool before cutover and seamlessly to the PSC spoke on the next turn.",
+        "Zone 2 (3-Phase Migration Coordinator): Verifies `replication_lag_ms == 0` in Phase 1, flips Firestore atomically in Phase 2, and confirms `0` dropped sessions in Phase 3.",
+        "Zone 3 (Source Pooled Runtime): Drains RetailStream’s in-flight 4,000-token turn cleanly while streaming L1–L5 memory and AlloyDB RLS rows.",
+        "Zone 4 (Target Enterprise PSC Spoke): Takes over `sess-live-upgrade-99` immediately with HIGH thinkingLevel (8,000 maxOutputTokens), 600 RPM, and dedicated KMS CMEK."
+      ]
+    },
+    {
+      "id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
+      "figure": "Figure 4",
+      "title": "Pattern C Terraform PSC Resource Graph: Hub VPC → Consumer Endpoint → Spoke ServiceAttachment",
+      "talkingPoints": [
+        "Illustrates the dual-provider Terraform module (`4.6-terraform-hybrid-psc-blueprint/main.tf`) that wires cross-project Private Service Connect.",
+        "Zone 1 (`google.hub` Network): Provisions `cymbal-pattern-c-hub-vpc` and `10.10.0.0/20` subnet with Private Google Access enabled.",
+        "Zone 3 (`google.spoke` NAT & Producer): Provisions spoke VPC (`10.40.0.0/20`), `PSC_NAT` subnet (`10.40.240.0/24`), and `google_compute_service_attachment`.",
+        "Zone 4 (`google.hub` Consumer Bridge): Reserves internal IP `10.10.0.50` and binds `google_compute_forwarding_rule` directly to the spoke attachment.",
+        "Zone 2 (Firestore Output Binding): Exports `spoke_psc_service_attachment_uri` and `hub_psc_consumer_ip` directly into the Firestore routing table."
+      ]
+    }
+  ],
+  "takeaways": [
+    "Route Isolation Instead of Duplicating Products: Serve every customer tier behind one unified SaaS domain and control plane while dispatching requests dynamically to pooled or sovereign boundaries.",
+    "Bind Tier Routing Strictly to Cryptographic Identity: Derive routing decisions exclusively from the Hop 1 OBO/DPoP token and Firestore routing table so callers can never spoof headers to access Enterprise spokes.",
+    "Scale to 1,000+ Enterprise Spokes with Private Service Connect: NAT-based PSC ServiceAttachments eliminate VPC peering quotas, allow identical spoke CIDRs (`10.40.0.0/20`), and enforce one-way hub-to-spoke calls.",
+    "Turn Tier Upgrades into a Zero-Downtime Self-Service Feature: Use the 3-phase migration state machine (`SHADOW_SYNC` → `ATOMIC_CUTOVER` → `DRAIN_AND_VERIFY`) to promote live sessions without dropping a single turn.",
+    "Isolate Runtime Profile State per Instance: Deep-copy tenant routing profiles per engine instance (`F-09`) so dynamic tier promotions never cause cross-tenant configuration bleed."
+  ],
+  "takeawaySpecs": [
+    {
+      "stack": "Unified Hub ALB + Firestore Tier Router + Pooled & PSC Spoke Runtimes",
+      "sla": "Single SaaS Codebase & URL Serving Both 120 RPM Pool Standard & 600 RPM Silo Enterprise Tiers",
+      "tag": "Takeaway 1: Unified Hybrid Control Plane"
+    },
+    {
+      "stack": "Hop 1 Cloud Armor + IAP OBO/DPoP + Firestore Authoritative Route Lookup",
+      "sla": "100% Immune to Client Header Spoofing or Unauthorized Spoke Routing",
+      "tag": "Takeaway 2: Cryptographic Tier Routing"
+    },
+    {
+      "stack": "Consumer ForwardingRule (10.10.0.50) -> Producer ServiceAttachment (ACCEPT_MANUAL)",
+      "sla": "Zero VPC Peering Limits • Zero CIDR Overlap • Unidirectional Hub -> Spoke Security",
+      "tag": "Takeaway 3: Scalable PSC Architecture"
+    },
+    {
+      "stack": "3-Phase Migrator: SHADOW_SYNC (0ms Lag) -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY",
+      "sla": "4/4 Automated Migration Tests PASS • 0 Dropped Active User Conversations",
+      "tag": "Takeaway 4: Live Tier Promotion"
+    },
+    {
+      "stack": "pattern-c-hybrid-psc/solution-implementation/ & Check F-09",
+      "sla": "Verified Instance-Scoped Profile Mutation with Zero Global State Contamination",
+      "tag": "Takeaway 5: Production State Hygiene"
+    }
+  ],
+  "callToAction": "Run the 4-test zero-downtime migration suite (`run_tier_migration_suite.py`), deploy the Terraform PSC blueprint (`4.6`), and continue to Part 5 (Executive Decision Guide & Agentic Triad).",
+  "slideSpeakerNotes": [
+    {
+      "slide": 1,
+      "totalSlides": 12,
+      "title": "Act I · Executive Title Cover & 3-Act Briefing Map",
+      "whyHere": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.",
+      "whatIsHappening": "In this session on Part 4, we explore Pattern C, our Dynamic Hybrid Hub-and-Spoke architecture, which combines the cost-efficiency of Pattern A’s shared pool with the regulatory isolation of Pattern B’s sovereign silos behind one unified SaaS front door, complete with zero-downtime live tier upgrades.",
+      "whatComesNext": "With that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture.",
+      "fullText": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.\n\nIn this session on Part 4, we explore Pattern C, our Dynamic Hybrid Hub-and-Spoke architecture, which combines the cost-efficiency of Pattern A’s shared pool with the regulatory isolation of Pattern B’s sovereign silos behind one unified SaaS front door, complete with zero-downtime live tier upgrades.\n\nWith that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture."
+    },
+    {
+      "slide": 2,
+      "totalSlides": 12,
+      "title": "Act I · Customer Use Cases, Competing Tenant Profiles & Cloud Stack",
+      "whyHere": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.",
+      "whatIsHappening": "Think about the customer lifecycle every successful SaaS business experiences, shown here on this slide. A company like RetailStream signs up on Monday as a standard commercial customer in our Shared Pool because they want instant onboarding and low cost. Six months later, they expand their contract to an enterprise regulated tier and need their own dedicated sovereign spoke. Business leaders cannot ask that customer to change their URL, re-authenticate their users, or accept a weekend maintenance outage, and technical leaders need a way to route both pooled and siloed tenants seamlessly from a single control plane.",
+      "whatComesNext": "Now that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3.",
+      "fullText": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.\n\nThink about the customer lifecycle every successful SaaS business experiences, shown here on this slide. A company like RetailStream signs up on Monday as a standard commercial customer in our Shared Pool because they want instant onboarding and low cost. Six months later, they expand their contract to an enterprise regulated tier and need their own dedicated sovereign spoke. Business leaders cannot ask that customer to change their URL, re-authenticate their users, or accept a weekend maintenance outage, and technical leaders need a way to route both pooled and siloed tenants seamlessly from a single control plane.\n\nNow that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3."
+    },
+    {
+      "slide": 3,
+      "totalSlides": 12,
+      "title": "Act I · Architectural Options & Decision Matrix",
+      "whyHere": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.",
+      "whatIsHappening": "To connect a central SaaS routing hub to dozens of dedicated customer spokes without network headaches, this matrix compares Private Service Connect against legacy VPC peering, VPNs, and manual export-import migrations. As the table and our four selection rules at the bottom illustrate, Private Service Connect gives us a one-way, private network bridge that uses a tiny `/28` NAT subnet, eliminates IP address overlap across customers, and prevents any spoke from ever initiating a connection back into our central hub.",
+      "whatComesNext": "With our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint.",
+      "fullText": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.\n\nTo connect a central SaaS routing hub to dozens of dedicated customer spokes without network headaches, this matrix compares Private Service Connect against legacy VPC peering, VPNs, and manual export-import migrations. As the table and our four selection rules at the bottom illustrate, Private Service Connect gives us a one-way, private network bridge that uses a tiny `/28` NAT subnet, eliminates IP address overlap across customers, and prevents any spoke from ever initiating a connection back into our central hub.\n\nWith our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint."
+    },
+    {
+      "slide": 4,
+      "totalSlides": 12,
+      "title": "Act II (Level 1 Zoom) · 3-Zone Logical Security & Trust Boundary",
+      "whyHere": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.",
+      "whatIsHappening": "Looking at the three logical zones from left to right, you can see how Pattern C unifies the platform. Zone 1 on the left is our single SaaS Front Door and Tier-Aware Routing Hub, where every customer logs in through the exact same URL. Zone 2 in the center is our one-way Private Service Connect network bridge and Live Tier Migration Engine. Zone 3 on the right holds both destinations side-by-side: the shared Pattern A pool for standard tenants and dedicated Pattern B sovereign spokes for enterprise tenants.",
+      "whatComesNext": "Now that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone.",
+      "fullText": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.\n\nLooking at the three logical zones from left to right, you can see how Pattern C unifies the platform. Zone 1 on the left is our single SaaS Front Door and Tier-Aware Routing Hub, where every customer logs in through the exact same URL. Zone 2 in the center is our one-way Private Service Connect network bridge and Live Tier Migration Engine. Zone 3 on the right holds both destinations side-by-side: the shared Pattern A pool for standard tenants and dedicated Pattern B sovereign spokes for enterprise tenants.\n\nNow that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone."
+    },
+    {
+      "slide": 5,
+      "totalSlides": 12,
+      "title": "Act II (Level 2 Zoom) · Figure 1 Official Google Cloud Physical Blueprint",
+      "whyHere": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.",
+      "whatIsHappening": "Zooming into Figure 1, here is the full Google Cloud physical blueprint for Pattern C. When a request enters the blue Routing Hub at the top and passes through the green Five-Hop Governance Hub in the center, our router checks the tenant’s live tier pointer. Standard tenants are dispatched locally to the yellow Shared Pool Spoke on the bottom left, while Enterprise tenants, or newly upgraded tenants, are routed across a Private Service Connect service attachment directly into their red Dedicated Sovereign Spoke on the bottom right.",
+      "whatComesNext": "While this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time.",
+      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into Figure 1, here is the full Google Cloud physical blueprint for Pattern C. When a request enters the blue Routing Hub at the top and passes through the green Five-Hop Governance Hub in the center, our router checks the tenant’s live tier pointer. Standard tenants are dispatched locally to the yellow Shared Pool Spoke on the bottom left, while Enterprise tenants, or newly upgraded tenants, are routed across a Private Service Connect service attachment directly into their red Dedicated Sovereign Spoke on the bottom right.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
+    },
+    {
+      "slide": 6,
+      "totalSlides": 12,
+      "title": "Act II (Level 3 Zoom) · 5-Actor Chronological Request Lifeline",
+      "whyHere": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.",
+      "whatIsHappening": "How do we move a live customer from the yellow Shared Pool to a red Sovereign Spoke while their employees are actively chatting with the AI agent? This chronological timeline shows our four-stage zero-downtime upgrade choreography across five actors. First, during Shadow Sync, we copy their historical AlloyDB rows and memory namespaces into the new spoke in the background while live traffic keeps running in the pool. Second, our verifier checks 100% row-count and cryptographic hash parity. Third, we execute an Atomic Cutover that flips their routing pointer in zero milliseconds between turns. Fourth, we drain in-flight requests and retire the old pooled rows.",
+      "whatComesNext": "Having watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7.",
+      "fullText": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.\n\nHow do we move a live customer from the yellow Shared Pool to a red Sovereign Spoke while their employees are actively chatting with the AI agent? This chronological timeline shows our four-stage zero-downtime upgrade choreography across five actors. First, during Shadow Sync, we copy their historical AlloyDB rows and memory namespaces into the new spoke in the background while live traffic keeps running in the pool. Second, our verifier checks 100% row-count and cryptographic hash parity. Third, we execute an Atomic Cutover that flips their routing pointer in zero milliseconds between turns. Fourth, we drain in-flight requests and retire the old pooled rows.\n\nHaving watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7."
+    },
+    {
+      "slide": 7,
+      "totalSlides": 12,
+      "title": "Act II (Level 4 Zoom) · Wire-Level Payload & Cryptographic Context Transformation",
+      "whyHere": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.",
+      "whatIsHappening": "Here you can see that zero-millisecond atomic cutover happening inside the actual routing packet on the wire. On the left, Turn N of a customer’s conversation arrives while they are still on the Standard tier, routing to the shared pool. In the center, the background parity check completes and atomically updates the tenant’s routing metadata to Enterprise. On the right, Turn N+1 of the very same conversation arrives two seconds later and transparently routes across the Private Service Connect endpoint into their new CMEK-encrypted sovereign spoke, without dropping a single word of context.",
+      "whatComesNext": "On Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?",
+      "fullText": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.\n\nHere you can see that zero-millisecond atomic cutover happening inside the actual routing packet on the wire. On the left, Turn N of a customer’s conversation arrives while they are still on the Standard tier, routing to the shared pool. In the center, the background parity check completes and atomically updates the tenant’s routing metadata to Enterprise. On the right, Turn N+1 of the very same conversation arrives two seconds later and transparently routes across the Private Service Connect endpoint into their new CMEK-encrypted sovereign spoke, without dropping a single word of context.\n\nOn Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?"
+    },
+    {
+      "slide": 8,
+      "totalSlides": 12,
+      "title": "Act III · Deterministic Fail-Closed Circuit Breakers & Recovery Loop",
+      "whyHere": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?",
+      "whatIsHappening": "Because enterprise data migrations must never put customer availability at risk, this diagram shows the automatic safety circuit breakers governing the upgrade state machine. If the background Shadow Sync detects even a single mismatched record hash, if the target spoke’s Cloud KMS key is unhealthy, or if Private Service Connect latency exceeds our threshold before cutover, the circuit breaker automatically aborts the promotion and keeps the customer running safely in the shared pool with zero downtime and zero data loss.",
+      "whatComesNext": "Now that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them.",
+      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nBecause enterprise data migrations must never put customer availability at risk, this diagram shows the automatic safety circuit breakers governing the upgrade state machine. If the background Shadow Sync detects even a single mismatched record hash, if the target spoke’s Cloud KMS key is unhealthy, or if Private Service Connect latency exceeds our threshold before cutover, the circuit breaker automatically aborts the promotion and keeps the customer running safely in the shared pool with zero downtime and zero data loss.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
+    },
+    {
+      "slide": 9,
+      "totalSlides": 12,
+      "title": "Act III · Adversarial Breach Matrix & Compensating Controls",
+      "whyHere": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.",
+      "whatIsHappening": "This four-point verification matrix summarizes our automated tests for Pattern C, proving that Private Service Connect blocks reverse spoke-to-hub network probing, that `/28` NAT subnets prevent IP exhaustion across tenants, that atomic pointer cutover drops zero active sessions, and that upgrading one tenant never mutates or disturbs any other tenant’s profile.",
+      "whatComesNext": "A verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console.",
+      "fullText": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.\n\nThis four-point verification matrix summarizes our automated tests for Pattern C, proving that Private Service Connect blocks reverse spoke-to-hub network probing, that `/28` NAT subnets prevent IP exhaustion across tenants, that atomic pointer cutover drops zero active sessions, and that upgrading one tenant never mutates or disturbs any other tenant’s profile.\n\nA verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console."
+    },
+    {
+      "slide": 10,
+      "totalSlides": 12,
+      "title": "Act III · Live Google Cloud Console & Commercial SaaS BEFORE vs. AFTER Verification Proof",
+      "whyHere": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.",
+      "whatIsHappening": "Here are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and Agent Engine endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.",
+      "whatComesNext": "With the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways.",
+      "fullText": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.\n\nHere are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and Agent Engine endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.\n\nWith the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways."
+    },
+    {
+      "slide": 11,
+      "totalSlides": 12,
+      "title": "Act III · 3-Pillar Well-Architected Solution Summary",
+      "whyHere": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.",
+      "whatIsHappening": "Summarizing Pattern C for our executive, business, and engineering leaders, this hybrid architecture delivers three powerful advantages. Under Security, one-way Private Service Connect tunnels guarantee that a compromised spoke can never traverse backward into the central hub. Under Reliability, our shadow-sync state machine with instant rollback makes customer tier upgrades completely risk-free. And under Business Agility, customers can start small in the shared pool and expand into a dedicated enterprise vault whenever their business is ready.",
+      "whatComesNext": "With those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next.",
+      "fullText": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.\n\nSummarizing Pattern C for our executive, business, and engineering leaders, this hybrid architecture delivers three powerful advantages. Under Security, one-way Private Service Connect tunnels guarantee that a compromised spoke can never traverse backward into the central hub. Under Reliability, our shadow-sync state machine with instant rollback makes customer tier upgrades completely risk-free. And under Business Agility, customers can start small in the shared pool and expand into a dedicated enterprise vault whenever their business is ready.\n\nWith those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next."
+    },
+    {
+      "slide": 12,
+      "totalSlides": 12,
+      "title": "Act III · What's Next: Series Roadmap & Engineering Deliverables",
+      "whyHere": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.",
+      "whatIsHappening": "Everything needed to deploy this dual-project Hub-and-Spoke topology is included in our Pattern C Terraform blueprint and four-test simulation suite. Now that we have seen Pattern A (Shared Pool), Pattern B (Sovereign Silos), and Pattern C (Hybrid Bridge) in action, our final session, Part 5, brings the entire series together into an executive decision guide and shows how we maintain eighty percent shared application code across all three patterns.",
+      "whatComesNext": "That completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench.",
+      "fullText": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.\n\nEverything needed to deploy this dual-project Hub-and-Spoke topology is included in our Pattern C Terraform blueprint and four-test simulation suite. Now that we have seen Pattern A (Shared Pool), Pattern B (Sovereign Silos), and Pattern C (Hybrid Bridge) in action, our final session, Part 5, brings the entire series together into an executive decision guide and shows how we maintain eighty percent shared application code across all three patterns.\n\nThat completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench."
+    }
+  ]
+}

@@ -2440,9 +2440,11 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         import hashlib
         repo_root = Path(__file__).resolve().parent.parent
         protected_globs = (
-            "blogs/ws*.md",
-            "diagrams/ws*.*",
-            "slides/ws*.pptx",
+            "blogs/pattern-*.md",
+            "blogs/decision-guide-*.md",
+            "diagrams/pattern-*.*",
+            "diagrams/decision-guide-*.*",
+            "slides/*-12slide-master-deck.pptx",
             "scripts/lib/ws1_to_ws5_specs.mjs",
             "screenshots/verified-cloud-console/screenshot_provenance.json",
         )
@@ -3273,7 +3275,7 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
             {
                 "id": "vis-1",
                 "type": "visual",
-                "relPath": "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png",
+                "relPath": "screenshots/verified-cloud-console/exec_all_patterns_cloudrun_services.png",
                 "title": "Live Cloud Run Services Proof",
                 "kicker": "CLOUD CONSOLE EVIDENCE",
                 "caption": "Verified production deployment across all 5 workstreams.",
@@ -3340,10 +3342,10 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
             actor_email="architect@example.com", enable_tts=False, enable_judge=False,
             category_id="compliance_governance", outline=norm, slide_plan=plan, include_starter_code=True,
         )
-        hydrated = Path(self._tmpdir.name) / slug_v / "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png"
+        hydrated = Path(self._tmpdir.name) / slug_v / "screenshots/verified-cloud-console/exec_all_patterns_cloudrun_services.png"
         self.assertTrue(hydrated.is_file() and hydrated.stat().st_size > 1000)
         md_v = (Path(self._tmpdir.name) / slug_v / "blog.md").read_text(encoding="utf-8")
-        self.assertIn("![Live Cloud Run Services Proof](screenshots/verified-cloud-console/exec_all5_cloudrun_services.png)", md_v)
+        self.assertIn("![Live Cloud Run Services Proof](screenshots/verified-cloud-console/exec_all_patterns_cloudrun_services.png)", md_v)
         self.assertIn("gemini-3.8-flash", p2.prose_stage_system_prompt())
 
     def test_38_security_and_wire_diagrams_adapt_to_alloydb_pg_rls_and_direct_iap(self) -> None:
@@ -3486,10 +3488,10 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         norm_vis = cb1._cats.normalize_blog_outline([
             {"id": "v-bad1", "type": "visual", "relPath": "etc/passwd", "title": "Bad", "enabled": True},
             {"id": "v-bad2", "type": "visual", "relPath": "screenshots\\..\\secret.png", "title": "Bad2", "enabled": True},
-            {"id": "v-ok", "type": "visual", "relPath": "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png", "title": "Good", "enabled": True},
+            {"id": "v-ok", "type": "visual", "relPath": "screenshots/verified-cloud-console/exec_all_patterns_cloudrun_services.png", "title": "Good", "enabled": True},
         ])
         vis_paths = [x["relPath"] for x in norm_vis if x["type"] == "visual"]
-        self.assertEqual(vis_paths, ["screenshots/verified-cloud-console/exec_all5_cloudrun_services.png"])
+        self.assertEqual(vis_paths, ["screenshots/verified-cloud-console/exec_all_patterns_cloudrun_services.png"])
 
         # 8. Frontend progressive validation hooks present
         repo_root = Path(__file__).resolve().parent.parent

@@ -1,13 +1,13 @@
 /**
  * Workstream 4.2 — Hub-and-Spoke Demo Environment Setup Topology (Pattern C)
- * Grounded in: workstream-4-pattern-c-hybrid/4.2-hub-and-spoke-demo-env-setup.md (+ 4.1, 4.3)
+ * Grounded in: pattern-c-hybrid-psc/hub-and-spoke-demo-env-setup.md (+ 4.1, 4.3)
  */
 export default {
-  id: 'ws4-hub-and-spoke-demo-env-setup-topology',
+  id: 'pattern-c-hub-and-spoke-demo-env-setup-topology',
   badge: 'WORKSTREAM 4.2 • HUB-AND-SPOKE DEMO ENV SETUP',
   title: 'Pattern C Demo Environment: Central Ingress Hub, Shared Pool & PSC Service Attachment Spokes',
   subtitle: 'Live Verified in cymbal-build-sandbox • cymbal-pattern-c-hub-vpc (10.128.0.0/24), /28 PSC NAT 10.240.0.0/28 & cymbal-pattern-c-finvault-spoke-vpc',
-  workstreamDir: 'workstream-4-pattern-c-hybrid/diagrams',
+  workstreamDir: 'pattern-c-hybrid-psc/diagrams',
   topUserTitle: 'Platform Operator (FDE)',
   topUserSub: 'gcloud + Terraform Provisioning',
   step1LeftLabel: 'Provision',

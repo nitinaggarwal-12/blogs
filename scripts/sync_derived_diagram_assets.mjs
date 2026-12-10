@@ -184,9 +184,14 @@ async function main() {
     if (!fn.endsWith('.drawio.png')) continue;
     const stem = fn.replace(/\.drawio\.png$/, '');
     const svgAbs = path.join(ROOT_DIR, 'diagrams', `${stem}.svg`);
+    const drawioAbs = path.join(ROOT_DIR, 'diagrams', `${stem}.drawio`);
     const pngAbs = path.join(ROOT_DIR, 'diagrams', fn);
     if (!fs.existsSync(svgAbs)) continue;
-    if (FORCE || fs.statSync(svgAbs).mtimeMs > fs.statSync(pngAbs).mtimeMs + 2000) {
+    const srcMtime = Math.max(
+      fs.statSync(svgAbs).mtimeMs,
+      fs.existsSync(drawioAbs) ? fs.statSync(drawioAbs).mtimeMs : 0
+    );
+    if (FORCE || srcMtime > fs.statSync(pngAbs).mtimeMs + 1000) {
       rootPngTargets.set(pngAbs, { did: stem, svgAbs, pngAbs });
     }
   }

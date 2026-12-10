@@ -1,0 +1,68 @@
+{
+  "slug": "pattern-a-pooled",
+  "partNumber": 1,
+  "totalParts": 4,
+  "title": "Build pooled multi-tenant AI agents on Google Cloud",
+  "permalink": "https://developers.googleblog.com/en/build-pooled-multi-tenant-ai-agents-on-google-cloud/",
+  "metaDescription": "Isolate multi-tenant AI agents in a shared Google Cloud pool using Cloud Run, gVisor sandboxes, AlloyDB row-level security, and ADK. Part 1 of 4.",
+  "summary": "Standard multi-tenant web pools expose shared heaps, temporary disks, and database connections when running stateful AI agents. Part 1 of 4 shows how to enforce deterministic tenant isolation outside the model on Google Cloud using Customer BYO IdP federation, Cloud Run single-concurrency workers, gVisor sandboxes, and storage-kernel row-level security.",
+  "authors": [
+    "Nitin Aggarwal, Cloud AI Architect"
+  ],
+  "productStack": [
+    "Cloud",
+    "AI"
+  ],
+  "developerFocus": "Solve",
+  "contentType": "How-To",
+  "wordCount": 1459,
+  "companionRepoUrl": "https://github.com/GoogleCloudPlatform/generative-ai",
+  "driveFolderId": "1oQa_AuChHZFmItCyXutLNlVToYUkIzle",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1oQa_AuChHZFmItCyXutLNlVToYUkIzle",
+  "googleDocId": "1NJwtxIXu_oGVAl-__EopOkY91XRqUQveOGfc43Uf0hs",
+  "googleDocUrl": "https://docs.google.com/document/d/1NJwtxIXu_oGVAl-__EopOkY91XRqUQveOGfc43Uf0hs/edit",
+  "assets": [
+    {
+      "path": "assets/hero-banner-1600x900.png",
+      "role": "hero",
+      "dimensions": "1600x900",
+      "alt": "Pooled multi-tenant AI agent hero architecture showing identity, Cloud Run compute isolation, and database row-level security"
+    },
+    {
+      "path": "assets/social-card-1200x630.png",
+      "role": "social",
+      "dimensions": "1200x630",
+      "alt": "Social card for Build pooled multi-tenant AI agents on Google Cloud, Part 1 of 4"
+    },
+    {
+      "path": "assets/pattern-a-pooled-topology-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "alt": "End-to-end Pattern A pooled topology showing BYO IdP ingress, Brain and gVisor Hands, Auth Manager, and four egress targets"
+    },
+    {
+      "path": "assets/pattern-a-plane-ownership-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "alt": "Control, compute, and data plane ownership diagram for Pattern A pooled multi-tenant architecture"
+    },
+    {
+      "path": "assets/pattern-a-rls-before-after-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "alt": "Before and after SQL editor proof showing six mixed tenant rows narrowed to two isolated FinVault rows by a row filter"
+    },
+    {
+      "path": "assets/pattern-a-pooled-demo.mp4",
+      "role": "video",
+      "dimensions": "1280x720",
+      "alt": "Captioned terminal and storage row filter walkthrough for Pattern A pooled multi-tenant agents"
+    },
+    {
+      "path": "assets/pattern-a-pooled-demo.srt",
+      "role": "captions",
+      "dimensions": "srt",
+      "alt": "SRT captions for Pattern A pooled multi-tenant agents walkthrough video"
+    }
+  ]
+}

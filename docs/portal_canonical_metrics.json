@@ -34,32 +34,32 @@
       "decks": {
         "WS1": {
           "title": "Part 1 — Multi-Tenant Reference Architecture & Disaggregated Brain",
-          "file": "slides/ws1-12slide-visual-deck.pptx",
+          "file": "slides/pattern-a-pooled-12slide-master-deck.pptx",
           "slides": 12
         },
         "WS2": {
           "title": "Part 2 — Pattern A: Shared Multi-Tenant Pool",
-          "file": "slides/ws2-12slide-visual-deck.pptx",
+          "file": "slides/pattern-a-pooled-12slide-master-deck.pptx",
           "slides": 12
         },
         "WS3": {
           "title": "Part 3 — Pattern B: Dedicated Sovereign Silo Vaults",
-          "file": "slides/ws3-12slide-visual-deck.pptx",
+          "file": "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx",
           "slides": 9
         },
         "WS4": {
           "title": "Part 4 — Pattern C: Hybrid PSC Router & Zero-Downtime Upgrade",
-          "file": "slides/ws4-12slide-visual-deck.pptx",
+          "file": "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx",
           "slides": 11
         },
         "WS5": {
           "title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog",
-          "file": "slides/ws5-12slide-visual-deck.pptx",
+          "file": "slides/decision-guide-agentic-triad-12slide-master-deck.pptx",
           "slides": 11
         },
         "ALL": {
           "title": "Master Synthesis — End-to-End Multi-Tenancy & Disaggregated Brain Guide",
-          "file": "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx",
+          "file": "slides/multi-tenant-ai-master-deck.pptx",
           "slides": 25
         }
       },
@@ -75,17 +75,17 @@
         },
         "WS2": {
           "title": "Part 2 — Compact 3-Act Briefing",
-          "file": "slides/ws2-pattern-a-pooled-editable-slides.pptx",
+          "file": "slides/pattern-a-pooled-editable-slides.pptx",
           "slides": 12
         },
         "WS3": {
           "title": "Part 3 — Compact 3-Act Briefing",
-          "file": "slides/ws3-pattern-b-siloed-editable-slides.pptx",
+          "file": "slides/pattern-b-sovereign-siloed-editable-slides.pptx",
           "slides": 12
         },
         "WS4": {
           "title": "Part 4 — Compact 3-Act Briefing",
-          "file": "slides/ws4-pattern-c-hybrid-editable-slides.pptx",
+          "file": "slides/pattern-c-hybrid-psc-editable-slides.pptx",
           "slides": 12
         },
         "WS5": {
@@ -95,7 +95,7 @@
         },
         "ALL": {
           "title": "Master Program Deck",
-          "file": "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx",
+          "file": "slides/multi-tenant-ai-master-deck.pptx",
           "slides": 25
         }
       },
@@ -151,17 +151,17 @@
       },
       "BARE_MIN_12": {
         "title": "Bare-Minimum 12-Slide Architecture & Pattern Summary",
-        "file": "slides/geap-bare-minimum-12slide-architecture-deck.pptx",
+        "file": "slides/multi-tenant-ai-architecture-compendium.pptx",
         "slides": 12
       },
       "SAAS_ATLAS_16": {
         "title": "10-SaaS Commercial Visual Verification Atlas",
-        "file": "slides/saas-10-visual-verification-atlas-16slide-deck.pptx",
+        "file": "slides/saas-10-visual-verification-atlas-17slide-deck.pptx",
         "slides": 16
       },
       "ATLAS": {
         "title": "10-SaaS Multi-Cloud Visual Verification Atlas (19 Retina Captures • 9/9 Pairs)",
-        "file": "slides/saas-10-visual-verification-atlas-16slide-deck.pptx",
+        "file": "slides/saas-10-visual-verification-atlas-17slide-deck.pptx",
         "slides": 17
       }
     },

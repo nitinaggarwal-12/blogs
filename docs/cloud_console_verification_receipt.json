@@ -153,7 +153,7 @@
     "modules": [
       {
         "module": "2.6-terraform-starter",
-        "diagram_id": "ws2-terraform-starter-resource-graph",
+        "diagram_id": "pattern-a-terraform-starter-resource-graph",
         "declared_variables": [
           "project_id",
           "region",
@@ -180,7 +180,7 @@
       },
       {
         "module": "3.6-terraform-silo-blueprint",
-        "diagram_id": "ws3-terraform-silo-blueprint-resource-graph",
+        "diagram_id": "pattern-b-terraform-silo-blueprint-resource-graph",
         "declared_variables": [
           "tenant_id",
           "tenant_silo_project_id",
@@ -209,7 +209,7 @@
       },
       {
         "module": "4.6-terraform-hybrid-psc-blueprint",
-        "diagram_id": "ws4-terraform-hybrid-psc-blueprint-resource-graph",
+        "diagram_id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
         "declared_variables": [
           "hub_project_id",
           "enterprise_spoke_project_id",
@@ -250,7 +250,7 @@
     "suites": [
       {
         "id": "ws2-breach-simulation-suite",
-        "script": "workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py",
+        "script": "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py",
         "live_gcp_kms_and_bq": true,
         "exit_code": 0,
         "test_count": 10,
@@ -259,7 +259,7 @@
       },
       {
         "id": "ws3-silo-security-test-suite",
-        "script": "workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
+        "script": "pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
         "live_gcp_kms_and_bq": true,
         "exit_code": 0,
         "test_count": 6,
@@ -268,7 +268,7 @@
       },
       {
         "id": "ws4-zero-downtime-upgrade-suite",
-        "script": "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
+        "script": "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
         "live_gcp_kms_and_bq": true,
         "exit_code": 0,
         "test_count": 4,
@@ -283,7 +283,7 @@
     "template_format": "Official Google Cloud Architecture Center Template (#78) \u2022 Rule 53G 3-Layout Engine (hub-2-spoke 56v/23e, pooled-shared-plane 60v/20e, decision-tree-3-outcome 46v/19e)",
     "diagrams": [
       {
-        "id": "ws1-multi-tenant-taxonomy-overview",
+        "id": "pattern-a-multi-tenant-taxonomy-overview",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -294,7 +294,7 @@
         "certified": true
       },
       {
-        "id": "ws1-cloud-arch-center-5hop-baseline",
+        "id": "pattern-a-cloud-arch-center-5hop-baseline",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -305,7 +305,7 @@
         "certified": true
       },
       {
-        "id": "ws2-pattern-a-pooled-5hop-architecture",
+        "id": "pattern-a-pooled-5hop-architecture",
         "layout": "pooled-shared-plane",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -316,7 +316,7 @@
         "certified": true
       },
       {
-        "id": "ws2-pattern-a-breach-defense-sequence",
+        "id": "pattern-a-breach-defense-sequence",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -327,7 +327,7 @@
         "certified": true
       },
       {
-        "id": "ws3-pattern-b-sovereign-silos-architecture",
+        "id": "pattern-b-sovereign-silos-architecture",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -338,7 +338,7 @@
         "certified": true
       },
       {
-        "id": "ws4-pattern-c-hybrid-psc-and-migration",
+        "id": "pattern-c-hybrid-psc-and-migration",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -349,7 +349,7 @@
         "certified": true
       },
       {
-        "id": "ws5-decision-tree-and-agentic-triad",
+        "id": "decision-guide-tree-and-agentic-triad",
         "layout": "decision-tree-3-outcome",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 16,
@@ -360,7 +360,7 @@
         "certified": true
       },
       {
-        "id": "ws2-demo-env-and-3p-auth-sandbox-topology",
+        "id": "pattern-a-demo-env-and-3p-auth-sandbox-topology",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -371,7 +371,7 @@
         "certified": true
       },
       {
-        "id": "ws2-terraform-starter-resource-graph",
+        "id": "pattern-a-terraform-starter-resource-graph",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -382,7 +382,7 @@
         "certified": true
       },
       {
-        "id": "ws3-multi-project-silo-and-cmek-setup-topology",
+        "id": "pattern-b-multi-project-silo-and-cmek-setup-topology",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -393,7 +393,7 @@
         "certified": true
       },
       {
-        "id": "ws3-terraform-silo-blueprint-resource-graph",
+        "id": "pattern-b-terraform-silo-blueprint-resource-graph",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -404,7 +404,7 @@
         "certified": true
       },
       {
-        "id": "ws4-hub-and-spoke-demo-env-setup-topology",
+        "id": "pattern-c-hub-and-spoke-demo-env-setup-topology",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -415,7 +415,7 @@
         "certified": true
       },
       {
-        "id": "ws4-zero-downtime-tier-upgrade-sequence",
+        "id": "pattern-c-zero-downtime-tier-upgrade-sequence",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -426,7 +426,7 @@
         "certified": true
       },
       {
-        "id": "ws4-terraform-hybrid-psc-blueprint-resource-graph",
+        "id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,

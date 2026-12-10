@@ -255,7 +255,7 @@
 
             <!-- Col 2: Linkages -->
             <div class="atlas-card-linkages" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:8px 12px; font-size:11.5px; color:#334155; display:flex; flex-direction:column; justify-content:center; gap:4px;">
-              <div><strong>📖 Linked Blog:</strong> <a href="javascript:void(0)" onclick="openLinkedBlogFromAtlas('${escHtml(lnk.workstream || 'WS1')}', '${escHtml(lnk.blogDocPath || '')}', '${escHtml(lnk.blogAnchor || '')}')" style="color:#1a73e8; font-weight:700; text-decoration:none;">${escHtml(lnk.blogTitle || lnk.workstreamLabel || 'Open Blog')} &rarr;</a></div>
+              <div><strong>📖 Linked Blog:</strong> <a href="javascript:void(0)" onclick="openLinkedBlogFromAtlas('${escHtml(lnk.workstream || 'PATTERN_A')}', '${escHtml(lnk.blogDocPath || '')}', '${escHtml(lnk.blogAnchor || '')}')" style="color:#1a73e8; font-weight:700; text-decoration:none;">${escHtml(lnk.blogTitle || lnk.workstreamLabel || 'Open Blog')} &rarr;</a></div>
               <div><strong>🔗 Hop &amp; Blocker:</strong> ${escHtml(lnk.hopLayer || '5-Hop Runtime')} &bull; <a href="${escHtml(lnk.spreadsheetUrl || '#')}" target="_blank" rel="noopener noreferrer" style="color:#b45309; font-weight:700; text-decoration:none;">${escHtml(lnk.blockerId || 'Matrix')} &nearr;</a></div>
               <div><strong>📊 Slide Decks:</strong> ${item.inBareMinimum12 && lnk.bareMinSlideUrl ? `<a id="atlas-stage-btn-baremin" href="${escHtml(lnk.bareMinSlideUrl)}" target="_blank" rel="noopener noreferrer" style="color:#7c3aed; font-weight:700; text-decoration:none;">⚡ Bare-Min 12 (#${String(item.bareMinSlideNumber).padStart(2, '0')}) &nearr;</a> &bull; ` : ''}<a id="atlas-stage-btn-deck1" href="${escHtml(lnk.deck1SlideUrl || '#')}" target="_blank" rel="noopener noreferrer" style="color:#1a73e8; font-weight:700; text-decoration:none;">Deck 1 (${item.inCompendium54 !== false ? '#' + sNum + ' Editable' : 'Ext #' + String(item.slideNumber - 54).padStart(2, '0') + ' Section'}) &nearr;</a> &bull; <a id="atlas-stage-btn-deck2" href="${escHtml(lnk.deck2SlideUrl || '#')}" target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:700; text-decoration:none;">Deck 2 (${item.inCompendium54 !== false ? '#' + sNum + ' Animated' : 'Ext #' + String(item.slideNumber - 54).padStart(2, '0') + ' Section'}) &nearr;</a></div>
             </div>
@@ -296,8 +296,11 @@
       if (atlasScopeFilter === 'COMPENDIUM_54' && !item.inCompendium54) return false;
       if (atlasScopeFilter === 'ARCH_DIAGRAM' && flt.slideRole !== 'ARCH_DIAGRAM' && flt.slideRole !== 'ARCHITECTURE_DIAGRAM') return false;
       if (atlasScopeFilter === 'SECTION_FRAMING' && flt.slideRole !== 'SECTION_FRAMING') return false;
-      if (['OPENING', 'WS1', 'WS2', 'WS3', 'WS4', 'WS5'].includes(atlasScopeFilter)) {
-        if (!item.inCompendium54 || flt.workstream !== atlasScopeFilter) return false;
+      if (atlasScopeFilter === 'OPENING') {
+        if (!item.inCompendium54 || flt.workstream !== 'OPENING') return false;
+      }
+      if (['PATTERN_A', 'PATTERN_B', 'PATTERN_C', 'DECISION_GUIDE'].includes(atlasScopeFilter)) {
+        if (flt.workstream !== atlasScopeFilter) return false;
       }
 
       if (topoVal !== 'ALL' && flt.topologyFamily !== topoVal) return false;
@@ -365,8 +368,9 @@
       if (scopeVal === 'COMPENDIUM_54') return Boolean(item.inCompendium54);
       if (scopeVal === 'ARCH_DIAGRAM') return flt.slideRole === 'ARCH_DIAGRAM' || flt.slideRole === 'ARCHITECTURE_DIAGRAM';
       if (scopeVal === 'SECTION_FRAMING') return flt.slideRole === 'SECTION_FRAMING';
-      if (['OPENING', 'WS1', 'WS2', 'WS3', 'WS4', 'WS5'].includes(scopeVal)) {
-        return Boolean(item.inCompendium54) && flt.workstream === scopeVal;
+      if (scopeVal === 'OPENING') return Boolean(item.inCompendium54) && flt.workstream === 'OPENING';
+      if (['PATTERN_A', 'PATTERN_B', 'PATTERN_C', 'DECISION_GUIDE'].includes(scopeVal)) {
+        return flt.workstream === scopeVal;
       }
       return true;
     }
@@ -822,7 +826,7 @@
     if (typeof activeHubWsKey !== 'undefined' && activeHubWsKey) {
       return activeHubWsKey;
     }
-    return 'WS1';
+    return 'PATTERN_A';
   }
 
   function loadStoredBlogDiagrams() {
@@ -907,14 +911,13 @@
         </div>
         <div style="background:#f8fafc; border:1.5px dashed #93c5fd; border-radius:8px; padding:10px 12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <select id="picker-ws-${escHtml(canvasId)}" aria-label="Filter diagram category" onchange="filterBlankCanvasPicker('${escHtml(canvasId)}')" style="width:auto; flex:0 0 auto; padding:5px 8px; font-size:11.5px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#0f172a; font-weight:600;">
-            <option value="ALL">All 67 Available Diagrams</option>
-            <option value="ARCH_DIAGRAM">📐 30 Architecture Diagrams</option>
+            <option value="ALL">All 73 Available Diagrams</option>
+            <option value="ARCH_DIAGRAM">📐 Architecture Diagrams</option>
             <option value="OPENING">Opening &amp; Framing (01–07)</option>
-            <option value="WS1">WS1: 5-Hop Control Plane (08–14)</option>
-            <option value="WS2">WS2: Pattern A Pooled (15–20)</option>
-            <option value="WS3">WS3: Pattern B Silo (21–26)</option>
-            <option value="WS4">WS4: Pattern C Hybrid (27–30)</option>
-            <option value="WS5">WS5: Decision &amp; Multi-Cloud (31–38)</option>
+            <option value="PATTERN_A">Part 1 · Pattern A: Foundations &amp; Pooled</option>
+            <option value="PATTERN_B">Part 2 · Pattern B: Sovereign Silo</option>
+            <option value="PATTERN_C">Part 3 · Pattern C: Hybrid PSC (C1/C2)</option>
+            <option value="DECISION_GUIDE">Part 4 · Decision Guide &amp; A2A Triad</option>
           </select>
           <input type="search" id="picker-search-${escHtml(canvasId)}" aria-label="Filter diagram keyword" oninput="filterBlankCanvasPicker('${escHtml(canvasId)}')" placeholder="Filter keyword or BLK-04..." style="width:165px; flex:0 0 auto; padding:5px 8px; font-size:11.5px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#0f172a;" />
           <select id="picker-select-${escHtml(canvasId)}" aria-label="Select diagram to insert" style="width:auto; flex:1 1 260px; min-width:220px; padding:5px 10px; font-size:11.5px; border:1.5px solid #1a73e8; border-radius:6px; background:#ffffff; color:#0f172a; font-weight:700;">
@@ -946,7 +949,7 @@
       const flt = it.filters || {};
       const lnk = it.linkages || {};
       if (wsVal === 'ARCH_DIAGRAM' && flt.slideRole !== 'ARCH_DIAGRAM' && flt.slideRole !== 'ARCHITECTURE_DIAGRAM') return false;
-      if (['OPENING', 'WS1', 'WS2', 'WS3', 'WS4', 'WS5'].includes(wsVal) && flt.workstream !== wsVal) return false;
+      if (['OPENING', 'PATTERN_A', 'PATTERN_B', 'PATTERN_C', 'DECISION_GUIDE'].includes(wsVal) && flt.workstream !== wsVal) return false;
       if (q) {
         const hay = `${it.slideNumber} ${it.diagramId} ${it.title} ${it.purpose} ${lnk.blockerId || ''} ${lnk.hopLayer || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -1052,7 +1055,7 @@
         targetType: 'blog_diagram_canvas',
         cardId: canvasId,
         cardTitle: item ? item.title : diagId,
-        workstream: typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'WS1',
+        workstream: typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'PATTERN_A',
         docPath: blogKey,
         summary: `Inserted diagram '${item ? item.title : diagId}' (${displayMode || 'static'}) into ${blogKey}.`
       })
@@ -1064,7 +1067,7 @@
     if (!cardEl) return;
     const selEl = document.getElementById(`picker-select-${canvasId}`);
     const modeEl = document.getElementById(`picker-mode-${canvasId}`);
-    const chosenId = explicitDiagramId || (selEl ? selEl.value : 'ws1-5hop-governance-baseline');
+    const chosenId = explicitDiagramId || (selEl ? selEl.value : 'pattern-a-5hop-governance-baseline');
     const chosenMode = explicitMode || (modeEl ? modeEl.value : 'static');
     const item = getDiagramById(chosenId);
     if (!item) return;

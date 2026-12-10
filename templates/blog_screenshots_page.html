@@ -531,7 +531,7 @@
       <a class="btn btn-sm" id="nav-link-blogs-catalog" href="/catalog" title="Browse All Blogs">All Blogs</a>
       <span class="nav-divider" aria-hidden="true"></span>
       <a id="btn-back-to-blog" class="btn btn-sm" href="/?tab=patterns">&#8592; Back to Blog</a>
-      <a id="link-diagrams-page" class="btn btn-sm" href="/blogs/ws1/diagrams">Diagrams</a>
+      <a id="link-diagrams-page" class="btn btn-sm" href="/blogs/pattern-a-pooled/diagrams">Diagrams</a>
       <a id="link-screenshots-active" class="btn btn-sm btn-primary" href="#" aria-current="page">Screenshots</a>
     </nav>
     <div class="control-group">
@@ -604,7 +604,7 @@
       'use strict';
 
       const slugMeta = document.querySelector('meta[name="blog-slug"]');
-      const activeSlug = (slugMeta && slugMeta.getAttribute('content')) || 'ws1';
+      const activeSlug = (slugMeta && slugMeta.getAttribute('content')) || 'pattern-a-pooled';
 
       let payloadData = null;
       let displayMode = 'side';
@@ -1050,7 +1050,7 @@
 
         document.title = blog.wsKey + ' Before/After Screenshots — ' + blog.title;
         elBack.setAttribute('href', safeHref(blog.blogPortalUrl));
-        const partLabelMap = { WS1: 'Part 1', WS2: 'Part 2', WS3: 'Part 3', WS4: 'Part 4', WS5: 'Part 5', ATLAS: 'Proofs Atlas', ALL: 'Blog Series' };
+        const partLabelMap = { PATTERN_A: 'Part 1 · Pattern A', PATTERN_B: 'Part 2 · Pattern B', PATTERN_C: 'Part 3 · Pattern C', DECISION_GUIDE: 'Part 4 · Decision Guide', ATLAS: 'Proofs Atlas', ALL: 'Blog Series' };
         const friendlyBack = partLabelMap[blog.wsKey] || blog.wsKey;
         elBack.textContent = '← Back to ' + friendlyBack + (blog.wsKey && blog.wsKey.startsWith('WS') ? ' Blog' : '');
         elBadge.textContent = friendlyBack.toUpperCase() + ' · SCREENSHOTS & VERIFIED PROOFS';

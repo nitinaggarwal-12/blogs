@@ -37,7 +37,7 @@ import {
 } from './build_editable_slide_decks';
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'ws3-12slide-visual-deck.pptx');
+const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'pattern-b-sovereign-silo-12slide-master-deck.pptx');
 
 const pptx = newDeck('Multi-Tenant Agentic AI on Google Cloud: Pattern B Sovereign Silos for Regulated Workloads');
 
@@ -890,7 +890,7 @@ function buildSlide07_L1Logical() {
 // SLIDE 08: Figure 1 Decompiled DrawingML (Sovereign Silos Architecture)
 // ============================================================================
 async function buildSlide08_Figure1() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws3-pattern-b-sovereign-silos-architecture.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-b-sovereign-silos-architecture.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -898,7 +898,7 @@ async function buildSlide08_Figure1() {
     'WS3',
     'WS3 • ACT II: Figure 1',
     'Pattern B: Dedicated Sovereign Silos Reference Architecture & Multi-Project Isolation',
-    'ws3-pattern-b-sovereign-silos-architecture',
+    'pattern-b-sovereign-silos-architecture',
     undefined,
     [
       'Official Google Cloud Architecture Center Pattern B sovereign silo reference blueprint.',
@@ -907,7 +907,7 @@ async function buildSlide08_Figure1() {
       'Customer-held Cloud KMS CMEK key encrypts all Vertex AI agent state, AlloyDB databases, and GCS buckets.',
       'Optional air-gapped Gemma 3 (27B) inference running on private GKE with Confidential Computing.'
     ],
-    'diagrams/ws3-pattern-b-sovereign-silos-architecture.drawio',
+    'diagrams/pattern-b-sovereign-silos-architecture.drawio',
     true
   );
   nextSlideNum();
@@ -917,7 +917,7 @@ async function buildSlide08_Figure1() {
 // SLIDE 09: Figure 2 Decompiled DrawingML (Multi-Project Silo & CMEK Setup)
 // ============================================================================
 async function buildSlide09_Figure2() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws3-multi-project-silo-and-cmek-setup-topology.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-b-multi-project-silo-and-cmek-setup-topology.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -925,7 +925,7 @@ async function buildSlide09_Figure2() {
     'WS3',
     'WS3 • ACT II: Figure 2',
     'Pattern B Multi-Project Silo & CMEK Setup: Key Federation & Cloud EKM Architecture',
-    'ws3-multi-project-silo-and-cmek-setup-topology',
+    'pattern-b-multi-project-silo-and-cmek-setup-topology',
     undefined,
     [
       'End-to-end multi-project provisioning and customer KMS key-ring federation.',
@@ -934,7 +934,7 @@ async function buildSlide09_Figure2() {
       'Instant revocation simulation proves that disabling key version terminates active agent execution in <60s (41.2s verified).',
       'Secret Manager stores tenant credentials with per-tenant CMEK wrapping and zero cross-project leakage.'
     ],
-    'diagrams/ws3-multi-project-silo-and-cmek-setup-topology.drawio',
+    'diagrams/pattern-b-multi-project-silo-and-cmek-setup-topology.drawio',
     true
   );
   nextSlideNum();
@@ -944,7 +944,7 @@ async function buildSlide09_Figure2() {
 // SLIDE 10: Figure 3 Decompiled DrawingML (1-Click Terraform Silo Blueprint)
 // ============================================================================
 async function buildSlide10_Figure3() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws3-terraform-silo-blueprint-resource-graph.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-b-terraform-silo-blueprint-resource-graph.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -952,7 +952,7 @@ async function buildSlide10_Figure3() {
     'WS3',
     'WS3 • ACT II: Figure 3',
     'Pattern B 1-Click Terraform Silo Blueprint: Automated Project & VPC-SC Inception Graph',
-    'ws3-terraform-silo-blueprint-resource-graph',
+    'pattern-b-terraform-silo-blueprint-resource-graph',
     undefined,
     [
       'Modular Terraform blueprint provisioning a complete sovereign silo in <15 minutes.',
@@ -960,7 +960,7 @@ async function buildSlide10_Figure3() {
       'Provisions dedicated Cloud Run v2 services, dedicated AlloyDB cluster, and customer KMS key ring.',
       'Binds IAM Principal Access Boundary (PAB) policies to prevent cross-silo identity escalation.'
     ],
-    'diagrams/ws3-terraform-silo-blueprint-resource-graph.drawio',
+    'diagrams/pattern-b-terraform-silo-blueprint-resource-graph.drawio',
     true
   );
   nextSlideNum();

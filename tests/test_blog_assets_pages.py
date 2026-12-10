@@ -87,7 +87,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
             except Exception:
                 return err.code, {"raw": raw}
 
-    def _extract_csrf(self, slug: str = "ws2") -> str:
+    def _extract_csrf(self, slug: str = "pattern-a-pooled") -> str:
         status, _, body = self._get(f"/blogs/{slug}/diagrams")
         self.assertEqual(status, 200)
         text = body.decode("utf-8")
@@ -97,11 +97,10 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
 
     def test_01_all_blog_pages_and_counts_exact(self) -> None:
         blog_md_map = {
-            "ws1": "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-            "ws2": "blogs/ws2-pattern-a-pooled-architecture.md",
-            "ws3": "blogs/ws3-pattern-b-sovereign-silos.md",
-            "ws4": "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
-            "ws5": "blogs/ws5-decision-guide-and-agentic-triad.md",
+            "pattern-a-pooled": "blogs/pattern-a-pooled.md",
+            "pattern-b-sovereign-silo": "blogs/pattern-b-sovereign-silo.md",
+            "pattern-c-hybrid-psc": "blogs/pattern-c-hybrid-psc.md",
+            "decision-guide-agentic-triad": "blogs/decision-guide-agentic-triad.md",
             "atlas": "blogs/saas-10-visual-verification-and-redteam-atlas.md",
         }
         expected_diags: dict[str, int] = {}
@@ -131,11 +130,10 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
                 full_verified_installed = False
 
         expected_shots_full = {
-            "ws1": 3,
-            "ws2": 3,
-            "ws3": 3,
-            "ws4": 3,
-            "ws5": 4,
+            "pattern-a-pooled": 3,
+            "pattern-b-sovereign-silo": 3,
+            "pattern-c-hybrid-psc": 3,
+            "decision-guide-agentic-triad": 4,
             "atlas": 17,
             "all": 17,
         }
@@ -169,7 +167,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
                     expected_shots_full[slug],
                     f"{slug} verified screenshot count below expected minimum",
                 )
-            elif slug in ("ws1", "ws2", "ws3"):
+            elif slug in ("pattern-a-pooled", "pattern-b-sovereign-silo"):
                 # WS1-WS3 must never pad with unrelated ThoughtSpot screenshots; they show either live GCP captures or pending GCP console proof cards
                 for sh in data["screenshots"]:
                     self.assertNotIn(
@@ -208,17 +206,42 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
                 self.assertTrue(d["drawioStudioUrl"].startswith("/drawio/"))
                 self.assertTrue(d["hasXml"])
 
-    def test_02_clone_edit_save_delete_restore_and_create_blank_lifecycle(self) -> None:
-        csrf = self._extract_csrf("ws2")
-        clone_id = "ws2-pattern-a-pooled-unit-clone"
+    def test_01b_legacy_ws_urls_return_301_to_canonical_patterns(self) -> None:
+        import http.client
+        from urllib.parse import urlparse
 
-        # 1. Clone canonical WS2 diagram
+        parsed = urlparse(self._base)
+        cases = [
+            ("/blogs/ws1/diagrams", "/blogs/pattern-a-pooled/diagrams"),
+            ("/blogs/ws2/screenshots", "/blogs/pattern-a-pooled/screenshots"),
+            ("/blogs/ws3/diagrams", "/blogs/pattern-b-sovereign-silo/diagrams"),
+            ("/blogs/ws4/screenshots", "/blogs/pattern-c-hybrid-psc/screenshots"),
+            ("/blogs/ws5/diagrams", "/blogs/decision-guide-agentic-triad/diagrams"),
+            ("/blog/ws2", "/?tab=patterns&ws=PATTERN_A&doc=blogs%2Fpattern-a-pooled.md"),
+            ("/recordings/ws2/meet_recording_manifest.json", "/recordings/pattern-a-pooled/meet_recording_manifest.json"),
+        ]
+        for old_path, expected_loc in cases:
+            conn = http.client.HTTPConnection(parsed.hostname, parsed.port, timeout=10)
+            try:
+                conn.request("GET", old_path)
+                resp = conn.getresponse()
+                resp.read()
+                self.assertEqual(resp.status, 301, f"Expected HTTP 301 for {old_path}, got {resp.status}")
+                self.assertEqual(resp.getheader("Location"), expected_loc, f"Redirect mismatch for {old_path}")
+            finally:
+                conn.close()
+
+    def test_02_clone_edit_save_delete_restore_and_create_blank_lifecycle(self) -> None:
+        csrf = self._extract_csrf("pattern-a-pooled")
+        clone_id = "pattern-a-pooled-unit-clone"
+
+        # 1. Clone canonical Pattern A diagram
         st, out = self._post_json(
             "/api/blog-diagrams/clone",
             {
-                "sourceId": "ws2-pattern-a-pooled",
+                "sourceId": "pattern-a-pooled",
                 "newId": clone_id,
-                "targetSlug": "ws2",
+                "targetSlug": "pattern-a-pooled",
                 "title": "Cloned Pattern A Test",
                 "caption": "Unit test clone",
                 "slideNumber": 3,
@@ -259,7 +282,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         st_save, save_out = self._post_json(
             "/api/blog-diagrams/save",
             {
-                "slug": "ws2",
+                "slug": "pattern-a-pooled",
                 "id": clone_id,
                 "title": "Cloned Pattern A Updated Title",
                 "caption": "Updated caption",
@@ -283,7 +306,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         # 4. Delete custom clone (moves to trash)
         st_del, del_out = self._post_json(
             "/api/blog-diagrams/delete",
-            {"slug": "ws2", "id": clone_id},
+            {"slug": "pattern-a-pooled", "id": clone_id},
             csrf=csrf,
             origin=self._base,
         )
@@ -291,7 +314,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         self.assertEqual(del_out["mode"], "custom_moved_to_trash")
 
         # Confirm clone no longer in active list but present in deletedDiagrams
-        _, _, after_del_raw = self._get("/api/blog-assets/ws2")
+        _, _, after_del_raw = self._get("/api/blog-assets/pattern-a-pooled")
         after_del = json.loads(after_del_raw.decode("utf-8"))
         self.assertNotIn(clone_id, [d["id"] for d in after_del["diagrams"]])
         self.assertIn(clone_id, [d["id"] for d in after_del["deletedDiagrams"]])
@@ -299,7 +322,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         # 5. Restore deleted clone
         st_res, res_out = self._post_json(
             "/api/blog-diagrams/restore",
-            {"slug": "ws2", "id": clone_id},
+            {"slug": "pattern-a-pooled", "id": clone_id},
             csrf=csrf,
             origin=self._base,
         )
@@ -308,10 +331,10 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         self.assertEqual(res_out["diagram"]["id"], clone_id)
 
         # 6. Create new blank diagram
-        blank_id = "ws2-blank-canvas-test"
+        blank_id = "pattern-a-blank-canvas-test"
         st_cr, cr_out = self._post_json(
             "/api/blog-diagrams/create",
-            {"newId": blank_id, "targetSlug": "ws2", "title": "Blank Canvas Test", "caption": "Fresh"},
+            {"newId": blank_id, "targetSlug": "pattern-a-pooled", "title": "Blank Canvas Test", "caption": "Fresh"},
             csrf=csrf,
             origin=self._base,
         )
@@ -319,17 +342,17 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         self.assertEqual(cr_out["diagram"]["id"], blank_id)
 
         # Cleanup custom test diagrams
-        self._post_json("/api/blog-diagrams/delete", {"slug": "ws2", "id": clone_id}, csrf=csrf, origin=self._base)
-        self._post_json("/api/blog-diagrams/delete", {"slug": "ws2", "id": blank_id}, csrf=csrf, origin=self._base)
+        self._post_json("/api/blog-diagrams/delete", {"slug": "pattern-a-pooled", "id": clone_id}, csrf=csrf, origin=self._base)
+        self._post_json("/api/blog-diagrams/delete", {"slug": "pattern-a-pooled", "id": blank_id}, csrf=csrf, origin=self._base)
 
     def test_03_canonical_soft_delete_and_restore_preserves_disk_baseline(self) -> None:
-        csrf = self._extract_csrf("ws1")
-        canon_file = ROOT_DIR / "diagrams" / "ws1-5hop-governance-baseline.drawio"
+        csrf = self._extract_csrf("pattern-a-pooled")
+        canon_file = ROOT_DIR / "diagrams" / "pattern-a-5hop-governance-baseline.drawio"
         self.assertTrue(canon_file.is_file())
 
         st_del, del_out = self._post_json(
             "/api/blog-diagrams/delete",
-            {"slug": "ws1", "id": "ws1-5hop-governance-baseline"},
+            {"slug": "pattern-a-pooled", "id": "pattern-a-5hop-governance-baseline"},
             csrf=csrf,
             origin=self._base,
         )
@@ -340,7 +363,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
 
         st_res, res_out = self._post_json(
             "/api/blog-diagrams/restore",
-            {"slug": "ws1", "id": "ws1-5hop-governance-baseline"},
+            {"slug": "pattern-a-pooled", "id": "pattern-a-5hop-governance-baseline"},
             csrf=csrf,
             origin=self._base,
         )
@@ -348,20 +371,20 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         self.assertEqual(res_out["mode"], "canonical_restored")
 
     def test_04_security_csrf_origin_traversal_xxe_and_cloudrun_iap_gate(self) -> None:
-        csrf = self._extract_csrf("ws2")
+        csrf = self._extract_csrf("pattern-a-pooled")
 
         # Missing CSRF -> 403
-        st, _ = self._post_json("/api/blog-diagrams/create", {"newId": "bad-no-csrf", "targetSlug": "ws2"})
+        st, _ = self._post_json("/api/blog-diagrams/create", {"newId": "bad-no-csrf", "targetSlug": "pattern-a-pooled"})
         self.assertEqual(st, 403)
 
         # Bad CSRF -> 403
-        st, _ = self._post_json("/api/blog-diagrams/create", {"newId": "bad-csrf", "targetSlug": "ws2"}, csrf="deadbeef")
+        st, _ = self._post_json("/api/blog-diagrams/create", {"newId": "bad-csrf", "targetSlug": "pattern-a-pooled"}, csrf="deadbeef")
         self.assertEqual(st, 403)
 
         # Cross-origin Origin header -> 403
         st, _ = self._post_json(
             "/api/blog-diagrams/create",
-            {"newId": "bad-origin", "targetSlug": "ws2"},
+            {"newId": "bad-origin", "targetSlug": "pattern-a-pooled"},
             csrf=csrf,
             origin="https://evil.example.com",
         )
@@ -377,7 +400,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         xxe_xml = '<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><mxfile>&xxe;</mxfile>'
         st_xxe, xxe_out = self._post_json(
             "/api/blog-diagrams/save",
-            {"slug": "ws2", "id": "ws2-pattern-a-pooled", "xml": xxe_xml},
+            {"slug": "pattern-a-pooled", "id": "pattern-a-pooled", "xml": xxe_xml},
             csrf=csrf,
             origin=self._base,
         )
@@ -390,7 +413,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         try:
             st_iap, iap_out = self._post_json(
                 "/api/blog-diagrams/create",
-                {"newId": "cloudrun-blocked-test", "targetSlug": "ws2"},
+                {"newId": "cloudrun-blocked-test", "targetSlug": "pattern-a-pooled"},
                 csrf=csrf,
                 origin=self._base,
             )
@@ -447,7 +470,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         )
 
         # 1. Both 1erUlsPY... and 1K7Xrzuh... (WS1-5: All Patterns) must be targeted for every Bare-Min 12 diagram
-        targets = _resolve_target_slides("ws1-5hop-governance-baseline")
+        targets = _resolve_target_slides("pattern-a-5hop-governance-baseline")
         self.assertIn((BARE_MIN_12_PRES_ID, 1), targets)
         for sec_id in SECONDARY_BARE_MIN_12_PRES_IDS:
             self.assertIn((sec_id, 1), targets)

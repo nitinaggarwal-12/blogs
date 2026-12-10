@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "pattern-a-pooled",
+  "generatedAt": "2026-12-10T00:10:42.540Z",
+  "poster": {
+    "pathRel": "recordings/pattern-a-pooled/meet_recording_poster.jpg",
+    "sha256": "d817c563ed3ffac78381c5a9c7286c03c39a7e58c5ffd7c3310d566b8be7bbcd",
+    "bytes": 215273,
+    "width": 1920,
+    "height": 1080
+  },
+  "chapters": [
+    {
+      "chapterNum": 1,
+      "id": "ch01_blueprint_and_repo_install",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-01.png",
+      "sha256": "80f9bc0ce24d223dbbd8e5ee1f6f3f4874900f7469e029b816f9494a9f139daf",
+      "bytes": 344764,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 2,
+      "id": "ch02_terraform_and_policy_config",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-02.png",
+      "sha256": "9e251283ecdac41b56e9105bf01a309fce2eb62463607b38bcdbb7a84fcdbf4d",
+      "bytes": 257804,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 3,
+      "id": "ch03_live_deploy_and_cloudrun_config",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-03.png",
+      "sha256": "3b9e1795d787f04d9e2b6b4314ae3457605f255c774a40ec7c680004d570a354",
+      "bytes": 213435,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 4,
+      "id": "ch04_bigquery_rls_policy_metadata",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-04.png",
+      "sha256": "fef2646dc6eac3a3a69056e7cf63f2ac67b6e4d8565bb528a3789e0f4946d7b0",
+      "bytes": 323822,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 5,
+      "id": "ch05_automated_tests_and_live_verify",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-05.png",
+      "sha256": "988661004e4cad99629cb1a5893577334fb172dc85a6af44911e308b1a47a0db",
+      "bytes": 269470,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 6,
+      "id": "ch06_bigquery_before_operator_baseline",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-06.png",
+      "sha256": "f8af36b003633e8114e4961c52406fb8d04ea5c8072065be0bc80799900f7745",
+      "bytes": 291952,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 7,
+      "id": "ch07_bigquery_after_rls_and_sa_audit",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-07.png",
+      "sha256": "ccce63f2857824288486958ae478535472177dd7284ac64a722d59897b352ec5",
+      "bytes": 285173,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 8,
+      "id": "ch08_firestore_rpm_bulkhead",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-08.png",
+      "sha256": "3c170dc0661864f354b30386e6caa350238738c88717220c64ba30a211f669ab",
+      "bytes": 183551,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 9,
+      "id": "ch09_databricks_filter_and_before",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-09.png",
+      "sha256": "b937b5374868c6a389585e3310f91dc64174bf06be1a804981d363c4b675ea80",
+      "bytes": 205860,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 10,
+      "id": "ch10_databricks_after_uc_row_filter",
+      "pathRel": "recordings/pattern-a-pooled/chapters/ch-10.png",
+      "sha256": "8c19b7bbd8747aa96bc9177a5ca62b47958fda6715f1804674787fe251f1c25f",
+      "bytes": 278765,
+      "width": 1280,
+      "height": 800
+    }
+  ]
+}

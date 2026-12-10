@@ -28,7 +28,7 @@ import lxml.etree as ET
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SLIDES_DIR = ROOT_DIR / "slides"
 DRAFTS_DIR = SLIDES_DIR / "_exec_drafts"
-BARE_MIN_PATH = SLIDES_DIR / "geap-bare-minimum-12slide-architecture-deck.pptx"
+BARE_MIN_PATH = SLIDES_DIR / "multi-tenant-ai-architecture-compendium.pptx"
 
 NS = {
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",

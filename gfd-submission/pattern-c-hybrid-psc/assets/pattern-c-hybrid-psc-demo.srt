@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,000
+Stateless Cloud Run compute and gVisor sandboxes stay in one shared Hub while enterprise data spokes bridge over unidirectional PSC.
+
+2
+00:00:06,000 --> 00:00:12,000
+An inline dynamic tier router sends Standard turns to the shared pool and Enterprise turns to dedicated spokes with reserved GSU capacity.
+
+3
+00:00:12,000 --> 00:00:19,000
+Automated CI validates dual routing, SHADOW_SYNC with SHA-256 parity, atomic Firestore CAS cutover with zero drops, and HTTP 403 guards.
+
+4
+00:00:19,000 --> 00:00:26,000
+Isolated Hub and Spoke VPC networks connect over Private Service Connect with ACCEPT_MANUAL approval and zero VPC peering.

@@ -75,27 +75,27 @@ def load_module_from_path(module_name: str, file_path: Path):
 core_models = importlib.import_module("core-cymbal-agent.models")
 pooled_mod = load_module_from_path(
     "pattern_a_pooled_service",
-    ROOT_DIR / "workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py",
+    ROOT_DIR / "pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py",
 )
 silo_mod = load_module_from_path(
     "pattern_b_siloed_service",
-    ROOT_DIR / "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py",
+    ROOT_DIR / "pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py",
 )
 hybrid_mod = load_module_from_path(
     "pattern_c_hybrid_router_and_migrator",
-    ROOT_DIR / "workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py",
+    ROOT_DIR / "pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
 )
 sim_a_mod = load_module_from_path(
     "run_breach_simulations",
-    ROOT_DIR / "workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py",
+    ROOT_DIR / "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py",
 )
 sim_b_mod = load_module_from_path(
     "run_silo_security_tests",
-    ROOT_DIR / "workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
+    ROOT_DIR / "pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
 )
 sim_c_mod = load_module_from_path(
     "run_tier_migration_suite",
-    ROOT_DIR / "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
+    ROOT_DIR / "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
 )
 forensic_mod = load_module_from_path(
     "run_deep_forensic_audit",
@@ -886,7 +886,7 @@ def append_changelog_entry(
     target_type: str = "blog_section",
     card_id: str,
     card_title: str,
-    workstream: str = "WS1",
+    workstream: str = "PATTERN_A",
     doc_path: str = "",
     summary: str = "",
     before_text: str = "",
@@ -910,7 +910,7 @@ def append_changelog_entry(
         "targetType": target_type,
         "cardId": card_id,
         "cardTitle": card_title or card_id,
-        "workstream": workstream or "WS1",
+        "workstream": workstream or "PATTERN_A",
         "docPath": doc_path,
         "summary": summary or f"{action.upper()} on {card_title or card_id}",
         "beforeText": (before_text or "")[:4000],
@@ -1368,106 +1368,90 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
 
     series_specs = [
         {
-            "slug": "ws1-reference-architecture-taxonomy-and-5hop-baseline",
-            "manifestKey": "WS1",
-            "title": "Part 1 · Reference Architecture, Taxonomy & 5-Hop Control Plane Baseline",
-            "subtitle": "Architectural taxonomy decoupling the 80% shared cryptographic 5-Hop control plane (ALB, STS/DPoP, ARD, Model Armor, ADK) from the 20% perimeter delta.",
-            "category": "reference_architecture",
-            "createdAt": "2026-10-15T00:00:00Z",
-            "diagramCount": 14,
-            "hasVideo": True,
-            "videoLabel": "2 Videos (Slides + Live Meet)",
-            "hasStarterCode": True,
-            "readerUrl": "/?tab=patterns&ws=WS1&doc=blogs%2Fws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-            "diagramsUrl": "/blogs/ws1/diagrams",
-            "screenshotsUrl": "/blogs/ws1/screenshots",
-            "qualityBadge": "5-Part Flagship · Verified",
-        },
-        {
-            "slug": "ws2-pattern-a-pooled-architecture",
-            "manifestKey": "WS2",
-            "title": "Part 2 · Pattern A: High-Density Pooled Multi-Tenant Architecture",
-            "subtitle": "Shared Cloud Run Gen2 gVisor runtime, Gemini context prefix caching, AlloyDB FORCE RLS, and 10/10 breach simulation proofs.",
+            "slug": "pattern-a-pooled",
+            "manifestKey": "PATTERN_A",
+            "title": "Part 1 · Pattern A: Foundations & High-Density Pooled Multi-Tenant Architecture",
+            "subtitle": "5-Hop governance baseline, Customer BYO IdP federation, shared Cloud Run Gen2 gVisor runtime, Gemini context prefix caching, AlloyDB FORCE RLS, and 10/10 breach simulation proofs.",
             "category": "pattern_tradeoff",
             "createdAt": "2026-10-18T00:00:00Z",
-            "diagramCount": 12,
+            "diagramCount": 25,
             "hasVideo": True,
             "videoLabel": "2 Videos (Slides + Live Meet)",
             "hasStarterCode": True,
-            "readerUrl": "/?tab=patterns&ws=WS2&doc=blogs%2Fws2-pattern-a-pooled-architecture.md",
-            "diagramsUrl": "/blogs/ws2/diagrams",
-            "screenshotsUrl": "/blogs/ws2/screenshots",
-            "qualityBadge": "5-Part Flagship · 10/10 Breach Proofs",
+            "readerUrl": "/?tab=patterns&ws=PATTERN_A&doc=blogs%2Fpattern-a-pooled.md",
+            "diagramsUrl": "/blogs/pattern-a-pooled/diagrams",
+            "screenshotsUrl": "/blogs/pattern-a-pooled/screenshots",
+            "qualityBadge": "4-Part Flagship · 10/10 Breach Proofs",
         },
         {
-            "slug": "ws3-pattern-b-sovereign-silos",
-            "manifestKey": "WS3",
-            "title": "Part 3 · Pattern B: Zero-Trust Sovereign Silos (VPC-SC, Confidential GKE & CMEK)",
-            "subtitle": "Dedicated tenant projects with IAM Principal Access Boundaries, VPC-SC + REP PSC, AMD SEV-SNP CPU + Intel TDX/H100 GPU, and <=30s Cloud KMS kill-switch (<60s SLA).",
+            "slug": "pattern-b-sovereign-silo",
+            "manifestKey": "PATTERN_B",
+            "title": "Part 2 · Pattern B: Zero-Trust Sovereign Silos (VPC-SC, Confidential GKE & CMEK)",
+            "subtitle": "Dedicated tenant projects with IAM Principal Access Boundaries, VPC-SC + REP PSC, AMD SEV-SNP CPU + Intel TDX/H100 GPU, and <60s (41.2s verified) Cloud KMS kill-switch.",
             "category": "security_deep_dive",
             "createdAt": "2026-10-21T00:00:00Z",
-            "diagramCount": 11,
+            "diagramCount": 13,
             "hasVideo": True,
             "videoLabel": "2 Videos (Slides + Live Meet)",
             "hasStarterCode": True,
-            "readerUrl": "/?tab=patterns&ws=WS3&doc=blogs%2Fws3-pattern-b-sovereign-silos.md",
-            "diagramsUrl": "/blogs/ws3/diagrams",
-            "screenshotsUrl": "/blogs/ws3/screenshots",
-            "qualityBadge": "5-Part Flagship · Sovereign Silo",
+            "readerUrl": "/?tab=patterns&ws=PATTERN_B&doc=blogs%2Fpattern-b-sovereign-silo.md",
+            "diagramsUrl": "/blogs/pattern-b-sovereign-silo/diagrams",
+            "screenshotsUrl": "/blogs/pattern-b-sovereign-silo/screenshots",
+            "qualityBadge": "4-Part Flagship · Sovereign Silo",
         },
         {
-            "slug": "ws4-pattern-c-hybrid-dynamic-tiering",
-            "manifestKey": "WS4",
-            "title": "Part 4 · Pattern C: Dynamic Hybrid Bridge & Zero-Downtime Tier Graduation",
+            "slug": "pattern-c-hybrid-psc",
+            "manifestKey": "PATTERN_C",
+            "title": "Part 3 · Pattern C: Dynamic Hybrid Bridge & Zero-Downtime Tier Graduation",
             "subtitle": "Hub-and-spoke Private Service Connect (PSC) routing 950 pooled + 50 dedicated spoke tenants with atomic dual-write graduation and zero downtime.",
             "category": "pattern_tradeoff",
             "createdAt": "2026-10-24T00:00:00Z",
-            "diagramCount": 12,
+            "diagramCount": 13,
             "hasVideo": True,
             "videoLabel": "2 Videos (Slides + Live Meet)",
             "hasStarterCode": True,
-            "readerUrl": "/?tab=patterns&ws=WS4&doc=blogs%2Fws4-pattern-c-hybrid-dynamic-tiering.md",
-            "diagramsUrl": "/blogs/ws4/diagrams",
-            "screenshotsUrl": "/blogs/ws4/screenshots",
-            "qualityBadge": "5-Part Flagship · Zero-Downtime",
+            "readerUrl": "/?tab=patterns&ws=PATTERN_C&doc=blogs%2Fpattern-c-hybrid-psc.md",
+            "diagramsUrl": "/blogs/pattern-c-hybrid-psc/diagrams",
+            "screenshotsUrl": "/blogs/pattern-c-hybrid-psc/screenshots",
+            "qualityBadge": "4-Part Flagship · Zero-Downtime",
         },
         {
-            "slug": "ws5-decision-guide-and-agentic-triad",
-            "manifestKey": "WS5",
-            "title": "Part 5 · Executive Decision Guide & Multi-Tenant Agentic Triad Capstone",
+            "slug": "decision-guide-agentic-triad",
+            "manifestKey": "DECISION_GUIDE",
+            "title": "Part 4 · Executive Decision Guide & Multi-Tenant Agentic Triad Capstone",
             "subtitle": "2-question CISO topology decision tree, Pattern A/B/C MCDA scoring matrix, dynamic skill delegation, and 10-week GA production rollout roadmap.",
             "category": "executive_brief",
             "createdAt": "2026-10-27T00:00:00Z",
-            "diagramCount": 11,
+            "diagramCount": 15,
             "hasVideo": True,
             "videoLabel": "2 Videos (Slides + Live Meet)",
             "hasStarterCode": True,
-            "readerUrl": "/?tab=patterns&ws=WS5&doc=blogs%2Fws5-decision-guide-and-agentic-triad.md",
-            "diagramsUrl": "/blogs/ws5/diagrams",
-            "screenshotsUrl": "/blogs/ws5/screenshots",
-            "qualityBadge": "5-Part Flagship · Capstone",
+            "readerUrl": "/?tab=patterns&ws=DECISION_GUIDE&doc=blogs%2Fdecision-guide-agentic-triad.md",
+            "diagramsUrl": "/blogs/decision-guide-agentic-triad/diagrams",
+            "screenshotsUrl": "/blogs/decision-guide-agentic-triad/screenshots",
+            "qualityBadge": "4-Part Flagship · Capstone",
         },
         {
-            "slug": "all-end-to-end-workstream-and-diagram-guide",
+            "slug": "all",
             "manifestKey": "ALL",
             "title": "Master Synthesis · End-to-End Multi-Tenant Agentic AI Architecture Guide",
-            "subtitle": "Unified executive synthesis spanning Parts 1–5, the full Diagrams Atlas, program slide deck, and cross-pattern governance baselines.",
+            "subtitle": "Unified executive synthesis spanning Parts 1–4, the full 73-diagram Atlas, program slide deck, and cross-pattern governance baselines.",
             "category": "executive_brief",
             "createdAt": "2026-10-30T00:00:00Z",
-            "diagramCount": 67,
+            "diagramCount": 73,
             "hasVideo": False,
             "videoLabel": "",
             "hasStarterCode": True,
-            "readerUrl": "/?tab=patterns&ws=ALL&doc=docs%2FEND-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
+            "readerUrl": "/?tab=patterns&ws=ALL&doc=docs%2FMULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
             "diagramsUrl": "/blogs/all/diagrams",
             "screenshotsUrl": "/blogs/all/screenshots",
-            "qualityBadge": "Master Compendium · 67 Diagrams",
+            "qualityBadge": "Master Compendium · 73 Diagrams",
         },
         {
-            "slug": "saas-10-visual-verification-and-redteam-atlas",
+            "slug": "atlas",
             "manifestKey": "ATLAS",
             "title": "10-SaaS Multi-Cloud Visual Verification & Red-Team Atlas",
-            "subtitle": "Live verified GCP Cloud Console & Commercial SaaS UI proofs (ThoughtSpot, Jira, AWS Bedrock AgentCore MCP federation) across 30/30 cross-pattern flows.",
+            "subtitle": "Live verified Google Cloud Console & Commercial SaaS UI proofs (ThoughtSpot, Jira, AWS Bedrock AgentCore MCP federation) across 30/30 cross-pattern flows.",
             "category": "verification_atlas",
             "createdAt": "2026-11-18T00:00:00Z",
             "diagramCount": 20,
@@ -2344,9 +2328,59 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(exc.status_code, {"ok": False, "code": exc.code, "error": exc.message})
             return
 
+        LEGACY_SLUG_REDIRECTS = {
+            "ws1": "pattern-a-pooled",
+            "ws2": "pattern-a-pooled",
+            "ws3": "pattern-b-sovereign-silo",
+            "ws4": "pattern-c-hybrid-psc",
+            "ws5": "decision-guide-agentic-triad",
+        }
+        LEGACY_SLUG_TO_KEY = {
+            "ws1": "PATTERN_A",
+            "ws2": "PATTERN_A",
+            "ws3": "PATTERN_B",
+            "ws4": "PATTERN_C",
+            "ws5": "DECISION_GUIDE",
+            "pattern-a-pooled": "PATTERN_A",
+            "pattern-b-sovereign-silo": "PATTERN_B",
+            "pattern-c-hybrid-psc": "PATTERN_C",
+            "decision-guide-agentic-triad": "DECISION_GUIDE",
+        }
+
+        m_legacy_blog = re.fullmatch(r"/blog/([^/]+)/?", path)
+        if m_legacy_blog:
+            req_slug = m_legacy_blog.group(1).strip().lower()
+            canon_slug = LEGACY_SLUG_REDIRECTS.get(req_slug, req_slug)
+            if canon_slug in LEGACY_SLUG_TO_KEY:
+                canon_key = LEGACY_SLUG_TO_KEY[canon_slug]
+                self.send_response(301)
+                self.send_header("Location", f"/?tab=patterns&ws={canon_key}&doc=blogs%2F{canon_slug}.md")
+                self.send_header("Cache-Control", "no-store")
+                self._send_security_headers()
+                self.end_headers()
+                return
+
+        m_legacy_rec = re.fullmatch(r"/recordings/(ws[1-5])/(.+)", path, flags=re.IGNORECASE)
+        if m_legacy_rec:
+            canon_slug = LEGACY_SLUG_REDIRECTS[m_legacy_rec.group(1).lower()]
+            self.send_response(301)
+            self.send_header("Location", f"/recordings/{canon_slug}/{m_legacy_rec.group(2)}")
+            self.send_header("Cache-Control", "no-store")
+            self._send_security_headers()
+            self.end_headers()
+            return
+
         m_blog_page = re.fullmatch(r"/(?:blogs|blog-assets)/([^/]+)/(diagrams|screenshots)/?", path)
         if m_blog_page:
             raw_slug, page_kind = m_blog_page.group(1), m_blog_page.group(2)
+            if raw_slug.strip().lower() in LEGACY_SLUG_REDIRECTS:
+                canon_slug = LEGACY_SLUG_REDIRECTS[raw_slug.strip().lower()]
+                self.send_response(301)
+                self.send_header("Location", f"/blogs/{canon_slug}/{page_kind}")
+                self.send_header("Cache-Control", "no-store")
+                self._send_security_headers()
+                self.end_headers()
+                return
             try:
                 clean_slug = blog_assets_mod.validate_safe_slug(raw_slug)
             except ValueError as exc:
@@ -2878,7 +2912,9 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         if path == "/api/google-workspace/pdf":
             qs = parse_qs(parsed.query)
-            key = "".join(ch for ch in (qs.get("key") or ["WS1"])[0].strip() if ch.isalnum() or ch in ("-", "_")) or "WS1"
+            raw_key = "".join(ch for ch in (qs.get("key") or ["PATTERN_A"])[0].strip() if ch.isalnum() or ch in ("-", "_")) or "PATTERN_A"
+            _KEY_ALIASES = {"WS1": "PATTERN_A", "WS2": "PATTERN_A", "WS3": "PATTERN_B", "WS4": "PATTERN_C", "WS5": "DECISION_GUIDE"}
+            key = _KEY_ALIASES.get(raw_key.upper(), raw_key)
             mode = (qs.get("mode") or ["slides"])[0].strip().lower()
             if mode not in ("slides", "docs"):
                 mode = "slides"
@@ -2964,45 +3000,45 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         if path == "/drawio-editor":
             qs = parse_qs(parsed.query)
-            diag_id = (qs.get("id") or ["ws1-5hop-governance-baseline"])[0].strip()
+            diag_id = (qs.get("id") or ["pattern-a-5hop-governance-baseline"])[0].strip()
             is_inline = (qs.get("inline") or ["0"])[0].strip() == "1"
             engine_mode = (qs.get("engine") or ["native"])[0].strip()
             if engine_mode not in ("cloud", "native"):
                 engine_mode = "cloud"
-            safe_id = "".join(ch for ch in diag_id if ch.isalnum() or ch in ("-", "_")) or "ws1-5hop-governance-baseline"
+            safe_id = "".join(ch for ch in diag_id if ch.isalnum() or ch in ("-", "_")) or "pattern-a-5hop-governance-baseline"
             initial_zoom = "0.56" if is_inline else "0.65"
             inspector_w = "260px" if is_inline else "320px"
             select_html = "" if is_inline else f"""
       <select id="studio-diag-select" class="studio-select" onchange="switchStudioDiagram(this.value)">
-        <optgroup label="Approved 16:9 Unified Diagrams (WS1–WS5 &amp; 10-SaaS)">
-          <option value="ws1-5hop-governance-baseline">Slide 01 • WS1: 5-Hop Governance Baseline (16:9)</option>
-          <option value="ws1-c4-l3-process-sequence-swimlane">Slide 02 • WS1: 5-Hop Sequence Swimlane (16:9)</option>
-          <option value="ws2-pattern-a-pooled">Slide 03 • WS2: Pattern A Pooled Platform (16:9)</option>
-          <option value="ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane">Slide 04 • WS2: Mode A Stateless CoW Pre-Fork (16:9)</option>
-          <option value="ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane">Slide 05 • WS2: Mode B Stateful Session WarmPool (16:9)</option>
-          <option value="ws3-pattern-b-silo">Slide 06 • WS3: Pattern B Sovereign Silo (16:9)</option>
-          <option value="ws3-c4-l3-cmek-killswitch-swimlane">Slide 07 • WS3: Pattern B CMEK Kill-Switch Swimlane (16:9)</option>
-          <option value="ws4-pattern-c-hybrid">Slide 08 • WS4: Pattern C Governed Hybrid PSC (16:9)</option>
-          <option value="ws4-c4-l3-live-tier-promotion-swimlane">Slide 09 • WS4: Pattern C Live Tier Promotion (16:9)</option>
-          <option value="ws5-decision-tree-and-triad">Slide 10 • WS5: Architecture Pattern Selector (16:9)</option>
-          <option value="saas10-multicloud-a2a-mcp-bridge">Slide 11 • WS5: Multi-Cloud AWS &amp; 10-SaaS Bridge (16:9)</option>
-          <option value="ws5-c4-l3-dynamic-skill-delegation-swimlane">Slide 12 • WS5: Shared+Private Agents &amp; Dynamic Skills (16:9)</option>
+        <optgroup label="Approved 16:9 Unified Diagrams (Parts 1–4 &amp; 10-SaaS)">
+          <option value="pattern-a-5hop-governance-baseline">Slide 01 • Pattern A: 5-Hop Governance Baseline (16:9)</option>
+          <option value="pattern-a-5hop-process-swimlane">Slide 02 • Pattern A: 5-Hop Sequence Swimlane (16:9)</option>
+          <option value="pattern-a-pooled">Slide 03 • Pattern A: Pooled Platform Plane Ownership (16:9)</option>
+          <option value="pattern-a-cow-prefork-swimlane">Slide 04 • Pattern A: Mode A Stateless CoW Pre-Fork (16:9)</option>
+          <option value="pattern-a-session-sandbox-swimlane">Slide 05 • Pattern A: Mode B Stateful Session WarmPool (16:9)</option>
+          <option value="pattern-b-sovereign-silo">Slide 06 • Pattern B: Sovereign Silo Plane Ownership (16:9)</option>
+          <option value="pattern-b-cmek-killswitch-swimlane">Slide 07 • Pattern B: CMEK Kill-Switch Swimlane (16:9)</option>
+          <option value="pattern-c-hybrid-psc">Slide 08 • Pattern C: Governed Hybrid PSC (16:9)</option>
+          <option value="pattern-c-live-tier-promotion-swimlane">Slide 09 • Pattern C: Live Tier Promotion (16:9)</option>
+          <option value="decision-guide-pattern-selector">Slide 10 • Decision Guide: Architecture Pattern Selector (16:9)</option>
+          <option value="saas10-multicloud-a2a-mcp-bridge">Slide 11 • Decision Guide: Multi-Cloud AWS &amp; 10-SaaS Bridge (16:9)</option>
+          <option value="decision-guide-dynamic-skill-delegation-swimlane">Slide 12 • Decision Guide: Shared+Private Agents &amp; Dynamic Skills (16:9)</option>
         </optgroup>
         <optgroup label="Official #78 Full Technical Blueprints (1200x1410)">
-        <option value="ws1-multi-tenant-taxonomy-overview">1. WS 1.1: Multi-Tenant Taxonomy (Pattern A, B &amp; C)</option>
-        <option value="ws1-cloud-arch-center-5hop-baseline">2. WS 1.3: 5-Hop Cryptographic Context Chain</option>
-        <option value="ws2-pattern-a-pooled-5hop-architecture">3. WS 2.1: Pattern A Pooled Shared Runtime Architecture</option>
-        <option value="ws2-pattern-a-breach-defense-sequence">4. WS 2.5: Pattern A 10-Point Breach Defense Matrix</option>
-        <option value="ws2-demo-env-and-3p-auth-sandbox-topology">5. WS 2.2: Pattern A 3P Auth &amp; Sandbox Topology</option>
-        <option value="ws2-terraform-starter-resource-graph">6. WS 2.6: Pattern A Terraform Resource DAG</option>
-        <option value="ws3-pattern-b-sovereign-silos-architecture">7. WS 3.1: Pattern B Sovereign Silos &amp; Gemma 3</option>
-        <option value="ws3-multi-project-silo-and-cmek-setup-topology">8. WS 3.2: Pattern B 4-Stage Silo &amp; CMEK Pipeline</option>
-        <option value="ws3-terraform-silo-blueprint-resource-graph">9. WS 3.6: Pattern B Terraform Silo DAG</option>
-        <option value="ws4-pattern-c-hybrid-psc-and-migration">10. WS 4.1: Pattern C Hybrid Hub, Pool &amp; PSC Spokes</option>
-        <option value="ws4-hub-and-spoke-demo-env-setup-topology">11. WS 4.2: Pattern C Cross-Project PSC Network</option>
-        <option value="ws4-zero-downtime-tier-upgrade-sequence">12. WS 4.5: Pattern C Zero-Downtime Upgrade Sequence</option>
-        <option value="ws4-terraform-hybrid-psc-blueprint-resource-graph">13. WS 4.6: Pattern C Dual-Provider Terraform PSC DAG</option>
-        <option value="ws5-decision-tree-and-agentic-triad">14. WS 5.1/5.2: Executive Decision Tree &amp; Agentic Triad</option>
+        <option value="pattern-a-multi-tenant-taxonomy-overview">1. Pattern A: Multi-Tenant Taxonomy (Pattern A, B &amp; C)</option>
+        <option value="pattern-a-cloud-arch-center-5hop-baseline">2. Pattern A: 5-Hop Cryptographic Context Chain</option>
+        <option value="pattern-a-pooled-5hop-architecture">3. Pattern A: Pooled Shared Runtime Architecture</option>
+        <option value="pattern-a-breach-defense-sequence">4. Pattern A: 10-Point Breach Defense Matrix</option>
+        <option value="pattern-a-demo-env-and-3p-auth-sandbox-topology">5. Pattern A: 3P Auth &amp; Sandbox Topology</option>
+        <option value="pattern-a-terraform-starter-resource-graph">6. Pattern A: Terraform Resource DAG</option>
+        <option value="pattern-b-sovereign-silos-architecture">7. Pattern B: Sovereign Silos &amp; Gemma 3</option>
+        <option value="pattern-b-multi-project-silo-and-cmek-setup-topology">8. Pattern B: 4-Stage Silo &amp; CMEK Pipeline</option>
+        <option value="pattern-b-terraform-silo-blueprint-resource-graph">9. Pattern B: Terraform Silo DAG</option>
+        <option value="pattern-c-hybrid-psc-and-migration">10. Pattern C: Hybrid Hub, Pool &amp; PSC Spokes</option>
+        <option value="pattern-c-hub-and-spoke-demo-env-setup-topology">11. Pattern C: Cross-Project PSC Network</option>
+        <option value="pattern-c-zero-downtime-tier-upgrade-sequence">12. Pattern C: Zero-Downtime Upgrade Sequence</option>
+        <option value="pattern-c-terraform-hybrid-psc-blueprint-resource-graph">13. Pattern C: Dual-Provider Terraform PSC DAG</option>
+        <option value="decision-guide-tree-and-agentic-triad">14. Decision Guide: Executive Decision Tree &amp; Agentic Triad</option>
         </optgroup>
       </select>"""
             back_btn_html = '<button type="button" id="btn-exit-inline" class="studio-btn" style="background:#dc2626;border-color:#b91c1c;color:#ffffff;" onclick="exitInlineStudio()">&#10005; Exit Inline</button>' if is_inline else '<a id="studio-back-link" class="studio-btn" href="/">&#8592; Back to Portal</a>'
@@ -3041,22 +3077,33 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             return
 
         DOC_SHORT_ALIASES = {
-            "ws1": "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-            "ws2": "blogs/ws2-pattern-a-pooled-architecture.md",
-            "ws3": "blogs/ws3-pattern-b-sovereign-silos.md",
-            "ws4": "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
-            "ws5": "blogs/ws5-decision-guide-and-agentic-triad.md",
-            "part1-internal": "docs/internal-guides/part1-overview-internal-guide.md",
-            "part2-internal": "docs/internal-guides/part2-pooled-internal-guide.md",
-            "part3-internal": "docs/internal-guides/part3-siloed-internal-guide.md",
-            "part4-internal": "docs/internal-guides/part4-hybrid-internal-guide.md",
-            "part5-internal": "docs/internal-guides/part5-triad-internal-guide.md",
+            "pattern-a-pooled": "blogs/pattern-a-pooled.md",
+            "pattern-a": "blogs/pattern-a-pooled.md",
+            "pattern-b-sovereign-silo": "blogs/pattern-b-sovereign-silo.md",
+            "pattern-b": "blogs/pattern-b-sovereign-silo.md",
+            "pattern-c-hybrid-psc": "blogs/pattern-c-hybrid-psc.md",
+            "pattern-c": "blogs/pattern-c-hybrid-psc.md",
+            "decision-guide-agentic-triad": "blogs/decision-guide-agentic-triad.md",
+            "decision-guide": "blogs/decision-guide-agentic-triad.md",
+            "ws1": "blogs/pattern-a-pooled.md",
+            "ws2": "blogs/pattern-a-pooled.md",
+            "ws3": "blogs/pattern-b-sovereign-silo.md",
+            "ws4": "blogs/pattern-c-hybrid-psc.md",
+            "ws5": "blogs/decision-guide-agentic-triad.md",
+            "pattern-a-internal": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
+            "pattern-b-internal": "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
+            "pattern-c-internal": "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md",
+            "decision-guide-internal": "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md",
+            "part1-internal": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
+            "part2-internal": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
+            "part3-internal": "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
+            "part4-internal": "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md",
+            "part5-internal": "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md",
             "terminology-bible": "docs/internal-guides/terminology-bible.md",
-            "all": "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
-            "guide": "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
+            "all": "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
+            "guide": "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
             "runbook": "docs/GOOGLE-CLOUD-CONSOLE-END-TO-END-RUNBOOK.md",
-            "5.2": "workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md",
-            "backlog": "workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md",
+            "backlog": "decision-guide-agentic-triad/capstone-backlog-and-ga-roadmap.md",
         }
 
         DIR_ARTIFACT_ALIASES = {
@@ -3064,18 +3111,18 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             "core-cymbal-agent/governance": "core-cymbal-agent/governance/hop1_edge_identity_pep.py",
             "core-cymbal-agent/agents": "core-cymbal-agent/agents/shared_diagnostic_agent.py",
             "core-cymbal-agent/mcp_servers": "core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py",
-            "diagrams": "diagrams/ws1-5hop-governance-baseline.drawio",
+            "diagrams": "diagrams/pattern-a-5hop-governance-baseline.drawio",
             "diagrams/vision_metadata": "diagrams/diagram_e2e_flows.json",
             "scripts/blueprints_ext": "scripts/blueprints_ext/11-ws3-terraform-silo-blueprint-resource-graph.mjs",
             "slides": "slides/cloud_viewer_manifest.json",
-            "workstream-2-pattern-a-pooled/2.3-solution-implementation": "workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py",
-            "workstream-2-pattern-a-pooled/2.6-terraform-starter": "workstream-2-pattern-a-pooled/2.6-terraform-starter/main.tf",
-            "workstream-3-pattern-b-siloed/3.3-solution-implementation": "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py",
-            "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint": "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf",
-            "workstream-4-pattern-c-hybrid": "workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md",
-            "workstream-4-pattern-c-hybrid/4.3-solution-implementation": "workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py",
-            "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite": "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
-            "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint": "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf",
+            "pattern-a-pooled/solution-implementation": "pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py",
+            "pattern-a-pooled/terraform-starter": "pattern-a-pooled/terraform-starter/main.tf",
+            "pattern-b-sovereign-silo/solution-implementation": "pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py",
+            "pattern-b-sovereign-silo/terraform-silo-blueprint": "pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf",
+            "pattern-c-hybrid-psc": "pattern-c-hybrid-psc/case-study-and-solution-architecture.md",
+            "pattern-c-hybrid-psc/solution-implementation": "pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
+            "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite": "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
+            "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint": "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf",
         }
 
         if path == "/api/artifact":
@@ -3147,14 +3194,14 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if clean_rel == "docs":
             from urllib.parse import quote
             self.send_response(302)
-            self.send_header("Location", f"/?doc={quote('docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md')}")
+            self.send_header("Location", f"/?doc={quote('docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md')}")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             return
         if clean_rel == "blogs":
             from urllib.parse import quote
             self.send_response(302)
-            self.send_header("Location", f"/?doc={quote('blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md')}")
+            self.send_header("Location", f"/?doc={quote('blogs/pattern-a-pooled.md')}")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             return
@@ -3705,7 +3752,13 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     self._send_json(400, {"ok": False, "error": str(ve)})
                     return
                 new_bytes = len(xml_content.encode("utf-8"))
-                ws_prefix = safe_id.split("-")[0].upper() if safe_id.startswith("ws") else "WS1"
+                ws_prefix = (
+                    "PATTERN_A" if safe_id.startswith("pattern-a") else
+                    "PATTERN_B" if safe_id.startswith("pattern-b") else
+                    "PATTERN_C" if safe_id.startswith("pattern-c") else
+                    "DECISION_GUIDE" if safe_id.startswith(("decision-guide", "saas10")) else
+                    "PATTERN_A"
+                )
                 entry = append_changelog_entry(
                     actor_name=actor_name,
                     actor_email=actor_email,
@@ -3751,7 +3804,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 try:
                     if path == "/api/blog-diagrams/save":
                         save_res = blog_assets_mod.save_blog_diagram(
-                            slug=str(body.get("slug") or "ws1"),
+                            slug=str(body.get("slug") or "pattern-a-pooled"),
                             diag_id=str(body.get("id") or ""),
                             xml_str=str(body.get("xml") or ""),
                             title=body.get("title"),
@@ -3777,7 +3830,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         clone_res = blog_assets_mod.clone_blog_diagram(
                             source_id=str(body.get("sourceId") or ""),
                             new_id=str(body.get("newId") or ""),
-                            target_slug=str(body.get("targetSlug") or "ws1"),
+                            target_slug=str(body.get("targetSlug") or "pattern-a-pooled"),
                             new_title=body.get("title"),
                             new_caption=body.get("caption"),
                             slide_num=body.get("slideNumber"),
@@ -3789,7 +3842,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     if path == "/api/blog-diagrams/create":
                         create_res = blog_assets_mod.create_blank_diagram(
                             new_id=str(body.get("newId") or ""),
-                            target_slug=str(body.get("targetSlug") or "ws1"),
+                            target_slug=str(body.get("targetSlug") or "pattern-a-pooled"),
                             title=body.get("title"),
                             caption=body.get("caption"),
                             host_origin=origin_str,
@@ -3799,7 +3852,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
                     if path == "/api/blog-diagrams/delete":
                         del_res = blog_assets_mod.delete_blog_diagram(
-                            slug=str(body.get("slug") or "ws1"),
+                            slug=str(body.get("slug") or "pattern-a-pooled"),
                             diag_id=str(body.get("id") or ""),
                         )
                         self._send_json(200, del_res)
@@ -3807,7 +3860,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
                     if path == "/api/blog-diagrams/restore":
                         res_out = blog_assets_mod.restore_blog_diagram(
-                            slug=str(body.get("slug") or "ws1"),
+                            slug=str(body.get("slug") or "pattern-a-pooled"),
                             diag_id=str(body.get("id") or ""),
                             host_origin=origin_str,
                         )
@@ -3985,7 +4038,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 target_type = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("targetType") or "blog_section").strip())[:64]
                 card_id = re.sub(r"[^a-zA-Z0-9_.:-]", "", str(body.get("cardId") or body.get("targetId") or "card-custom").strip())[:160]
                 card_title = str(body.get("cardTitle") or body.get("targetTitle") or card_id).strip()[:240]
-                workstream = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("workstream") or "WS1").strip())[:32]
+                workstream = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("workstream") or "PATTERN_A").strip())[:32]
                 doc_path = str(body.get("docPath") or "").strip()[:240]
                 summary = str(body.get("summary") or f"{action} on {card_title}").strip()[:1000]
                 before_text = str(body.get("beforeText") if body.get("beforeText") is not None else (body.get("beforeSnippet") or ""))[:4000]
@@ -4061,7 +4114,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 target_type = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("targetType") or "blog_section").strip())[:64]
                 card_id = re.sub(r"[^a-zA-Z0-9_.:-]", "", str(body.get("cardId") or body.get("targetId") or "card-custom").strip())[:160]
                 card_title = str(body.get("cardTitle") or body.get("targetTitle") or card_id).strip()[:240]
-                workstream = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("workstream") or "WS1").strip())[:32]
+                workstream = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("workstream") or "PATTERN_A").strip())[:32]
                 doc_path = str(body.get("docPath") or "").strip()[:240]
                 summary = str(body.get("summary") or f"{action} on {card_title}").strip()[:1000]
                 before_text = str(body.get("beforeText") if body.get("beforeText") is not None else (body.get("beforeSnippet") or ""))[:4000]
@@ -4157,7 +4210,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     or body.get("targetTitle")
                     or (target_entry.get("cardTitle") if target_entry else card_id)
                 )
-                workstream = str(body.get("workstream") or (target_entry.get("workstream") if target_entry else "WS1"))
+                workstream = str(body.get("workstream") or (target_entry.get("workstream") if target_entry else "PATTERN_A"))
                 doc_path = str(body.get("docPath") or (target_entry.get("docPath") if target_entry else ""))
                 if card_id in overrides:
                     overrides.pop(card_id, None)
@@ -4212,7 +4265,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 if op == "add_thread":
                     card_id = re.sub(r"[^a-zA-Z0-9_.:/-]", "", str(body.get("cardId") or "card-general").strip())[:128] or "card-general"
                     card_title = str(body.get("cardTitle") or body.get("sectionTitle") or card_id).strip()[:240]
-                    workstream = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("workstream") or "WS1").strip())[:32] or "WS1"
+                    workstream = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("workstream") or "PATTERN_A").strip())[:32] or "PATTERN_A"
                     doc_path = str(body.get("docPath") or "").strip()[:240]
                     quoted_text = str(body.get("quotedText") or "").strip()[:2000]
                     text = str(body.get("text") or "").strip()[:4000]
@@ -4313,7 +4366,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         target_type="comment_thread",
                         card_id=target_t.get("cardId", ""),
                         card_title=target_t.get("cardTitle", ""),
-                        workstream=target_t.get("workstream", "WS1"),
+                        workstream=target_t.get("workstream", "PATTERN_A"),
                         doc_path=target_t.get("docPath", ""),
                         summary=f"{actor_name} replied in '{target_t.get('cardTitle', '')}': \"{text[:140]}\"",
                         before_text=target_t["comments"][0].get("text", "") if target_t.get("comments") else "",
@@ -4362,7 +4415,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         target_type="comment_thread",
                         card_id=target_t.get("cardId", ""),
                         card_title=target_t.get("cardTitle", ""),
-                        workstream=target_t.get("workstream", "WS1"),
+                        workstream=target_t.get("workstream", "PATTERN_A"),
                         doc_path=target_t.get("docPath", ""),
                         summary=f"{actor_name} marked comment thread on '{target_t.get('cardTitle', '')}' as {new_status.upper()}.",
                         before_text=f"status={'open' if new_status == 'resolved' else 'resolved'}",
@@ -4406,7 +4459,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                             target_type="comment_thread",
                             card_id=target_t.get("cardId", ""),
                             card_title=target_t.get("cardTitle", ""),
-                            workstream=target_t.get("workstream", "WS1"),
+                            workstream=target_t.get("workstream", "PATTERN_A"),
                             doc_path=target_t.get("docPath", ""),
                             summary=f"{actor_name} deleted comment thread ({thread_id}) on '{target_t.get('cardTitle', '')}'.",
                             before_text=target_t["comments"][0].get("text", "") if target_t.get("comments") else "",
@@ -4420,7 +4473,9 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/google-workspace/open":
-                key = str(body.get("key") or "WS1").strip()
+                raw_key = str(body.get("key") or "PATTERN_A").strip()
+                _OPEN_KEY_ALIASES = {"WS1": "PATTERN_A", "WS2": "PATTERN_A", "WS3": "PATTERN_B", "WS4": "PATTERN_C", "WS5": "DECISION_GUIDE"}
+                key = _OPEN_KEY_ALIASES.get(raw_key.upper(), raw_key)
                 mode = str(body.get("mode") or "slides").strip().lower()
                 force = bool(body.get("force", False))
                 token_override = str(body.get("accessToken") or "").strip() or None
@@ -4439,7 +4494,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         return
                 spec_map = {k: (t, p, m) for k, t, p, m in bridge_mod.WORKSTREAM_DECK_SPECS}
                 default_title, default_pptx, default_md = spec_map.get(
-                    key, spec_map["WS1"]
+                    key, spec_map["PATTERN_A"]
                 )
                 title = str(body.get("title") or default_title).strip()
 

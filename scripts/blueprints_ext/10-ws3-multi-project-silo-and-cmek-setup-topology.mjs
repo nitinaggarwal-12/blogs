@@ -1,6 +1,6 @@
 /**
  * Workstream 3.2 — Multi-Project Silo & CMEK Setup Topology (Pattern B)
- * Source: workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md
+ * Source: pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md
  *
  * Provisioning view: org/billing bootstrap → shared hub project steps →
  * org-level PAB / KMS / SCC governance → dedicated tenant silo projects
@@ -8,11 +8,11 @@
  * in cymbal-build-sandbox with cymbal-multi-tenant-kr and cymbal_silo_finvault_usw1.
  */
 export default {
-  id: 'ws3-multi-project-silo-and-cmek-setup-topology',
+  id: 'pattern-b-multi-project-silo-and-cmek-setup-topology',
   badge: 'WORKSTREAM 3.2 • MULTI-PROJECT SILO & CMEK SETUP',
   title: 'Pattern B Provisioning Topology: Org → Per-Tenant Silo Projects, VPC-SC Perimeters, IAM PAB & Cloud KMS CMEK Keys',
   subtitle: 'Live Verified in cymbal-build-sandbox (us-west1) • cymbal-multi-tenant-kr/{finvault-silo-cmek,medcore-revoked-cmek} & cymbal_silo_finvault_usw1',
-  workstreamDir: 'workstream-3-pattern-b-siloed/diagrams',
+  workstreamDir: 'pattern-b-sovereign-silo/diagrams',
   topUserTitle: 'Platform / FDE Operator',
   topUserSub: 'gcloud + ORG_ID + BILLING_ACCOUNT',
   step1LeftLabel: 'gcloud bootstrap',

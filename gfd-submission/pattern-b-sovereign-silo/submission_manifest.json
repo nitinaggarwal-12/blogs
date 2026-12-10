@@ -1,0 +1,68 @@
+{
+  "slug": "pattern-b-sovereign-silo",
+  "partNumber": 2,
+  "totalParts": 4,
+  "title": "Build sovereign single-tenant AI agent silos on Google Cloud",
+  "permalink": "https://developers.googleblog.com/en/build-sovereign-single-tenant-ai-agent-silos-on-google-cloud/",
+  "metaDescription": "Stamp single-tenant AI agent silos on Google Cloud using VPC Service Controls, IAM PAB, Confidential GKE, and a sub-60s Cloud HSM kill-switch. Part 2 of 4.",
+  "summary": "Regulated banking, healthcare, and public-sector contracts often require physical project isolation and a unilateral customer key kill-switch. Part 2 of 4 shows how to stamp the unchanged Disaggregated Brain into dedicated Google Cloud projects with VPC Service Controls, IAM Principal Access Boundaries, Confidential GKE, and a sub-60-second Cloud HSM kill-switch.",
+  "authors": [
+    "Nitin Aggarwal, Cloud AI Architect"
+  ],
+  "productStack": [
+    "Cloud",
+    "AI"
+  ],
+  "developerFocus": "Solve",
+  "contentType": "How-To",
+  "wordCount": 1353,
+  "companionRepoUrl": "https://github.com/GoogleCloudPlatform/generative-ai",
+  "driveFolderId": "11Np1ARHVEcStmsU0dSqclkTo88bgTyvS",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/11Np1ARHVEcStmsU0dSqclkTo88bgTyvS",
+  "googleDocId": "1Az7krw4_en3v4SPA5UYfnCv9NGLGKCIZHB4CGsArYFI",
+  "googleDocUrl": "https://docs.google.com/document/d/1Az7krw4_en3v4SPA5UYfnCv9NGLGKCIZHB4CGsArYFI/edit",
+  "assets": [
+    {
+      "path": "assets/hero-banner-1600x900.png",
+      "role": "hero",
+      "dimensions": "1600x900",
+      "alt": "Dedicated sovereign AI agent silo hero with VPC Service Controls, IAM PAB, Confidential GKE, and Cloud HSM CMEK"
+    },
+    {
+      "path": "assets/social-card-1200x630.png",
+      "role": "social",
+      "dimensions": "1200x630",
+      "alt": "Social card for Build sovereign single-tenant AI agent silos on Google Cloud, Part 2 of 4"
+    },
+    {
+      "path": "assets/pattern-b-sovereign-silo-topology-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "alt": "Pattern B sovereign silo topology with optional thin dispatcher or zero-shared mode across VPC-SC projects"
+    },
+    {
+      "path": "assets/pattern-b-cmek-killswitch-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "alt": "Sequence diagram of Cloud HSM key disable, 30-second KMS heartbeat, Memorystore unlink, and 41.2-second HTTP 423 lock"
+    },
+    {
+      "path": "assets/pattern-b-cmek-before-after-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "alt": "BigQuery Studio before and after CMEK proof showing active decryption versus disabled Cloud KMS denial"
+    },
+    {
+      "path": "assets/pattern-b-sovereign-silo-demo.mp4",
+      "role": "video",
+      "dimensions": "1280x720",
+      "alt": "Captioned terminal and Cloud KMS CMEK verification walkthrough for Pattern B dedicated sovereign silos"
+    },
+    {
+      "path": "assets/pattern-b-sovereign-silo-demo.srt",
+      "role": "captions",
+      "dimensions": "srt",
+      "alt": "SRT captions for Pattern B dedicated sovereign silos walkthrough video"
+    }
+  ]
+}

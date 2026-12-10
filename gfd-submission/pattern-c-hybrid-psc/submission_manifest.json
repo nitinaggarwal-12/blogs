@@ -1,0 +1,75 @@
+{
+  "slug": "pattern-c-hybrid-psc",
+  "partNumber": 3,
+  "totalParts": 4,
+  "title": "Build hybrid hub-and-spoke AI agents with Private Service Connect",
+  "permalink": "https://developers.googleblog.com/en/build-hybrid-hub-and-spoke-ai-agents-with-private-service-connect/",
+  "metaDescription": "Pair a shared Cloud Run AI agent Hub with Private Service Connect spokes, BYO-OAuth, and zero-downtime Cloud Firestore CAS tier upgrades. Part 3 of 4.",
+  "summary": "Most SaaS accounts start in a shared pool and later request CMEK databases, regional data residency, BYO-OAuth, or private MCP servers. Part 3 of 4 shows how to pair a shared Cloud Run Hub with unidirectional Private Service Connect spokes and graduate live accounts with atomic Cloud Firestore Compare-And-Swap cutovers and zero dropped sessions.",
+  "authors": [
+    "Nitin Aggarwal, Cloud AI Architect"
+  ],
+  "productStack": [
+    "Cloud",
+    "AI"
+  ],
+  "developerFocus": "Solve",
+  "contentType": "How-To",
+  "wordCount": 1332,
+  "companionRepoUrl": "https://github.com/GoogleCloudPlatform/generative-ai",
+  "driveFolderId": "1XbpPnchF12NsxpGWd40VWTFRQCvz4PeK",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1XbpPnchF12NsxpGWd40VWTFRQCvz4PeK",
+  "googleDocId": "1guGOgGEgkzy4lCx_iVYLhfEF3_76FBIs-hSvDGZD_pA",
+  "googleDocUrl": "https://docs.google.com/document/d/1guGOgGEgkzy4lCx_iVYLhfEF3_76FBIs-hSvDGZD_pA/edit",
+  "assets": [
+    {
+      "path": "assets/hero-banner-1600x900.png",
+      "role": "hero",
+      "dimensions": "1600x900",
+      "driveFileId": "17qtiD7fiKHfjxyz0HdzxqxlCYr86h17H",
+      "alt": "Hybrid hub-and-spoke AI agent hero with Private Service Connect, dual hybrid axes, and zero-downtime Firestore CAS"
+    },
+    {
+      "path": "assets/social-card-1200x630.png",
+      "role": "social",
+      "dimensions": "1200x630",
+      "driveFileId": "1LUYKJ2vOzqq_QNHxaguhRBIU5CaxFlHr",
+      "alt": "Social card for Build hybrid hub-and-spoke AI agents with Private Service Connect, Part 3 of 4"
+    },
+    {
+      "path": "assets/pattern-c1-layer-hybrid-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "driveFileId": "1UVxK250goVt2gn5YzXwCUgFlpa4LAZA0",
+      "alt": "Pattern C1 layer-decoupled hybrid keeping stateless Hub compute while bridging enterprise CMEK data over PSC"
+    },
+    {
+      "path": "assets/pattern-c2-tier-hybrid-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "driveFileId": "1dG5wNbvy3Eva-GTtg_9YI3e1hkk9luiz",
+      "alt": "Pattern C2 tier-based hybrid routing Standard tenants to a shared pool and Enterprise turns to dedicated spokes"
+    },
+    {
+      "path": "assets/pattern-c-vpc-psc-before-after-1600x900.png",
+      "role": "inline",
+      "dimensions": "1600x900",
+      "driveFileId": "10RpThVMQ34T3-VdzKEbsedOtw7IQsRhY",
+      "alt": "Google Cloud Console before and after VPC proof showing shared Hub VPC versus isolated Enterprise spoke VPC"
+    },
+    {
+      "path": "assets/pattern-c-hybrid-psc-demo.mp4",
+      "role": "video",
+      "dimensions": "1280x720",
+      "driveFileId": "1GgDqBvSzgeEGbt4cpB6mvv87eOYn2w9W",
+      "alt": "Captioned terminal and Private Service Connect verification walkthrough for Pattern C hybrid agents"
+    },
+    {
+      "path": "assets/pattern-c-hybrid-psc-demo.srt",
+      "role": "captions",
+      "dimensions": "srt",
+      "driveFileId": "1IZEw-uzjyNX4F35rNCZ2oLMScG6_Spow",
+      "alt": "SRT captions for Pattern C hybrid hub-and-spoke agents walkthrough video"
+    }
+  ]
+}

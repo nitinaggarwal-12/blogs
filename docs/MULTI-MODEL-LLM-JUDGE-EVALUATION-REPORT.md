@@ -10,11 +10,11 @@
 
 | Workstream | Blog File | `gemini-4-carbon` | `gemini-4-argon` | `gemini-2.5-pro` | Accuracy | Completeness | Faithfulness | Relevancy | Consensus |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`WS1`** | [`ws1-reference-architecture-taxonomy-and-5hop-baseline.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md) | `97.07` | `98.1` | `98.64` | `98.38` | `97.47` | `97.86` | `98.05` | **`97.94/100`** |
-| **`WS2`** | [`ws2-pattern-a-pooled-architecture.md`](../blogs/ws2-pattern-a-pooled-architecture.md) | `96.4` | `97.97` | `98.86` | `98.19` | `97.29` | `97.38` | `98.1` | **`97.74/100`** |
-| **`WS3`** | [`ws3-pattern-b-sovereign-silos.md`](../blogs/ws3-pattern-b-sovereign-silos.md) | `94.57` | `97.5` | `98.78` | `97.57` | `96.62` | `96.0` | `97.62` | **`96.95/100`** |
-| **`WS4`** | [`ws4-pattern-c-hybrid-dynamic-tiering.md`](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md) | `96.36` | `97.35` | `98.53` | `97.95` | `96.85` | `97.14` | `97.72` | **`97.41/100`** |
-| **`WS5`** | [`ws5-decision-guide-and-agentic-triad.md`](../blogs/ws5-decision-guide-and-agentic-triad.md) | `96.5` | `97.28` | `98.5` | `98.05` | `96.86` | `96.86` | `97.95` | **`97.43/100`** |
+| **`WS1`** | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) | `97.07` | `98.1` | `98.64` | `98.38` | `97.47` | `97.86` | `98.05` | **`97.94/100`** |
+| **`WS2`** | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) | `96.4` | `97.97` | `98.86` | `98.19` | `97.29` | `97.38` | `98.1` | **`97.74/100`** |
+| **`WS3`** | [`pattern-b-sovereign-silo.md`](../blogs/pattern-b-sovereign-silo.md) | `94.57` | `97.5` | `98.78` | `97.57` | `96.62` | `96.0` | `97.62` | **`96.95/100`** |
+| **`WS4`** | [`pattern-c-hybrid-psc.md`](../blogs/pattern-c-hybrid-psc.md) | `96.36` | `97.35` | `98.53` | `97.95` | `96.85` | `97.14` | `97.72` | **`97.41/100`** |
+| **`WS5`** | [`decision-guide-agentic-triad.md`](../blogs/decision-guide-agentic-triad.md) | `96.5` | `97.28` | `98.5` | `98.05` | `96.86` | `96.86` | `97.95` | **`97.43/100`** |
 
 ## 2. Per-Artifact Consensus Scores (`7 Artifacts Across WS1-WS5`)
 

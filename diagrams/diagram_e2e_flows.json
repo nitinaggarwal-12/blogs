@@ -6,8 +6,8 @@
   "diagrams": [
     {
       "index": 1,
-      "id": "ws1-multi-tenant-taxonomy-overview",
-      "workstream": "WS1",
+      "id": "pattern-a-multi-tenant-taxonomy-overview",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture Taxonomy (Section 1.1)",
       "badge": "PART 1.1 BLUEPRINT",
       "patternBadge": "PATTERNS A, B & C TAXONOMY",
@@ -16,7 +16,7 @@
       "questionAnswered": "How do B2B SaaS platforms and large enterprises serve thousands of tenants across Pooled (Pattern A), Sovereign Silo (Pattern B), and Dynamic Hybrid (Pattern C) isolation models using one 80% reusable agentic codebase?",
       "gcpProject": "cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-multi-tenant-patterns-00003-wfh (Cloud Run us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md \u2022 core-cymbal-agent/runtime_pipeline.py",
+      "codeModules": "pattern-a-pooled/architecture-taxonomy-and-5hop-baseline.md \u2022 core-cymbal-agent/runtime_pipeline.py",
       "execCloudServices": "External Application Load Balancer \u2022 Cloud Armor \u2022 Identity-Aware Proxy (IAP) \u2022 Cloud Run \u2022 Agent Engine (ADK) \u2022 Model Armor \u2022 AlloyDB & BigQuery",
       "execTechSummary": "Unifies a shared Routing Hub and Central Governance Hub (80% reusable control plane) to route requests into Pattern A (Pooled Runtime + RLS), Pattern B (Per-Tenant Project + VPC-SC + CMEK), or Pattern C (Hybrid PSC Spokes).",
       "outcomeTitle": "Unified Hub-and-Spoke Control Plane Across Three Tenant Isolation Tiers",
@@ -199,8 +199,8 @@
     },
     {
       "index": 2,
-      "id": "ws1-cloud-arch-center-5hop-baseline",
-      "workstream": "WS1",
+      "id": "pattern-a-cloud-arch-center-5hop-baseline",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Official Cloud Architecture Center 5-Hop Governance Baseline (Section 1.3)",
       "badge": "PART 1.3 DOC PR BLUEPRINT",
       "patternBadge": "5-HOP CRYPTOGRAPHIC BASELINE",
@@ -392,8 +392,8 @@
     },
     {
       "index": 3,
-      "id": "ws2-pattern-a-pooled-5hop-architecture",
-      "workstream": "WS2",
+      "id": "pattern-a-pooled-5hop-architecture",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: High-Density Pooled Multi-Tenant Architecture (Section 2.1)",
       "badge": "PART 2.1 \u2022 PATTERN A BLUEPRINT",
       "patternBadge": "PATTERN A \u2022 POOLED RUNTIME",
@@ -402,7 +402,7 @@
       "questionAnswered": "How do we host thousands of Standard and commercial SaaS tenants inside a single shared Google Cloud project at a Std RPM Cap Pooled unit cost footprint while guaranteeing cryptographic and row-level isolation?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-multi-tenant-patterns-00003-wfh \u2022 BigQuery pattern_a_pooled_rls_entities",
-      "codeModules": "workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md \u2022 runtime/main.py (/v1/patterns/a/execute)",
+      "codeModules": "pattern-a-pooled/case-study-and-solution-architecture.md \u2022 runtime/main.py (/v1/patterns/a/execute)",
       "execCloudServices": "External ALB \u2022 Cloud Armor \u2022 Identity-Aware Proxy \u2022 Cloud Run Gen2 \u2022 Memorystore for Redis \u2022 Model Armor \u2022 Gemini Models \u2022 AlloyDB & BigQuery RLS",
       "execTechSummary": "Consolidates multi-tenant compute onto one auto-scaling Cloud Run / Agent Engine pool and one shared AlloyDB/BigQuery schema, enforcing isolation via KMS-signed tokens, Memorystore rate bulkheads, and Row-Level Security.",
       "outcomeTitle": "High-Density SaaS Unit Economics (Std RPM Cap Pool) with Cryptographic 5-Hop Isolation",
@@ -585,8 +585,8 @@
     },
     {
       "index": 4,
-      "id": "ws2-demo-env-and-3p-auth-sandbox-topology",
-      "workstream": "WS2",
+      "id": "pattern-a-demo-env-and-3p-auth-sandbox-topology",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: Multi-IdP Federation & 2LO/3LO MCP Auth Sandbox (Section 2.2)",
       "badge": "PART 2.2 \u2022 DEMO ENV & 3P AUTH SANDBOX",
       "patternBadge": "PATTERN A \u2022 2LO/3LO AUTH SANDBOX",
@@ -595,7 +595,7 @@
       "questionAnswered": "How does a single pooled Google Cloud project federate heterogeneous corporate identity providers (Google Workspace OIDC and Microsoft Entra ID) and broker tenant-scoped 2LO and 3LO OAuth tokens to external MCP tools without confused-deputy risks?",
       "gcpProject": "cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "enterprise-s2p-global \u2022 Secret Manager tenant-{id}-3p-oauth",
-      "codeModules": "workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md \u2022 core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py",
+      "codeModules": "pattern-a-pooled/demo-env-and-3p-auth-sandbox.md \u2022 core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py",
       "execCloudServices": "Identity Platform (Multi-Tenancy) \u2022 Workload Identity Federation \u2022 Secret Manager \u2022 Cloud KMS \u2022 Agent Engine \u2022 Memorystore for Redis \u2022 Firestore",
       "execTechSummary": "Federates Google Workspace OIDC (FinVault) and Microsoft Entra ID v2.0 (RetailStream) into one pooled runtime, brokering 2LO implicit session passthrough for internal APIs and 3LO user-consented OAuth tokens for Jira, Workspace, and ServiceNow MCP servers.",
       "outcomeTitle": "Zero-Shadow-Account Federation & Scoped 2LO/3LO MCP Tool Execution",
@@ -778,8 +778,8 @@
     },
     {
       "index": 5,
-      "id": "ws2-pattern-a-breach-defense-sequence",
-      "workstream": "WS2",
+      "id": "pattern-a-breach-defense-sequence",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: 10-Point Cross-Tenant Breach Simulation & Defense Matrix (Section 2.5)",
       "badge": "PART 2.5 \u2022 BREACH SUITE BLUEPRINT",
       "patternBadge": "PATTERN A \u2022 10-VECTOR DEFENSE",
@@ -788,7 +788,7 @@
       "questionAnswered": "How does the 5-Hop Cryptographic Context Chain deterministically block all 10 adversarial cross-tenant attack vectors, from forged headers and confused-deputy tool calls to SQL RLS bypasses and noisy-neighbor floods?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-multi-tenant-patterns-00003-wfh (/v1/patterns/a/breach-suite)",
-      "codeModules": "workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py",
+      "codeModules": "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py",
       "execCloudServices": "Cloud Armor WAF \u2022 Identity-Aware Proxy \u2022 Cloud KMS \u2022 Discovery Engine Catalog \u2022 Memorystore for Redis \u2022 Model Armor \u2022 AlloyDB & BigQuery RLS",
       "execTechSummary": "Executes 10 automated red-team breach simulations against the live Pattern A runtime, verifying that every cross-tenant spoofing, tool discovery, prompt injection, memory bleed, and SQL bypass attempt fails closed.",
       "outcomeTitle": "10/10 Red-Team Cross-Tenant Attack Vectors Deterministically Blocked",
@@ -971,8 +971,8 @@
     },
     {
       "index": 6,
-      "id": "ws2-terraform-starter-resource-graph",
-      "workstream": "WS2",
+      "id": "pattern-a-terraform-starter-resource-graph",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: 1-Click Terraform Starter Resource Graph (Section 2.6)",
       "badge": "PART 2.6 \u2022 TERRAFORM STARTER RESOURCE GRAPH",
       "patternBadge": "PATTERN A \u2022 TERRAFORM IaC GRAPH",
@@ -981,7 +981,7 @@
       "questionAnswered": "How do platform engineering teams declaratively provision the entire Pattern A pooled multi-tenant stack, WAF, KMS signing keys, Redis bulkheads, Cloud Run Gen2 runtime, and RLS-locked databases, with zero manual console drift?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "Cloud Run v2 + KMS + BigQuery RLS + Cloud Armor + Model Armor",
-      "codeModules": "workstream-2-pattern-a-pooled/2.6-terraform-starter/{main.tf,variables.tf,README.md,terraform.tfvars.example}",
+      "codeModules": "pattern-a-pooled/terraform-starter/{main.tf,variables.tf,README.md,terraform.tfvars.example}",
       "execCloudServices": "Terraform Google Provider \u2022 Cloud Armor WAF \u2022 Cloud KMS (90-Day Rotation) \u2022 Memorystore for Redis \u2022 Cloud Run v2 \u2022 AlloyDB & BigQuery OTel",
       "execTechSummary": "Codifies the Pattern A pooled infrastructure into a dependency-ordered Terraform DAG (`main.tf`, `variables.tf`), guaranteeing that KMS keys, WAF rules, and RLS locks exist before the Cloud Run runtime accepts traffic.",
       "outcomeTitle": "Declarative 1-Click Terraform DAG Provisions Pattern A in Under 4 Minutes",
@@ -1101,7 +1101,7 @@
           "hopName": "Tier 0: IaC Parameterization",
           "route": "Terraform Provider & Variables (Blue Zone)",
           "protocolAndMechanism": "Validates input variables (`project_id`, `region`, `valkey_node_type`, `kms_rotation_period`) and constructs the deterministic resource dependency DAG.",
-          "codeAndResource": "workstream-2-pattern-a-pooled/2.6-terraform-starter/variables.tf",
+          "codeAndResource": "pattern-a-pooled/terraform-starter/variables.tf",
           "verifiedOutcome": "Eliminates manual Cloud Console configuration errors across environments"
         },
         {
@@ -1164,8 +1164,8 @@
     },
     {
       "index": 7,
-      "id": "ws3-pattern-b-sovereign-silos-architecture",
-      "workstream": "WS3",
+      "id": "pattern-b-sovereign-silos-architecture",
+      "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Pattern B: Zero-Trust Sovereign Silos Architecture (Section 3.1)",
       "badge": "PART 3.1 \u2022 PATTERN B BLUEPRINT",
       "patternBadge": "PATTERN B \u2022 SOVEREIGN SILOS",
@@ -1174,7 +1174,7 @@
       "questionAnswered": "How do we satisfy strict banking (OCC/FDIC), healthcare (HIPAA), and public-sector regulators that prohibit shared compute, shared storage, or provider-owned keys, while reusing 80% of our core ADK agent codebase?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "KMS cymbal-multi-tenant-kr/{finvault-silo-cmek,medcore-revoked-cmek}",
-      "codeModules": "workstream-3-pattern-b-siloed/3.1-case-study-and-solution-architecture.md \u2022 runtime/main.py (/v1/patterns/b/execute)",
+      "codeModules": "pattern-b-sovereign-silo/case-study-and-solution-architecture.md \u2022 runtime/main.py (/v1/patterns/b/execute)",
       "execCloudServices": "mTLS Ingress \u2022 IAM Principal Access Boundary (PAB) \u2022 VPC Service Controls (VPC-SC) \u2022 Cloud KMS CMEK \u2022 Gemini / Air-Gapped Gemma 3 on GKE \u2022 Dedicated AlloyDB & BigQuery",
       "execTechSummary": "Deploys the same 5-Hop governance engine inside a dedicated single-tenant Google Cloud project wrapped in a VPC Service Controls perimeter, IAM Principal Access Boundary, and customer-revocable Cloud KMS CMEK key.",
       "outcomeTitle": "Dedicated Single-Tenant GCP Project + Sub-60s Customer CMEK Kill-Switch (`HTTP 423`)",
@@ -1357,8 +1357,8 @@
     },
     {
       "index": 8,
-      "id": "ws3-multi-project-silo-and-cmek-setup-topology",
-      "workstream": "WS3",
+      "id": "pattern-b-multi-project-silo-and-cmek-setup-topology",
+      "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Pattern B: Automated Multi-Project Silo & CMEK Provisioning Pipeline (Section 3.2)",
       "badge": "PART 3.2 \u2022 MULTI-PROJECT SILO & CMEK SETUP",
       "patternBadge": "PATTERN B \u2022 SILO FACTORY PIPELINE",
@@ -1367,7 +1367,7 @@
       "questionAnswered": "How do we automate the 4-stage onboarding of regulated Pattern B customers, provisioning a dedicated GCP project, Cloud KMS CMEK key ring, IAM Principal Access Boundary, and VPC Service Controls perimeter, without manual toil?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-multi-tenant-kr \u2022 pattern_b_silo_finvault_cmek_vault",
-      "codeModules": "workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md \u2022 workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
+      "codeModules": "pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md \u2022 pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
       "execCloudServices": "Cloud Resource Manager \u2022 Cloud KMS (90-Day Rotation) \u2022 IAM Principal Access Boundary \u2022 Access Context Manager (VPC-SC) \u2022 Gemini \u2022 BigQuery CMEK",
       "execTechSummary": "Automates tenant silo onboarding across 4 deterministic stages: (1) Project & API Activation, (2) Cloud KMS CMEK Provisioning, (3) IAM PAB & VPC-SC Perimeter Binding, and (4) 6-Test Live Compliance Certification.",
       "outcomeTitle": "Automated 4-Stage Silo Onboarding Factory with Built-In Kill-Switch Certification",
@@ -1503,7 +1503,7 @@
           "hopName": "Stage 2: KMS CMEK Setup",
           "route": "Cloud KMS (`cymbal-multi-tenant-kr`) (Green Zone)",
           "protocolAndMechanism": "Creates `finvault-silo-cmek` (ENABLED) and `medcore-revoked-cmek` (DISABLED) with 90-day rotation and binds `roles/cloudkms.cryptoKeyEncrypterDecrypter`.",
-          "codeAndResource": "workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md",
+          "codeAndResource": "pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md",
           "verifiedOutcome": "Customer retains cryptographic custody and instant revocation control"
         },
         {
@@ -1550,8 +1550,8 @@
     },
     {
       "index": 9,
-      "id": "ws3-terraform-silo-blueprint-resource-graph",
-      "workstream": "WS3",
+      "id": "pattern-b-terraform-silo-blueprint-resource-graph",
+      "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Pattern B: 1-Click Terraform Sovereign Silo Blueprint Graph (Section 3.6)",
       "badge": "PART 3.6 \u2022 TERRAFORM SILO BLUEPRINT RESOURCE GRAPH",
       "patternBadge": "PATTERN B \u2022 TERRAFORM SILO DAG",
@@ -1560,7 +1560,7 @@
       "questionAnswered": "How do we codify the entire Pattern B Sovereign Silo, Cloud KMS CMEK, VPC Service Controls perimeter, isolated VPC, and private air-gapped GKE cluster running Gemma 3, into a single reusable Terraform module?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "google_kms_crypto_key \u2022 google_access_context_manager_service_perimeter \u2022 google_container_cluster",
-      "codeModules": "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}",
+      "codeModules": "pattern-b-sovereign-silo/terraform-silo-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}",
       "execCloudServices": "Terraform Google Provider \u2022 Cloud KMS CMEK \u2022 Access Context Manager (VPC-SC) \u2022 Sovereign VPC (`Private Google Access`) \u2022 Private GKE (`Gemma 3 27B`)",
       "execTechSummary": "Codifies the Pattern B sovereign enclave as a 5-variable Terraform module that provisions the Cloud KMS CMEK key, VPC-SC service perimeter, isolated VPC, and air-gapped private GKE cluster in strict dependency order.",
       "outcomeTitle": "Auditor-Certified Terraform DAG for Air-Gapped Sovereign Silos",
@@ -1680,7 +1680,7 @@
           "hopName": "Tier 0: Module Inputs",
           "route": "Terraform Silo Blueprint (`variables.tf`) (Blue Zone)",
           "protocolAndMechanism": "Accepts 5 strongly-typed variables (`tenant_id`, `tenant_project_id`, `org_id`, `access_policy_id`, `region`) to stamp out identical sovereign enclaves.",
-          "codeAndResource": "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/variables.tf",
+          "codeAndResource": "pattern-b-sovereign-silo/terraform-silo-blueprint/variables.tf",
           "verifiedOutcome": "100% deterministic, repeatable sovereign project deployments"
         },
         {
@@ -1736,15 +1736,15 @@
           "hopName": "Regulatory Evidence Pack",
           "route": "Terraform State & Cloud Audit Logs (Green Zone)",
           "protocolAndMechanism": "Provides immutable Infrastructure-as-Code lineage and Cloud Audit Logs proving to OCC, HIPAA, and SOC2 auditors that every control is enforced.",
-          "codeAndResource": "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/README.md",
+          "codeAndResource": "pattern-b-sovereign-silo/terraform-silo-blueprint/README.md",
           "verifiedOutcome": "Accelerates enterprise security sign-off from months to days"
         }
       ]
     },
     {
       "index": 10,
-      "id": "ws4-pattern-c-hybrid-psc-and-migration",
-      "workstream": "WS4",
+      "id": "pattern-c-hybrid-psc-and-migration",
+      "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Dynamic Hybrid Hub-and-Spoke, PSC & Live Tier Migration (Section 4.1)",
       "badge": "PART 4.1 \u2022 PATTERN C BLUEPRINT",
       "patternBadge": "PATTERN C \u2022 HYBRID PSC & MIGRATION",
@@ -1753,7 +1753,7 @@
       "questionAnswered": "How do we serve both high-density Standard tenants (Pooled) and regulated Enterprise tenants (Dedicated Spokes) behind a single unified SaaS URL, and upgrade a live tenant from Pooled to a Dedicated Spoke with zero dropped sessions?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "VPC cymbal-pattern-c-hub-vpc \u2022 Subnet cymbal-psc-nat-us-west1 (10.240.0.0/28)",
-      "codeModules": "workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md \u2022 workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py",
+      "codeModules": "pattern-c-hybrid-psc/case-study-and-solution-architecture.md \u2022 pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
       "execCloudServices": "External ALB \u2022 Cloud Armor & IAP \u2022 Cloud Run Hybrid Router \u2022 Firestore Route Table \u2022 Private Service Connect (PSC) \u2022 Agent Engine \u2022 AlloyDB RLS & CMEK Spokes",
       "execTechSummary": "Combines a single multi-tenant ingress hub with a Firestore tier routing table that dispatches Standard tenants to the shared pool (`pool://`) and Enterprise tenants across unidirectional Private Service Connect (PSC) bridges (`psc://`), plus a 3-phase zero-downtime live tier migrator.",
       "outcomeTitle": "Single Unified SaaS URL Routing Across Pooled & PSC Spokes + Zero-Downtime Tier Upgrades",
@@ -1936,8 +1936,8 @@
     },
     {
       "index": 11,
-      "id": "ws4-hub-and-spoke-demo-env-setup-topology",
-      "workstream": "WS4",
+      "id": "pattern-c-hub-and-spoke-demo-env-setup-topology",
+      "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Hub-and-Spoke Demo Environment & PSC ServiceAttachment Topology (Section 4.2)",
       "badge": "PART 4.2 \u2022 HUB-AND-SPOKE DEMO ENV SETUP",
       "patternBadge": "PATTERN C \u2022 PSC HUB & SPOKE",
@@ -1946,7 +1946,7 @@
       "questionAnswered": "How do we wire a central multi-tenant Hub VPC to dozens of isolated Enterprise Spoke VPCs using Google Cloud Private Service Connect (PSC) Service Attachments so spokes can reuse overlapping CIDRs (`10.40.0.0/20`) and never initiate reverse traffic into the hub?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-pattern-c-hub-vpc \u2022 cymbal-psc-nat-us-west1 (PURPOSE=PRIVATE_SERVICE_CONNECT)",
-      "codeModules": "workstream-4-pattern-c-hybrid/4.2-hub-and-spoke-demo-env-setup.md \u2022 workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py",
+      "codeModules": "pattern-c-hybrid-psc/hub-and-spoke-demo-env-setup.md \u2022 pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
       "execCloudServices": "Hub VPC (`cymbal-pattern-c-hub-vpc`) \u2022 Consumer PSC Forwarding Rule (`10.10.0.50`) \u2022 PSC `/28` NAT Subnet (`cymbal-psc-nat-us-west1`) \u2022 Producer `ServiceAttachment` \u2022 Internal ALB",
       "execTechSummary": "Connects the central Hub VPC (`10.10.0.0/20`) to isolated Enterprise Spoke VPCs (`10.40.0.0/20`) via Consumer PSC Forwarding Rules (`10.10.0.50`) bound to Producer `ServiceAttachment` resources (`ACCEPT_MANUAL`) backed by `/28` PSC NAT subnets.",
       "outcomeTitle": "Unidirectional Private Service Connect Bridging with Zero CIDR Overlap",
@@ -2066,7 +2066,7 @@
           "hopName": "Hub VPC Foundation",
           "route": "Cloud VPC (`cymbal-pattern-c-hub-vpc`) (Blue Zone)",
           "protocolAndMechanism": "Provisions the central Hub VPC and `10.10.0.0/20` subnet (`Private Google Access` enabled) hosting Direct VPC Egress from the Cloud Run Hybrid Router.",
-          "codeAndResource": "workstream-4-pattern-c-hybrid/4.2-hub-and-spoke-demo-env-setup.md",
+          "codeAndResource": "pattern-c-hybrid-psc/hub-and-spoke-demo-env-setup.md",
           "verifiedOutcome": "Verified live in `cymbal-ge-hub-2026`: `cymbal-pattern-c-hub-vpc`"
         },
         {
@@ -2129,8 +2129,8 @@
     },
     {
       "index": 12,
-      "id": "ws4-zero-downtime-tier-upgrade-sequence",
-      "workstream": "WS4",
+      "id": "pattern-c-zero-downtime-tier-upgrade-sequence",
+      "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Zero-Downtime Live Tier Upgrade Sequence (Section 4.5)",
       "badge": "PART 4.5 \u2022 ZERO-DOWNTIME TIER UPGRADE SUITE",
       "patternBadge": "PATTERN C \u2022 ZERO-DOWNTIME UPGRADE",
@@ -2139,7 +2139,7 @@
       "questionAnswered": "How do we promote a live customer (RetailStream Corp) from the Standard Pooled tier (`Pattern A`) into a dedicated Enterprise PSC Spoke (`Pattern B/C`) mid-conversation with 0ms replication lag, 0 dropped sessions, and zero global state bleed?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-multi-tenant-patterns-00003-wfh (/v1/patterns/c/migrate)",
-      "codeModules": "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py \u2022 pattern_c_hybrid_router_and_migrator.py",
+      "codeModules": "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py \u2022 pattern_c_hybrid_router_and_migrator.py",
       "execCloudServices": "Cloud Run Hybrid Router \u2022 Firestore Atomic Routing Table \u2022 Private Service Connect (PSC) \u2022 Cloud KMS CMEK \u2022 Memory Bank & AlloyDB Replication",
       "execTechSummary": "Executes a 3-phase live promotion state machine (`SHADOW_SYNC` \u2192 `ATOMIC_CUTOVER` \u2192 `DRAIN_AND_VERIFY`) validated by 4 automated assertion suites (`TEST 1`\u2013`TEST 4`) with instance-scoped tenant profile isolation (`F-09`).",
       "outcomeTitle": "3-Phase Live Tier Promotion (`SHADOW_SYNC` \u2192 `ATOMIC_CUTOVER` \u2192 `DRAIN_AND_VERIFY`) with 0 Dropped Sessions",
@@ -2322,8 +2322,8 @@
     },
     {
       "index": 13,
-      "id": "ws4-terraform-hybrid-psc-blueprint-resource-graph",
-      "workstream": "WS4",
+      "id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
+      "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Dual-Provider Terraform Hybrid PSC Blueprint Graph (Section 4.6)",
       "badge": "PART 4.6 \u2022 TERRAFORM HYBRID PSC RESOURCE GRAPH",
       "patternBadge": "PATTERN C \u2022 TERRAFORM PSC DAG",
@@ -2332,7 +2332,7 @@
       "questionAnswered": "How do we codify both sides of the Pattern C Hybrid Hub-and-Spoke network, the central `google.hub` consumer VPC/endpoint and the isolated `google.spoke` producer VPC, `/24` PSC NAT subnet, and `ServiceAttachment`, in a single Terraform blueprint?",
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "google_compute_service_attachment \u2022 google_compute_forwarding_rule \u2022 cymbal-psc-nat-us-west1",
-      "codeModules": "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}",
+      "codeModules": "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}",
       "execCloudServices": "Terraform Dual Provider (`google.hub` & `google.spoke`) \u2022 Hub VPC (`10.10.0.0/20`) \u2022 Spoke VPC (`10.40.0.0/20`) \u2022 PSC NAT Subnet (`10.40.240.0/24`) \u2022 `ServiceAttachment` \u2022 Consumer `ForwardingRule` (`10.10.0.50`)",
       "execTechSummary": "Uses two Terraform provider aliases (`google.hub` and `google.spoke`) parameterized by 5 variables to provision the Hub VPC, Spoke VPC, PSC NAT subnet, Producer `ServiceAttachment`, and Consumer `ForwardingRule` (`10.10.0.50`) in one run.",
       "outcomeTitle": "Dual-Provider Terraform Blueprint Wires Hub-to-Spoke PSC in 5 Minutes",
@@ -2452,7 +2452,7 @@
           "hopName": "Dual-Alias Providers",
           "route": "Terraform `google.hub` & `google.spoke` (Blue & Yellow Zones)",
           "protocolAndMechanism": "Declares two scoped Google provider configurations in `main.tf` so cross-project PSC producer and consumer resources deploy atomically.",
-          "codeAndResource": "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf",
+          "codeAndResource": "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf",
           "verifiedOutcome": "Eliminates multi-team manual ticket handoffs during spoke onboarding"
         },
         {
@@ -2515,8 +2515,8 @@
     },
     {
       "index": 14,
-      "id": "ws5-decision-tree-and-agentic-triad",
-      "workstream": "WS5",
+      "id": "decision-guide-tree-and-agentic-triad",
+      "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Executive Topology Decision Guide & The Multi-Tenant Agentic Triad (Section 5.1\u20135.2)",
       "badge": "PART 5.1 & 5.2 \u2022 CAPSTONE BLUEPRINT",
       "patternBadge": "PART 5 \u2022 AGENTIC TRIAD",
@@ -2525,7 +2525,7 @@
       "questionAnswered": "How do Chief Architects, CISOs, and CFOs select between Pattern A, Pattern B, and Pattern C, and how does the Multi-Tenant Agentic Triad balance Cryptographic Tenant Governance, Predictable FinOps infrastructure footprint, and Zero-PII Observability across 1,000+ tenants?",
       "gcpProject": "cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "enterprise-s2p-global \u2022 cymbal_agentic_finops_otel.tenant_telemetry_spans",
-      "codeModules": "workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md \u2022 workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md \u2022 blogs/ws5-decision-guide-and-agentic-triad.md",
+      "codeModules": "decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md \u2022 decision-guide-agentic-triad/capstone-backlog-and-ga-roadmap.md \u2022 blogs/decision-guide-agentic-triad.md",
       "execCloudServices": "Agent Engine \u2022 Google ADK \u2022 Gemini 2.5 Flash & Gemma 3 \u2022 Cloud Armor & IAP \u2022 Model Armor & SDP \u2022 Memorystore for Valkey \u2022 AlloyDB RLS & Cloud KMS CMEK \u2022 BigQuery OTel",
       "execTechSummary": "Synthesizes the 2-Question Executive Topology Decision Tree (Pattern A vs. B vs. C) and the 3-Pillar Multi-Tenant Agentic Triad: (1) 5-Hop Cryptographic Governance, (2) Predictable FinOps Unit Economics (-89.1% infrastructure footprint), and (3) Zero-PII OpenTelemetry Chargeback.",
       "outcomeTitle": "2-Question Topology Selector + 74% Total Cloud infrastructure footprint Reduction Across 1,000 Tenants",
@@ -2645,7 +2645,7 @@
           "hopName": "2-Question Selector",
           "route": "Executive Topology Decision Matrix (Blue Zone)",
           "protocolAndMechanism": "Evaluates regulatory blast-radius mandates (Q1 \u2192 Pattern B) and multi-tiered SaaS packaging (Q2 \u2192 Pattern A vs. Pattern C) on an 80% shared codebase.",
-          "codeAndResource": "workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md \u2022 5.2-capstone-backlog-and-ga-roadmap.md",
+          "codeAndResource": "decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md \u2022 5.2-capstone-backlog-and-ga-roadmap.md",
           "verifiedOutcome": "Eliminates architectural forks; isolation is a per-tenant configuration"
         },
         {
@@ -2669,7 +2669,7 @@
           "hopName": "Pattern B Sovereign Silos",
           "route": "Per-Tenant Project & VPC-SC + Dedicated Agent & Gemma 3 (Coral Column)",
           "protocolAndMechanism": "Wraps regulated Enterprise projects in VPC Service Controls and IAM Principal Access Boundaries with live Cloud KMS CMEK kill-switch verification (`HTTP 423`).",
-          "codeAndResource": "workstream-3-pattern-b-siloed (Terraform module 3.6 \u2022 6/6 PASS)",
+          "codeAndResource": "pattern-b-sovereign-silo (Terraform module 3.6 \u2022 6/6 PASS)",
           "verifiedOutcome": "Satisfies OCC/FDIC, HIPAA, and public-sector physical isolation audits"
         },
         {
@@ -2677,7 +2677,7 @@
           "hopName": "Pattern A Pooled Runtime",
           "route": "Shared Agent Engine Pool + Shared AlloyDB & BigQuery RLS (Amber Column)",
           "protocolAndMechanism": "Co-hosts commercial tenants on a single shared Agent Engine pool (`120 RPM \u2022 4k cap \u2022 90% cache`) and shared AlloyDB/BigQuery tables with `FORCE ROW LEVEL SECURITY`.",
-          "codeAndResource": "workstream-2-pattern-a-pooled (Terraform module 2.6 \u2022 10/10 PASS)",
+          "codeAndResource": "pattern-a-pooled (Terraform module 2.6 \u2022 10/10 PASS)",
           "verifiedOutcome": "High-density SaaS economics with 0 cross-tenant rows or sessions leaked"
         },
         {
@@ -2685,7 +2685,7 @@
           "hopName": "Pattern C Hybrid PSC",
           "route": "Hybrid Router & PSC Hub + 3-Phase Live Tier Migrator (Slate Column)",
           "protocolAndMechanism": "Bridges the central hub to dedicated spokes over unidirectional PSC (`10.10.0.50`) and promotes live tenants (`SHADOW_SYNC` \u2192 `ATOMIC_CUTOVER` \u2192 `DRAIN_AND_VERIFY`).",
-          "codeAndResource": "workstream-4-pattern-c-hybrid (Terraform module 4.6 \u2022 4/4 PASS)",
+          "codeAndResource": "pattern-c-hybrid-psc (Terraform module 4.6 \u2022 4/4 PASS)",
           "verifiedOutcome": "Zero-downtime Standard \u2192 Enterprise promotion with 0 dropped sessions"
         },
         {
@@ -2708,8 +2708,8 @@
     },
     {
       "index": 15,
-      "id": "ws1-5hop-governance-baseline",
-      "workstream": "WS1",
+      "id": "pattern-a-5hop-governance-baseline",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "PART 1 \u2022 FIGURE 1 (EXEC OVERVIEW)",
       "patternBadge": "SHARED 5-HOP CORE \u2022 80/20 SPLIT",
@@ -2718,7 +2718,7 @@
       "questionAnswered": "How can one multi-tenant agentic platform serve high-density pooled SaaS tenants, sovereign CMEK silos, and hybrid PSC customers from a single codebase?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "Cloud Armor \u2022 Cloud KMS \u2022 ARD Catalog \u2022 Memorystore Valkey \u2022 gVisor \u2022 Model Armor \u2022 AlloyDB FORCE RLS \u2022 BigQuery OTel",
       "execTechSummary": "Separates the invariant 5-Hop ADK security core (80% shared code) from the swappable infrastructure perimeter (20% Terraform/IAM), routing requests into Pattern A, B, or C with fail-closed enforcement.",
       "outcomeTitle": "Single Codebase, Three Compliance Tiers",
@@ -2902,7 +2902,7 @@
     {
       "index": 16,
       "id": "s01-master-series-taxonomy-map",
-      "workstream": "WS1",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "COMPENDIUM SLIDE 04 \u2022 SERIES MAP",
       "patternBadge": "PATTERN A/B/C infrastructure footprint SPECTRUM",
@@ -2911,7 +2911,7 @@
       "questionAnswered": "How do the 5 architectural workstreams map onto real B2B SaaS unit economics, tenant density targets, and regulatory isolation levels?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "Cloud Run Gen2 \u2022 AlloyDB FORCE RLS \u2022 Private Service Connect \u2022 Cloud KMS CMEK \u2022 VPC-SC \u2022 Gemini 2.5 Flash",
       "execTechSummary": "Aligns unit economics (pooled tier Pooled Baseline vs dedicated silo Silo vs 950/50 split Hybrid PSC) with the five architectural deep-dives so executives pick the lowest-infrastructure footprint compliant tier.",
       "outcomeTitle": "Prescriptive Multi-Workstream Blueprint Selection",
@@ -3031,7 +3031,7 @@
           "hopName": "MCDA Rubric",
           "route": "WS5 Tier Classifier",
           "protocolAndMechanism": "Computes Pattern A/B/C weights across 12 compliance and cost criteria.",
-          "codeAndResource": "ws5-decision-tree-and-agentic-triad",
+          "codeAndResource": "decision-guide-tree-and-agentic-triad",
           "verifiedOutcome": "Deterministic tier placement"
         },
         {
@@ -3094,8 +3094,8 @@
     },
     {
       "index": 17,
-      "id": "ws1-5hop-cryptographic-perimeter-pipeline",
-      "workstream": "WS1",
+      "id": "pattern-a-5hop-cryptographic-perimeter-pipeline",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "EXT BLUEPRINT #03 (SLIDE 57/83)",
       "patternBadge": "5-HOP FAIL-CLOSED PIPELINE",
@@ -3104,7 +3104,7 @@
       "questionAnswered": "What exact cryptographic checks, callback hooks, and fail-closed HTTP status codes isolate each microservice hop from caller to database?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "External ALB \u2022 Cloud Armor \u2022 Cloud KMS \u2022 ARD Catalog \u2022 gVisor \u2022 Memorystore Valkey \u2022 Model Armor \u2022 AlloyDB FORCE RLS",
       "execTechSummary": "Details every hop's cryptographic input, runtime enforcement hook (before_agent_callback, SET LOCAL), and exact HTTP circuit-breaker contract (401, 403, 429, 400/422, 423).",
       "outcomeTitle": "End-to-End Fail-Closed Security Contract",
@@ -3287,8 +3287,8 @@
     },
     {
       "index": 18,
-      "id": "ws1-c4-l3-process-sequence-swimlane",
-      "workstream": "WS1",
+      "id": "pattern-a-5hop-process-swimlane",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 6 (5-ACTOR UML)",
       "patternBadge": "UML SEQUENCE \u2022 5 HOPS & STAMPEDE LOCK",
@@ -3297,7 +3297,7 @@
       "questionAnswered": "In what exact chronological sequence do components exchange tokens, acquire stampede locks, enforce guardrails, and roll back on failure?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "External ALB \u2022 Cloud KMS \u2022 ARD Catalog \u2022 Cloud Run ADK \u2022 Valkey SET NX PX \u2022 Model Armor \u2022 Gemini 2.5 Flash \u2022 AlloyDB RLS",
       "execTechSummary": "Visualizes synchronous request lifelines, local <0.15ms JWKS verification, Valkey single-flight leader election, fail-closed circuit-breaker aborts, and post-inference SDP redaction.",
       "outcomeTitle": "Deterministic Chronological Isolation Across 5 Actors",
@@ -3480,8 +3480,8 @@
     },
     {
       "index": 19,
-      "id": "s03-ws1-5hop-sequence-swimlane",
-      "workstream": "WS1",
+      "id": "s03-pattern-a-5hop-sequence-swimlane",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 + MC2 PROTOCOL ANATOMY",
       "patternBadge": "5 WIRE PACKETS & CROSS-CLOUD WIF",
@@ -3490,7 +3490,7 @@
       "questionAnswered": "How do cryptographic tokens, catalog policies, cache locks, guardrails, and database RLS predicates hand off sequentially across Hops 1\u20135?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "External ALB \u2022 IAM STS (RFC 8693) \u2022 RFC 9449 DPoP \u2022 Workload Identity Federation \u2022 Valkey Lua \u2022 Model Armor \u2022 AlloyDB",
       "execTechSummary": "Decomposes the 5 exact wire packets transmitted per turn, demonstrating how TenantContext claims, jkt thumbprints, and WIF/CAB downscoped tokens move without raw credentials.",
       "outcomeTitle": "Zero-Trust End-to-End 5-Hop Sequence Without Static Keys",
@@ -3673,8 +3673,8 @@
     },
     {
       "index": 20,
-      "id": "ws1-c4-l4-wire-protocol-transformation",
-      "workstream": "WS1",
+      "id": "pattern-a-c4-l4-wire-protocol-transformation",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 8 (HOP 1 WIRE SPEC)",
       "patternBadge": "L4 WIRE TRANSFORMATION",
@@ -3683,7 +3683,7 @@
       "questionAnswered": "Exactly how does Hop 1 convert an untrusted caller payload carrying spoofed headers into a verified, memory-verifiable STS JWT?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "External ALB \u2022 Cloud Armor \u2022 Cloud KMS (ECDSA P-256) \u2022 RFC 8693 STS \u2022 RFC 9449 DPoP \u2022 In-Memory JWKS",
       "execTechSummary": "Shows exact JSON transformations across Stage 01 (ALB Header Strip), Stage 02 (RFC 8693 OBO + DPoP JKT), and Stage 03 (STS P-256 Sign + <0.15ms Cached JWKS verify).",
       "outcomeTitle": "Confused-Deputy & Spoofing Blocked Before Compute",
@@ -3866,8 +3866,8 @@
     },
     {
       "index": 21,
-      "id": "ws1-hop3-valkey-finops-bulkhead",
-      "workstream": "WS1",
+      "id": "pattern-a-hop3-memorystore-finops-bulkhead",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 9 (HOP 3 FINOPS)",
       "patternBadge": "VALKEY BULKHEAD & 89.1% CACHE",
@@ -3876,7 +3876,7 @@
       "questionAnswered": "How does Hop 3 prevent noisy neighbors and memory bleed while cutting pooled production input token costs by 89.1%?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "Cloud Run Gen2 gVisor \u2022 Memorystore for Valkey 8.0 \u2022 ARD Catalog Pruning \u2022 Gemini Context Caching \u2022 Gemini 2.5 Flash",
       "execTechSummary": "Demonstrates CoW --max-requests=1 heap wiping, Redis/Valkey atomic RPM/TPM bulkheads, SET NX PX 5000 single-flight lock, and exact math from 36,468 to 3,969 billed tokens per turn (89.1%).",
       "outcomeTitle": "89.1% Net Input Token Reduction With Zero Memory Bleed",
@@ -4059,8 +4059,8 @@
     },
     {
       "index": 22,
-      "id": "ws1-hop5-alloydb-rls-partitioning",
-      "workstream": "WS1",
+      "id": "pattern-a-hop5-alloydb-rls-partitioning",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 10 (HOP 5 DATA)",
       "patternBadge": "ALLOYDB FORCE RLS & PGBOUNCER",
@@ -4069,7 +4069,7 @@
       "questionAnswered": "How does Hop 5 guarantee mathematically zero cross-tenant database reads, even under LLM SQL injection or connection pooling?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "AlloyDB for PostgreSQL (FORCE RLS) \u2022 PgBouncer (DISCARD ALL) \u2022 ADK / Memory Bank \u2022 Vector Search \u2022 BigQuery OTel",
       "execTechSummary": "Traces STEP 1\u20134 from pool checkout and transaction-scoped SET LOCAL app.current_tenant_id through pgvector/SQL predicate injection and zero-PII BigQuery audit output.",
       "outcomeTitle": "Mathematical Engine-Level Multi-Tenant Data Isolation",
@@ -4252,8 +4252,8 @@
     },
     {
       "index": 23,
-      "id": "ws1-l3-fail-closed-circuit-breakers",
-      "workstream": "WS1",
+      "id": "pattern-a-l3-fail-closed-circuit-breakers",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 11 (CIRCUIT BREAKERS)",
       "patternBadge": "401 \u2022 403 \u2022 429 \u2022 422 \u2022 423",
@@ -4262,7 +4262,7 @@
       "questionAnswered": "How does every layer fail closed with a specific, testable HTTP code rather than failing open or leaking cross-tenant data during an attack or outage?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
-      "codeModules": "workstream-1-reference-architecture/1.2-product-team-review-pack.md",
+      "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "Cloud Armor (401) \u2022 ARD Catalog PDP (403) \u2022 Valkey Token-Bucket (429) \u2022 Model Armor (422) \u2022 Cloud KMS CMEK (423) \u2022 SCC",
       "execTechSummary": "Defines the exact trigger condition, enforcement hook, HTTP error code, SLA, and recovery path across all 5 defense-in-depth circuit breakers.",
       "outcomeTitle": "Zero Silent Fail-Open States Across All 5 Hops",
@@ -4445,8 +4445,8 @@
     },
     {
       "index": 24,
-      "id": "ws2-pattern-a-pooled",
-      "workstream": "WS2",
+      "id": "pattern-a-pooled",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 2 \u2022 SLIDE 03 (PATTERN A: POOL)",
       "patternBadge": "PATTERN A: POOL \u2022 shared pooled baseline",
@@ -4455,7 +4455,7 @@
       "questionAnswered": "How does a single pooled Cloud Run / Agent Engine stack safely serve hundreds of tenants at shared pooled baseline?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (us-central1)",
-      "codeModules": "workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md \u2022 core-cymbal-agent/runtime_pipeline.py",
+      "codeModules": "pattern-a-pooled/case-study-and-solution-architecture.md \u2022 core-cymbal-agent/runtime_pipeline.py",
       "execCloudServices": "Customer BYO IdP Federation (Identity Platform / JWKS) \u2022 Front End (Cymbal Console & SDK) \u2022 API Ingress Gateway (Cloud Run + IAP / Apigee) \u2022 Optional CTA Gateway \u2022 Cloud Run Gen2 Stateless Brain + gVisor Agent Sandboxes \u2022 Cloud Firestore Sessions (Opt: Managed / AlloyDB) & Memory Bank \u2022 Memorystore for Redis \u2022 Agent Registry & Auth Manager Vault \u2022 Egress Agent Gateway \u2022 AI Gateway (Apigee / LiteLLM) -> Model Garden (Gemini, Claude, Llama, Open/3P) \u2022 AlloyDB FORCE RLS (Portable: Spanner / BigQuery / Cloud SQL) \u2022 MCP & 3LO SaaS",
       "execTechSummary": "Routes FinVault and RetailStream via Front End (or headless SDK) to API Ingress Gateway (invoking Customer BYO IdP Federation via Identity Platform / JWKS, verifying RFC 9449 DPoP, and signing Cloud KMS ctx+jwt; optional CTA Model Armor screen), runs The Brain (Cloud Run Gen2 stateless orchestrator) + The Hands (per-session gVisor sandboxes with 0 keys), hydrates Cloud Firestore AEAD sessions (Opt: Managed / AlloyDB), Memory Bank in Gemini (IAM CEL), and Runtime Skills, and enforces Agent Registry CEL, Model Armor, Cloud DLP, and Redis quotas at Egress Agent Gateway across AlloyDB FORCE RLS, Pooled MCP Servers, AI Gateway (Apigee / LiteLLM) -> Model Garden (Gemini >=4k prefix cache, up to 90% off), and Jira/ServiceNow 3LO.",
       "outcomeTitle": "Zero-Trust Pooled Multi-Tenancy at shared pooled baseline",
@@ -4646,8 +4646,8 @@
     },
     {
       "index": 34,
-      "id": "ws2-pattern-a-pooled-v7-topology",
-      "workstream": "WS2",
+      "id": "pattern-a-pooled-v7-topology",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Figure 2 (Unified Pattern A E2E Topology v7)",
       "badge": "PART 2 \u2022 FIGURE 2 (E2E TOPOLOGY v7)",
       "patternBadge": "PATTERN A \u2022 GOVERNED POOL",
@@ -4656,7 +4656,7 @@
       "questionAnswered": "How do inbound DPoP authentication, optional CTA screening, Brain & Hands execution, Auth Manager (2LO/3LO), Agent Registry CEL, and 4 governed egress target planes fit together in Pattern A?",
       "gcpProject": "cymbal-ge-hub-2026 (Pooled SaaS Reference)",
       "runtimeTarget": "cymbal-ws2-pooled-ab385c (Cloud Run Gen2) \u2022 BigQuery & AlloyDB RLS",
-      "codeModules": "blogs/ws2-pattern-a-pooled-architecture.md \u2022 examples/blog-02-pattern-a-pooled/",
+      "codeModules": "blogs/pattern-a-pooled.md \u2022 examples/pattern-a-pooled/",
       "execCloudServices": "Customer BYO IdP Federation (Identity Platform / JWKS) \u2022 API Ingress Gateway (Cloud Run + IAP / Apigee) \u2022 Optional CTA Gateway \u2022 SaaS Service Endpoint (Inline Authz PDP) \u2022 Admin Control Plane (Out-of-Band) \u2022 Cloud Run Gen2 Brain & gVisor Hands \u2022 Firestore Sessions (Opt: Managed / AlloyDB) + Memory Bank + GCS Skills \u2022 Agent Registry + Auth Manager Vault \u2022 Egress Agent Gateway \u2022 AlloyDB/Spanner/BigQuery RLS \u2022 MCP \u2022 AI Gateway (Apigee / LiteLLM) -> Model Garden (Gemini, Claude, Llama, Open/3P) \u2022 Jira/ServiceNow 3LO",
       "execTechSummary": "Traces every synchronous and delegated hop from FinVault (Okta) and RetailStream (Entra ID) through API Ingress Gateway (JWT+DPoP, invoking BYO IdP Federation), optional CTA Model Armor screen, SaaS Service Endpoint (Inline Authz PDP, configured asynchronously by Out-of-Band Admin Control Plane), Disaggregated Brain & Hands, and mandatory Egress Agent Gateway into Data Layer (4 portable Google Cloud DBs), Pooled MCP Servers, AI Gateway (Apigee / LiteLLM) -> Model Garden (Gemini >=4k prefix cache, up to 90% off), and Enterprise SaaS & A2A (3LO step-up).",
       "outcomeTitle": "Zero-Trust Pooled Multi-Tenancy Across Data, MCP, Models & 3LO SaaS",
@@ -4789,7 +4789,7 @@
           "hopName": "Ingress + BYO IdP",
           "route": "Tenants -> API Ingress GW <-> BYO IdP (JWKS)",
           "protocolAndMechanism": "Strips untrusted headers, verifies OIDC/SAML issuer via Identity Platform / JWKS and single-use RFC 9449 DPoP proof.",
-          "codeAndResource": "examples/blog-02-pattern-a-pooled/app/main.py",
+          "codeAndResource": "examples/pattern-a-pooled/app/main.py",
           "verifiedOutcome": "0 forged tenant headers"
         },
         {
@@ -4821,7 +4821,7 @@
           "hopName": "Vault Brokerage",
           "route": "Brain -> Auth Manager (The Vault) via SPIFFE mTLS",
           "protocolAndMechanism": "Exchanges verified ctx+jwt + SPIFFE SVID for downscoped 2LO Cloud STS (Workload Id.) or user-consented 3LO OAuth tokens.",
-          "codeAndResource": "workstream-2-pattern-a-pooled/2.6-terraform-pooled-stack/",
+          "codeAndResource": "pattern-a-pooled/2.6-terraform-pooled-stack/",
           "verifiedOutcome": "Zero static keys in compute"
         },
         {
@@ -4837,7 +4837,7 @@
           "hopName": "AI GW & MCP",
           "route": "Egress GW -> AI Gateway (Apigee / LiteLLM) -> Model Garden & MCP",
           "protocolAndMechanism": "Routes multi-model inference (Gemini >=4k prefix cache up to 90% off, Claude, Llama, Open/3P) and tenant-scoped JSON-RPC MCP tools.",
-          "codeAndResource": "examples/blog-02-pattern-a-pooled/",
+          "codeAndResource": "examples/pattern-a-pooled/",
           "verifiedOutcome": "Multi-model governance + cache"
         },
         {
@@ -4852,8 +4852,8 @@
     },
     {
       "index": 25,
-      "id": "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane",
-      "workstream": "WS2",
+      "id": "pattern-a-cow-prefork-swimlane",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 2 \u2022 SLIDE 04 (MODE A: STATELESS)",
       "patternBadge": "MODE A \u2022 COW PRE-FORK + HEAP WIPE",
@@ -4862,7 +4862,7 @@
       "questionAnswered": "How does Stateless CoW eliminate cold starts while guaranteeing zero cross-tenant RAM residue in pooled execution?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888)",
       "runtimeTarget": "Cloud Run Gen2 / Agent Engine (gVisor)",
-      "codeModules": "workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py \u2022 core-cymbal-agent/runtime_pipeline.py",
+      "codeModules": "pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py \u2022 core-cymbal-agent/runtime_pipeline.py",
       "execCloudServices": "Client/Gateway \u2022 Cloud Run Warm Zygote \u2022 gVisor CoW Fork \u2022 Memorystore Redis \u2022 Gemini Models \u2022 BigQuery OTel",
       "execTechSummary": "Maintains pre-initialized CoW zygote workers, clones an isolated gVisor memory page per request, enforces single-request lifetime (--max-requests=1), wipes heap + unlinks tmpfs on exit, and persists zero secrets.",
       "outcomeTitle": "Zero-Residue Stateless Execution",
@@ -5051,8 +5051,8 @@
     },
     {
       "index": 26,
-      "id": "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane",
-      "workstream": "WS2",
+      "id": "pattern-a-session-sandbox-swimlane",
+      "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 2 \u2022 SLIDE 05 (MODE B: STATEFUL)",
       "patternBadge": "MODE B \u2022 WARMPOOL + HTTP 403 LATCH",
@@ -5061,7 +5061,7 @@
       "questionAnswered": "When agents need stateful in-pod interpreters or Sandbox Pools, how do we prevent Session B from latching onto Tenant A's pod?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888)",
       "runtimeTarget": "GKE Autopilot Sandbox Pool / Stateful ADK",
-      "codeModules": "workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py \u2022 core-cymbal-agent/governance/hop1_edge_identity_pep.py",
+      "codeModules": "pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py \u2022 core-cymbal-agent/governance/hop1_edge_identity_pep.py",
       "execCloudServices": "Client Gateway \u2022 Stateful Router \u2022 Sandbox Pool Sandbox Pod \u2022 Memorystore Redis \u2022 Fail-Closed 403 Latch",
       "execTechSummary": "Binds each Sandbox Pool sandbox pod to {tenant_id}:{user_id}:{session_id} via cryptographic Pod Ownership Latch on first turn, failing closed with HTTP 403 TENANT_LATCH_VIOLATION on mismatched callers and unlinking within <5s at turn/TTL end.",
       "outcomeTitle": "Cryptographic WarmPod Ownership Latch",
@@ -5251,8 +5251,8 @@
     },
     {
       "index": 27,
-      "id": "ws3-pattern-b-silo",
-      "workstream": "WS3",
+      "id": "pattern-b-sovereign-silo",
+      "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 3 \u2022 SLIDE 06 (PATTERN B: SILO)",
       "patternBadge": "PATTERN B: SILO \u2022 ZERO SHARED INFRASTRUCTURE",
@@ -5261,7 +5261,7 @@
       "questionAnswered": "How do banking, defense, and healthcare tenants achieve physical blast-radius isolation and customer-held KMS kill-switches?",
       "gcpProject": "cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "Dedicated Single-Tenant Silo Projects (project-silo-tenant-a/b/c)",
-      "codeModules": "workstream-3-pattern-b-siloed/3.1-case-study-and-solution-architecture.md \u2022 workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/",
+      "codeModules": "pattern-b-sovereign-silo/case-study-and-solution-architecture.md \u2022 pattern-b-sovereign-silo/terraform-silo-blueprint/",
       "execCloudServices": "Dedicated Tenant IdP/WIF \u2022 Per-Silo Ingress Gateway \u2022 VPC-SC Perimeter \u2022 Confidential GKE / Dedicated ADK \u2022 Customer Cloud HSM CMEK \u2022 Dedicated AlloyDB & HNSW Vector Index",
       "execTechSummary": "Stamps out one isolated GCP project per regulated tenant (`project-silo-tenant-a`, `-b`, `-c`) via Terraform: dedicated IdP/WIF pool, VPC Service Controls perimeter, Confidential GKE (AMD SEV-SNP), dedicated AlloyDB/HNSW index, and FIPS 140-3 Level 3 Cloud HSM CMEK.",
       "outcomeTitle": "Zero Shared Data Plane & Sovereign Customer Key Control",
@@ -5451,8 +5451,8 @@
     },
     {
       "index": 28,
-      "id": "ws3-c4-l3-cmek-killswitch-swimlane",
-      "workstream": "WS3",
+      "id": "pattern-b-cmek-killswitch-swimlane",
+      "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 3 \u2022 SLIDE 07 (WS3 CMEK KILL-SWITCH)",
       "patternBadge": "CMEK REVOCATION \u2022 <60S HALT",
@@ -5461,7 +5461,7 @@
       "questionAnswered": "If a regulated tenant CISO revokes their Cloud KMS key, how quickly do cached tokens, ADK pods, and storage fail closed?",
       "gcpProject": "cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "Confidential GKE + Dedicated ADK Runtime",
-      "codeModules": "core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py \u2022 workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
+      "codeModules": "core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py \u2022 pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
       "execCloudServices": "Tenant A CISO Admin \u2022 Cloud KMS (Tenant Key) \u2022 VPC-SC & Silo Gateway \u2022 Dedicated ADK Runtime \u2022 Silo AlloyDB & SCC",
       "execTechSummary": "CISO disables `cryptoKeyVersion`, KMS Audit emits revocation event to VPC-SC Gateway, ADK <=30s `kms.encrypt(ping)` heartbeat fails closed (<60s SLA), L1 Memorystore cache unlinks (<5s), and native DB KEK caches expire async, and SCC logs immutable `CMEK_DENIED` (`HTTP 423/403`) audit.",
       "outcomeTitle": "Provable <60s Customer-Held Cryptographic Kill-Switch",
@@ -5650,8 +5650,8 @@
     },
     {
       "index": 29,
-      "id": "ws4-pattern-c-hybrid",
-      "workstream": "WS4",
+      "id": "pattern-c-hybrid-psc",
+      "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 4 \u2022 SLIDE 08 (PATTERN C: HYBRID PSC)",
       "patternBadge": "PATTERN C: HYBRID \u2022 80% CODE REUSE + /28 PSC",
@@ -5660,7 +5660,7 @@
       "questionAnswered": "How do platforms graduate growing enterprise tenants from Pooled SaaS to Dedicated VPC-SC spokes with 0ms live cutover?",
       "gcpProject": "cymbal-control-plane (#248990048888) \u2194 cymbal-ge-silo-2026 (#495457819919)",
       "runtimeTarget": "Hub Cloud Run + Dedicated Spoke /28 PSC",
-      "codeModules": "workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md \u2022 workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/",
+      "codeModules": "pattern-c-hybrid-psc/case-study-and-solution-architecture.md \u2022 pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/",
       "execCloudServices": "Shared Ingress & Hub Gateway \u2022 Firestore Tier Lookup (<1ms) \u2022 Pooled Spoke A \u2022 Private Service Connect /28 Spoke (Enterprise) \u2022 Hub OTel & IAM PAB",
       "execTechSummary": "Combines a shared central Governance Hub (Auth, Agent Registry, Model Armor, Hub Gateways, 80% shared code) with per-tenant routing (`Firestore Tier Lookup <1ms`) across Pooled Spoke A and Private Service Connect `/28` unidirectional consumer-to-producer spokes.",
       "outcomeTitle": "One Platform Codebase, Blended Unit Economics & Live Tier Graduation",
@@ -5849,8 +5849,8 @@
     },
     {
       "index": 30,
-      "id": "ws4-c4-l3-live-tier-promotion-swimlane",
-      "workstream": "WS4",
+      "id": "pattern-c-live-tier-promotion-swimlane",
+      "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 4 \u2022 SLIDE 09 (WS4 LIVE TIER PROMOTION)",
       "patternBadge": "0MS CUTOVER \u2022 <5M TERRAFORM",
@@ -5859,7 +5859,7 @@
       "questionAnswered": "How does an enterprise customer upgrade from Pattern A (Pooled) to Pattern B/C (Dedicated Spoke) live without maintenance windows?",
       "gcpProject": "cymbal-control-plane \u2194 cymbal-ge-silo-2026",
       "runtimeTarget": "Zero-Downtime PSC Cutover Controller",
-      "codeModules": "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py \u2022 workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py",
+      "codeModules": "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py \u2022 pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
       "execCloudServices": "Platform Admin CLI \u2022 Terraform Spoke Engine \u2022 Tenant Data Sync (CDC) \u2022 Firestore Atomic Pointer \u2022 Gateway Tier Router",
       "execTechSummary": "Terraform provisions dedicated spoke project + `/28` PSC attachment (<5m), CDC drains AlloyDB RLS rows into dedicated CMEK vault, Valkey state hydrates, and Firestore atomic pointer flip (`POOLED_A -> PSC_SPOKE`) cuts traffic in <1ms.",
       "outcomeTitle": "Zero-Downtime Tier Graduation (0 Dropped Turns)",
@@ -6049,8 +6049,8 @@
     },
     {
       "index": 31,
-      "id": "ws5-decision-tree-and-triad",
-      "workstream": "WS5",
+      "id": "decision-guide-pattern-selector",
+      "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 5 \u2022 SLIDE 10 (DECISION TREE)",
       "patternBadge": "80/20 PLATFORM MATRIX \u2022 2-QUESTION TREE",
@@ -6059,7 +6059,7 @@
       "questionAnswered": "Which isolation pattern should an enterprise choose \u00b7 and when do we graduate from Pooled A to Hybrid C or Sovereign Silo B?",
       "gcpProject": "cymbal-control-plane & cymbal-ge-silo-2026",
       "runtimeTarget": "Platform Decision Governance Matrix",
-      "codeModules": "workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md",
+      "codeModules": "decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md",
       "execCloudServices": "CISO Decision Matrix \u2022 Pattern A Pooled \u2022 Pattern C Hybrid PSC \u2022 Pattern B Sovereign Silo \u2022 80% Reusable 5-Hop Core",
       "execTechSummary": "Two deterministic executive questions: Q1 Physical KMS CMEK / VPC-SC Enclave Required? (No -> Pattern A Pool @ shared pooled baseline); Q2 Shared Hub OTel & Codebase Acceptable Alongside Dedicated /28 Data Spokes? (Yes -> Pattern C Hybrid; No/Zero-Shared -> Pattern B Silo).",
       "outcomeTitle": "Deterministic Pattern Selection Without Re-Architecting",
@@ -6246,7 +6246,7 @@
     {
       "index": 32,
       "id": "saas10-multicloud-a2a-mcp-bridge",
-      "workstream": "WS5",
+      "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 5 \u2022 SLIDE 11 (10-SAAS MULTI-CLOUD)",
       "patternBadge": "30/30 LIVE CROSS-CLOUD \u2022 GCP \u2194 AWS",
@@ -6446,8 +6446,8 @@
     },
     {
       "index": 33,
-      "id": "ws5-c4-l3-dynamic-skill-delegation-swimlane",
-      "workstream": "WS5",
+      "id": "decision-guide-dynamic-skill-delegation-swimlane",
+      "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 5 \u2022 SLIDE 12 (WS5 DYNAMIC SKILLS)",
       "patternBadge": "GCS SKILL BUNDLES \u2022 ZERO REDEPLOY",
@@ -6639,6 +6639,1020 @@
           "protocolAndMechanism": "Records `cached_tokens`, `skill_id`, and PayGo vs PT cost attribution.",
           "codeAndResource": "hop5_data_rls_and_otel.py",
           "verifiedOutcome": "Feature-level SaaS FinOps"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "id": "pattern-b-sovereign-silo-v7-topology",
+      "workstream": "PATTERN_B",
+      "workstreamLabel": "Part 3 \u2022 Figure 2 (Pattern B Sovereign Silo Topology v7)",
+      "badge": "PART 3 \u2022 FIGURE 2 (SOVEREIGN SILO v7)",
+      "patternBadge": "PATTERN B \u2022 SOVEREIGN SILO",
+      "title": "Pattern B: Dedicated Sovereign Silo Request, VPC-SC & HSM CMEK Topology",
+      "subtitle": "Dedicated GCP Projects \u2022 VPC-SC + Deny 0.0.0.0/0 \u2022 Confidential GKE (SEV-SNP) \u2022 FIPS 140-2 L3 HSM CMEK",
+      "questionAnswered": "How does a physically isolated single-tenant GCP project enforce VPC-SC, IAM PAB, Confidential GKE, and a sub-60s HSM CMEK kill-switch?",
+      "gcpProject": "cymbal-ge-silo-2026 (Dedicated Silo Reference)",
+      "runtimeTarget": "Confidential GKE (AMD SEV-SNP) + COS gVisor",
+      "codeModules": "blogs/pattern-b-sovereign-silo.md \u2022 pattern-b-sovereign-silo/",
+      "execCloudServices": "Customer BYO IdP Federation \u2022 Global Ingress mTLS + Optional Zero-Shared ALB \u2022 Confidential GKE (SEV-SNP) + gVisor \u2022 Cloud Firestore CMEK + Memory Bank (3B) \u2022 Dedicated Agent Registry & Vault (IAM PAB) \u2022 Dedicated Agent Gateway \u2022 AI Gateway -> Model Garden (GSU / Gemma 3 TDX) \u2022 AlloyDB/BigQuery HSM CMEK",
+      "execTechSummary": "Routes regulated banking/healthcare tenants via mTLS + BYO IdP Federation into physically isolated per-tenant GCP projects bounded by VPC-SC, IAM PAB, Confidential GKE (SEV-SNP) with <=30s KMS heartbeat (-> HTTP 423), Dedicated Egress Agent Gateway, AI Gateway -> Sovereign Model Garden, and FIPS 140-2 L3 Cloud HSM CMEK datastores.",
+      "outcomeTitle": "Physical Blast-Radius Containment & Sub-60s Runtime CMEK Halt",
+      "outcomeBody": "Dedicated single-tenant GCP projects eliminate cross-tenant compute, network, and storage co-residency while giving tenant CISOs cryptographic custody via FIPS 140-2 Level 3 Cloud HSM CMEK.",
+      "outcomeTech": "Verified 41.2s runtime KMS kill-switch (<60s SLA), HTTP 423 fail-closed halt, and 6/6 sovereign perimeter checks.",
+      "zonesSummary": [
+        {
+          "zoneId": "Global Ingress",
+          "colorHex": "#F8FAFC",
+          "borderHex": "#64748B",
+          "name": "1. Tenant mTLS & Optional Thin Dispatcher",
+          "role": "Terminates mTLS via Certificate Manager TrustConfig, invokes Customer BYO IdP Federation (OIDC/SAML), and routes via PSC into the tenant silo (or deploys Zero-Shared ALB directly inside each silo).",
+          "nodes": [
+            "Tenant 301 / 302",
+            "Customer BYO IdP Federation",
+            "Global Ingress (mTLS)",
+            "Global Dispatcher"
+          ]
+        },
+        {
+          "zoneId": "Sovereign Runtime",
+          "colorHex": "#E8F0FD",
+          "borderHex": "#164DA7",
+          "name": "2. Dedicated Confidential GKE Runtime & State",
+          "role": "Runs ADK 2.0 on Confidential GKE (AMD SEV-SNP) + COS gVisor sandboxes with <=30s KMS heartbeat probe, Dedicated Firestore CMEK sessions, and Memory Bank (Control 3B HSM).",
+          "nodes": [
+            "Dedicated Agent Runtime",
+            "Dedicated Sessions (Firestore CMEK)",
+            "Dedicated Memory (3B HSM)"
+          ]
+        },
+        {
+          "zoneId": "Sovereign Governance",
+          "colorHex": "#FEF7E0",
+          "borderHex": "#B45309",
+          "name": "3. Silo Vault (IAM PAB), Registry & Egress PEP",
+          "role": "Dedicated Agent Registry and Auth Manager (SPIFFE + IAM Principal Access Boundary) feed the Dedicated Agent Gateway enforcing VPC-SC, Model Armor, and Cloud DLP.",
+          "nodes": [
+            "Dedicated Registry",
+            "Auth Manager (SPIFFE + IAM PAB)",
+            "Dedicated Agent Gateway"
+          ]
+        },
+        {
+          "zoneId": "Sovereign Targets",
+          "colorHex": "#E7F4EA",
+          "borderHex": "#529361",
+          "name": "4. Sovereign Model Garden & HSM CMEK Datastores",
+          "role": "Routes via AI Gateway (Apigee/LiteLLM) to Regional GSU / Gemini / Gemma 3 (TDX H100) with Zero Data Retention and dedicated AlloyDB/BigQuery encrypted under FIPS 140-2 L3 Cloud HSM CMEK.",
+          "nodes": [
+            "AI Gateway -> Model Garden (Sovereign)",
+            "Sovereign Enterprise Tools & Datastores",
+            "Cloud HSM CMEK (FIPS 140-2 L3)"
+          ]
+        }
+      ],
+      "logicalSteps": [
+        {
+          "step": "Step \u2460",
+          "badgeNum": "01",
+          "zone": "Global Ingress",
+          "title": "mTLS + BYO IdP Federation",
+          "logicalNarrative": "Regulated tenant clients authenticate with mTLS and Customer BYO IdP (Okta/Entra) via Identity Platform / JWKS.",
+          "components": "Global Ingress \u2022 BYO IdP Federation"
+        },
+        {
+          "step": "Step \u2461",
+          "badgeNum": "02",
+          "zone": "Global Ingress",
+          "title": "PSC Silo Dispatch (or Zero-Shared)",
+          "logicalNarrative": "Thin Global Dispatcher routes over PSC into the tenant's isolated VPC-SC project (or bypasses dispatcher in Zero-Shared mode).",
+          "components": "Global Dispatcher \u2022 Tenant Directory"
+        },
+        {
+          "step": "Step \u2462",
+          "badgeNum": "03",
+          "zone": "Sovereign Runtime",
+          "title": "Confidential GKE (SEV-SNP) Brain",
+          "logicalNarrative": "Dedicated ADK runtime executes on AMD SEV-SNP encrypted RAM with COS gVisor sandboxes and zero peer tenants.",
+          "components": "Confidential GKE \u2022 gVisor Sandboxes"
+        },
+        {
+          "step": "Step \u2463",
+          "badgeNum": "04",
+          "zone": "Sovereign Runtime",
+          "title": "Dedicated CMEK Sessions & Memory",
+          "logicalNarrative": "Firestore CMEK turn state and Memory Bank (3B HSM) stay physically pinned inside the tenant project perimeter.",
+          "components": "Firestore CMEK \u2022 Memory Bank (3B)"
+        },
+        {
+          "step": "Step \u2464",
+          "badgeNum": "05",
+          "zone": "Sovereign Governance",
+          "title": "Active <=30s HSM CMEK Heartbeat",
+          "logicalNarrative": "Runtime polls customer Cloud HSM key status every <=30s and trips HTTP 423 fail-closed in <60s upon revocation.",
+          "components": "Cloud HSM CMEK \u2022 KMS Heartbeat"
+        },
+        {
+          "step": "Step \u2465",
+          "badgeNum": "06",
+          "zone": "Sovereign Governance",
+          "title": "IAM PAB Vault & Egress Gateway",
+          "logicalNarrative": "Principal Access Boundary restricts identities strictly to the silo project while Dedicated Egress Gateway enforces Model Armor & DLP.",
+          "components": "IAM PAB \u2022 Dedicated Agent Gateway"
+        },
+        {
+          "step": "Step \u2466",
+          "badgeNum": "07",
+          "zone": "Sovereign Targets",
+          "title": "AI Gateway -> Sovereign Models",
+          "logicalNarrative": "AI Gateway routes to dedicated Regional GSU or air-gapped Gemma 3 on Confidential GPU (TDX H100) with ZDR.",
+          "components": "AI Gateway \u2022 Model Garden (Sovereign)"
+        },
+        {
+          "step": "Outcome",
+          "badgeNum": "08",
+          "zone": "Sovereign Targets",
+          "title": "VPC-SC Locked HSM Datastores",
+          "logicalNarrative": "Dedicated AlloyDB/BigQuery and private MCP servers enforce intra-tenant RLS with 0.0.0.0/0 egress denied.",
+          "components": "VPC-SC \u2022 AlloyDB / BigQuery CMEK"
+        }
+      ],
+      "technicalSteps": [
+        {
+          "step": "Step \u2460",
+          "hopName": "mTLS & BYO IdP",
+          "route": "Tenant -> ALB TrustConfig <-> BYO IdP",
+          "protocolAndMechanism": "Mutual TLS certificate pinning + OIDC/SAML JWKS verification.",
+          "codeAndResource": "pattern_b_siloed_service.py",
+          "verifiedOutcome": "0 forged tenant claims"
+        },
+        {
+          "step": "Step \u2461",
+          "hopName": "PSC Silo Ingress",
+          "route": "Dispatcher -> PSC -> Silo VPC-SC",
+          "protocolAndMechanism": "Private Service Connect ingress into deny-0.0.0.0/0 VPC-SC perimeter.",
+          "codeAndResource": "pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf",
+          "verifiedOutcome": "VPC-SC perimeter locked"
+        },
+        {
+          "step": "Step \u2462",
+          "hopName": "SEV-SNP Runtime",
+          "route": "Silo Ingress -> Confidential GKE",
+          "protocolAndMechanism": "n2d AMD SEV-SNP encrypted RAM + dedicated COS_CONTAINERD gVisor pool.",
+          "codeAndResource": "gke_gemma3_airgapped_manifest.yaml",
+          "verifiedOutcome": "Hardware memory encryption"
+        },
+        {
+          "step": "Step \u2463",
+          "hopName": "CMEK State",
+          "route": "Runtime <-> Firestore CMEK + Memory 3B",
+          "protocolAndMechanism": "In-perimeter Firestore CMEK sessions + Memory Bank Control 3B.",
+          "codeAndResource": "pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md",
+          "verifiedOutcome": "<5s UNLINK on revoke"
+        },
+        {
+          "step": "Step \u2464",
+          "hopName": "KMS Heartbeat",
+          "route": "Runtime -> Cloud KMS / HSM Probe",
+          "protocolAndMechanism": "<=30s liveness check triggers fail-closed HTTP 423 Locked.",
+          "codeAndResource": "run_silo_security_tests.py",
+          "verifiedOutcome": "41.2s halt (<60s SLA)"
+        },
+        {
+          "step": "Step \u2465",
+          "hopName": "IAM PAB + PEP",
+          "route": "Runtime -> Vault (PAB) -> Egress GW",
+          "protocolAndMechanism": "IAM Principal Access Boundary + SPIFFE mTLS + Model Armor / DLP.",
+          "codeAndResource": "wif_and_memory_cel.tf",
+          "verifiedOutcome": "HTTP 403 cross-project block"
+        },
+        {
+          "step": "Step \u2466",
+          "hopName": "Sovereign AI GW",
+          "route": "Egress GW -> AI GW -> GSU / Gemma 3",
+          "protocolAndMechanism": "Apigee/LiteLLM routing to Regional GSU or TDX H100 Gemma 3 with ZDR.",
+          "codeAndResource": "gke_gemma3_airgapped_manifest.yaml",
+          "verifiedOutcome": "Zero Data Retention"
+        },
+        {
+          "step": "Audit",
+          "hopName": "HSM Datastores",
+          "route": "Egress GW -> AlloyDB/BQ CMEK",
+          "protocolAndMechanism": "FIPS 140-2 Level 3 Cloud HSM CMEK + intra-tenant FORCE RLS.",
+          "codeAndResource": "silo_intra_tenant_rbac_rls.sql",
+          "verifiedOutcome": "6/6 silo tests PASS"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "id": "pattern-c1-layer-hybrid-v7-topology",
+      "workstream": "PATTERN_C",
+      "workstreamLabel": "Part 4A \u2022 Figure 2A (Pattern C1 Layer-Decoupled Hybrid v7)",
+      "badge": "PART 4A \u2022 FIGURE 2A (PATTERN C1 HYBRID v7)",
+      "patternBadge": "PATTERN C1 \u2022 LAYER-DECOUPLED HYBRID",
+      "title": "Pattern C1: Layer-Decoupled Hybrid Compute Hub & Unidirectional /28 PSC CMEK Data Spokes",
+      "subtitle": "Shared Compute & State Hub \u2022 Unidirectional /28 PSC (ACCEPT_MANUAL) \u2022 Dedicated Per-Tenant CMEK Data Spokes",
+      "questionAnswered": "How can SaaS providers keep one shared agent compute fleet while pinning enterprise databases, vectors, and MCP servers inside customer-isolated CMEK spoke VPCs?",
+      "gcpProject": "cymbal-ge-hub-2026 + Per-Tenant Spoke VPCs",
+      "runtimeTarget": "Cloud Run Gen2 Hub -> /28 PSC -> Spoke AlloyDB CMEK",
+      "codeModules": "blogs/pattern-c-hybrid-psc.md \u2022 pattern-c-hybrid-psc/",
+      "execCloudServices": "Customer BYO IdP Federation \u2022 API Ingress Gateway + SaaS Service Endpoint \u2022 Shared Cloud Run Gen2 Compute Hub (Brain & gVisor Hands) \u2022 Hub Firestore AEAD & Memory Bank \u2022 AI Gateway -> Model Garden \u2022 Shared Agent Gateway \u2022 Unidirectional /28 PSC ServiceAttachment \u2022 Spoke MCP & Dedicated AlloyDB CMEK",
+      "execTechSummary": "Connects one shared Cloud Run Gen2 compute and state hub across unidirectional /28 Private Service Connect bridges to isolated customer data spokes holding dedicated AlloyDB CMEK databases, pgvector RAG indexes, and private MCP servers with zero CIDR collisions.",
+      "outcomeTitle": "Shared Compute Economics with Dedicated Spoke Data Residency",
+      "outcomeBody": "Avoids duplicating compute fleets while granting enterprise tenants isolated CMEK databases, private MCP servers, and zero-downtime atomic CAS promotion from Pattern A.",
+      "outcomeTech": "Verified 0 CIDR collisions on 10.40.0.0/20 reuse, 0ms atomic CAS cutover, and 4/4 migration tests PASS.",
+      "zonesSummary": [
+        {
+          "zoneId": "SaaS Ingress",
+          "colorHex": "#F8FAFC",
+          "borderHex": "#64748B",
+          "name": "1. Tenant Ingress & SaaS Service Endpoint",
+          "role": "API Ingress Gateway verifies BYO IdP JWT + DPoP; SaaS Service Endpoint resolves spoke PSC URI via route_epoch CAS and signs KMS ctx+jwt while Admin CP manages quotas out-of-band.",
+          "nodes": [
+            "API Ingress Gateway",
+            "Customer BYO IdP Federation",
+            "SaaS Service Endpoint",
+            "Tenant Config & Quotas"
+          ]
+        },
+        {
+          "zoneId": "Compute Hub",
+          "colorHex": "#E8F0FD",
+          "borderHex": "#164DA7",
+          "name": "2. Shared Compute, State & Egress Hub",
+          "role": "Identical Pattern A Brain & gVisor Hands hydrate Hub Firestore AEAD sessions and Memory Bank (Ctrl 1-2, 3A), route models via AI Gateway -> Model Garden, and enforce CEL/DLP at Shared Agent Gateway.",
+          "nodes": [
+            "Pooled Agent Runtime Fleet",
+            "Agent Sessions & Memory Bank",
+            "AI GW -> Model Garden",
+            "Shared Agent Gateway"
+          ]
+        },
+        {
+          "zoneId": "PSC Bridge",
+          "colorHex": "#FEF2F2",
+          "borderHex": "#DC2626",
+          "name": "3. Unidirectional /28 PSC Bridge",
+          "role": "Hub Consumer PSC Forwarding Rules dial Producer PSC ServiceAttachments (ACCEPT_MANUAL + /28 NAT subnet) across overlapping RFC 1918 CIDRs.",
+          "nodes": [
+            "PSC Endpoint A / B",
+            "PSC Service Attachment (/28 NAT)",
+            "Regional Internal ALB"
+          ]
+        },
+        {
+          "zoneId": "Data Spokes",
+          "colorHex": "#E7F4EA",
+          "borderHex": "#529361",
+          "name": "4. Dedicated Customer CMEK Data Spokes",
+          "role": "Each spoke project hosts private Spoke API & MCP Servers, pgvector/Knowledge Graph RAG corpora, and Dedicated AlloyDB with Forced PG RLS + per-tenant CMEK.",
+          "nodes": [
+            "Spoke API & MCP Server",
+            "Knowledge Graph & Vectors",
+            "Dedicated AlloyDB (CMEK + RLS)"
+          ]
+        }
+      ],
+      "logicalSteps": [
+        {
+          "step": "Step \u2460",
+          "badgeNum": "01",
+          "zone": "SaaS Ingress",
+          "title": "BYO IdP + DPoP at API Ingress",
+          "logicalNarrative": "Enterprise tenants call API Ingress Gateway, which verifies corporate OIDC/SAML tokens via BYO IdP Federation and RFC 9449 DPoP.",
+          "components": "API Ingress Gateway \u2022 BYO IdP"
+        },
+        {
+          "step": "Step \u2461",
+          "badgeNum": "02",
+          "zone": "SaaS Ingress",
+          "title": "Inline Spoke Router & CAS Check",
+          "logicalNarrative": "SaaS Service Endpoint checks Firestore route_epoch CAS metadata and signs KMS ctx+jwt binding tenant_id and target spoke URI.",
+          "components": "SaaS Service Endpoint \u2022 Tenant Config"
+        },
+        {
+          "step": "Step \u2462",
+          "badgeNum": "03",
+          "zone": "Compute Hub",
+          "title": "Shared Compute Fleet Execution",
+          "logicalNarrative": "Shared Cloud Run Gen2 Brain & gVisor Hands hydrate Hub Firestore sessions and Memory Bank (Ctrl 1-2, 3A) without duplicating compute.",
+          "components": "Pooled Agent Runtime \u2022 Firestore \u2022 Memory"
+        },
+        {
+          "step": "Step \u2463",
+          "badgeNum": "04",
+          "zone": "Compute Hub",
+          "title": "Vault STS & Registry Pruning",
+          "logicalNarrative": "Agent Registry prunes unauthorized tools while Auth Manager brokers JIT 2LO Cloud STS (Workload Id.) and 3LO OAuth under SPIFFE mTLS.",
+          "components": "Agent Registry \u2022 Auth Manager Vault"
+        },
+        {
+          "step": "Step \u2464",
+          "badgeNum": "05",
+          "zone": "Compute Hub",
+          "title": "Shared Agent Gateway & AI GW",
+          "logicalNarrative": "Shared Egress PEP enforces CEL, Redis quotas, Model Armor, and DLP before routing LLM turns through AI Gateway -> Model Garden.",
+          "components": "Shared Agent Gateway \u2022 AI Gateway"
+        },
+        {
+          "step": "Step \u2465",
+          "badgeNum": "06",
+          "zone": "PSC Bridge",
+          "title": "Unidirectional /28 PSC Dial",
+          "logicalNarrative": "PSC Spoke Router dials the tenant's authorized PSC Forwarding Rule into their ACCEPT_MANUAL /28 NAT ServiceAttachment.",
+          "components": "PSC Endpoint \u2022 PSC ServiceAttachment"
+        },
+        {
+          "step": "Step \u2466",
+          "badgeNum": "07",
+          "zone": "Data Spokes",
+          "title": "Spoke MCP & Private RAG",
+          "logicalNarrative": "Spoke Cloud Run/GKE MCP server verifies ctx+jwt + SPIFFE + 2LO and queries tenant-dedicated pgvector and Knowledge Graph corpora.",
+          "components": "Spoke API & MCP \u2022 pgvector RAG"
+        },
+        {
+          "step": "Outcome",
+          "badgeNum": "08",
+          "zone": "Data Spokes",
+          "title": "Dedicated CMEK AlloyDB Storage",
+          "logicalNarrative": "Dedicated AlloyDB enforces Forced PG RLS + per-tenant CMEK enabling cryptographic shredding without cross-tenant CIDR peering.",
+          "components": "Dedicated AlloyDB \u2022 Tenant CMEK"
+        }
+      ],
+      "technicalSteps": [
+        {
+          "step": "Step \u2460",
+          "hopName": "Ingress + BYO IdP",
+          "route": "Tenant -> API Ingress <-> BYO IdP",
+          "protocolAndMechanism": "WAF+ALB, optional CTA screen, BYO IdP JWKS + DPoP proof.",
+          "codeAndResource": "pattern_c_hybrid_router_and_migrator.py",
+          "verifiedOutcome": "0 spoofed spoke routes"
+        },
+        {
+          "step": "Step \u2461",
+          "hopName": "CAS Route Lookup",
+          "route": "Ingress -> SaaS Service Endpoint",
+          "protocolAndMechanism": "Atomic Firestore route_epoch CAS check + KMS ES256 ctx+jwt mint.",
+          "codeAndResource": "pattern_c_hybrid_router_and_migrator.py",
+          "verifiedOutcome": "0ms cutover epoch swap"
+        },
+        {
+          "step": "Step \u2462",
+          "hopName": "Shared Hub Brain",
+          "route": "Endpoint -> Cloud Run Gen2 Hub",
+          "protocolAndMechanism": "Stateless Brain + gVisor Hands hydrating Hub Firestore AEAD + Memory Bank.",
+          "codeAndResource": "core-cymbal-agent/runtime_pipeline.py",
+          "verifiedOutcome": "80% shared codebase"
+        },
+        {
+          "step": "Step \u2463",
+          "hopName": "Vault + Registry",
+          "route": "Hub -> Agent Registry + Vault",
+          "protocolAndMechanism": "before_model_callback tool pruning + 2LO Cloud STS (Workload Id.) + SPIFFE mTLS.",
+          "codeAndResource": "wif_and_memory_cel.tf",
+          "verifiedOutcome": "0 static spoke keys"
+        },
+        {
+          "step": "Step \u2464",
+          "hopName": "Shared Egress PEP",
+          "route": "Hub -> Agent GW -> AI GW -> Models",
+          "protocolAndMechanism": "CEL + Redis quotas + Model Armor + DLP -> Apigee/LiteLLM Model Garden.",
+          "codeAndResource": "hop4_model_armor_guardrails.py",
+          "verifiedOutcome": "Multi-model governance"
+        },
+        {
+          "step": "Step \u2465",
+          "hopName": "/28 PSC Bridge",
+          "route": "Agent GW -> PSC Endpoint -> ServiceAttachment",
+          "protocolAndMechanism": "Unidirectional /28 NAT subnet + ACCEPT_MANUAL explicit approval.",
+          "codeAndResource": "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf",
+          "verifiedOutcome": "0 CIDR overlap (10.40.0.0/20)"
+        },
+        {
+          "step": "Step \u2466",
+          "hopName": "Spoke MCP",
+          "route": "Internal ALB -> Spoke API & MCP",
+          "protocolAndMechanism": "VPC-only RPC verifying ctx+jwt + SPIFFE + 2LO before querying RAG vectors.",
+          "codeAndResource": "hybrid_spoke_rbac_rls.sql",
+          "verifiedOutcome": "HTTP 403 cross-spoke deny"
+        },
+        {
+          "step": "Audit",
+          "hopName": "Spoke AlloyDB",
+          "route": "Spoke MCP -> Dedicated AlloyDB CMEK",
+          "protocolAndMechanism": "Physical AlloyDB + Forced PG RLS + customer CMEK key-destroy shred.",
+          "codeAndResource": "run_tier_migration_suite.py",
+          "verifiedOutcome": "4/4 migration tests PASS"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "id": "pattern-c2-tier-hybrid-v7-topology",
+      "workstream": "PATTERN_C",
+      "workstreamLabel": "Part 4B \u2022 Figure 2B (Pattern C2 Tier-Based Hybrid Bridge v7)",
+      "badge": "PART 4B \u2022 FIGURE 2B (PATTERN C2 TIER BRIDGE v7)",
+      "patternBadge": "PATTERN C2 \u2022 TIER-BASED HYBRID",
+      "title": "Pattern C2: Tier-Based Hybrid Bridge (Dedicated Enterprise Silo + High-Density Standard Pool)",
+      "subtitle": "Unified Control Plane \u2022 Dynamic Tier Routing \u2022 Per-Tenant Enterprise Silo (CMEK + GSU) vs. Pooled Standard Tier (RLS)",
+      "questionAnswered": "How does a single SaaS control plane simultaneously serve 950 Standard tenants in a shared pool and 50 Enterprise tenants in dedicated compute + data silos with live graduation?",
+      "gcpProject": "cymbal-ge-hub-2026 + Enterprise Silo Projects",
+      "runtimeTarget": "Unified Tier Router -> Silo Projects + Shared Pool",
+      "codeModules": "blogs/pattern-c-hybrid-psc.md \u2022 pattern-c-hybrid-psc/",
+      "execCloudServices": "Customer BYO IdP Federation \u2022 API Ingress Gateway \u2022 SaaS Service Endpoint (Dynamic Tier Router) \u2022 Tenant Config & Quotas (Admin CP) \u2022 Dedicated Enterprise Silo (CMEK + GSU + IAM PAB) \u2022 Shared High-Density Pool (Cloud Run Gen2 + gVisor + AlloyDB RLS) \u2022 AI Gateway -> Model Garden",
+      "execTechSummary": "Unifies bimodal SaaS portfolios behind one API Ingress Gateway and dynamic CAS tier router, dispatching Enterprise tenants over PSC to dedicated single-tenant silos (GSU + FIPS 140-2 L3 HSM CMEK) while keeping Standard tenants on a shared high-density pool.",
+      "outcomeTitle": "74% Blended TCO Savings vs. All-Silo with Zero Upgrade Churn",
+      "outcomeBody": "Lets SaaS providers onboard 95% of tenants at pooled economics and graduate top enterprise accounts to dedicated compute + HSM CMEK silos dynamically with zero code rewrites.",
+      "outcomeTech": "Verified 950 Pool + 50 Enterprise split, zero-downtime live promotion, and 4/4 tier migration assertions PASS.",
+      "zonesSummary": [
+        {
+          "zoneId": "Unified Control Entry",
+          "colorHex": "#F8FAFC",
+          "borderHex": "#64748B",
+          "name": "1. Unified API Ingress & Dynamic Tier Router",
+          "role": "All Standard and Enterprise tenants hit one API Ingress Gateway + BYO IdP sidecar; SaaS Service Endpoint checks Firestore CAS route_epoch to route each turn.",
+          "nodes": [
+            "API Ingress Gateway",
+            "Customer BYO IdP Federation",
+            "SaaS Service Endpoint (PDP)",
+            "Tenant Config & Quotas"
+          ]
+        },
+        {
+          "zoneId": "Enterprise Silo Lane",
+          "colorHex": "#E8F0FD",
+          "borderHex": "#164DA7",
+          "name": "2. Dedicated Enterprise Silo Project (1 / Tenant)",
+          "role": "Enterprise tenants route via PSC into dedicated compute, Firestore CMEK, Memory Bank (3B), IAM PAB Vault, Dedicated Egress Gateway, GSU Model Garden, and HSM CMEK datastores.",
+          "nodes": [
+            "Dedicated Agent Runtime",
+            "Dedicated Sessions & Memory (3B)",
+            "Dedicated Agent Gateway",
+            "AI GW -> Model Garden (GSU)"
+          ]
+        },
+        {
+          "zoneId": "Standard Pool Lane",
+          "colorHex": "#E7F4EA",
+          "borderHex": "#529361",
+          "name": "3. Shared High-Density Pooled Project",
+          "role": "Standard tenants route to shared Cloud Run Gen2 Brain & gVisor Hands, Firestore AEAD sessions, Memory Bank (1-2, 3A), Shared Egress Gateway, cached Model Garden, and Forced RLS datastores.",
+          "nodes": [
+            "Pooled Agent Runtime",
+            "Pooled Sessions & Memory",
+            "Pooled Agent Gateway",
+            "Shared MCP, Data Layer & 3LO"
+          ]
+        },
+        {
+          "zoneId": "Governed Egress",
+          "colorHex": "#FEF7E0",
+          "borderHex": "#B45309",
+          "name": "4. Dual-Lane AI Gateway & Data Isolation",
+          "role": "Enterprise lane enforces dedicated GSU + FIPS 140-2 L3 HSM CMEK; Standard lane leverages Gemini >=4k prefix caching (up to 90% off) and PERMISSIVE + RESTRICTIVE Forced RLS.",
+          "nodes": [
+            "AI GW (GSU vs. Pooled Cache)",
+            "Dedicated HSM AlloyDB/BQ",
+            "Shared Forced RLS AlloyDB/BQ"
+          ]
+        }
+      ],
+      "logicalSteps": [
+        {
+          "step": "Step \u2460",
+          "badgeNum": "01",
+          "zone": "Unified Control Entry",
+          "title": "Unified Ingress & BYO IdP",
+          "logicalNarrative": "Both Enterprise (Okta/Entra) and Standard self-serve tenants enter one API Ingress Gateway verifying JWT+DPoP via BYO IdP.",
+          "components": "API Ingress \u2022 BYO IdP Federation"
+        },
+        {
+          "step": "Step \u2461",
+          "badgeNum": "02",
+          "zone": "Unified Control Entry",
+          "title": "Dynamic CAS Tier Dispatch",
+          "logicalNarrative": "SaaS Service Endpoint reads route_epoch CAS config (set by Admin CP) and mints signed ctx+jwt with verified tenant and tier claims.",
+          "components": "SaaS Service Endpoint \u2022 Tenant Config"
+        },
+        {
+          "step": "Step \u2462",
+          "badgeNum": "03",
+          "zone": "Enterprise Silo Lane",
+          "title": "Enterprise PSC -> Dedicated Silo",
+          "logicalNarrative": "Enterprise turns route over PSC into a single-tenant GCP project with isolated ADK runtime, Firestore CMEK, and Memory Bank (3B).",
+          "components": "Dedicated Runtime \u2022 Dedicated State"
+        },
+        {
+          "step": "Step \u2463",
+          "badgeNum": "04",
+          "zone": "Enterprise Silo Lane",
+          "title": "Dedicated IAM PAB & Egress PEP",
+          "logicalNarrative": "Dedicated Vault (IAM PAB) and Dedicated Agent Gateway enforce zero cross-tenant contention and Model Armor/DLP screening.",
+          "components": "Dedicated Vault \u2022 Dedicated Agent GW"
+        },
+        {
+          "step": "Step \u2464",
+          "badgeNum": "05",
+          "zone": "Enterprise Silo Lane",
+          "title": "Dedicated GSU & HSM Data Spoke",
+          "logicalNarrative": "Enterprise lane calls AI Gateway -> Model Garden (dedicated GSU) and Dedicated MCP/AlloyDB/BigQuery under FIPS 140-2 L3 HSM CMEK.",
+          "components": "AI GW (GSU) \u2022 Dedicated HSM Datastores"
+        },
+        {
+          "step": "Step \u2465",
+          "badgeNum": "06",
+          "zone": "Standard Pool Lane",
+          "title": "Standard -> Shared Pooled Runtime",
+          "logicalNarrative": "Standard turns route to stateless Cloud Run Gen2 Brain & per-session gVisor Hands with Firestore AEAD and IAM CEL Memory Bank.",
+          "components": "Pooled Runtime \u2022 Firestore AEAD"
+        },
+        {
+          "step": "Step \u2466",
+          "badgeNum": "07",
+          "zone": "Standard Pool Lane",
+          "title": "Pooled Cache & Forced RLS",
+          "logicalNarrative": "Pooled Agent Gateway screens traffic into AI Gateway (Gemini >=4k prefix cache up to 90% off) and Forced RLS AlloyDB + 3LO SaaS.",
+          "components": "Pooled Agent GW \u2022 AI GW \u2022 Forced RLS"
+        },
+        {
+          "step": "Outcome",
+          "badgeNum": "08",
+          "zone": "Governed Egress",
+          "title": "Seamless Pool-to-Silo Graduation",
+          "logicalNarrative": "Growing accounts graduate live from Pool to Enterprise Silo via atomic CAS route_epoch flip with zero code rewrites.",
+          "components": "Atomic CAS \u2022 80/20 Shared Core"
+        }
+      ],
+      "technicalSteps": [
+        {
+          "step": "Step \u2460",
+          "hopName": "Shared Edge PEP",
+          "route": "Tenants A/B/C/D -> API Ingress",
+          "protocolAndMechanism": "WAF+ALB, optional CTA screen, BYO IdP JWKS + RFC 9449 DPoP.",
+          "codeAndResource": "pattern_c_hybrid_router_and_migrator.py",
+          "verifiedOutcome": "Single SaaS front door"
+        },
+        {
+          "step": "Step \u2461",
+          "hopName": "Tier Router",
+          "route": "Ingress -> SaaS Service Endpoint",
+          "protocolAndMechanism": "Firestore + Redis CAS epoch lookup; fail-closed HTTP 403 on mismatch.",
+          "codeAndResource": "pattern_c_hybrid_router_and_migrator.py",
+          "verifiedOutcome": "0 cross-tier bleed"
+        },
+        {
+          "step": "Step \u2462",
+          "hopName": "Ent. Silo Compute",
+          "route": "Router -> PSC -> Enterprise Silo",
+          "protocolAndMechanism": "Dedicated compute instance + gVisor + Dedicated Firestore CMEK & Memory 3B.",
+          "codeAndResource": "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf",
+          "verifiedOutcome": "Zero noisy-neighbor"
+        },
+        {
+          "step": "Step \u2463",
+          "hopName": "Ent. Vault + PEP",
+          "route": "Silo -> Vault (IAM PAB) -> Egress GW",
+          "protocolAndMechanism": "Dedicated IAM PAB + SPIFFE mTLS + Model Armor + Cloud DLP.",
+          "codeAndResource": "wif_and_memory_cel.tf",
+          "verifiedOutcome": "Project-hard isolation"
+        },
+        {
+          "step": "Step \u2464",
+          "hopName": "Ent. GSU + HSM",
+          "route": "Silo GW -> AI GW (GSU) + AlloyDB HSM",
+          "protocolAndMechanism": "Reserved GSU quota + FIPS 140-2 L3 HSM CMEK + intra-tenant RLS.",
+          "codeAndResource": "hybrid_spoke_rbac_rls.sql",
+          "verifiedOutcome": "Regulated SLA met"
+        },
+        {
+          "step": "Step \u2465",
+          "hopName": "Std. Pool Compute",
+          "route": "Router -> Shared Pool Project",
+          "protocolAndMechanism": "Stateless Cloud Run Gen2 + per-session gVisor + before_model_callback.",
+          "codeAndResource": "core-cymbal-agent/runtime_pipeline.py",
+          "verifiedOutcome": "High-density multi-tenancy"
+        },
+        {
+          "step": "Step \u2466",
+          "hopName": "Std. Cache + RLS",
+          "route": "Pool GW -> AI GW + Forced RLS DB",
+          "protocolAndMechanism": "Gemini >=4k prefix cache (up to 90% off) + PERMISSIVE/RESTRICTIVE RLS.",
+          "codeAndResource": "pooled_gateway_and_rls.sql",
+          "verifiedOutcome": "0 foreign rows"
+        },
+        {
+          "step": "Audit",
+          "hopName": "Live Graduation",
+          "route": "Pool -> Atomic CAS -> Enterprise Silo",
+          "protocolAndMechanism": "Dual-write sync + SHA-256 parity + atomic CAS route_epoch swap.",
+          "codeAndResource": "run_tier_migration_suite.py",
+          "verifiedOutcome": "4/4 PASS \u00b7 74% TCO saved"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "id": "decision-guide-a2a-v7-topology",
+      "workstream": "DECISION_GUIDE",
+      "workstreamLabel": "Part 5 \u2022 Figure 2A (Binary Selector & A2A Catalog v7)",
+      "badge": "PART 5 \u2022 FIGURE 2A (SELECTOR & A2A CATALOG v7)",
+      "patternBadge": "PART 5 \u2022 AGENTIC TRIAD & SELECTOR",
+      "title": "Part 5: Two-Question Binary Topology Selector & Multi-Agent A2A Catalog Federation",
+      "subtitle": "Complete 2-Question Binary Selector (All 4 States) \u2022 Shared + Private A2A Delegation Preserving Tenant \u2229 User \u2229 Agent",
+      "questionAnswered": "How do architects choose deterministically between Patterns A, C1, C2, and B while federating shared and private A2A agents across multi-cloud and 3P SaaS targets?",
+      "gcpProject": "cymbal-ge-hub-2026 (Multi-Cloud Federation Hub)",
+      "runtimeTarget": "Cloud Run Gen2 A2A Root + Shared/Private Agents",
+      "codeModules": "blogs/decision-guide-agentic-triad.md \u2022 decision-guide-agentic-triad/",
+      "execCloudServices": "2-Question Binary Selector (Q1 Sovereignty -> Q2 Residency) \u2022 Root Orchestrator (ADK 2.0, KMS pubkey verify) \u2022 Shared Catalog A2A Agents + Private Tenant A2A Agents \u2022 Multi-Agent Firestore + Memory Bank \u2022 Agent Registry \u2022 Auth Manager A2A Token Broker (RFC 8693 STS + 3LO OBO) \u2022 Egress Agent Gateway \u2022 BI MCP + SaaS 3LO MCP + Cross-Cloud Workload Id. Spokes",
+      "execTechSummary": "Pairs a complete 4-state binary topology selector (Pattern B vs. C1/C2 vs. A) with an A2A multi-agent delegation architecture that preserves the Tenant \u2229 User \u2229 Agent lock across shared catalog agents, private tenant agents, and multi-cloud/3P SaaS MCP targets.",
+      "outcomeTitle": "Zero-Rewrite Architecture Progression & Governed Multi-Agent Federation",
+      "outcomeBody": "Every tenant contract maps deterministically to Pattern A, C1/C2, or B using one 80% shared orchestrator core, monotonic A2A privilege downscoping, and keyless 3LO/Workload Identity federation.",
+      "outcomeTech": "Verified 20/20 GCP security/migration tests + 30/30 multi-cloud 10-SaaS federation flows PASS.",
+      "zonesSummary": [
+        {
+          "zoneId": "Binary Selector",
+          "colorHex": "#E8F0FD",
+          "borderHex": "#164DA7",
+          "name": "1. Binary Topology Selector (Q1 -> Q2)",
+          "role": "Evaluates Q1 (Full Silo Sovereignty -> Pattern B) before Q2 (Data/Network Residency -> Pattern C1/C2 else Pattern A) with zero unreachable states.",
+          "nodes": [
+            "Customer Onboarding Intake",
+            "Q1: Full Silo Sovereignty?",
+            "Q2: Data & Network Residency?",
+            "Pattern B / C / A Outcomes"
+          ]
+        },
+        {
+          "zoneId": "A2A Delegation Plane",
+          "colorHex": "#F8FAFC",
+          "borderHex": "#64748B",
+          "name": "2. Multi-Agent Catalog & A2A Delegation Plane",
+          "role": "Root Orchestrator verifies ctx+jwt with KMS pubkeys only and dispatches A2A tasks across Shared Catalog Agents and Private Tenant Agents sharing State, Registry, and Token Broker.",
+          "nodes": [
+            "Root Orchestrator Agent",
+            "Shared Catalog Agents (A2A)",
+            "Private Tenant Agents (A2A)",
+            "Multi-Agent State & Registry"
+          ]
+        },
+        {
+          "zoneId": "Token Broker & Egress",
+          "colorHex": "#FEF2F2",
+          "borderHex": "#DC2626",
+          "name": "3. Monotonic A2A Token Broker & Egress PEP",
+          "role": "Auth Manager enforces monotonic privilege drop per A2A hop via RFC 8693 JIT downscoping + SPIFFE mTLS while Egress Agent Gateway runs Model Armor, DLP, and outbound DPoP.",
+          "nodes": [
+            "Auth Manager \u00b7 A2A Token Broker",
+            "Egress Agent Gateway"
+          ]
+        },
+        {
+          "zoneId": "Multi-Cloud Federation",
+          "colorHex": "#E7F4EA",
+          "borderHex": "#529361",
+          "name": "4. Governed Multi-Cloud & 3P SaaS Federation",
+          "role": "Routes single-domain BI MCP (ThoughtSpot 3LO), Enterprise SaaS MCP (Jira/ServiceNow BYO-OAuth 3LO), and Cross-Cloud Data Spokes (/28 PSC or Interconnect + Workload Id.).",
+          "nodes": [
+            "Analytics & BI MCP (ThoughtSpot)",
+            "Enterprise SaaS MCP (Jira/ServiceNow)",
+            "Cross-Cloud Data Spokes (Workload Id.)"
+          ]
+        }
+      ],
+      "logicalSteps": [
+        {
+          "step": "Step \u2460",
+          "badgeNum": "01",
+          "zone": "Binary Selector",
+          "title": "Evaluate Q1: Full Silo Sovereignty",
+          "logicalNarrative": "Check whether banking, healthcare, or defense regulators forbid shared compute pools; if YES, stamp Pattern B.",
+          "components": "Onboarding Intake \u2022 Gate Q1"
+        },
+        {
+          "step": "Step \u2461",
+          "badgeNum": "02",
+          "zone": "Binary Selector",
+          "title": "Evaluate Q2: Data & Network Residency",
+          "logicalNarrative": "If Q1=NO, check if dedicated CMEK DBs or private spoke VPCs are required (YES -> Pattern C1/C2; NO -> Pattern A Pool).",
+          "components": "Gate Q2 \u2022 Pattern A / C Outcomes"
+        },
+        {
+          "step": "Step \u2462",
+          "badgeNum": "03",
+          "zone": "A2A Delegation Plane",
+          "title": "Root Orchestrator Pubkey Verify",
+          "logicalNarrative": "Root Orchestrator verifies KMS-signed ctx+jwt using public keys only (zero downstream signing) and locks Tenant \u2229 User \u2229 Agent.",
+          "components": "Root Orchestrator (ADK 2.0)"
+        },
+        {
+          "step": "Step \u2463",
+          "badgeNum": "04",
+          "zone": "A2A Delegation Plane",
+          "title": "Shared + Private A2A Dispatch",
+          "logicalNarrative": "Dispatches A2A tasks to Shared Catalog Agents or customer-private /.well-known/agent.json specialists with zero cross-tenant visibility.",
+          "components": "Shared Catalog \u2022 Private Tenant Agents"
+        },
+        {
+          "step": "Step \u2464",
+          "badgeNum": "05",
+          "zone": "A2A Delegation Plane",
+          "title": "Shared State & Registry Sidecars",
+          "logicalNarrative": "Both agent pools share composite Firestore/Memory Bank state and Agent Registry entitlement pruning pre-inference.",
+          "components": "Multi-Agent State \u2022 Agent Registry"
+        },
+        {
+          "step": "Step \u2465",
+          "badgeNum": "06",
+          "zone": "Token Broker & Egress",
+          "title": "Monotonic A2A Privilege Drop",
+          "logicalNarrative": "Auth Manager downscopes RFC 8693 STS / 3LO OBO tokens on every A2A hop under SPIFFE mTLS so delegates never escalate.",
+          "components": "Auth Manager \u2022 SPIFFE mTLS"
+        },
+        {
+          "step": "Step \u2466",
+          "badgeNum": "07",
+          "zone": "Token Broker & Egress",
+          "title": "Egress Agent Gateway PEP",
+          "logicalNarrative": "Every outbound MCP and cross-org A2A call passes Model Armor, Cloud DLP redaction, and outbound DPoP proof attachment.",
+          "components": "Egress Agent Gateway"
+        },
+        {
+          "step": "Outcome",
+          "badgeNum": "08",
+          "zone": "Multi-Cloud Federation",
+          "title": "Governed BI, SaaS & Cross-Cloud MCP",
+          "logicalNarrative": "ThoughtSpot BI, Jira/ServiceNow 3LO, and AWS/Azure/GCP spokes execute identically across Patterns A, B, and C.",
+          "components": "BI MCP \u2022 SaaS 3LO \u2022 Workload Id."
+        }
+      ],
+      "technicalSteps": [
+        {
+          "step": "Step \u2460",
+          "hopName": "Gate Q1 Check",
+          "route": "Contract Intake -> Q1 -> Pattern B",
+          "protocolAndMechanism": "q_silo=1 triggers dedicated GCP project, VPC-SC, FIPS 140-2 L3 HSM.",
+          "codeAndResource": "decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md",
+          "verifiedOutcome": "Deterministic silo routing"
+        },
+        {
+          "step": "Step \u2461",
+          "hopName": "Gate Q2 Check",
+          "route": "Q1=NO -> Q2 -> Pattern C or A",
+          "protocolAndMechanism": "q_spoke=1 selects /28 PSC C1 or tier C2; else Pattern A Pool.",
+          "codeAndResource": "blogs/decision-guide-agentic-triad.md",
+          "verifiedOutcome": "All 4 (Q1,Q2) states covered"
+        },
+        {
+          "step": "Step \u2462",
+          "hopName": "Root A2A Verify",
+          "route": "Ingress -> Root Orchestrator",
+          "protocolAndMechanism": "Verifies ES256 KMS ctx+jwt via public key; loads SKILL.md + GCS skill.yaml.",
+          "codeAndResource": "core-cymbal-agent/runtime_pipeline.py",
+          "verifiedOutcome": "0 downstream token minting"
+        },
+        {
+          "step": "Step \u2463",
+          "hopName": "A2A Specialists",
+          "route": "Root -> Shared / Private A2A Agents",
+          "protocolAndMechanism": "Shared catalog tool pruning + isolated static /.well-known/agent.json.",
+          "codeAndResource": "hop2_registry_pdp_callbacks.py",
+          "verifiedOutcome": "0 cross-tenant agent discovery"
+        },
+        {
+          "step": "Step \u2464",
+          "hopName": "Multi-Agent State",
+          "route": "Agents <-> Firestore + Memory Bank",
+          "protocolAndMechanism": "Composite {tenant}:{user}:{agent}:{sess} + IAM memoryScope CEL.",
+          "codeAndResource": "hop3_compute_finops_bulkhead.py",
+          "verifiedOutcome": "Crash-safe A2A handoff"
+        },
+        {
+          "step": "Step \u2465",
+          "hopName": "A2A Token Broker",
+          "route": "Agents -> Auth Manager (RFC 8693)",
+          "protocolAndMechanism": "Monotonic privilege drop per hop + SPIFFE mTLS; zero static keys.",
+          "codeAndResource": "hop1_edge_identity_pep.py",
+          "verifiedOutcome": "0 privilege escalation"
+        },
+        {
+          "step": "Step \u2466",
+          "hopName": "Egress Gateway",
+          "route": "Agents -> Egress Agent Gateway",
+          "protocolAndMechanism": "Model Armor + Cloud DLP + outbound DPoP proof enforcement.",
+          "codeAndResource": "hop4_model_armor_guardrails.py",
+          "verifiedOutcome": "HTTP 422 / 403 fail-closed"
+        },
+        {
+          "step": "Audit",
+          "hopName": "30/30 Federation",
+          "route": "Egress GW -> BI / SaaS / Cross-Cloud",
+          "protocolAndMechanism": "ThoughtSpot 3LO + Jira/ServiceNow BYO-OAuth + Interconnect Workload Id.",
+          "codeAndResource": "scripts/deploy_10_saas_aws_agentcore_targets.py",
+          "verifiedOutcome": "20/20 GCP + 30/30 SaaS PASS"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "id": "decision-guide-quick-ref-matrix-v7-topology",
+      "workstream": "DECISION_GUIDE",
+      "workstreamLabel": "Part 5B \u2022 Figure 2B (Executive Quick-Reference Matrix v7)",
+      "badge": "PART 5B \u2022 FIGURE 2B (QUICK-REFERENCE MATRIX v7)",
+      "patternBadge": "PART 5B \u2022 EXECUTIVE SUMMARY MATRIX",
+      "title": "Part 5B: Quick-Reference Pattern, A2A Delegation & Federation Matrix",
+      "subtitle": "Executive Decision & Component Guide \u2022 Companion Summary Table to Slide 5 (Topology, A2A Catalog & Federation)",
+      "questionAnswered": "Which isolation controls, A2A components, and multi-cloud federation patterns apply to each customer tier at a single executive glance?",
+      "gcpProject": "cymbal-ge-hub-2026 (Program Blueprint)",
+      "runtimeTarget": "Patterns A / C1 / C2 / B \u2022 Zero Code Rewrites",
+      "codeModules": "blogs/decision-guide-agentic-triad.md \u2022 decision-guide-agentic-triad/",
+      "execCloudServices": "Pattern A (Pool) \u2022 Pattern C1 (Layer Hybrid) \u2022 Pattern C2 (Tier Hybrid) \u2022 Pattern B (Sovereign Silo) \u2022 Root Orchestrator \u2022 Shared & Private A2A Agents \u2022 Multi-Agent State & Registry \u2022 Auth Manager + Egress Gateway \u2022 BI / SaaS / Cross-Cloud MCP",
+      "execTechSummary": "Distills the entire 5-part series into three executive reference tables covering all 4 deployment topology patterns, all 6 Multi-Agent Catalog & A2A building blocks, and all 3 multi-cloud / 3P SaaS federation targets with the Start Small, Graduate Live rule of thumb.",
+      "outcomeTitle": "One-Page Executive Blueprint Across All 4 Patterns & Federation Targets",
+      "outcomeBody": "Enables CTOs, CISOs, and platform architects to map any customer contract to the exact Google Cloud isolation controls and federation protocols without rewrites.",
+      "outcomeTech": "100% consistent with Parts 1-5 diagrams, Terraform stacks, and 20/20 + 30/30 empirical verification matrices.",
+      "zonesSummary": [
+        {
+          "zoneId": "Table 1 Patterns",
+          "colorHex": "#E8F0FD",
+          "borderHex": "#164DA7",
+          "name": "1. Deployment Topology Patterns (A, C1, C2, B)",
+          "role": "Maps binary (Q1, Q2) selector states to architecture, encryption/isolation controls, and ideal SaaS tier fit.",
+          "nodes": [
+            "Pattern A \u00b7 Pool",
+            "Pattern C1 \u00b7 Layer Hybrid",
+            "Pattern C2 \u00b7 Tier Hybrid",
+            "Pattern B \u00b7 Sovereign Silo"
+          ]
+        },
+        {
+          "zoneId": "Table 2 A2A Plane",
+          "colorHex": "#F8FAFC",
+          "borderHex": "#64748B",
+          "name": "2. Multi-Agent Catalog & A2A Delegation Plane",
+          "role": "Details Root Orchestrator, Shared Catalog Agents, Private Tenant Agents, Multi-Agent State, Agent Registry, and Auth Manager + Egress Gateway.",
+          "nodes": [
+            "Root Orchestrator",
+            "Shared & Private Agents",
+            "Multi-Agent State & Registry",
+            "Auth Manager + Egress GW"
+          ]
+        },
+        {
+          "zoneId": "Table 3 Federation",
+          "colorHex": "#E7F4EA",
+          "borderHex": "#529361",
+          "name": "3. Multi-Cloud & 3P SaaS Federation",
+          "role": "Compares auth and transport across Analytics/BI MCP (ThoughtSpot), Enterprise SaaS MCP (Jira/ServiceNow 3LO), and Cross-Cloud Data Spokes (/28 PSC + Workload Id.).",
+          "nodes": [
+            "Analytics & BI MCP",
+            "Enterprise SaaS MCP (3LO)",
+            "Cross-Cloud Data Spokes"
+          ]
+        },
+        {
+          "zoneId": "Graduation Rule",
+          "colorHex": "#FEF7E0",
+          "borderHex": "#B45309",
+          "name": "4. Start Small, Graduate Live Rule of Thumb",
+          "role": "Default commercial tenants to Pattern A, graduate to C1/C2 via atomic Firestore CAS route_epoch, or stamp Pattern B when regulators forbid shared compute.",
+          "nodes": [
+            "Pattern A Default",
+            "Atomic CAS -> C1/C2",
+            "Terraform Stamp -> Pattern B"
+          ]
+        }
+      ],
+      "logicalSteps": [
+        {
+          "step": "Step \u2460",
+          "badgeNum": "01",
+          "zone": "Table 1 Patterns",
+          "title": "Default Commercials to Pattern A",
+          "logicalNarrative": "Start standard SaaS tenants in Pattern A with shared Cloud Run Gen2, AI Gateway -> Model Garden, and Forced PG/BQ RLS.",
+          "components": "Pattern A (Q1=NO, Q2=NO)"
+        },
+        {
+          "step": "Step \u2461",
+          "badgeNum": "02",
+          "zone": "Table 1 Patterns",
+          "title": "Select Pattern C1 for CMEK Data",
+          "logicalNarrative": "Use Pattern C1 when shared compute is permitted but databases, vectors, or MCP tools need dedicated /28 PSC CMEK spokes.",
+          "components": "Pattern C1 (Layer Hybrid)"
+        },
+        {
+          "step": "Step \u2462",
+          "badgeNum": "03",
+          "zone": "Table 1 Patterns",
+          "title": "Select Pattern C2 for Bimodal Tiers",
+          "logicalNarrative": "Use Pattern C2 when one control plane must route Enterprise accounts to dedicated compute+data silos beside a Standard pool.",
+          "components": "Pattern C2 (Tier Hybrid)"
+        },
+        {
+          "step": "Step \u2463",
+          "badgeNum": "04",
+          "zone": "Table 1 Patterns",
+          "title": "Stamp Pattern B for Full Sovereignty",
+          "logicalNarrative": "Use Pattern B when EU DORA, OCC, HIPAA, or defense mandates full project isolation, VPC-SC, and FIPS 140-2 L3 HSM.",
+          "components": "Pattern B (Q1=YES)"
+        },
+        {
+          "step": "Step \u2464",
+          "badgeNum": "05",
+          "zone": "Table 2 A2A Plane",
+          "title": "Lock Multi-Agent A2A Trust",
+          "logicalNarrative": "Root Orchestrator verifies KMS public keys only while Shared and Private A2A agents inherit composite Tenant \u2229 User \u2229 Agent scope.",
+          "components": "Root + Shared/Private A2A"
+        },
+        {
+          "step": "Step \u2465",
+          "badgeNum": "06",
+          "zone": "Table 2 A2A Plane",
+          "title": "Enforce Registry & Egress PEP",
+          "logicalNarrative": "Agent Registry prunes tools fail-closed pre-inference while Auth Manager + Egress Gateway govern every outbound call.",
+          "components": "Agent Registry \u2022 Egress GW"
+        },
+        {
+          "step": "Step \u2466",
+          "badgeNum": "07",
+          "zone": "Table 3 Federation",
+          "title": "Scope BI, SaaS & Cross-Cloud MCP",
+          "logicalNarrative": "Apply single-domain 3LO for BI, BYO-OAuth 3LO for Jira/ServiceNow, and /28 PSC or Interconnect + Workload Id. for external spokes.",
+          "components": "BI \u2022 SaaS \u2022 Cross-Cloud"
+        },
+        {
+          "step": "Outcome",
+          "badgeNum": "08",
+          "zone": "Graduation Rule",
+          "title": "Graduate Live with Zero Rewrites",
+          "logicalNarrative": "Reuse identical ADK 2.0 agents, A2A JSON cards, and MCP schemas as customers grow across Patterns A, C1, C2, and B.",
+          "components": "80/20 Reusable Core"
+        }
+      ],
+      "technicalSteps": [
+        {
+          "step": "Step \u2460",
+          "hopName": "Pattern A Controls",
+          "route": "Q1=NO, Q2=NO -> Pool",
+          "protocolAndMechanism": "PERMISSIVE+RESTRICTIVE RLS, Spanner DEFINER views, BQ lookup RAP, AEAD DEKs.",
+          "codeAndResource": "blogs/pattern-a-pooled.md",
+          "verifiedOutcome": "11/11 breach checks PASS"
+        },
+        {
+          "step": "Step \u2461",
+          "hopName": "Pattern C1 Controls",
+          "route": "Q1=NO, Q2=YES -> Spoke",
+          "protocolAndMechanism": "Hub Firestore/Memory + /28 PSC ACCEPT_MANUAL + Spoke AlloyDB CMEK.",
+          "codeAndResource": "blogs/pattern-c-hybrid-psc.md",
+          "verifiedOutcome": "0 CIDR overlaps"
+        },
+        {
+          "step": "Step \u2462",
+          "hopName": "Pattern C2 Controls",
+          "route": "Bimodal Control Plane",
+          "protocolAndMechanism": "Dynamic Firestore CAS route_epoch routing Enterprise to Silo & Standard to Pool.",
+          "codeAndResource": "pattern_c_hybrid_router_and_migrator.py",
+          "verifiedOutcome": "4/4 CAS cutover PASS"
+        },
+        {
+          "step": "Step \u2463",
+          "hopName": "Pattern B Controls",
+          "route": "Q1=YES -> Sovereign Silo",
+          "protocolAndMechanism": "VPC-SC + deny 0.0.0.0/0, FIPS 140-2 L3 HSM (<=30s probe), SEV-SNP + gVisor.",
+          "codeAndResource": "blogs/pattern-b-sovereign-silo.md",
+          "verifiedOutcome": "6/6 silo checks PASS"
+        },
+        {
+          "step": "Step \u2464",
+          "hopName": "A2A Catalog",
+          "route": "Root -> Shared/Private A2A",
+          "protocolAndMechanism": "KMS pubkey verification, static /.well-known/agent.json, composite state keys.",
+          "codeAndResource": "core-cymbal-agent/runtime_pipeline.py",
+          "verifiedOutcome": "0 cross-tenant leaks"
+        },
+        {
+          "step": "Step \u2465",
+          "hopName": "Token & Egress",
+          "route": "Vault + Egress Gateway",
+          "protocolAndMechanism": "Monotonic privilege drop (RFC 8693) + SPIFFE mTLS + Model Armor / DLP.",
+          "codeAndResource": "hop4_model_armor_guardrails.py",
+          "verifiedOutcome": "Single outbound PEP"
+        },
+        {
+          "step": "Step \u2466",
+          "hopName": "Federation Targets",
+          "route": "Egress GW -> External MCP",
+          "protocolAndMechanism": "ThoughtSpot single-domain 3LO, Jira BYO-OAuth 3LO, Interconnect Workload Id.",
+          "codeAndResource": "blogs/saas-10-visual-verification-and-redteam-atlas.md",
+          "verifiedOutcome": "30/30 SaaS flows PASS"
+        },
+        {
+          "step": "Audit",
+          "hopName": "Zero-Rewrite Core",
+          "route": "A -> C1/C2 -> B Progression",
+          "protocolAndMechanism": "80% identical orchestrator code; only 20% Terraform perimeter config changes.",
+          "codeAndResource": "blogs/decision-guide-agentic-triad.md",
+          "verifiedOutcome": "Full 5-part parity"
         }
       ]
     }

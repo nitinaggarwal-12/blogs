@@ -95,60 +95,48 @@
         ['whats-next', 'Next Steps & Slides']
       ];
 
-      if (dp.includes('ws2')) {
-        patternTitle = 'Part 2 &bull; Pattern A: The Pooled Architecture';
-        tagline = 'Deploy competing B2B SaaS tenants in one shared Google Cloud project with Customer BYO IdP federation, Disaggregated Brain &amp; Hands (gVisor Agent Sandboxes), Memorystore Redis bulkheads, and AlloyDB FORCE RLS.';
+      if (dp.includes('pattern-a-pooled') || dp.includes('ws2') || dp.includes('ws1')) {
+        patternTitle = 'Part 1 &bull; Foundations &amp; Pattern A: The Pooled Architecture';
+        tagline = 'Deploy competing B2B SaaS tenants in one shared Google Cloud project with the reusable 5-Hop control plane, Customer BYO IdP federation, Disaggregated Brain &amp; Hands (gVisor Agent Sandboxes), Memorystore Redis bulkheads, and AlloyDB FORCE RLS.';
         p1Title = 'Compute &amp; Sandboxes'; p1Sub = 'Disaggregated Brain &amp; Hands'; p1Desc = 'Stateless Cloud Run + per-session gVisor Sandboxes';
         p2Title = 'Data &amp; Persistence'; p2Sub = '4-Engine Row-Level Security'; p2Desc = 'AlloyDB FORCE RLS, Cloud SQL, Spanner FGAC &amp; BigQuery';
-        p3Title = 'AI &amp; Caching'; p3Sub = 'Gemini &gt;=4k Context Caching'; p3Desc = 'Up to 90% off cached input + Memorystore Redis quotas';
+        p3Title = 'AI &amp; Caching'; p3Sub = 'AI Gateway + &gt;=4k Context Caching'; p3Desc = 'Up to 90% off cached Gemini input + Memorystore Redis quotas';
         p4Title = 'Identity &amp; Egress'; p4Sub = 'BYO IdP + Egress Agent Gateway'; p4Desc = 'Okta/Entra/Ping OIDC + The Vault (2LO Cloud STS &amp; 3LO)';
         jumps = [
           ['use-case', 'Use Case'],
           ['disaggregated-brain', 'Disaggregated Brain'],
           ['whats-next', 'Next Steps & Slides']
         ];
-      } else if (dp.includes('ws1')) {
-        patternTitle = 'Part 1 &bull; Reference Architecture &amp; Deployment Taxonomy';
-        tagline = 'One 80% reusable Python ADK 5-Hop cryptographic pipeline (<42ms p95 overhead) isolating 950+ pooled tenants and dedicated silos across Patterns A, B &amp; C, enforcing STS DPoP, ARD tool pruning (-94%), Valkey bulkheads, Model Armor DLP, and AlloyDB FORCE RLS.';
-        p1Title = 'Edge & Discovery (H1–H2)'; p1Sub = 'ALB Strip + Auth Manager + ARD'; p1Desc = 'RFC 8693 OBO & sub-ms cached JWKS + -94% schema prune';
-        p2Title = 'Runtime & Caching (H3)'; p2Sub = 'Agent Sandboxes + 32k Cache'; p2Desc = '0.4ms 120/600 RPM bulkhead + 89.1% net token savings';
-        p3Title = 'Safety & Kernel RLS (H4–H5)'; p3Sub = 'Model Armor + AlloyDB FORCE RLS'; p3Desc = 'inline inline DLP + <60s (41.2s) HSM CMEK halt';
-        p4Title = 'Multi-Cloud Proof'; p4Sub = '10 SaaS × 3 Patterns (30/30 PASS)'; p4Desc = 'AWS AgentCore MCP + S3 Ledger & Cross-Cloud WIF';
-        jumps = [
-          ['use-case', 'Use Case'],
-          ['disaggregated-brain', 'Disaggregated Brain'],
-          ['whats-next', 'Next Steps & Slides']
-        ];
-      } else if (dp.includes('ws3')) {
-        patternTitle = 'Part 3 &bull; Pattern B: The Dedicated Silo Architecture';
-        tagline = 'Dedicated per-tenant sovereign silos provisioned in isolated GCP projects and VPC Service Controls perimeters with independent CMEK keyrings and dedicated AlloyDB instances, guaranteeing zero cross-tenant blast radius.';
+      } else if (dp.includes('pattern-b-sovereign-silo') || dp.includes('ws3')) {
+        patternTitle = 'Part 2 &bull; Pattern B: The Dedicated Silo Architecture';
+        tagline = 'Dedicated per-tenant sovereign silos provisioned in isolated Google Cloud projects and VPC Service Controls perimeters with independent Cloud KMS CMEK keyrings and dedicated AlloyDB instances, providing physical blast-radius isolation.';
         p1Title = 'Sovereign Compute'; p1Sub = 'Dedicated Project Cloud Run'; p1Desc = 'Strict VPC-SC ingress/egress perimeters';
         p2Title = 'Dedicated Data'; p2Sub = 'Isolated AlloyDB Clusters'; p2Desc = 'Per-tenant physical database instance';
-        p3Title = 'AI Quotas'; p3Sub = 'Dedicated Provisioned Throughput'; p3Desc = 'Dedicated throughput & air-gapped Gemma 3';
-        p4Title = 'Cryptographic Purge'; p4Sub = 'Per-Tenant CMEK Keyrings'; p4Desc = 'Sub-60s Cloud HSM cryptographic kill-switch';
+        p3Title = 'AI Quotas'; p3Sub = 'Dedicated Provisioned Throughput'; p3Desc = 'Dedicated throughput &amp; air-gapped Gemma 3';
+        p4Title = 'Cryptographic Purge'; p4Sub = 'Per-Tenant CMEK Keyrings'; p4Desc = 'Sub-60s (41.2s verified) Cloud HSM cryptographic kill-switch';
         jumps = [
           ['use-case', 'Use Case'],
           ['disaggregated-brain', 'Disaggregated Brain'],
           ['whats-next', 'Next Steps & Slides']
         ];
-      } else if (dp.includes('ws4')) {
-        patternTitle = 'Part 4 &bull; Pattern C: The Hybrid Bridge Architecture';
+      } else if (dp.includes('pattern-c-hybrid-psc') || dp.includes('ws4')) {
+        patternTitle = 'Part 3 &bull; Pattern C: The Hybrid Bridge Architecture';
         tagline = 'Intelligent hybrid architecture that routes standard tenants to the pooled cluster and dynamically upgrades enterprise tenants to Private Service Connect spokes with zero downtime and state-preserving migration.';
-        p1Title = 'Smart Ingress'; p1Sub = 'Hybrid Routing Proxy'; p1Desc = 'Dynamic tenant tier inspection & routing';
-        p2Title = 'Live Migration'; p2Sub = 'Dual-Plane CDC Streaming'; p2Desc = 'Zero-downtime state replication & cutover';
-        p3Title = 'Tiered AI'; p3Sub = 'Governed Gemini Model Routing'; p3Desc = 'Gemini 4 Neon shared vs. Dedicated PT';
-        p4Title = 'Private Ingress'; p4Sub = 'Dynamic Private Service Connect'; p4Desc = 'Per-tenant /28 PSC endpoints & firewalls';
+        p1Title = 'Smart Ingress'; p1Sub = 'Hybrid Routing Proxy'; p1Desc = 'Dynamic tenant tier inspection &amp; routing';
+        p2Title = 'Live Migration'; p2Sub = 'Dual-Plane CDC Streaming'; p2Desc = 'Zero-downtime state replication &amp; cutover';
+        p3Title = 'Tiered AI'; p3Sub = 'AI Gateway Model Routing'; p3Desc = 'Shared pool vs. dedicated Provisioned Throughput';
+        p4Title = 'Private Ingress'; p4Sub = 'Dynamic Private Service Connect'; p4Desc = 'Per-tenant /28 PSC endpoints &amp; firewalls';
         jumps = [
           ['use-case', 'Use Case'],
           ['disaggregated-brain', 'Disaggregated Brain'],
           ['whats-next', 'Next Steps & Slides']
         ];
-      } else if (dp.includes('ws5')) {
-        patternTitle = 'Part 5 &bull; Topology Decision Guide &amp; Multi-Agent Catalog';
+      } else if (dp.includes('decision-guide-agentic-triad') || dp.includes('ws5')) {
+        patternTitle = 'Part 4 &bull; Topology Decision Guide &amp; Multi-Agent Catalog';
         tagline = 'Deterministic two-question decision framework guiding enterprise architects and CISOs in selecting Pooled, Hybrid, or Dedicated Silo topologies, delegating across shared and private agents, and federating multi-cloud tools.';
         p1Title = 'Decision Logic'; p1Sub = '2-Question Topology Selector'; p1Desc = 'Pooled vs. Hybrid vs. Silo evaluation';
-        p2Title = 'Multi-Agent'; p2Sub = 'Shared + Private Catalog Agents'; p2Desc = 'A2A delegation & dynamic runtime skills';
-        p3Title = 'Caching & Attribution'; p3Sub = '32k Prefix Cache & OTel'; p3Desc = 'Per-tenant token attribution & fairness';
+        p2Title = 'Multi-Agent'; p2Sub = 'Shared + Private Catalog Agents'; p2Desc = 'A2A delegation &amp; dynamic runtime skills';
+        p3Title = 'Caching &amp; Attribution'; p3Sub = 'Prefix Cache &amp; OTel Chargeback'; p3Desc = 'Per-tenant token attribution &amp; fairness';
         p4Title = 'Governance'; p4Sub = 'CISO Compliance Checklist'; p4Desc = 'SOC2, HIPAA, 21 CFR Part 11, EU DORA';
         jumps = [
           ['use-case', 'Use Case'],
@@ -407,10 +395,10 @@
               const diagMatch = resolved.match(/diagrams\/(?:compendium\/drawio\/)?([a-zA-Z0-9_-]+)\.(?:drawio\.png|svg|png)/);
               const diagId = diagMatch ? diagMatch[1] : '';
               if (!diagId) {
-                const slideMatch = resolved.match(/(?:slides\/previews\/)?(ws[1-5])-12slide-visual-deck\/slide_(\d+)\.png/i);
+                const slideMatch = resolved.match(/(?:slides\/previews\/)?(pattern-a-pooled|pattern-b-sovereign-silo|pattern-c-hybrid-psc|decision-guide-agentic-triad|ws[1-5])-(?:12slide-master-deck|12slide-visual-deck)\/slide_(\d+)\.png/i);
                 const isFigureDiagram = Boolean(slideMatch || /^Figure /i.test(alt) || resolved.includes('/slides/previews/'));
                 if (isFigureDiagram) {
-                  const wsKey = slideMatch ? slideMatch[1].toUpperCase() : (activeHubWsKey || 'WS1');
+                  const wsKey = slideMatch ? normalizeWorkstreamKey(slideMatch[1]) : (activeHubWsKey || 'PATTERN_A');
                   const slideNum = slideMatch ? parseInt(slideMatch[2], 10) : 1;
                   const figSlug = slideMatch ? `${wsKey.toLowerCase()}-slide-${slideNum}` : resolved.replace(/[^a-zA-Z0-9_-]/g, '-');
                   const slideBadgeHtml = slideMatch
@@ -436,11 +424,11 @@
                 return `<div class="gcp-figure-card" id="inline-fig-card-${figSlug}" data-card-id="inline-fig-card-${figSlug}" data-card-type="figure" data-card-title="${escapeHtml(alt)}" data-doc-path="${escapeHtml(docRelPath || '')}" style="margin:0; padding:8px 10px; display:flex; flex-direction:column; justify-content:space-between;"><img src="${resolved}?v=${PPTX_CACHE_VER}" alt="${alt}" style="width:100%; max-width:100%; max-height:330px; height:auto; object-fit:contain; background:#f8fafc; display:block; margin:0; border-radius:6px; border:1px solid #e2e8f0; cursor:zoom-in;" onclick="if (window.openGenuineScreenshotLightbox) { openGenuineScreenshotLightbox('${resolved}', this.alt); } else { window.open('${resolved}', '_blank'); }" /><div class="gcp-figure-caption" style="font-size:11.5px; line-height:1.35; margin-top:6px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><span class="card-editable-body"><strong>${alt}</strong></span><div style="display:inline-flex; gap:6px; align-items:center;"><button type="button" id="inline-fig-max-btn-${figSlug}" data-max-restore-btn="1" class="sim-btn" style="padding:2px 7px; font-size:10.5px; font-weight:700;" onclick="toggleGenericDiagramCardMaximize('inline-fig-card-${figSlug}', 'inline-fig-max-btn-${figSlug}')">&#9974; Maximize</button><a href="${resolved}" target="_blank" rel="noopener" style="color:#1a73e8; font-weight:600; text-decoration:none; white-space:nowrap;">&#128269; High-Res &#8599;</a></div></div></div>`;
               }
               const meta = findDiagramMetaById(diagId);
-              const figWsKeyRaw = inferWorkstreamFromDocPath(docRelPath || '') || activeHubWsKey || 'WS1';
-              const figWsKey = figWsKeyRaw === 'ALL' ? 'WS1' : figWsKeyRaw;
-              const slideAuthoredC4Num = /^ws[1-5]-l1-/i.test(diagId)
-                ? (figWsKey === 'WS1' ? 8 : 7)
-                : (/^ws[1-5]-l3-/i.test(diagId) ? 13 : (/^ws[1-5]-l4-/i.test(diagId) ? 14 : 0));
+              const figWsKeyRaw = inferWorkstreamFromDocPath(docRelPath || '') || activeHubWsKey || 'PATTERN_A';
+              const figWsKey = figWsKeyRaw === 'ALL' ? 'PATTERN_A' : figWsKeyRaw;
+              const slideAuthoredC4Num = /^(?:ws[1-5]|pattern-[abc]|decision-guide)-l1-/i.test(diagId)
+                ? 7
+                : (/^(?:ws[1-5]|pattern-[abc]|decision-guide)-l3-/i.test(diagId) ? 13 : (/^(?:ws[1-5]|pattern-[abc]|decision-guide)-l4-/i.test(diagId) ? 14 : 0));
               const hasFlow = Boolean((diagramE2eFlowsMap && diagramE2eFlowsMap[diagId]) || (meta && (meta.hasFlow || (!slideAuthoredC4Num && meta.logicalSlide && meta.technicalSlide && (meta.logicalSlide !== meta.decomposedSlide)))));
               const flowBtnHtml = hasFlow
                 ? `<button type="button" id="inline-fig-btn-flow-${diagId}" class="sim-btn" style="padding:4px 9px; font-size:11.5px; border-color:var(--blue); color:var(--link); font-weight:700;" onclick="toggleInlineFigureFlow('${diagId}')">&#129517; Step-by-Step Flow &#9662;</button>`
@@ -545,8 +533,8 @@
                   cleanHref = `${basePart}${sep}resourcekey=${rkMap[idMatch[1]]}${fragPart ? '#' + fragPart : ''}`;
                 }
               }
-              if (cleanHref === 'diagrams/ws1-l1-logical-security-taxonomy.drawio' && /^&#128208;|^📐/u.test(String(label || '').trim())) {
-                cleanHref = 'diagrams/ws1-5hop-governance-baseline.drawio';
+              if (cleanHref === 'diagrams/pattern-a-l1-logical-security-taxonomy.drawio' && /^&#128208;|^📐/u.test(String(label || '').trim())) {
+                cleanHref = 'diagrams/pattern-a-5hop-governance-baseline.drawio';
               } else {
                 const c4StubMatch = cleanHref.match(/^diagrams\/(ws[1-5]-l[134]-[a-z0-9-]+)\.(?:drawio|svg)$/i);
                 if (c4StubMatch) {
@@ -856,22 +844,37 @@
 
       const inferBlogAssetSlug = (p) => {
         const s = String(p || '').toLowerCase();
-        if (s.includes('ws1-') || s.includes('part1-')) return 'ws1';
-        if (s.includes('ws2-') || s.includes('part2-')) return 'ws2';
-        if (s.includes('ws3-') || s.includes('part3-')) return 'ws3';
-        if (s.includes('ws4-') || s.includes('part4-')) return 'ws4';
-        if (s.includes('ws5-') || s.includes('part5-')) return 'ws5';
+        if (s.includes('pattern-a-pooled') || s.includes('ws1') || s.includes('ws2') || s.includes('part1-') || s.includes('part2-')) return 'pattern-a-pooled';
+        if (s.includes('pattern-b-sovereign-silo') || s.includes('ws3') || s.includes('part3-')) return 'pattern-b-sovereign-silo';
+        if (s.includes('pattern-c-hybrid-psc') || s.includes('ws4') || s.includes('part4-')) return 'pattern-c-hybrid-psc';
+        if (s.includes('decision-guide-agentic-triad') || s.includes('ws5') || s.includes('part5-')) return 'decision-guide-agentic-triad';
         if (s.includes('saas-10-') || s.includes('atlas')) return 'atlas';
         return 'all';
       };
       const blogSlugKey = inferBlogAssetSlug(docRelPath);
-      const isPrimarySeriesBlog = ['ws1', 'ws2', 'ws3', 'ws4', 'ws5'].includes(blogSlugKey) && String(docRelPath || '').toLowerCase().startsWith('blogs/');
+      const isPrimarySeriesBlog = ['pattern-a-pooled', 'pattern-b-sovereign-silo', 'pattern-c-hybrid-psc', 'decision-guide-agentic-triad'].includes(blogSlugKey) && String(docRelPath || '').toLowerCase().startsWith('blogs/');
       const uniqueDiagMatches = new Set(Array.from(String(body || '').matchAll(/diagrams\/(?:compendium\/drawio\/)?([A-Za-z0-9_-]+)\.(?:svg|drawio\.png|png)/g), (m) => m[1]));
       const uniqueShotMatches = new Set((String(body || '').match(/screenshots\/[A-Za-z0-9_\/-]+\.png/g) || []));
       const blogDiagCount = uniqueDiagMatches.size;
       const blogShotCount = uniqueShotMatches.size;
-      const blogSlugBadge = blogSlugKey === 'atlas' ? '10-SAAS ATLAS' : blogSlugKey.toUpperCase();
-      const topSlideKey = blogSlugKey === 'atlas' ? 'ATLAS' : blogSlugKey.toUpperCase();
+      const slugToBadgeMap = {
+        'pattern-a-pooled': 'PATTERN A',
+        'pattern-b-sovereign-silo': 'PATTERN B',
+        'pattern-c-hybrid-psc': 'PATTERN C',
+        'decision-guide-agentic-triad': 'DECISION GUIDE',
+        'atlas': '10-SAAS ATLAS',
+        'all': 'ALL'
+      };
+      const slugToManifestKeyMap = {
+        'pattern-a-pooled': 'PATTERN_A',
+        'pattern-b-sovereign-silo': 'PATTERN_B',
+        'pattern-c-hybrid-psc': 'PATTERN_C',
+        'decision-guide-agentic-triad': 'DECISION_GUIDE',
+        'atlas': 'ATLAS',
+        'all': 'ALL'
+      };
+      const blogSlugBadge = slugToBadgeMap[blogSlugKey] || blogSlugKey.toUpperCase();
+      const topSlideKey = slugToManifestKeyMap[blogSlugKey] || 'ALL';
       const topSlideEntry = ((cloudViewerManifest && cloudViewerManifest.slides) || {})[topSlideKey] || null;
       const topSlideUrl = topSlideEntry ? (topSlideEntry.webViewLink || topSlideEntry.googleSlidesEditUrl || '') : '';
       const topSlideCount = topSlideEntry && topSlideEntry.slideCount ? topSlideEntry.slideCount : '';
@@ -924,7 +927,7 @@
         : '';
 
       const rawParsedHtml = parseMarkdownChunk(body);
-      const docSlug = String(docRelPath || 'ws1-doc').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+      const docSlug = String(docRelPath || 'pattern-a-doc').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
       const rawSections = rawParsedHtml.split(/(?=<h2[\s>])/);
       const wrappedSections = rawSections.map((secHtml, secIdx) => {
         const headingMatch = secHtml.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/i);
@@ -970,7 +973,7 @@
         if (!skipHistoryPush) {
           syncPortalUrl({
             tab: 'patterns',
-            ws: wsKey || (typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'WS1'),
+            ws: wsKey || (typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'PATTERN_A'),
             doc: relPath,
             view: null,
             hash: anchorHash || ''
@@ -1030,8 +1033,33 @@
       }
     }
 
-    let activeHubWsKey = 'WS1';
+    let activeHubWsKey = 'PATTERN_A';
     let activeHubSlideIdx = 0;
+
+    function normalizeWorkstreamKey(rawKey) {
+      const k = String(rawKey || '').trim().toUpperCase();
+      const map = {
+        WS1: 'PATTERN_A',
+        WS2: 'PATTERN_A',
+        'PATTERN-A-POOLED': 'PATTERN_A',
+        'PATTERN_A': 'PATTERN_A',
+        WS3: 'PATTERN_B',
+        'PATTERN-B-SOVEREIGN-SILO': 'PATTERN_B',
+        'PATTERN_B': 'PATTERN_B',
+        WS4: 'PATTERN_C',
+        'PATTERN-C-HYBRID-PSC': 'PATTERN_C',
+        'PATTERN_C': 'PATTERN_C',
+        WS5: 'DECISION_GUIDE',
+        'DECISION-GUIDE-AGENTIC-TRIAD': 'DECISION_GUIDE',
+        'DECISION_GUIDE': 'DECISION_GUIDE',
+        ALL: 'ALL',
+        ALL_PAGES: 'ALL_PAGES',
+        ATLAS: 'ATLAS',
+        COMPENDIUM: 'COMPENDIUM'
+      };
+      return map[k] || (GUIDED_WORKSTREAMS[k] ? k : 'PATTERN_A');
+    }
+    window.normalizeWorkstreamKey = normalizeWorkstreamKey;
     let activeHubDiagIdx = 0;
     let activeHubDiagramRenderMode = 'drawio';
     let activeHubFlowTab = 'logical';
@@ -1046,22 +1074,22 @@
 
     const BARE_MIN_12_DECK_ID = '1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk';
     const BARE_MIN_12_SLIDE_MAP = {
-      'ws1-5hop-governance-baseline': 1,
-      'ws1-c4-l3-process-sequence-swimlane': 2,
-      'ws2-pattern-a-pooled': 3,
-      'ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane': 4,
-      'ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane': 5,
-      'ws3-pattern-b-silo': 6,
-      'ws3-c4-l3-cmek-killswitch-swimlane': 7,
-      'ws4-pattern-c-hybrid': 8,
-      'ws4-c4-l3-live-tier-promotion-swimlane': 9,
-      'ws5-decision-tree-and-triad': 10,
+      'pattern-a-5hop-governance-baseline': 1,
+      'pattern-a-5hop-process-swimlane': 2,
+      'pattern-a-pooled': 3,
+      'pattern-a-cow-prefork-swimlane': 4,
+      'pattern-a-session-sandbox-swimlane': 5,
+      'pattern-b-sovereign-silo': 6,
+      'pattern-b-cmek-killswitch-swimlane': 7,
+      'pattern-c-hybrid-psc': 8,
+      'pattern-c-live-tier-promotion-swimlane': 9,
+      'decision-guide-pattern-selector': 10,
       'saas10-multicloud-a2a-mcp-bridge': 11,
-      'ws5-c4-l3-dynamic-skill-delegation-swimlane': 12
+      'decision-guide-dynamic-skill-delegation-swimlane': 12
     };
 
     function findDiagramMetaById(diagId) {
-      for (const k of ['WS1', 'WS2', 'WS3', 'WS4', 'WS5', 'ALL']) {
+      for (const k of ['PATTERN_A', 'PATTERN_B', 'PATTERN_C', 'DECISION_GUIDE', 'ALL']) {
         const ws = GUIDED_WORKSTREAMS[k];
         if (!ws || !Array.isArray(ws.diagrams)) continue;
         const found = ws.diagrams.find(d => d.id === diagId);
@@ -1536,7 +1564,8 @@
 
         // Build Previous / Next Series Part navigation footer
         if (footerEl) {
-          const order = ['WS1', 'WS2', 'WS3', 'WS4', 'WS5', 'ALL'];
+          const order = ['PATTERN_A', 'PATTERN_B', 'PATTERN_C', 'DECISION_GUIDE', 'ALL'];
+          const shortLabels = { PATTERN_A: 'Part 1 · Pattern A', PATTERN_B: 'Part 2 · Pattern B', PATTERN_C: 'Part 3 · Pattern C', DECISION_GUIDE: 'Part 4 · Decision Guide', ALL: 'Master Guide' };
           const curIdx = order.indexOf(activeHubWsKey);
           const prevKey = curIdx > 0 ? order[curIdx - 1] : null;
           const nextKey = (curIdx >= 0 && curIdx < order.length - 1) ? order[curIdx + 1] : null;
@@ -1544,10 +1573,10 @@
           const nextWs = nextKey ? GUIDED_WORKSTREAMS[nextKey] : null;
           footerEl.innerHTML = `
             <div>
-              ${prevWs ? `<button type="button" class="sim-btn" onclick="selectGuidedWorkstream('${prevKey}', null, ''); document.getElementById('hub-blog-section').scrollIntoView({behavior:'smooth', block:'start'});">&larr; Previous: ${escapeHtml(prevKey)} (${escapeHtml(prevWs.docs[0].label)})</button>` : ''}
+              ${prevWs ? `<button type="button" class="sim-btn" onclick="selectGuidedWorkstream('${prevKey}', null, ''); document.getElementById('hub-blog-section').scrollIntoView({behavior:'smooth', block:'start'});">&larr; Previous: ${escapeHtml(shortLabels[prevKey] || prevKey)} (${escapeHtml(prevWs.docs[0].label)})</button>` : ''}
             </div>
             <div>
-              ${nextWs ? `<button type="button" class="sim-btn primary" onclick="selectGuidedWorkstream('${nextKey}', null, ''); document.getElementById('hub-blog-section').scrollIntoView({behavior:'smooth', block:'start'});">Next in Series: ${escapeHtml(nextKey)} (${escapeHtml(nextWs.docs[0].label)}) &rarr;</button>` : ''}
+              ${nextWs ? `<button type="button" class="sim-btn primary" onclick="selectGuidedWorkstream('${nextKey}', null, ''); document.getElementById('hub-blog-section').scrollIntoView({behavior:'smooth', block:'start'});">Next in Series: ${escapeHtml(shortLabels[nextKey] || nextKey)} (${escapeHtml(nextWs.docs[0].label)}) &rarr;</button>` : ''}
             </div>
           `;
         }
@@ -1630,6 +1659,7 @@
     window.resetHubBlogSectionSearch = resetHubBlogSectionSearch;
 
     function selectGuidedWorkstream(wsKey, customDocPath, anchorHash, skipHistoryPush) {
+      wsKey = normalizeWorkstreamKey(wsKey);
       if (!GUIDED_WORKSTREAMS[wsKey]) return;
       activeHubWsKey = wsKey;
       const ws = GUIDED_WORKSTREAMS[wsKey];
@@ -1689,17 +1719,17 @@
           rbLink.style.display = 'none';
         }
       }
-      const execCnt = ws.execSlideCount || (ws.key === 'WS1' ? 13 : 12);
+      const execCnt = ws.execSlideCount || 12;
       const execSectionLabel = document.getElementById('hub-exec-deck-section-label');
       if (execSectionLabel) {
-        execSectionLabel.textContent = ws.execSlidesUrl ? `Google Workspace (${visCnt}-Slide Visual, ${execCnt}-Slide Exec & Doc)` : 'Google Workspace (Master Deck & Doc)';
+        execSectionLabel.textContent = ws.execSlidesUrl ? `Google Workspace (${visCnt}-Slide Master, ${execCnt}-Slide Exec & Doc)` : 'Google Workspace (Master Deck & Doc)';
       }
       const execLink = document.getElementById('hub-exec-deck-link');
       if (execLink) {
         if (ws.execSlidesUrl) {
           execLink.href = ws.execSlidesUrl;
           execLink.style.display = 'flex';
-          execLink.innerHTML = `<span class="pc-gpdf-icon" style="background:#1a73e8;">${execCnt}</span> <span>${ws.key} Executive Narrative Deck (${execCnt} Slides &nearr;)</span>`;
+          execLink.innerHTML = `<span class="pc-gpdf-icon" style="background:#1a73e8;">${execCnt}</span> <span>${ws.shortLabel || ws.key} Executive Narrative Deck (${execCnt} Slides &nearr;)</span>`;
         } else {
           execLink.style.display = 'none';
         }
@@ -1709,26 +1739,25 @@
         if (ws.execPptxPath) {
           execPptx.href = `${ws.execPptxPath}?v=${PPTX_CACHE_VER}`;
           execPptx.style.display = 'flex';
-          execPptx.innerHTML = `<span>&#11015;</span> <span>Download ${execCnt}-Slide Executive .pptx (${ws.key})</span>`;
+          execPptx.innerHTML = `<span>&#11015;</span> <span>Download ${execCnt}-Slide Executive .pptx (${ws.shortLabel || ws.key})</span>`;
         } else {
           execPptx.style.display = 'none';
         }
       }
       const docxMap = {
-        WS1: 'docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx',
-        WS2: 'docs/word/ws2-pattern-a-pooled-architecture.docx',
-        WS3: 'docs/word/ws3-pattern-b-sovereign-silos.docx',
-        WS4: 'docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx',
-        WS5: 'docs/word/ws5-decision-guide-and-agentic-triad.docx',
-        ALL: 'docs/word/all-end-to-end-workstream-and-diagram-guide.docx'
+        PATTERN_A: 'docs/word/pattern-a-pooled.docx',
+        PATTERN_B: 'docs/word/pattern-b-sovereign-silo.docx',
+        PATTERN_C: 'docs/word/pattern-c-hybrid-psc.docx',
+        DECISION_GUIDE: 'docs/word/decision-guide-agentic-triad.docx',
+        ALL: 'docs/word/multi-tenant-ai-architecture-guide.docx'
       };
       const dlDocx = document.getElementById('hub-docx-download');
       if (dlDocx && docxMap[ws.key]) {
         dlDocx.href = docxMap[ws.key];
-        dlDocx.innerHTML = `<span>&#128196;</span> <span>Download Editable Word .docx (${ws.key})</span>`;
+        dlDocx.innerHTML = `<span>&#128196;</span> <span>Download Editable Word .docx (${ws.shortLabel || ws.key})</span>`;
       }
       const gslidesLabel = document.getElementById('hub-open-gslides-label');
-      if (gslidesLabel) gslidesLabel.innerHTML = `&#128202; Slides &amp; Specs (${ws.key})`;
+      if (gslidesLabel) gslidesLabel.innerHTML = `&#128202; Slides &amp; Specs (${ws.shortLabel || ws.key})`;
 
       activeHubSlideIdx = 0;
       selectHubDiagram(0);
@@ -1764,15 +1793,7 @@
 
     let cloudViewerManifest = {
       slides: {
-        WS1: {
-          slideCount: 12,
-          googleSlidesId: '1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w',
-          googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA',
-          googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/preview?resourcekey=0-77zXQOQhM63BNHXHkhxpjA',
-          googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/embed?start=false&loop=false&delayms=5000&resourcekey=0-77zXQOQhM63BNHXHkhxpjA',
-          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/export/pdf?resourcekey=0-77zXQOQhM63BNHXHkhxpjA'
-        },
-        WS2: {
+        PATTERN_A: {
           slideCount: 12,
           googleSlidesId: '1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit',
@@ -1783,29 +1804,37 @@
           runbookSlidesEditUrl: 'https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit',
           runbookSlideCount: 20
         },
-        WS3: {
-          slideCount: 9,
+        PATTERN_B: {
+          slideCount: 12,
           googleSlidesId: '1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/preview',
           googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/embed?start=false&loop=false&delayms=5000',
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/export/pdf'
         },
-        WS4: {
-          slideCount: 11,
+        PATTERN_C: {
+          slideCount: 12,
           googleSlidesId: '1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/preview?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
           googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/embed?start=false&loop=false&delayms=5000&resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/export/pdf?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ'
         },
-        WS5: {
-          slideCount: 11,
+        DECISION_GUIDE: {
+          slideCount: 12,
           googleSlidesId: '1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/preview',
           googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/embed?start=false&loop=false&delayms=5000',
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/export/pdf'
+        },
+        COMPENDIUM: {
+          slideCount: 13,
+          googleSlidesId: '1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk',
+          googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit',
+          googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/preview',
+          googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/embed?start=false&loop=false&delayms=5000',
+          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/export/pdf'
         },
         ATLAS: {
           slideCount: 17,
@@ -1815,40 +1844,8 @@
           googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/embed?start=false&loop=false&delayms=5000&resourcekey=0-bnGKTSSW6T6EoXChSqzgKw',
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/export/pdf?resourcekey=0-bnGKTSSW6T6EoXChSqzgKw'
         },
-        WS1_EXEC: {
-          slideCount: 13,
-          googleSlidesId: '1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg',
-          googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit',
-          googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/preview',
-          googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/embed?start=false&loop=false&delayms=5000',
-          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/export/pdf'
-        },
-        WS3_EXEC: {
-          slideCount: 12,
-          googleSlidesId: '1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A',
-          googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit',
-          googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/preview',
-          googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/embed?start=false&loop=false&delayms=5000',
-          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/export/pdf'
-        },
-        WS4_EXEC: {
-          slideCount: 12,
-          googleSlidesId: '1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s',
-          googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit',
-          googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/preview',
-          googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/embed?start=false&loop=false&delayms=5000',
-          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/export/pdf'
-        },
-        WS5_EXEC: {
-          slideCount: 12,
-          googleSlidesId: '19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA',
-          googleSlidesEditUrl: 'https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit',
-          googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/preview',
-          googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/embed?start=false&loop=false&delayms=5000',
-          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/export/pdf'
-        },
         ALL: {
-          slideCount: 25,
+          slideCount: 26,
           googleSlidesId: '111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/preview',
@@ -1857,31 +1854,25 @@
         }
       },
       docs: {
-        WS1: {
-          googleDocsId: '1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA',
-          googleDocsEditUrl: 'https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/edit',
-          googleDocsPreviewUrl: 'https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/preview',
-          googleDocsPdfUrl: 'https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/export?format=pdf'
-        },
-        WS2: {
+        PATTERN_A: {
           googleDocsId: '15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0',
           googleDocsEditUrl: 'https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA',
           googleDocsPreviewUrl: 'https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/preview?resourcekey=0-lLM1d36y60xMkgO678CtSA',
           googleDocsPdfUrl: 'https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/export?format=pdf&resourcekey=0-lLM1d36y60xMkgO678CtSA'
         },
-        WS3: {
+        PATTERN_B: {
           googleDocsId: '1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0',
           googleDocsEditUrl: 'https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA',
           googleDocsPreviewUrl: 'https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/preview?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA',
           googleDocsPdfUrl: 'https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/export?format=pdf&resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA'
         },
-        WS4: {
+        PATTERN_C: {
           googleDocsId: '1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I',
           googleDocsEditUrl: 'https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw',
           googleDocsPreviewUrl: 'https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/preview?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw',
           googleDocsPdfUrl: 'https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/export?format=pdf&resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw'
         },
-        WS5: {
+        DECISION_GUIDE: {
           googleDocsId: '1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU',
           googleDocsEditUrl: 'https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ',
           googleDocsPreviewUrl: 'https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/preview?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ',
@@ -1931,7 +1922,7 @@
 
     async function openInGoogleWorkspace(wsKey, mode, slideNum, customDocPath, forceSync) {
       closeAllPcDropdowns();
-      const key = wsKey || activeHubWsKey || 'WS1';
+      const key = normalizeWorkstreamKey(wsKey || activeHubWsKey || 'PATTERN_A');
       const targetMode = (mode || 'slides').toLowerCase();
       const sEntry = (cloudViewerManifest.slides || {})[key];
       const dEntry = (cloudViewerManifest.docs || {})[key];
@@ -1941,9 +1932,9 @@
           !customDocPath
           || dEntry.mdPath === customDocPath
           || customDocPath.includes(key.toLowerCase() + '-')
-          || customDocPath.includes('internal-guides/part')
+          || customDocPath.includes('internal-guides/')
           || customDocPath.includes('terminology-bible')
-          || (key === 'ALL' && customDocPath.includes('END-TO-END'))
+          || (key === 'ALL' && (customDocPath.includes('END-TO-END') || customDocPath.includes('MULTI-TENANT-AI-ARCHITECTURE-GUIDE')))
         )
       );
       if (!forceSync && (!customDocPath || (targetMode === 'docs' && isPrimaryWorkstreamDoc))) {
@@ -2010,36 +2001,35 @@
     }
 
     function inferWorkstreamFromDocPath(docPath) {
-      const p = String(docPath || '');
-      if (p.includes('ws1') || p.includes('workstream-1') || p.includes('part1-')) return 'WS1';
-      if (p.includes('ws2') || p.includes('workstream-2') || p.includes('part2-')) return 'WS2';
-      if (p.includes('ws3') || p.includes('workstream-3') || p.includes('part3-')) return 'WS3';
-      if (p.includes('ws4') || p.includes('workstream-4') || p.includes('part4-')) return 'WS4';
-      if (p.includes('ws5') || p.includes('workstream-5') || p.includes('part5-')) return 'WS5';
-      if (p.includes('END-TO-END') || p.includes('terminology-bible')) return 'ALL';
-      return activeHubWsKey || 'WS1';
+      const p = String(docPath || '').toLowerCase();
+      if (p.includes('pattern-a-pooled') || p.includes('ws1') || p.includes('ws2') || p.includes('workstream-1') || p.includes('workstream-2') || p.includes('part1-') || p.includes('part2-')) return 'PATTERN_A';
+      if (p.includes('pattern-b-sovereign-silo') || p.includes('ws3') || p.includes('workstream-3') || p.includes('part3-')) return 'PATTERN_B';
+      if (p.includes('pattern-c-hybrid-psc') || p.includes('ws4') || p.includes('workstream-4') || p.includes('part4-')) return 'PATTERN_C';
+      if (p.includes('decision-guide-agentic-triad') || p.includes('ws5') || p.includes('workstream-5') || p.includes('part5-')) return 'DECISION_GUIDE';
+      if (p.includes('multi-tenant-ai-architecture-guide') || p.includes('end-to-end') || p.includes('terminology-bible')) return 'ALL';
+      return activeHubWsKey || 'PATTERN_A';
     }
 
     function openPublishDocInCloudViewer() {
-      const docPath = activeHubDocPath || 'blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md';
+      const docPath = activeHubDocPath || 'blogs/pattern-a-pooled.md';
       const wsKey = inferWorkstreamFromDocPath(docPath);
       openCloudViewerModal(wsKey, 1, 'docs', docPath);
     }
 
     function openPublishDocInGoogleDocs() {
-      const docPath = activeHubDocPath || 'blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md';
+      const docPath = activeHubDocPath || 'blogs/pattern-a-pooled.md';
       const wsKey = inferWorkstreamFromDocPath(docPath);
       openInGoogleWorkspace(wsKey, 'docs', 1, docPath);
     }
 
     function openPublishDocWorkstreamSlides() {
-      const docPath = activeHubDocPath || 'blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md';
+      const docPath = activeHubDocPath || 'blogs/pattern-a-pooled.md';
       const wsKey = inferWorkstreamFromDocPath(docPath);
       openInGoogleWorkspace(wsKey, 'slides', 1);
     }
 
     // Cloud Viewer Modal State
-    let cvWsKey = 'WS1';
+    let cvWsKey = 'PATTERN_A';
     let cvSlideNum = 1;
     let cvMode = 'slides';
     let cvZoom = 100;
@@ -2047,7 +2037,8 @@
 
     function openCloudViewerModal(wsKey, slideNum, mode, customDocPath) {
       closeAllPcDropdowns();
-      cvWsKey = GUIDED_WORKSTREAMS[wsKey] ? wsKey : (activeHubWsKey || 'WS1');
+      const normKey = normalizeWorkstreamKey(wsKey || activeHubWsKey || 'PATTERN_A');
+      cvWsKey = GUIDED_WORKSTREAMS[normKey] ? normKey : (activeHubWsKey || 'PATTERN_A');
       const ws = GUIDED_WORKSTREAMS[cvWsKey];
       cvSlideNum = Math.max(1, Math.min(ws.slides.length, Number(slideNum) || 1));
       cvMode = mode || 'slides';
@@ -2108,7 +2099,7 @@
     }
 
     function renderCloudViewerModal() {
-      const ws = GUIDED_WORKSTREAMS[cvWsKey] || GUIDED_WORKSTREAMS.WS1;
+      const ws = GUIDED_WORKSTREAMS[cvWsKey] || GUIDED_WORKSTREAMS.PATTERN_A;
       const total = ws.slides.length;
       const slideObj = ws.slides[cvSlideNum - 1] || ws.slides[0];
       const sEntry = (cloudViewerManifest.slides || {})[cvWsKey] || {};
@@ -2130,9 +2121,10 @@
 
       const wsStrip = document.getElementById('cv-ws-strip');
       if (wsStrip) {
-        wsStrip.innerHTML = ['WS1', 'WS2', 'WS3', 'WS4', 'WS5', 'ALL'].map(k => {
+        const cvLabels = { PATTERN_A: 'Pattern A', PATTERN_B: 'Pattern B', PATTERN_C: 'Pattern C', DECISION_GUIDE: 'Decision Guide', ALL: 'ALL (26)' };
+        wsStrip.innerHTML = ['PATTERN_A', 'PATTERN_B', 'PATTERN_C', 'DECISION_GUIDE', 'ALL'].map(k => {
           const cls = k === cvWsKey ? 'pc-toolbar-btn active' : 'pc-toolbar-btn';
-          return `<button type="button" class="${cls}" onclick="selectCloudViewerWorkstream('${k}')">${k === 'ALL' ? 'ALL (25)' : k}</button>`;
+          return `<button type="button" class="${cls}" onclick="selectCloudViewerWorkstream('${k}')">${cvLabels[k] || k}</button>`;
         }).join('');
       }
 
@@ -2623,8 +2615,8 @@
         userName: portalActiveActor.name,
         userEmail: portalActiveActor.email,
         userRole: portalActiveActor.role,
-        workstream: activeHubWsKey || 'WS1',
-        docPath: activeHubDocPath || 'blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md'
+        workstream: activeHubWsKey || 'PATTERN_A',
+        docPath: activeHubDocPath || 'blogs/pattern-a-pooled.md'
       }, payload || {});
 
       try {
@@ -2655,7 +2647,7 @@
       const cardEl = document.querySelector(`[data-card-id="${cardId}"]`) || document.getElementById(cardId);
       if (!cardEl) return;
       const cardTitle = inferCardTitle(cardEl);
-      const diagId = cardEl.getAttribute('data-diag-id') || (cardId === 'hub-diag-section' ? ((GUIDED_WORKSTREAMS[activeHubWsKey]?.diagrams?.[activeHubDiagIdx]?.id) || 'ws1-5hop-governance-baseline') : '');
+      const diagId = cardEl.getAttribute('data-diag-id') || (cardId === 'hub-diag-section' ? ((GUIDED_WORKSTREAMS[activeHubWsKey]?.diagrams?.[activeHubDiagIdx]?.id) || 'pattern-a-5hop-governance-baseline') : '');
       const editableBody = getEditableTargetForCard(cardEl);
 
       if (action === 'EDIT') {
@@ -3195,8 +3187,8 @@
             op: 'add_thread',
             cardId,
             sectionTitle,
-            workstream: activeHubWsKey || 'WS1',
-            docPath: activeHubDocPath || 'blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md',
+            workstream: activeHubWsKey || 'PATTERN_A',
+            docPath: activeHubDocPath || 'blogs/pattern-a-pooled.md',
             quotedText,
             text,
             userName: portalActiveActor.name,
@@ -3241,8 +3233,8 @@
             op: 'add_thread',
             cardId,
             sectionTitle,
-            workstream: activeHubWsKey || 'WS1',
-            docPath: activeHubDocPath || 'blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md',
+            workstream: activeHubWsKey || 'PATTERN_A',
+            docPath: activeHubDocPath || 'blogs/pattern-a-pooled.md',
             text,
             userName: portalActiveActor.name,
             userEmail: portalActiveActor.email,
@@ -3523,7 +3515,7 @@
               <div class="muted" style="font-size:11px;"><code>${escapeHtml(tId)}</code> (${escapeHtml(tType)})</div>
             </td>
             <td>
-              <span class="badge badge-blue">${escapeHtml(e.workstream || 'WS1')}</span>
+              <span class="badge badge-blue">${escapeHtml(e.workstream || 'PATTERN_A')}</span>
               <div class="muted" style="font-size:11px; margin-top:2px; word-break:break-all;">${escapeHtml(e.docPath || '')}</div>
             </td>
             <td style="font-size:12px; max-width:340px;">
@@ -3581,7 +3573,7 @@
           <div><strong>Who:</strong> ${escapeHtml(uName)} (<code>${escapeHtml(uEmail)}</code> &bull; ${escapeHtml(uRole)})</div>
           <div style="margin-top:4px;"><strong>When:</strong> ${escapeHtml(tsEst)} (${escapeHtml(tsIso)})</div>
           <div style="margin-top:4px;"><strong>Target:</strong> <code>${escapeHtml(tId)}</code> (${escapeHtml(tType)})</div>
-          <div style="margin-top:4px;"><strong>Workstream / Doc:</strong> ${escapeHtml(entry.workstream || 'WS1')} &bull; <code>${escapeHtml(entry.docPath || '')}</code></div>
+          <div style="margin-top:4px;"><strong>Pattern / Doc:</strong> ${escapeHtml(entry.workstream || 'PATTERN_A')} &bull; <code>${escapeHtml(entry.docPath || '')}</code></div>
           <div style="margin-top:6px;"><strong>Summary:</strong> ${escapeHtml(entry.summary || '')}</div>
         </div>
         <div style="margin-bottom:12px;">
@@ -3692,10 +3684,11 @@
       loadE2EPatternBundle();
       loadDiagramE2eFlows();
 
-      // Resolve initial workstream: from ?ws= or inferred from ?doc= or default WS1
-      let startWs = 'WS1';
-      if (initialWsParam && GUIDED_WORKSTREAMS[initialWsParam]) {
-        startWs = initialWsParam;
+      // Resolve initial pattern: from ?ws= or inferred from ?doc= or default PATTERN_A
+      let startWs = 'PATTERN_A';
+      if (initialWsParam) {
+        const normWs = normalizeWorkstreamKey(initialWsParam);
+        if (GUIDED_WORKSTREAMS[normWs]) startWs = normWs;
       } else if (initialDocParam) {
         const inferred = inferWorkstreamFromDocPath(initialDocParam);
         if (inferred && GUIDED_WORKSTREAMS[inferred]) startWs = inferred;
@@ -3734,10 +3727,11 @@
           switchTab('overview', document.getElementById('tab-btn-overview'), true);
         }
 
-        if (initialPageParam && ['ALL_PAGES', 'WS1', 'WS2', 'WS3', 'WS4', 'WS5', 'ALL'].includes(initialPageParam) && typeof window.filterOverviewOnePager === 'function') {
-          window.filterOverviewOnePager(initialPageParam, null, true);
+        const normPage = initialPageParam ? normalizeWorkstreamKey(initialPageParam) : '';
+        if (normPage && ['ALL_PAGES', 'PATTERN_A', 'PATTERN_B', 'PATTERN_C', 'DECISION_GUIDE', 'ALL'].includes(normPage) && typeof window.filterOverviewOnePager === 'function') {
+          window.filterOverviewOnePager(normPage, null, true);
         } else if (typeof window.filterOverviewOnePager === 'function') {
-          window.filterOverviewOnePager('WS1', null, true);
+          window.filterOverviewOnePager('PATTERN_A', null, true);
         }
 
         if (typeof window.updatePatternSelectorUI === 'function') {
@@ -3953,28 +3947,28 @@
       const recTags = document.getElementById('pattern-rec-tags');
 
       if (scoreB > scoreA && scoreB > scoreC) {
-        if (recTitle) recTitle.innerText = 'Pattern B: Sovereign Silos Architecture (Blog 3 • WS3)';
-        if (recDesc) recDesc.innerText = `Based on your priority of ${window.mcdaWeights.compliance}% compliance and ${window.mcdaWeights.blast}% blast radius mitigation, dedicated per-tenant GCP projects, VPC-SC perimeters, and customer-held CMEK kill-switches are mandatory.`;
+        if (recTitle) recTitle.innerText = 'Pattern B: Dedicated Sovereign Silo Architecture (Part 2)';
+        if (recDesc) recDesc.innerText = `Based on your priority of ${window.mcdaWeights.compliance}% compliance and ${window.mcdaWeights.blast}% blast radius mitigation, dedicated per-tenant Google Cloud projects, VPC-SC perimeters, and customer-held CMEK kill-switches are mandatory.`;
         if (recTags) recTags.innerHTML = `<span class="badge badge-purple text-2xs">Physical Project Perimeter</span><span class="badge badge-amber text-2xs">Dedicated CMEK HSM</span><span class="badge badge-blue text-2xs">Zero Shared Resources</span>`;
         if (recCta) {
-          recCta.innerText = '📖 View Recommended 1-Pager (WS3 Pattern B) →';
-          recCta.setAttribute('data-target-ws', 'WS3');
+          recCta.innerText = '📖 View Recommended 1-Pager (Part 2 · Pattern B) →';
+          recCta.setAttribute('data-target-ws', 'PATTERN_B');
         }
       } else if (scoreA >= scoreB && scoreA >= scoreC) {
-        if (recTitle) recTitle.innerText = 'Pattern A: High-Density Pooled Architecture (Blog 2 • WS2)';
+        if (recTitle) recTitle.innerText = 'Pattern A: Foundations & High-Density Pooled Architecture (Part 1)';
         if (recDesc) recDesc.innerText = `With ${window.mcdaWeights.finops}% FinOps sensitivity and ${window.mcdaWeights.onboarding}% onboarding velocity, a shared Cloud Run + AlloyDB RLS pool maximizes operational efficiency and prompt cache savings.`;
-        if (recTags) recTags.innerHTML = `<span class="badge badge-green text-2xs">89.1% Net Input-Token Savings</span><span class="badge badge-blue text-2xs">AlloyDB RLS Isolation</span><span class="badge badge-purple text-2xs">10/10 Red-Team Defenses</span>`;
+        if (recTags) recTags.innerHTML = `<span class="badge badge-green text-2xs">Up to 90% Cached Gemini Input</span><span class="badge badge-blue text-2xs">AlloyDB RLS Isolation</span><span class="badge badge-purple text-2xs">10/10 Red-Team Defenses</span>`;
         if (recCta) {
-          recCta.innerText = '📖 View Recommended 1-Pager (WS2 Pattern A) →';
-          recCta.setAttribute('data-target-ws', 'WS2');
+          recCta.innerText = '📖 View Recommended 1-Pager (Part 1 · Pattern A) →';
+          recCta.setAttribute('data-target-ws', 'PATTERN_A');
         }
       } else {
-        if (recTitle) recTitle.innerText = 'Pattern C: Dynamic Hybrid Multi-Tenant Router (Blog 4 • WS4)';
-        if (recDesc) recDesc.innerText = `Balancing ${window.mcdaWeights.compliance}% compliance with ${window.mcdaWeights.finops}% cost efficiency, Pattern C provides a pooled baseline with seamless dynamic upgrade to dedicated Private Service Connect spokes.`;
+        if (recTitle) recTitle.innerText = 'Pattern C: Dynamic Hybrid Multi-Tenant Router (Part 3)';
+        if (recDesc) recDesc.innerText = `Balancing ${window.mcdaWeights.compliance}% compliance with ${window.mcdaWeights.finops}% cost efficiency, Pattern C provides a pooled baseline with dynamic upgrade to dedicated Private Service Connect spokes.`;
         if (recTags) recTags.innerHTML = `<span class="badge badge-blue text-2xs">Zero-Downtime Tier Upgrades</span><span class="badge badge-green text-2xs">Dynamic PSC Routing</span><span class="badge badge-purple text-2xs">Unified 5-Hop Agent Core</span>`;
         if (recCta) {
-          recCta.innerText = '📖 View Recommended 1-Pager (WS4 Pattern C) →';
-          recCta.setAttribute('data-target-ws', 'WS4');
+          recCta.innerText = '📖 View Recommended 1-Pager (Part 3 · Pattern C) →';
+          recCta.setAttribute('data-target-ws', 'PATTERN_C');
         }
       }
     };
@@ -4034,44 +4028,44 @@
       if (!recTitle || !recDesc) return;
 
       if (patternSelectorState.q1 === true) {
-        // Pattern B (WS3)
-        recTitle.textContent = "Pattern B: Zero-Trust Sovereign Silos for Regulated Workloads (Blog 3 • WS3)";
-        recDesc.textContent = "Dedicated GCP project per tenant with VPC Service Controls, IAM Principal Access Boundaries, and < 5s customer-held Cloud KMS CMEK kill-switch (HTTP 423 Locked). Air-gapped Gemma 3 on private GKE.";
+        // Pattern B (Part 2)
+        recTitle.textContent = "Pattern B: Zero-Trust Sovereign Silos for Regulated Workloads (Part 2)";
+        recDesc.textContent = "Dedicated Google Cloud project per tenant with VPC Service Controls, IAM Principal Access Boundaries, and < 60s (41.2s verified) runtime Cloud KMS CMEK kill-switch (HTTP 423 Locked). Air-gapped Gemma 3 on private GKE.";
         if (recTags) {
-          recTags.innerHTML = '<span class="badge badge-purple" style="font-size:10.5px;">Dedicated VPC-SC &amp; IAM PAB</span><span class="badge badge-blue" style="font-size:10.5px;">&lt; 5s CMEK Kill-Switch (HTTP 423)</span><span class="badge badge-green" style="font-size:10.5px;">Air-Gapped Gemma 3 on Private GKE</span>';
+          recTags.innerHTML = '<span class="badge badge-purple" style="font-size:10.5px;">Dedicated VPC-SC &amp; IAM PAB</span><span class="badge badge-blue" style="font-size:10.5px;">&lt; 60s (41.2s) CMEK Kill-Switch (HTTP 423)</span><span class="badge badge-green" style="font-size:10.5px;">Air-Gapped Gemma 3 on Private GKE</span>';
         }
         if (recCta) {
-          recCta.setAttribute('data-target-ws', 'WS3');
-          recCta.innerHTML = '📖 View Recommended 1-Pager (WS3 Pattern B) &rarr;';
+          recCta.setAttribute('data-target-ws', 'PATTERN_B');
+          recCta.innerHTML = '📖 View Recommended 1-Pager (Part 2 · Pattern B) &rarr;';
         }
       } else if (patternSelectorState.q2 === true) {
-        // Pattern C (WS4)
-        recTitle.textContent = "Pattern C: Dynamic Hybrid Routing & Zero-Downtime Tier Upgrades (Blog 4 • WS4)";
+        // Pattern C (Part 3)
+        recTitle.textContent = "Pattern C: Dynamic Hybrid Routing & Zero-Downtime Tier Upgrades (Part 3)";
         recDesc.textContent = "Unified global ingress routing Standard tenants to shared pool and bridging Regulated Enterprise tenants over Private Service Connect (PSC) to dedicated spokes with sub-ms zero-downtime tier graduation.";
         if (recTags) {
-          recTags.innerHTML = '<span class="badge badge-blue" style="font-size:10.5px;">Unidirectional PSC Spoke Bridge</span><span class="badge badge-green" style="font-size:10.5px;">near-zero-Downtime Live Tier Graduation</span><span class="badge badge-amber" style="font-size:10.5px;">Bimodal Standard + Enterprise Mix</span>';
+          recTags.innerHTML = '<span class="badge badge-blue" style="font-size:10.5px;">Unidirectional PSC Spoke Bridge</span><span class="badge badge-green" style="font-size:10.5px;">Zero-Downtime Live Tier Graduation</span><span class="badge badge-amber" style="font-size:10.5px;">Bimodal Standard + Enterprise Mix</span>';
         }
         if (recCta) {
-          recCta.setAttribute('data-target-ws', 'WS4');
-          recCta.innerHTML = '📖 View Recommended 1-Pager (WS4 Pattern C) &rarr;';
+          recCta.setAttribute('data-target-ws', 'PATTERN_C');
+          recCta.innerHTML = '📖 View Recommended 1-Pager (Part 3 · Pattern C) &rarr;';
         }
       } else {
-        // Pattern A (WS2)
-        recTitle.textContent = "Pattern A: High-Density Pooled Architecture (Blog 2 • WS2)";
-        recDesc.textContent = "Standard single-tier SaaS running competing corporate tenants inside one shared Google Cloud project. Maximizes gross margin with up to 90% prompt-cache savings and database RLS isolation.";
+        // Pattern A (Part 1)
+        recTitle.textContent = "Pattern A: Foundations & High-Density Pooled Architecture (Part 1)";
+        recDesc.textContent = "Standard single-tier SaaS running competing corporate tenants inside one shared Google Cloud project. Maximizes gross margin with up to 90% cached Gemini input savings and database RLS isolation.";
         if (recTags) {
-          recTags.innerHTML = '<span class="badge badge-green" style="font-size:10.5px;">90% Input-Token Cache Savings</span><span class="badge badge-blue" style="font-size:10.5px;">AlloyDB RLS Isolation</span><span class="badge badge-purple" style="font-size:10.5px;">10/10 Red-Team Defenses</span>';
+          recTags.innerHTML = '<span class="badge badge-green" style="font-size:10.5px;">Up to 90% Cached Input Savings</span><span class="badge badge-blue" style="font-size:10.5px;">AlloyDB RLS Isolation</span><span class="badge badge-purple" style="font-size:10.5px;">10/10 Red-Team Defenses</span>';
         }
         if (recCta) {
-          recCta.setAttribute('data-target-ws', 'WS2');
-          recCta.innerHTML = '📖 View Recommended 1-Pager (WS2 Pattern A) &rarr;';
+          recCta.setAttribute('data-target-ws', 'PATTERN_A');
+          recCta.innerHTML = '📖 View Recommended 1-Pager (Part 1 · Pattern A) &rarr;';
         }
       }
     };
 
     window.activateRecommendedOnePager = function() {
       const cta = document.getElementById('pattern-rec-cta');
-      const targetWs = (cta && cta.getAttribute('data-target-ws')) || 'WS2';
+      const targetWs = normalizeWorkstreamKey((cta && cta.getAttribute('data-target-ws')) || 'PATTERN_A');
       window.filterOverviewOnePager(targetWs, null);
       const card = document.getElementById('overview-page-' + targetWs);
       if (card) {
@@ -4082,7 +4076,7 @@
 
     /* ---------- Rule 25 & Rule 50A Executive 1-Page Filter & Isolation ---------- */
     window.handleOverviewConsolidatedSelect = function handleOverviewConsolidatedSelect(val) {
-      const v = String(val || 'WS1');
+      const v = String(val || 'PATTERN_A');
       if (v.startsWith('VIEW:') || v.startsWith('STAGE_')) {
         const map = {
           'VIEW:dossiers': 'dossiers',
@@ -4115,7 +4109,7 @@
       if (resetBtn) resetBtn.style.display = q ? 'inline-flex' : 'none';
       if (!q) {
         const sel = document.getElementById('ov-workstream-select');
-        const curVal = sel ? sel.value : 'WS1';
+        const curVal = sel ? sel.value : 'PATTERN_A';
         window.handleOverviewConsolidatedSelect(curVal);
         return;
       }
@@ -4140,8 +4134,8 @@
       const resetBtn = document.getElementById('ov-filter-reset-btn');
       if (resetBtn) resetBtn.style.display = 'none';
       const sel = document.getElementById('ov-workstream-select');
-      if (sel) sel.value = 'WS1';
-      window.filterOverviewOnePager('WS1', null);
+      if (sel) sel.value = 'PATTERN_A';
+      window.filterOverviewOnePager('PATTERN_A', null);
     };
 
     window.switchOverviewStageView = function switchOverviewStageView(viewName, btn, keepWorkstreamActive) {
@@ -4170,6 +4164,7 @@
     };
 
     window.filterOverviewOnePager = function filterOverviewOnePager(pageKey, btn, skipUrlSync) {
+      pageKey = normalizeWorkstreamKey(pageKey || 'PATTERN_A');
       const ov = document.getElementById('tab-overview');
       if (!ov) return;
       if (typeof window.switchOverviewStageView === 'function') {
@@ -4198,7 +4193,7 @@
       });
       const badge = document.getElementById('ov-filter-count-badge');
       if (badge) {
-        const partMap = { WS1: 'Part 1 of 6', WS2: 'Part 2 of 6', WS3: 'Part 3 of 6', WS4: 'Part 4 of 6', WS5: 'Part 5 of 6', ALL: 'Master Synthesis (6 of 6)' };
+        const partMap = { PATTERN_A: 'Part 1 of 5', PATTERN_B: 'Part 2 of 5', PATTERN_C: 'Part 3 of 5', DECISION_GUIDE: 'Part 4 of 5', ALL: 'Master Synthesis (5 of 5)' };
         badge.textContent = isAll ? `All ${cards.length} Briefs` : (partMap[pageKey] || `1 of ${cards.length}`);
       }
       if (!skipUrlSync) {

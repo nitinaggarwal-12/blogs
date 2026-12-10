@@ -35,7 +35,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 
 ## 2. Master 3-Pattern × 10-SaaS Verification Matrix (`30/30 E2E Flows • 60/60 Test Cases PASS`)
 
-| # | Third-Party SaaS Product | Slug (`--saas`) | MCP Connector URI | Pattern A: Pooled 5-Hop ([WS2](../blogs/ws2-pattern-a-pooled-architecture.md)) | Pattern B: Sovereign Silos ([WS3](../blogs/ws3-pattern-b-sovereign-silos.md)) | Pattern C: Dynamic Hybrid PSC ([WS4](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md)) |
+| # | Third-Party SaaS Product | Slug (`--saas`) | MCP Connector URI | Pattern A: Pooled 5-Hop ([WS2](../blogs/pattern-a-pooled.md)) | Pattern B: Sovereign Silos ([WS3](../blogs/pattern-b-sovereign-silo.md)) | Pattern C: Dynamic Hybrid PSC ([WS4](../blogs/pattern-c-hybrid-psc.md)) |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | **ThoughtSpot Cloud (Spotter Agentic BI & Liveboards REST API v2.0)** | `thoughtspot` | `mcp://cymbal/thoughtspot-spotter-bi-3lo` | **POS**: `HTTP 200` • **NEG**: `HTTP 403` | **POS**: `HTTP 200` • **NEG**: `HTTP 423 Locked` | **POS**: `HTTP 200` (`0` drops) • **NEG**: `HTTP 403` |
 | **2** | **Sigma Computing (Cloud BI Workbooks & Dataset REST API v2)** | `sigma` | `mcp://cymbal/sigma-computing-workbooks-3lo` | **POS**: `HTTP 200` • **NEG**: `HTTP 403` | **POS**: `HTTP 200` • **NEG**: `HTTP 423 Locked` | **POS**: `HTTP 200` (`0` drops) • **NEG**: `HTTP 403` |
@@ -255,7 +255,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-01-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://cymbal/thoughtspot-spotter-bi-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -395,7 +395,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-01-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://cymbal/thoughtspot-spotter-bi-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/thoughtspot-spotter-bi-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -695,7 +695,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-02-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://cymbal/sigma-computing-workbooks-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -835,7 +835,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-02-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://cymbal/sigma-computing-workbooks-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/sigma-computing-workbooks-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -1116,7 +1116,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pat
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-03-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://retailstream/servicenow-itom-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -1230,7 +1230,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pat
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-03-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://retailstream/servicenow-itom-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://retailstream/servicenow-itom-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -1504,7 +1504,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-04-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://finvault/veeva-muse-clinical-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -1629,7 +1629,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-04-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://finvault/veeva-muse-clinical-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/veeva-muse-clinical-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -1908,7 +1908,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-05-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://finvault/salesforce-jira-escalation-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -2022,7 +2022,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-05-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://finvault/salesforce-jira-escalation-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/salesforce-jira-escalation-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -2294,7 +2294,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-06-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://cymbal/databricks-unity-catalog-genie-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -2434,7 +2434,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-06-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://cymbal/databricks-unity-catalog-genie-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/databricks-unity-catalog-genie-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -2717,7 +2717,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-07-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -2848,7 +2848,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-07-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -3133,7 +3133,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-08-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://finvault/workday-hcm-financials-raas-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -3247,7 +3247,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-08-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://finvault/workday-hcm-financials-raas-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/workday-hcm-financials-raas-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -3512,7 +3512,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-09-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://cymbal/datadog-observability-sre-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -3626,7 +3626,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-09-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://cymbal/datadog-observability-sre-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/datadog-observability-sre-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -3892,7 +3892,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 ### D. Pattern B (Regulated Sovereign Silos) — Setup, Script & Test Cases (`SAAS-10-PATTERN_B`)
 
 **Setup Steps:**
-- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.
+- 1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.
 - 2. Add `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.
 - 3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.
 
@@ -4006,7 +4006,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 ### E. Pattern C (Dynamic Hybrid PSC & Live Tier Migration) — Setup, Script & Test Cases (`SAAS-10-PATTERN_C`)
 
 **Setup Steps:**
-- 1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
+- 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
 - 2. Register `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
 - 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
 
@@ -4133,10 +4133,10 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 ### SAAS-01C & SAAS-01D (`WS1-BA-03`): ThoughtSpot Cloud Spotter — Unfiltered 6-Product-Line Query → Locked Clinical Analytics Scope
 **Provider:** ThoughtSpot Cloud Spotter (Live Commercial SaaS) • **Scope:** `team2.thoughtspot.cloud` • **[Open Live Spotter Console ↗](https://team2.thoughtspot.cloud/)**
 
-![WS1 BEFORE: Live ThoughtSpot Cloud Spotter query exposing all 6 product lines (12 of 12 data points).](../screenshots/verified-cloud-console/ws1_before_thoughtspot_spotter_unscoped.png)
+![WS1 BEFORE: Live ThoughtSpot Cloud Spotter query exposing all 6 product lines (12 of 12 data points).](../screenshots/verified-cloud-console/pattern_a_before_thoughtspot_spotter_unscoped.png)
 *BEFORE (`WS1-BA-03`): Unfiltered Spotter AI query returns all 6 product lines (`12 of 12 data points`) across competing lines.*
 
-![WS1 AFTER: Live ThoughtSpot Cloud Spotter query locked to Product Line = 'clinical analytics' returning strictly 1 authorized row.](../screenshots/verified-cloud-console/ws1_after_thoughtspot_spotter_scoped.png)
+![WS1 AFTER: Live ThoughtSpot Cloud Spotter query locked to Product Line = 'clinical analytics' returning strictly 1 authorized row.](../screenshots/verified-cloud-console/pattern_a_after_thoughtspot_spotter_scoped.png)
 *AFTER (`WS1-BA-03`): Explicit governed predicate (`Product Line = 'clinical analytics'`) isolates Spotter strictly to 1 authorized row (`44.38` feature adoption / `37.7` NPS) while excluding all 5 competing lines.*
 
 ### SAAS-01A & SAAS-01B: ThoughtSpot Cloud — Live Executive Liveboard & Governed Saved Answer
@@ -4154,17 +4154,17 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 ![Live commercial Atlassian Jira Cloud Scrum Board BEFORE 3LO scoping.](../screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png)
 *BEFORE: Unfiltered commercial Atlassian Jira Cloud Scrum Board (`gcp-team-sbiarllr.atlassian.net`).*
 
-![Live commercial Atlassian Jira Cloud Scrum Board AFTER Pattern C 3LO scope filtering.](../screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png)
+![Live commercial Atlassian Jira Cloud Scrum Board AFTER Pattern C 3LO scope filtering.](../screenshots/verified-cloud-console/pattern_c_after_jira_3lo_scoped_issue.png)
 *AFTER: Live Pattern C 3LO scope query filter (`textfields ~ "3LO*"`) isolating strictly `SCRUM-5` & `SCRUM-6`.*
 
 ### GCP Console WS1–WS5 Live BEFORE → AFTER Proofs (13 Verified `full-screen` Console Captures)
 | Workstream | Pair / Control Plane | BEFORE Capture (`SHA-256`) | AFTER Capture (`SHA-256`) | Live GCP Project |
 | :--- | :--- | :--- | :--- | :--- |
-| **WS1** | Hop 4 Model Armor AI Firewall | `ws1_before_model_armor_unprotected.png` | `ws1_after_model_armor_blocked.png` | `cymbal-ge-hub-2026` |
-| **WS1** | Hop 1 Cloud Armor Edge WAF | `ws1_before_open_edge_baseline.png` | `ws1_after_cloud_armor_hop1_waf.png` | `cymbal-ge-hub-2026` |
-| **WS2** | Pattern A BigQuery Kernel RLS | `ws2_before_pooled_rls_cross_tenant_bleed.png` | `ws2_after_pooled_rls_tenant_isolated.png` | `cymbal-ge-hub-2026` |
-| **WS3** | Pattern B CMEK Kill-Switch & KMS | `ws3_before_cmek_enabled_vault_access.png` | `ws3_after_cmek_revoked_killswitch_denied.png` + `ws3_after_kms_cmek_keyring_state.png` | `cymbal-ge-silo-2026` |
-| **WS4** | Pattern C Hub → Sovereign Spoke VPC | `ws4_before_shared_hub_vpc.png` | `ws4_after_dedicated_finvault_spoke_vpc.png` | `cymbal-ge-hub-2026` → `cymbal-ge-silo-2026` |
-| **WS5** | Connectors → Cloud Run A2A/MCP Hub | `ws5_before_connectors_baseline.png` | `ws5_after_a2a_gateway_federation.png` | `cymbal-ge-hub-2026` |
+| **WS1** | Hop 4 Model Armor AI Firewall | `pattern_a_before_model_armor_unprotected.png` | `pattern_a_after_model_armor_blocked.png` | `cymbal-ge-hub-2026` |
+| **WS1** | Hop 1 Cloud Armor Edge WAF | `pattern_a_before_open_edge_baseline.png` | `pattern_a_after_cloud_armor_hop1_waf.png` | `cymbal-ge-hub-2026` |
+| **WS2** | Pattern A BigQuery Kernel RLS | `pattern_a_before_pooled_rls_cross_tenant_bleed.png` | `pattern_a_after_pooled_rls_tenant_isolated.png` | `cymbal-ge-hub-2026` |
+| **WS3** | Pattern B CMEK Kill-Switch & KMS | `pattern_b_before_cmek_enabled_vault_access.png` | `pattern_b_after_cmek_revoked_killswitch_denied.png` + `pattern_b_after_kms_cmek_keyring_state.png` | `cymbal-ge-silo-2026` |
+| **WS4** | Pattern C Hub → Sovereign Spoke VPC | `pattern_c_before_shared_hub_vpc.png` | `pattern_c_after_dedicated_finvault_spoke_vpc.png` | `cymbal-ge-hub-2026` → `cymbal-ge-silo-2026` |
+| **WS5** | Connectors → Cloud Run A2A/MCP Hub | `decision_guide_before_connectors_baseline.png` | `decision_guide_after_a2a_gateway_federation.png` | `cymbal-ge-hub-2026` |
 
 <!-- GENUINE_3P_BEFORE_AFTER_END -->

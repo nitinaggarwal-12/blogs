@@ -932,13 +932,13 @@ def get_capabilities() -> Dict[str, Any]:
                 "url": f"/screenshots/verified-cloud-console/{urllib.parse.quote(sp.name)}",
             })
     diag_preview_candidates = {
-        "architecture": "ws1-5hop-governance-baseline.svg",
-        "concept": "ws1-multi-tenant-taxonomy-overview.svg",
-        "cloudarch": "ws1-cloud-arch-center-5hop-baseline.svg",
-        "security": "ws1-c4-l1-logical-security-taxonomy.svg",
-        "sequence": "ws1-c4-l3-process-sequence-swimlane.svg",
-        "wire": "ws1-c4-l4-wire-protocol-transformation.svg",
-        "async": "ws2-async-valkey-prefix-cache-pipeline.svg",
+        "architecture": "pattern-a-5hop-governance-baseline.svg",
+        "concept": "pattern-a-multi-tenant-taxonomy-overview.svg",
+        "cloudarch": "pattern-a-cloud-arch-center-5hop-baseline.svg",
+        "security": "pattern-a-c4-l1-logical-security-taxonomy.svg",
+        "sequence": "pattern-a-5hop-process-swimlane.svg",
+        "wire": "pattern-a-c4-l4-wire-protocol-transformation.svg",
+        "async": "pattern-a-async-memorystore-prefix-cache-pipeline.svg",
     }
     diag_preview_map = {
         k: f"/diagrams/{fname}"

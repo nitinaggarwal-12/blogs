@@ -45,7 +45,7 @@ function cardTitle(card) {
  * Google Cloud Architecture Center Logical Flow & Technical Flow Specifications for all 14 blueprints.
  */
 const DIAGRAM_FLOW_SPECIFICATIONS = {
-  'ws1-multi-tenant-taxonomy-overview': {
+  'pattern-a-multi-tenant-taxonomy-overview': {
     workstream: 'WS1',
     workstreamLabel: 'Workstream 1 • Multi-Tenant Reference Architecture Taxonomy (WS 1.1)',
     patternBadge: 'PATTERNS A, B & C TAXONOMY',
@@ -53,7 +53,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do B2B SaaS platforms and large enterprises serve thousands of tenants across Pooled (Pattern A), Sovereign Silo (Pattern B), and Dynamic Hybrid (Pattern C) isolation models using one 80% reusable agentic codebase?',
     gcpProject: 'cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'cymbal-multi-tenant-patterns-00003-wfh (Cloud Run us-central1)',
-    codeModules: 'workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md • core-cymbal-agent/runtime_pipeline.py',
+    codeModules: 'pattern-a-pooled/architecture-taxonomy-and-5hop-baseline.md • core-cymbal-agent/runtime_pipeline.py',
     execCloudServices:
       'External Application Load Balancer • Cloud Armor • Identity-Aware Proxy (IAP) • Cloud Run • Cloud Run / ADK Runtime (ADK) • Model Armor • AlloyDB & BigQuery',
     execTechSummary:
@@ -233,7 +233,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws1-cloud-arch-center-5hop-baseline': {
+  'pattern-a-cloud-arch-center-5hop-baseline': {
     workstream: 'WS1',
     workstreamLabel: 'Workstream 1 • Official Cloud Architecture Center 5-Hop Governance Baseline (WS 1.3)',
     patternBadge: '5-HOP CRYPTOGRAPHIC BASELINE',
@@ -421,7 +421,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws2-pattern-a-pooled-5hop-architecture': {
+  'pattern-a-pooled-5hop-architecture': {
     workstream: 'WS2',
     workstreamLabel: 'Workstream 2 • Pattern A: High-Density Pooled Multi-Tenant Architecture (WS 2.1)',
     patternBadge: 'PATTERN A • POOLED RUNTIME',
@@ -429,7 +429,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we host thousands of Standard and commercial SaaS tenants inside a single shared Google Cloud project at a 120 RPM Pooled unit cost footprint while guaranteeing cryptographic and row-level isolation?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'cymbal-multi-tenant-patterns-00003-wfh • BigQuery pattern_a_pooled_rls_entities',
-    codeModules: 'workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md • runtime/main.py (/v1/patterns/a/execute)',
+    codeModules: 'pattern-a-pooled/case-study-and-solution-architecture.md • runtime/main.py (/v1/patterns/a/execute)',
     execCloudServices:
       'External ALB • Cloud Armor • Identity-Aware Proxy • Cloud Run Gen2 • Memorystore for Valkey • Google Cloud Model Armor • Gemini 2.5 Flash • AlloyDB & BigQuery RLS',
     execTechSummary:
@@ -609,7 +609,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws2-pattern-a-breach-defense-sequence': {
+  'pattern-a-breach-defense-sequence': {
     workstream: 'WS2',
     workstreamLabel: 'Workstream 2 • Pattern A: 10-Point Cross-Tenant Breach Simulation & Defense Matrix (WS 2.5)',
     patternBadge: 'PATTERN A • 10-VECTOR DEFENSE',
@@ -617,7 +617,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How does the 5-Hop Cryptographic Context Chain deterministically block all 10 adversarial cross-tenant attack vectors—from forged headers and confused-deputy tool calls to SQL RLS bypasses and noisy-neighbor floods?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'cymbal-multi-tenant-patterns-00003-wfh (/v1/patterns/a/breach-suite)',
-    codeModules: 'workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py',
+    codeModules: 'pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py',
     execCloudServices:
       'Cloud Armor WAF • Identity-Aware Proxy • Cloud KMS • Discovery Engine Catalog • Memorystore for Valkey • Model Armor • AlloyDB & BigQuery RLS',
     execTechSummary:
@@ -797,7 +797,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws2-demo-env-and-3p-auth-sandbox-topology': {
+  'pattern-a-demo-env-and-3p-auth-sandbox-topology': {
     workstream: 'WS2',
     workstreamLabel: 'Workstream 2 • Pattern A: Multi-IdP Federation & 2LO/3LO MCP Auth Sandbox (WS 2.2)',
     patternBadge: 'PATTERN A • 2LO/3LO AUTH SANDBOX',
@@ -805,7 +805,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How does a single pooled Google Cloud project federate heterogeneous corporate identity providers (Google Workspace OIDC and Microsoft Entra ID) and broker tenant-scoped 2LO and 3LO OAuth tokens to external MCP tools without confused-deputy risks?',
     gcpProject: 'cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'enterprise-s2p-global • Secret Manager tenant-{id}-3p-oauth',
-    codeModules: 'workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md • core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py',
+    codeModules: 'pattern-a-pooled/demo-env-and-3p-auth-sandbox.md • core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py',
     execCloudServices:
       'Identity Platform (Multi-Tenancy) • Workload Identity Federation • Secret Manager • Cloud KMS • Cloud Run / ADK Runtime • Memorystore for Valkey • Firestore',
     execTechSummary:
@@ -985,7 +985,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws2-terraform-starter-resource-graph': {
+  'pattern-a-terraform-starter-resource-graph': {
     workstream: 'WS2',
     workstreamLabel: 'Workstream 2 • Pattern A: 1-Click Terraform Starter Resource Graph (WS 2.6)',
     patternBadge: 'PATTERN A • TERRAFORM IaC GRAPH',
@@ -993,7 +993,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do platform engineering teams declaratively provision the entire Pattern A pooled multi-tenant stack—WAF, KMS signing keys, Valkey bulkheads, Cloud Run Gen2 runtime, and RLS-locked databases—with zero manual console drift?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'Cloud Run v2 + KMS + BigQuery RLS + Cloud Armor + Model Armor',
-    codeModules: 'workstream-2-pattern-a-pooled/2.6-terraform-starter/{main.tf,variables.tf,README.md,terraform.tfvars.example}',
+    codeModules: 'pattern-a-pooled/terraform-starter/{main.tf,variables.tf,README.md,terraform.tfvars.example}',
     execCloudServices:
       'Terraform Google Provider • Cloud Armor WAF • Cloud KMS (90-Day Rotation) • Memorystore for Valkey • Cloud Run v2 • AlloyDB & BigQuery OTel',
     execTechSummary:
@@ -1104,7 +1104,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Terraform Provider & Variables (Blue Zone)',
         protocolAndMechanism:
           'Validates input variables (`project_id`, `region`, `valkey_node_type`, `kms_rotation_period`) and constructs the deterministic resource dependency DAG.',
-        codeAndResource: 'workstream-2-pattern-a-pooled/2.6-terraform-starter/variables.tf',
+        codeAndResource: 'pattern-a-pooled/terraform-starter/variables.tf',
         verifiedOutcome: 'Eliminates manual Cloud Console configuration errors across environments',
       },
       {
@@ -1173,7 +1173,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws3-pattern-b-sovereign-silos-architecture': {
+  'pattern-b-sovereign-silos-architecture': {
     workstream: 'WS3',
     workstreamLabel: 'Workstream 3 • Pattern B: Zero-Trust Sovereign Silos Architecture (WS 3.1)',
     patternBadge: 'PATTERN B • SOVEREIGN SILOS',
@@ -1181,7 +1181,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we satisfy strict banking (OCC/FDIC), healthcare (HIPAA), and public-sector regulators that prohibit shared compute, shared storage, or provider-owned keys—while reusing 80% of our core ADK agent codebase?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'KMS cymbal-multi-tenant-kr/{finvault-silo-cmek,medcore-revoked-cmek}',
-    codeModules: 'workstream-3-pattern-b-siloed/3.1-case-study-and-solution-architecture.md • runtime/main.py (/v1/patterns/b/execute)',
+    codeModules: 'pattern-b-sovereign-silo/case-study-and-solution-architecture.md • runtime/main.py (/v1/patterns/b/execute)',
     execCloudServices:
       'mTLS Ingress • IAM Principal Access Boundary (PAB) • VPC Service Controls (VPC-SC) • Cloud KMS CMEK • Vertex AI / Air-Gapped Gemma 3 on GKE • Dedicated AlloyDB & BigQuery',
     execTechSummary:
@@ -1361,7 +1361,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws3-multi-project-silo-and-cmek-setup-topology': {
+  'pattern-b-multi-project-silo-and-cmek-setup-topology': {
     workstream: 'WS3',
     workstreamLabel: 'Workstream 3 • Pattern B: Automated Multi-Project Silo & CMEK Provisioning Pipeline (WS 3.2)',
     patternBadge: 'PATTERN B • SILO FACTORY PIPELINE',
@@ -1369,7 +1369,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we automate the 4-stage onboarding of regulated Pattern B customers—provisioning a dedicated GCP project, Cloud KMS CMEK key ring, IAM Principal Access Boundary, and VPC Service Controls perimeter—without manual toil?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'cymbal-multi-tenant-kr • pattern_b_silo_finvault_cmek_vault',
-    codeModules: 'workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md • workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py',
+    codeModules: 'pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md • pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py',
     execCloudServices:
       'Cloud Resource Manager • Cloud KMS (90-Day Rotation) • IAM Principal Access Boundary • Access Context Manager (VPC-SC) • Vertex AI • BigQuery CMEK',
     execTechSummary:
@@ -1498,7 +1498,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Cloud KMS (`cymbal-multi-tenant-kr`) (Green Zone)',
         protocolAndMechanism:
           'Creates `finvault-silo-cmek` (ENABLED) and `medcore-revoked-cmek` (DISABLED) with 90-day rotation and binds `roles/cloudkms.cryptoKeyEncrypterDecrypter`.',
-        codeAndResource: 'workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md',
+        codeAndResource: 'pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md',
         verifiedOutcome: 'Customer retains cryptographic custody and instant revocation control',
       },
       {
@@ -1549,7 +1549,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws3-terraform-silo-blueprint-resource-graph': {
+  'pattern-b-terraform-silo-blueprint-resource-graph': {
     workstream: 'WS3',
     workstreamLabel: 'Workstream 3 • Pattern B: 1-Click Terraform Sovereign Silo Blueprint Graph (WS 3.6)',
     patternBadge: 'PATTERN B • TERRAFORM SILO DAG',
@@ -1557,7 +1557,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we codify the entire Pattern B Sovereign Silo—Cloud KMS CMEK, VPC Service Controls perimeter, isolated VPC, and private air-gapped GKE cluster running Gemma 3—into a single reusable Terraform module?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'google_kms_crypto_key • google_access_context_manager_service_perimeter • google_container_cluster',
-    codeModules: 'workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}',
+    codeModules: 'pattern-b-sovereign-silo/terraform-silo-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}',
     execCloudServices:
       'Terraform Google Provider • Cloud KMS CMEK • Access Context Manager (VPC-SC) • Sovereign VPC (`Private Google Access`) • Private GKE (`Gemma 3 27B`)',
     execTechSummary:
@@ -1668,7 +1668,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Terraform Silo Blueprint (`variables.tf`) (Blue Zone)',
         protocolAndMechanism:
           'Accepts 5 strongly-typed variables (`tenant_id`, `tenant_project_id`, `org_id`, `access_policy_id`, `region`) to stamp out identical sovereign enclaves.',
-        codeAndResource: 'workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/variables.tf',
+        codeAndResource: 'pattern-b-sovereign-silo/terraform-silo-blueprint/variables.tf',
         verifiedOutcome: '100% deterministic, repeatable sovereign project deployments',
       },
       {
@@ -1731,13 +1731,13 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Terraform State & Cloud Audit Logs (Green Zone)',
         protocolAndMechanism:
           'Provides immutable Infrastructure-as-Code lineage and Cloud Audit Logs proving to OCC, HIPAA, and SOC2 auditors that every control is enforced.',
-        codeAndResource: 'workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/README.md',
+        codeAndResource: 'pattern-b-sovereign-silo/terraform-silo-blueprint/README.md',
         verifiedOutcome: 'Accelerates enterprise security sign-off from months to days',
       },
     ],
   },
 
-  'ws4-pattern-c-hybrid-psc-and-migration': {
+  'pattern-c-hybrid-psc-and-migration': {
     workstream: 'WS4',
     workstreamLabel: 'Workstream 4 • Pattern C: Dynamic Hybrid Hub-and-Spoke, PSC & Live Tier Migration (WS 4.1)',
     patternBadge: 'PATTERN C • HYBRID PSC & MIGRATION',
@@ -1745,7 +1745,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we serve both high-density Standard tenants (Pooled) and regulated Enterprise tenants (Dedicated Spokes) behind a single unified SaaS URL—and upgrade a live tenant from Pooled to a Dedicated Spoke with zero dropped sessions?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'VPC cymbal-pattern-c-hub-vpc • Subnet cymbal-psc-nat-us-west1 (10.240.0.0/28)',
-    codeModules: 'workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md • workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py',
+    codeModules: 'pattern-c-hybrid-psc/case-study-and-solution-architecture.md • pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py',
     execCloudServices:
       'External ALB • Cloud Armor & IAP • Cloud Run Hybrid Router • Firestore Route Table • Private Service Connect (PSC) • Cloud Run / ADK Runtime • AlloyDB RLS & CMEK Spokes',
     execTechSummary:
@@ -1925,7 +1925,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws4-hub-and-spoke-demo-env-setup-topology': {
+  'pattern-c-hub-and-spoke-demo-env-setup-topology': {
     workstream: 'WS4',
     workstreamLabel: 'Workstream 4 • Pattern C: Hub-and-Spoke Demo Environment & PSC ServiceAttachment Topology (WS 4.2)',
     patternBadge: 'PATTERN C • PSC HUB & SPOKE',
@@ -1933,7 +1933,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we wire a central multi-tenant Hub VPC to dozens of isolated Enterprise Spoke VPCs using Google Cloud Private Service Connect (PSC) Service Attachments so spokes can reuse overlapping CIDRs (`10.40.0.0/20`) and never initiate reverse traffic into the hub?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'cymbal-pattern-c-hub-vpc • cymbal-psc-nat-us-west1 (PURPOSE=PRIVATE_SERVICE_CONNECT)',
-    codeModules: 'workstream-4-pattern-c-hybrid/4.2-hub-and-spoke-demo-env-setup.md • workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py',
+    codeModules: 'pattern-c-hybrid-psc/hub-and-spoke-demo-env-setup.md • pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py',
     execCloudServices:
       'Hub VPC (`cymbal-pattern-c-hub-vpc`) • Consumer PSC Forwarding Rule (`10.10.0.50`) • PSC `/28` NAT Subnet (`cymbal-psc-nat-us-west1`) • Producer `ServiceAttachment` • Internal ALB',
     execTechSummary:
@@ -2044,7 +2044,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Cloud VPC (`cymbal-pattern-c-hub-vpc`) (Blue Zone)',
         protocolAndMechanism:
           'Provisions the central Hub VPC and `10.10.0.0/20` subnet (`Private Google Access` enabled) hosting Direct VPC Egress from the Cloud Run Hybrid Router.',
-        codeAndResource: 'workstream-4-pattern-c-hybrid/4.2-hub-and-spoke-demo-env-setup.md',
+        codeAndResource: 'pattern-c-hybrid-psc/hub-and-spoke-demo-env-setup.md',
         verifiedOutcome: 'Verified live in `cymbal-ge-hub-2026`: `cymbal-pattern-c-hub-vpc`',
       },
       {
@@ -2113,7 +2113,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws4-zero-downtime-tier-upgrade-sequence': {
+  'pattern-c-zero-downtime-tier-upgrade-sequence': {
     workstream: 'WS4',
     workstreamLabel: 'Workstream 4 • Pattern C: Zero-Downtime Live Tier Upgrade Sequence (WS 4.5)',
     patternBadge: 'PATTERN C • ZERO-DOWNTIME UPGRADE',
@@ -2121,7 +2121,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we promote a live customer (RetailStream Corp) from the Standard Pooled tier (`Pattern A`) into a dedicated Enterprise PSC Spoke (`Pattern B/C`) mid-conversation with 0ms replication lag, 0 dropped sessions, and zero global state bleed?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'cymbal-multi-tenant-patterns-00003-wfh (/v1/patterns/c/migrate)',
-    codeModules: 'workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py • pattern_c_hybrid_router_and_migrator.py',
+    codeModules: 'pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py • pattern_c_hybrid_router_and_migrator.py',
     execCloudServices:
       'Cloud Run Hybrid Router • Firestore Atomic Routing Table • Private Service Connect (PSC) • Cloud KMS CMEK • Vertex AI Memory Bank & AlloyDB Replication',
     execTechSummary:
@@ -2301,7 +2301,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws4-terraform-hybrid-psc-blueprint-resource-graph': {
+  'pattern-c-terraform-hybrid-psc-blueprint-resource-graph': {
     workstream: 'WS4',
     workstreamLabel: 'Workstream 4 • Pattern C: Dual-Provider Terraform Hybrid PSC Blueprint Graph (WS 4.6)',
     patternBadge: 'PATTERN C • TERRAFORM PSC DAG',
@@ -2309,7 +2309,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do we codify both sides of the Pattern C Hybrid Hub-and-Spoke network—the central `google.hub` consumer VPC/endpoint and the isolated `google.spoke` producer VPC, `/24` PSC NAT subnet, and `ServiceAttachment`—in a single Terraform blueprint?',
     gcpProject: 'cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'google_compute_service_attachment • google_compute_forwarding_rule • cymbal-psc-nat-us-west1',
-    codeModules: 'workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}',
+    codeModules: 'pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}',
     execCloudServices:
       'Terraform Dual Provider (`google.hub` & `google.spoke`) • Hub VPC (`10.10.0.0/20`) • Spoke VPC (`10.40.0.0/20`) • PSC NAT Subnet (`10.40.240.0/24`) • `ServiceAttachment` • Consumer `ForwardingRule` (`10.10.0.50`)',
     execTechSummary:
@@ -2420,7 +2420,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Terraform `google.hub` & `google.spoke` (Blue & Yellow Zones)',
         protocolAndMechanism:
           'Declares two scoped Google provider configurations in `main.tf` so cross-project PSC producer and consumer resources deploy atomically.',
-        codeAndResource: 'workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf',
+        codeAndResource: 'pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf',
         verifiedOutcome: 'Eliminates multi-team manual ticket handoffs during spoke onboarding',
       },
       {
@@ -2489,7 +2489,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
     ],
   },
 
-  'ws5-decision-tree-and-agentic-triad': {
+  'decision-guide-tree-and-agentic-triad': {
     workstream: 'WS5',
     workstreamLabel: 'Workstream 5 • Executive Topology Decision Guide & The Multi-Tenant Agentic Triad (WS 5.1–5.2)',
     patternBadge: 'WORKSTREAM 5 • AGENTIC TRIAD',
@@ -2497,7 +2497,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
       'How do Chief Architects, CISOs, and CFOs select between Pattern A, Pattern B, and Pattern C—and how does the Multi-Tenant Agentic Triad balance Cryptographic Tenant Governance, Predictable FinOps COGS, and Zero-PII Observability across 1,000+ tenants?',
     gcpProject: 'cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)',
     runtimeTarget: 'enterprise-s2p-global • cymbal_agentic_finops_otel.tenant_telemetry_spans',
-    codeModules: 'workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md • workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md • blogs/ws5-decision-guide-and-agentic-triad.md',
+    codeModules: 'decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md • decision-guide-agentic-triad/capstone-backlog-and-ga-roadmap.md • blogs/decision-guide-agentic-triad.md',
     execCloudServices:
       'Cloud Run / ADK Runtime • Google ADK • Gemini 2.5 Flash & Gemma 3 • Cloud Armor & IAP • Model Armor & SDP • Memorystore for Valkey • AlloyDB RLS & Cloud KMS CMEK • BigQuery OTel',
     execTechSummary:
@@ -2608,7 +2608,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Executive Topology Decision Matrix (Blue Zone)',
         protocolAndMechanism:
           'Evaluates regulatory blast-radius mandates (Q1 → Pattern B) and multi-tiered SaaS packaging (Q2 → Pattern A vs. Pattern C) on an 80% shared codebase.',
-        codeAndResource: 'workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md • 5.2-capstone-backlog-and-ga-roadmap.md',
+        codeAndResource: 'decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md • 5.2-capstone-backlog-and-ga-roadmap.md',
         verifiedOutcome: 'Eliminates architectural forks; isolation is a per-tenant configuration',
       },
       {
@@ -2635,7 +2635,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Per-Tenant Project & VPC-SC + Dedicated Agent & Gemma 3 (Coral Column)',
         protocolAndMechanism:
           'Wraps regulated Enterprise projects in VPC Service Controls and IAM Principal Access Boundaries with live Cloud KMS CMEK kill-switch verification (`HTTP 423`).',
-        codeAndResource: 'workstream-3-pattern-b-siloed (Terraform module 3.6 • 6/6 PASS)',
+        codeAndResource: 'pattern-b-sovereign-silo (Terraform module 3.6 • 6/6 PASS)',
         verifiedOutcome: 'Satisfies OCC/FDIC, HIPAA, and public-sector physical isolation audits',
       },
       {
@@ -2644,7 +2644,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Shared Agent Engine Pool + Shared AlloyDB & BigQuery RLS (Amber Column)',
         protocolAndMechanism:
           'Co-hosts commercial tenants on a single shared Agent Engine pool (`120 RPM • 4k cap • 90% cache`) and shared AlloyDB/BigQuery tables with `FORCE ROW LEVEL SECURITY`.',
-        codeAndResource: 'workstream-2-pattern-a-pooled (Terraform module 2.6 • 10/10 PASS)',
+        codeAndResource: 'pattern-a-pooled (Terraform module 2.6 • 10/10 PASS)',
         verifiedOutcome: 'High-density SaaS economics with 0 cross-tenant rows or sessions leaked',
       },
       {
@@ -2653,7 +2653,7 @@ const DIAGRAM_FLOW_SPECIFICATIONS = {
         route: 'Hybrid Router & PSC Hub + 3-Phase Live Tier Migrator (Slate Column)',
         protocolAndMechanism:
           'Bridges the central hub to dedicated spokes over unidirectional PSC (`10.10.0.50`) and promotes live tenants (`SHADOW_SYNC` → `ATOMIC_CUTOVER` → `DRAIN_AND_VERIFY`).',
-        codeAndResource: 'workstream-4-pattern-c-hybrid (Terraform module 4.6 • 4/4 PASS)',
+        codeAndResource: 'pattern-c-hybrid-psc (Terraform module 4.6 • 4/4 PASS)',
         verifiedOutcome: 'Zero-downtime Standard → Enterprise promotion with 0 dropped sessions',
       },
       {
@@ -2916,9 +2916,9 @@ function renderDiagramFlowMarkdown(flow) {
   lines.push(`* **Architectural & Business Outcome (${flow.outcomeTitle})**: ${flow.outcomeBody}`);
   lines.push('');
   const zoneHeading =
-    flow.id === 'ws2-pattern-a-pooled-5hop-architecture'
+    flow.id === 'pattern-a-pooled-5hop-architecture'
       ? '#### 4-Zone Single Shared Pooled Plane Architecture Summary (Rule 53G `pooled-shared-plane`)'
-      : flow.id === 'ws5-decision-tree-and-agentic-triad'
+      : flow.id === 'decision-guide-tree-and-agentic-triad'
         ? '#### 5-Zone 2-Question Decision Tree & 3-Outcome Architecture Summary (Rule 53G `decision-tree-3-outcome`)'
         : '#### 4-Zone Hub-and-Spoke Architecture Summary (Rule 53G `hub-2-spoke`)';
   lines.push(zoneHeading);
@@ -2967,20 +2967,20 @@ function upsertMarkdownSection(filePath, sectionMarkdown) {
 
 function main() {
   const canonicalOrder = [
-    'ws1-multi-tenant-taxonomy-overview',
-    'ws1-cloud-arch-center-5hop-baseline',
-    'ws2-pattern-a-pooled-5hop-architecture',
-    'ws2-demo-env-and-3p-auth-sandbox-topology',
-    'ws2-pattern-a-breach-defense-sequence',
-    'ws2-terraform-starter-resource-graph',
-    'ws3-pattern-b-sovereign-silos-architecture',
-    'ws3-multi-project-silo-and-cmek-setup-topology',
-    'ws3-terraform-silo-blueprint-resource-graph',
-    'ws4-pattern-c-hybrid-psc-and-migration',
-    'ws4-hub-and-spoke-demo-env-setup-topology',
-    'ws4-zero-downtime-tier-upgrade-sequence',
-    'ws4-terraform-hybrid-psc-blueprint-resource-graph',
-    'ws5-decision-tree-and-agentic-triad',
+    'pattern-a-multi-tenant-taxonomy-overview',
+    'pattern-a-cloud-arch-center-5hop-baseline',
+    'pattern-a-pooled-5hop-architecture',
+    'pattern-a-demo-env-and-3p-auth-sandbox-topology',
+    'pattern-a-breach-defense-sequence',
+    'pattern-a-terraform-starter-resource-graph',
+    'pattern-b-sovereign-silos-architecture',
+    'pattern-b-multi-project-silo-and-cmek-setup-topology',
+    'pattern-b-terraform-silo-blueprint-resource-graph',
+    'pattern-c-hybrid-psc-and-migration',
+    'pattern-c-hub-and-spoke-demo-env-setup-topology',
+    'pattern-c-zero-downtime-tier-upgrade-sequence',
+    'pattern-c-terraform-hybrid-psc-blueprint-resource-graph',
+    'decision-guide-tree-and-agentic-triad',
   ];
   const orderedBlueprints = [...ALL_BLUEPRINTS].sort(
     (a, b) => canonicalOrder.indexOf(a.id) - canonicalOrder.indexOf(b.id)
@@ -3010,11 +3010,11 @@ function main() {
 
   // Sync into blogs/ws1..ws5*.md
   const wsBlogMap = {
-    WS1: 'blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md',
-    WS2: 'blogs/ws2-pattern-a-pooled-architecture.md',
-    WS3: 'blogs/ws3-pattern-b-sovereign-silos.md',
-    WS4: 'blogs/ws4-pattern-c-hybrid-dynamic-tiering.md',
-    WS5: 'blogs/ws5-decision-guide-and-agentic-triad.md',
+    WS1: 'blogs/pattern-a-pooled.md',
+    WS2: 'blogs/pattern-a-pooled.md',
+    WS3: 'blogs/pattern-b-sovereign-silo.md',
+    WS4: 'blogs/pattern-c-hybrid-psc.md',
+    WS5: 'blogs/decision-guide-agentic-triad.md',
   };
   for (const [, relPath] of Object.entries(wsBlogMap)) {
     const mdSection =
@@ -3022,8 +3022,8 @@ function main() {
     upsertMarkdownSection(path.join(ROOT_DIR, relPath), mdSection);
   }
 
-  // Sync into docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md
-  const masterGuidePath = path.join(ROOT_DIR, 'docs', 'END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md');
+  // Sync into docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md
+  const masterGuidePath = path.join(ROOT_DIR, 'docs', 'MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md');
   if (fs.existsSync(masterGuidePath)) {
     const allSection = [
       '## Appendix E — Complete Agentic & Technical Flows for All 14 Architecture Diagrams (WS1–WS5)',

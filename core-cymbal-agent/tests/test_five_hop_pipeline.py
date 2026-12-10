@@ -38,11 +38,11 @@ def _load_mod(name: str, rel_path: str):
 
 pattern_b_mod = _load_mod(
     "pattern_b_siloed_service",
-    "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py",
+    "pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py",
 )
 pattern_c_mod = _load_mod(
     "pattern_c_hybrid_router_and_migrator",
-    "workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py",
+    "pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
 )
 
 

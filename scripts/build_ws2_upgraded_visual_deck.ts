@@ -37,7 +37,7 @@ import {
 } from './build_editable_slide_decks';
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'ws2-12slide-visual-deck.pptx');
+const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'pattern-a-pooled-12slide-master-deck.pptx');
 
 const pptx = newDeck('Multi-Tenant Agentic AI on Google Cloud: Pattern A High-Density Pooled Architecture');
 
@@ -790,7 +790,7 @@ function buildSlide07_L1Logical() {
 // ============================================================================
 async function buildSlide08_Figure1() {
   nextSlideNum();
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws2-pattern-a-pooled-5hop-architecture.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-a-pooled-5hop-architecture.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -798,7 +798,7 @@ async function buildSlide08_Figure1() {
     'WS2',
     'WS2 • ACT II: Figure 1',
     'Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance',
-    'ws2-pattern-a-pooled-5hop-architecture',
+    'pattern-a-pooled-5hop-architecture',
     undefined,
     [
       'Official Google Cloud Architecture Center high-density pooled reference blueprint.',
@@ -807,7 +807,7 @@ async function buildSlide08_Figure1() {
       'Vertex AI ContextCacheConfig sharing 32k-token runbook prefix at 90% discount (89.1% net turn COGS savings).',
       'AlloyDB for PostgreSQL with transactional SET LOCAL app.current_tenant_id and FORCE ROW LEVEL SECURITY.'
     ],
-    'diagrams/ws2-pattern-a-pooled-5hop-architecture.drawio',
+    'diagrams/pattern-a-pooled-5hop-architecture.drawio',
     true
   );
 }
@@ -817,7 +817,7 @@ async function buildSlide08_Figure1() {
 // ============================================================================
 async function buildSlide09_Figure2() {
   nextSlideNum();
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws2-pattern-a-breach-defense-sequence.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-a-breach-defense-sequence.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -825,7 +825,7 @@ async function buildSlide09_Figure2() {
     'WS2',
     'WS2 • ACT II: Figure 2',
     'Pattern A: 10-Point Cross-Tenant Breach Simulation & Cryptographic Defense Matrix',
-    'ws2-pattern-a-breach-defense-sequence',
+    'pattern-a-breach-defense-sequence',
     undefined,
     [
       '10-point red-team breach simulation verifying end-to-end cryptographic defense-in-depth.',
@@ -834,7 +834,7 @@ async function buildSlide09_Figure2() {
       'Hop 3 Valkey atomic token bucket caps 120/600 RPM; Hop 4 Model Armor blocks jailbreaks.',
       'Hop 5 AlloyDB RLS and BigQuery OTel guarantee 0 cross-tenant rows read across 1,000 tenants.'
     ],
-    'diagrams/ws2-pattern-a-breach-defense-sequence.drawio',
+    'diagrams/pattern-a-breach-defense-sequence.drawio',
     true
   );
 }
@@ -844,7 +844,7 @@ async function buildSlide09_Figure2() {
 // ============================================================================
 async function buildSlide10_Figure3() {
   nextSlideNum();
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws2-demo-env-and-3p-auth-sandbox-topology.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-a-demo-env-and-3p-auth-sandbox-topology.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -852,7 +852,7 @@ async function buildSlide10_Figure3() {
     'WS2',
     'WS2 • ACT II: Figure 3',
     'Pattern A Demo Environment & 3P Auth Sandbox: Multi-IdP Ingress & Valkey Tenant Config',
-    'ws2-demo-env-and-3p-auth-sandbox-topology',
+    'pattern-a-demo-env-and-3p-auth-sandbox-topology',
     undefined,
     [
       'Multi-IdP federated ingress supporting Google Cloud Identity and Microsoft Entra ID.',
@@ -861,7 +861,7 @@ async function buildSlide10_Figure3() {
       'Firestore tenant configuration database caching tenant tier metadata and VPC-SC perimeter boundaries.',
       'Valkey cluster providing in-memory JTI deny-list lookups in ~3ms.'
     ],
-    'diagrams/ws2-demo-env-and-3p-auth-sandbox-topology.drawio',
+    'diagrams/pattern-a-demo-env-and-3p-auth-sandbox-topology.drawio',
     true
   );
 }
@@ -871,7 +871,7 @@ async function buildSlide10_Figure3() {
 // ============================================================================
 async function buildSlide11_Figure4() {
   nextSlideNum();
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws2-terraform-starter-resource-graph.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-a-terraform-starter-resource-graph.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -879,7 +879,7 @@ async function buildSlide11_Figure4() {
     'WS2',
     'WS2 • ACT II: Figure 4',
     'Pattern A 1-Click Terraform Starter: Cloud Armor → Cloud Run v2 → Valkey → AlloyDB',
-    'ws2-terraform-starter-resource-graph',
+    'pattern-a-terraform-starter-resource-graph',
     undefined,
     [
       '1-click modular Terraform blueprint provisioning the complete Pattern A infrastructure in <12 minutes.',
@@ -888,7 +888,7 @@ async function buildSlide11_Figure4() {
       'Configures BigQuery datasets and OpenTelemetry collector export pipelines for per-tenant FinOps.',
       'Enables reproducible dev, staging, and prod multi-tenant environments with zero drift.'
     ],
-    'diagrams/ws2-terraform-starter-resource-graph.drawio',
+    'diagrams/pattern-a-terraform-starter-resource-graph.drawio',
     true
   );
 }

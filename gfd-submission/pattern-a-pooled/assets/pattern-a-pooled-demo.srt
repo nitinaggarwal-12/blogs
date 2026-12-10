@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,000
+Requests verify BYO IdP tokens at ingress, run in isolated Brain and gVisor Hands, and exit through a mandatory Egress Agent Gateway.
+
+2
+00:00:06,000 --> 00:00:12,000
+Binding app.current_tenant with is_local=true under FORCE RLS keeps peer rows invisible even against injected predicates.
+
+3
+00:00:12,000 --> 00:00:19,000
+Every pull request validates header anti-spoofing, registry pruning, Memory Bank scoping, RLS, and Redis HTTP 429 bulkheads.
+
+4
+00:00:19,000 --> 00:00:26,000
+Identical engine-enforced row filtering narrows six pooled rows down to two caller-tenant rows with no application WHERE clause.

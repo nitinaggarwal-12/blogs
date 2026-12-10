@@ -1,6 +1,6 @@
 /**
  * Workstream 2.2 — Demo Environment & 3P Auth Sandbox Provisioning Topology (Pattern A — Pooled)
- * Source of truth: workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md
+ * Source of truth: pattern-a-pooled/demo-env-and-3p-auth-sandbox.md
  *
  * Hub-and-spoke reading:
  *   Top user box ....... Platform operator bootstrapping the shared demo env
@@ -10,11 +10,11 @@
  *   Right spoke ........ RetailStream Corp sandbox wiring (Microsoft Entra ID + SharePoint/ServiceNow 3LO)
  */
 export default {
-  id: 'ws2-demo-env-and-3p-auth-sandbox-topology',
+  id: 'pattern-a-demo-env-and-3p-auth-sandbox-topology',
   badge: 'WORKSTREAM 2.2 • DEMO ENV & 3P AUTH SANDBOX',
   title: 'Pattern A Demo Environment & 3P Auth Sandbox: Pooled Project, Federated IdPs, OAuth 2LO/3LO Apps, Valkey & Firestore Tenant Config',
   subtitle: 'Live Verified in cymbal-build-sandbox (us-west1) • Seeding FinVault Bank (Google OIDC + Jira) & RetailStream Corp (Entra ID + SharePoint/ServiceNow)',
-  workstreamDir: 'workstream-2-pattern-a-pooled/diagrams',
+  workstreamDir: 'pattern-a-pooled/diagrams',
   topUserTitle: 'Cymbal Platform Operator',
   topUserSub: 'gcloud bootstrap + IdP admin consoles',
   step1LeftLabel: 'Bootstrap',
