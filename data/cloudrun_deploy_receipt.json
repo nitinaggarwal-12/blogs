@@ -6,19 +6,19 @@
   "buildProject": "ramp-portal-dev",
   "runProject": "ramp-portal-dev",
   "region": "us-west1",
-  "latestReadyRevisionName": "ge-blogs-00226-fl8",
-  "latestCreatedRevisionName": "ge-blogs-00226-fl8",
+  "latestReadyRevisionName": "ge-blogs-00227-xlh",
+  "latestCreatedRevisionName": "ge-blogs-00227-xlh",
   "readyStatus": "True",
   "trafficPercent": 100,
-  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261204-041735-light-clean",
+  "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261210-012611-light-clean",
   "entrypointCmd": [
     "python3",
     "-B",
     "server.py"
   ],
   "startupProbeLog": "Default STARTUP TCP probe succeeded after 1 attempt for container \"ge-blogs-1\" on port 8080.",
-  "verifiedAt": "2026-12-04T04:22:27Z",
-  "atlasDiagramsCount": 67,
+  "verifiedAt": "2026-12-10T01:31:12Z",
+  "atlasDiagramsCount": 68,
   "certifiedDiagramsCount": 14,
   "workstreamsCount": 5,
   "verifiedLiveGcpConsoleRetinaCount": 19,
@@ -26,15 +26,15 @@
   "verifiedTotalRetinaCount": 25,
   "gcpConsoleCapturesPendingSsoCount": 0,
   "currentRevisionVerification": {
-    "revision": "ge-blogs-00226-fl8",
-    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261204-041735-light-clean",
-    "verifiedAt": "2026-12-04T04:22:27Z",
+    "revision": "ge-blogs-00227-xlh",
+    "image": "us-west1-docker.pkg.dev/ramp-portal-dev/cloud-run-source-deploy/ge-blogs:v20261210-012611-light-clean",
+    "verifiedAt": "2026-12-10T01:31:12Z",
     "controlPlaneReady": true,
     "startupProbeSucceeded": true,
     "startupProbeLog": "Default STARTUP TCP probe succeeded after 1 attempt for container \"ge-blogs-1\" on port 8080.",
     "beyondCorpEdgeUrl": "https://ge-blogs-248990048888.cr.gclb.goog",
     "beyondCorpEdgeStatus": 302,
-    "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-11) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
+    "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-16) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
     "inVpcOidcJobStatus": "RUN_JOBS_RUN_GRANTED_READY",
     "inVpcOidcJobNote": "run.jobs.run is granted on ramp-portal-dev/jobs/cloudrun-live-e2e-verifier."
   },
@@ -93,6 +93,6 @@
       }
     ],
     "historicalRevision": true,
-    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00226-fl8."
+    "note": "Historical probe from ge-blogs-00038-f99 (2026-10-30T13:20:00Z); see currentRevisionVerification for ge-blogs-00227-xlh."
   }
 }
