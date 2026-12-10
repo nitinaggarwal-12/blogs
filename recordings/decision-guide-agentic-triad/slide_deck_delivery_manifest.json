@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.1.0",
+  "blogSlug": "decision-guide-agentic-triad",
+  "wsKey": "DECISION_GUIDE",
+  "videoType": "slide_deck_delivery",
+  "chromeVersion": "v2-clean-exec",
+  "title": "Part 4 · Topology Decision Guide & Multi-Agent Catalog · Digital Twin Slide Presentation",
+  "subtitle": "12-Slide Unified Master Deck · 2-Question Selector, Monotonic A2A Delegation, Dynamic Skills & Keyless Federation",
+  "audience": "external",
+  "externalReady": true,
+  "ready": true,
+  "qaPass": true,
+  "presenterName": "AI Digital Twin · Google Cloud",
+  "previewBadge": "AI-GENERATED DIGITAL TWIN",
+  "personaId": "cloud-ai-digital-twin",
+  "twinEngine": "models/omni_1p2",
+  "pacingMode": "humanized_expressive_xfade_0.45s",
+  "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
+  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (12 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery; not a live screen capture)",
+  "videoUrl": "/recordings/decision-guide-agentic-triad/slide_deck_delivery_recording.mp4",
+  "posterUrl": "/recordings/decision-guide-agentic-triad/slide_deck_delivery_poster.jpg",
+  "captionsUrl": "/recordings/decision-guide-agentic-triad/slide_captions.vtt",
+  "googleSlidesUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit",
+  "pptxUrl": "/slides/decision-guide-agentic-triad-12slide-master-deck.pptx",
+  "downloadFilename": "decision-guide-agentic-triad_slide_deck_delivery.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioSampleRateHz": 48000,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "fileSizeBytes": 8426980,
+  "durationSec": 105.79,
+  "slidesCount": 12,
+  "videoSha256": "ebc5d32964df0305b72a960bf84a6ac78eac09060d42d5cad1f6e2055bdd0a30",
+  "posterSha256": "47b49f6740002edfce251d658d3160ed6ac21eb95fbef90876ca703dc979d0ac",
+  "containerChapterCount": 12,
+  "mp4ArtistTag": "AI Digital Twin · Google Cloud",
+  "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
+  "generatedAt": "2026-12-10T06:28:34.476Z",
+  "chapters": [
+    {
+      "chapterNum": 1,
+      "shortTitle": "Decision Guide Cover",
+      "title": "Topology Decision Guide & Multi-Agent A2A Catalog",
+      "surface": "Slide 1 of 12 · Executive Cover",
+      "phaseBadge": "SLIDE 1/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 1 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_01.png",
+      "script": "Hi everyone! Let's bring the series together with our 2-question selector, multi-agent A2A catalog, and keyless cloud federation.",
+      "metrics": [
+        "2-Question Binary Selector",
+        "80% Shared Governance Core",
+        "30 / 30 Multi-Cloud Flows PASS"
+      ],
+      "startSec": 0,
+      "endSec": 9,
+      "durationSec": 9
+    },
+    {
+      "chapterNum": 2,
+      "shortTitle": "Scale & A2A Traps",
+      "title": "Why Ad-Hoc Tier Picking & Naive A2A Break Multi-Tenant Scale",
+      "surface": "Slide 2 of 12 · The Problem",
+      "phaseBadge": "SLIDE 2/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 2 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_02.png",
+      "script": "Without objective gates, teams over-silo accounts, escalate sub-agent privileges, and scatter static third-party cloud keys.",
+      "metrics": [
+        "Stop Subjective Silo Sprawl",
+        "Close Confused-Deputy A2A",
+        "Eliminate Static Cloud Keys"
+      ],
+      "startSec": 9,
+      "endSec": 17.708,
+      "durationSec": 8.708
+    },
+    {
+      "chapterNum": 3,
+      "shortTitle": "Live A2A Hub Proof",
+      "title": "Live Proof: Point-to-Point Connectors -> Authenticated A2A Triad Hub",
+      "surface": "Slide 3 of 12 · Early Live Proof",
+      "phaseBadge": "SLIDE 3/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 3 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_03.png",
+      "script": "Here's live Google Cloud Console proof replacing manual connectors with 4 authenticated Cloud Run A2A and MCP services.",
+      "metrics": [
+        "BEFORE: Manual Per-Endpoint Setup",
+        "AFTER: 4 Auth Cloud Run Services",
+        "Require Authentication Enforced"
+      ],
+      "startSec": 17.708,
+      "endSec": 25.333,
+      "durationSec": 7.625
+    },
+    {
+      "chapterNum": 4,
+      "shortTitle": "Selector & A2A Map",
+      "title": "Part 4A: Two-Question Selector & Multi-Agent A2A Topology",
+      "surface": "Slide 4 of 12 · Unified Topology",
+      "phaseBadge": "SLIDE 4/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 4 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_04.png",
+      "script": "2 binary questions route every contract to Pool, Hybrid, or Silo while sharing one A2A catalog and federation gateway.",
+      "metrics": [
+        "Q1 Sovereignty -> Pattern B",
+        "Q2 Data Residency -> Pattern C",
+        "Default Commercial -> Pattern A"
+      ],
+      "startSec": 25.333,
+      "endSec": 33.042,
+      "durationSec": 7.708
+    },
+    {
+      "chapterNum": 5,
+      "shortTitle": "Quick-Ref Matrix",
+      "title": "Part 4B: What & When to Use Across Patterns A, B, C & A2A",
+      "surface": "Slide 5 of 12 · Executive Playbook",
+      "phaseBadge": "SLIDE 5/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 5 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_05.png",
+      "script": "Here's your 1-page decision matrix: start commercial deals in Pattern A, graduate live to Hybrid, and stamp Silos for regulators.",
+      "metrics": [
+        "Zero Code Rewrites (A / B / C)",
+        "Start Small -> Graduate Live",
+        "Complete A2A & Federation Table"
+      ],
+      "startSec": 33.042,
+      "endSec": 40.5,
+      "durationSec": 7.458
+    },
+    {
+      "chapterNum": 6,
+      "shortTitle": "A2A & Cloud Skills",
+      "title": "Monotonic A2A Delegation & Zero-Rebuild Cloud Storage Skills",
+      "surface": "Slide 6 of 12 · Multi-Agent Security",
+      "phaseBadge": "SLIDE 6/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 6 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_06.png",
+      "script": "We're re-verifying context tokens and SPIFFE certificates on every A2A hop while loading SHA-256 pinned skills with zero rebuilds.",
+      "metrics": [
+        "HTTP 403 Catalog Pruning",
+        "SHA-256 Pinned Cloud Skills",
+        "Zero-Credential gVisor Hands"
+      ],
+      "startSec": 40.5,
+      "endSec": 49.875,
+      "durationSec": 9.375
+    },
+    {
+      "chapterNum": 7,
+      "shortTitle": "Memory, STS & RBAC",
+      "title": "Agent-Scoped Memory, Keyless OIDC STS & 4-Engine Data RBAC",
+      "surface": "Slide 7 of 12 · Data & Federation",
+      "phaseBadge": "SLIDE 7/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 7 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_07.png",
+      "script": "Memory Bank scopes by agent ID, keyless OIDC tokens federate to AWS without static secrets, and 4 databases enforce RBAC.",
+      "metrics": [
+        "4-Key Memory Bank Scope",
+        "Keyless OIDC -> AWS STS",
+        "4-Engine Tenant + Agent RBAC"
+      ],
+      "startSec": 49.875,
+      "endSec": 59.667,
+      "durationSec": 9.792
+    },
+    {
+      "chapterNum": 8,
+      "shortTitle": "Pattern Invariants",
+      "title": "PART 4 · Architecture Pattern Selector & Universal Invariants",
+      "surface": "Slide 8 of 12 · Reference Architecture",
+      "phaseBadge": "SLIDE 8/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 8 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_08.png",
+      "script": "Across every tier, 3 invariants never fork: governed gateways to Model Garden, 80 percent shared code, and Zero-PII FinOps.",
+      "metrics": [
+        "Invariant 1: Ingress + Egress PEP",
+        "Invariant 2: 80% Shared Core",
+        "Invariant 3: Zero-PII FinOps"
+      ],
+      "startSec": 59.667,
+      "endSec": 69.042,
+      "durationSec": 9.375
+    },
+    {
+      "chapterNum": 9,
+      "shortTitle": "ThoughtSpot & FinOps",
+      "title": "Live Proof: Governed ThoughtSpot BI & Zero-PII BigQuery OTel Ledger",
+      "surface": "Slide 9 of 12 · Live Multi-Cloud Proof",
+      "phaseBadge": "SLIDE 9/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 9 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_09.png",
+      "script": "You'll see single-domain ThoughtSpot BI on the left and our live BigQuery Zero-PII OpenTelemetry chargeback table on the right.",
+      "metrics": [
+        "ThoughtSpot 3LO Single-Domain",
+        "BigQuery otel_finops_chargeback",
+        "raw_pii_logged = FALSE"
+      ],
+      "startSec": 69.042,
+      "endSec": 78.458,
+      "durationSec": 9.417
+    },
+    {
+      "chapterNum": 10,
+      "shortTitle": "Agent Card & 30/30",
+      "title": "Tenant-Scoped A2A Agent Card & 30/30 Multi-Cloud Verification",
+      "surface": "Slide 10 of 12 · Code & Verification",
+      "phaseBadge": "SLIDE 10/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 10 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_10.png",
+      "script": "Each private specialist publishes a fail-closed Agent Card, and our verification suite passes all 30 multi-cloud SaaS flows.",
+      "metrics": [
+        "/.well-known/agent.json 403 Deny",
+        "30 / 30 Multi-Cloud SaaS PASS",
+        "60 / 60 Positive & Negative Tests"
+      ],
+      "startSec": 78.458,
+      "endSec": 87.208,
+      "durationSec": 8.75
+    },
+    {
+      "chapterNum": 11,
+      "shortTitle": "A2A Limits & Fit",
+      "title": "A2A Latency Budgets, Skill Pinning & When One Agent Wins",
+      "surface": "Slide 11 of 12 · Limits & Trade-Offs",
+      "phaseBadge": "SLIDE 11/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 11 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_11.png",
+      "script": "It's smart to cap synchronous A2A at 2 hops, always pin skill hashes, and keep simple workflows inside 1 governed agent.",
+      "metrics": [
+        "Cap Sync A2A at <= 2 Hops",
+        "Always Pin Skill SHA-256 Digests",
+        "1 Agent Beats Unneeded Graphs"
+      ],
+      "startSec": 87.208,
+      "endSec": 96.75,
+      "durationSec": 9.542
+    },
+    {
+      "chapterNum": 12,
+      "shortTitle": "2-Week A2A Pilot",
+      "title": "Classify Your Portfolio & Ship Your First Governed A2A Triad",
+      "surface": "Slide 12 of 12 · Next Steps",
+      "phaseBadge": "SLIDE 12/12",
+      "displayUrl": "Part 4 Architecture Deck · Slide 12 of 12",
+      "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_12.png",
+      "script": "Within 2 weeks, you'll classify your customer portfolio and ship a governed multi-agent Triad live. Thanks for watching.",
+      "metrics": [
+        "Days 1-4: Q1/Q2 Portfolio Map",
+        "Days 5-9: 3-Service A2A Triad",
+        "Days 10-14: Skills + BigQuery OTel"
+      ],
+      "startSec": 96.75,
+      "endSec": 105.792,
+      "durationSec": 9.042
+    }
+  ]
+}

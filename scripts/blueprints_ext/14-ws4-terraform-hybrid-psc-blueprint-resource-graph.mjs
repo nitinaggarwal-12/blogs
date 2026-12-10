@@ -1,13 +1,13 @@
 /**
  * Workstream 4.6 — Terraform Hybrid PSC Blueprint: Resource Graph (Pattern C)
- * Grounded in: workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}
+ * Grounded in: pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/{main.tf,variables.tf,README.md,terraform.tfvars.example}
  */
 export default {
-  id: 'ws4-terraform-hybrid-psc-blueprint-resource-graph',
+  id: 'pattern-c-terraform-hybrid-psc-blueprint-resource-graph',
   badge: 'WORKSTREAM 4.6 • TERRAFORM HYBRID PSC RESOURCE GRAPH',
   title: 'Terraform Hybrid PSC Blueprint Resource Graph: Hub VPC → Consumer PSC Endpoint → Producer ServiceAttachment in Enterprise Spoke',
   subtitle: 'main.tf (google >= 5.30.0) • Live Verified cymbal-pattern-c-hub-vpc, /28 PSC NAT cymbal-psc-nat-us-west1 & cymbal-pattern-c-finvault-spoke-vpc',
-  workstreamDir: 'workstream-4-pattern-c-hybrid/diagrams',
+  workstreamDir: 'pattern-c-hybrid-psc/diagrams',
   topUserTitle: 'Terraform Operator',
   topUserSub: 'init -> plan -> apply (README)',
   step1LeftLabel: 'terraform apply',

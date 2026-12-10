@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 885" style="width:100%;height:auto;display:block;background:#FFFFFF;">
+  <defs>
+    <filter id="v7Shadow" x="-8%" y="-8%" width="120%" height="124%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+
+    <marker id="arr_111827_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#111827"/>
+    </marker>
+    <marker id="arr_111827_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#111827"/>
+    </marker>
+    <marker id="arr_5C90CF_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#5C90CF"/>
+    </marker>
+    <marker id="arr_5C90CF_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#5C90CF"/>
+    </marker>
+    <marker id="arr_529361_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#529361"/>
+    </marker>
+    <marker id="arr_529361_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#529361"/>
+    </marker>
+    <marker id="arr_EABA2E_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#EABA2E"/>
+    </marker>
+    <marker id="arr_EABA2E_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#EABA2E"/>
+    </marker>
+    <marker id="arr_DD726F_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DD726F"/>
+    </marker>
+    <marker id="arr_DD726F_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#DD726F"/>
+    </marker>
+    <marker id="arr_64748B_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr_64748B_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr_B02A2A_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B02A2A"/>
+    </marker>
+    <marker id="arr_B02A2A_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#B02A2A"/>
+    </marker>
+    <marker id="arr_1558B0_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1558B0"/>
+    </marker>
+    <marker id="arr_1558B0_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#1558B0"/>
+    </marker>
+    <marker id="arr_1D6F34_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1D6F34"/>
+    </marker>
+    <marker id="arr_1D6F34_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#1D6F34"/>
+    </marker>
+    <marker id="arr_D1615E_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D1615E"/>
+    </marker>
+    <marker id="arr_D1615E_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#D1615E"/>
+    </marker>
+    <marker id="arr_B42318_end" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B42318"/>
+    </marker>
+    <marker id="arr_B42318_start" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1 5 L 10 8.8 z" fill="#B42318"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="885" fill="#FFFFFF"/>
+  <rect data-node-id="hdr_bar" x="42" y="38" width="1516" height="40" rx="10" fill="#164DA7"/>
+  <text x="60" y="63" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Google Cloud Multi-Tenant AI (ISV / SaaS) · Part 3B (Pattern C): Pattern C2 · Tier-Based Hybrid Bridge</text>
+  <text x="1542" y="62" text-anchor="end" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#D9E6FA">Unified Control Plane · Dynamic Tier Routing · Per-Tenant Enterprise Silo (CMEK + GSU) vs. Pooled Standard Tier (RLS)</text>
+  <rect data-node-id="z_ing" x="42" y="96" width="118" height="616" rx="10" fill="#FFFFFF" stroke="#A8B2C0" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="53" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#526071">TENANT INGRESS</text>
+  <rect data-node-id="z_ctrl" x="180" y="96" width="358" height="616" rx="10" fill="#FFFFFF" stroke="#A8B2C0" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="191" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#526071">SAAS INGRESS &amp; SERVICE ENTRY (proj-saas-ingress-prod)</text>
+  <rect data-node-id="z_silo" x="644" y="96" width="914" height="298" rx="10" fill="#FCFDFF" stroke="#6C9AD3" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="655" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#164DA7">Dedicated Enterprise Silo (1 Project / Tenant · e.g., proj-tenant-a-prod)</text>
+  <rect x="1054" y="102" width="211" height="18" rx="9" fill="#FFFFFF" stroke="#64748B" stroke-width="0.9"/>
+  <text x="1159.5" y="114.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" fill="#1F2937">Physical Isolation · Per-Tenant CMEK</text>
+  <rect data-node-id="z_pool" x="644" y="414" width="914" height="298" rx="10" fill="#FAFDFB" stroke="#63A574" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="655" y="432" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#1B632E">Shared High-Density Pooled Project · proj-shared-pool-prod</text>
+  <rect x="982" y="420" width="206" height="18" rx="9" fill="#E7F4EA" stroke="#529361" stroke-width="0.9"/>
+  <text x="1085" y="432.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" fill="#1B632E">Logical Multi-Tenancy · Shared Pool</text>
+  <rect data-node-id="ta" x="52" y="164" width="92" height="86" rx="13" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="98.0" y="191.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#0E4998">Tenant A</text>
+  <text x="98.0" y="204.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#1B62B8">Enterprise Tier</text>
+  <text x="98.0" y="217.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#3A4452">Okta (OIDC)</text>
+  <text x="98.0" y="229.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#3A4452">Own silo project</text>
+  <rect data-node-id="tb" x="52" y="306" width="92" height="86" rx="13" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="98.0" y="333.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#0E4998">Tenant B</text>
+  <text x="98.0" y="346.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#1B62B8">Enterprise Tier</text>
+  <text x="98.0" y="359.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#3A4452">Entra ID (SAML)</text>
+  <text x="98.0" y="370.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#3A4452">Own silo project</text>
+  <rect data-node-id="tc" x="52" y="512" width="92" height="88" rx="13" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="98.0" y="546.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#1B632E">Tenants C &amp; D</text>
+  <text x="98.0" y="559.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#247038">Standard Tier</text>
+  <text x="98.0" y="572.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#2E4234">Self-Serve SSO</text>
+  <rect data-node-id="wif" x="204" y="132" width="138" height="102" rx="15" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="273.0" y="159.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#8B6200">Customer BYO IdP</text>
+  <text x="273.0" y="173.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#8B6200">Federation</text>
+  <text x="273.0" y="187.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#9C6E00">Okta · Entra · Ping</text>
+  <text x="273.0" y="202.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4A4128">Cloud Identity Platform</text>
+  <text x="273.0" y="215.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4A4128">Issuer-bound OIDC/SAML</text>
+  <rect data-node-id="ing_gw" x="204" y="294" width="138" height="104" rx="16" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5" filter="url(#v7Shadow)"/>
+  <text x="273.0" y="322.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#111827">API Ingress</text>
+  <text x="273.0" y="336.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#111827">Gateway</text>
+  <text x="273.0" y="350.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1E4E8C">Cloud Run · IAP / Apigee</text>
+  <text x="273.0" y="365.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4B5563">WAF+ALB · Opt. CTA</text>
+  <text x="273.0" y="378.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4B5563">Verifies BYO IdP + DPoP</text>
+  <rect data-node-id="ctrl_p" x="372" y="294" width="146" height="104" rx="16" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="445.0" y="315.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#0E4998">SaaS Service</text>
+  <text x="445.0" y="329.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#0E4998">Endpoint (PDP)</text>
+  <text x="445.0" y="344.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">Inline Tier Router</text>
+  <text x="445.0" y="359.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" fill="#B42318">Dynamic Tier Router</text>
+  <text x="445.0" y="371.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Mints signed ctx+jwt</text>
+  <text x="445.0" y="384.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Tenant &amp; tier claims</text>
+  <rect data-node-id="cfg" x="372" y="462" width="146" height="102" rx="15" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="445.0" y="489.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#1B632E">Tenant Config &amp; Quotas</text>
+  <text x="445.0" y="504.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#247038">Set by Admin CP</text>
+  <text x="445.0" y="519.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">Firestore + Redis Quotas</text>
+  <text x="445.0" y="531.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">route_epoch CAS check</text>
+  <text x="445.0" y="544.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">Fail-closed HTTP 403</text>
+  <rect data-node-id="s_sess" x="660" y="134" width="126" height="58" rx="9" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="723.0" y="152.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Dedicated Sessions</text>
+  <text x="723.0" y="166.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#247038">Firestore · CMEK</text>
+  <text x="723.0" y="180.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#2E4234">Isolated turn state</text>
+  <rect data-node-id="s_mem" x="798" y="134" width="128" height="58" rx="9" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="862.0" y="152.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Dedicated Memory</text>
+  <text x="862.0" y="166.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#247038">Memory Bank (3B)</text>
+  <text x="862.0" y="180.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#2E4234">Per-tenant CMEK key</text>
+  <rect data-node-id="s_rt" x="660" y="214" width="266" height="80" rx="12" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="793.0" y="237.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">Dedicated Agent Runtime</text>
+  <text x="793.0" y="251.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">ADK 2.0 · Dedicated Compute Instance</text>
+  <text x="793.0" y="266.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Zero multi-tenant contention · gVisor</text>
+  <text x="793.0" y="278.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Calls dedicated GSU model quota</text>
+  <rect data-node-id="s_reg" x="660" y="316" width="126" height="58" rx="9" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="723.0" y="334.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">Dedicated Registry</text>
+  <text x="723.0" y="348.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#9C6E00">Private Catalog</text>
+  <text x="723.0" y="362.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#4A4128">Baseline + custom tools</text>
+  <rect data-node-id="s_id" x="798" y="316" width="128" height="58" rx="9" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="862.0" y="328.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">Auth Manager</text>
+  <text x="862.0" y="340.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">(The Vault)</text>
+  <text x="862.0" y="354.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#9C6E00">Cloud STS · BYO-OAuth</text>
+  <text x="862.0" y="368.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#4A4128">Dedicated IAM + PAB</text>
+  <rect data-node-id="s_gw" x="970" y="214" width="136" height="80" rx="12" fill="#FCE8E7" stroke="#DD726F" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="1038.0" y="236.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#942020">Dedicated</text>
+  <text x="1038.0" y="249.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#942020">Agent Gateway</text>
+  <text x="1038.0" y="264.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#B02A2A">Egress PEP &amp; Policy</text>
+  <text x="1038.0" y="278.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4A282B">Model Armor + DLP</text>
+  <rect data-node-id="s_llm" x="1164" y="142" width="374" height="76" rx="12" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="1351.0" y="169.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">AI Gateway · Model Garden (GSU)</text>
+  <text x="1351.0" y="183.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">Apigee / LiteLLM · Gemini · Claude · Llama · Open / 3P</text>
+  <text x="1351.0" y="198.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Dedicated GSU &amp; reserved 3P capacity · Zero noisy-neighbor latency</text>
+  <rect data-node-id="s_db" x="1164" y="266" width="374" height="80" rx="13" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="1351.0" y="289.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#1B632E">Dedicated Enterprise Tools &amp; Data Spoke</text>
+  <text x="1351.0" y="303.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#247038">Dedicated MCP · AlloyDB (PG) / BigQuery</text>
+  <text x="1351.0" y="318.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">FIPS 140-2 L3 Cloud HSM CMEK root-of-trust</text>
+  <text x="1351.0" y="330.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">Intra-tenant RLS (PG: PERMISSIVE + RESTRICTIVE; BQ: Row Policy)</text>
+  <rect data-node-id="p_sess" x="660" y="452" width="126" height="58" rx="9" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="723.0" y="470.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Pooled Sessions</text>
+  <text x="723.0" y="484.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#247038">Firestore · AEAD</text>
+  <text x="723.0" y="498.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#2E4234">{tenant}:{user}:{sess}</text>
+  <rect data-node-id="p_mem" x="798" y="452" width="128" height="58" rx="9" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="862.0" y="470.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Pooled Memory</text>
+  <text x="862.0" y="484.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#247038">Memory Bank (1–2, 3A)</text>
+  <text x="862.0" y="498.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#2E4234">4-key scope + IAM CEL</text>
+  <rect data-node-id="p_rt" x="660" y="532" width="266" height="80" rx="12" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="793.0" y="555.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">Pooled Agent Runtime (Brain &amp; Hands)</text>
+  <text x="793.0" y="569.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">Stateless Cloud Run + Per-Session gVisor Sandboxes</text>
+  <text x="793.0" y="584.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Out-of-process sandboxes · Zero standing keys</text>
+  <text x="793.0" y="596.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">before_model_callback tool pruning + Runtime Skills</text>
+  <rect data-node-id="p_reg" x="660" y="634" width="126" height="58" rx="9" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="723.0" y="652.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">Shared Registry</text>
+  <text x="723.0" y="666.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#9C6E00">Global Catalog</text>
+  <text x="723.0" y="680.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#4A4128">Tier tool entitlements</text>
+  <rect data-node-id="p_id" x="798" y="634" width="128" height="58" rx="9" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="862.0" y="646.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">Auth Manager</text>
+  <text x="862.0" y="658.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">(The Vault)</text>
+  <text x="862.0" y="672.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#9C6E00">Cloud STS / SPIFFE</text>
+  <text x="862.0" y="686.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#4A4128">JIT RFC 8693 tokens</text>
+  <rect data-node-id="p_gw" x="970" y="532" width="136" height="80" rx="12" fill="#FCE8E7" stroke="#DD726F" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="1038.0" y="554.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#942020">Pooled</text>
+  <text x="1038.0" y="567.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#942020">Agent Gateway</text>
+  <text x="1038.0" y="582.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#B02A2A">Egress PEP &amp; Policy</text>
+  <text x="1038.0" y="596.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4A282B">Model Armor + DLP</text>
+  <rect data-node-id="p_llm" x="1164" y="460" width="374" height="76" rx="12" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="1351.0" y="487.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">AI Gateway · Model Garden (Pooled)</text>
+  <text x="1351.0" y="501.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">Apigee / LiteLLM · Gemini · Claude · Llama · Open / 3P</text>
+  <text x="1351.0" y="516.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Gemini &gt;=4k immutable prefix · Up to 90% off cached input</text>
+  <rect data-node-id="p_db" x="1164" y="584" width="374" height="80" rx="13" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
+  <text x="1351.0" y="607.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#1B632E">Shared MCP, Data Layer &amp; 3LO SaaS</text>
+  <text x="1351.0" y="621.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#247038">MCP · AlloyDB/SQL (PG) · Portable: Spanner/BQ · Jira 3LO</text>
+  <text x="1351.0" y="636.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">PERMISSIVE + AS RESTRICTIVE forced RLS</text>
+  <text x="1351.0" y="648.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">set_config('app.current_tenant', ..., true)</text>
+  <path d="M 144 207 C 175.2 207, 172.8 324, 204 324" fill="none" stroke="#5C90CF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_5C90CF_end)"/>
+  <path d="M 144 349 C 175.2 349, 172.8 346, 204 346" fill="none" stroke="#5C90CF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_5C90CF_end)"/>
+  <path d="M 144 556 C 175.2 556, 172.8 372, 204 372" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_529361_end)"/>
+  <path d="M 273 294 L 273 234" fill="none" stroke="#EABA2E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-end="url(#arr_EABA2E_end)"/>
+  <path d="M 342 346 L 372 346" fill="none" stroke="#111827" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_111827_end)"/>
+  <path d="M 445 398 L 445 462" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-end="url(#arr_529361_end)"/>
+  <path d="M 518 328 C 591.8 328, 586.2 254, 660 254" fill="none" stroke="#1558B0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_1558B0_end)"/>
+  <path d="M 518 368 C 591.8 368, 586.2 572, 660 572" fill="none" stroke="#1D6F34" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_1D6F34_end)"/>
+  <path d="M 723 214 L 723 192" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-start="url(#arr_529361_start)" marker-end="url(#arr_529361_end)"/>
+  <path d="M 862 214 L 862 192" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-start="url(#arr_529361_start)" marker-end="url(#arr_529361_end)"/>
+  <path d="M 723 294 L 723 316" fill="none" stroke="#EABA2E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-end="url(#arr_EABA2E_end)"/>
+  <path d="M 862 294 L 862 316" fill="none" stroke="#EABA2E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-start="url(#arr_EABA2E_start)" marker-end="url(#arr_EABA2E_end)"/>
+  <path d="M 926 254 L 970 254" fill="none" stroke="#DD726F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_DD726F_end)"/>
+  <path d="M 926 345 L 1038 345 L 1038 294" fill="none" stroke="#DD726F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-end="url(#arr_DD726F_end)"/>
+  <path d="M 1106 238 C 1136.2 238, 1133.8 180, 1164 180" fill="none" stroke="#5C90CF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_5C90CF_end)"/>
+  <path d="M 1106 272 C 1136.2 272, 1133.8 306, 1164 306" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_529361_end)"/>
+  <path d="M 723 532 L 723 510" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-start="url(#arr_529361_start)" marker-end="url(#arr_529361_end)"/>
+  <path d="M 862 532 L 862 510" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-start="url(#arr_529361_start)" marker-end="url(#arr_529361_end)"/>
+  <path d="M 723 612 L 723 634" fill="none" stroke="#EABA2E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-end="url(#arr_EABA2E_end)"/>
+  <path d="M 862 612 L 862 634" fill="none" stroke="#EABA2E" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-start="url(#arr_EABA2E_start)" marker-end="url(#arr_EABA2E_end)"/>
+  <path d="M 926 572 L 970 572" fill="none" stroke="#DD726F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_DD726F_end)"/>
+  <path d="M 926 663 L 1038 663 L 1038 612" fill="none" stroke="#DD726F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.5,3.5" marker-end="url(#arr_DD726F_end)"/>
+  <path d="M 1106 556 C 1136.2 556, 1133.8 498, 1164 498" fill="none" stroke="#5C90CF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_5C90CF_end)"/>
+  <path d="M 1106 590 C 1136.2 590, 1133.8 624, 1164 624" fill="none" stroke="#529361" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_529361_end)"/>
+  <rect x="144.5" y="258.5" width="59" height="15" rx="7.5" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.85"/>
+  <text x="174" y="268.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#0E4998">&lt;JWT+DPoP&gt;</text>
+  <rect x="144.5" y="340.5" width="59" height="15" rx="7.5" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.85"/>
+  <text x="174" y="350.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#0E4998">&lt;JWT+DPoP&gt;</text>
+  <rect x="144.5" y="456.5" width="59" height="15" rx="7.5" fill="#E7F4EA" stroke="#529361" stroke-width="0.85"/>
+  <text x="174" y="466.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1B632E">&lt;JWT+DPoP&gt;</text>
+  <rect x="230.0" y="256.5" width="86" height="15" rx="7.5" fill="#FDF7DF" stroke="#EABA2E" stroke-width="0.85"/>
+  <text x="273" y="266.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#7A5500">&lt;verify BYO IdP&gt;</text>
+  <rect x="404.0" y="422.5" width="82" height="15" rx="7.5" fill="#E7F4EA" stroke="#529361" stroke-width="0.85"/>
+  <text x="445" y="432.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1B632E">&lt;tenant config&gt;</text>
+  <rect x="522.5" y="264.5" width="127" height="15" rx="7.5" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.85"/>
+  <text x="586" y="274.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#0E4998">&lt;Enterprise: PSC to Silo&gt;</text>
+  <rect x="529.5" y="460.5" width="113" height="15" rx="7.5" fill="#E7F4EA" stroke="#529361" stroke-width="0.85"/>
+  <text x="586" y="470.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1B632E">&lt;Standard: Route Pool&gt;</text>
+  <rect x="927.5" y="231.5" width="41" height="15" rx="7.5" fill="#FCE8E7" stroke="#DD726F" stroke-width="0.85"/>
+  <text x="948" y="241.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#942020">egress</text>
+  <rect x="1001.5" y="318.5" width="73" height="15" rx="7.5" fill="#FCE8E7" stroke="#DD726F" stroke-width="0.85"/>
+  <text x="1038" y="328.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#942020">&lt;SPIFFE mTLS&gt;</text>
+  <rect x="1116.5" y="198.5" width="37" height="15" rx="7.5" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.85"/>
+  <text x="1135" y="208.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#0E4998">&lt;GSU&gt;</text>
+  <rect x="1114.5" y="286.5" width="41" height="15" rx="7.5" fill="#E7F4EA" stroke="#529361" stroke-width="0.85"/>
+  <text x="1135" y="296.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1B632E">&lt;CMEK&gt;</text>
+  <rect x="927.5" y="549.5" width="41" height="15" rx="7.5" fill="#FCE8E7" stroke="#DD726F" stroke-width="0.85"/>
+  <text x="948" y="559.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#942020">egress</text>
+  <rect x="1001.5" y="636.5" width="73" height="15" rx="7.5" fill="#FCE8E7" stroke="#DD726F" stroke-width="0.85"/>
+  <text x="1038" y="646.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#942020">&lt;SPIFFE mTLS&gt;</text>
+  <rect x="1110.0" y="516.5" width="50" height="15" rx="7.5" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.85"/>
+  <text x="1135" y="526.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#0E4998">&lt;cached&gt;</text>
+  <rect x="1116.5" y="604.5" width="37" height="15" rx="7.5" fill="#E7F4EA" stroke="#529361" stroke-width="0.85"/>
+  <text x="1135" y="614.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1B632E">&lt;RLS&gt;</text>
+  <rect data-node-id="legend_box" x="42" y="740" width="1516" height="72" rx="8" fill="#F8F9FB" stroke="#D8DEE6" stroke-width="1"/>
+  <text x="56" y="758" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Google Cloud Architecture &amp; Tenancy Legend:</text>
+  <rect x="56" y="768" width="12" height="12" rx="3" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.2"/>
+  <text x="75" y="777.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Compute &amp; Models (ADK 2.0, Model Garden, GSU, Prefix Cache)</text>
+  <rect x="429" y="768" width="12" height="12" rx="3" fill="#E7F4EA" stroke="#529361" stroke-width="1.2"/>
+  <text x="448" y="777.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">State &amp; Data (Firestore CAS, Memory, PG RLS / HSM CMEK)</text>
+  <rect x="802" y="768" width="12" height="12" rx="3" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.2"/>
+  <text x="821" y="777.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Identity, Vault &amp; Registry (BYO IdP, 2LO Cloud STS, IAM PAB)</text>
+  <rect x="1175" y="768" width="12" height="12" rx="3" fill="#FCE8E7" stroke="#DD726F" stroke-width="1.2"/>
+  <text x="1194" y="777.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Security &amp; Egress PEP (Agent Gateways, Model Armor, DLP)</text>
+  <rect x="56" y="788" width="12" height="12" rx="3" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.2"/>
+  <text x="75" y="797.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Edge Ingress Proxy (WAF + External ALB + App GW)</text>
+  <line x1="429" y1="794" x2="443" y2="794" stroke="#111827" stroke-width="1.6"/>
+  <text x="448" y="797.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Synchronous Request / PSC / Egress Flow (↔ = Read + Write)</text>
+  <line x1="802" y1="794" x2="816" y2="794" stroke="#64748B" stroke-width="1.6" stroke-dasharray="2.5,3"/>
+  <text x="821" y="797.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Context, Discovery, STS &amp; SPIFFE mTLS Delegation</text>
+</svg>

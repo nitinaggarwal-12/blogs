@@ -177,18 +177,18 @@ def verify_terraform_hcl_blueprints() -> dict:
     tf_dirs = [
         {
             "id": "2.6-terraform-starter",
-            "path": ROOT_DIR / "workstream-2-pattern-a-pooled" / "2.6-terraform-starter",
-            "diagram_id": "ws2-terraform-starter-resource-graph",
+            "path": ROOT_DIR / "pattern-a-pooled" / "2.6-terraform-starter",
+            "diagram_id": "pattern-a-terraform-starter-resource-graph",
         },
         {
             "id": "3.6-terraform-silo-blueprint",
-            "path": ROOT_DIR / "workstream-3-pattern-b-siloed" / "3.6-terraform-silo-blueprint",
-            "diagram_id": "ws3-terraform-silo-blueprint-resource-graph",
+            "path": ROOT_DIR / "pattern-b-sovereign-silo" / "3.6-terraform-silo-blueprint",
+            "diagram_id": "pattern-b-terraform-silo-blueprint-resource-graph",
         },
         {
             "id": "4.6-terraform-hybrid-psc-blueprint",
-            "path": ROOT_DIR / "workstream-4-pattern-c-hybrid" / "4.6-terraform-hybrid-psc-blueprint",
-            "diagram_id": "ws4-terraform-hybrid-psc-blueprint-resource-graph",
+            "path": ROOT_DIR / "pattern-c-hybrid-psc" / "4.6-terraform-hybrid-psc-blueprint",
+            "diagram_id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
         },
     ]
 
@@ -259,19 +259,19 @@ def verify_python_runtime_and_simulations() -> dict:
     suites = [
         {
             "id": "ws2-breach-simulation-suite",
-            "script": "workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py",
+            "script": "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py",
             "expected_marker": "ALL 10 PATTERN A (POOLED) BREACH SIMULATIONS PASSED (100% ZERO-LEAK VERIFIED)",
             "test_count": 10,
         },
         {
             "id": "ws3-silo-security-test-suite",
-            "script": "workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
+            "script": "pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py",
             "expected_marker": "ALL 6 PATTERN B (SOVEREIGN SILOS) SECURITY TESTS PASSED (100% VERIFIED)",
             "test_count": 6,
         },
         {
             "id": "ws4-zero-downtime-upgrade-suite",
-            "script": "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
+            "script": "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
             "expected_marker": "ALL 4 PATTERN C (DYNAMIC HYBRID & LIVE TIER UPGRADE) TESTS PASSED (100% VERIFIED)",
             "test_count": 4,
         },

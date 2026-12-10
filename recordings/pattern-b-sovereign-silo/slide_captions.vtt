@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.292
+AI Digital Twin · Google Cloud: Hi everyone! Let's explore how Pattern B gives regulated tenants dedicated sovereign silos without forking your agent codebase.
+
+2
+00:00:09.292 --> 00:00:17.708
+AI Digital Twin · Google Cloud: When banking or healthcare audits disqualify shared pools, Pattern B stamps five hard physical controls with Terraform.
+
+3
+00:00:17.708 --> 00:00:26.750
+AI Digital Twin · Google Cloud: Here's live BigQuery Studio proof: an active key decrypts FinVault's vault, while a disabled key fails closed immediately.
+
+4
+00:00:26.750 --> 00:00:36.375
+AI Digital Twin · Google Cloud: Each regulated tenant runs inside its own VPC-SC project, and strict contracts can bypass the thin global dispatcher.
+
+5
+00:00:36.375 --> 00:00:45.292
+AI Digital Twin · Google Cloud: Org-level IAM boundaries lock credentials to one project, while regional Private Service Connect seals egress with zero internet access.
+
+6
+00:00:45.292 --> 00:00:52.958
+AI Digital Twin · Google Cloud: We're running the Brain on SEV-SNP nodes, paired with air-gapped Gemma 3 on TDX H100 or single-region Gemini.
+
+7
+00:00:52.958 --> 00:01:01.958
+AI Digital Twin · Google Cloud: Because storage engines cache keys asynchronously, our 30-second heartbeat and Memorystore purge halt turns in 41.2 seconds.
+
+8
+00:01:01.958 --> 00:01:10.333
+AI Digital Twin · Google Cloud: Here's the full plane ownership view: ingress calls BYO identity as a sidecar, with zero shared compute or data.
+
+9
+00:01:10.333 --> 00:01:18.125
+AI Digital Twin · Google Cloud: You'll see the live Cloud KMS keyring on the left, and our runnable starter toggling HTTP 423 on the right.
+
+10
+00:01:18.125 --> 00:01:27.583
+AI Digital Twin · Google Cloud: Inside the silo, paired AlloyDB policies block unauthorized writes, and all six sovereign security checks pass cleanly in CI.
+
+11
+00:01:27.583 --> 00:01:36.958
+AI Digital Twin · Google Cloud: It's important not to over-silo: watch VPC-SC quotas, pair standby DR keyrings, and use Pattern C for data-only isolation.
+
+12
+00:01:36.958 --> 00:01:45.250
+AI Digital Twin · Google Cloud: In two weeks, you'll stamp a sovereign enclave and run a live CISO kill-switch drill. Thanks for watching.

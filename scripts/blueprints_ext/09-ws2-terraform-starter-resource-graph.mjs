@@ -1,6 +1,6 @@
 /**
  * Workstream 2.6 — 1-Click Terraform Starter Resource Graph (Pattern A — Pooled)
- * Source of truth: workstream-2-pattern-a-pooled/2.6-terraform-starter/{main.tf,variables.tf,README.md,terraform.tfvars.example}
+ * Source of truth: pattern-a-pooled/terraform-starter/{main.tf,variables.tf,README.md,terraform.tfvars.example}
  *
  * Hub-and-spoke reading:
  *   Top user box ....... Operator running terraform init/plan/apply with terraform.tfvars
@@ -10,11 +10,11 @@
  *   Right spoke ........ Data graph (AlloyDB/BQ RLS, Memorystore Valkey, Firestore) + outputs
  */
 export default {
-  id: 'ws2-terraform-starter-resource-graph',
+  id: 'pattern-a-terraform-starter-resource-graph',
   badge: 'WORKSTREAM 2.6 • TERRAFORM STARTER RESOURCE GRAPH',
   title: 'Pattern A 1-Click Terraform Starter: Provider → Google Cloud Armor → Cloud Run v2 Agent Gateway → Valkey / KMS CMEK → BigQuery OTel Resource Graph',
   subtitle: 'hashicorp/google >= 5.30.0 on Terraform >= 1.5.0 • Verified in cymbal-build-sandbox (cymbal-pooled-saas-prod) • Hop 1, Hop 3 & Hop 5 Resources',
-  workstreamDir: 'workstream-2-pattern-a-pooled/diagrams',
+  workstreamDir: 'pattern-a-pooled/diagrams',
   topUserTitle: 'Platform Operator (IaC)',
   topUserSub: 'terraform init • plan • apply',
   step1LeftLabel: 'tfvars',

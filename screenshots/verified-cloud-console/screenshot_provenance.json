@@ -6,8 +6,8 @@
   "updatedAt": "2026-11-23T16:07:51.753Z",
   "entries": [
     {
-      "relFile": "exec_all5_cloudrun_services.png",
-      "absPath": "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png",
+      "relFile": "exec_all_patterns_cloudrun_services.png",
+      "absPath": "screenshots/verified-cloud-console/exec_all_patterns_cloudrun_services.png",
       "capturedAt": "2026-11-22T02:52:35.674Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -40,8 +40,8 @@
       "note": "Live Google Cloud Run Services table showing all 9 authenticated Gen2 services deployed across Blogs 1-5 (cymbal-ws1..ws5) in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "exec_blog01_model_armor_templates.png",
-      "absPath": "screenshots/verified-cloud-console/exec_blog01_model_armor_templates.png",
+      "relFile": "exec_pattern_a_model_armor_templates.png",
+      "absPath": "screenshots/verified-cloud-console/exec_pattern_a_model_armor_templates.png",
       "capturedAt": "2026-11-22T02:51:07.362Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -71,11 +71,11 @@
       "rawPixelsSha256": "1915c340136f60db44f95903b0f04c5cfc29ccf65cbe10c903eceaee6bc6b70a",
       "dHash64": "250141494a110101",
       "meanLuma": 246.35,
-      "note": "Blog 1 (WS1) live Vertex AI Model Armor templates (cymbal-ws1-before-unprotected-ba7ddd and cymbal-ws1-after-firewall-ba7ddd) deployed via examples/blog-01-5hop-baseline"
+      "note": "Blog 1 (WS1) live Vertex AI Model Armor templates (cymbal-ws1-before-unprotected-ba7ddd and cymbal-ws1-after-firewall-ba7ddd) deployed via examples/pattern-a-pooled/baseline-5hop"
     },
     {
-      "relFile": "exec_blog02_bigquery_rls_pooled.png",
-      "absPath": "screenshots/verified-cloud-console/exec_blog02_bigquery_rls_pooled.png",
+      "relFile": "exec_pattern_a_bigquery_rls_pooled.png",
+      "absPath": "screenshots/verified-cloud-console/exec_pattern_a_bigquery_rls_pooled.png",
       "capturedAt": "2026-11-22T03:51:30.721Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -108,8 +108,8 @@
       "note": "Blog 2 (WS2) live Pattern A BigQuery Studio INFORMATION_SCHEMA.ROW_ACCESS_POLICIES query showing finvault_tenant_rls_policy and operator_unscoped_baseline_policy on cymbal_pattern_a_pooled_ab385c.pooled_rls_entities"
     },
     {
-      "relFile": "exec_blog03_kms_cmek_silo.png",
-      "absPath": "screenshots/verified-cloud-console/exec_blog03_kms_cmek_silo.png",
+      "relFile": "exec_pattern_b_kms_cmek_silo.png",
+      "absPath": "screenshots/verified-cloud-console/exec_pattern_b_kms_cmek_silo.png",
       "capturedAt": "2026-11-22T02:57:08.703Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -139,11 +139,11 @@
       "rawPixelsSha256": "0d2d2ae29e9238cfe037bc2e159dbd6ffdd81de55512bec1d906233af67ca379",
       "dHash64": "25134161540d0101",
       "meanLuma": 246.12,
-      "note": "Blog 3 (WS3) live Cloud KMS CMEK key ring cymbal-silo-cmek-kr-629253 showing sovereign-vault-cmek (Enabled, 90-day rotation) deployed via examples/blog-03-pattern-b-siloed"
+      "note": "Blog 3 (WS3) live Cloud KMS CMEK key ring cymbal-silo-cmek-kr-629253 showing sovereign-vault-cmek (Enabled, 90-day rotation) deployed via examples/pattern-b-sovereign-silo"
     },
     {
-      "relFile": "exec_blog04_psc_service_attachment.png",
-      "absPath": "screenshots/verified-cloud-console/exec_blog04_psc_service_attachment.png",
+      "relFile": "exec_pattern_c_psc_service_attachment.png",
+      "absPath": "screenshots/verified-cloud-console/exec_pattern_c_psc_service_attachment.png",
       "capturedAt": "2026-11-22T03:39:42.056Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -176,8 +176,8 @@
       "note": "Blog 4 (WS4) live Pattern C Private Service Connect published service cymbal-patc-spoke-psc-686975 overview showing /28 NAT subnet and Accepted Hub PSC consumer endpoint"
     },
     {
-      "relFile": "exec_blog05_bigquery_finops_ledger.png",
-      "absPath": "screenshots/verified-cloud-console/exec_blog05_bigquery_finops_ledger.png",
+      "relFile": "exec_decision_guide_bigquery_finops_ledger.png",
+      "absPath": "screenshots/verified-cloud-console/exec_decision_guide_bigquery_finops_ledger.png",
       "capturedAt": "2026-11-22T03:00:16.391Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -207,7 +207,7 @@
       "rawPixelsSha256": "cc4de29afc3b1da457840b1684a7931283538972577e082fd8b78c9eccec51b6",
       "dHash64": "2561c7a565744141",
       "meanLuma": 247.4,
-      "note": "Blog 5 (WS5) live Zero-PII BigQuery FinOps ledger cymbal_triad_finops_2590db.otel_finops_chargeback deployed via examples/blog-05-agentic-triad"
+      "note": "Blog 5 (WS5) live Zero-PII BigQuery FinOps ledger cymbal_triad_finops_2590db.otel_finops_chargeback deployed via examples/decision-guide-agentic-triad"
     },
     {
       "relFile": "saas_01_thoughtspot_liveboard.png",
@@ -305,8 +305,8 @@
       "note": "Real commercial Atlassian Jira Cloud Scrum Board workspace on gcp-team-sbiarllr.atlassian.net"
     },
     {
-      "relFile": "ws1_after_cloud_armor_hop1_waf.png",
-      "absPath": "screenshots/verified-cloud-console/ws1_after_cloud_armor_hop1_waf.png",
+      "relFile": "pattern_a_after_cloud_armor_hop1_waf.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_after_cloud_armor_hop1_waf.png",
       "capturedAt": "2026-11-20T17:44:44.203Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -339,8 +339,8 @@
       "note": "WS1 AFTER: Live GCP Cloud Armor Hop 1 WAF (cymbal-pooled-edge-waf) enforcing Priority 1000 deny-403 X-Tenant-ID spoof block & Priority 1100 OWASP SQLi/XSS block in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws1_after_model_armor_blocked.png",
-      "absPath": "screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png",
+      "relFile": "pattern_a_after_model_armor_blocked.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_after_model_armor_blocked.png",
       "capturedAt": "2026-11-20T17:44:18.990Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -373,8 +373,8 @@
       "note": "WS1 AFTER: Live GCP Model Armor ge-zero-trust-ai-firewall actively enforcing PI/Jailbreak, RAI, Malicious URI & SDP detection and blocking cross-tenant prompt injection in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws1_after_thoughtspot_spotter_scoped.png",
-      "absPath": "screenshots/verified-cloud-console/ws1_after_thoughtspot_spotter_scoped.png",
+      "relFile": "pattern_a_after_thoughtspot_spotter_scoped.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_after_thoughtspot_spotter_scoped.png",
       "capturedAt": "2026-11-23T16:07:51.751Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -405,8 +405,8 @@
       "note": "WS1 AFTER ThoughtSpot Spotter scoped strictly to Clinical Analytics"
     },
     {
-      "relFile": "ws1_before_model_armor_unprotected.png",
-      "absPath": "screenshots/verified-cloud-console/ws1_before_model_armor_unprotected.png",
+      "relFile": "pattern_a_before_model_armor_unprotected.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_before_model_armor_unprotected.png",
       "capturedAt": "2026-11-20T17:43:48.858Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -439,8 +439,8 @@
       "note": "WS1 BEFORE: Live GCP Model Armor unprotected baseline template (ge-ws1-before-unprotected-baseline — PI/Jailbreak, Malicious URI & SDP disabled; cross-tenant prompt injection passes unblocked) in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws1_before_open_edge_baseline.png",
-      "absPath": "screenshots/verified-cloud-console/ws1_before_open_edge_baseline.png",
+      "relFile": "pattern_a_before_open_edge_baseline.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_before_open_edge_baseline.png",
       "capturedAt": "2026-11-20T17:44:31.705Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -473,8 +473,8 @@
       "note": "WS1 BEFORE: Live GCP Cloud Armor open default-allow edge policy (cymbal-ws1-before-open-edge) with zero header-smuggling or OWASP WAF deny rules in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws1_before_thoughtspot_spotter_unscoped.png",
-      "absPath": "screenshots/verified-cloud-console/ws1_before_thoughtspot_spotter_unscoped.png",
+      "relFile": "pattern_a_before_thoughtspot_spotter_unscoped.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_before_thoughtspot_spotter_unscoped.png",
       "capturedAt": "2026-11-23T16:03:37.819Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -505,8 +505,8 @@
       "note": "WS1 BEFORE (SAAS-01 ThoughtSpot Spotter): Live unfiltered ThoughtSpot Spotter AI query returning average feature adoption rate and NPS score across all 6 competing product lines together on team2.thoughtspot.cloud"
     },
     {
-      "relFile": "ws2_after_pooled_rls_tenant_isolated.png",
-      "absPath": "screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png",
+      "relFile": "pattern_a_after_pooled_rls_tenant_isolated.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_after_pooled_rls_tenant_isolated.png",
       "capturedAt": "2026-11-20T17:57:23.285Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -539,8 +539,8 @@
       "note": "WS2 AFTER: Live BigQuery Console Pattern A JWT tenant RLS query returning strictly 2 FinVault rows (0 medcore/globex/retailstream rows leaked) in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws2_before_pooled_rls_cross_tenant_bleed.png",
-      "absPath": "screenshots/verified-cloud-console/ws2_before_pooled_rls_cross_tenant_bleed.png",
+      "relFile": "pattern_a_before_pooled_rls_cross_tenant_bleed.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_a_before_pooled_rls_cross_tenant_bleed.png",
       "capturedAt": "2026-11-20T17:50:32.565Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -573,8 +573,8 @@
       "note": "WS2 BEFORE: Live BigQuery Console unscoped pooled query leaking 7 rows across 6 competing tenants (finvault, globex, medcore, retailstream) without Pattern A RLS in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws3_after_cmek_revoked_killswitch_denied.png",
-      "absPath": "screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png",
+      "relFile": "pattern_b_after_cmek_revoked_killswitch_denied.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_b_after_cmek_revoked_killswitch_denied.png",
       "capturedAt": "2026-11-20T17:58:17.587Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -607,8 +607,8 @@
       "note": "WS3 AFTER: Live BigQuery Console querying Pattern B Vault after Cloud KMS kill-switch revocation — FAILS CLOSED with Cloud KMS Error (medcore-revoked-cmek state: DISABLED) in cymbal-ge-silo-2026"
     },
     {
-      "relFile": "ws3_after_kms_cmek_keyring_state.png",
-      "absPath": "screenshots/verified-cloud-console/ws3_after_kms_cmek_keyring_state.png",
+      "relFile": "pattern_b_after_kms_cmek_keyring_state.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_b_after_kms_cmek_keyring_state.png",
       "capturedAt": "2026-11-20T18:04:52.875Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -641,8 +641,8 @@
       "note": "WS3 AFTER (Control Plane): Live GCP Cloud KMS Keyring cymbal-multi-tenant-kr showing finvault-silo-cmek ENABLED alongside medcore-revoked-cmek DISABLED kill-switch in cymbal-ge-silo-2026"
     },
     {
-      "relFile": "ws3_before_cmek_enabled_vault_access.png",
-      "absPath": "screenshots/verified-cloud-console/ws3_before_cmek_enabled_vault_access.png",
+      "relFile": "pattern_b_before_cmek_enabled_vault_access.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_b_before_cmek_enabled_vault_access.png",
       "capturedAt": "2026-11-20T18:04:32.604Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -675,8 +675,8 @@
       "note": "WS3 BEFORE: Live BigQuery Console querying Pattern B Sovereign Vault encrypted by ENABLED finvault-silo-cmek — succeeds and decrypts VAULT-FV-9001 & VAULT-FV-9002 in cymbal-ge-silo-2026"
     },
     {
-      "relFile": "ws4_after_dedicated_finvault_spoke_vpc.png",
-      "absPath": "screenshots/verified-cloud-console/ws4_after_dedicated_finvault_spoke_vpc.png",
+      "relFile": "pattern_c_after_dedicated_finvault_spoke_vpc.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_c_after_dedicated_finvault_spoke_vpc.png",
       "capturedAt": "2026-11-20T18:05:26.747Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -709,8 +709,8 @@
       "note": "WS4 AFTER: Live GCP Dedicated Sovereign FinVault Spoke VPC (cymbal-pattern-c-finvault-spoke-vpc, 10.140.0.0/24) Subnets view isolated via PSC after Pattern C tier promotion in cymbal-ge-silo-2026"
     },
     {
-      "relFile": "ws4_after_jira_3lo_scoped_issue.png",
-      "absPath": "screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png",
+      "relFile": "pattern_c_after_jira_3lo_scoped_issue.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_c_after_jira_3lo_scoped_issue.png",
       "capturedAt": "2026-11-20T15:57:04.184Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -740,8 +740,8 @@
       "note": "WS4 Pattern C AFTER: Live Atlassian Jira Cloud Scrum board with live '3LO' scope query filter active (textfields ~ \"3LO*\"), displaying strictly the 2 OAuth/3LO issues (SCRUM-5 & SCRUM-6 under In Progress 2) while filtering out 4 non-matching tickets (To Do 0, In Review 0, Done 0) on gcp-team-sbiarllr.atlassian.net"
     },
     {
-      "relFile": "ws4_before_shared_hub_vpc.png",
-      "absPath": "screenshots/verified-cloud-console/ws4_before_shared_hub_vpc.png",
+      "relFile": "pattern_c_before_shared_hub_vpc.png",
+      "absPath": "screenshots/verified-cloud-console/pattern_c_before_shared_hub_vpc.png",
       "capturedAt": "2026-11-20T18:05:09.493Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -774,8 +774,8 @@
       "note": "WS4 BEFORE: Live GCP Shared Pattern C Hub VPC (cymbal-pattern-c-hub-vpc) Subnets view with /28 Private Service Connect NAT subnet (10.240.10.0/28) pre-enterprise promotion in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws5_after_a2a_gateway_federation.png",
-      "absPath": "screenshots/verified-cloud-console/ws5_after_a2a_gateway_federation.png",
+      "relFile": "decision_guide_after_a2a_gateway_federation.png",
+      "absPath": "screenshots/verified-cloud-console/decision_guide_after_a2a_gateway_federation.png",
       "capturedAt": "2026-11-20T18:05:54.732Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -808,8 +808,8 @@
       "note": "WS5 AFTER: Live GCP Cloud Run Services table showing Multi-Cloud A2A Enterprise Gateway & OAuth 2.1 OBO Federation Hub (a2a-gateway, a2a-ge-orchestrator, cymbal-multi-tenant-patterns, mcp-oauth21-obo-gateway) in cymbal-ge-hub-2026"
     },
     {
-      "relFile": "ws5_before_connectors_baseline.png",
-      "absPath": "screenshots/verified-cloud-console/ws5_before_connectors_baseline.png",
+      "relFile": "decision_guide_before_connectors_baseline.png",
+      "absPath": "screenshots/verified-cloud-console/decision_guide_before_connectors_baseline.png",
       "capturedAt": "2026-11-20T18:10:03.418Z",
       "captureMethod": "cdp_live",
       "audience": "external",

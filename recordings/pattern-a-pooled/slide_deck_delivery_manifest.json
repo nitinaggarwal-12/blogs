@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.1.0",
+  "blogSlug": "pattern-a-pooled",
+  "wsKey": "PATTERN_A",
+  "videoType": "slide_deck_delivery",
+  "chromeVersion": "v2-clean-exec",
+  "title": "Part 1 · Pattern A: Foundations & High-Density Pooled Architecture · Digital Twin Slide Presentation",
+  "subtitle": "12-Slide Unified Master Deck · BYO IdP, v7 Topology, CoW vs. gVisor, 4-Engine RLS & Live Proofs",
+  "audience": "external",
+  "externalReady": true,
+  "ready": true,
+  "qaPass": true,
+  "presenterName": "AI Digital Twin · Google Cloud",
+  "previewBadge": "AI-GENERATED DIGITAL TWIN",
+  "personaId": "cloud-ai-digital-twin",
+  "twinEngine": "models/omni_1p2",
+  "pacingMode": "humanized_expressive_xfade_0.45s",
+  "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
+  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (12 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery; not a live screen capture)",
+  "videoUrl": "/recordings/pattern-a-pooled/slide_deck_delivery_recording.mp4",
+  "posterUrl": "/recordings/pattern-a-pooled/slide_deck_delivery_poster.jpg",
+  "captionsUrl": "/recordings/pattern-a-pooled/slide_captions.vtt",
+  "googleSlidesUrl": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit",
+  "pptxUrl": "/slides/pattern-a-pooled-12slide-master-deck.pptx",
+  "downloadFilename": "pattern-a-pooled_slide_deck_delivery.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioSampleRateHz": 48000,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "fileSizeBytes": 7977270,
+  "durationSec": 102.92,
+  "slidesCount": 12,
+  "videoSha256": "88ff940ca59414955194fc4711bf15faf0dc9b30716df1d135c89b21fa6d19f2",
+  "posterSha256": "4694406272947f627ba2608fbb8339a0d7dac206ebfbb2236a957f26aca9e62b",
+  "containerChapterCount": 12,
+  "mp4ArtistTag": "AI Digital Twin · Google Cloud",
+  "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
+  "generatedAt": "2026-12-10T03:53:44.612Z",
+  "chapters": [
+    {
+      "chapterNum": 1,
+      "shortTitle": "Pattern A Cover",
+      "title": "Pattern A: High-Density Pooled AI Architecture",
+      "surface": "Slide 1 of 12 · Executive Cover",
+      "phaseBadge": "SLIDE 1/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 1 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_01.png",
+      "script": "Hi everyone! Let's see how Pattern A runs competing tenants safely on one shared Google Cloud stack.",
+      "metrics": [
+        "1,000+ Tenants / Shared Project",
+        "Up to 90% Cached Input Savings",
+        "10 / 10 Breach Vectors Blocked"
+      ],
+      "startSec": 0,
+      "endSec": 7.583,
+      "durationSec": 7.583
+    },
+    {
+      "chapterNum": 2,
+      "shortTitle": "The Problem",
+      "title": "Why Naive Shared Pools Leak on Stateful AI Agents",
+      "surface": "Slide 2 of 12 · Threat Surface",
+      "phaseBadge": "SLIDE 2/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 2 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_02.png",
+      "script": "With naive web pools, shared memory, scratch disks, and database connections open up five real blast surfaces.",
+      "metrics": [
+        "Naive Web Pooling (concurrency = 80)",
+        "5 Agentic Blast Surfaces Closed",
+        "OS, Sandbox & Kernel Enforcement"
+      ],
+      "startSec": 7.583,
+      "endSec": 17,
+      "durationSec": 9.417
+    },
+    {
+      "chapterNum": 3,
+      "shortTitle": "BigQuery Live Proof",
+      "title": "BigQuery Studio: Pooled Bleed vs. Tenant-Scoped Query",
+      "surface": "Slide 3 of 12 · Early Live Proof",
+      "phaseBadge": "SLIDE 3/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 3 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_03.png",
+      "script": "Before any diagrams, watch live BigQuery Studio drop seven mixed customer rows straight down to FinVault's two rows.",
+      "metrics": [
+        "BEFORE: 7 Mixed Rows (4 Tenants)",
+        "AFTER: 2 FinVault Rows (0 Foreign)",
+        "Project: cymbal-ge-hub-2026"
+      ],
+      "startSec": 17,
+      "endSec": 25.792,
+      "durationSec": 8.792
+    },
+    {
+      "chapterNum": 4,
+      "shortTitle": "Hero v7 Topology",
+      "title": "Pattern A v7 End-to-End Request & 4-Target Egress",
+      "surface": "Slide 4 of 12 · Hero Architecture",
+      "phaseBadge": "SLIDE 4/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 4 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_04.png",
+      "script": "Tracing one turn left to right, tenants bring their own identity provider while egress policies govern every target.",
+      "metrics": [
+        "Customer BYO IdP + API Ingress",
+        "Optional CTA + Mandatory Egress GW",
+        "DBs, MCP, AI GW & 3LO SaaS Targets"
+      ],
+      "startSec": 25.792,
+      "endSec": 33.458,
+      "durationSec": 7.667
+    },
+    {
+      "chapterNum": 5,
+      "shortTitle": "Credential Lifecycle",
+      "title": "How a Human BYO IdP Login Becomes a Scoped Tool Call",
+      "surface": "Slide 5 of 12 · Identity & The Vault",
+      "phaseBadge": "SLIDE 5/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 5 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_05.png",
+      "script": "Ingress verifies sign-in, Brain and Hands hold zero secrets, and the Vault brokers every short-lived token.",
+      "metrics": [
+        "0 Secrets in Brain & Hands RAM",
+        "Gateway Responsibility Split Matrix",
+        "Tenant ∩ User ∩ Agent Lock"
+      ],
+      "startSec": 33.458,
+      "endSec": 42,
+      "durationSec": 8.542
+    },
+    {
+      "chapterNum": 6,
+      "shortTitle": "CoW vs. gVisor",
+      "title": "Stateless Per-Turn CoW vs. Stateful Per-Session gVisor Sandbox",
+      "surface": "Slide 6 of 12 · Compute Comparison",
+      "phaseBadge": "SLIDE 6/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 6 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_06.png",
+      "script": "Stateless turns fork fresh workers and exit right away, while stateful sessions latch one gVisor pod that's never recycled.",
+      "metrics": [
+        "~3.2ms CoW Fork + exit(0) Reclaim",
+        "<100ms Claim + ASGI 403 Latch",
+        "Reaper SIGKILL (Never Recycled)"
+      ],
+      "startSec": 42,
+      "endSec": 49.583,
+      "durationSec": 7.583
+    },
+    {
+      "chapterNum": 7,
+      "shortTitle": "Data Kernel & RLS",
+      "title": "AlloyDB FORCE RLS Proof & 4-Engine Storage Portability",
+      "surface": "Slide 7 of 12 · Data Isolation",
+      "phaseBadge": "SLIDE 7/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 7 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_07.png",
+      "script": "Down in the data kernel, forced row-level security blocks injected queries across AlloyDB, Cloud SQL, Spanner, and BigQuery.",
+      "metrics": [
+        "Txn-Local set_config(..., true)",
+        "AlloyDB, Cloud SQL, Spanner & BigQuery",
+        "Firestore AEAD + Memory Bank CEL"
+      ],
+      "startSec": 49.583,
+      "endSec": 59.042,
+      "durationSec": 9.458
+    },
+    {
+      "chapterNum": 8,
+      "shortTitle": "Plane Ownership",
+      "title": "Control, Compute & Data Plane Ownership (BYO IdP)",
+      "surface": "Slide 8 of 12 · Reference Architecture",
+      "phaseBadge": "SLIDE 8/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 8 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_08.png",
+      "script": "Here's the clean ownership split, with shared governance in the control plane, ephemeral compute, and tenant-partitioned data.",
+      "metrics": [
+        "Control: Shared Governance & Vault",
+        "Compute: Ephemeral Brain & Hands",
+        "Data: Tenant-Partitioned State"
+      ],
+      "startSec": 59.042,
+      "endSec": 67.125,
+      "durationSec": 8.083
+    },
+    {
+      "chapterNum": 9,
+      "shortTitle": "Databricks Proof",
+      "title": "Databricks: Unfiltered Pool vs. Unity Catalog Row Filter",
+      "surface": "Slide 9 of 12 · Multi-Cloud Proof",
+      "phaseBadge": "SLIDE 9/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 9 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_09.png",
+      "script": "Outside Google Cloud, Databricks Unity Catalog filters six mixed rows down to FinVault's two without any app WHERE clause.",
+      "metrics": [
+        "BEFORE: 6 Mixed Rows (4 Tenants)",
+        "AFTER: 2 FinVault Rows (0 WHERE)",
+        "Unity Catalog tenant_rls_filter"
+      ],
+      "startSec": 67.125,
+      "endSec": 75.833,
+      "durationSec": 8.708
+    },
+    {
+      "chapterNum": 10,
+      "shortTitle": "Scaling & CI Suite",
+      "title": "3 Hard GCP Scaling Limits & 10 / 10 CI Breach Suite",
+      "surface": "Slide 10 of 12 · Scale & Readiness",
+      "phaseBadge": "SLIDE 10/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 10 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_10.png",
+      "script": "When we're running at scale, connection pooling, Redis rate caps, fast purges, and ten passing breach tests keep everyone safe.",
+      "metrics": [
+        "50x PgBouncer Fan-In + HTTP 429",
+        "<5s SCAN+UNLINK + 55m Cache",
+        "10 / 10 Adversarial Vectors PASS"
+      ],
+      "startSec": 75.833,
+      "endSec": 84.208,
+      "durationSec": 8.375
+    },
+    {
+      "chapterNum": 11,
+      "shortTitle": "Economics & Limits",
+      "title": "Pooled Unit Economics & Exactly When NOT to Pool",
+      "surface": "Slide 11 of 12 · Business Case",
+      "phaseBadge": "SLIDE 11/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 11 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_11.png",
+      "script": "Pooling cuts cached input costs up to ninety percent, though it's not meant for customer HSM keys or dedicated silos.",
+      "metrics": [
+        "Up to 90% Cached Input Discount",
+        "1 Shared Fleet · <1 Min Onboarding",
+        "HSM CMEK / VPC-SC -> Pattern B/C"
+      ],
+      "startSec": 84.208,
+      "endSec": 93.417,
+      "durationSec": 9.208
+    },
+    {
+      "chapterNum": 12,
+      "shortTitle": "2-Week Pilot Plan",
+      "title": "2-Week Pattern A Production Pilot Plan",
+      "surface": "Slide 12 of 12 · Next Steps",
+      "phaseBadge": "SLIDE 12/12",
+      "displayUrl": "Part 1 Architecture Deck · Slide 12 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_12.png",
+      "script": "You'll validate everything in two weeks, from federated login to live breach tests and FinOps chargeback. Thanks for watching.",
+      "metrics": [
+        "Days 1-3: Ingress & BYO IdP",
+        "Days 4-7: Kernel RLS & CI Gate",
+        "Week 2: Live Data & FinOps"
+      ],
+      "startSec": 93.417,
+      "endSec": 102.917,
+      "durationSec": 9.5
+    }
+  ]
+}

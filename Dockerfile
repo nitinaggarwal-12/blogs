@@ -11,9 +11,9 @@ WORKDIR /app
 COPY . /app
 
 # Execute all 3 Pattern simulation suites (20/20 assertions) and 13/13 forensic audit gates during Cloud Build
-RUN python3 -B workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py && \
-    python3 -B workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py && \
-    python3 -B workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py && \
+RUN python3 -B pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py && \
+    python3 -B pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py && \
+    python3 -B pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py && \
     python3 -B scripts/run_deep_forensic_audit.py
 
 EXPOSE 8080

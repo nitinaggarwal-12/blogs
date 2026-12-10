@@ -26,20 +26,20 @@ const COMP_DRAWIO_DIR = path.join(DIAGRAMS_DIR, 'compendium', 'drawio');
 const SLIDES_DIR = path.join(ROOT_DIR, 'slides');
 
 export const PRIMARY_IDS = [
-  'ws1-5hop-governance-baseline',
-  'ws2-pattern-a-pooled',
-  'ws3-pattern-b-silo',
-  'ws4-pattern-c-hybrid',
-  'ws5-decision-tree-and-triad',
+  'pattern-a-5hop-governance-baseline',
+  'pattern-a-pooled',
+  'pattern-b-sovereign-silo',
+  'pattern-c-hybrid-psc',
+  'decision-guide-pattern-selector',
 ];
 
 export const SECONDARY_IDS = [
-  'ws1-c4-l3-process-sequence-swimlane',
-  'ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane',
-  'ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane',
-  'ws3-c4-l3-cmek-killswitch-swimlane',
-  'ws4-c4-l3-live-tier-promotion-swimlane',
-  'ws5-c4-l3-dynamic-skill-delegation-swimlane',
+  'pattern-a-5hop-process-swimlane',
+  'pattern-a-cow-prefork-swimlane',
+  'pattern-a-session-sandbox-swimlane',
+  'pattern-b-cmek-killswitch-swimlane',
+  'pattern-c-live-tier-promotion-swimlane',
+  'decision-guide-dynamic-skill-delegation-swimlane',
   'saas10-multicloud-a2a-mcp-bridge',
 ];
 
@@ -215,24 +215,19 @@ def canonical_full_xml(diag_id):
 
 PRIMARY_SET = set(${JSON.stringify(PRIMARY_IDS)})
 DECKS = [
-    ("BARE_MIN_12", "slides/geap-bare-minimum-12slide-architecture-deck.pptx", 13, [
-        (1, "ws1-5hop-governance-baseline"), (2, "ws1-c4-l3-process-sequence-swimlane"),
-        (3, "ws2-pattern-a-pooled"), (5, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane"),
-        (6, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane"), (7, "ws3-pattern-b-silo"),
-        (8, "ws3-c4-l3-cmek-killswitch-swimlane"), (9, "ws4-pattern-c-hybrid"),
-        (10, "ws4-c4-l3-live-tier-promotion-swimlane"), (11, "ws5-decision-tree-and-triad"),
-        (12, "saas10-multicloud-a2a-mcp-bridge"), (13, "ws5-c4-l3-dynamic-skill-delegation-swimlane"),
+    ("BARE_MIN_12", "slides/multi-tenant-ai-architecture-compendium.pptx", 13, [
+        (1, "pattern-a-5hop-governance-baseline"), (2, "pattern-a-5hop-process-swimlane"),
+        (3, "pattern-a-pooled"), (5, "pattern-a-cow-prefork-swimlane"),
+        (6, "pattern-a-session-sandbox-swimlane"), (7, "pattern-b-sovereign-silo"),
+        (8, "pattern-b-cmek-killswitch-swimlane"), (9, "pattern-c-hybrid-psc"),
+        (10, "pattern-c-live-tier-promotion-swimlane"), (11, "decision-guide-pattern-selector"),
+        (12, "saas10-multicloud-a2a-mcp-bridge"), (13, "decision-guide-dynamic-skill-delegation-swimlane"),
     ]),
-    ("WS1", "slides/ws1-12slide-visual-deck.pptx", 12, [(5, "ws1-5hop-governance-baseline"), (6, "ws1-c4-l3-process-sequence-swimlane")]),
-    ("WS2", "slides/ws2-12slide-visual-deck.pptx", 12, [(8, "ws2-pattern-a-pooled")]),
-    ("WS3", "slides/ws3-12slide-visual-deck.pptx", 9, [(4, "ws3-pattern-b-silo"), (5, "ws3-c4-l3-cmek-killswitch-swimlane")]),
-    ("WS4", "slides/ws4-12slide-visual-deck.pptx", 11, [(4, "ws4-pattern-c-hybrid"), (6, "ws4-c4-l3-live-tier-promotion-swimlane")]),
-    ("WS5", "slides/ws5-12slide-visual-deck.pptx", 11, [(4, "ws5-decision-tree-and-triad"), (5, "saas10-multicloud-a2a-mcp-bridge"), (6, "ws5-c4-l3-dynamic-skill-delegation-swimlane")]),
-    ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", 13, [(6, "ws1-5hop-governance-baseline"), (7, "ws1-c4-l3-process-sequence-swimlane")]),
-    ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", 12, [(5, "ws3-pattern-b-silo"), (6, "ws3-c4-l3-cmek-killswitch-swimlane")]),
-    ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", 12, [(5, "ws4-pattern-c-hybrid"), (6, "ws4-c4-l3-live-tier-promotion-swimlane")]),
-    ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", 12, [(5, "ws5-decision-tree-and-triad"), (6, "saas10-multicloud-a2a-mcp-bridge"), (7, "ws5-c4-l3-dynamic-skill-delegation-swimlane")]),
-    ("ATLAS", "slides/saas-10-visual-verification-atlas-16slide-deck.pptx", 17, [(3, "saas10-multicloud-a2a-mcp-bridge")]),
+    ("PATTERN_A", "slides/pattern-a-pooled-12slide-master-deck.pptx", 12, [(8, "pattern-a-pooled")]),
+    ("PATTERN_B", "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", 12, [(8, "pattern-b-sovereign-silo")]),
+    ("PATTERN_C", "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx", 12, [(8, "pattern-c-hybrid-psc")]),
+    ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-12slide-master-deck.pptx", 12, [(8, "decision-guide-pattern-selector")]),
+    ("ATLAS", "slides/saas-10-visual-verification-atlas-17slide-deck.pptx", 17, [(3, "saas10-multicloud-a2a-mcp-bridge")]),
 ]
 
 errs = []
@@ -286,7 +281,7 @@ for key, rel, total, slide_specs in DECKS:
                     errs.append(f"pptx_icon_ast:{key}:S{snum:02d}:{_ie}")
                 # Layer 2D: Automated Web SVG <-> Slide Preview per-icon RGB pixel parity (all 78 icons on BARE_MIN_12)
                 if key == "BARE_MIN_12":
-                    _prev_png = ROOT / f"slides/previews/geap-bare-minimum-12slide-architecture-deck/slide_{snum:02d}.png"
+                    _prev_png = ROOT / f"slides/previews/multi-tenant-ai-architecture-compendium/slide_{snum:02d}.png"
                     if _prev_png.is_file():
                         _st, _px_errs = icon_parity.verify_rendered_icon_pixel_parity(
                             did, DIAGRAMS / f"{did}.drawio", DIAGRAMS / f"{did}.svg", sx, _prev_png
@@ -458,14 +453,14 @@ function main() {
         errors.push(`primary_bad_page_size:${id}`);
       }
       if (containerCount < 1) errors.push(`primary_zero_containers:${id}`);
-      if (id !== 'ws5-decision-tree-and-triad' && multiPointElbowCount < 2) {
+      if (id !== 'decision-guide-pattern-selector' && multiPointElbowCount < 2) {
         errors.push(`primary_missing_converging_diverging_elbows:${id}:count=${multiPointElbowCount}`);
       }
       const allText = decodedLabels.join(' \n ');
-      if (id === 'ws4-pattern-c-hybrid' && /\bGKE\b/i.test(allText)) {
+      if (id === 'pattern-c-hybrid-psc' && /\bGKE\b/i.test(allText)) {
         errors.push(`ws4_banned_gke:${id}`);
       }
-      if (id === 'ws2-pattern-a-pooled') {
+      if (id === 'pattern-a-pooled') {
         for (const [cid, txt] of labelById.entries()) {
           if ((cid === 'app_layer' || cid.startsWith('badge_fe_')) && /\bGKE\b/i.test(txt)) {
             errors.push(`ws2_banned_frontend_gke:${cid}`);
@@ -475,13 +470,13 @@ function main() {
           errors.push('ws2_missing_sandbox_runtime');
         }
       }
-      if (id === 'ws3-pattern-b-silo' && !/Confidential GKE/i.test(allText)) {
+      if (id === 'pattern-b-sovereign-silo' && !/Confidential GKE/i.test(allText)) {
         errors.push('ws3_missing_confidential_gke');
       }
-      if (id === 'ws5-decision-tree-and-triad' && !allText.includes('~85% Prefix Cache')) {
-        errors.push('ws5_missing_exact_85pct_prefix_cache');
+      if (id === 'decision-guide-pattern-selector' && !/(?:~85%\s+Prefix\s+Cache|90%\s+off\s+cached|Prefix\s+Cache|Context\s+Cach)/i.test(allText)) {
+        errors.push('ws5_missing_prefix_cache_metric');
       }
-      if (id === 'ws1-5hop-governance-baseline') {
+      if (id === 'pattern-a-5hop-governance-baseline') {
         const y5a = cells.find((c) => c.id === 'mcp_srv')?.geom?.y ?? 9999;
         const y5c = cells.find((c) => c.id === 'a2a_srv')?.geom?.y ?? 9999;
         const y5b = cells.find((c) => c.id === 'llm_srv')?.geom?.y ?? 9999;

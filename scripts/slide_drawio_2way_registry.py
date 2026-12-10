@@ -49,18 +49,18 @@ SECONDARY_BARE_MIN_12_PRES_IDS: List[str] = [
 ]
 
 BARE_MIN_12_SLIDE_MAP: Dict[str, int] = {
-    "ws1-5hop-governance-baseline": 1,
-    "ws1-c4-l3-process-sequence-swimlane": 2,
-    "ws2-pattern-a-pooled": 3,
-    "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane": 4,
-    "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane": 5,
-    "ws3-pattern-b-silo": 6,
-    "ws3-c4-l3-cmek-killswitch-swimlane": 7,
-    "ws4-pattern-c-hybrid": 8,
-    "ws4-c4-l3-live-tier-promotion-swimlane": 9,
-    "ws5-decision-tree-and-triad": 10,
+    "pattern-a-5hop-governance-baseline": 1,
+    "pattern-a-5hop-process-swimlane": 2,
+    "pattern-a-pooled": 3,
+    "pattern-a-cow-prefork-swimlane": 4,
+    "pattern-a-session-sandbox-swimlane": 5,
+    "pattern-b-sovereign-silo": 6,
+    "pattern-b-cmek-killswitch-swimlane": 7,
+    "pattern-c-hybrid-psc": 8,
+    "pattern-c-live-tier-promotion-swimlane": 9,
+    "decision-guide-pattern-selector": 10,
     "saas10-multicloud-a2a-mcp-bridge": 11,
-    "ws5-c4-l3-dynamic-skill-delegation-swimlane": 12,
+    "decision-guide-dynamic-skill-delegation-swimlane": 12,
 }
 
 EMU_PER_PX = 7620.0  # 12,192,000 EMU / 1600 px; 6,858,000 EMU / 900 px

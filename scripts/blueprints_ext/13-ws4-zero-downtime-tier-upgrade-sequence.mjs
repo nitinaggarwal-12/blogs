@@ -1,14 +1,14 @@
 /**
  * Workstream 4.5 — Zero-Downtime Tier Upgrade Suite: 3-Phase Live Migration Test Sequence (Pattern C)
- * Grounded in: workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py
+ * Grounded in: pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py
  *              + 4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py
  */
 export default {
-  id: 'ws4-zero-downtime-tier-upgrade-sequence',
+  id: 'pattern-c-zero-downtime-tier-upgrade-sequence',
   badge: 'WORKSTREAM 4.5 • ZERO-DOWNTIME TIER UPGRADE SUITE',
   title: 'Zero-Downtime Tier Upgrade Test Sequence: SHADOW_SYNC → ATOMIC_CUTOVER → DRAIN_AND_VERIFY (4/4 PASS)',
   subtitle: 'run_tier_migration_suite.py • Live Verified in cymbal-build-sandbox • Promotes retailstream Mid-Session to psc://10.10.0.51 with 0 Dropped Turns',
-  workstreamDir: 'workstream-4-pattern-c-hybrid/diagrams',
+  workstreamDir: 'pattern-c-hybrid-psc/diagrams',
   topUserTitle: 'Test Harness Operator',
   topUserSub: 'python3 run_tier_migration_suite.py',
   step1LeftLabel: 'Run suite',

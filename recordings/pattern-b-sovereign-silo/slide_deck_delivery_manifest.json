@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.1.0",
+  "blogSlug": "pattern-b-sovereign-silo",
+  "wsKey": "PATTERN_B",
+  "videoType": "slide_deck_delivery",
+  "chromeVersion": "v2-clean-exec",
+  "title": "Part 2 · Pattern B: Dedicated Sovereign Silo Architecture · Digital Twin Slide Presentation",
+  "subtitle": "12-Slide Unified Master Deck · VPC-SC, IAM PAB, Confidential GKE, 41.2s HSM Kill-Switch & Live Proofs",
+  "audience": "external",
+  "externalReady": true,
+  "ready": true,
+  "qaPass": true,
+  "presenterName": "AI Digital Twin · Google Cloud",
+  "previewBadge": "AI-GENERATED DIGITAL TWIN",
+  "personaId": "cloud-ai-digital-twin",
+  "twinEngine": "models/omni_1p2",
+  "pacingMode": "humanized_expressive_xfade_0.45s",
+  "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
+  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (12 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery; not a live screen capture)",
+  "videoUrl": "/recordings/pattern-b-sovereign-silo/slide_deck_delivery_recording.mp4",
+  "posterUrl": "/recordings/pattern-b-sovereign-silo/slide_deck_delivery_poster.jpg",
+  "captionsUrl": "/recordings/pattern-b-sovereign-silo/slide_captions.vtt",
+  "googleSlidesUrl": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit",
+  "pptxUrl": "/slides/pattern-b-sovereign-silo-12slide-master-deck.pptx",
+  "downloadFilename": "pattern-b-sovereign-silo_slide_deck_delivery.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioSampleRateHz": 48000,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "fileSizeBytes": 8441407,
+  "durationSec": 105.25,
+  "slidesCount": 12,
+  "videoSha256": "7df026f047f74a7434dc6d26d6d7ce18dc77e67fe4b8ce03120d58348d5ee0bb",
+  "posterSha256": "37e70f7f334df8149618ea4f9ecffb03ce9e0d323d216ba3e20d6fde24fdb983",
+  "containerChapterCount": 12,
+  "mp4ArtistTag": "AI Digital Twin · Google Cloud",
+  "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
+  "generatedAt": "2026-12-10T04:47:30.635Z",
+  "chapters": [
+    {
+      "chapterNum": 1,
+      "shortTitle": "Pattern B Cover",
+      "title": "Pattern B: Dedicated Sovereign Silo Architecture",
+      "surface": "Slide 1 of 12 · Executive Cover",
+      "phaseBadge": "SLIDE 1/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 1 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_01.png",
+      "script": "Hi everyone! Let's explore how Pattern B gives regulated tenants dedicated sovereign silos without forking your agent codebase.",
+      "metrics": [
+        "0 Shared Compute, VPC & Vector Infra",
+        "41.2s Verified Runtime CMEK Halt",
+        "6 / 6 Sovereign Security Checks"
+      ],
+      "startSec": 0,
+      "endSec": 9.292,
+      "durationSec": 9.292
+    },
+    {
+      "chapterNum": 2,
+      "shortTitle": "Why Silos Matter",
+      "title": "Why Logical Pooling Fails Regulated Sovereignty Mandates",
+      "surface": "Slide 2 of 12 · Sovereign Mandates",
+      "phaseBadge": "SLIDE 2/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 2 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_02.png",
+      "script": "When banking or healthcare audits disqualify shared pools, Pattern B stamps five hard physical controls with Terraform.",
+      "metrics": [
+        "OCC, EU DORA & 21 CFR Part 11",
+        "VPC-SC + IAM PAB + Hardware TEE",
+        "Zero Application Code Forks"
+      ],
+      "startSec": 9.292,
+      "endSec": 17.708,
+      "durationSec": 8.417
+    },
+    {
+      "chapterNum": 3,
+      "shortTitle": "BigQuery CMEK Proof",
+      "title": "BigQuery Studio: Active CMEK Vault vs. Revoked Key Denial",
+      "surface": "Slide 3 of 12 · Early Live Proof",
+      "phaseBadge": "SLIDE 3/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 3 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_03.png",
+      "script": "Here's live BigQuery Studio proof: an active key decrypts FinVault's vault, while a disabled key fails closed immediately.",
+      "metrics": [
+        "BEFORE: finvault-silo-cmek Active",
+        "AFTER: Cloud KMS Error DISABLED",
+        "Sandbox: cymbal-ge-silo-2026"
+      ],
+      "startSec": 17.708,
+      "endSec": 26.75,
+      "durationSec": 9.042
+    },
+    {
+      "chapterNum": 4,
+      "shortTitle": "Multi-Enclave v7",
+      "title": "Pattern B Sovereign Silo Multi-Enclave Topology",
+      "surface": "Slide 4 of 12 · Hero Architecture",
+      "phaseBadge": "SLIDE 4/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 4 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_04.png",
+      "script": "Each regulated tenant runs inside its own VPC-SC project, and strict contracts can bypass the thin global dispatcher.",
+      "metrics": [
+        "Per-Tenant VPC-SC + Deny 0.0.0.0/0",
+        "AI Gateway -> Model Garden",
+        "Optional Zero-Shared Mode"
+      ],
+      "startSec": 26.75,
+      "endSec": 36.375,
+      "durationSec": 9.625
+    },
+    {
+      "chapterNum": 5,
+      "shortTitle": "Perimeter & PAB",
+      "title": "How VPC-SC, IAM PAB & Zero-Shared Mode Seal Every Hop",
+      "surface": "Slide 5 of 12 · Containment Locks",
+      "phaseBadge": "SLIDE 5/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 5 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_05.png",
+      "script": "Org-level IAM boundaries lock credentials to one project, while regional Private Service Connect seals egress with zero internet access.",
+      "metrics": [
+        "Org-Level IAM PAB (HTTP 403)",
+        "Regional PSC (*.rep.googleapis.com)",
+        "Dedicated Front End -> Silo Ingress"
+      ],
+      "startSec": 36.375,
+      "endSec": 45.292,
+      "durationSec": 8.917
+    },
+    {
+      "chapterNum": 6,
+      "shortTitle": "Confidential GKE",
+      "title": "Confidential GKE: AMD SEV-SNP CPU + Intel TDX H100 Inference",
+      "surface": "Slide 6 of 12 · Hardware TEE",
+      "phaseBadge": "SLIDE 6/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 6 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_06.png",
+      "script": "We're running the Brain on SEV-SNP nodes, paired with air-gapped Gemma 3 on TDX H100 or single-region Gemini.",
+      "metrics": [
+        "n2d AMD SEV-SNP Brain + gVisor",
+        "Air-Gapped Gemma 3 (TDX H100)",
+        "Regional CMEK Gemini (No Global)"
+      ],
+      "startSec": 45.292,
+      "endSec": 52.958,
+      "durationSec": 7.667
+    },
+    {
+      "chapterNum": 7,
+      "shortTitle": "41.2s Kill-Switch",
+      "title": "Closing the CMEK Propagation Gap: 41.2s Runtime Halt (<60s SLA)",
+      "surface": "Slide 7 of 12 · Cryptographic Halt",
+      "phaseBadge": "SLIDE 7/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 7 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_07.png",
+      "script": "Because storage engines cache keys asynchronously, our 30-second heartbeat and Memorystore purge halt turns in 41.2 seconds.",
+      "metrics": [
+        "<=30s kms.encrypt(ping) Heartbeat",
+        "<5s Memorystore SCAN + UNLINK",
+        "4-Engine Async KEK Backstop"
+      ],
+      "startSec": 52.958,
+      "endSec": 61.958,
+      "durationSec": 9
+    },
+    {
+      "chapterNum": 8,
+      "shortTitle": "Plane Ownership",
+      "title": "Dedicated Silo Control, Compute & Data Plane Ownership",
+      "surface": "Slide 8 of 12 · Reference Architecture",
+      "phaseBadge": "SLIDE 8/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 8 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_08.png",
+      "script": "Here's the full plane ownership view: ingress calls BYO identity as a sidecar, with zero shared compute or data.",
+      "metrics": [
+        "Control: Per-Silo Governance & HSM",
+        "Compute: Dedicated Brain & Sandboxes",
+        "Data: 4-Engine SQL + HNSW Index"
+      ],
+      "startSec": 61.958,
+      "endSec": 70.333,
+      "durationSec": 8.375
+    },
+    {
+      "chapterNum": 9,
+      "shortTitle": "Cloud KMS Proofs",
+      "title": "Cloud KMS Keyring State & Runnable Sovereign Vault Starter",
+      "surface": "Slide 9 of 12 · Control Plane Proof",
+      "phaseBadge": "SLIDE 9/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 9 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_09.png",
+      "script": "You'll see the live Cloud KMS keyring on the left, and our runnable starter toggling HTTP 423 on the right.",
+      "metrics": [
+        "Active vs. Disabled Key Versions",
+        "90-Day Automatic Key Rotation",
+        "Live HTTP 200 -> 423 -> 200"
+      ],
+      "startSec": 70.333,
+      "endSec": 78.125,
+      "durationSec": 7.792
+    },
+    {
+      "chapterNum": 10,
+      "shortTitle": "RLS & 6/6 Suite",
+      "title": "AlloyDB Intra-Tenant RLS & 6/6 Sovereign Security Suite",
+      "surface": "Slide 10 of 12 · Intra-Tenant Defense",
+      "phaseBadge": "SLIDE 10/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 10 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_10.png",
+      "script": "Inside the silo, paired AlloyDB policies block unauthorized writes, and all six sovereign security checks pass cleanly in CI.",
+      "metrics": [
+        "PERMISSIVE + RESTRICTIVE SQL",
+        "6 / 6 Sovereign Checks PASS",
+        "mTLS · PAB · VPC-SC · 423 · Gemma 3"
+      ],
+      "startSec": 78.125,
+      "endSec": 87.583,
+      "durationSec": 9.458
+    },
+    {
+      "chapterNum": 11,
+      "shortTitle": "Limits & DR Rules",
+      "title": "Sovereign Limits, Multi-Region DR & When NOT to Silo",
+      "surface": "Slide 11 of 12 · Trade-Offs",
+      "phaseBadge": "SLIDE 11/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 11 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_11.png",
+      "script": "It's important not to over-silo: watch VPC-SC quotas, pair standby DR keyrings, and use Pattern C for data-only isolation.",
+      "metrics": [
+        "Org VPC-SC Perimeter Quotas",
+        "Regional KMS Never Replicates",
+        "Mid-Market -> Pattern C Hybrid"
+      ],
+      "startSec": 87.583,
+      "endSec": 96.958,
+      "durationSec": 9.375
+    },
+    {
+      "chapterNum": 12,
+      "shortTitle": "2-Week Silo Pilot",
+      "title": "Stamp Your First Regulated Silo & Run a Live CISO Drill",
+      "surface": "Slide 12 of 12 · Next Steps",
+      "phaseBadge": "SLIDE 12/12",
+      "displayUrl": "Part 2 Architecture Deck · Slide 12 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-12slide-master-deck/slide_12.png",
+      "script": "In two weeks, you'll stamp a sovereign enclave and run a live CISO kill-switch drill. Thanks for watching.",
+      "metrics": [
+        "Days 1-6: VPC-SC, PAB & HSM CMEK",
+        "Days 7-14: Brain + Live 41.2s Drill",
+        "3-Min Starter: examples/pattern-b"
+      ],
+      "startSec": 96.958,
+      "endSec": 105.25,
+      "durationSec": 8.292
+    }
+  ]
+}

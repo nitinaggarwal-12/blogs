@@ -1853,7 +1853,7 @@ class Enterprise5ThirdPartySaaSMCP:
                     ),
                 }
                 setup_steps = [
-                    f"1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `{GCP_PROJECT_ID}`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+                    f"1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `{GCP_PROJECT_ID}`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
                     f"2. Add `{connector_uri}` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
                     f"3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault.",
                 ]
@@ -1913,7 +1913,7 @@ class Enterprise5ThirdPartySaaSMCP:
                     ),
                 }
                 setup_steps = [
-                    f"1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+                    f"1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
                     f"2. Register `{connector_uri}` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
                     f"3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `{connector_uri}` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.",
                 ]

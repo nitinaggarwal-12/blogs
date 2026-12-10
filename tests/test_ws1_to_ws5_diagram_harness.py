@@ -8,7 +8,7 @@ Hermetic Test Suite for WS1–WS5 Canonical Diagrams, Native Draw.io Studio & 12
      - Per-WS factual accuracy (WS1 ascending COGS ladder, WS2 Mode A/B without GKE in Front End,
        WS3 Confidential GKE SEV-SNP, WS4 zero GKE, WS5 ~85% Prefix Cache)
      - Atlas JSON <-> JS `#R` parity
-  3. Verifies native `/drawio-editor?id=ws2-pattern-a-pooled&engine=native` via headless Chrome
+  3. Verifies native `/drawio-editor?id=pattern-a-pooled&engine=native` via headless Chrome
      (skips cleanly if Node/Chrome/Puppeteer absent):
      - Renders embedded official GCP SVG icons (`data:image/svg+xml`) with zero broken images
      - Vertically centers leaf card text (`justify-content: center`)
@@ -62,19 +62,19 @@ def _find_node_and_chrome() -> tuple[str | None, str | None]:
 
 class TestWs1ToWs5DiagramHarness(unittest.TestCase):
     PRIMARY_IDS = (
-        "ws1-5hop-governance-baseline",
-        "ws2-pattern-a-pooled",
-        "ws3-pattern-b-silo",
-        "ws4-pattern-c-hybrid",
-        "ws5-decision-tree-and-triad",
+        "pattern-a-5hop-governance-baseline",
+        "pattern-a-pooled",
+        "pattern-b-sovereign-silo",
+        "pattern-c-hybrid-psc",
+        "decision-guide-pattern-selector",
     )
     SECONDARY_IDS = (
-        "ws1-c4-l3-process-sequence-swimlane",
-        "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane",
-        "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane",
-        "ws3-c4-l3-cmek-killswitch-swimlane",
-        "ws4-c4-l3-live-tier-promotion-swimlane",
-        "ws5-c4-l3-dynamic-skill-delegation-swimlane",
+        "pattern-a-5hop-process-swimlane",
+        "pattern-a-cow-prefork-swimlane",
+        "pattern-a-session-sandbox-swimlane",
+        "pattern-b-cmek-killswitch-swimlane",
+        "pattern-c-live-tier-promotion-swimlane",
+        "decision-guide-dynamic-skill-delegation-swimlane",
         "saas10-multicloud-a2a-mcp-bridge",
     )
     BANNED_EMOJIS = (
@@ -124,11 +124,11 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
             self.assertNotIn("gemini 3.8", dtxt.lower(), f"Stale Gemini 3.8 in {did}.drawio")
             self.assertNotIn("4-state hybrid", dtxt.lower(), f"Stale 4-State Hybrid in {did}.drawio")
 
-        ws1 = (ROOT_DIR / "diagrams/ws1-5hop-governance-baseline.drawio").read_text(encoding="utf-8")
+        ws1 = (ROOT_DIR / "diagrams/pattern-a-5hop-governance-baseline.drawio").read_text(encoding="utf-8")
         self.assertLess(ws1.index("Hop 5A"), ws1.index("Hop 5C"), "WS1 must keep ascending COGS 5A -> 5C -> 5B")
         self.assertLess(ws1.index("Hop 5C"), ws1.index("Hop 5B"), "WS1 must keep ascending COGS 5A -> 5C -> 5B")
 
-        ws2 = (ROOT_DIR / "diagrams/ws2-pattern-a-pooled.drawio").read_text(encoding="utf-8")
+        ws2 = (ROOT_DIR / "diagrams/pattern-a-pooled.drawio").read_text(encoding="utf-8")
         self.assertIn("gVisor", ws2)
         self.assertIn("The Hands", ws2)
         for fe_id in ("app_layer", "badge_fe_1_lbl", "badge_fe_2_lbl", "badge_fe_3_lbl", "badge_fe_4_lbl"):
@@ -136,14 +136,14 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
             self.assertIsNotNone(m_cell, f"Missing WS2 Front End cell {fe_id}")
             self.assertNotIn("GKE", m_cell.group(0), f"WS2 Front End cell {fe_id} must not mention GKE")
 
-        ws3 = (ROOT_DIR / "diagrams/ws3-pattern-b-silo.drawio").read_text(encoding="utf-8")
+        ws3 = (ROOT_DIR / "diagrams/pattern-b-sovereign-silo.drawio").read_text(encoding="utf-8")
         self.assertIn("Confidential GKE", ws3)
 
-        ws4 = (ROOT_DIR / "diagrams/ws4-pattern-c-hybrid.drawio").read_text(encoding="utf-8")
+        ws4 = (ROOT_DIR / "diagrams/pattern-c-hybrid-psc.drawio").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"\bGKE\b", ws4), "WS4 must have ZERO GKE references")
 
-        ws5 = (ROOT_DIR / "diagrams/ws5-decision-tree-and-triad.drawio").read_text(encoding="utf-8")
-        self.assertIn("~85% Prefix Cache", ws5)
+        ws5 = (ROOT_DIR / "diagrams/decision-guide-pattern-selector.drawio").read_text(encoding="utf-8")
+        self.assertIn("Up to 90% Cached Input", ws5)
         self.assertNotIn("89.1%", ws5)
 
         atlas_json = (ROOT_DIR / "data/slide_diagrams_atlas.json").read_text(encoding="utf-8")
@@ -153,7 +153,7 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
         self.assertGreaterEqual(len(atlas_obj.get("items", [])), 12)
 
         import zipfile
-        bm12_p = ROOT_DIR / "slides/geap-bare-minimum-12slide-architecture-deck.pptx"
+        bm12_p = ROOT_DIR / "slides/multi-tenant-ai-architecture-compendium.pptx"
         with zipfile.ZipFile(bm12_p) as zf:
             for snum in (1, 3, 7, 9, 11):
                 sxml = zf.read(f"ppt/slides/slide{snum}.xml").decode("utf-8", "ignore")
@@ -179,7 +179,7 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
         thread = threading.Thread(target=httpd.serve_forever, daemon=True)
         thread.start()
         try:
-            url = f"http://127.0.0.1:{port}/drawio-editor?id=ws2-pattern-a-pooled&engine=native"
+            url = f"http://127.0.0.1:{port}/drawio-editor?id=pattern-a-pooled&engine=native"
             js_probe = f"""
 const puppeteer = require({json.dumps(str(pptr_dir))});
 (async () => {{
@@ -236,9 +236,9 @@ const puppeteer = require({json.dumps(str(pptr_dir))});
         import verify_live_gslides_icon_parity as icon_parity
         import zipfile
 
-        drawio_icons = icon_parity.extract_drawio_pic_icons(ROOT_DIR / "diagrams/ws1-5hop-governance-baseline.drawio")
+        drawio_icons = icon_parity.extract_drawio_pic_icons(ROOT_DIR / "diagrams/pattern-a-5hop-governance-baseline.drawio")
         self.assertEqual(len(drawio_icons), 18)
-        with zipfile.ZipFile(ROOT_DIR / "slides/geap-bare-minimum-12slide-architecture-deck.pptx") as zf:
+        with zipfile.ZipFile(ROOT_DIR / "slides/multi-tenant-ai-architecture-compendium.pptx") as zf:
             good_xml = zf.read("ppt/slides/slide1.xml").decode("utf-8", "ignore")
         pairs, good_errs = icon_parity.audit_slide_xml_icons(good_xml, drawio_icons)
         self.assertEqual(good_errs, [], f"Clean WS1 slide failed icon audit: {good_errs}")

@@ -98,8 +98,8 @@ if [[ "${PATTERN}" == "a" || "${PATTERN}" == "pattern-a" || "${PATTERN}" == "ws2
   deploy_module \
     "PATTERN A (WS2.6)" \
     "High-Density Pooled Multi-Tenancy (Cloud Armor WAF + Memorystore Valkey + Cloud Run Gen2 gVisor + BigQuery OTel)" \
-    "workstream-2-pattern-a-pooled/2.6-terraform-starter" \
-    "workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py" \
+    "pattern-a-pooled/terraform-starter" \
+    "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py" \
     "pattern-a"
 fi
 
@@ -107,8 +107,8 @@ if [[ "${PATTERN}" == "b" || "${PATTERN}" == "pattern-b" || "${PATTERN}" == "ws3
   deploy_module \
     "PATTERN B (WS3.6)" \
     "Zero-Trust Sovereign Silos (Dedicated VPC-SC Perimeter + Cloud KMS CMEK Kill-Switch + Air-Gapped GKE Gemma 3 27B)" \
-    "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint" \
-    "workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py" \
+    "pattern-b-sovereign-silo/terraform-silo-blueprint" \
+    "pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py" \
     "pattern-b"
 fi
 
@@ -116,8 +116,8 @@ if [[ "${PATTERN}" == "c" || "${PATTERN}" == "pattern-c" || "${PATTERN}" == "ws4
   deploy_module \
     "PATTERN C (WS4.6)" \
     "Dynamic Hybrid Hub-and-Spoke (Private Service Connect /28 NAT + Firestore Live Routing + Zero-Downtime Cutover)" \
-    "workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint" \
-    "workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py" \
+    "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint" \
+    "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py" \
     "pattern-c"
 fi
 

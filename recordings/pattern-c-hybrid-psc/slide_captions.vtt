@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.458
+AI Digital Twin · Google Cloud: Hi everyone! Let's look at how Pattern C bridges a shared Cloud Run Hub into dedicated enterprise spokes with zero downtime.
+
+2
+00:00:08.458 --> 00:00:17.750
+AI Digital Twin · Google Cloud: VPC peering hits quota limits and subnet collisions, so Pattern C uses unidirectional Private Service Connect and live tier upgrades.
+
+3
+00:00:17.750 --> 00:00:27.083
+AI Digital Twin · Google Cloud: Here's live Google Cloud Console proof: accounts start in the shared Hub VPC and bridge cleanly into an isolated spoke VPC.
+
+4
+00:00:27.083 --> 00:00:36.250
+AI Digital Twin · Google Cloud: In Pattern C1, compute stays shared in the Hub while enterprise databases and MCP tools sit behind unidirectional PSC spokes.
+
+5
+00:00:36.250 --> 00:00:46.042
+AI Digital Twin · Google Cloud: When buyers also need dedicated compute, Pattern C2 routes Standard tenants to the pool and Enterprise turns to reserved spokes.
+
+6
+00:00:46.042 --> 00:00:55.375
+AI Digital Twin · Google Cloud: We're resolving every spoke strictly from KMS-signed claims, failing closed on missing routes while keeping customer BYO-OAuth tokens intact.
+
+7
+00:00:55.375 --> 00:01:05.167
+AI Digital Twin · Google Cloud: To upgrade live tenants, SHADOW_SYNC dual-writes and verifies SHA-256 parity before one atomic Firestore transaction flips routes with zero drops.
+
+8
+00:01:05.167 --> 00:01:13.792
+AI Digital Twin · Google Cloud: Here's the clean ownership boundary: shared Hub ingress and stateless workers bridge cleanly into isolated tenant spokes and Model Garden.
+
+9
+00:01:13.792 --> 00:01:23.250
+AI Digital Twin · Google Cloud: You'll see our real PSC ServiceAttachment on the left and scoped Jira 3LO tickets surviving cutover cleanly on the right.
+
+10
+00:01:23.250 --> 00:01:32.375
+AI Digital Twin · Google Cloud: Inside each spoke, paired AlloyDB policies block unauthorized writes, and our migration suite passes every routing and fail-closed check.
+
+11
+00:01:32.375 --> 00:01:41.333
+AI Digital Twin · Google Cloud: It's crucial to size PSC NAT subnets for peak concurrency, and move straight to Pattern B whenever shared hubs are forbidden.
+
+12
+00:01:41.333 --> 00:01:49.125
+AI Digital Twin · Google Cloud: Within 2 weeks, you'll wire your first PSC spoke and rehearse a live zero-downtime upgrade. Thanks for watching.

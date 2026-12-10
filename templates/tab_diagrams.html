@@ -20,12 +20,11 @@
                   <option value="SCOPE:ARCH_DIAGRAM" data-base-label="📐 Architecture Diagrams" selected>📐 Architecture Diagrams (30)</option>
                   <option value="SCOPE:SECTION_FRAMING" data-base-label="📑 Section Framing Slides">📑 Section Framing Slides (8)</option>
                   <option value="SCOPE:OPENING" data-base-label="Sec 0: Opening &amp; Framing (01–07)">Sec 0: Opening &amp; Framing (01–07) (7)</option>
-                  <option value="SCOPE:WS1" data-base-label="WS1: 5-Hop Control Plane (08–14)">WS1: 5-Hop Control Plane (08–14) (7)</option>
-                  <option value="SCOPE:WS2" data-base-label="WS2: Pattern A Pooled (15–20)">WS2: Pattern A Pooled (15–20) (6)</option>
-                  <option value="SCOPE:WS3" data-base-label="WS3: Pattern B Sovereign Silo (21–26)">WS3: Pattern B Sovereign Silo (21–26) (6)</option>
-                  <option value="SCOPE:WS4" data-base-label="WS4: Pattern C Hybrid PSC (27–30)">WS4: Pattern C Hybrid PSC (27–30) (4)</option>
-                  <option value="SCOPE:WS5" data-base-label="WS5: Decision &amp; Multi-Cloud (31–38)">WS5: Decision &amp; Multi-Cloud (31–38) (8)</option>
-                  <option value="SCOPE:ALL_82" data-base-label="All 67 (+29 Extended Blueprints)">All 67 (+29 Extended Blueprints) (67)</option>
+                  <option value="SCOPE:PATTERN_A" data-base-label="Part 1 · Pattern A: Foundations &amp; Pooled">Part 1 · Pattern A: Foundations &amp; Pooled (25)</option>
+                  <option value="SCOPE:PATTERN_B" data-base-label="Part 2 · Pattern B: Sovereign Silo">Part 2 · Pattern B: Sovereign Silo (13)</option>
+                  <option value="SCOPE:PATTERN_C" data-base-label="Part 3 · Pattern C: Hybrid PSC (C1/C2)">Part 3 · Pattern C: Hybrid PSC (C1/C2) (13)</option>
+                  <option value="SCOPE:DECISION_GUIDE" data-base-label="Part 4 · Decision Guide &amp; A2A Triad">Part 4 · Decision Guide &amp; A2A Triad (15)</option>
+                  <option value="SCOPE:ALL_82" data-base-label="All 73 (+35 Extended Blueprints)">All 73 (+35 Extended Blueprints) (73)</option>
                 </optgroup>
                 <optgroup label="By Isolation Pattern">
                   <option value="PAT:All Patterns (5-Hop Baseline)" data-base-label="Pattern: 5-Hop Baseline">Pattern: 5-Hop Baseline</option>
@@ -71,7 +70,7 @@
                 <summary class="sim-btn" style="padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">📂 Decks &amp; Links ▾</summary>
                 <div class="export-dropdown-menu" style="right:0; left:auto; min-width:265px;">
                   <button type="button" class="sim-btn" id="atlas-top-copy-link-btn" onclick="copyCurrentAtlasSlideUrl(this)" style="font-size:11.5px; padding:6px 10px; text-align:left; font-weight:700;">🔗 Copy Direct URL to Active Slide</button>
-                  <a class="sim-btn" href="https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p1" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:11.5px; padding:6px 10px; text-align:left; font-weight:700; color:#1d4ed8; background:#eff6ff;">⚡ Approved 12-Slide Core Deck (WS1–WS5) ↗</a>
+                  <a class="sim-btn" href="https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p1" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:11.5px; padding:6px 10px; text-align:left; font-weight:700; color:#1d4ed8; background:#eff6ff;">⚡ Approved 12-Slide Core Deck (Patterns A–C) ↗</a>
                   <a class="sim-btn" href="https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit#slide=id.p1" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:11.5px; padding:6px 10px; text-align:left; font-weight:700;">📊 Master 25-Slide Synthesis Deck (ALL) ↗</a>
                   <a class="sim-btn" href="https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/edit?resourcekey=0-bnGKTSSW6T6EoXChSqzgKw" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:11.5px; padding:6px 10px; text-align:left; font-weight:700;">📸 16-Slide Multi-Cloud Verification Atlas ↗</a>
                   <a class="sim-btn" href="https://docs.google.com/spreadsheets/d/14me0XW4HD9dyYjnGcYWcNhZZJKgw_aSC3Ek0Yi3Thw0/edit?usp=sharing&resourcekey=0-U2wvCIqV8ZK6Juqjs7exWg#gid=0" target="_blank" rel="noopener noreferrer" style="text-decoration:none; font-size:11.5px; padding:6px 10px; text-align:left; font-weight:700;">📋 Multi-Tenant Blockers &amp; Solutions Matrix ↗</a>
@@ -125,11 +124,10 @@
               <label for="atlas-insert-target-ws" style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">1. Target Workstream Blog</label>
               <select id="atlas-insert-target-ws" style="width:100%; padding:7px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#0f172a; font-weight:600;">
                 <option value="CURRENT">Current Active Blog in Reader</option>
-                <option value="WS1">Part 1 (WS1): Reference Architecture, Taxonomy &amp; 5-Hop Baseline</option>
-                <option value="WS2">Part 2 (WS2): Pattern A — Shared Multi-Tenant Pool &amp; Compute Guardrails</option>
-                <option value="WS3">Part 3 (WS3): Pattern B — Dedicated Sovereign Silos, VPC-SC &amp; CMEK</option>
-                <option value="WS4">Part 4 (WS4): Pattern C — Smart Hybrid Router &amp; Zero-Downtime Upgrade</option>
-                <option value="WS5">Part 5 (WS5): Executive Decision Guide, Agentic Triad &amp; Multi-Cloud GA</option>
+                <option value="PATTERN_A">Part 1 · Pattern A: Foundations &amp; High-Density Pooled</option>
+                <option value="PATTERN_B">Part 2 · Pattern B: Dedicated Sovereign Silos &amp; CMEK</option>
+                <option value="PATTERN_C">Part 3 · Pattern C: Hybrid PSC (C1/C2) &amp; Live Tier Upgrade</option>
+                <option value="DECISION_GUIDE">Part 4 · Executive Decision Guide &amp; Multi-Agent A2A Triad</option>
                 <option value="ALL">Master Synthesis: All-in-One End-to-End Architecture Guide</option>
               </select>
             </div>

@@ -69,14 +69,14 @@ class TestP2P3PortalConsistency(unittest.TestCase):
         self.assertNotRegex(data_js, r"\b\d+\s*/\s*31\b")
 
         deck_jsons = re.findall(r"deckJson:\s*'([^']+)'", data_js)
-        self.assertEqual(len(deck_jsons), 6, f"Expected 6 deckJson entries, got {deck_jsons}")
+        self.assertEqual(len(deck_jsons), 5, f"Expected 5 Option A deckJson entries (4 patterns + ALL), got {deck_jsons}")
         for rel_path in deck_jsons:
             full_path = os.path.join(REPO_ROOT, rel_path)
             self.assertTrue(os.path.isfile(full_path), f"deckJson file missing on disk: {rel_path}")
 
-        # Verify 21/21 .pptx decks match their slides/previews/<stem>/slide_*.png count
+        # Verify all Option A canonical .pptx decks match their slides/previews/<stem>/slide_*.png count
         pptx_files = sorted(glob.glob(os.path.join(REPO_ROOT, "slides", "*.pptx")))
-        self.assertGreaterEqual(len(pptx_files), 10)
+        self.assertGreaterEqual(len(pptx_files), 8)
         for pptx_path in pptx_files:
             stem = os.path.splitext(os.path.basename(pptx_path))[0]
             with zipfile.ZipFile(pptx_path, "r") as zf:

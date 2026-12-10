@@ -9,7 +9,7 @@
  *    - WS4 Atlassian Jira Cloud (`gcp-team-sbiarllr.atlassian.net`):
  *        BEFORE (`saas_06_atlassian_jira_confluence.png`): Unfiltered Scrum board exposing all 6 mixed
  *          cross-domain tickets (`SCRUM-5`..`SCRUM-10`).
- *        AFTER (`ws4_after_jira_3lo_scoped_issue.png`): Interactive live `3LO` board scoping + opening
+ *        AFTER (`pattern_c_after_jira_3lo_scoped_issue.png`): Interactive live `3LO` board scoping + opening
  *          `SCRUM-6` ("Enforce per-user 3LO Atlassian OAuth scopes across Gemini Enterprise agents"),
  *          suppressing all 5 out-of-scope tickets.
  *    - WS5 ThoughtSpot Cloud (`team2.thoughtspot.cloud`):
@@ -860,7 +860,7 @@ async function captureWs4AfterJira3loScoped(cdpEndpoint) {
     await sleep(3000);
 
     const targetId = scopedPage.target()._targetId;
-    const outPng = path.join(outDir, "ws4_after_jira_3lo_scoped_issue.png");
+    const outPng = path.join(outDir, "pattern_c_after_jira_3lo_scoped_issue.png");
     const parsed = invokeCaptureVerifiedUi({
       cdp: cdpEndpoint,
       targetId,
@@ -869,7 +869,7 @@ async function captureWs4AfterJira3loScoped(cdpEndpoint) {
       note: "WS4 Pattern C AFTER: Live Atlassian Jira Cloud Scrum board with live '3LO' scope query filter active (textfields ~ \"3LO*\"), displaying strictly the 2 OAuth/3LO issues (SCRUM-5 & SCRUM-6 under In Progress 2) while filtering out 4 non-matching tickets (To Do 0, In Review 0, Done 0) on gcp-team-sbiarllr.atlassian.net",
     });
     console.log(
-      `   ✅ Captured ws4_after_jira_3lo_scoped_issue.png (${parsed.width}x${parsed.height}, sha256=${parsed.sha256.slice(0, 12)})`
+      `   ✅ Captured pattern_c_after_jira_3lo_scoped_issue.png (${parsed.width}x${parsed.height}, sha256=${parsed.sha256.slice(0, 12)})`
     );
     return true;
   } catch (err) {

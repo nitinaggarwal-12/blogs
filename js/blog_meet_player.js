@@ -7,7 +7,19 @@
 (function () {
   'use strict';
 
-  const VALID_SLUGS = new Set(['ws1', 'ws2', 'ws3', 'ws4', 'ws5']);
+  const VALID_SLUGS = new Set([
+    'pattern-a-pooled',
+    'pattern-b-sovereign-silo',
+    'pattern-c-hybrid-psc',
+    'decision-guide-agentic-triad'
+  ]);
+  const LEGACY_SLUG_MAP = {
+    ws1: 'pattern-a-pooled',
+    ws2: 'pattern-a-pooled',
+    ws3: 'pattern-b-sovereign-silo',
+    ws4: 'pattern-c-hybrid-psc',
+    ws5: 'decision-guide-agentic-triad'
+  };
   const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
   let _stylesInjected = false;
 
@@ -449,7 +461,7 @@
           btn.setAttribute('data-start-sec', String(Number(ch.startSec || 0)));
 
           const fallbackThumb = isSlideTrack
-            ? '/slides/previews/' + slug + '-12slide-visual-deck/slide_' + String(chNum).padStart(2, '0') + '.png'
+            ? '/slides/previews/' + slug + '-12slide-master-deck/slide_' + String(chNum).padStart(2, '0') + '.png'
             : '/recordings/' + slug + '/chapters/ch-' + String(chNum).padStart(2, '0') + '.png';
           const thumbUrl = safeLocalUrl(ch.thumbnailUrl || fallbackThumb);
           if (thumbUrl) {
@@ -599,7 +611,8 @@
     const root = rootEl || document;
     const slots = Array.from(root.querySelectorAll('#blog-meet-recording-slot, [data-blog-meet-slot]'));
     for (const slot of slots) {
-      const slug = String(slot.getAttribute('data-blog-slug') || '').trim().toLowerCase();
+      const rawSlug = String(slot.getAttribute('data-blog-slug') || '').trim().toLowerCase();
+      const slug = LEGACY_SLUG_MAP[rawSlug] || rawSlug;
       if (!VALID_SLUGS.has(slug)) {
         slot.replaceChildren();
         continue;

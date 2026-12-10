@@ -111,15 +111,10 @@ class TestCanvasAndDeckParity(unittest.TestCase):
         slides_map = manifest.get("slides", {})
 
         lean_decks = [
-            ("WS1", "slides/ws1-12slide-visual-deck.pptx", "slides/previews/ws1-12slide-visual-deck", 12),
-            ("WS2", "slides/ws2-12slide-visual-deck.pptx", "slides/previews/ws2-12slide-visual-deck", 12),
-            ("WS3", "slides/ws3-12slide-visual-deck.pptx", "slides/previews/ws3-12slide-visual-deck", 9),
-            ("WS4", "slides/ws4-12slide-visual-deck.pptx", "slides/previews/ws4-12slide-visual-deck", 11),
-            ("WS5", "slides/ws5-12slide-visual-deck.pptx", "slides/previews/ws5-12slide-visual-deck", 11),
-            ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", "slides/previews/ws1-executive-architecture-11slide-deck", 13),
-            ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", "slides/previews/ws3-executive-architecture-10slide-deck", 12),
-            ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", "slides/previews/ws4-executive-architecture-10slide-deck", 12),
-            ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", "slides/previews/ws5-executive-architecture-10slide-deck", 12),
+            ("PATTERN_A", "slides/pattern-a-pooled-12slide-master-deck.pptx", "slides/previews/pattern-a-pooled-12slide-master-deck", 12),
+            ("PATTERN_B", "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", "slides/previews/pattern-b-sovereign-silo-12slide-master-deck", 12),
+            ("PATTERN_C", "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx", "slides/previews/pattern-c-hybrid-psc-12slide-master-deck", 12),
+            ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-12slide-master-deck.pptx", "slides/previews/decision-guide-agentic-triad-12slide-master-deck", 12),
         ]
         ns = {
             "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -187,7 +182,7 @@ class TestCanvasAndDeckParity(unittest.TestCase):
                 self.assertTrue(png_path.exists(), f"{key} preview missing: {png_path}")
                 self.assertGreater(png_path.stat().st_size, 1024, f"{key} {png_path.name} empty")
 
-        self.assertGreaterEqual(total_tables_checked, 6, "Expected >= 6 OOXML table slides audited across lean decks")
+        self.assertGreaterEqual(total_tables_checked, 4, "Expected >= 4 OOXML table slides audited across the 4 Option A master decks")
 
     def test_03_drawio_editor_multi_viewport_zoom_badges_and_drag_scaling(self) -> None:
         node_bin, chrome_bin = _find_node_and_puppeteer()
@@ -231,7 +226,7 @@ try {
 
   // 1. Desktop 1440x900
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
-  await page.goto(`${BASE_URL}/drawio-editor?id=ws2-pattern-a-breach-defense-sequence&engine=native`, {
+  await page.goto(`${BASE_URL}/drawio-editor?id=pattern-a-breach-defense-sequence&engine=native`, {
     waitUntil: 'networkidle2',
     timeout: 20000,
   });
@@ -302,8 +297,8 @@ try {
   assert(refitZoom.mode === 'fit', `Expected fit mode after #btn-zoom-fit, got ${refitZoom.mode}`);
   assert(Math.abs(refitZoom.zoom - compactState.zoom) <= 0.02, `Fit restore mismatch: ${refitZoom.zoom} vs ${compactState.zoom}`);
 
-  // Switch diagram to WS2 Pooled diagram (`ws2-pattern-a-pooled`) and verify viewBox updates + drag scales by 1/zoom
-  await page.select('#studio-diag-select', 'ws2-pattern-a-pooled');
+  // Switch diagram to WS2 Pooled diagram (`pattern-a-pooled`) and verify viewBox updates + drag scales by 1/zoom
+  await page.select('#studio-diag-select', 'pattern-a-pooled');
   await new Promise((r) => setTimeout(r, 500));
   const dragSetup = await page.evaluate(() => {
     const stg = document.getElementById('drawio-stage');
@@ -358,7 +353,7 @@ try {
 
   // 4. Inline 860x680 (`&inline=1`) + compact badge check
   await page.setViewport({ width: 860, height: 680, deviceScaleFactor: 2 });
-  await page.goto(`${BASE_URL}/drawio-editor?id=ws2-pattern-a-breach-defense-sequence&engine=native&inline=1`, {
+  await page.goto(`${BASE_URL}/drawio-editor?id=pattern-a-breach-defense-sequence&engine=native&inline=1`, {
     waitUntil: 'networkidle2',
     timeout: 20000,
   });
@@ -406,7 +401,7 @@ try {
   assert(inlineState.zoomMode === 'fit', `Expected inline fit mode, got ${inlineState.zoomMode}`);
   assert(inlineState.zoom <= desktopState.zoom, `Inline zoom (${inlineState.zoom}) > desktop zoom (${desktopState.zoom})`);
   assert(inlineState.stgRectW <= inlineState.scrollerW + 24, `Inline stage overflows scroller: ${inlineState.stgRectW} > ${inlineState.scrollerW}`);
-  assert(inlineState.compactBadges.length >= 1, 'Expected at least 1 compact badge (h<=28) in ws2-pattern-a-breach-defense-sequence');
+  assert(inlineState.compactBadges.length >= 1, 'Expected at least 1 compact badge (h<=28) in pattern-a-breach-defense-sequence');
   for (const b of inlineState.compactBadges) {
     assert(b.overflowX === 'visible' && b.overflowY === 'visible', `Compact badge ${b.id} overflow not visible: ${b.overflowX}/${b.overflowY}`);
   }
@@ -573,7 +568,7 @@ try {
         )
 
         pptx_files = sorted((ROOT_DIR / "slides").glob("*.pptx"))
-        self.assertGreaterEqual(len(pptx_files), 10, "Expected >= 10 active .pptx files under slides/")
+        self.assertGreaterEqual(len(pptx_files), 8, "Expected >= 8 active Option A .pptx files under slides/")
 
         for pptx_p in pptx_files:
             with zipfile.ZipFile(pptx_p) as zf:
@@ -697,25 +692,21 @@ try {
                                 f"{pptx_p.name} slide {ch_idx+1} lead paragraph out of sync with {ws_slug} Digital Twin script",
                             )
 
-                if pptx_p.name == "ws3-12slide-visual-deck.pptx":
-                    for tok in ("2 Live Console Proofs", "21 CFR Part 11"):
-                        self.assertIn(tok, slide_texts[0], f"WS3 slide1.xml missing {tok!r}")
-                    for tok in ("HIPAA & 21 CFR Part 11", "europe-west4 / europe-west3"):
-                        self.assertIn(tok, slide_texts[1], f"WS3 slide2.xml missing {tok!r}")
-                    for tok in (
-                        "--key=finvault-silo-cmek",
-                        "cymbal-multi-tenant-kr",
-                        "<=30s KMS liveness heartbeat",
-                        "unlink_valkey_l1(tid) # <5s",
-                        "CmekLockedError()",
-                        '"error": "CMEK_LOCKED"',
-                    ):
-                        self.assertIn(tok, slide_texts[5], f"WS3 slide6.xml missing {tok!r}")
+                if pptx_p.name == "pattern-b-sovereign-silo-12slide-master-deck.pptx":
+                    self.assertEqual(len(slide_texts), 12, "Pattern B master deck must have 12 slides")
+                    for tok in ("41.2s", "VPC-SC", "IAM PAB"):
+                        self.assertIn(tok, slide_texts[0], f"Pattern B slide1.xml missing {tok!r}")
+                    for tok in ("europe-west4", "europe-west3", "AMD SEV-SNP", "Intel TDX"):
+                        self.assertIn(tok, slide_texts[5], f"Pattern B slide6.xml missing {tok!r}")
+                    for tok in ("41.2s", "HTTP 423", "Memorystore", "Spanner"):
+                        self.assertIn(tok, slide_texts[6], f"Pattern B slide7.xml missing {tok!r}")
+                    for tok in ("AS PERMISSIVE", "AS RESTRICTIVE", "6 / 6 PASS"):
+                        self.assertIn(tok, slide_texts[9], f"Pattern B slide10.xml missing {tok!r}")
                     self.assertIn("HIPAA and 21 CFR Part 11", notes_texts[1])
                     self.assertIn(
                         "'Cloud KMS Error: ... is not enabled, current state is: DISABLED'",
-                        notes_texts[7],
-                        "WS3 slide 8 speaker note mutated verbatim quoted Cloud KMS error string",
+                        notes_texts[2],
+                        "Pattern B slide 3 speaker note mutated verbatim quoted Cloud KMS error string",
                     )
 
         # Verify zero duplicate .pptx links under What's next across ALL blogs/*.md

@@ -46,7 +46,7 @@ sys.dont_write_bytecode = True
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DIAGRAMS_DIR = ROOT_DIR / "diagrams"
 SLIDES_DIR = ROOT_DIR / "slides"
-BM12_PPTX = SLIDES_DIR / "geap-bare-minimum-12slide-architecture-deck.pptx"
+BM12_PPTX = SLIDES_DIR / "multi-tenant-ai-architecture-compendium.pptx"
 BM12_PREVIEWS = SLIDES_DIR / "previews" / BM12_PPTX.stem
 BM12_LIVE_GSLIDES_ID = "1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk"
 GDRIVE_BIN = "/google/bin/releases/gemini-agents-gdrive/gdrive"
@@ -61,11 +61,11 @@ NS = {
 }
 
 PRIMARY_SLIDE_MAP: List[Tuple[int, str]] = [
-    (1, "ws1-5hop-governance-baseline"),
-    (3, "ws2-pattern-a-pooled"),
-    (7, "ws3-pattern-b-silo"),
-    (9, "ws4-pattern-c-hybrid"),
-    (11, "ws5-decision-tree-and-triad"),
+    (1, "pattern-a-5hop-governance-baseline"),
+    (3, "pattern-a-pooled"),
+    (7, "pattern-b-sovereign-silo"),
+    (9, "pattern-c-hybrid-psc"),
+    (11, "decision-guide-pattern-selector"),
 ]
 
 

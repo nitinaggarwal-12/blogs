@@ -94,8 +94,8 @@ class HallucinationPurgeRegressionTests(unittest.TestCase):
             "core-cymbal-agent/models.py",
             "core-cymbal-agent/agents/finvault_agent_alpha.py",
             "core-cymbal-agent/governance/hop5_data_rls_and_otel.py",
-            "workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py",
-            "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py",
+            "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py",
+            "pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py",
             "docs/gcp_pattern_codebase_and_execution_bundle.json",
         ]
         for rel in runtime_files:
@@ -262,11 +262,11 @@ class HallucinationPurgeRegressionTests(unittest.TestCase):
             self.assertNotIn("anonymous-workspace-sync@cloud-architecture-center.internal", src, f"Imaginary email in {rel}")
             self.assertNotIn("248990048888-hpng38o8veg9k4qnpcmlsoh7dkgvqc6o", src, f"Dead OAuth client ID in {rel}")
 
-        ws3_md = (ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md").read_text(encoding="utf-8")
+        ws3_md = (ROOT_DIR / "blogs/pattern-b-sovereign-silo.md").read_text(encoding="utf-8")
         self.assertNotIn("gemma3-27b-sovereign-enclave", ws3_md)
         self.assertIn("finvault-airgapped-gemma3-27b", ws3_md)
 
-        ws3_tf = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf").read_text(encoding="utf-8")
+        ws3_tf = (ROOT_DIR / "pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf").read_text(encoding="utf-8")
         self.assertIn('protection_level = "HSM"', ws3_tf)
 
 

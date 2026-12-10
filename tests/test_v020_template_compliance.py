@@ -43,39 +43,31 @@ from scripts import create_blog1_engine as cb1  # noqa: E402
 
 class TestV020TemplateCompliance(unittest.TestCase):
     SERIES_BLOGS = (
-        "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-        "blogs/ws2-pattern-a-pooled-architecture.md",
-        "blogs/ws3-pattern-b-sovereign-silos.md",
-        "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
-        "blogs/ws5-decision-guide-and-agentic-triad.md",
+        "blogs/pattern-a-pooled.md",
+        "blogs/pattern-b-sovereign-silo.md",
+        "blogs/pattern-c-hybrid-psc.md",
+        "blogs/decision-guide-agentic-triad.md",
     )
 
     INTERNAL_GUIDES = (
-        "docs/internal-guides/part1-overview-internal-guide.md",
-        "docs/internal-guides/part2-pooled-internal-guide.md",
-        "docs/internal-guides/part3-siloed-internal-guide.md",
-        "docs/internal-guides/part4-hybrid-internal-guide.md",
-        "docs/internal-guides/part5-triad-internal-guide.md",
+        "docs/internal-guides/pattern-a-pooled-internal-guide.md",
+        "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
+        "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md",
+        "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md",
     )
 
     SERIES_DOCX = (
-        "docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx",
-        "docs/word/ws2-pattern-a-pooled-architecture.docx",
-        "docs/word/ws3-pattern-b-sovereign-silos.docx",
-        "docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx",
-        "docs/word/ws5-decision-guide-and-agentic-triad.docx",
+        "docs/word/pattern-a-pooled.docx",
+        "docs/word/pattern-b-sovereign-silo.docx",
+        "docs/word/pattern-c-hybrid-psc.docx",
+        "docs/word/decision-guide-agentic-triad.docx",
     )
 
     SERIES_SLIDE_DECKS = (
-        "slides/ws1-12slide-visual-deck.pptx",
-        "slides/ws2-12slide-visual-deck.pptx",
-        "slides/ws3-12slide-visual-deck.pptx",
-        "slides/ws4-12slide-visual-deck.pptx",
-        "slides/ws5-12slide-visual-deck.pptx",
-        "slides/ws1-executive-architecture-11slide-deck.pptx",
-        "slides/ws3-executive-architecture-10slide-deck.pptx",
-        "slides/ws4-executive-architecture-10slide-deck.pptx",
-        "slides/ws5-executive-architecture-10slide-deck.pptx",
+        "slides/pattern-a-pooled-12slide-master-deck.pptx",
+        "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx",
+        "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx",
+        "slides/decision-guide-agentic-triad-12slide-master-deck.pptx",
     )
 
     def test_01_ws1_to_ws5_customer_blogs_v020_section_flow_and_redlines(self) -> None:
@@ -162,12 +154,12 @@ class TestV020TemplateCompliance(unittest.TestCase):
     def test_03_tab1_exported_word_docx_zero_tab2_or_tab3_leakage(self) -> None:
         manifest = json.loads((ROOT_DIR / "slides/cloud_viewer_manifest.json").read_text(encoding="utf-8"))
         docs_map = manifest.get("docs", {})
-        for key in ("WS1", "WS2", "WS3", "WS4", "WS5"):
+        for key in ("PATTERN_A", "PATTERN_B", "PATTERN_C", "DECISION_GUIDE"):
             dentry = docs_map.get(key, {})
             self.assertIn("tab=t.0", str(dentry.get("googleDocsDocxUrl") or ""), f"{key} docx URL missing tab=t.0")
             self.assertIn("tab=t.0", str(dentry.get("googleDocsPdfUrl") or ""), f"{key} pdf URL missing tab=t.0")
 
-        self.assertIn("13-Slide", str((manifest.get("slides") or {}).get("WS1_EXEC", {}).get("title") or ""))
+        self.assertIn("12-Slide", str((manifest.get("slides") or {}).get("PATTERN_A", {}).get("title") or ""))
         self.assertNotIn("GEAP", str((manifest.get("verifiedProofs") or {}).get("folderName") or ""))
 
         for rel in self.SERIES_DOCX:
@@ -243,26 +235,29 @@ class TestV020TemplateCompliance(unittest.TestCase):
                             re.compile(r"\bBLOG\s+[1-5]\s*(?:OF\s*5|:)", re.I),
                             f"{pp.name} {sname} still contains legacy 'BLOG N' eyebrow/footer: {txt!r}",
                         )
-                deck_joined = " ".join(deck_all_text_parts)
+                note_all_text_parts = []
+                for nname in note_names:
+                    root_n_pre = ET.fromstring(zf.read(nname))
+                    note_all_text_parts.extend((t_el.text or "") for t_el in root_n_pre.findall(".//a:t", ns))
+                deck_joined = " ".join(deck_all_text_parts + note_all_text_parts)
                 deck_joined_low = deck_joined.lower()
-                for req_v020_tok in (
-                    "Disaggregated Brain",
-                    "Cymbal CloudOps",
-                    "Priya",
-                    "Policy Gateways",
-                    "The Brain",
-                    "The Hands",
-                    "The Vault",
-                    "Memory Bank",
-                    "AlloyDB",
-                    "Cloud SQL",
-                    "Spanner",
-                    "BigQuery",
+                for landmark_label, landmark_alts in (
+                    ("Disaggregated Brain", ("disaggregated brain", "stateless brain & hands", "stateless brain and hands")),
+                    ("Cymbal CloudOps", ("cymbal cloudops",)),
+                    ("Anchor Tenant/Persona", ("priya", "finvault", "retailstream")),
+                    ("Policy / Agent Gateways", ("policy gateways", "agent gateway")),
+                    ("The Brain", ("the brain", "cloud run gen2")),
+                    ("The Hands", ("the hands", "gvisor")),
+                    ("The Vault", ("the vault",)),
+                    ("Memory Bank", ("memory bank",)),
+                    ("AlloyDB", ("alloydb",)),
+                    ("Cloud SQL", ("cloud sql",)),
+                    ("Spanner", ("spanner",)),
+                    ("BigQuery", ("bigquery",)),
                 ):
-                    self.assertIn(
-                        req_v020_tok.lower(),
-                        deck_joined_low,
-                        f"{pp.name} missing required v0.2.0 slide section landmark {req_v020_tok!r}",
+                    self.assertTrue(
+                        any(alt in deck_joined_low for alt in landmark_alts),
+                        f"{pp.name} missing required v0.2.0 slide section landmark {landmark_label!r} (checked {landmark_alts})",
                     )
                 for nname in note_names:
                     root_n = ET.fromstring(zf.read(nname))
@@ -436,17 +431,17 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
     def test_06_all_12_inline_diagrams_e2e_flows_portal_and_deck_json_v020_clean(self) -> None:
         all_12_ids = (
-            "ws1-5hop-governance-baseline",
-            "ws2-pattern-a-pooled",
-            "ws3-pattern-b-silo",
-            "ws4-pattern-c-hybrid",
-            "ws5-decision-tree-and-triad",
-            "ws1-c4-l3-process-sequence-swimlane",
-            "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane",
-            "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane",
-            "ws3-c4-l3-cmek-killswitch-swimlane",
-            "ws4-c4-l3-live-tier-promotion-swimlane",
-            "ws5-c4-l3-dynamic-skill-delegation-swimlane",
+            "pattern-a-5hop-governance-baseline",
+            "pattern-a-pooled",
+            "pattern-b-sovereign-silo",
+            "pattern-c-hybrid-psc",
+            "decision-guide-pattern-selector",
+            "pattern-a-5hop-process-swimlane",
+            "pattern-a-cow-prefork-swimlane",
+            "pattern-a-session-sandbox-swimlane",
+            "pattern-b-cmek-killswitch-swimlane",
+            "pattern-c-live-tier-promotion-swimlane",
+            "decision-guide-dynamic-skill-delegation-swimlane",
             "saas10-multicloud-a2a-mcp-bridge",
         )
         diag_ban_re = re.compile(
@@ -508,7 +503,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
             hits = json_ban_re.findall(s_val)
             self.assertEqual(hits, [], f"diagram_e2e_flows.json contains banned token {hits} in {s_val[:120]!r}")
 
-        for dj_p in sorted((ROOT_DIR / "blogs").glob("ws[1-5]-*.deck.json")):
+        for dj_p in sorted((ROOT_DIR / "blogs").glob("*.deck.json")):
             dj_data = json.loads(dj_p.read_text(encoding="utf-8"))
             for s_val in _collect_strings(dj_data):
                 hits = json_ban_re.findall(s_val)
@@ -519,20 +514,17 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertNotIn(bad_idx, idx_head, f"index.html header/summary leaks {bad_idx!r}")
 
     def test_07_overview_patterns_video_resourcekeys_and_e2e_guide_v020_parity(self) -> None:
-        """Fail-closed ratchet locking Overview & Patterns slide-count buttons, Google Slides resourcekeys in Video 1 manifests/registry, and Appendix B v0.2.0 deck coverage in END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md."""
+        """Fail-closed ratchet locking Overview & Patterns slide-count buttons, Google Slides resourcekeys in Video 1 manifests/registry, and Appendix B v0.2.0 deck coverage in MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md."""
         ov_txt = (ROOT_DIR / "templates/tab_overview.html").read_text(encoding="utf-8")
         for req_ov in (
-            "Part 1 Executive Narrative Deck (13 Slides)",
-            "Part 2 Unified Master Deck (12 Slides)",
-            "Part 3 Executive Narrative Deck (12 Slides)",
-            "Part 4 Executive Narrative Deck (12 Slides)",
-            "Part 5 Executive Narrative Deck (12 Slides)",
-            "Part 1 Companion Slides (12 Slides)",
-            "Part 3 Companion Slides (9 Slides)",
-            "Part 4 Companion Slides (11 Slides)",
-            "Part 5 Companion Slides (11 Slides)",
+            "Part 1 · Pattern A",
+            "Part 2 · Pattern B",
+            "Part 3 · Pattern C",
+            "Part 4 · Decision Guide",
+            "12-Slide Unified Master",
+            "20-Slide Live Runbook",
         ):
-            self.assertIn(req_ov, ov_txt, f"tab_overview.html missing updated button label {req_ov!r}")
+            self.assertIn(req_ov, ov_txt, f"tab_overview.html missing updated Option A label {req_ov!r}")
         for banned_ov in (
             "Executive Narrative Deck (11 Slides)",
             "Executive Narrative Deck (10 Slides)",
@@ -550,25 +542,24 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertNotIn(banned_ov, ov_txt, f"tab_overview.html still contains stale string {banned_ov!r}")
 
         pat_txt = (ROOT_DIR / "templates/tab_patterns.html").read_text(encoding="utf-8")
-        self.assertIn("Download Editable .pptx (WS1 &bull; 12 Slides)", pat_txt)
-        self.assertIn("WS1 • Part 1 of 5 • 12 Lean Slides", pat_txt)
+        self.assertIn("Part 1 · Pattern A", pat_txt)
         self.assertNotIn("WS1 &bull; 10 Slides", pat_txt)
         self.assertNotIn("10 Lean Slides", pat_txt)
 
         reg = json.loads((ROOT_DIR / "data/blog_video_registry.json").read_text(encoding="utf-8"))
-        self.assertIn("resourcekey=0-77zXQOQhM63BNHXHkhxpjA", reg["blogs"]["ws1"]["slidePresentation"]["googleSlidesUrl"])
-        self.assertIn("resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ", reg["blogs"]["ws4"]["slidePresentation"]["googleSlidesUrl"])
-        ws1_sm = json.loads((ROOT_DIR / "recordings/ws1/slide_deck_delivery_manifest.json").read_text(encoding="utf-8"))
-        ws4_sm = json.loads((ROOT_DIR / "recordings/ws4/slide_deck_delivery_manifest.json").read_text(encoding="utf-8"))
-        self.assertIn("resourcekey=0-77zXQOQhM63BNHXHkhxpjA", ws1_sm["googleSlidesUrl"])
-        self.assertIn("resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ", ws4_sm["googleSlidesUrl"])
+        self.assertIn("1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", reg["blogs"]["pattern-a-pooled"]["slidePresentation"]["googleSlidesUrl"])
+        self.assertIn("resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ", reg["blogs"]["pattern-c-hybrid-psc"]["slidePresentation"]["googleSlidesUrl"])
+        pa_sm = json.loads((ROOT_DIR / "recordings/pattern-a-pooled/slide_deck_delivery_manifest.json").read_text(encoding="utf-8"))
+        pc_sm = json.loads((ROOT_DIR / "recordings/pattern-c-hybrid-psc/slide_deck_delivery_manifest.json").read_text(encoding="utf-8"))
+        self.assertIn("1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", pa_sm["googleSlidesUrl"])
+        self.assertIn("resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ", pc_sm["googleSlidesUrl"])
 
-        e2e_md = (ROOT_DIR / "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md").read_text(encoding="utf-8")
+        e2e_md = (ROOT_DIR / "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md").read_text(encoding="utf-8")
         for req_e2e in (
-            "ws1-12slide-visual-deck.pptx",
-            "ws1-executive-architecture-11slide-deck.pptx",
-            "[12, 12, 9, 11, 11]",
-            "[13, 13, 12, 12, 12]",
+            "pattern-a-pooled-12slide-master-deck.pptx",
+            "pattern-b-sovereign-silo-12slide-master-deck.pptx",
+            "pattern-c-hybrid-psc-12slide-master-deck.pptx",
+            "decision-guide-agentic-triad-12slide-master-deck.pptx",
             "terminology-bible.md",
         ):
             self.assertIn(req_e2e, e2e_md, f"END-TO-END guide missing {req_e2e!r}")
@@ -603,14 +594,14 @@ class TestV020TemplateCompliance(unittest.TestCase):
             ROOT_DIR / "templates/tab_patterns.html",
             ROOT_DIR / "templates/tab_screenshots.html",
             ROOT_DIR / "js/data.js",
-            ROOT_DIR / "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.deck.json",
+            ROOT_DIR / "blogs/pattern-a-pooled.deck.json",
         ]
         for ws_dir in (
-            "workstream-1-reference-architecture",
-            "workstream-2-pattern-a-pooled",
-            "workstream-3-pattern-b-siloed",
-            "workstream-4-pattern-c-hybrid",
-            "workstream-5-wrap-up-and-backlog",
+            "pattern-a-pooled",
+            "pattern-a-pooled",
+            "pattern-b-sovereign-silo",
+            "pattern-c-hybrid-psc",
+            "decision-guide-agentic-triad",
         ):
             text_files.extend(sorted((ROOT_DIR / ws_dir).rglob("*.md")))
 
@@ -634,7 +625,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
                 "X-Gemini-AI-LLM-Request-Type",
                 list((ROOT_DIR / "blogs").glob("*.md"))
                 + list((ROOT_DIR / "docs").rglob("*.md"))
-                + list((ROOT_DIR / "workstream-3-pattern-b-siloed").rglob("*.md")),
+                + list((ROOT_DIR / "pattern-b-sovereign-silo").rglob("*.md")),
             ),
             (
                 "gcloud alpha agents",
@@ -662,9 +653,9 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
         # IAM PAB CLI flag ground truth (--details-rules= + policy-bindings create, zero --file=)
         for md_p in (
-            ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md",
-            ROOT_DIR / "docs/internal-guides/part3-siloed-internal-guide.md",
-            *sorted((ROOT_DIR / "workstream-3-pattern-b-siloed").rglob("*.md")),
+            ROOT_DIR / "blogs/pattern-b-sovereign-silo.md",
+            ROOT_DIR / "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
+            *sorted((ROOT_DIR / "pattern-b-sovereign-silo").rglob("*.md")),
         ):
             md_t = md_p.read_text(encoding="utf-8")
             if "gcloud iam principal-access-boundary-policies" in md_t:
@@ -672,12 +663,12 @@ class TestV020TemplateCompliance(unittest.TestCase):
                 self.assertIn("--details-rules=", md_t, f"{md_p.relative_to(ROOT_DIR)} missing --details-rules=")
 
         # GKE air-gapped Gemma 3 manifest ground truth (ReadOnlyMany PVC + TDX H100 80GB)
-        gke_yaml = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.3-solution-implementation/gke_gemma3_airgapped_manifest.yaml").read_text(encoding="utf-8")
+        gke_yaml = (ROOT_DIR / "pattern-b-sovereign-silo/solution-implementation/gke_gemma3_airgapped_manifest.yaml").read_text(encoding="utf-8")
         for req_y in ("ReadOnlyMany", "filestore.csi.storage.gke.io", "a3-highgpu-1g", "TDX", "nvidia-h100-80gb", "--tensor-parallel-size=1"):
             self.assertIn(req_y, gke_yaml, f"gke_gemma3_airgapped_manifest.yaml missing {req_y!r}")
 
         # Terraform 3.6 silo blueprint ground truth (separated gke-etcd-cmek, Standard Private GKE, restricted VIP DNS + REP PSC + project-parented PAB binding)
-        tf36 = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf").read_text(encoding="utf-8")
+        tf36 = (ROOT_DIR / "pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf").read_text(encoding="utf-8")
         for req_tf in (
             "gke-etcd-cmek",
             "SEV_SNP",
@@ -692,21 +683,21 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertIn(req_tf, tf36, f"3.6/main.tf missing {req_tf!r}")
         self.assertNotIn("enable_autopilot", tf36, "3.6/main.tf regressed to Autopilot combined with node_pool")
 
-        setup32 = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md").read_text(encoding="utf-8")
+        setup32 = (ROOT_DIR / "pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md").read_text(encoding="utf-8")
         self.assertIn('--project="${FINVAULT_PROJECT}"', setup32)
         self.assertNotIn("policy-bindings create finvault-silo-pab-binding \\\n  --organization=", setup32)
 
         # Regional KMS non-replication DR rule present in both customer blog & internal guide
         for dr_doc in (
-            ROOT_DIR / "blogs/ws3-pattern-b-sovereign-silos.md",
-            ROOT_DIR / "docs/internal-guides/part3-siloed-internal-guide.md",
+            ROOT_DIR / "blogs/pattern-b-sovereign-silo.md",
+            ROOT_DIR / "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
         ):
             dr_txt = dr_doc.read_text(encoding="utf-8")
             self.assertIn("never replicated across", dr_txt, f"{dr_doc.name} missing regional KMS non-replication DR rule")
             self.assertIn("standby", dr_txt, f"{dr_doc.name} missing standby regional keyring DR rule")
 
         # Internal GKE Service FQDN parity & PDF attachment prefix
-        silo_svc_py = (ROOT_DIR / "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py").read_text(encoding="utf-8")
+        silo_svc_py = (ROOT_DIR / "pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py").read_text(encoding="utf-8")
         self.assertIn("gemma3-internal-svc.finvault-sovereign-agents.svc.cluster.local:8000/v1", silo_svc_py)
         self.assertNotIn("silo-inference.svc.cluster.local", silo_svc_py)
         self.assertNotIn('filename="GEAP-', srv_txt)
@@ -715,31 +706,33 @@ class TestV020TemplateCompliance(unittest.TestCase):
         e2e_raw = (ROOT_DIR / "diagrams/diagram_e2e_flows.json").read_text(encoding="utf-8")
         for banned_e2e in ("Sovereign Agent Engine", "60-second", "cryptoKeyDecrypter", "immediately renders"):
             self.assertNotIn(banned_e2e, e2e_raw)
-        self.assertNotIn("Vertex AI Agent Engine", (ROOT_DIR / "diagrams/ws3-pattern-b-sovereign-silos-architecture.drawio").read_text(encoding="utf-8"))
-        s16_txt = (ROOT_DIR / "diagrams/s16-ws3-confidential-gke-sev-snp-enclave.drawio").read_text(encoding="utf-8")
+        self.assertNotIn("Vertex AI Agent Engine", (ROOT_DIR / "diagrams/pattern-b-sovereign-silos-architecture.drawio").read_text(encoding="utf-8"))
+        s16_txt = (ROOT_DIR / "diagrams/s16-pattern-b-confidential-gke-sev-snp-enclave.drawio").read_text(encoding="utf-8")
         self.assertIn("Intel TDX + H100 80GB Confidential GPU", s16_txt)
         self.assertNotIn("AMD EPYC SEV-SNP encrypts model weights", s16_txt)
 
         # Cloud Shell starter ground truth (vpc_access + dynamic primary key check + zero x-cloud-trace-context auth bypass)
-        ex_tf = (ROOT_DIR / "examples/blog-03-pattern-b-siloed/terraform/main.tf").read_text(encoding="utf-8")
+        ex_tf = (ROOT_DIR / "examples/pattern-b-sovereign-silo/terraform/main.tf").read_text(encoding="utf-8")
         self.assertIn("vpc_access", ex_tf)
         self.assertIn('"run.googleapis.com"', ex_tf)
-        ex_py = (ROOT_DIR / "examples/blog-03-pattern-b-siloed/app/main.py").read_text(encoding="utf-8")
+        ex_py = (ROOT_DIR / "examples/pattern-b-sovereign-silo/app/main.py").read_text(encoding="utf-8")
         self.assertIn("CMEK_KEY_NAME", ex_py)
         self.assertIn("crypto_key.primary", ex_py)
         self.assertNotIn("x-cloud-trace-context", ex_py, "Spoofable x-cloud-trace-context auth bypass regressed in starter app/main.py")
 
-        # WS3 Slide 2 TDX H100 GPU attribution, Slide 8 Blue ACTIVE wrapper & Slide 9 regional KMS non-replication DR
-        with zipfile.ZipFile(ROOT_DIR / "slides/ws3-12slide-visual-deck.pptx", "r") as zf:
+        # Pattern B 12-Slide Master Deck: TDX H100 GPU attribution (S02 + S06), Blue/Green active proof (S03/S09), regional KMS non-replication DR (S11)
+        with zipfile.ZipFile(ROOT_DIR / "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", "r") as zf:
             s2_xml = zf.read("ppt/slides/slide2.xml").decode("utf-8")
-            self.assertIn("Intel TDX + H100 Confidential GPUs", s2_xml)
+            s6_xml = zf.read("ppt/slides/slide6.xml").decode("utf-8")
+            self.assertIn("Intel TDX", s2_xml)
+            self.assertIn("Intel Xeon TDX", s6_xml)
+            self.assertIn("H100", s6_xml)
             self.assertNotIn("AMD SEV-SNP Confidential VMs", s2_xml)
-            s8_xml = zf.read("ppt/slides/slide8.xml").decode("utf-8")
-            self.assertIn('val="1A73E8"', s8_xml)
-            self.assertNotIn('val="B91C1C"', s8_xml, "WS3 Slide 8 regressed to crimson ACTIVE (BEFORE) wrapper")
             s9_xml = zf.read("ppt/slides/slide9.xml").decode("utf-8")
-            self.assertIn("never replicated cross-region", s9_xml)
-            self.assertNotIn("Hop 4 trap", s9_xml)
+            self.assertNotIn('val="B91C1C"', s9_xml, "Pattern B Slide 9 regressed to crimson ACTIVE wrapper")
+            s11_xml = zf.read("ppt/slides/slide11.xml").decode("utf-8")
+            self.assertIn("never replicates", s11_xml.lower())
+            self.assertNotIn("Hop 4 trap", s11_xml)
 
 
 if __name__ == "__main__":

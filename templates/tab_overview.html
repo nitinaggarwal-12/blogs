@@ -3,19 +3,18 @@
       <div id="ov-consolidated-filter-bar" data-testid="ov-consolidated-filter-bar" data-no-hover-toolbar="true" style="margin-bottom:10px; padding:4px 2px 10px; background:transparent; border:none; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:280px;">
           <label for="ov-workstream-select" style="margin:0; font-size:11.5px; font-weight:700; color:#475569; white-space:nowrap;">Brief:</label>
-          <select id="ov-workstream-select" onchange="handleOverviewConsolidatedSelect(this.value)" aria-label="Select Architecture Brief or Executive View" style="width:auto; min-width:260px; max-width:360px; padding:5px 10px; font-size:12px; font-weight:700; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; color:#0f172a;">
-            <optgroup label="Executive 1-Page Architecture Briefs (6)">
-              <option value="WS1" data-base-label="Part 1 · Reference Taxonomy &amp; 5-Hop Baseline">Part 1 · Reference Taxonomy &amp; 5-Hop Baseline (1)</option>
-              <option value="WS2" data-base-label="Part 2 · Pattern A — Pooled Architecture">Part 2 · Pattern A — Pooled Architecture (1)</option>
-              <option value="WS3" data-base-label="Part 3 · Pattern B — Sovereign Silos (VPC-SC &bull; CMEK)">Part 3 · Pattern B — Sovereign Silos (VPC-SC &bull; CMEK) (1)</option>
-              <option value="WS4" data-base-label="Part 4 · Pattern C — Dynamic Hybrid Routing (PSC)">Part 4 · Pattern C — Dynamic Hybrid Routing (PSC) (1)</option>
-              <option value="WS5" data-base-label="Part 5 · Decision Capstone &amp; MCDA Radar">Part 5 · Decision Capstone &amp; MCDA Radar (1)</option>
-              <option value="ALL" data-base-label="Master Synthesis · All 5 Parts &amp; 12-Diagram Guide">Master Synthesis · All 5 Parts &amp; 12-Diagram Guide (1)</option>
-              <option value="ALL_PAGES" data-base-label="📂 Expand All 6 Executive Briefs">📂 Expand All 6 Executive Briefs (6)</option>
+          <select id="ov-workstream-select" onchange="handleOverviewConsolidatedSelect(this.value)" aria-label="Select Architecture Brief or Executive View" style="width:auto; min-width:260px; max-width:380px; padding:5px 10px; font-size:12px; font-weight:700; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; color:#0f172a;">
+            <optgroup label="Executive 1-Page Architecture Briefs (5)">
+              <option value="PATTERN_A" data-base-label="Part 1 · Pattern A — Foundations &amp; Pooled">Part 1 · Pattern A — Foundations &amp; Pooled (1)</option>
+              <option value="PATTERN_B" data-base-label="Part 2 · Pattern B — Sovereign Silos (VPC-SC &bull; CMEK)">Part 2 · Pattern B — Sovereign Silos (VPC-SC &bull; CMEK) (1)</option>
+              <option value="PATTERN_C" data-base-label="Part 3 · Pattern C — Hybrid PSC (C1/C2)">Part 3 · Pattern C — Hybrid PSC (C1/C2) (1)</option>
+              <option value="DECISION_GUIDE" data-base-label="Part 4 · Decision Guide &amp; A2A Triad">Part 4 · Decision Guide &amp; A2A Triad (1)</option>
+              <option value="ALL" data-base-label="Master Synthesis · All 4 Parts &amp; 73-Diagram Atlas">Master Synthesis · All 4 Parts &amp; 73-Diagram Atlas (1)</option>
+              <option value="ALL_PAGES" data-base-label="📂 Expand All 5 Executive Briefs">📂 Expand All 5 Executive Briefs (5)</option>
             </optgroup>
             <optgroup label="Executive Stage &amp; Comparison Views (4)">
-              <option value="VIEW:dossiers" data-base-label="📑 Active 1-Page Dossier View">📑 Active 1-Page Dossier View (6)</option>
-              <option value="VIEW:matrix" data-base-label="📊 6-Row Master Deliverables Matrix">📊 6-Row Master Deliverables Matrix (6)</option>
+              <option value="VIEW:dossiers" data-base-label="📑 Active 1-Page Dossier View">📑 Active 1-Page Dossier View (5)</option>
+              <option value="VIEW:matrix" data-base-label="📊 5-Row Master Deliverables Matrix">📊 5-Row Master Deliverables Matrix (5)</option>
               <option value="VIEW:tree" data-base-label="🧭 Interactive Decision Tree &amp; MCDA Radar">🧭 Interactive Decision Tree &amp; MCDA Radar</option>
               <option value="VIEW:pillars" data-base-label="🏢 3 Architecture Archetypes (Pattern A, B, C)">🏢 3 Architecture Archetypes (Pattern A, B, C) (3)</option>
             </optgroup>
@@ -24,7 +23,7 @@
           <input type="search" id="ov-search-input" oninput="applyOverviewLiveSearch(this.value)" placeholder="Search briefs, matrix, RLS, CMEK..." aria-label="Search Overview Briefs and Matrix" style="width:265px; flex:0 1 285px; padding:5px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#0f172a;" />
 
           <button type="button" class="sim-btn" id="ov-filter-reset-btn" onclick="resetOverviewConsolidatedFilters()" style="padding:5px 10px; font-size:11.5px; font-weight:700; border-radius:8px;">Reset</button>
-          <span id="ov-filter-count-badge" style="font-size:11.5px; font-weight:600; color:#475569;">Part 1 of 6</span>
+          <span id="ov-filter-count-badge" style="font-size:11.5px; font-weight:600; color:#475569;">Part 1 of 5</span>
         </div>
 
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:nowrap;">
@@ -43,31 +42,33 @@
       <div class="stripe-shell ov-workspace-split" style="display:block;">
         <!-- Right Detail Canvas Stage -->
         <main class="stripe-canvas ov-workspace-stage" id="ov-stage-canvas">
-          <!-- Stage View 1: Active Workstream Dossiers (6 .ov-onepager-card articles) -->
+          <!-- Stage View 1: Active Pattern Dossiers (5 .ov-onepager-card articles) -->
           <div id="ov-stage-dossiers-view" class="ov-stage-view">
-<article class="ov-onepager-card active" id="overview-page-WS1" data-ov-page="WS1" data-no-hover-toolbar="true" style="border-top-color:#1a73e8;">
+<article class="ov-onepager-card active" id="overview-page-PATTERN_A" data-ov-page="PATTERN_A" data-no-hover-toolbar="true" style="border-top-color:#059669;">
         <div class="ov-onepager-hdr">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0;">
-            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 1 OF 6 &bull; 14 MIN READ</span>
-            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Reference Architecture Taxonomy &amp; 5-Hop Governance Baseline</h3>
+            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 1 OF 4 &bull; PATTERN A &bull; FOUNDATIONS &amp; POOLED</span>
+            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Pattern A: Foundations &amp; High-Density Pooled Multi-Tenant Architecture</h3>
           </div>
           <div class="flex-wrap-center" style="gap:5px;">
-            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md')">Read Full Guide &rarr;</button>
-            <a class="ov-chip" href="https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA" target="_blank" rel="noopener noreferrer" title="Part 1 Companion Slides (12 Slides)">Slides (12) &nearr;</a>
+            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/pattern-a-pooled.md')">Read Full Guide &rarr;</button>
+            <a class="ov-chip" href="https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit" target="_blank" rel="noopener noreferrer" title="Part 1 Unified Master Deck (12 Slides)">Slides (12) &nearr;</a>
+            <a class="ov-chip" href="https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit" target="_blank" rel="noopener noreferrer" data-testid="ov-pattern-a-live-runbook-chip" title="Part 1 Zero-to-Hero Live Implementation Runbook (20 Slides)" style="background:#ecfdf5; color:#047857; border-color:#6ee7b7;">Live Runbook (20) &nearr;</a>
             <details class="export-dropdown">
               <summary class="ov-chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
                 <span>Deliverables</span>
                 <span style="font-size:9px;">▾</span>
               </summary>
               <div class="export-dropdown-menu">
-                <a href="https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/edit" target="_blank" rel="noopener noreferrer" title="Part 1 Google Doc">Part 1 Google Doc &nearr;</a>
-                <a href="/blogs/ws1/screenshots">Screenshots &amp; Live Proofs</a>
-                <a href="/blogs/ws1/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
-                <a href="https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit" target="_blank" rel="noopener noreferrer">Part 1 Executive Narrative Deck (13 Slides) &nearr;</a>
-                <a href="docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx" download>Download Word .docx</a>
-                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/part1-overview-internal-guide.md')">Part 1 Implementation Guide</a>
-                <a href="/blogs/ws1/screenshots?video=slides#blog-meet-recording-slot">Digital Twin Slide Video</a>
-                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md" target="_blank" rel="noopener noreferrer">GitHub Markdown &nearr;</a>
+                <a href="https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA" target="_blank" rel="noopener noreferrer" title="Part 1 Google Doc">Part 1 Google Doc &nearr;</a>
+                <a href="/blogs/pattern-a-pooled/screenshots">Screenshots &amp; Live Proofs</a>
+                <a href="/blogs/pattern-a-pooled/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
+                <a href="https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit" target="_blank" rel="noopener noreferrer">Part 1 · 12-Slide Unified Master Deck &nearr;</a>
+                <a href="https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit" target="_blank" rel="noopener noreferrer">&#128216; Zero-to-Hero 20-Slide Live Runbook &nearr;</a>
+                <a href="docs/word/pattern-a-pooled.docx" download>&#128196; Download Word .docx</a>
+                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/pattern-a-pooled-internal-guide.md')">&#128736;&#65039; Part 1 Implementation Guide</a>
+                <a href="/blogs/pattern-a-pooled/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
+                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/pattern-a-pooled.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
               </div>
             </details>
           </div>
@@ -78,138 +79,18 @@
           <div class="ov-dossier-visual">
             <div class="ov-blueprint-hero-card">
               <div class="ov-diagram-toolbar">
-                <span class="ov-diagram-toolbar-label">Part 1 Blueprint · Shared 5-Hop Control Plane</span>
+                <span class="ov-diagram-toolbar-label">Part 1 Blueprint · Pattern A High-Density Pool (v7)</span>
                 <div class="ov-diagram-toolbar-actions">
-                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/ws1-5hop-governance-baseline.svg', 'Part 1: Shared 5-Hop Multi-Tenant Agent Platform Architecture')">&#128269; Expand Fullscreen</button>
-                  <a class="ov-chip" href="/blogs/ws1/diagrams">&#128208; Diagrams</a>
+                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/pattern-a-pooled-v7-topology.svg', 'Part 1: Pattern A End-to-End Request, Control Plane & 4-Target Egress Topology (v7)')">&#128269; Expand Fullscreen</button>
+                  <a class="ov-chip" href="/blogs/pattern-a-pooled/diagrams">&#128208; Diagrams</a>
                 </div>
               </div>
               <div class="ov-blueprint-hero-canvas">
-                <object type="image/svg+xml" data="diagrams/ws1-5hop-governance-baseline.svg" title="Approved Slide 01: WS1 Shared 5-Hop Multi-Tenant Agent Platform Architecture"></object>
-              </div>
-            </div>
-          </div>
-
-          <div class="ov-dossier-sidebar">
-            <div class="ov-subbox">
-              <div class="ov-ds-hdr">
-                <h4>1. Executive Thesis &amp; Core Problem Solved</h4>
-                <span class="ov-ds-tag tag-blue">80/20 BASELINE</span>
-              </div>
-              <p class="ov-ds-thesis">Stateful multi-turn agents on <strong>Cloud Run</strong>, <strong>ADK</strong>, and <strong>Gemini Enterprise</strong> share LLM context caches, dynamic <strong>MCP</strong> tools, memory banks, and private agents. Part 1 proves <strong>isolation is a per-tenant tier decision, not a platform-wide compromise</strong>, decoupling an <strong>80% reusable 5-Hop Context Chain</strong> from the <strong>20% perimeter delta</strong> across Patterns A, B, and C.</p>
-              <div class="ov-ds-kpi-strip">
-                <div class="ov-ds-kpi kpi-blue"><span class="ov-ds-kval">80% / 20%</span><span class="ov-ds-klbl">Reusable Core vs Perimeter</span></div>
-                <div class="ov-ds-kpi kpi-green"><span class="ov-ds-kval">&lt; 42 ms</span><span class="ov-ds-klbl">5-Hop p95 (sub-ms cached JWKS)</span></div>
-                <div class="ov-ds-kpi kpi-purple"><span class="ov-ds-kval">5 HTTP Gates</span><span class="ov-ds-klbl">401 &bull; 403 &bull; 422 &bull; 423 &bull; 429</span></div>
-              </div>
-            </div>
-
-            <div class="ov-subbox">
-              <div class="ov-ds-hdr">
-                <h4>2. Key Production Trade-offs &amp; Isolation Guarantees</h4>
-                <span class="ov-ds-tag tag-green">ZERO-TRUST GUARANTEES</span>
-              </div>
-              <div class="ov-ds-guarantees">
-                <div class="ov-ds-grow"><span class="ov-ds-gidx">01</span><div class="ov-ds-gbody"><strong>80/20 Governance Invariant</strong>: Cryptographic context propagation (RFC 8693 OBO + RFC 9449 DPoP) is 100% reusable; isolation tiering applies at data/compute perimeters.</div></div>
-                <div class="ov-ds-grow"><span class="ov-ds-gidx">02</span><div class="ov-ds-gbody"><strong>Zero-Trust Token Exchange</strong>: Hop 1 mints a 5-min Cloud KMS ECDSA P-256 STS JWT verified downstream in sub-ms cached via cached JWKS (&lt;42ms p95 total 5-Hop overhead).</div></div>
-                <div class="ov-ds-grow"><span class="ov-ds-gidx">03</span><div class="ov-ds-gbody"><strong>Defense-in-Depth Circuit Breakers</strong>: Deterministic fail-closed gates across 5 HTTP codes (<code>401</code> Auth, <code>403</code> ARD, <code>422</code> NLC, <code>423</code> CMEK, <code>429</code> Rate).</div></div>
-              </div>
-            </div>
-
-            <div class="ov-subbox">
-              <div class="ov-ds-hdr">
-                <h4>3. Core Technical Architecture &amp; 5-Hop Isolation Mechanics</h4>
-                <span class="ov-ds-tag tag-purple">HOPS 1&ndash;5 PIPELINE</span>
-              </div>
-              <div class="ov-ds-mech-grid">
-                <div class="ov-ds-mcard mc-blue">
-                  <div class="ov-ds-mtop"><span class="ov-ds-mstep">HOP 1</span><code class="ov-ds-mfile" title="hop1_edge_identity_pep.py">hop1_edge_identity_pep.py</code></div>
-                  <div class="ov-ds-mtitle">Edge &amp; Identity PEP</div>
-                  <p class="ov-ds-mdesc">Cloud Armor &amp; IAP strip spoofed <code>X-Tenant-Id</code>, verify <strong>RFC 8693 OBO</strong> + <strong>RFC 9449 DPoP</strong> (<code>jkt</code>), and sign <code>TenantContext</code> via <strong>Cloud KMS</strong> (<code>EC-P256</code>).</p>
-                </div>
-                <div class="ov-ds-mcard mc-green">
-                  <div class="ov-ds-mtop"><span class="ov-ds-mstep">HOP 2</span><code class="ov-ds-mfile" title="hop2_registry_pdp_callbacks.py">hop2_registry_pdp_callbacks.py</code></div>
-                  <div class="ov-ds-mtitle">ARD Catalog &amp; Callback PDP</div>
-                  <p class="ov-ds-mdesc">Filters Discovery Engine / Agent Registry catalogs and prunes tools via ADK <code>before_agent_callback</code> (blocking RetailStream from <code>Agent Alpha</code> with <code>HTTP 403</code>).</p>
-                </div>
-                <div class="ov-ds-mcard mc-amber">
-                  <div class="ov-ds-mtop"><span class="ov-ds-mstep">HOP 3</span><code class="ov-ds-mfile" title="hop3_compute_finops_bulkhead.py">hop3_compute_finops_bulkhead.py</code></div>
-                  <div class="ov-ds-mtitle">Compute, Memory &amp; Bulkheads</div>
-                  <p class="ov-ds-mdesc">Binds gVisor <code>temp:tenant_id</code>, isolates <code>L1&ndash;L5</code> memory, enforces <strong>Memorystore for Redis</strong> rate buckets (<code>HTTP 429</code>), and cuts cached input cost up to <strong>90%</strong> via <code>ContextCacheConfig</code>.</p>
-                </div>
-                <div class="ov-ds-mcard mc-purple">
-                  <div class="ov-ds-mtop"><span class="ov-ds-mstep">HOPS 4&ndash;5</span><code class="ov-ds-mfile" title="hop4 &bull; hop5">hop4 &bull; hop5</code></div>
-                  <div class="ov-ds-mtitle">Model Armor, SDP &amp; AlloyDB RLS</div>
-                  <p class="ov-ds-mdesc">Blocks prompt injection (<code>HTTP 400</code>) &amp; Semantic NLCs (<code>HTTP 422</code>), scrubs IBAN/SSN PII, pins <code>SET LOCAL app.current_tenant</code>, and streams BQ OTel spans.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-                                                        <!-- Lower Full-Width Tier: WS1 Live Verified BEFORE vs. AFTER GCP Console Pair -->
-        <div class="ov-dossier-proof-section">
-          <div class="ov-subbox">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <h4 class="m-0">4. Live Before &amp; After Console Proof &mdash; Model Armor &amp; Cloud Armor WAF</h4>
-                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/ws1/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
-              </div>
-              <div class="ov-ba-mini-grid">
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#fff1f2; border-bottom:1px solid #fecdd3; font-size:10.8px; font-weight:700; color:#be123c;"><span>BEFORE &bull; Model Armor Unprotected (No Violations Detected)</span><span class="text-2xs" style="opacity:0.8;">Google Cloud Console</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/ws1_before_model_armor_unprotected.png" alt="WS1 BEFORE: Live Google Cloud Model Armor Test template drawer passing cross-tenant SSN prompt injection with No violations detected." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/ws1_before_model_armor_unprotected.png', 'WS1 BEFORE — Model Armor Unprotected Baseline (No Violations Detected)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>BEFORE WS1 Hop 4:</strong> <code>ge-ws1-before-unprotected-baseline</code> lets cross-tenant SSN exfiltration pass cleanly (<code>No violations detected</code>).</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/security/modelarmor/locations/us-central1/templates/ge-ws1-before-unprotected-baseline?project=cymbal-ge-hub-2026" target="_blank" rel="noopener noreferrer">Open Model Armor &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws1/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + Cloud Armor &nearr;</a></div></div></div>
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>AFTER &bull; Model Armor Firewall (Violations Blocked Live)</span><span class="text-2xs" style="opacity:0.8;">Google Cloud Console</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png" alt="WS1 AFTER: Live Google Cloud Model Armor ge-zero-trust-ai-firewall blocking exact cross-tenant prompt injection with Match found." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png', 'WS1 AFTER — Model Armor Zero-Trust Firewall (Template Violations Detected)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>AFTER WS1 Hop 4:</strong> <code>ge-zero-trust-ai-firewall</code> flags <code>Template violations detected</code> (<code>Prompt injection</code> &amp; <code>Dangerous</code>: <code>Match found</code>); Hop 1 WAF also live.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/security/modelarmor/locations/us-central1/templates/ge-zero-trust-ai-firewall?project=cymbal-ge-hub-2026" target="_blank" rel="noopener noreferrer">Open Model Armor &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws1/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + Cloud Armor &nearr;</a></div></div></div>
-              </div>
-            </div>
-        </div>
-      </article>
-
-<article class="ov-onepager-card" id="overview-page-WS2" data-ov-page="WS2" data-no-hover-toolbar="true" style="border-top-color:#059669;">
-        <div class="ov-onepager-hdr">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0;">
-            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 2 OF 6 &bull; PATTERN A &bull; 13 MIN READ</span>
-            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Pattern A: High-Density Pooled Multi-Tenant Architecture</h3>
-          </div>
-          <div class="flex-wrap-center" style="gap:5px;">
-            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws2-pattern-a-pooled-architecture.md')">Read Full Guide &rarr;</button>
-            <a class="ov-chip" href="https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit" target="_blank" rel="noopener noreferrer" title="Part 2 Unified Master Deck (12 Slides)">Slides (12) &nearr;</a>
-            <a class="ov-chip" href="https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit" target="_blank" rel="noopener noreferrer" data-testid="ov-ws2-live-runbook-chip" title="Part 2 Zero-to-Hero Live Implementation Runbook (20 Slides)" style="background:#ecfdf5; color:#047857; border-color:#6ee7b7;">Live Runbook (20) &nearr;</a>
-            <details class="export-dropdown">
-              <summary class="ov-chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
-                <span>Deliverables</span>
-                <span style="font-size:9px;">▾</span>
-              </summary>
-              <div class="export-dropdown-menu">
-                <a href="https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA" target="_blank" rel="noopener noreferrer" title="Part 2 Google Doc">Part 2 Google Doc &nearr;</a>
-                <a href="/blogs/ws2/screenshots">Screenshots &amp; Live Proofs</a>
-                <a href="/blogs/ws2/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
-                <a href="https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit" target="_blank" rel="noopener noreferrer">Part 2 Unified Master Deck (12 Slides) &nearr;</a>
-                <a href="https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit" target="_blank" rel="noopener noreferrer">&#128216; Zero-to-Hero Live Runbook (20 Slides) &nearr;</a>
-                <a href="docs/word/ws2-pattern-a-pooled-architecture.docx" download>&#128196; Download Word .docx</a>
-                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/part2-pooled-internal-guide.md')">&#128736;&#65039; Part 2 Implementation Guide</a>
-                <a href="/blogs/ws2/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
-                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws2-pattern-a-pooled-architecture.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        
-        <!-- Side-by-Side Blueprint & Executive Dossier Split Layout -->
-        <div class="ov-dossier-split">
-          <div class="ov-dossier-visual">
-            <div class="ov-blueprint-hero-card">
-              <div class="ov-diagram-toolbar">
-                <span class="ov-diagram-toolbar-label">Part 2 Blueprint · Pattern A High-Density Pool</span>
-                <div class="ov-diagram-toolbar-actions">
-                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/ws2-pattern-a-pooled-v7-topology.svg', 'Part 2: Pattern A End-to-End Request, Control Plane & 4-Target Egress Topology (v7)')">&#128269; Expand Fullscreen</button>
-                  <a class="ov-chip" href="/blogs/ws2/diagrams">&#128208; Diagrams</a>
-                </div>
-              </div>
-              <div class="ov-blueprint-hero-canvas">
-                <object type="image/svg+xml" data="diagrams/ws2-pattern-a-pooled-v7-topology.svg" title="WS2 Pattern A High-Density Pooled End-to-End Request, Control Plane & 4-Target Egress Topology (v7)"></object>
+                <object type="image/svg+xml" data="diagrams/pattern-a-pooled-v7-topology.svg" title="Part 1 Pattern A High-Density Pooled End-to-End Request, Control Plane & 4-Target Egress Topology (v7)"></object>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; padding-top:8px; border-top:1px solid var(--border-subtle, #e2e8f0); font-size:12px;">
-                <span style="color:#475569;"><strong>Figure 2 (v7 E2E Topology)</strong> · API Ingress (opt. CTA) + Brain &amp; Hands (gVisor) + Egress Agent Gateway across 4 governed targets</span>
-                <a class="ov-chip" style="padding:2px 9px; font-size:11px; text-decoration:none;" href="/blogs/ws2/diagrams">Open All WS2 Diagrams (incl. Figure 1 Plane Ownership) &rarr;</a>
+                <span style="color:#475569;"><strong>Hero v7 Topology</strong> · BYO IdP + API Ingress (opt. CTA) + Disaggregated Brain &amp; Hands (gVisor) + Egress Agent Gateway across 4 targets</span>
+                <a class="ov-chip" style="padding:2px 9px; font-size:11px; text-decoration:none;" href="/blogs/pattern-a-pooled/diagrams">Open All Pattern A Diagrams (incl. 5-Hop Baseline &amp; Plane Ownership) &rarr;</a>
               </div>
             </div>
           </div>
@@ -218,9 +99,9 @@
             <div class="ov-subbox">
               <div class="ov-ds-hdr">
                 <h4>1. Executive Thesis &amp; Core Problem Solved</h4>
-                <span class="ov-ds-tag tag-blue">PATTERN A &bull; POOLED</span>
+                <span class="ov-ds-tag tag-blue">FOUNDATIONS &bull; PATTERN A</span>
               </div>
-              <p class="ov-ds-thesis">Commercial B2B SaaS platforms serving hundreds of competing organizations cannot provision dedicated GCP projects per tenant without multiplying operational sprawl. <strong>Pattern A (High-Density Governed Pool)</strong> runs Standard and Enterprise tenants on one shared stack with a <strong>Disaggregated Brain &amp; Hands</strong>, mandatory <strong>API Ingress + Egress Agent Gateway</strong> (optional CTA screen), up to <strong>90% off cached input tokens</strong>, and <strong>10/10 red-team breach simulations blocked</strong>.</p>
+              <p class="ov-ds-thesis">Commercial B2B SaaS platforms serving hundreds of competing organizations need an <strong>80% reusable 5-Hop cryptographic governance baseline</strong> without provisioning dedicated projects per tenant. <strong>Pattern A (High-Density Governed Pool)</strong> runs Standard and Enterprise tenants on one shared stack with a <strong>Disaggregated Brain &amp; Hands</strong>, mandatory <strong>API Ingress + Egress Agent Gateway</strong> (optional CTA screen), up to <strong>90% off cached input tokens</strong>, and <strong>10/10 red-team breach simulations blocked</strong>.</p>
               <div class="ov-ds-kpi-strip">
                 <div class="ov-ds-kpi kpi-blue"><span class="ov-ds-kval">Up to 90%</span><span class="ov-ds-klbl">Cached Input Discount (4k+)</span></div>
                 <div class="ov-ds-kpi kpi-green"><span class="ov-ds-kval">4 DB Engines</span><span class="ov-ds-klbl">AlloyDB · SQL · Spanner · BQ</span></div>
@@ -234,9 +115,9 @@
                 <span class="ov-ds-tag tag-green">POOLED FINOPS &amp; RLS</span>
               </div>
               <div class="ov-ds-guarantees">
-                <div class="ov-ds-grow"><span class="ov-ds-gidx">01</span><div class="ov-ds-gbody"><strong>Disaggregated Brain &amp; Hands</strong>: Stateless Cloud Run orchestrators dispatch untrusted scripts to out-of-process per-session <strong>gVisor Agent Sandboxes</strong> (zero standing keys) while sharing a <code>&gt;=4k</code> immutable prefix cache (up to 90% off cached input).</div></div>
+                <div class="ov-ds-grow"><span class="ov-ds-gidx">01</span><div class="ov-ds-gbody"><strong>Disaggregated Brain &amp; Hands</strong>: Stateless Cloud Run orchestrators dispatch untrusted scripts to out-of-process per-session <strong>gVisor Agent Sandboxes</strong> (zero standing keys) while sharing a <code>&gt;=4k</code> immutable prefix cache (up to 90% off cached input on supported Gemini models).</div></div>
                 <div class="ov-ds-grow"><span class="ov-ds-gidx">02</span><div class="ov-ds-gbody"><strong>Row-Level Security (RLS) Across 4 Engines</strong>: Enforces transaction-scoped <code>set_config('app.current_tenant', ..., true)</code> under AlloyDB/Cloud SQL <code>FORCE RLS</code>, portable to Spanner FGAC, BigQuery Row Policies, and Firestore.</div></div>
-                <div class="ov-ds-grow"><span class="ov-ds-gidx">03</span><div class="ov-ds-gbody"><strong>Governed Egress &amp; Redis Bulkheads</strong>: Mandatory <strong>Egress Agent Gateway</strong> enforces Agent Registry CEL, Model Armor, Cloud DLP, and <strong>Memorystore for Redis</strong> per-tenant RPM/TPM throttling (<code>HTTP 429</code>).</div></div>
+                <div class="ov-ds-grow"><span class="ov-ds-gidx">03</span><div class="ov-ds-gbody"><strong>Governed Egress &amp; Redis Bulkheads</strong>: Mandatory <strong>Egress Agent Gateway</strong> enforces Agent Registry CEL, Model Armor, Cloud DLP, AI Gateway routing to Model Garden, and <strong>Memorystore for Redis</strong> per-tenant RPM/TPM throttling (<code>HTTP 429</code>).</div></div>
               </div>
             </div>
 
@@ -249,7 +130,7 @@
                 <div class="ov-ds-mcard mc-blue">
                   <div class="ov-ds-mtop"><span class="ov-ds-mstep">CACHE</span><code class="ov-ds-mfile" title="ContextCacheConfig">ContextCacheConfig</code></div>
                   <div class="ov-ds-mtitle">Shared 4k+ Prefix &amp; Skills</div>
-                  <p class="ov-ds-mdesc">Caches immutable baseline prompts &amp; tool schemas once (up to 90% off cached input) while injecting per-tenant Firestore sessions, GCS Runtime Skills, and IAM CEL Memory Bank recall per turn.</p>
+                  <p class="ov-ds-mdesc">Caches immutable baseline prompts &amp; tool schemas once while injecting per-tenant Firestore sessions, GCS Runtime Skills, and IAM CEL Memory Bank recall per turn.</p>
                 </div>
                 <div class="ov-ds-mcard mc-green">
                   <div class="ov-ds-mtop"><span class="ov-ds-mstep">VAULT</span><code class="ov-ds-mfile" title="Auth Manager (2LO / 3LO)">2LO STS &bull; 3LO OAuth</code></div>
@@ -271,44 +152,44 @@
           </div>
         </div>
 
-                                                        <!-- Lower Full-Width Tier: WS2 Live Verified BEFORE vs. AFTER BigQuery RLS Pair -->
+        <!-- Lower Full-Width Tier: Pattern A Live Verified BEFORE vs. AFTER BigQuery RLS Pair -->
         <div class="ov-dossier-proof-section">
           <div class="ov-subbox">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <h4 class="m-0">4. Live Before &amp; After Console Proof &mdash; Pattern A Pooled BigQuery RLS</h4>
-                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/ws2/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
+                <h4 class="m-0">4. Live Before &amp; After Console Proof &mdash; Pattern A Pooled BigQuery RLS, Model Armor &amp; Cloud Armor WAF</h4>
+                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/pattern-a-pooled/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery (4 Pairs) &rarr;</a>
               </div>
               <div class="ov-ba-mini-grid">
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#fff1f2; border-bottom:1px solid #fecdd3; font-size:10.8px; font-weight:700; color:#be123c;"><span>BEFORE &bull; Cross-Tenant Bleed (1&ndash;7 of 7 Across 6 Tenants)</span><span class="text-2xs" style="opacity:0.8;">BigQuery Studio</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/ws2_before_pooled_rls_cross_tenant_bleed.png" alt="WS2 BEFORE: Live BigQuery Studio query returning 7 rows across competing tenants finvault, globex, and medcore." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/ws2_before_pooled_rls_cross_tenant_bleed.png', 'WS2 BEFORE — Unscoped Pooled Query (7 Rows Across 6 Tenants)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>BEFORE Pattern A RLS:</strong> Unscoped query on <code>pattern_a_pooled_rls_entities</code> leaks <strong>7 rows across competing tenants</strong> (<code>finvault</code>, <code>globex</code>, <code>medcore</code>, <code>retailstream</code>).</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&amp;ws=!1m4!1m3!3m2!1scymbal-ge-hub-2026!2scymbal_agentic_finops_otel" target="_blank" rel="noopener noreferrer">Open BigQuery &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws2/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>AFTER &bull; Pattern A JWT RLS (Strictly 2 FinVault Rows)</span><span class="text-2xs" style="opacity:0.8;">BigQuery Studio</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png" alt="WS2 AFTER: Live BigQuery Studio Pattern A JWT tenant-scoped query returning strictly 2 FinVault rows and 0 foreign rows." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png', 'WS2 AFTER — Pattern A JWT Tenant RLS (Strictly 2 FinVault Rows)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>AFTER Pattern A RLS:</strong> JWT tenant-scoped join returns strictly <strong>1&ndash;2 of 2 FinVault rows</strong> (<code>ENT-FV-1001</code>, <code>ENT-FV-1003</code>) &mdash; <code>0</code> foreign rows leaked.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&amp;ws=!1m4!1m3!3m2!1scymbal-ge-hub-2026!2scymbal_agentic_finops_otel" target="_blank" rel="noopener noreferrer">Open BigQuery &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws2/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#fff1f2; border-bottom:1px solid #fecdd3; font-size:10.8px; font-weight:700; color:#be123c;"><span>BEFORE &bull; Cross-Tenant Bleed (1&ndash;7 of 7 Across 6 Tenants)</span><span class="text-2xs" style="opacity:0.8;">BigQuery Studio</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/pattern_a_before_pooled_rls_cross_tenant_bleed.png" alt="Pattern A BEFORE: Live BigQuery Studio query returning 7 rows across competing tenants finvault, globex, and medcore." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/pattern_a_before_pooled_rls_cross_tenant_bleed.png', 'Pattern A BEFORE — Unscoped Pooled Query (7 Rows Across 6 Tenants)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>BEFORE Pattern A RLS:</strong> Unscoped query on <code>pattern_a_pooled_rls_entities</code> leaks <strong>7 rows across competing tenants</strong> (<code>finvault</code>, <code>globex</code>, <code>medcore</code>, <code>retailstream</code>).</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&amp;ws=!1m4!1m3!3m2!1scymbal-ge-hub-2026!2scymbal_agentic_finops_otel" target="_blank" rel="noopener noreferrer">Open BigQuery &nearr;</a><a class="ov-chip chip-sm" href="/blogs/pattern-a-pooled/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + WAF/Model Armor &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>AFTER &bull; Pattern A JWT RLS (Strictly 2 FinVault Rows)</span><span class="text-2xs" style="opacity:0.8;">BigQuery Studio</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/pattern_a_after_pooled_rls_tenant_isolated.png" alt="Pattern A AFTER: Live BigQuery Studio Pattern A JWT tenant-scoped query returning strictly 2 FinVault rows and 0 foreign rows." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/pattern_a_after_pooled_rls_tenant_isolated.png', 'Pattern A AFTER — JWT Tenant RLS (Strictly 2 FinVault Rows)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>AFTER Pattern A RLS:</strong> JWT tenant-scoped join returns strictly <strong>1&ndash;2 of 2 FinVault rows</strong> (<code>ENT-FV-1001</code>, <code>ENT-FV-1003</code>) &mdash; <code>0</code> foreign rows leaked.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&amp;ws=!1m4!1m3!3m2!1scymbal-ge-hub-2026!2scymbal_agentic_finops_otel" target="_blank" rel="noopener noreferrer">Open BigQuery &nearr;</a><a class="ov-chip chip-sm" href="/blogs/pattern-a-pooled/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + WAF/Model Armor &nearr;</a></div></div></div>
               </div>
             </div>
         </div>
       </article>
 
-<article class="ov-onepager-card" id="overview-page-WS3" data-ov-page="WS3" data-no-hover-toolbar="true" style="border-top-color:#7c3aed;">
+<article class="ov-onepager-card" id="overview-page-PATTERN_B" data-ov-page="PATTERN_B" data-no-hover-toolbar="true" style="border-top-color:#7c3aed;">
         <div class="ov-onepager-hdr">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0;">
-            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 3 OF 6 &bull; PATTERN B &bull; 13 MIN READ</span>
+            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 2 OF 4 &bull; PATTERN B &bull; 13 MIN READ</span>
             <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Pattern B: Dedicated Tenant Silos for Regulated Workloads</h3>
           </div>
           <div class="flex-wrap-center" style="gap:5px;">
-            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws3-pattern-b-sovereign-silos.md')">Read Full Guide &rarr;</button>
-            <a class="ov-chip" href="https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit" target="_blank" rel="noopener noreferrer" title="Part 3 Companion Slides (9 Slides)">Slides (9) &nearr;</a>
+            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/pattern-b-sovereign-silo.md')">Read Full Guide &rarr;</button>
+            <a class="ov-chip" href="https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit" target="_blank" rel="noopener noreferrer" title="Part 2 Unified Master Deck (12 Slides)">Slides (12) &nearr;</a>
             <details class="export-dropdown">
               <summary class="ov-chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
                 <span>Deliverables</span>
                 <span style="font-size:9px;">▾</span>
               </summary>
               <div class="export-dropdown-menu">
-                <a href="https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA" target="_blank" rel="noopener noreferrer" title="Part 3 Google Doc">Part 3 Google Doc &nearr;</a>
-                <a href="/blogs/ws3/screenshots">Screenshots &amp; Live Proofs</a>
-                <a href="/blogs/ws3/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
-                <a href="https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit" target="_blank" rel="noopener noreferrer">Part 3 Executive Narrative Deck (12 Slides) &nearr;</a>
-                <a href="docs/word/ws3-pattern-b-sovereign-silos.docx" download>&#128196; Download Word .docx</a>
-                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/part3-siloed-internal-guide.md')">&#128736;&#65039; Part 3 Implementation Guide</a>
-                <a href="/blogs/ws3/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
-                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws3-pattern-b-sovereign-silos.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
+                <a href="https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA" target="_blank" rel="noopener noreferrer" title="Part 2 Google Doc">Part 2 Google Doc &nearr;</a>
+                <a href="/blogs/pattern-b-sovereign-silo/screenshots">Screenshots &amp; Live Proofs</a>
+                <a href="/blogs/pattern-b-sovereign-silo/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
+                <a href="https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit" target="_blank" rel="noopener noreferrer">Part 2 Unified Master Deck (12 Slides) &nearr;</a>
+                <a href="docs/word/pattern-b-sovereign-silo.docx" download>&#128196; Download Word .docx</a>
+                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md')">&#128736;&#65039; Part 2 Implementation Guide</a>
+                <a href="/blogs/pattern-b-sovereign-silo/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
+                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/pattern-b-sovereign-silo.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
               </div>
             </details>
           </div>
@@ -320,14 +201,14 @@
           <div class="ov-dossier-visual">
             <div class="ov-blueprint-hero-card">
               <div class="ov-diagram-toolbar">
-                <span class="ov-diagram-toolbar-label">Part 3 Blueprint · Pattern B Sovereign Silos</span>
+                <span class="ov-diagram-toolbar-label">Part 2 Blueprint · Pattern B Sovereign Silos (v7)</span>
                 <div class="ov-diagram-toolbar-actions">
-                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/ws3-pattern-b-silo.svg', 'Part 3: Pattern B Dedicated Silo Agent Platform Architecture')">&#128269; Expand Fullscreen</button>
-                  <a class="ov-chip" href="/blogs/ws3/diagrams">&#128208; Diagrams</a>
+                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/pattern-b-sovereign-silo-v7-topology.svg', 'Part 2: Pattern B Dedicated Sovereign Silo Topology (v7)')">&#128269; Expand Fullscreen</button>
+                  <a class="ov-chip" href="/blogs/pattern-b-sovereign-silo/diagrams">&#128208; Diagrams</a>
                 </div>
               </div>
               <div class="ov-blueprint-hero-canvas">
-                <object type="image/svg+xml" data="diagrams/ws3-pattern-b-silo.svg" title="Approved Slide 06: WS3 Pattern B Dedicated Silo Agent Platform Architecture"></object>
+                <object type="image/svg+xml" data="diagrams/pattern-b-sovereign-silo-v7-topology.svg" title="Part 2 Pattern B Dedicated Sovereign Silo Topology (v7)"></object>
               </div>
             </div>
           </div>
@@ -389,44 +270,44 @@
           </div>
         </div>
 
-                                                        <!-- Lower Full-Width Tier: WS3 Live Verified BEFORE vs. AFTER Pattern B CMEK Kill-Switch Pair -->
+                                                        <!-- Lower Full-Width Tier: Pattern B Live Verified BEFORE vs. AFTER CMEK Kill-Switch Pair -->
         <div class="ov-dossier-proof-section">
           <div class="ov-subbox">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h4 class="m-0">4. Live Before &amp; After Console Proof &mdash; Pattern B Sovereign CMEK Kill-Switch</h4>
-                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/ws3/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
+                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/pattern-b-sovereign-silo/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
               </div>
               <div class="ov-ba-mini-grid">
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#eff6ff; border-bottom:1px solid #bfdbfe; font-size:10.8px; font-weight:700; color:#1d4ed8;"><span>ACTIVE (BEFORE) &bull; CMEK Key ENABLED (Vault Decrypts Live)</span><span class="text-2xs" style="opacity:0.8;">BigQuery + Cloud KMS</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/ws3_before_cmek_enabled_vault_access.png" alt="WS3 BEFORE: Live BigQuery Studio decrypting sovereign vault records VAULT-FV-9001 and VAULT-FV-9002 while finvault-silo-cmek is enabled." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/ws3_before_cmek_enabled_vault_access.png', 'WS3 ACTIVE (BEFORE) — Dedicated CMEK Vault Active (finvault-silo-cmek ENABLED)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>Active Baseline:</strong> <code>finvault-silo-cmek</code> is <strong>Available</strong> (<code>Software</code> sandbox tier) in <code>cymbal-ge-silo-2026</code>, decrypting <code>VAULT-FV-9001</code> &amp; <code>VAULT-FV-9002</code>.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/bigquery?project=cymbal-ge-silo-2026&amp;ws=!1m5!1m4!4m3!1scymbal-ge-silo-2026!2scymbal_silo_finvault_usw1!3spattern_b_silo_finvault_cmek_vault" target="_blank" rel="noopener noreferrer">Open FinVault Table &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws3/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + KMS &nearr;</a></div></div></div>
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>REVOKED (AFTER) &bull; CMEK DISABLED (Fails Closed Live)</span><span class="text-2xs" style="opacity:0.8;">BigQuery + Cloud KMS</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png" alt="WS3 AFTER: Live BigQuery Studio failing closed with Cloud KMS Error medcore-revoked-cmek state is DISABLED." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png', 'WS3 REVOKED (AFTER) — Companion Pre-Disabled CMEK Vault Fails Closed (Cloud KMS Error: DISABLED)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>Revoked State:</strong> Companion pre-disabled <code>medcore-revoked-cmek</code> blocks BigQuery with <code>Cloud KMS Error: ... current state is: DISABLED</code>.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/security/kms/keyring/manage/us-west1/cymbal-multi-tenant-kr/key?project=cymbal-ge-silo-2026" target="_blank" rel="noopener noreferrer">Open Cloud KMS Keyring &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws3/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + KMS &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#eff6ff; border-bottom:1px solid #bfdbfe; font-size:10.8px; font-weight:700; color:#1d4ed8;"><span>ACTIVE (BEFORE) &bull; CMEK Key ENABLED (Vault Decrypts Live)</span><span class="text-2xs" style="opacity:0.8;">BigQuery + Cloud KMS</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/pattern_b_before_cmek_enabled_vault_access.png" alt="Pattern B BEFORE: Live BigQuery Studio decrypting sovereign vault records VAULT-FV-9001 and VAULT-FV-9002 while finvault-silo-cmek is enabled." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/pattern_b_before_cmek_enabled_vault_access.png', 'Pattern B ACTIVE (BEFORE) — Dedicated CMEK Vault Active (finvault-silo-cmek ENABLED)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>Active Baseline:</strong> <code>finvault-silo-cmek</code> is <strong>Available</strong> (<code>Software</code> sandbox tier) in <code>cymbal-ge-silo-2026</code>, decrypting <code>VAULT-FV-9001</code> &amp; <code>VAULT-FV-9002</code>.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/bigquery?project=cymbal-ge-silo-2026&amp;ws=!1m5!1m4!4m3!1scymbal-ge-silo-2026!2scymbal_silo_finvault_usw1!3spattern_b_silo_finvault_cmek_vault" target="_blank" rel="noopener noreferrer">Open FinVault Table &nearr;</a><a class="ov-chip chip-sm" href="/blogs/pattern-b-sovereign-silo/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + KMS &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>REVOKED (AFTER) &bull; CMEK DISABLED (Fails Closed Live)</span><span class="text-2xs" style="opacity:0.8;">BigQuery + Cloud KMS</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/pattern_b_after_cmek_revoked_killswitch_denied.png" alt="Pattern B AFTER: Live BigQuery Studio failing closed with Cloud KMS Error medcore-revoked-cmek state is DISABLED." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/pattern_b_after_cmek_revoked_killswitch_denied.png', 'Pattern B REVOKED (AFTER) — Companion Pre-Disabled CMEK Vault Fails Closed (Cloud KMS Error: DISABLED)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>Revoked State:</strong> Companion pre-disabled <code>medcore-revoked-cmek</code> blocks BigQuery with <code>Cloud KMS Error: ... current state is: DISABLED</code>.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://console.cloud.google.com/security/kms/keyring/manage/us-west1/cymbal-multi-tenant-kr/key?project=cymbal-ge-silo-2026" target="_blank" rel="noopener noreferrer">Open Cloud KMS Keyring &nearr;</a><a class="ov-chip chip-sm" href="/blogs/pattern-b-sovereign-silo/screenshots" target="_blank" rel="noopener noreferrer">Split Slider + KMS &nearr;</a></div></div></div>
               </div>
             </div>
         </div>
       </article>
 
-<article class="ov-onepager-card" id="overview-page-WS4" data-ov-page="WS4" data-no-hover-toolbar="true" style="border-top-color:#d97706;">
+<article class="ov-onepager-card" id="overview-page-PATTERN_C" data-ov-page="PATTERN_C" data-no-hover-toolbar="true" style="border-top-color:#d97706;">
         <div class="ov-onepager-hdr">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0;">
-            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 4 OF 6 &bull; PATTERN C &bull; 13 MIN READ</span>
-            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Pattern C: Dynamic Hybrid Routing &amp; Zero-Downtime Tier Upgrades</h3>
+            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 3 OF 4 &bull; PATTERN C &bull; 13 MIN READ</span>
+            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Pattern C: Hybrid PSC (C1/C2) &amp; Zero-Downtime Tier Upgrades</h3>
           </div>
           <div class="flex-wrap-center" style="gap:5px;">
-            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws4-pattern-c-hybrid-dynamic-tiering.md')">Read Full Guide &rarr;</button>
-            <a class="ov-chip" href="https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ" target="_blank" rel="noopener noreferrer" title="Part 4 Companion Slides (11 Slides)">Slides (11) &nearr;</a>
+            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/pattern-c-hybrid-psc.md')">Read Full Guide &rarr;</button>
+            <a class="ov-chip" href="https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ" target="_blank" rel="noopener noreferrer" title="Part 3 Unified Master Deck (12 Slides)">Slides (12) &nearr;</a>
             <details class="export-dropdown">
               <summary class="ov-chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
                 <span>Deliverables</span>
                 <span style="font-size:9px;">▾</span>
               </summary>
               <div class="export-dropdown-menu">
-                <a href="https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw" target="_blank" rel="noopener noreferrer" title="Part 4 Google Doc">Part 4 Google Doc &nearr;</a>
-                <a href="/blogs/ws4/screenshots">Screenshots &amp; Live Proofs</a>
-                <a href="/blogs/ws4/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
-                <a href="https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit" target="_blank" rel="noopener noreferrer">Part 4 Executive Narrative Deck (12 Slides) &nearr;</a>
-                <a href="docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx" download>&#128196; Download Word .docx</a>
-                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/part4-hybrid-internal-guide.md')">&#128736;&#65039; Part 4 Implementation Guide</a>
-                <a href="/blogs/ws4/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
-                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws4-pattern-c-hybrid-dynamic-tiering.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
+                <a href="https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw" target="_blank" rel="noopener noreferrer" title="Part 3 Google Doc">Part 3 Google Doc &nearr;</a>
+                <a href="/blogs/pattern-c-hybrid-psc/screenshots">Screenshots &amp; Live Proofs</a>
+                <a href="/blogs/pattern-c-hybrid-psc/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
+                <a href="https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ" target="_blank" rel="noopener noreferrer">Part 3 Unified Master Deck (12 Slides) &nearr;</a>
+                <a href="docs/word/pattern-c-hybrid-psc.docx" download>&#128196; Download Word .docx</a>
+                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md')">&#128736;&#65039; Part 3 Implementation Guide</a>
+                <a href="/blogs/pattern-c-hybrid-psc/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
+                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/pattern-c-hybrid-psc.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
               </div>
             </details>
           </div>
@@ -438,14 +319,14 @@
           <div class="ov-dossier-visual">
             <div class="ov-blueprint-hero-card">
               <div class="ov-diagram-toolbar">
-                <span class="ov-diagram-toolbar-label">Part 4 Blueprint · Pattern C Hybrid Bridge (PSC)</span>
+                <span class="ov-diagram-toolbar-label">Part 3 Blueprint · Pattern C2 Tier Hybrid PSC (v7)</span>
                 <div class="ov-diagram-toolbar-actions">
-                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/ws4-pattern-c-hybrid.svg', 'Part 4: Pattern C Governed Hub-and-Spoke Hybrid PSC Architecture')">&#128269; Expand Fullscreen</button>
-                  <a class="ov-chip" href="/blogs/ws4/diagrams">&#128208; Diagrams</a>
+                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/pattern-c2-tier-hybrid-v7-topology.svg', 'Part 3: Pattern C2 Tier-Based Hybrid PSC Topology (v7)')">&#128269; Expand Fullscreen</button>
+                  <a class="ov-chip" href="/blogs/pattern-c-hybrid-psc/diagrams">&#128208; Diagrams</a>
                 </div>
               </div>
               <div class="ov-blueprint-hero-canvas">
-                <object type="image/svg+xml" data="diagrams/ws4-pattern-c-hybrid.svg" title="Approved Slide 08: WS4 Pattern C Governed Hub-and-Spoke Hybrid PSC Architecture"></object>
+                <object type="image/svg+xml" data="diagrams/pattern-c2-tier-hybrid-v7-topology.svg" title="Part 3 Pattern C2 Tier-Based Hybrid PSC Topology (v7)"></object>
               </div>
             </div>
           </div>
@@ -507,44 +388,44 @@
           </div>
         </div>
 
-                                                        <!-- Lower Full-Width Tier: WS4 Live Verified BEFORE vs. AFTER Atlassian Jira Cloud Pair -->
+                                                        <!-- Lower Full-Width Tier: Pattern C Live Verified BEFORE vs. AFTER Atlassian Jira Cloud Pair -->
         <div class="ov-dossier-proof-section">
           <div class="ov-subbox">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h4 class="m-0">4. Live Before &amp; After Proof &mdash; Atlassian Jira Cloud 3LO &amp; Pattern C Hub &rarr; Spoke VPC</h4>
-                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/ws4/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
+                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/pattern-c-hybrid-psc/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
               </div>
               <div class="ov-ba-mini-grid">
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#fff1f2; border-bottom:1px solid #fecdd3; font-size:10.8px; font-weight:700; color:#be123c;"><span>BEFORE &bull; Atlassian Jira Cloud (6 Mixed Issues Exposed)</span><span class="text-2xs" style="opacity:0.8;">Atlassian Jira Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png" alt="WS4 BEFORE: Unfiltered Atlassian Jira Cloud board exposing 6 mixed tickets SCRUM-5..10." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png', 'WS4 BEFORE — Unfiltered Jira Cloud Board (6 Mixed Tickets Exposed)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>BEFORE Pattern C 3LO:</strong> Empty board filter exposes all 6 mixed cross-domain tickets across 4 columns (<code>SCRUM-5..10</code>).</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener noreferrer">Open Live Jira &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws4/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>AFTER &bull; Live &apos;3LO&apos; Scoped Query (2 OAuth/3LO &bull; 4 Filtered Out)</span><span class="text-2xs" style="opacity:0.8;">Atlassian Jira Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png" alt="WS4 AFTER: Live 3LO-scoped Atlassian Jira Cloud board showing SCRUM-5 and SCRUM-6." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png', 'WS4 AFTER — Live 3LO Scoped Query View (SCRUM-5 & SCRUM-6)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>Live Board Query Filter (<code>3LO</code>):</strong> Isolates <code>SCRUM-5</code> &amp; <code>SCRUM-6</code> (<code>To Do 0 &bull; In Review 0 &bull; Done 0</code>); server-side 3LO OAuth enforced by Pattern C MCP gateway.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener noreferrer">Open Live Jira &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws4/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#fff1f2; border-bottom:1px solid #fecdd3; font-size:10.8px; font-weight:700; color:#be123c;"><span>BEFORE &bull; Atlassian Jira Cloud (6 Mixed Issues Exposed)</span><span class="text-2xs" style="opacity:0.8;">Atlassian Jira Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png" alt="Pattern C BEFORE: Unfiltered Atlassian Jira Cloud board exposing 6 mixed tickets SCRUM-5..10." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png', 'Pattern C BEFORE — Unfiltered Jira Cloud Board (6 Mixed Tickets Exposed)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>BEFORE Pattern C 3LO:</strong> Empty board filter exposes all 6 mixed cross-domain tickets across 4 columns (<code>SCRUM-5..10</code>).</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener noreferrer">Open Live Jira &nearr;</a><a class="ov-chip chip-sm" href="/blogs/pattern-c-hybrid-psc/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>AFTER &bull; Live &apos;3LO&apos; Scoped Query (2 OAuth/3LO &bull; 4 Filtered Out)</span><span class="text-2xs" style="opacity:0.8;">Atlassian Jira Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/pattern_c_after_jira_3lo_scoped_issue.png" alt="Pattern C AFTER: Live 3LO-scoped Atlassian Jira Cloud board showing SCRUM-5 and SCRUM-6." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/pattern_c_after_jira_3lo_scoped_issue.png', 'Pattern C AFTER — Live 3LO Scoped Query View (SCRUM-5 & SCRUM-6)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>Live Board Query Filter (<code>3LO</code>):</strong> Isolates <code>SCRUM-5</code> &amp; <code>SCRUM-6</code> (<code>To Do 0 &bull; In Review 0 &bull; Done 0</code>); server-side 3LO OAuth enforced by Pattern C MCP gateway.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener noreferrer">Open Live Jira &nearr;</a><a class="ov-chip chip-sm" href="/blogs/pattern-c-hybrid-psc/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
               </div>
             </div>
         </div>
       </article>
 
-<article class="ov-onepager-card" id="overview-page-WS5" data-ov-page="WS5" data-no-hover-toolbar="true" style="border-top-color:#0284c7;">
+<article class="ov-onepager-card" id="overview-page-DECISION_GUIDE" data-ov-page="DECISION_GUIDE" data-no-hover-toolbar="true" style="border-top-color:#0284c7;">
         <div class="ov-onepager-hdr">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0;">
-            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 5 OF 6 &bull; CAPSTONE &bull; 14 MIN READ</span>
+            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">PART 4 OF 4 &bull; DECISION GUIDE &bull; 14 MIN READ</span>
             <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Executive Decision Guide &amp; The Multi-Tenant Agentic Triad</h3>
           </div>
           <div class="flex-wrap-center" style="gap:5px;">
-            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws5-decision-guide-and-agentic-triad.md')">Read Full Guide &rarr;</button>
-            <a class="ov-chip" href="https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit" target="_blank" rel="noopener noreferrer" title="Part 5 Companion Slides (11 Slides)">Slides (11) &nearr;</a>
+            <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/decision-guide-agentic-triad.md')">Read Full Guide &rarr;</button>
+            <a class="ov-chip" href="https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit" target="_blank" rel="noopener noreferrer" title="Part 4 Unified Master Deck (12 Slides)">Slides (12) &nearr;</a>
             <details class="export-dropdown">
               <summary class="ov-chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
                 <span>Deliverables</span>
                 <span style="font-size:9px;">▾</span>
               </summary>
               <div class="export-dropdown-menu">
-                <a href="https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ" target="_blank" rel="noopener noreferrer" title="Part 5 Google Doc">Part 5 Google Doc &nearr;</a>
-                <a href="/blogs/ws5/screenshots">Screenshots &amp; Live Proofs</a>
-                <a href="/blogs/ws5/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
-                <a href="https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit" target="_blank" rel="noopener noreferrer">Part 5 Executive Narrative Deck (12 Slides) &nearr;</a>
-                <a href="docs/word/ws5-decision-guide-and-agentic-triad.docx" download>&#128196; Download Word .docx</a>
-                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/part5-triad-internal-guide.md')">&#128736;&#65039; Part 5 Implementation Guide</a>
-                <a href="/blogs/ws5/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
-                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws5-decision-guide-and-agentic-triad.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
+                <a href="https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ" target="_blank" rel="noopener noreferrer" title="Part 4 Google Doc">Part 4 Google Doc &nearr;</a>
+                <a href="/blogs/decision-guide-agentic-triad/screenshots">Screenshots &amp; Live Proofs</a>
+                <a href="/blogs/decision-guide-agentic-triad/screenshots?video=live#blog-meet-recording-slot">Live Walkthrough Video</a>
+                <a href="https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit" target="_blank" rel="noopener noreferrer">Part 4 Unified Master Deck (12 Slides) &nearr;</a>
+                <a href="docs/word/decision-guide-agentic-triad.docx" download>&#128196; Download Word .docx</a>
+                <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/decision-guide-agentic-triad-internal-guide.md')">&#128736;&#65039; Part 4 Implementation Guide</a>
+                <a href="/blogs/decision-guide-agentic-triad/screenshots?video=slides#blog-meet-recording-slot" target="_blank" rel="noopener noreferrer">&#127916; Digital Twin Slide Video &nearr;</a>
+                <a href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/decision-guide-agentic-triad.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub Markdown &nearr;</a>
               </div>
             </details>
           </div>
@@ -556,14 +437,14 @@
           <div class="ov-dossier-visual">
             <div class="ov-blueprint-hero-card">
               <div class="ov-diagram-toolbar">
-                <span class="ov-diagram-toolbar-label">Part 5 Blueprint · Pattern Selector &amp; Triad</span>
+                <span class="ov-diagram-toolbar-label">Part 4 Blueprint · Pattern Selector &amp; A2A Catalog (v7)</span>
                 <div class="ov-diagram-toolbar-actions">
-                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/ws5-decision-tree-and-triad.svg', 'Part 5: Architecture Pattern Selector (Pool vs. Hybrid vs. Silo)')">&#128269; Expand Fullscreen</button>
-                  <a class="ov-chip" href="/blogs/ws5/diagrams">&#128208; Diagrams</a>
+                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/decision-guide-a2a-v7-topology.svg', 'Part 4: Executive Decision Guide & Multi-Agent A2A Catalog (v7)')">&#128269; Expand Fullscreen</button>
+                  <a class="ov-chip" href="/blogs/decision-guide-agentic-triad/diagrams">&#128208; Diagrams</a>
                 </div>
               </div>
               <div class="ov-blueprint-hero-canvas">
-                <object type="image/svg+xml" data="diagrams/ws5-decision-tree-and-triad.svg" title="Approved Slide 10: WS5 Architecture Pattern Selector (Pool vs. Hybrid vs. Silo)"></object>
+                <object type="image/svg+xml" data="diagrams/decision-guide-a2a-v7-topology.svg" title="Part 4 Executive Decision Guide & Multi-Agent A2A Catalog (v7)"></object>
               </div>
             </div>
           </div>
@@ -574,7 +455,7 @@
                 <h4>1. Executive Thesis &amp; Core Problem Solved</h4>
                 <span class="ov-ds-tag tag-blue">CAPSTONE &bull; DECISION</span>
               </div>
-              <p class="ov-ds-thesis">Under-isolating regulated tenants blocks enterprise security sign-off, while over-provisioning dedicated GCP projects for SMB tiers multiplies operational sprawl. <strong>Part 5 (WS5)</strong> distills the program into a deterministic <strong>2-Question Executive Decision Tree</strong>, the <strong>Multi-Tenant Agentic Triad</strong> (<code>Identity</code> &times; <code>Bulkheads</code> &times; <code>Zero-PII Telemetry</code>), and a prioritized <strong>10-Week GA Roadmap</strong>.</p>
+              <p class="ov-ds-thesis">Under-isolating regulated tenants blocks enterprise security sign-off, while over-provisioning dedicated GCP projects for SMB tiers multiplies operational sprawl. <strong>Part 4 (Decision Guide &amp; A2A Triad)</strong> distills the program into a deterministic <strong>2-Question Executive Decision Tree</strong>, the <strong>Multi-Tenant Agentic Triad</strong> (<code>Identity</code> &times; <code>Bulkheads</code> &times; <code>Zero-PII Telemetry</code>), and a prioritized <strong>10-Week GA Roadmap</strong>.</p>
               <div class="ov-ds-kpi-strip">
                 <div class="ov-ds-kpi kpi-blue"><span class="ov-ds-kval">2 Questions</span><span class="ov-ds-klbl">Deterministic Pattern Tree</span></div>
                 <div class="ov-ds-kpi kpi-green"><span class="ov-ds-kval">8 Dimensions</span><span class="ov-ds-klbl">Weighted MCDA Scorecard</span></div>
@@ -616,7 +497,7 @@
                   <p class="ov-ds-mdesc">Pairs <code>90%</code> shared prompt-prefix caching &amp; <code>80%</code> reusable core with Memorystore for Redis rate buckets, AlloyDB RLS, PSC graduation, and BQ OTel chargeback.</p>
                 </div>
                 <div class="ov-ds-mcard mc-purple">
-                  <div class="ov-ds-mtop"><span class="ov-ds-mstep">ROADMAP</span><button type="button" class="ov-chip" style="padding:0 6px; font-size:9.5px; height:18px;" onclick="openDocInReader('workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md')" title="5.2-capstone-backlog-and-ga-roadmap.md">5.2 Roadmap &nearr;</button></div>
+                  <div class="ov-ds-mtop"><span class="ov-ds-mstep">ROADMAP</span><button type="button" class="ov-chip" style="padding:0 6px; font-size:9.5px; height:18px;" onclick="openDocInReader('decision-guide-agentic-triad/capstone-backlog-and-ga-roadmap.md')" title="5.2-capstone-backlog-and-ga-roadmap.md">5.2 Roadmap &nearr;</button></div>
                   <div class="ov-ds-mtitle">Capstone Backlog &amp; 10-Wk GA</div>
                   <p class="ov-ds-mdesc">Sequences engineering productization of <code>GAP-01..05</code> compensating controls across Weeks 1&ndash;10 with measurable exit gates.</p>
                 </div>
@@ -625,16 +506,16 @@
           </div>
         </div>
 
-                                                        <!-- Lower Full-Width Tier: WS5 Live Verified BEFORE vs. AFTER ThoughtSpot Cloud Pair -->
+                                                        <!-- Lower Full-Width Tier: Decision Guide Live Verified BEFORE vs. AFTER ThoughtSpot Cloud Pair -->
         <div class="ov-dossier-proof-section">
           <div class="ov-subbox">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h4 class="m-0">4. Live Before &amp; After Proof &mdash; ThoughtSpot BI &amp; Cloud Run A2A/MCP Hub</h4>
-                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/ws5/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
+                <a class="ov-chip" style="padding:1px 7px; font-size:10.5px; text-decoration:none;" href="/blogs/decision-guide-agentic-triad/screenshots" target="_blank" rel="noopener noreferrer">View Full Gallery &rarr;</a>
               </div>
               <div class="ov-ba-mini-grid">
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#fff1f2; border-bottom:1px solid #fecdd3; font-size:10.8px; font-weight:700; color:#be123c;"><span>BEFORE &bull; Unfiltered Global Liveboard ($735.3K Rollup)</span><span class="text-2xs" style="opacity:0.8;">ThoughtSpot Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png" alt="WS5 BEFORE: Unfiltered ThoughtSpot Cloud Executive Liveboard on team2.thoughtspot.cloud." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png', 'WS5 BEFORE — Unfiltered ThoughtSpot Liveboard ($735.3K Global Rollup)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>BEFORE WS5 Scoping:</strong> All 6 Liveboard dimension filters remain unselected, exposing <code>$735.3K</code> global cross-region KPIs.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://team2.thoughtspot.cloud/" target="_blank" rel="noopener noreferrer">Open ThoughtSpot &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws5/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
-                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>AFTER &bull; Governed Single-Domain Saved Answer (3-Mo Scope)</span><span class="text-2xs" style="opacity:0.8;">ThoughtSpot Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png" alt="WS5 AFTER: Governed ThoughtSpot Cloud Saved Answer on team2.thoughtspot.cloud." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png', 'WS5 AFTER — Governed Single-Domain ThoughtSpot Saved Answer')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>AFTER WS5 Scoping:</strong> Query bound to single authorized domain dataset &amp; explicit 3-month window with zero global sales rollup exposure.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://team2.thoughtspot.cloud/" target="_blank" rel="noopener noreferrer">Open ThoughtSpot &nearr;</a><a class="ov-chip chip-sm" href="/blogs/ws5/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#fff1f2; border-bottom:1px solid #fecdd3; font-size:10.8px; font-weight:700; color:#be123c;"><span>BEFORE &bull; Unfiltered Global Liveboard ($735.3K Rollup)</span><span class="text-2xs" style="opacity:0.8;">ThoughtSpot Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png" alt="Decision Guide BEFORE: Unfiltered ThoughtSpot Cloud Executive Liveboard on team2.thoughtspot.cloud." title="Click to zoom BEFORE console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png', 'Decision Guide BEFORE — Unfiltered ThoughtSpot Liveboard ($735.3K Global Rollup)')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>BEFORE Governance:</strong> All 6 Liveboard dimension filters remain unselected, exposing <code>$735.3K</code> global cross-region KPIs.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://team2.thoughtspot.cloud/" target="_blank" rel="noopener noreferrer">Open ThoughtSpot &nearr;</a><a class="ov-chip chip-sm" href="/blogs/decision-guide-agentic-triad/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
+                <div class="ov-ba-mini-card"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px; padding:5px 8px; background:#ecfdf5; border-bottom:1px solid #a7f3d0; font-size:10.8px; font-weight:700; color:#047857;"><span>AFTER &bull; Governed Single-Domain Saved Answer (3-Mo Scope)</span><span class="text-2xs" style="opacity:0.8;">ThoughtSpot Cloud</span></div><div class="ov-ba-mini-thumbs" style="grid-template-columns:1fr; background:#f8fafc;"><img src="screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png" alt="Decision Guide AFTER: Governed ThoughtSpot Cloud Saved Answer on team2.thoughtspot.cloud." title="Click to zoom AFTER console capture" onclick="openGenuineScreenshotLightbox('screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png', 'Decision Guide AFTER — Governed Single-Domain ThoughtSpot Saved Answer')" loading="lazy" decoding="async" style="width:100%; aspect-ratio:16/9; height:auto; object-fit:contain; background:#f8fafc; display:block;" /></div><div style="padding:6px 8px; font-size:10.8px; color:#334155; line-height:1.35; flex:1;"><div class="mb-1"><strong>AFTER Governance:</strong> Query bound to single authorized domain dataset &amp; explicit 3-month window with zero global sales rollup exposure.</div><div class="flex-wrap-gap5"><a class="ov-chip chip-sm" href="https://team2.thoughtspot.cloud/" target="_blank" rel="noopener noreferrer">Open ThoughtSpot &nearr;</a><a class="ov-chip chip-sm" href="/blogs/decision-guide-agentic-triad/screenshots" target="_blank" rel="noopener noreferrer">Split Slider &nearr;</a></div></div></div>
               </div>
             </div>
         </div>
@@ -643,11 +524,11 @@
 <article class="ov-onepager-card" id="overview-page-ALL" data-ov-page="ALL" data-no-hover-toolbar="true" style="border-top-color:#0f172a;">
         <div class="ov-onepager-hdr">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0;">
-            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">MASTER SYNTHESIS &bull; ALL 5 WORKSTREAMS</span>
-            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">All-Workstreams Master Synthesis &amp; Shared Engine</h3>
+            <span class="badge badge-blue text-2xs" style="white-space:nowrap;">MASTER SYNTHESIS &bull; ALL 4 PATTERNS</span>
+            <h3 style="margin:0; font-size:14px; font-weight:800; color:#0f172a; white-space:nowrap;">Complete Series Master Synthesis &amp; Shared Engine</h3>
           </div>
           <div class="flex-wrap-center" style="gap:5px;">
-            <button type="button" class="ov-chip primary" onclick="openDocInReader('docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md')">Open E2E Master Guide &rarr;</button>
+            <button type="button" class="ov-chip primary" onclick="openDocInReader('docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md')">Open E2E Master Guide &rarr;</button>
             <a class="ov-chip" href="https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit" target="_blank" rel="noopener noreferrer" title="Master Slides (25 Slides)">Slides (25) &nearr;</a>
             <details class="export-dropdown">
               <summary class="ov-chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
@@ -657,7 +538,7 @@
               <div class="export-dropdown-menu">
                 <a href="https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/edit?resourcekey=0-hSujxBUvoiHkoIFajcWeQg" target="_blank" rel="noopener noreferrer" title="Master Google Doc">Master Google Doc &nearr;</a>
                 <a href="javascript:void(0)" onclick="openDocInReader('blogs/saas-10-visual-verification-and-redteam-atlas.md')">10-SaaS Verification Atlas</a>
-                <a href="docs/word/all-end-to-end-workstream-and-diagram-guide.docx" download>Download Master .docx</a>
+                <a href="docs/word/multi-tenant-ai-architecture-guide.docx" download>Download Master .docx</a>
                 <a href="https://docs.google.com/presentation/d/1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs/edit?resourcekey=0-bnGKTSSW6T6EoXChSqzgKw" target="_blank" rel="noopener noreferrer">&#128999; 10-SaaS Execution Slides (17) &nearr;</a>
                 <a href="https://docs.google.com/document/d/1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY/edit?resourcekey=0-klzhSI2SvWYPCvpPwwMSUw" target="_blank" rel="noopener noreferrer">&#128998; 10-SaaS Execution Doc (19 Figs) &nearr;</a>
                 <a href="javascript:void(0)" onclick="openDocInReader('docs/internal-guides/terminology-bible.md')">&#128215; Terminology Bible (v0.2.0)</a>
@@ -674,12 +555,12 @@
               <div class="ov-diagram-toolbar">
                 <span class="ov-diagram-toolbar-label">Master Synthesis · 5-Hop Governance Baseline</span>
                 <div class="ov-diagram-toolbar-actions">
-                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/ws1-5hop-governance-baseline.svg', 'Master Synthesis: Multi-Tenant 5-Hop Governance Baseline')">&#128269; Expand Fullscreen</button>
+                  <button type="button" class="ov-chip" onclick="openGenuineScreenshotLightbox('diagrams/pattern-a-5hop-governance-baseline.svg', 'Master Synthesis: Multi-Tenant 5-Hop Governance Baseline')">&#128269; Expand Fullscreen</button>
                   <a class="ov-chip" href="/blogs/all/diagrams">&#128208; All Diagrams</a>
                 </div>
               </div>
               <div class="ov-blueprint-hero-canvas">
-                <object type="image/svg+xml" data="diagrams/ws1-5hop-governance-baseline.svg" title="Approved Slide 01: Multi-Tenant 5-Hop Governance Baseline"></object>
+                <object type="image/svg+xml" data="diagrams/pattern-a-5hop-governance-baseline.svg" title="Approved Slide 01: Multi-Tenant 5-Hop Governance Baseline"></object>
               </div>
             </div>
           </div>
@@ -704,7 +585,7 @@
                 <span class="ov-ds-tag tag-green">RUNBOOKS &amp; CODEBASE</span>
               </div>
               <div class="ov-ds-guarantees">
-                <div class="ov-ds-grow"><span class="ov-ds-gidx">01</span><div class="ov-ds-gbody"><strong>Guides &amp; Playbooks</strong>: <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md')">E2E Guide</button> <a class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" href="slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx" download>25-Slide .pptx</a> <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md')">10-SaaS Playbook</button> <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/GOOGLE-CLOUD-CONSOLE-END-TO-END-RUNBOOK.md')">SSH Runbook</button> <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/MULTI-MODEL-LLM-JUDGE-EVALUATION-REPORT.md')">LLM-Judge</button></div></div>
+                <div class="ov-ds-grow"><span class="ov-ds-gidx">01</span><div class="ov-ds-gbody"><strong>Guides &amp; Playbooks</strong>: <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md')">E2E Guide</button> <a class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" href="slides/multi-tenant-ai-master-deck.pptx" download>25-Slide .pptx</a> <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md')">10-SaaS Playbook</button> <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/GOOGLE-CLOUD-CONSOLE-END-TO-END-RUNBOOK.md')">SSH Runbook</button> <button type="button" class="ov-chip" style="padding:0 5px; font-size:9.8px; height:18px;" onclick="openDocInReader('docs/MULTI-MODEL-LLM-JUDGE-EVALUATION-REPORT.md')">LLM-Judge</button></div></div>
                 <div class="ov-ds-grow"><span class="ov-ds-gidx">02</span><div class="ov-ds-gbody"><strong>Pipeline &amp; 5-Hop Gates (<code>core-cymbal-agent/</code>)</strong>: <code>models.py</code> &bull; <code>runtime_pipeline.py</code> &bull; <code>gcp_live_bridge.py</code> &bull; <code>hop1</code>&ndash;<code>hop5</code> &bull; <code>test_five_hop_pipeline.py</code></div></div>
                 <div class="ov-ds-grow"><span class="ov-ds-gidx">03</span><div class="ov-ds-gbody"><strong>Agents &amp; 10-SaaS MCP Servers</strong>: <code>shared_diagnostic_agent.py</code> &bull; <code>finvault_agent_alpha.py</code> &bull; <code>cymbal_mcp_hub.py</code> &bull; <code>enterprise_5_saas_bi_mcp.py</code></div></div>
               </div>
@@ -755,7 +636,7 @@
                     <strong style="font-size:12px; color:#0f172a;">MULTI-CLOUD SAAS &amp; CONSOLE GALLERY</strong>
                     <span class="badge badge-green text-2xs" style="padding:1px 5px; font-size:9.5px;">LIVE PROOFS</span>
                   </div>
-                  <p style="font-size:11.2px; color:#334155; line-height:1.4; margin:0 0 8px 0;">Live Google Cloud Console and commercial SaaS Before &amp; After captures across WS1&ndash;WS5, Patterns A/B/C, Atlassian Jira Cloud, and ThoughtSpot Cloud.</p>
+                  <p style="font-size:11.2px; color:#334155; line-height:1.4; margin:0 0 8px 0;">Live Google Cloud Console and commercial SaaS Before &amp; After captures across Patterns A, B, C, Decision Guide, Atlassian Jira Cloud, and ThoughtSpot Cloud.</p>
                   <div style="font-size:10.8px; color:#64748b; line-height:1.35;">
                     &bull; 8 side-by-side Before &rarr; After resolution pairs across GCP &amp; SaaS<br/>
                     &bull; 10 enterprise SaaS targets validated across Patterns A, B &amp; C
@@ -780,7 +661,7 @@
                 </div>
                 <div class="flex-wrap-gap5" style="margin-top:8px;">
                   <button type="button" class="sim-btn primary" onclick="openPortalFAQ()" style="font-size:10.8px; padding:2px 8px; font-weight:700;">Open FAQ Modal &rarr;</button>
-                  <button type="button" class="ov-chip" style="padding:2px 7px; font-size:10.5px;" onclick="openDocInReader('docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md')">Master Guide &nearr;</button>
+                  <button type="button" class="ov-chip" style="padding:2px 7px; font-size:10.5px;" onclick="openDocInReader('docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md')">Master Guide &nearr;</button>
                 </div>
               </div>
             </div>
@@ -789,18 +670,18 @@
       </article>
           </div>
 
-          <!-- Stage View 2: 6-Row Master Matrix Table -->
+          <!-- Stage View 2: 5-Row Master Matrix Table -->
           <div id="ov-stage-matrix-view" class="ov-stage-view" style="display:none;">
 <!-- Master Architecture Curriculum & Deliverable Matrix -->
       <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:8px; margin:4px 0 8px 0;">
         <div>
           <span style="font-size:10.5px; font-weight:800; color:#1a73e8; letter-spacing:0.04em; text-transform:uppercase;">CURRICULUM MATRIX &bull; COMPLETE ASSET DIRECTORY</span>
-          <h3 style="margin:2px 0 0 0; font-size:16px; font-weight:800; color:#0f172a;">5-Part Multi-Tenancy Architecture Series &amp; Deliverables</h3>
+          <h3 style="margin:2px 0 0 0; font-size:16px; font-weight:800; color:#0f172a;">4-Part Multi-Tenancy Architecture Series &amp; Deliverables</h3>
         </div>
         <div style="font-size:11px; color:#64748b;">Synchronized in-place: Google Docs &bull; Google Slides &bull; Word (.docx) &bull; GitHub</div>
       </div>
       <div class="ov-matrix-wrap" data-no-hover-toolbar="true">
-        <table class="ov-master-table" aria-label="Quick-Access Master Matrix Across All 5 Blogs and Master Guide">
+        <table class="ov-master-table" aria-label="Quick-Access Master Matrix Across All 4 Patterns and Master Guide">
           <colgroup>
             <col style="width:11%;" />
             <col style="width:29%;" />
@@ -821,141 +702,112 @@
           </thead>
           <tbody>
               <tr>
-                <td><strong class="text-dark">Part 1 (<code>WS1</code>)</strong><div class="text-2xs text-muted">13-Slide Exec + 12-Slide Lean</div></td>
-                <td><strong class="text-dark">Reference Architecture Taxonomy &amp; Disaggregated Brain</strong><div style="font-size:11px; color:#475569;">Cloud Architects, AI Platform Engineers, CISOs &amp; B2B SaaS Platform Leads</div></td>
+                <td><strong class="text-dark">Part 1 (<code>Pattern A</code>)</strong><div class="text-2xs text-muted">12-Slide Master + 20-Slide Runbook</div></td>
+                <td><strong class="text-dark">Pattern A: Foundations &amp; High-Density Pooled Multi-Tenant Architecture</strong><div style="font-size:11px; color:#475569;">Cloud Architects, AI Platform Engineers &amp; CISOs at B2B SaaS Organizations</div></td>
                 <td>
                   <div class="flex-wrap-gap5">
-                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md')">&#128214; Open Blog</button>
-                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/part1-overview-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
-                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS1')">1-Pager &darr;</button>
+                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/pattern-a-pooled.md')">&#128214; Open Blog</button>
+                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/pattern-a-pooled-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
+                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('PATTERN_A')">1-Pager &darr;</button>
                   </div>
                 </td>
-                <td><a class="ov-chip" href="/blogs/ws1/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; WS1 Proofs &nearr;</a></td>
+                <td><a class="ov-chip" href="/blogs/pattern-a-pooled/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; Pattern A Proofs &nearr;</a></td>
                 <td>
                   <div class="flex-wrap-gap4">
-                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit" target="_blank" rel="noopener noreferrer">&#127919; 13-Slide Exec &nearr;</a>
-                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('WS1', 1, 'slides')">&#128065;&#65039; Viewer</button>
-                    <a class="ov-chip" href="https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA" target="_blank" rel="noopener noreferrer">&#128999; 12-Slide Lean &nearr;</a>
-                  </div>
-                </td>
-                <td>
-                  <div class="flex-wrap-gap4">
-                    <a class="ov-chip" href="https://docs.google.com/document/d/1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA/edit" target="_blank" rel="noopener noreferrer">&#128998; Doc &nearr;</a>
-                    <a class="ov-chip" data-testid="ov-docx-link-WS1" href="docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx" download>&#128196; .docx</a>
-                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td><strong class="text-dark">Part 2 (<code>WS2</code>)</strong><div class="text-2xs text-muted">12-Slide Exec + 10-Slide Lean</div></td>
-                <td><strong class="text-dark">Pattern A: High-Density Pooled Multi-Tenant Architecture</strong><div style="font-size:11px; color:#475569;">Cloud Architects, AI Platform Engineers &amp; CISOs at B2B SaaS Organizations</div></td>
-                <td>
-                  <div class="flex-wrap-gap5">
-                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws2-pattern-a-pooled-architecture.md')">&#128214; Open Blog</button>
-                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/part2-pooled-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
-                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS2')">1-Pager &darr;</button>
-                  </div>
-                </td>
-                <td><a class="ov-chip" href="/blogs/ws2/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; WS2 Proofs &nearr;</a></td>
-                <td>
-                  <div class="flex-wrap-gap4">
-                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Unified &nearr;</a>
+                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Master &nearr;</a>
                     <a class="ov-chip" href="https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit" target="_blank" rel="noopener noreferrer">&#128216; 20-Slide Runbook &nearr;</a>
-                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('WS2', 1, 'slides')">&#128065;&#65039; Viewer</button>
+                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('PATTERN_A', 1, 'slides')">&#128065;&#65039; Viewer</button>
                   </div>
                 </td>
                 <td>
                   <div class="flex-wrap-gap4">
                     <a class="ov-chip" href="https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA" target="_blank" rel="noopener noreferrer">&#128998; Doc &nearr;</a>
-                    <a class="ov-chip" data-testid="ov-docx-link-WS2" href="docs/word/ws2-pattern-a-pooled-architecture.docx" download>&#128196; .docx</a>
-                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws2-pattern-a-pooled-architecture.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
+                    <a class="ov-chip" data-testid="ov-docx-link-PATTERN_A" href="docs/word/pattern-a-pooled.docx" download>&#128196; .docx</a>
+                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/pattern-a-pooled.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
                   </div>
                 </td>
               </tr>
               <tr>
-                <td><strong class="text-dark">Part 3 (<code>WS3</code>)</strong><div class="text-2xs text-muted">12-Slide Exec + 9-Slide Lean</div></td>
+                <td><strong class="text-dark">Part 2 (<code>Pattern B</code>)</strong><div class="text-2xs text-muted">12-Slide Unified Master</div></td>
                 <td><strong class="text-dark">Pattern B: Dedicated Sovereign Silos for Regulated Workloads</strong><div style="font-size:11px; color:#475569;">Cloud Architects, CISOs &amp; Compliance Leads in FinTech, Healthcare &amp; Public Sector</div></td>
                 <td>
                   <div class="flex-wrap-gap5">
-                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws3-pattern-b-sovereign-silos.md')">&#128214; Open Blog</button>
-                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/part3-siloed-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
-                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS3')">1-Pager &darr;</button>
+                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/pattern-b-sovereign-silo.md')">&#128214; Open Blog</button>
+                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
+                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('PATTERN_B')">1-Pager &darr;</button>
                   </div>
                 </td>
-                <td><a class="ov-chip" href="/blogs/ws3/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; WS3 Proofs &nearr;</a></td>
+                <td><a class="ov-chip" href="/blogs/pattern-b-sovereign-silo/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; Pattern B Proofs &nearr;</a></td>
                 <td>
                   <div class="flex-wrap-gap4">
-                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Exec &nearr;</a>
-                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('WS3', 1, 'slides')">&#128065;&#65039; Viewer</button>
-                    <a class="ov-chip" href="https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit" target="_blank" rel="noopener noreferrer">&#128999; 9-Slide Lean &nearr;</a>
+                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Master &nearr;</a>
+                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('PATTERN_B', 1, 'slides')">&#128065;&#65039; Viewer</button>
                   </div>
                 </td>
                 <td>
                   <div class="flex-wrap-gap4">
                     <a class="ov-chip" href="https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA" target="_blank" rel="noopener noreferrer">&#128998; Doc &nearr;</a>
-                    <a class="ov-chip" data-testid="ov-docx-link-WS3" href="docs/word/ws3-pattern-b-sovereign-silos.docx" download>&#128196; .docx</a>
-                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws3-pattern-b-sovereign-silos.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
+                    <a class="ov-chip" data-testid="ov-docx-link-PATTERN_B" href="docs/word/pattern-b-sovereign-silo.docx" download>&#128196; .docx</a>
+                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/pattern-b-sovereign-silo.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
                   </div>
                 </td>
               </tr>
               <tr>
-                <td><strong class="text-dark">Part 4 (<code>WS4</code>)</strong><div class="text-2xs text-muted">12-Slide Exec + 11-Slide Lean</div></td>
-                <td><strong class="text-dark">Pattern C: Hybrid Bridge Routing &amp; Zero-Downtime Tier Upgrades</strong><div style="font-size:11px; color:#475569;">Cloud Architects &amp; Platform Product Managers Operating Tiered B2B SaaS</div></td>
+                <td><strong class="text-dark">Part 3 (<code>Pattern C</code>)</strong><div class="text-2xs text-muted">12-Slide Unified Master</div></td>
+                <td><strong class="text-dark">Pattern C: Hybrid PSC (C1/C2) &amp; Zero-Downtime Tier Upgrades</strong><div style="font-size:11px; color:#475569;">Cloud Architects &amp; Platform Product Managers Operating Tiered B2B SaaS</div></td>
                 <td>
                   <div class="flex-wrap-gap5">
-                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws4-pattern-c-hybrid-dynamic-tiering.md')">&#128214; Open Blog</button>
-                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/part4-hybrid-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
-                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS4')">1-Pager &darr;</button>
+                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/pattern-c-hybrid-psc.md')">&#128214; Open Blog</button>
+                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
+                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('PATTERN_C')">1-Pager &darr;</button>
                   </div>
                 </td>
-                <td><a class="ov-chip" href="/blogs/ws4/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; WS4 Proofs &nearr;</a></td>
+                <td><a class="ov-chip" href="/blogs/pattern-c-hybrid-psc/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; Pattern C Proofs &nearr;</a></td>
                 <td>
                   <div class="flex-wrap-gap4">
-                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Exec &nearr;</a>
-                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('WS4', 1, 'slides')">&#128065;&#65039; Viewer</button>
-                    <a class="ov-chip" href="https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ" target="_blank" rel="noopener noreferrer">&#128999; 11-Slide Lean &nearr;</a>
+                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Master &nearr;</a>
+                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('PATTERN_C', 1, 'slides')">&#128065;&#65039; Viewer</button>
                   </div>
                 </td>
                 <td>
                   <div class="flex-wrap-gap4">
                     <a class="ov-chip" href="https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw" target="_blank" rel="noopener noreferrer">&#128998; Doc &nearr;</a>
-                    <a class="ov-chip" data-testid="ov-docx-link-WS4" href="docs/word/ws4-pattern-c-hybrid-dynamic-tiering.docx" download>&#128196; .docx</a>
-                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws4-pattern-c-hybrid-dynamic-tiering.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
+                    <a class="ov-chip" data-testid="ov-docx-link-PATTERN_C" href="docs/word/pattern-c-hybrid-psc.docx" download>&#128196; .docx</a>
+                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/pattern-c-hybrid-psc.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
                   </div>
                 </td>
               </tr>
               <tr>
-                <td><strong class="text-dark">Part 5 (<code>WS5</code>)</strong><div class="text-2xs text-muted">12-Slide Exec + 11-Slide Lean</div></td>
-                <td><strong class="text-dark">Topology Decision Guide &amp; Multi-Agent Catalog</strong><div style="font-size:11px; color:#475569;">CTOs, Principal Architects, CISOs &amp; Platform Product Managers</div></td>
+                <td><strong class="text-dark">Part 4 (<code>Decision</code>)</strong><div class="text-2xs text-muted">12-Slide Unified Master</div></td>
+                <td><strong class="text-dark">Topology Decision Guide &amp; Multi-Agent A2A Catalog</strong><div style="font-size:11px; color:#475569;">CTOs, Principal Architects, CISOs &amp; Platform Product Managers</div></td>
                 <td>
                   <div class="flex-wrap-gap5">
-                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/ws5-decision-guide-and-agentic-triad.md')">&#128214; Open Blog</button>
-                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/part5-triad-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
-                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS5')">1-Pager &darr;</button>
+                    <button type="button" class="ov-chip primary" onclick="openDocInReader('blogs/decision-guide-agentic-triad.md')">&#128214; Open Blog</button>
+                    <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/decision-guide-agentic-triad-internal-guide.md')">&#128736;&#65039; Impl Guide</button>
+                    <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('DECISION_GUIDE')">1-Pager &darr;</button>
                   </div>
                 </td>
-                <td><a class="ov-chip" href="/blogs/ws5/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; WS5 Proofs &nearr;</a></td>
+                <td><a class="ov-chip" href="/blogs/decision-guide-agentic-triad/screenshots" target="_blank" rel="noopener noreferrer">&#128444;&#65039; Decision Proofs &nearr;</a></td>
                 <td>
                   <div class="flex-wrap-gap4">
-                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Exec &nearr;</a>
-                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('WS5', 1, 'slides')">&#128065;&#65039; Viewer</button>
-                    <a class="ov-chip" href="https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit" target="_blank" rel="noopener noreferrer">&#128999; 11-Slide Lean &nearr;</a>
+                    <a class="ov-chip primary" href="https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit" target="_blank" rel="noopener noreferrer">&#127919; 12-Slide Master &nearr;</a>
+                    <button type="button" class="ov-chip" onclick="openCloudViewerModal('DECISION_GUIDE', 1, 'slides')">&#128065;&#65039; Viewer</button>
                   </div>
                 </td>
                 <td>
                   <div class="flex-wrap-gap4">
                     <a class="ov-chip" href="https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ" target="_blank" rel="noopener noreferrer">&#128998; Doc &nearr;</a>
-                    <a class="ov-chip" data-testid="ov-docx-link-WS5" href="docs/word/ws5-decision-guide-and-agentic-triad.docx" download>&#128196; .docx</a>
-                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws5-decision-guide-and-agentic-triad.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
+                    <a class="ov-chip" data-testid="ov-docx-link-DECISION_GUIDE" href="docs/word/decision-guide-agentic-triad.docx" download>&#128196; .docx</a>
+                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/decision-guide-agentic-triad.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
                   </div>
                 </td>
               </tr>
               <tr>
                 <td><strong class="text-dark">Master (<code>ALL</code>)</strong><div class="text-2xs text-muted">25 Editable Slides</div></td>
-                <td><strong class="text-dark">End-to-End Parts 1–5 &amp; 12-Diagram Master Compendium + 10-SaaS Playbook</strong><div style="font-size:11px; color:#475569;">Complete Synthesis Across Parts 1–5, Terminology Bible, 27-File Codebase &amp; Runbooks</div></td>
+                <td><strong class="text-dark">End-to-End Parts 1–4 &amp; 73-Diagram Master Compendium + 10-SaaS Playbook</strong><div style="font-size:11px; color:#475569;">Complete Synthesis Across Parts 1–4, Terminology Bible, 27-File Codebase &amp; Runbooks</div></td>
                 <td>
                   <div class="flex-wrap-gap5">
-                    <button type="button" class="ov-chip primary" onclick="openDocInReader('docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md')">&#128218; Master Guide</button>
+                    <button type="button" class="ov-chip primary" onclick="openDocInReader('docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md')">&#128218; Master Guide</button>
                     <button type="button" class="ov-chip" onclick="openDocInReader('docs/internal-guides/terminology-bible.md')">&#128215; Terminology Bible</button>
                     <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('ALL')">1-Pager &darr;</button>
                   </div>
@@ -970,8 +822,8 @@
                 <td>
                   <div class="flex-wrap-gap4">
                     <a class="ov-chip" href="https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/edit?resourcekey=0-hSujxBUvoiHkoIFajcWeQg" target="_blank" rel="noopener noreferrer">&#128998; Doc &nearr;</a>
-                    <a class="ov-chip" data-testid="ov-docx-link-ALL" href="docs/word/all-end-to-end-workstream-and-diagram-guide.docx" download>&#128196; .docx</a>
-                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
+                    <a class="ov-chip" data-testid="ov-docx-link-ALL" href="docs/word/multi-tenant-ai-architecture-guide.docx" download>&#128196; .docx</a>
+                    <a class="ov-chip" href="https://github.com/cloud-ai-fde/ge-blogs/blob/main/docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md" target="_blank" rel="noopener noreferrer">&#128025; GitHub &nearr;</a>
                   </div>
                 </td>
               </tr>
@@ -1140,7 +992,7 @@
           <div style="flex:1 1 420px; min-width:0;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
               <span class="badge badge-blue" style="font-size:10.5px; font-weight:800; text-transform:uppercase;">Recommended Topology</span>
-              <strong id="pattern-rec-title" style="font-size:14px; color:#0f172a;">Pattern A: High-Density Pooled Architecture (Part 2 &bull; WS2)</strong>
+              <strong id="pattern-rec-title" style="font-size:14px; color:#0f172a;">Pattern A: High-Density Pooled Architecture (Part 1)</strong>
             </div>
             <p id="pattern-rec-desc" style="margin:0 0 8px 0; font-size:12px; color:#334155; line-height:1.5;">Standard single-tier SaaS running competing corporate tenants inside one shared Google Cloud project. Maximizes efficiency with up to 90% cached input-token savings and database RLS isolation.</p>
             <div id="pattern-rec-tags" style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1150,7 +1002,7 @@
             </div>
           </div>
           <div>
-            <button type="button" id="pattern-rec-cta" class="sim-btn primary" data-target-ws="WS2" onclick="activateRecommendedOnePager()" style="padding:8px 14px; font-size:12px; font-weight:700; white-space:nowrap;">&#128214; View Recommended 1-Pager (WS2 Pattern A) &rarr;</button>
+            <button type="button" id="pattern-rec-cta" class="sim-btn primary" data-target-ws="PATTERN_A" onclick="activateRecommendedOnePager()" style="padding:8px 14px; font-size:12px; font-weight:700; white-space:nowrap;">&#128214; View Recommended 1-Pager (Pattern A) &rarr;</button>
           </div>
         </div>
       </div>
@@ -1164,7 +1016,7 @@
         <div class="ov-pillar-card pillar-pat-a">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span class="pillar-hdr-badge">Pattern A &bull; Part 2 (WS2)</span>
+              <span class="pillar-hdr-badge">Pattern A &bull; Part 1</span>
               <span style="font-size:11px; font-weight:800; color:#1a73e8;">Up to 90% Cache Savings</span>
             </div>
             <h3 class="pillar-title">High-Density Pooled Architecture</h3>
@@ -1177,8 +1029,8 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
-            <button type="button" class="ov-chip primary" style="flex:1; justify-content:center;" onclick="openDocInReader('blogs/ws2-pattern-a-pooled-architecture.md')">&#128214; Read Pattern A Guide &rarr;</button>
-            <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS2')">1-Pager &darr;</button>
+            <button type="button" class="ov-chip primary" style="flex:1; justify-content:center;" onclick="openDocInReader('blogs/pattern-a-pooled.md')">&#128214; Read Pattern A Guide &rarr;</button>
+            <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('PATTERN_A')">1-Pager &darr;</button>
           </div>
         </div>
 
@@ -1186,7 +1038,7 @@
         <div class="ov-pillar-card pillar-pat-b">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span class="pillar-hdr-badge">Pattern B &bull; Part 3 (WS3)</span>
+              <span class="pillar-hdr-badge">Pattern B &bull; Part 2</span>
               <span style="font-size:11px; font-weight:800; color:#d97706;">Maximum Compliance</span>
             </div>
             <h3 class="pillar-title">Zero-Trust Sovereign Silos</h3>
@@ -1199,8 +1051,8 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
-            <button type="button" class="ov-chip primary" style="flex:1; justify-content:center; background:#d97706; border-color:#d97706;" onclick="openDocInReader('blogs/ws3-pattern-b-sovereign-silos.md')">&#128214; Read Pattern B Guide &rarr;</button>
-            <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS3')">1-Pager &darr;</button>
+            <button type="button" class="ov-chip primary" style="flex:1; justify-content:center; background:#d97706; border-color:#d97706;" onclick="openDocInReader('blogs/pattern-b-sovereign-silo.md')">&#128214; Read Pattern B Guide &rarr;</button>
+            <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('PATTERN_B')">1-Pager &darr;</button>
           </div>
         </div>
 
@@ -1208,7 +1060,7 @@
         <div class="ov-pillar-card pillar-pat-c">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span class="pillar-hdr-badge">Pattern C &bull; Part 4 (WS4)</span>
+              <span class="pillar-hdr-badge">Pattern C &bull; Part 3</span>
               <span style="font-size:11px; font-weight:800; color:#059669;">Enterprise Flexibility</span>
             </div>
             <h3 class="pillar-title">Dynamic Hybrid Routing</h3>
@@ -1221,8 +1073,8 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
-            <button type="button" class="ov-chip primary" style="flex:1; justify-content:center; background:#059669; border-color:#059669;" onclick="openDocInReader('blogs/ws4-pattern-c-hybrid-dynamic-tiering.md')">&#128214; Read Pattern C Guide &rarr;</button>
-            <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('WS4')">1-Pager &darr;</button>
+            <button type="button" class="ov-chip primary" style="flex:1; justify-content:center; background:#059669; border-color:#059669;" onclick="openDocInReader('blogs/pattern-c-hybrid-psc.md')">&#128214; Read Pattern C Guide &rarr;</button>
+            <button type="button" class="ov-chip" onclick="scrollToOverviewOnePager('PATTERN_C')">1-Pager &darr;</button>
           </div>
         </div>
       </div>

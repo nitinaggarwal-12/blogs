@@ -37,7 +37,7 @@ import {
 } from './build_editable_slide_decks';
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'ws5-12slide-visual-deck.pptx');
+const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'decision-guide-agentic-triad-12slide-master-deck.pptx');
 
 const pptx = newDeck('Multi-Tenant Agentic AI on Google Cloud: Executive Decision Guide & Agentic Triad');
 
@@ -794,7 +794,7 @@ function buildSlide07_L1Logical() {
 // SLIDE 08: Figure 1 Decompiled DrawingML (Executive Decision Guide & Agentic Triad Architecture)
 // ============================================================================
 async function buildSlide08_Figure1() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws5-decision-tree-and-agentic-triad.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'decision-guide-tree-and-agentic-triad.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -802,7 +802,7 @@ async function buildSlide08_Figure1() {
     'WS5',
     'WS5 • ACT II: Figure 1',
     'Multi-Tenant Agentic Triad & Two-Question Executive Decision Tree Architecture',
-    'ws5-decision-tree-and-agentic-triad',
+    'decision-guide-tree-and-agentic-triad',
     undefined,
     [
       'Official Google Cloud Architecture Center executive decision tree blueprint.',
@@ -811,7 +811,7 @@ async function buildSlide08_Figure1() {
       'Directs regulated statutory workloads (ITAR, FedRAMP, GxP) to Pattern B Sovereign Silos.',
       'Directs high-growth enterprise tiers to Pattern C dynamic hybrid with live migration.'
     ],
-    'diagrams/ws5-decision-tree-and-agentic-triad.drawio',
+    'diagrams/decision-guide-tree-and-agentic-triad.drawio',
     true
   );
   nextSlideNum();
@@ -821,7 +821,7 @@ async function buildSlide08_Figure1() {
 // SLIDE 09: Pattern A Pooled Reference Architecture
 // ============================================================================
 async function buildSlide09_PatternAPooled() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws2-pattern-a-pooled-5hop-architecture.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-a-pooled-5hop-architecture.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -829,7 +829,7 @@ async function buildSlide09_PatternAPooled() {
     'WS5',
     'WS5 • ACT II: Pattern A',
     'Pattern A: High-Density Pooled Architecture Reference Blueprint & 5-Hop Control Plane',
-    'ws2-pattern-a-pooled-5hop-architecture',
+    'pattern-a-pooled-5hop-architecture',
     undefined,
     [
       'Pattern A reference architecture for standard multi-tenant SaaS workloads.',
@@ -837,7 +837,7 @@ async function buildSlide09_PatternAPooled() {
       'Enforces cryptographic tenant isolation via IAM STS token claims and PostgreSQL RLS.',
       'Maximizes cost efficiency with 120 RPM pooled baseline and shared memory tier.'
     ],
-    'diagrams/ws2-pattern-a-pooled-5hop-architecture.drawio',
+    'diagrams/pattern-a-pooled-5hop-architecture.drawio',
     true
   );
   nextSlideNum();
@@ -847,7 +847,7 @@ async function buildSlide09_PatternAPooled() {
 // SLIDE 10: Pattern B Sovereign Silos Reference Architecture
 // ============================================================================
 async function buildSlide10_PatternBSilos() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws3-pattern-b-sovereign-silos-architecture.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-b-sovereign-silos-architecture.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -855,7 +855,7 @@ async function buildSlide10_PatternBSilos() {
     'WS5',
     'WS5 • ACT II: Pattern B',
     'Pattern B: Dedicated Sovereign Silos Reference Blueprint & Per-Tenant VPC-SC Perimeters',
-    'ws3-pattern-b-sovereign-silos-architecture',
+    'pattern-b-sovereign-silos-architecture',
     undefined,
     [
       'Pattern B sovereign silo reference architecture for banking, healthcare, and public sector workloads.',
@@ -863,7 +863,7 @@ async function buildSlide10_PatternBSilos() {
       'VPC Service Controls perimeters block all unauthorized API ingress and data exfiltration.',
       'Customer-Managed Encryption Keys (CMEK) provide instant mathematical crypto-shredding.'
     ],
-    'diagrams/ws3-pattern-b-sovereign-silos-architecture.drawio',
+    'diagrams/pattern-b-sovereign-silos-architecture.drawio',
     true
   );
   nextSlideNum();
@@ -873,7 +873,7 @@ async function buildSlide10_PatternBSilos() {
 // SLIDE 11: Pattern C Dynamic Hybrid Reference Architecture
 // ============================================================================
 async function buildSlide11_PatternCHybrid() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws4-pattern-c-hybrid-psc-and-migration.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-c-hybrid-psc-and-migration.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -881,7 +881,7 @@ async function buildSlide11_PatternCHybrid() {
     'WS5',
     'WS5 • ACT II: Pattern C',
     'Pattern C: Dynamic Hybrid Hub-and-Spoke Blueprint & Zero-Downtime Tier Upgrades',
-    'ws4-pattern-c-hybrid-psc-and-migration',
+    'pattern-c-hybrid-psc-and-migration',
     undefined,
     [
       'Pattern C reference architecture for dynamic growth-stage B2B enterprise SaaS.',
@@ -889,7 +889,7 @@ async function buildSlide11_PatternCHybrid() {
       'Private Service Connect (PSC) endpoints decouple VPCs without IP address exhaustion.',
       '3-phase zero-downtime live tier migration engine promotes live tenants with 0 dropped turns.'
     ],
-    'diagrams/ws4-pattern-c-hybrid-psc-and-migration.drawio',
+    'diagrams/pattern-c-hybrid-psc-and-migration.drawio',
     true
   );
   nextSlideNum();

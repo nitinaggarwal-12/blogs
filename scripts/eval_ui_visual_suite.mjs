@@ -21,7 +21,7 @@ function loadPuppeteer() {
   const candidates = [
     path.resolve(process.cwd(), 'node_modules/puppeteer'),
     './node_modules/puppeteer',
-    path.join(os.homedir(), 'Documents/Demoes-GE/node_modules/puppeteer'),
+    path.resolve(process.cwd(), 'node_modules/puppeteer-core'),
     'puppeteer',
   ];
   for (const cand of candidates) {

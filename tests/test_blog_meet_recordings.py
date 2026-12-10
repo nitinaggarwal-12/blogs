@@ -86,14 +86,14 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
         self.assertEqual(reg.get("personaId"), "cloud-ai-digital-twin")
 
         blogs = reg.get("blogs", {})
-        self.assertEqual(set(blogs.keys()), {"ws1", "ws2", "ws3", "ws4", "ws5"})
+        self.assertEqual(set(blogs.keys()), {"pattern-a-pooled", "pattern-b-sovereign-silo", "pattern-c-hybrid-psc", "decision-guide-agentic-triad"})
         saas_ids = []
         for slug, entry in blogs.items():
             self.assertEqual(entry["slug"], slug)
             self.assertTrue((ROOT_DIR / entry["blogMarkdown"]).is_file(), f"Missing {entry['blogMarkdown']}")
             self.assertEqual(entry["recordingDir"], f"recordings/{slug}")
             saas_ids.append(entry["saasTarget"]["saasId"])
-        self.assertEqual(len(set(saas_ids)), 5, f"Duplicate SaaS targets across blogs: {saas_ids}")
+        self.assertEqual(len(set(saas_ids)), 4, f"Duplicate SaaS targets across blogs: {saas_ids}")
 
         gcloudignore = (ROOT_DIR / ".gcloudignore").read_text(encoding="utf-8")
         self.assertIn("!recordings/**/*.mp4", gcloudignore)
@@ -451,7 +451,7 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
             self.assertEqual(v020_ban_re.findall(s_val), [], f"blog_video_registry.json leaks banned v0.2.0 token in {s_val!r}")
             self.assertEqual(ws_caps_re.findall(s_val), [], f"blog_video_registry.json leaks WS1..5 label in {s_val!r}")
 
-        for slug in ("ws1", "ws2", "ws3", "ws4", "ws5"):
+        for slug in ("pattern-a-pooled", "pattern-b-sovereign-silo", "pattern-c-hybrid-psc", "decision-guide-agentic-triad"):
             slug_dir = ROOT_DIR / "recordings" / slug
             for m_file in ("slide_deck_delivery_manifest.json", "meet_recording_manifest.json"):
                 mp = slug_dir / m_file
@@ -486,8 +486,8 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
 
             # Mechanical mtime freshness lock: Video 1 MP4 MUST NOT be older than its source .pptx or slide_*.png previews!
             slide_mp4 = slug_dir / "slide_deck_delivery_recording.mp4"
-            pptx_p = ROOT_DIR / "slides" / f"{slug}-12slide-visual-deck.pptx"
-            prev_dir = ROOT_DIR / "slides" / "previews" / f"{slug}-12slide-visual-deck"
+            pptx_p = ROOT_DIR / "slides" / f"{slug}-12slide-master-deck.pptx"
+            prev_dir = ROOT_DIR / "slides" / "previews" / f"{slug}-12slide-master-deck"
             mp4_mtime = slide_mp4.stat().st_mtime
             self.assertGreater((ROOT_DIR / 'recordings' / slug / 'slide_deck_delivery_recording.mp4').stat().st_size, 10000, f"{slug} slide_deck_delivery_recording.mp4 empty")
             for png_p in sorted(prev_dir.glob("slide_*.png")):

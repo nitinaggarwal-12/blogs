@@ -301,7 +301,7 @@
     (function () {
       const pathParts = window.location.pathname.split("/").filter(Boolean);
       const urlParams = new URLSearchParams(window.location.search);
-      let currentDiagramId = (pathParts[0] === "drawio" && pathParts[1]) ? decodeURIComponent(pathParts[1]) : (urlParams.get("diagram") || "ws3-pattern-b-silo");
+      let currentDiagramId = (pathParts[0] === "drawio" && pathParts[1]) ? decodeURIComponent(pathParts[1]) : (urlParams.get("diagram") || "pattern-b-sovereign-silo");
       const reqMode = urlParams.get("mode");
       let activeMode = (reqMode === "edit" || reqMode === "anim" || reqMode === "hybrid") ? reqMode : "edit";
       let hybridState = 3;

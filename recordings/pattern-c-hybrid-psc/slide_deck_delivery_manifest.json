@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.1.0",
+  "blogSlug": "pattern-c-hybrid-psc",
+  "wsKey": "PATTERN_C",
+  "videoType": "slide_deck_delivery",
+  "chromeVersion": "v2-clean-exec",
+  "title": "Part 3 · Pattern C: Hybrid Bridge & Live Tier Promotion · Digital Twin Slide Presentation",
+  "subtitle": "12-Slide Unified Master Deck · C1 Layer Hybrid, C2 Tier Hybrid, Unidirectional PSC & Zero-Downtime CAS Cutover",
+  "audience": "external",
+  "externalReady": true,
+  "ready": true,
+  "qaPass": true,
+  "presenterName": "AI Digital Twin · Google Cloud",
+  "previewBadge": "AI-GENERATED DIGITAL TWIN",
+  "personaId": "cloud-ai-digital-twin",
+  "twinEngine": "models/omni_1p2",
+  "pacingMode": "humanized_expressive_xfade_0.45s",
+  "compositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
+  "captureMethod": "Verified 1920x1080 Google Cloud Architecture Slides (12 slides) + Pure Omni 1.2 AI Digital Twin (Narrated Slide Deck Delivery; not a live screen capture)",
+  "videoUrl": "/recordings/pattern-c-hybrid-psc/slide_deck_delivery_recording.mp4",
+  "posterUrl": "/recordings/pattern-c-hybrid-psc/slide_deck_delivery_poster.jpg",
+  "captionsUrl": "/recordings/pattern-c-hybrid-psc/slide_captions.vtt",
+  "googleSlidesUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
+  "pptxUrl": "/slides/pattern-c-hybrid-psc-12slide-master-deck.pptx",
+  "downloadFilename": "pattern-c-hybrid-psc_slide_deck_delivery.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "audioSampleRateHz": 48000,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "fileSizeBytes": 8815995,
+  "durationSec": 109.13,
+  "slidesCount": 12,
+  "videoSha256": "f9cfe9f80ee78dbd33ecf9f532f398fb098b02a52cf8fb020d4e329a64e54a4a",
+  "posterSha256": "d514ccf6b8cf2ffdd29db4399604c254dd747b1c7e903836469be310c48fb8e2",
+  "containerChapterCount": 12,
+  "mp4ArtistTag": "AI Digital Twin · Google Cloud",
+  "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
+  "generatedAt": "2026-12-10T05:17:56.841Z",
+  "chapters": [
+    {
+      "chapterNum": 1,
+      "shortTitle": "Pattern C Cover",
+      "title": "Pattern C: Hybrid Bridge & Live Tier Promotion",
+      "surface": "Slide 1 of 12 · Executive Cover",
+      "phaseBadge": "SLIDE 1/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 1 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_01.png",
+      "script": "Hi everyone! Let's look at how Pattern C bridges a shared Cloud Run Hub into dedicated enterprise spokes with zero downtime.",
+      "metrics": [
+        "0 Dropped Live Cutover Turns",
+        "/28 Unidirectional PSC Spokes",
+        "4 / 4 Migration Checks PASS"
+      ],
+      "startSec": 0,
+      "endSec": 8.458,
+      "durationSec": 8.458
+    },
+    {
+      "chapterNum": 2,
+      "shortTitle": "Peering & Tier Traps",
+      "title": "Why VPC Peering & Static Tiers Stall Mid-Market Expansion",
+      "surface": "Slide 2 of 12 · The Problem",
+      "phaseBadge": "SLIDE 2/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 2 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_02.png",
+      "script": "VPC peering hits quota limits and subnet collisions, so Pattern C uses unidirectional Private Service Connect and live tier upgrades.",
+      "metrics": [
+        "0 VPC Peering Sprawl or CIDR Clashes",
+        "C1 Layer & C2 Tier Hybrid Axes",
+        "Atomic Firestore CAS Cutover"
+      ],
+      "startSec": 8.458,
+      "endSec": 17.75,
+      "durationSec": 9.292
+    },
+    {
+      "chapterNum": 3,
+      "shortTitle": "Hub vs Spoke VPC",
+      "title": "VPC Network: Shared Hub VPC vs. Dedicated FinVault PSC Spoke",
+      "surface": "Slide 3 of 12 · Early Live Proof",
+      "phaseBadge": "SLIDE 3/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 3 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_03.png",
+      "script": "Here's live Google Cloud Console proof: accounts start in the shared Hub VPC and bridge cleanly into an isolated spoke VPC.",
+      "metrics": [
+        "BEFORE: Shared Hub 10.240.0.0/24",
+        "AFTER: Spoke VPC 10.140.0.0/24",
+        "Zero VPC Network Peering"
+      ],
+      "startSec": 17.75,
+      "endSec": 27.083,
+      "durationSec": 9.333
+    },
+    {
+      "chapterNum": 4,
+      "shortTitle": "C1 Layer Hybrid",
+      "title": "Pattern C1: Layer-Decoupled Hybrid Topology",
+      "surface": "Slide 4 of 12 · Axis 1 Architecture",
+      "phaseBadge": "SLIDE 4/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 4 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_04.png",
+      "script": "In Pattern C1, compute stays shared in the Hub while enterprise databases and MCP tools sit behind unidirectional PSC spokes.",
+      "metrics": [
+        "Shared Cloud Run Brain & gVisor Hands",
+        "Unidirectional PSC -> Spoke CMEK",
+        "ACCEPT_MANUAL + Spoke Re-Verify"
+      ],
+      "startSec": 27.083,
+      "endSec": 36.25,
+      "durationSec": 9.167
+    },
+    {
+      "chapterNum": 5,
+      "shortTitle": "C2 Tier Hybrid",
+      "title": "Pattern C2: Tier-Based Hybrid Bridge Topology",
+      "surface": "Slide 5 of 12 · Axis 2 Architecture",
+      "phaseBadge": "SLIDE 5/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 5 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_05.png",
+      "script": "When buyers also need dedicated compute, Pattern C2 routes Standard tenants to the pool and Enterprise turns to reserved spokes.",
+      "metrics": [
+        "Unified BYO IdP Ingress & PDP",
+        "Standard -> Shared Pool (RLS)",
+        "Enterprise -> Dedicated Spoke + GSU"
+      ],
+      "startSec": 36.25,
+      "endSec": 46.042,
+      "durationSec": 9.792
+    },
+    {
+      "chapterNum": 6,
+      "shortTitle": "ctx+jwt & BYO-OAuth",
+      "title": "Fail-Closed ctx+jwt Spoke Resolution & Customer BYO-OAuth",
+      "surface": "Slide 6 of 12 · Identity & Credentials",
+      "phaseBadge": "SLIDE 6/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 6 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_06.png",
+      "script": "We're resolving every spoke strictly from KMS-signed claims, failing closed on missing routes while keeping customer BYO-OAuth tokens intact.",
+      "metrics": [
+        "Fail-Closed HTTP 403 (No Fallback)",
+        "Customer BYO-OAuth App Secrets",
+        "Zero User Re-Consent on Cutover"
+      ],
+      "startSec": 46.042,
+      "endSec": 55.375,
+      "durationSec": 9.333
+    },
+    {
+      "chapterNum": 7,
+      "shortTitle": "5-Phase CAS Upgrade",
+      "title": "5-Phase Live Tier Promotion: Pool -> PSC Spoke (0 Dropped Turns)",
+      "surface": "Slide 7 of 12 · Zero-Downtime Cutover",
+      "phaseBadge": "SLIDE 7/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 7 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_07.png",
+      "script": "To upgrade live tenants, SHADOW_SYNC dual-writes and verifies SHA-256 parity before one atomic Firestore transaction flips routes with zero drops.",
+      "metrics": [
+        "SHADOW_SYNC Dual-Write + SHA-256",
+        "Atomic Firestore CAS Pointer Flip",
+        "30s Drain Across All 4 DB Engines"
+      ],
+      "startSec": 55.375,
+      "endSec": 65.167,
+      "durationSec": 9.792
+    },
+    {
+      "chapterNum": 8,
+      "shortTitle": "Plane Ownership",
+      "title": "Governed Hub-and-Spoke Control, Compute & Data Planes",
+      "surface": "Slide 8 of 12 · Reference Architecture",
+      "phaseBadge": "SLIDE 8/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 8 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_08.png",
+      "script": "Here's the clean ownership boundary: shared Hub ingress and stateless workers bridge cleanly into isolated tenant spokes and Model Garden.",
+      "metrics": [
+        "Control: Hub Ingress, BYO IdP & CAS",
+        "Compute: Stateless Cloud Run & Hands",
+        "Data: Firestore Hub + Spoke CMEK"
+      ],
+      "startSec": 65.167,
+      "endSec": 73.792,
+      "durationSec": 8.625
+    },
+    {
+      "chapterNum": 9,
+      "shortTitle": "PSC & Jira 3LO Proof",
+      "title": "Live PSC Service Attachment & Scoped 3LO Jira Board",
+      "surface": "Slide 9 of 12 · Live Execution Proof",
+      "phaseBadge": "SLIDE 9/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 9 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_09.png",
+      "script": "You'll see our real PSC ServiceAttachment on the left and scoped Jira 3LO tickets surviving cutover cleanly on the right.",
+      "metrics": [
+        "Accept Manually · 1 Forwarding Rule",
+        "Scoped 3LO Jira (SCRUM-5 & SCRUM-6)",
+        "0 Unscoped Tickets Exposed"
+      ],
+      "startSec": 73.792,
+      "endSec": 83.25,
+      "durationSec": 9.458
+    },
+    {
+      "chapterNum": 10,
+      "shortTitle": "Spoke RLS & 4/4 Suite",
+      "title": "Spoke AlloyDB RLS & 4/4 Zero-Downtime Migration Suite",
+      "surface": "Slide 10 of 12 · Verification",
+      "phaseBadge": "SLIDE 10/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 10 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_10.png",
+      "script": "Inside each spoke, paired AlloyDB policies block unauthorized writes, and our migration suite passes every routing and fail-closed check.",
+      "metrics": [
+        "PERMISSIVE + RESTRICTIVE SQL",
+        "4 / 4 Migration Suite Checks PASS",
+        "4k -> 8k Cap + HTTP 403 Guard"
+      ],
+      "startSec": 83.25,
+      "endSec": 92.375,
+      "durationSec": 9.125
+    },
+    {
+      "chapterNum": 11,
+      "shortTitle": "PSC Limits & Trade-Offs",
+      "title": "PSC NAT Sizing, Spoke CMEK Propagation & When NOT to Hybrid",
+      "surface": "Slide 11 of 12 · Scale & Limits",
+      "phaseBadge": "SLIDE 11/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 11 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_11.png",
+      "script": "It's crucial to size PSC NAT subnets for peak concurrency, and move straight to Pattern B whenever shared hubs are forbidden.",
+      "metrics": [
+        "Size Producer NAT + HTTP/2 Pooling",
+        "Pair KMS Heartbeat for <60s Halt",
+        "Zero-Shared Mandate -> Pattern B"
+      ],
+      "startSec": 92.375,
+      "endSec": 101.333,
+      "durationSec": 8.958
+    },
+    {
+      "chapterNum": 12,
+      "shortTitle": "2-Week Hybrid Pilot",
+      "title": "Graduate Your First Live Pooled Tenant to a PSC Spoke",
+      "surface": "Slide 12 of 12 · Next Steps",
+      "phaseBadge": "SLIDE 12/12",
+      "displayUrl": "Part 3 Architecture Deck · Slide 12 of 12",
+      "thumbnailUrl": "/slides/previews/pattern-c-hybrid-psc-12slide-master-deck/slide_12.png",
+      "script": "Within 2 weeks, you'll wire your first PSC spoke and rehearse a live zero-downtime upgrade. Thanks for watching.",
+      "metrics": [
+        "Days 1-6: Hub Router + /28 PSC",
+        "Days 7-14: SHADOW_SYNC + CAS Flip",
+        "3-Min Starter: examples/pattern-c"
+      ],
+      "startSec": 101.333,
+      "endSec": 109.125,
+      "durationSec": 7.792
+    }
+  ]
+}

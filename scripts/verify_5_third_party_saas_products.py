@@ -539,7 +539,7 @@ def _write_manual_testing_playbook(playbook_path: Path, receipt: dict) -> None:
         "",
         "## 2. Master 3-Pattern × 10-SaaS Verification Matrix (`30/30 E2E Flows • 60/60 Test Cases PASS`)",
         "",
-        "| # | Third-Party SaaS Product | Slug (`--saas`) | MCP Connector URI | Pattern A: Pooled 5-Hop ([WS2](../blogs/ws2-pattern-a-pooled-architecture.md)) | Pattern B: Sovereign Silos ([WS3](../blogs/ws3-pattern-b-sovereign-silos.md)) | Pattern C: Dynamic Hybrid PSC ([WS4](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md)) |",
+        "| # | Third-Party SaaS Product | Slug (`--saas`) | MCP Connector URI | Pattern A: Pooled 5-Hop ([WS2](../blogs/pattern-a-pooled.md)) | Pattern B: Sovereign Silos ([WS3](../blogs/pattern-b-sovereign-silo.md)) | Pattern C: Dynamic Hybrid PSC ([WS4](../blogs/pattern-c-hybrid-psc.md)) |",
         "| :-: | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
 

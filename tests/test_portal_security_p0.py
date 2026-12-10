@@ -426,7 +426,7 @@ class TestPortalSecurityP0(unittest.TestCase):
         layout_css = (ROOT_DIR / "css/layout.css").read_text(encoding="utf-8")
         components_css = (ROOT_DIR / "css/components.css").read_text(encoding="utf-8")
         index_html = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
-        ws1_md = (ROOT_DIR / "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md").read_text(encoding="utf-8")
+        ws1_md = (ROOT_DIR / "blogs/pattern-a-pooled.md").read_text(encoding="utf-8")
 
         # 1. Overflow-x clip on html and body to preserve position: sticky
         self.assertIn("overflow-x: clip;", layout_css)
@@ -443,11 +443,11 @@ class TestPortalSecurityP0(unittest.TestCase):
 
         # 4. Zero personal email leaks in Google Slides links across all workstream blogs
         for ws_idx, fname in enumerate([
-            "ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-            "ws2-pattern-a-pooled-architecture.md",
-            "ws3-pattern-b-sovereign-silos.md",
-            "ws4-pattern-c-hybrid-dynamic-tiering.md",
-            "ws5-decision-guide-and-agentic-triad.md",
+            "pattern-a-pooled.md",
+            "pattern-a-pooled.md",
+            "pattern-b-sovereign-silo.md",
+            "pattern-c-hybrid-psc.md",
+            "decision-guide-agentic-triad.md",
         ], 1):
             md_content = (ROOT_DIR / f"blogs/{fname}").read_text(encoding="utf-8")
             self.assertNotIn("?authuser=", md_content, f"authuser parameter leaked in WS{ws_idx} ({fname})")
@@ -539,7 +539,7 @@ class TestPortalSecurityP0(unittest.TestCase):
             self.assertEqual(body_m.get("code"), "CSRF_INVALID")
 
         # B-04: /drawio live HTTP route serves 200 with injected CSRF token and bans wildcard postMessage
-        req_dr = urllib.request.Request(f"{self.base_url}/drawio?id=ws1-5hop-governance-baseline", method="GET")
+        req_dr = urllib.request.Request(f"{self.base_url}/drawio?id=pattern-a-5hop-governance-baseline", method="GET")
         with urllib.request.urlopen(req_dr, timeout=5) as dr_resp:
             self.assertEqual(dr_resp.status, 200)
             dr_html = dr_resp.read().decode("utf-8")

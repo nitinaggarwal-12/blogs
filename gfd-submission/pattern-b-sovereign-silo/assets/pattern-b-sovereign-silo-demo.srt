@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,000
+Each regulated tenant runs inside a dedicated Google Cloud project wrapped in VPC Service Controls, IAM PAB, and Cloud HSM CMEK.
+
+2
+00:00:06,000 --> 00:00:12,000
+A 30-second KMS heartbeat and sub-5-second Memorystore UNLINK close asynchronous storage KEK cache windows and return HTTP 423.
+
+3
+00:00:12,000 --> 00:00:19,000
+CI validates mTLS pinning, IAM Principal Access Boundaries, VPC-SC blocks, HTTP 423 CMEK halt, and air-gapped Gemma 3 restore.
+
+4
+00:00:19,000 --> 00:00:26,000
+Active CMEK keys decrypt sovereign vault rows cleanly; disabling the key version causes fail-closed Cloud KMS denial.

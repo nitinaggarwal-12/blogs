@@ -243,9 +243,10 @@ export function compileToDrawioXml(spec) {
     }
 
     const containerAttr = isContainerCard ? 'container=1;collapsible=0;pointerEvents=0;' : '';
+    const cardDashed = c.dashed ? 'dashed=1;dashPattern=6 4;' : '';
     const html = cardLinesToDrawioHtml(c);
     cells.push(
-      `<mxCell id="${escXml(c.id)}" value="${escXml(html)}" style="rounded=1;absoluteArcSize=1;arcSize=${rx};whiteSpace=wrap;html=1;fillColor=${fill};strokeColor=${stroke};strokeWidth=${sw};align=${align};verticalAlign=${vAlign};spacingLeft=${padL};spacingRight=${padR};spacingTop=${padT};spacingBottom=${padB};${containerAttr}${shadow}" vertex="1" parent="1"><mxGeometry x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" as="geometry"/></mxCell>`
+      `<mxCell id="${escXml(c.id)}" value="${escXml(html)}" style="rounded=1;absoluteArcSize=1;arcSize=${rx};whiteSpace=wrap;html=1;fillColor=${fill};strokeColor=${stroke};strokeWidth=${sw};${cardDashed}align=${align};verticalAlign=${vAlign};spacingLeft=${padL};spacingRight=${padR};spacingTop=${padT};spacingBottom=${padB};${containerAttr}${shadow}" vertex="1" parent="1"><mxGeometry x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" as="geometry"/></mxCell>`
     );
 
     // Emit separate pic_icon_* cell (stripped from #R hash, exempted by validator 'icon' heuristic)
@@ -486,8 +487,9 @@ export function compileToStandaloneSvg(spec) {
     const filt = c.shadow ? ` filter="url(#cardShadow_${uid})"` : '';
     const stroke = c.stroke === 'none' ? 'none' : (c.stroke || '#DADCE0');
     const sw = c.stroke === 'none' ? 0 : (c.strokeWidth ?? 1.2);
+    const dash = c.dashed ? ' stroke-dasharray="6,4"' : '';
     body.push(
-      `<rect data-node-id="${escXml(c.id)}" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="${rx}" fill="${c.fill || '#FFFFFF'}" stroke="${stroke}" stroke-width="${sw}"${filt}/>`
+      `<rect data-node-id="${escXml(c.id)}" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="${rx}" fill="${c.fill || '#FFFFFF'}" stroke="${stroke}" stroke-width="${sw}"${dash}${filt}/>`
     );
 
     const isContainerCard = Boolean(c.isContainer);
@@ -929,6 +931,7 @@ export function compileToSlideXml(spec, footerPrefix, hlinkRId = 'rId3') {
         fill: c.fill || '#FFFFFF',
         stroke: c.stroke === 'none' ? 'none' : (c.stroke || '#DADCE0'),
         strokePt: (c.strokeWidth ?? 1.2) * 0.85,
+        dashed: Boolean(c.dashed),
         anchor: isContainerCard ? 't' : 'ctr',
         wrap: isHeaderBar ? 'none' : 'square',
         lIns, rIns, tIns, bIns,

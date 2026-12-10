@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "pattern-c-hybrid-psc",
+  "generatedAt": "2026-12-01T20:19:37.334Z",
+  "poster": {
+    "pathRel": "recordings/pattern-c-hybrid-psc/meet_recording_poster.jpg",
+    "sha256": "4a351deab2b74cb4d3e4ae2b8739c23d6277d16ac9283a6d899192141c945f21",
+    "bytes": 193208,
+    "width": 1920,
+    "height": 1080
+  },
+  "chapters": [
+    {
+      "chapterNum": 1,
+      "id": "ch01_cloudrun_hub_router_and_vpc",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-01.png",
+      "sha256": "50f750cb4cd3363e8994fbb3c6542a149ad252bcb3cb91a608fdea3a7211e7db",
+      "bytes": 230717,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 2,
+      "id": "ch02_psc_service_attachment",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-02.png",
+      "sha256": "8c4d230fb3cfb748a68f0126d6a794410b547a3880290c7df07092c38506e038",
+      "bytes": 288382,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 3,
+      "id": "ch03_spoke_vpc_after_promotion",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-03.png",
+      "sha256": "a8852c5c103c149ae277e3a0b1754f6e700cacc72ab83c371db88d5704235f6f",
+      "bytes": 295874,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 4,
+      "id": "ch04_firestore_atomic_cutover",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-04.png",
+      "sha256": "7cd7373f80ed64851f0048cdcb62ff6f6c8661818e7ad9814ca662dc1bccd4b3",
+      "bytes": 196594,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 5,
+      "id": "ch05_jira_before_unfiltered_board",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-05.png",
+      "sha256": "791852196ad82979989501fd58b34e08c0a94b566effec346031a90ad1bc4357",
+      "bytes": 224359,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 6,
+      "id": "ch06_jira_after_board_filter_and_summary",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-06.png",
+      "sha256": "96cf10b3e4cfc5e137c7ae71c780b05cb7c2c7dbef0358fbfd7b91b407a84784",
+      "bytes": 167156,
+      "width": 1280,
+      "height": 800
+    }
+  ]
+}

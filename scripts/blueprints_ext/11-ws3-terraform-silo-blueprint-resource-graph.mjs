@@ -1,14 +1,14 @@
 /**
  * Workstream 3.6 — Terraform Silo Blueprint Resource Graph (Pattern B)
- * Source: workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/
+ * Source: pattern-b-sovereign-silo/terraform-silo-blueprint/
  *         (main.tf, variables.tf, README.md, terraform.tfvars.example)
  */
 export default {
-  id: 'ws3-terraform-silo-blueprint-resource-graph',
+  id: 'pattern-b-terraform-silo-blueprint-resource-graph',
   badge: 'WORKSTREAM 3.6 • TERRAFORM SILO BLUEPRINT RESOURCE GRAPH',
   title: 'Terraform Blueprint Resource Graph: Provider → Cloud KMS CMEK → VPC-SC Perimeter → Sovereign VPC → Private Air-Gapped GKE (Gemma 3)',
   subtitle: 'main.tf / variables.tf / terraform.tfvars.example • Live Verified KMS KeyRing cymbal-multi-tenant-kr & CMEK Vault in cymbal-build-sandbox',
-  workstreamDir: 'workstream-3-pattern-b-siloed/diagrams',
+  workstreamDir: 'pattern-b-sovereign-silo/diagrams',
   topUserTitle: 'Terraform Operator',
   topUserSub: 'init → plan → apply (>= 1.5.0)',
   step1LeftLabel: 'terraform apply',

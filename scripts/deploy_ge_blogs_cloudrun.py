@@ -500,7 +500,7 @@ def main() -> None:
         "verifiedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "atlasDiagramsCount": atlas_items_count,
         "certifiedDiagramsCount": certified_diag_count,
-        "workstreamsCount": 5,
+        "workstreamsCount": 4,
         "verifiedLiveGcpConsoleRetinaCount": len(gcp_pngs),
         "verifiedLiveCommercialSaasRetinaCount": len(saas_pngs),
         "verifiedTotalRetinaCount": len(verified_pngs),

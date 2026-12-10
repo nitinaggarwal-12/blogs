@@ -37,7 +37,7 @@ import {
 } from './build_editable_slide_decks';
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'ws4-12slide-visual-deck.pptx');
+const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'pattern-c-hybrid-psc-12slide-master-deck.pptx');
 
 const pptx = newDeck('Multi-Tenant Agentic AI on Google Cloud: Pattern C Dynamic Hybrid & Live Tier Upgrades');
 
@@ -885,7 +885,7 @@ function buildSlide07_L1Logical() {
 // SLIDE 08: Figure 1 Decompiled DrawingML (Dynamic Hybrid Architecture)
 // ============================================================================
 async function buildSlide08_Figure1() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws4-pattern-c-hybrid-psc-and-migration.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-c-hybrid-psc-and-migration.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -893,7 +893,7 @@ async function buildSlide08_Figure1() {
     'WS4',
     'WS4 • ACT II: Figure 1',
     'Pattern C: Dynamic Hybrid Hub-and-Spoke Reference Architecture & Live Tier Migration',
-    'ws4-pattern-c-hybrid-psc-and-migration',
+    'pattern-c-hybrid-psc-and-migration',
     undefined,
     [
       'Official Google Cloud Architecture Center Pattern C dynamic hybrid reference blueprint.',
@@ -902,7 +902,7 @@ async function buildSlide08_Figure1() {
       'Customer-held Cloud KMS CMEK encrypts enterprise spoke AlloyDB databases, private vector indexes, and GCS buckets.',
       'Delivers 81%–88% infrastructure COGS savings vs. full Sovereign Silos with 0ms live tier promotion.'
     ],
-    'diagrams/ws4-pattern-c-hybrid-psc-and-migration.drawio',
+    'diagrams/pattern-c-hybrid-psc-and-migration.drawio',
     true
   );
   nextSlideNum();
@@ -912,7 +912,7 @@ async function buildSlide08_Figure1() {
 // SLIDE 09: Figure 2 Decompiled DrawingML (Multi-Project Silo & CMEK Setup)
 // ============================================================================
 async function buildSlide09_Figure2() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws4-hub-and-spoke-demo-env-setup-topology.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-c-hub-and-spoke-demo-env-setup-topology.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -920,7 +920,7 @@ async function buildSlide09_Figure2() {
     'WS4',
     'WS4 • ACT II: Figure 2',
     'Pattern C Cross-Project Private Service Connect (PSC) Network Topology & Service Attachments',
-    'ws4-hub-and-spoke-demo-env-setup-topology',
+    'pattern-c-hub-and-spoke-demo-env-setup-topology',
     undefined,
     [
       'Replaces VPC Peering (25-network limit) with unidirectional /28 PSC NAT ServiceAttachments (ACCEPT_SELECTED).',
@@ -929,7 +929,7 @@ async function buildSlide09_Figure2() {
       'Cross-spoke routing probes fail closed with HTTP 403 HYBRID_ROUTER_SPOKE_IMPERSONATION_BLOCKED.',
       'Fronts spoke AlloyDB instances with PgBouncer transaction pooling to prevent /28 NAT port exhaustion.'
     ],
-    'diagrams/ws4-hub-and-spoke-demo-env-setup-topology.drawio',
+    'diagrams/pattern-c-hub-and-spoke-demo-env-setup-topology.drawio',
     true
   );
   nextSlideNum();
@@ -939,7 +939,7 @@ async function buildSlide09_Figure2() {
 // SLIDE 10: Figure 3 Decompiled DrawingML (1-Click Terraform Silo Blueprint)
 // ============================================================================
 async function buildSlide10_Figure3() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws4-zero-downtime-tier-upgrade-sequence.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-c-zero-downtime-tier-upgrade-sequence.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -947,7 +947,7 @@ async function buildSlide10_Figure3() {
     'WS4',
     'WS4 • ACT II: Figure 3',
     'Pattern C 3-Phase Zero-Downtime Live Tier Upgrade Sequence & State Catch-Up Pipeline',
-    'ws4-zero-downtime-tier-upgrade-sequence',
+    'pattern-c-zero-downtime-tier-upgrade-sequence',
     undefined,
     [
       'Phase 1 SHADOW_SYNC enables dual-writing while Pattern A Pool serves active reads with 0ms user pause.',
@@ -955,7 +955,7 @@ async function buildSlide10_Figure3() {
       'Phase 3 executes an atomic Firestore CAS route_epoch increment (N → N+1) switching live traffic in 0ms.',
       '30s graceful epoch drain completes in-flight turns cleanly before purging historical rows from Shared Pool.'
     ],
-    'diagrams/ws4-zero-downtime-tier-upgrade-sequence.drawio',
+    'diagrams/pattern-c-zero-downtime-tier-upgrade-sequence.drawio',
     true
   );
   nextSlideNum();
@@ -965,7 +965,7 @@ async function buildSlide10_Figure3() {
 // SLIDE 11: Physical Perimeter Topology: VPC-SC & Principal Access Boundaries (PAB)
 // ============================================================================
 async function buildSlide11_Figure4() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws4-terraform-hybrid-psc-blueprint-resource-graph.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-c-terraform-hybrid-psc-blueprint-resource-graph.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -973,7 +973,7 @@ async function buildSlide11_Figure4() {
     'WS4',
     'WS4 • ACT II: Figure 4',
     'Pattern C Dual-Provider Terraform Hybrid PSC Resource Graph & Automated Spoke Provisioner',
-    'ws4-terraform-hybrid-psc-blueprint-resource-graph',
+    'pattern-c-terraform-hybrid-psc-blueprint-resource-graph',
     undefined,
     [
       'Modular Terraform configuration provisioning central hub and dynamic enterprise spokes.',
@@ -981,7 +981,7 @@ async function buildSlide11_Figure4() {
       'Provisions dedicated AlloyDB instance, Cloud KMS CMEK key ring, and VPC Service Controls perimeter.',
       'Automates zero-downtime cutover triggers and canary rollback thresholds upon SLA degradation.'
     ],
-    'diagrams/ws4-terraform-hybrid-psc-blueprint-resource-graph.drawio',
+    'diagrams/pattern-c-terraform-hybrid-psc-blueprint-resource-graph.drawio',
     true
   );
   nextSlideNum();

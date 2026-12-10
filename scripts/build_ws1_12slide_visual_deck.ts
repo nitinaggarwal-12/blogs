@@ -37,7 +37,7 @@ import {
 } from './build_editable_slide_decks';
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'ws1-12slide-visual-deck.pptx');
+const OUTPUT_PPTX = path.join(ROOT_DIR, 'slides', 'pattern-a-pooled-12slide-master-deck.pptx');
 
 const pptx = newDeck('Multi-Tenant Agentic AI on Google Cloud: 100% Editable Visual Architecture');
 
@@ -785,7 +785,7 @@ function buildSlide08_L1Logical() {
 // SLIDE 09: Reference Blueprint 1 (Figure 1 DrawingML)
 // ============================================================================
 async function buildSlide09_Figure1() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws1-multi-tenant-taxonomy-overview.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-a-multi-tenant-taxonomy-overview.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -793,7 +793,7 @@ async function buildSlide09_Figure1() {
     'WS1',
     'WS1 • ACT II: Figure 1',
     'Cloud Run / ADK Runtime Multi-Tenant Taxonomy: Pooled (A), Sovereign Silos (B) & Hybrid (C)',
-    'ws1-multi-tenant-taxonomy-overview',
+    'pattern-a-multi-tenant-taxonomy-overview',
     undefined,
     [
       'Official Google Cloud Architecture Center 4-Zone Hub-and-Spoke reference topology.',
@@ -802,7 +802,7 @@ async function buildSlide09_Figure1() {
       'Pattern A Shared Pool (Yellow Spoke) hosts 950 commercial tenants with 90% prefix cache savings.',
       'Pattern B Sovereign Silos (Red Spoke) isolates 50 regulated tenants with VPC-SC and CMEK kill-switches.'
     ],
-    'diagrams/ws1-multi-tenant-taxonomy-overview.drawio',
+    'diagrams/pattern-a-multi-tenant-taxonomy-overview.drawio',
     true
   );
   nextSlideNum();
@@ -812,7 +812,7 @@ async function buildSlide09_Figure1() {
 // SLIDE 10: Reference Blueprint 2 (Figure 2 DrawingML)
 // ============================================================================
 async function buildSlide10_Figure2() {
-  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'ws1-cloud-arch-center-5hop-baseline.drawio');
+  const xmlPath = path.join(ROOT_DIR, 'diagrams', 'pattern-a-cloud-arch-center-5hop-baseline.drawio');
   const xmlContent = fs.readFileSync(xmlPath, 'utf8');
   await appendGoogleBrandedDiagramSlides(
     pptx,
@@ -820,7 +820,7 @@ async function buildSlide10_Figure2() {
     'WS1',
     'WS1 • ACT II: Figure 2',
     'Google Cloud Architecture Center (#78): Multi-Tenant Agentic AI with 5-Hop Governance',
-    'ws1-cloud-arch-center-5hop-baseline',
+    'pattern-a-cloud-arch-center-5hop-baseline',
     undefined,
     [
       'Invariant 5-Hop zero-trust defense-in-depth pipeline across all microservices.',
@@ -830,7 +830,7 @@ async function buildSlide10_Figure2() {
       'Hop 4 (Inference Guard): Inline Model Armor DLP and natural language constraint enforcement.',
       'Hop 5 (Data Partitioning): AlloyDB PostgreSQL Row-Level Security via SET LOCAL app.current_tenant_id.'
     ],
-    'diagrams/ws1-cloud-arch-center-5hop-baseline.drawio',
+    'diagrams/pattern-a-cloud-arch-center-5hop-baseline.drawio',
     true
   );
   nextSlideNum();

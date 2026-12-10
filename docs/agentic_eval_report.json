@@ -796,7 +796,7 @@
               "/blogs/ws1/screenshots?video=slides#blog-meet-recording-slot",
               "/blogs/ws1/screenshots?video=live#blog-meet-recording-slot",
               "/blogs/ws1/screenshots",
-              "https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
+              "https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/pattern-a-pooled.md",
               "/blogs/ws1/screenshots",
               "/blogs/ws1/screenshots"
             ],
@@ -882,11 +882,11 @@
             "visibleImgCount": 25,
             "brokenImgCount": 5,
             "brokenImgs": [
-              "screenshots/verified-cloud-console/exec_blog01_model_armor_templates.png",
-              "screenshots/verified-cloud-console/exec_blog02_bigquery_rls_pooled.png",
-              "screenshots/verified-cloud-console/exec_blog03_kms_cmek_silo.png",
-              "screenshots/verified-cloud-console/exec_blog04_psc_service_attachment.png",
-              "screenshots/verified-cloud-console/exec_blog05_bigquery_finops_ledger.png"
+              "screenshots/verified-cloud-console/exec_pattern_a_model_armor_templates.png",
+              "screenshots/verified-cloud-console/exec_pattern_a_bigquery_rls_pooled.png",
+              "screenshots/verified-cloud-console/exec_pattern_b_kms_cmek_silo.png",
+              "screenshots/verified-cloud-console/exec_pattern_c_psc_service_attachment.png",
+              "screenshots/verified-cloud-console/exec_decision_guide_bigquery_finops_ledger.png"
             ],
             "bgLum": 0.938,
             "isLightTheme": true,
@@ -940,9 +940,9 @@
             "foundBanned": [],
             "cardCount": 3,
             "cardIds": [
-              "ws2-pattern-a-pooled",
-              "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane",
-              "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane"
+              "pattern-a-pooled",
+              "pattern-a-cow-prefork-swimlane",
+              "pattern-a-session-sandbox-swimlane"
             ],
             "hasEditDrawio": true,
             "hasSlidesLink": true,

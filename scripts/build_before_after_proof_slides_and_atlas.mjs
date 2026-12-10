@@ -291,7 +291,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "BEFORE • Unprotected Baseline (No Violations Detected — Attack Passes)",
-        absPath: S("ws1_before_model_armor_unprotected.png"),
+        absPath: S("pattern_a_before_model_armor_unprotected.png"),
         focalBox: { rx: 0.60, ry: 0.54, rw: 0.39, rh: 0.43 },
         focalPill: { rx: 0.72, ry: 0.44, w: 1.54, label: "All Disabled → Passes" },
         caption: "Live Model Armor Test (ge-ws1-before-unprotected-baseline • SHA-256 2bda7e68993a): PI/Jailbreak, Malicious URL & SDP are Disabled — cross-tenant SSN exfiltration prompt returns 'No violations detected'.",
@@ -299,7 +299,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • Zero-Trust Firewall (Violations Detected & Blocked Live)",
-        absPath: S("ws1_after_model_armor_blocked.png"),
+        absPath: S("pattern_a_after_model_armor_blocked.png"),
         focalBox: { rx: 0.60, ry: 0.54, rw: 0.39, rh: 0.35 },
         focalPill: { rx: 0.72, ry: 0.44, w: 1.54, label: "Match Found → Blocked" },
         caption: "Live Model Armor Test (ge-zero-trust-ai-firewall • SHA-256 93471e0d7b17): Enabling WS1 Hop 4 flags 'Template violations detected' (Dangerous content: Match found & Prompt injection and jailbreak: Match found).",
@@ -322,7 +322,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "BEFORE • Open Edge Policy (1 Rule: Allow * — Header Spoofing Passes)",
-        absPath: S("ws1_before_open_edge_baseline.png"),
+        absPath: S("pattern_a_before_open_edge_baseline.png"),
         focalBox: { rx: 0.22, ry: 0.78, rw: 0.75, rh: 0.13 },
         focalPill: { rx: 0.54, ry: 0.28, w: 2.30, label: "1 Rule Only → Allow * Passes" },
         caption: "Live Cloud Armor Policy (cymbal-ws1-before-open-edge • SHA-256 f721577a1e05): Only the default Allow * rule at priority 2,147,483,647 is configured — spoofed X-Tenant-ID headers and SQLi/XSS payloads pass unblocked.",
@@ -330,7 +330,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • Hop 1 Edge WAF (3 Rules: P1000 & P1100 Deny 403 Configured)",
-        absPath: S("ws1_after_cloud_armor_hop1_waf.png"),
+        absPath: S("pattern_a_after_cloud_armor_hop1_waf.png"),
         focalBox: { rx: 0.22, ry: 0.74, rw: 0.75, rh: 0.24 },
         focalPill: { rx: 0.56, ry: 0.28, w: 2.30, label: "P1000 & P1100 → Deny (403)" },
         caption: "Live Cloud Armor Policy (cymbal-pooled-edge-waf • SHA-256 37fcc76e0f37): Configured L7 edge policy rules — Priority 1,000 Deny (403) blocking spoofed X-Tenant-ID smuggling and Priority 1,100 Deny (403) blocking OWASP SQLi/XSS.",
@@ -353,7 +353,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "BEFORE • Unfiltered Spotter Query (All 6 Product Lines Exposed)",
-        absPath: S("ws1_before_thoughtspot_spotter_unscoped.png"),
+        absPath: S("pattern_a_before_thoughtspot_spotter_unscoped.png"),
         focalBox: { rx: 0.33, ry: 0.45, rw: 0.51, rh: 0.34 },
         focalPill: { rx: 0.48, ry: 0.275, w: 2.35, label: "12/12 Data Points • 6 Lines Exposed" },
         caption: "Live ThoughtSpot Spotter (team2.thoughtspot.cloud • SHA-256 1d708eefbb6f): Unfiltered prompt ('average feature adoption rate and NPS score by product line') exposes all 6 competing product lines together.",
@@ -361,7 +361,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • Governed Domain Predicate (Clinical Analytics Only)",
-        absPath: S("ws1_after_thoughtspot_spotter_scoped.png"),
+        absPath: S("pattern_a_after_thoughtspot_spotter_scoped.png"),
         focalBox: { rx: 0.33, ry: 0.38, rw: 0.45, rh: 0.22 },
         focalPill: { rx: 0.48, ry: 0.65, w: 2.55, label: "Locked Scope: 1 Row • 5 Excluded" },
         caption: "Live ThoughtSpot Spotter (team2.thoughtspot.cloud • SHA-256 ed772e17f9f7): Explicit filter token (Product Line = 'clinical analytics') returns strictly 1 row (44.38 adoption, 37.7 NPS); Hop 1–5 Org RLS verified 3/3 PASS via AWS AgentCore (HXGGFMZBKE).",
@@ -384,7 +384,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "BEFORE • Unscoped Pooled Query (7 Rows Leaked Across 6 Tenants)",
-        absPath: S("ws2_before_pooled_rls_cross_tenant_bleed.png"),
+        absPath: S("pattern_a_before_pooled_rls_cross_tenant_bleed.png"),
         focalBox: { rx: 0.38, ry: 0.65, rw: 0.58, rh: 0.30 },
         focalPill: { rx: 0.31, ry: 0.36, w: 3.10, label: "1–7 of 7 Rows: finvault + globex + medcore" },
         caption: "Live BigQuery Studio (pattern_a_pooled_rls_entities • SHA-256 354c21024148): Without Pattern A tenant-context binding, a single query returns 1–7 of 7 rows exposing finvault, globex, medcore, and retailstream together.",
@@ -392,7 +392,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • Pattern A JWT Tenant RLS (Strictly 2 FinVault Rows • 0 Foreign)",
-        absPath: S("ws2_after_pooled_rls_tenant_isolated.png"),
+        absPath: S("pattern_a_after_pooled_rls_tenant_isolated.png"),
         focalBox: { rx: 0.38, ry: 0.65, rw: 0.58, rh: 0.30 },
         focalPill: { rx: 0.31, ry: 0.36, w: 3.10, label: "1–2 of 2 Rows: Strictly FinVault Only" },
         caption: "Live BigQuery Studio (backed by Row Access Policy tenant_pooled_rls_policy • SHA-256 5ec0675a5ba0): Pattern A JWT tenant scoping isolates strictly ENT-FV-1001 & ENT-FV-1003 with 0 competing tenant rows leaked.",
@@ -415,7 +415,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "BEFORE • finvault-silo-cmek ENABLED (Vault Decrypts Live)",
-        absPath: S("ws3_before_cmek_enabled_vault_access.png"),
+        absPath: S("pattern_b_before_cmek_enabled_vault_access.png"),
         focalBox: { rx: 0.52, ry: 0.65, rw: 0.44, rh: 0.30 },
         focalPill: { rx: 0.43, ry: 0.37, w: 2.95, label: "Key Available → VAULT-FV-9001..9002" },
         caption: "Live BigQuery Sovereign Vault (cymbal-ge-silo-2026 • SHA-256 5acc84f6897e): While Cloud KMS key finvault-silo-cmek is Available, BigQuery decrypts sovereign vault records VAULT-FV-9001 & VAULT-FV-9002 (1–2 of 2).",
@@ -423,7 +423,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • medcore-revoked-cmek DISABLED (Cloud KMS Error Fails Closed)",
-        absPath: S("ws3_after_cmek_revoked_killswitch_denied.png"),
+        absPath: S("pattern_b_after_cmek_revoked_killswitch_denied.png"),
         focalBox: { rx: 0.38, ry: 0.65, rw: 0.58, rh: 0.14 },
         focalPill: { rx: 0.31, ry: 0.37, w: 3.20, label: "Cloud KMS Error: state is DISABLED" },
         caption: "Live BigQuery Kill-Switch (cymbal-ge-silo-2026 • SHA-256 564ee3425027): Disabling the tenant's CMEK key version immediately halts reads with 'Cloud KMS Error: ... is not enabled, current state is: DISABLED' (KMS keyring 7e9e616dee88).",
@@ -446,7 +446,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "WS3 CONTROL PLANE • Cloud KMS Keyring (Available vs. Not Available)",
-        absPath: S("ws3_after_kms_cmek_keyring_state.png"),
+        absPath: S("pattern_b_after_kms_cmek_keyring_state.png"),
         focalBox: { rx: 0.225, ry: 0.59, rw: 0.755, rh: 0.17 },
         focalPill: { rx: 0.27, ry: 0.84, w: 3.45, label: "finvault Available | medcore Not available" },
         caption: "Live Cloud KMS Keyring (cymbal-multi-tenant-kr, us-west1 • SHA-256 7e9e616dee88): Displays finvault-silo-cmek (Available), medcore-revoked-cmek (Not available), and adk-agent-signing-key (Asymmetric sign).",
@@ -454,7 +454,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "WS2/WS5 CONTROL PLANE • Cloud Run Services (4/4 Require Authentication)",
-        absPath: S("ws5_after_a2a_gateway_federation.png"),
+        absPath: S("decision_guide_after_a2a_gateway_federation.png"),
         focalBox: { rx: 0.20, ry: 0.33, rw: 0.78, rh: 0.28 },
         focalPill: { rx: 0.31, ry: 0.68, w: 3.30, label: "4/4 Authenticated Services • 0 Public Endpoints" },
         caption: "Live Cloud Run Services (cymbal-ge-hub-2026, us-west1 • SHA-256 49cfff9cfcaf): Shows a2a-gateway, a2a-ge-orchestrator, cymbal-multi-tenant-patterns, and mcp-oauth21-obo-gateway — all green and set to Require authentication.",
@@ -485,7 +485,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • Live '3LO' Scoped Query (2 OAuth/3LO Issues • 4 Filtered Out)",
-        absPath: S("ws4_after_jira_3lo_scoped_issue.png"),
+        absPath: S("pattern_c_after_jira_3lo_scoped_issue.png"),
         focalBox: { rx: 0.015, ry: 0.21, rw: 0.40, rh: 0.47 },
         focalPill: { rx: 0.44, ry: 0.42, w: 2.95, label: "Filter '3LO' → Only SCRUM-5 & SCRUM-6" },
         caption: "Live Jira Cloud Scoped View (SHA-256 45e833e4909f, textfields ~ \"3LO*\"): Isolates strictly SCRUM-5 & SCRUM-6 (In Progress 2) while filtering out 4 tickets; server-side per-user 3LO OAuth & HTTP 403 is enforced in Pattern C's MCP gateway.",
@@ -508,7 +508,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "BEFORE • Shared Pattern C Hub VPC (10.240.0.0/24 + /28 PSC NAT)",
-        absPath: S("ws4_before_shared_hub_vpc.png"),
+        absPath: S("pattern_c_before_shared_hub_vpc.png"),
         focalBox: { rx: 0.21, ry: 0.41, rw: 0.77, rh: 0.20 },
         focalPill: { rx: 0.36, ry: 0.84, w: 3.25, label: "Hub 10.240.0.0/24 + /28 PSC NAT" },
         caption: "Live Hub VPC (cymbal-pattern-c-hub-vpc in cymbal-ge-hub-2026 • SHA-256 bf9df07c95e9): Commercial tenants start inside the shared Hub VPC with cymbal-hub-app-us-west1 (10.240.0.0/24) and /28 PSC NAT (10.240.10.0/28).",
@@ -516,7 +516,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • Dedicated Sovereign FinVault Spoke VPC (10.140.0.0/24)",
-        absPath: S("ws4_after_dedicated_finvault_spoke_vpc.png"),
+        absPath: S("pattern_c_after_dedicated_finvault_spoke_vpc.png"),
         focalBox: { rx: 0.21, ry: 0.41, rw: 0.77, rh: 0.15 },
         focalPill: { rx: 0.35, ry: 0.84, w: 3.30, label: "Dedicated Spoke 10.140.0.0/24 • 0 Peering" },
         caption: "Live Spoke VPC (cymbal-pattern-c-finvault-spoke-vpc in cymbal-ge-silo-2026 • SHA-256 6f021bbd273c): Upgraded enterprise accounts route over unidirectional /28 PSC into their dedicated 10.140.0.0/24 spoke with zero transitive peering.",
@@ -570,7 +570,7 @@ const PROOF_SLIDES = [
       {
         phase: "BEFORE",
         header: "BEFORE • Standalone Integration Connectors Create Connection Wizard",
-        absPath: S("ws5_before_connectors_baseline.png"),
+        absPath: S("decision_guide_before_connectors_baseline.png"),
         focalBox: { rx: 0.21, ry: 0.18, rw: 0.56, rh: 0.65 },
         focalPill: { rx: 0.23, ry: 0.87, w: 2.72, label: "Manual 4-Step Point-to-Point Setup" },
         caption: "Live Integration Connectors Wizard (cymbal-ge-hub-2026 • SHA-256 b2dd4e6bebf4): Point-to-point connector configuration without unified A2A delegation, OAuth 2.1 OBO token minting, or keyless AWS STS federation.",
@@ -578,7 +578,7 @@ const PROOF_SLIDES = [
       {
         phase: "AFTER",
         header: "AFTER • Unified Cloud Run A2A & OAuth 2.1 OBO Federation Hub (4/4 Auth)",
-        absPath: S("ws5_after_a2a_gateway_federation.png"),
+        absPath: S("decision_guide_after_a2a_gateway_federation.png"),
         focalBox: { rx: 0.20, ry: 0.33, rw: 0.78, rh: 0.28 },
         focalPill: { rx: 0.28, ry: 0.68, w: 3.55, label: "a2a-gateway + orchestrator + patterns + mcp-obo" },
         caption: "Live Cloud Run Federation Hub (cymbal-ge-hub-2026, us-west1 • SHA-256 49cfff9cfcaf): Deploys 4 authenticated containers (a2a-gateway, a2a-ge-orchestrator, cymbal-multi-tenant-patterns, mcp-oauth21-obo-gateway) enforcing 5-Hop identity.",

@@ -89,27 +89,27 @@ const chromeCandidates = [
 const CHROME_PATH = chromeCandidates.find((p) => fs.existsSync(p)) || chromeCandidates[chromeCandidates.length - 1];
 
 const DOCS_TO_TEST = [
-  { doc: "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md", ws: "WS1" },
-  { doc: "blogs/ws2-pattern-a-pooled-architecture.md", ws: "WS2" },
-  { doc: "blogs/ws3-pattern-b-sovereign-silos.md", ws: "WS3" },
-  { doc: "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md", ws: "WS4" },
-  { doc: "blogs/ws5-decision-guide-and-agentic-triad.md", ws: "WS5" },
+  { doc: "blogs/pattern-a-pooled.md", ws: "WS1" },
+  { doc: "blogs/pattern-a-pooled.md", ws: "WS2" },
+  { doc: "blogs/pattern-b-sovereign-silo.md", ws: "WS3" },
+  { doc: "blogs/pattern-c-hybrid-psc.md", ws: "WS4" },
+  { doc: "blogs/decision-guide-agentic-triad.md", ws: "WS5" },
   { doc: "blogs/saas-10-visual-verification-and-redteam-atlas.md", ws: "ATLAS" },
-  { doc: "docs/internal-guides/part1-overview-internal-guide.md", ws: "WS1" },
-  { doc: "docs/internal-guides/part2-pooled-internal-guide.md", ws: "WS2" },
-  { doc: "docs/internal-guides/part3-siloed-internal-guide.md", ws: "WS3" },
-  { doc: "docs/internal-guides/part4-hybrid-internal-guide.md", ws: "WS4" },
-  { doc: "docs/internal-guides/part5-triad-internal-guide.md", ws: "WS5" },
+  { doc: "docs/internal-guides/pattern-a-pooled-internal-guide.md", ws: "WS1" },
+  { doc: "docs/internal-guides/pattern-a-pooled-internal-guide.md", ws: "WS2" },
+  { doc: "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md", ws: "WS3" },
+  { doc: "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md", ws: "WS4" },
+  { doc: "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md", ws: "WS5" },
   { doc: "docs/internal-guides/terminology-bible.md", ws: "ALL" },
-  { doc: "workstream-1-reference-architecture/1.1-architecture-taxonomy-and-diagrams.md", ws: "WS1" },
-  { doc: "workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md", ws: "WS2" },
-  { doc: "workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md", ws: "WS2" },
-  { doc: "workstream-3-pattern-b-siloed/3.1-case-study-and-solution-architecture.md", ws: "WS3" },
-  { doc: "workstream-3-pattern-b-siloed/3.2-multi-project-silo-and-cmek-setup.md", ws: "WS3" },
-  { doc: "workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md", ws: "WS4" },
-  { doc: "workstream-4-pattern-c-hybrid/4.2-hub-and-spoke-demo-env-setup.md", ws: "WS4" },
-  { doc: "workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md", ws: "WS5" },
-  { doc: "docs/END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md", ws: "WS5" },
+  { doc: "pattern-a-pooled/architecture-taxonomy-and-5hop-baseline.md", ws: "WS1" },
+  { doc: "pattern-a-pooled/case-study-and-solution-architecture.md", ws: "WS2" },
+  { doc: "pattern-a-pooled/demo-env-and-3p-auth-sandbox.md", ws: "WS2" },
+  { doc: "pattern-b-sovereign-silo/case-study-and-solution-architecture.md", ws: "WS3" },
+  { doc: "pattern-b-sovereign-silo/multi-project-silo-and-cmek-setup.md", ws: "WS3" },
+  { doc: "pattern-c-hybrid-psc/case-study-and-solution-architecture.md", ws: "WS4" },
+  { doc: "pattern-c-hybrid-psc/hub-and-spoke-demo-env-setup.md", ws: "WS4" },
+  { doc: "decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md", ws: "WS5" },
+  { doc: "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md", ws: "WS5" },
   { doc: "docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md", ws: "WS5" },
 ];
 
@@ -274,7 +274,7 @@ async function run() {
       ovSec?.querySelector('a[href*="15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0"]')?.getAttribute("href") || "";
     const atlasDocLinkHref =
       ovSec?.querySelector('a[href*="1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY"]')?.getAttribute("href") || "";
-    const docxResp = await fetch("/docs/word/ws1-reference-architecture-taxonomy-and-5hop-baseline.docx");
+    const docxResp = await fetch("/docs/word/pattern-a-pooled.docx");
     const docxBuf = docxResp.ok ? await docxResp.arrayBuffer() : new ArrayBuffer(0);
     const docxStatus = docxResp.status;
     const docxBytes = docxBuf.byteLength;

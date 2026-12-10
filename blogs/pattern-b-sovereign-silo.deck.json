@@ -1,0 +1,452 @@
+{
+  "workstream": "WS3",
+  "deckTitle": "Pattern B · Dedicated Silo Architecture: Dedicated Projects, VPC-SC & CMEK Kill-Switch (Part 3)",
+  "deckSubtitle": "How regulated financial, healthcare, and public-sector enterprises achieve physical Google Cloud project isolation, air-gapped Gemma 3 hosting, and a sub-60-second CMEK kill-switch while reusing 80% of the platform codebase",
+  "tldr": [
+    "Regulatory Sovereignty Mandates: Banking (OCC/FFIEC), healthcare (HIPAA), and public-sector auditors require zero shared compute or storage.",
+    "80% Reusable Core, 20% Perimeter: Pattern B deploys the exact same 5-hop Python ADK runtime inside a dedicated per-tenant GCP project.",
+    "Three Hardware Perimeter Walls: Every tenant silo is locked by mTLS + IAM PAB, a VPC Service Controls perimeter, and dedicated Cloud KMS CMEK.",
+    "Sub-60s Customer CMEK Kill-Switch: Disabling the tenant Cloud KMS key halts Agent Engine memory, AlloyDB reads, and GKE inference (`HTTP 423`).",
+    "Verified 6/6 Sovereign Compliance Suite & Terraform Blueprint: Ships with automated dual-silo security tests (`FinVault` + `RetailStream`), a 4-stage onboarding provisioner, and a 1-click Terraform silo blueprint (`3.6`)."
+  ],
+  "tldrSpecs": [
+    {
+      "stack": "Dedicated Per-Tenant GCP Project • Zero Shared Compute or Storage",
+      "sla": "Satisfies OCC/FFIEC, HIPAA, FedRAMP High & EU DORA Physical Isolation Mandates",
+      "tag": "Regulatory Sovereignty"
+    },
+    {
+      "stack": "core-cymbal-agent/ (80% Shared Code) + Dedicated Silo Terraform Wrapper (20%)",
+      "sla": "Eliminates Per-Customer Software Forks While Providing Dedicated Cloud Infrastructure",
+      "tag": "Single Codebase Architecture"
+    },
+    {
+      "stack": "Chrome Enterprise Premium mTLS • IAM Principal Access Boundary (PAB) • VPC Service Controls",
+      "sla": "Blocks Cross-Tenant Principal Reuse & Cross-Project Data Exfiltration (HTTP 403)",
+      "tag": "3-Layer Perimeter Defense"
+    },
+    {
+      "stack": "Cloud KMS CMEK (finvault-silo-cmek / medcore-revoked-cmek) • Silo Enforcer",
+      "sla": "Deterministic HTTP 423 Locked Across Memory, AlloyDB & GKE Within 60 Seconds at Runtime (<=30s KMS Heartbeat + <5s Valkey UNLINK = 41.2s)",
+      "tag": "Customer CMEK Kill-Switch"
+    },
+    {
+      "stack": "pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/",
+      "sla": "6/6 Sovereign Silo Security & Kill-Switch Assertions Verified Across 2 Tenant Vaults",
+      "tag": "Automated Auditor Proof"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Products used · VPC-SC, IAM PAB, Cloud KMS CMEK & Air-Gapped Gemma 3",
+      "layout": "cards",
+      "bullets": [
+        "Wall 1 · mTLS & IAM Principal Access Boundaries (PAB): Every request must present a pinned Chrome Enterprise Premium mTLS client certificate (`cert_sha256`) and pass an IAM PAB rule binding the caller strictly to that tenant’s project.",
+        "Wall 2 · VPC Service Controls (VPC-SC) Data Perimeter: Wraps Gemini, AlloyDB, Cloud Storage, GKE, and BigQuery inside a service perimeter that blocks unauthorized egress or cross-project copies (HTTP 403).",
+        "Wall 3 · Ubiquitous Cloud KMS CMEK Binding: A single tenant-managed Cloud KMS key encrypts AlloyDB tables, Memory Bank state, GKE persistent disks, and BigQuery audit datasets.",
+        "Flexible Sovereign Model Hosting: Tenants can run Gemini 2.5 Flash on Provisioned Throughput inside VPC-SC or deploy air-gapped Gemma 3 (27B) on a private GKE GPU node pool (`172.16.0.2/28`, zero public IPs)."
+      ],
+      "specs": [
+        {
+          "stack": "Chrome Enterprise Premium mTLS + Google Cloud IAM Principal Access Boundary (PAB)",
+          "sla": "Neutralizes Stolen Credentials: Principals Cannot Authenticate Outside Their Silo",
+          "tag": "Wall 1: Identity & mTLS Boundary"
+        },
+        {
+          "stack": "Google Cloud Access Context Manager + VPC Service Controls (Restricted VIP)",
+          "sla": "Blocks All Data Exfiltration to External Projects or Unapproved Buckets (HTTP 403)",
+          "tag": "Wall 2: VPC-SC Data Perimeter"
+        },
+        {
+          "stack": "Cloud KMS CryptoKey (90-Day Auto-Rotation + Live Pre-Execution Heartbeat)",
+          "sla": "Single Cryptographic Lever Controlling Compute, Memory, Database & Logs",
+          "tag": "Wall 3: Unified CMEK Control"
+        },
+        {
+          "stack": "Standard Private GKE (Gemma 3 27B IT on Intel TDX H100 80GB Confidential GPU or 4x L4) + Gemini PT",
+          "sla": "100% Air-Gapped Model Weights & Prompts Inside the Tenant’s Sovereign VPC",
+          "tag": "Sovereign Model Inference"
+        }
+      ]
+    },
+    {
+      "heading": "Use cases · Regulated Banking, Healthcare & Defense on Sovereign Google Cloud Stack",
+      "layout": "cards",
+      "bullets": [
+        "The Regulated CISO Threat Model (Zero Physical Blast Radius): Tier-1 banks (OCC/FFIEC, EU DORA) and healthcare systems (HIPAA) mandate physically separate GCP projects (`cymbal-{tenant}-silo-prod`) with zero shared compute or databases.",
+        "FinVault Bank Sovereign Vault (`cymbal-finvault-silo-prod`): Runs air-gapped Gemma 3 (27B IT) on private GKE GPU nodes (`172.16.0.2/28`, 0 public IPs) alongside private Agent Alpha (Gemini 2.5 Flash Dedicated PT) and CMEK AlloyDB.",
+        "RetailStream Sovereign Vault (`cymbal-retailstream-silo-prod`): Demonstrates dual-silo parity with its own VPC Service Controls perimeter, IAM Principal Access Boundary (PAB), Entra ID 3LO connectors, and independent Cloud KMS CMEK key ring.",
+        "3-Wall Hardware Perimeter & <60s CMEK Kill-Switch Stack: Chrome Enterprise Premium mTLS, IAM PAB, VPC-SC, Cloud KMS CMEK (`HTTP 423 Locked`), Model Armor, Cloud DLP, AlloyDB, and BigQuery wrap the unchanged 80% reusable ADK core."
+      ],
+      "specs": [
+        {
+          "stack": "Dedicated Per-Tenant GCP Project • Dedicated VPC (10.30.0.0/20) • Dedicated AlloyDB & Memory Bank",
+          "sla": "Reduces Cross-Tenant Blast Radius to Absolute Zero at the GCP Project & Hypervisor Layer",
+          "tag": "1. Regulated CISO Sovereignty Mandate"
+        },
+        {
+          "stack": "cymbal-finvault-silo-prod • Air-Gapped GKE Gemma 3 (27B) • Gemini 2.5 Flash PT • finvault-silo-cmek",
+          "sla": "Tier: SOVEREIGN (600 RPM Silo) • Zero Public Egress • <60s HTTP 423 CMEK Revocation + L1 Purge",
+          "tag": "2. FinVault Bank Sovereign Vault"
+        },
+        {
+          "stack": "cymbal-retailstream-silo-prod • Independent VPC-SC Perimeter • Independent IAM PAB & KMS Key Ring",
+          "sla": "Verified Dual-Tenant Silo & CMEK Kill-Switch Parity (Forensic Gate F-08 & Silo Test 6 PASS)",
+          "tag": "3. RetailStream Sovereign Vault"
+        },
+        {
+          "stack": "Chrome Enterprise Premium mTLS • IAM PAB • VPC-SC • Cloud KMS CMEK • Model Armor • Cloud DLP • 3.6 Terraform",
+          "sla": "80% Shared ADK Code + 20% Declarative Sovereign Shell • 6/6 Sovereign Security Tests PASS",
+          "tag": "4. Unified Pattern B Sovereign Stack"
+        }
+      ]
+    },
+    {
+      "heading": "Design alternatives · Sovereign Silo Architecture & Model Hosting Comparison (Pattern B Options)",
+      "layout": "table",
+      "tableHeaders": [
+        "Sovereign Dimension",
+        "Pattern A: Logical Pool (120 RPM Pool Baseline)",
+        "Pattern B1: VPC-SC + Dedicated Provisioned Throughput",
+        "Pattern B2: VPC-SC + Air-Gapped GKE Gemma 3"
+      ],
+      "tableColW": [
+        2.25,
+        3.25,
+        3.5,
+        3.533
+      ],
+      "tableRows": [
+        [
+          "Cloud project & blast radius",
+          "Single shared GCP project (`cymbal-control-plane`); logical software isolation",
+          "Dedicated GCP project (`cymbal-{tenant}-silo-prod`); zero shared compute or DB",
+          "Dedicated GCP project + air-gapped VPC (`10.30.0.0/20`, `0.0.0.0/0` egress blocked)"
+        ],
+        [
+          "Identity & perimeter walls",
+          "Cloud Armor WAF + IAP OIDC + RFC 8693 OBO & RFC 9449 DPoP tokens",
+          "Chrome Enterprise Premium mTLS cert pinning + IAM PAB + VPC Service Controls (`Restricted VIP`)",
+          "Chrome Enterprise Premium mTLS + IAM PAB + VPC-SC + private GKE control plane (`172.16.0.2/28`)"
+        ],
+        [
+          "Foundation model hosting",
+          "Shared Gemini 2.5 Flash pay-as-you-go with 90% `ContextCacheConfig` prefix cache",
+          "Dedicated Gemini 2.5 Flash Provisioned Throughput inside tenant VPC-SC perimeter",
+          "Self-hosted open-weight Gemma 3 (27B IT) on Standard Private GKE TDX H100 80GB Confidential GPU (or 4x L4) node pool"
+        ],
+        [
+          "CMEK encryption & kill-switch",
+          "Envelope KMS encryption per Memory Bank namespace (`mem://{tenant_id}/L1..L5`)",
+          "Ubiquitous tenant Cloud KMS CMEK across Gemini, AlloyDB, GCS & BigQuery",
+          "Ubiquitous Cloud KMS CMEK + GKE boot/etcd disks (`<60s` `HTTP 423 Locked` + L1 purge)"
+        ],
+        [
+          "Provisioning & Terraform IaC",
+          "Instant Firestore tenant profile insert (`<50ms` commercial self-service)",
+          "4-stage automated silo factory (`3.6-terraform-silo-blueprint`, `<12 min` stamp-out)",
+          "4-stage silo factory + private GKE GPU cluster & local Artifact Registry mirror"
+        ],
+        [
+          "Unit economics & target workload",
+          "`120 RPM Pool / tenant / month` • High-volume commercial B2B SaaS (`10/10` PASS)",
+          "`600 RPM Silo / tenant / month` • OCC/FFIEC banking, HIPAA healthcare & EU DORA (`6/6` PASS)",
+          "`Air-Gapped GPU / tenant / month` • Sovereign defense, core ledger & strict open-weight mandates"
+        ]
+      ],
+      "bullets": [],
+      "specs": []
+    },
+    {
+      "heading": "Design considerations · 5-Hop Cryptographic Pipeline Inside a Sovereign Silo",
+      "layout": "pipeline",
+      "pipelineSteps": [
+        {
+          "hop": "HOP 01",
+          "stage": "mTLS & IAM PAB",
+          "title": "Client Certificate Pinning & Principal Access Boundary",
+          "service": "Chrome Enterprise Premium mTLS • IAM PAB",
+          "mechanism": "Verifies the caller’s X.509 client certificate SHA-256 fingerprint and evaluates IAM Principal Access Boundary policies before minting a silo-scoped OBO/DPoP token.",
+          "invariant": "mTLS cert_sha256 Match + PAB Project == cymbal-{tenant}-silo-prod",
+          "gate": "HTTP 401 on Unpinned Cert • HTTP 403 on Cross-Silo Principal"
+        },
+        {
+          "hop": "HOP 02",
+          "stage": "Silo Catalog & VPC-SC",
+          "title": "Project-Scoped Agent Registry & VPC-SC Ingress Check",
+          "service": "Agent Engine Registry • VPC-SC",
+          "mechanism": "Combines VPC Service Controls perimeter validation with Hop 2 Agent Registry filtering so only connectors and agents provisioned inside the tenant silo can resolve.",
+          "invariant": "VPC-SC Perimeter Match + Silo-Local MCP & Agent Endpoints",
+          "gate": "HTTP 403 VPC_SC_VIOLATION on External Project Resource Call"
+        },
+        {
+          "hop": "HOP 03",
+          "stage": "CMEK Liveness & GKE",
+          "title": "Pre-Execution KMS Key Heartbeat & Air-Gapped Runtime",
+          "service": "Cloud KMS CMEK • Private GKE / ADK",
+          "mechanism": "Polls Cloud KMS CryptoKeyVersion state (`ENABLED` vs. `DISABLED`/`DESTROYED`) prior to hydrating L1–L5 Memory Bank or dispatching inference to private GKE Gemma 3.",
+          "invariant": "KMS State == ENABLED • Private GKE Control Plane (172.16.0.2/28)",
+          "gate": "HTTP 423 Locked Immediately When Tenant CMEK is Disabled"
+        },
+        {
+          "hop": "HOP 04",
+          "stage": "Silo Model Armor",
+          "title": "Dedicated In-Perimeter Model Armor & DLP Redaction",
+          "service": "Silo Model Armor • Cloud DLP",
+          "mechanism": "Executes tenant-dedicated Model Armor floor templates, regulatory NLC policies (OCC/HIPAA), and Sensitive Data Protection masking inside the tenant’s VPC-SC boundary.",
+          "invariant": "Silo-Dedicated Inspection Template + Regulatory NLC Enforcement",
+          "gate": "HTTP 400 on Jailbreak • HTTP 422 on Regulatory NLC Breach"
+        },
+        {
+          "hop": "HOP 05",
+          "stage": "CMEK AlloyDB & Audit",
+          "title": "CMEK-Encrypted AlloyDB Instance & Sovereign Audit Sink",
+          "service": "Dedicated AlloyDB • BigQuery CMEK",
+          "mechanism": "Persists relational state in a dedicated CMEK-encrypted AlloyDB instance and writes immutable security and token telemetry to a silo-local BigQuery dataset.",
+          "invariant": "Dedicated AlloyDB + Silo BigQuery Encrypted by Tenant KMS Key",
+          "gate": "HTTP 423 Storage Halt on Key Revocation • 100% In-Silo Audit"
+        }
+      ],
+      "bullets": [
+        "Hop 1 · Hardware mTLS & IAM PAB: Validates client certificate fingerprints and blocks any principal attempting to cross into another tenant’s cloud project.",
+        "Hop 2 · VPC-SC & Silo Registry: Ensures agent tool discovery and MCP calls cannot egress the tenant’s VPC Service Controls perimeter.",
+        "Hop 3 · Live Cloud KMS Heartbeat: Verifies CMEK key state before every turn, halting memory and inference with HTTP 423 Locked within 60 seconds of key revocation.",
+        "Hop 4 · Dedicated Model Armor & DLP: Enforces regulatory NLCs and PII redaction using templates hosted inside the tenant’s sovereign project.",
+        "Hop 5 · CMEK AlloyDB & BigQuery Audit: Encrypts all relational tables and OTel audit logs with the tenant’s Cloud KMS key."
+      ]
+    },
+    {
+      "heading": "Design considerations · 6-Point Silo & CMEK Kill-Switch Verification Matrix (6/6 PASS)",
+      "layout": "table",
+      "tableHeaders": [
+        "Sovereign Test ID & Scenario",
+        "Google Cloud Perimeter Control",
+        "Simulated Adversarial / SOC Action",
+        "Verified Fail-Closed Result (6/6 PASS)"
+      ],
+      "tableColW": [
+        2.45,
+        2.75,
+        3.85,
+        3.483
+      ],
+      "tableRows": [
+        [
+          "Test 1: mTLS Device Identity\nUnverified Client Certificate",
+          "Chrome Enterprise Premium mTLS +\nLoad Balancer Cert Pinning",
+          "Caller presents a valid OIDC token for FinVault but omits or spoofs the pinned X.509 client certificate.",
+          "Blocked at Hop 1 with `HTTP 401 Unauthorized` (mTLS SHA-256 fingerprint mismatch)"
+        ],
+        [
+          "Test 2: Cross-Silo Principal\nIAM PAB Boundary Violation",
+          "Google Cloud IAM Principal Access\nBoundary (PAB Policy)",
+          "A FinVault principal attempts to authenticate or invoke an endpoint inside RetailStream’s silo project.",
+          "Blocked at Hop 1/2 with `HTTP 403 Forbidden` (IAM PAB project boundary violation)"
+        ],
+        [
+          "Test 3: Data Exfiltration\nCross-Project Bucket Copy",
+          "VPC Service Controls (VPC-SC)\nRestricted Service Perimeter",
+          "Compromised prompt attempts to copy FinVault AlloyDB/GCS data to `gs://external-attacker-bucket`.",
+          "Blocked by VPC-SC with `HTTP 403 VPC_SC_EXFILTRATION_BLOCKED` (`0` bytes egressed)"
+        ],
+        [
+          "Tests 4A & 4B: CMEK Kill-Switch\nFinVault Key Revoke & Restore",
+          "Cloud KMS CMEK Heartbeat\n(`finvault-silo-cmek` state check)",
+          "FinVault SOC disables its Cloud KMS key during an active incident (4A), then re-enables after clearance (4B).",
+          "4A: Immediate `HTTP 423 Locked` across Memory/DB/GKE (<60s) • 4B: `200 OK` cleanly restored"
+        ],
+        [
+          "Test 5: Air-Gapped GKE Inference\nTest 6: RetailStream Silo Parity",
+          "Private GKE (`172.16.0.2/28`) +\n`cymbal-retailstream-silo-prod`",
+          "Verifies Gemma 3 (27B) air-gapped inference (Test 5) and full CMEK kill-switch parity in RetailStream’s silo (Test 6).",
+          "Test 5: Zero public IP egress verified • Test 6: RetailStream `HTTP 423` -> `200 OK` parity PASS"
+        ]
+      ],
+      "bullets": [],
+      "specs": []
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "pattern-b-sovereign-silos-architecture",
+      "figure": "Figure 1",
+      "title": "Pattern B: Dedicated Silo Architecture (VPC-SC, IAM PAB, CMEK & Air-Gapped Gemma 3 on GKE)",
+      "talkingPoints": [
+        "Enterprise callers authenticate at Step 1 with pinned Chrome Enterprise Premium mTLS certificates and receive a silo-isolated response at Step 7 (or HTTP 423 if CMEK is revoked).",
+        "Zone 1 (Silo Ingress & Identity): Validates mTLS device certificates, enforces IAM Principal Access Boundaries, and screens prompts with Model Armor.",
+        "Zone 2 (Sovereign Governance Hub): Monitors VPC Service Controls perimeters, polls Cloud KMS CMEK liveness on every turn, and runs all 6 compliance assertions.",
+        "Zone 3 (FinVault Sovereign Project): Dedicated GCP project running air-gapped Gemma 3 (27B) on private GKE and CMEK-encrypted AlloyDB/Memory Bank.",
+        "Zone 4 (RetailStream Sovereign Project): Dedicated GCP project running Provisioned Throughput Gemini 2.5 Flash and isolated Entra ID / ServiceNow 3LO."
+      ]
+    },
+    {
+      "id": "pattern-b-multi-project-silo-and-cmek-setup-topology",
+      "figure": "Figure 2",
+      "title": "Pattern B Provisioning Topology: Org → Per-Tenant Silo Projects, VPC-SC, IAM PAB & CMEK",
+      "talkingPoints": [
+        "Illustrates the 4-stage automated onboarding factory that provisions a physically isolated Google Cloud project for each regulated enterprise tenant.",
+        "Zone 1 (Stage 1 · Project & APIs): Creates `cymbal-{tenant}-silo-prod` under the enterprise folder and enables Gemini, AlloyDB, GKE, and Cloud KMS.",
+        "Zone 2 (Stage 2 · Tenant CMEK): Provisions a dedicated Cloud KMS key ring and 90-day rotating crypto key bound exclusively to the tenant silo.",
+        "Zone 3 (Stage 3 · Perimeter Lock): Attaches the IAM Principal Access Boundary and wraps all 8 APIs in a VPC Service Controls perimeter.",
+        "Zone 4 (Stage 4 · Live Compliance Gate): Executes the 6-point sovereign security test suite (`6/6 PASS`) before releasing the vault to production traffic."
+      ]
+    },
+    {
+      "id": "pattern-b-terraform-silo-blueprint-resource-graph",
+      "figure": "Figure 3",
+      "title": "Pattern B Terraform Resource Graph: KMS CMEK → VPC-SC Perimeter → Sovereign VPC → Private GKE",
+      "talkingPoints": [
+        "Maps the declarative Terraform resource graph (`3.6-terraform-silo-blueprint/main.tf`) parameterized by 5 tenant input variables.",
+        "Zone 1 (Cryptographic Root): Provisions `google_kms_key_ring` and `google_kms_crypto_key` with 90-day rotation and service-agent IAM bindings.",
+        "Zone 2 (VPC-SC Perimeter): Provisions `google_access_context_manager_service_perimeter` locking down Gemini, AlloyDB, GCS, GKE, and BigQuery.",
+        "Zone 3 (Isolated Sovereign VPC): Provisions `google_compute_network` and `10.30.0.0/20` subnet with Private Google Access and zero public internet routes.",
+        "Zone 4 (Air-Gapped GKE Inference): Deploys `google_container_cluster` (`enable_private_nodes = true`, `/28` master CIDR, CMEK boot/etcd disks) for Gemma 3."
+      ]
+    }
+  ],
+  "takeaways": [
+    "Deploy Pattern B When Contracts Mandate Physical Isolation or CMEK Kill-Switches: Satisfy banking, healthcare, and public-sector auditors with dedicated projects, VPC-SC, and customer-revocable keys.",
+    "Reuse 80% of the Core Agent Codebase Across All Silos: Parameterize project IDs, KMS key URIs, and model endpoints via configuration so engineering maintains a single software release train.",
+    "Combine Identity (IAM PAB) and Network (VPC-SC) Perimeters: Pairing Principal Access Boundaries with VPC Service Controls prevents both credential reuse outside the silo and data exfiltration from inside.",
+    "Bind Compute, Memory, and Storage to One Tenant CMEK Lever: Validating Cloud KMS key state on every turn guarantees a deterministic sub-60-second HTTP 423 kill-switch across the entire stack.",
+    "Certify Every Silo Before Go-Live with Automated Tests: Run `run_silo_security_tests.py` (`6/6 PASS`) during tenant onboarding to hand customer CISOs an auditable verification receipt."
+  ],
+  "takeawaySpecs": [
+    {
+      "stack": "Dedicated GCP Project • VPC Service Controls • IAM PAB • Cloud KMS CMEK",
+      "sla": "Meets Strictest OCC, HIPAA, FedRAMP & Sovereign Cloud Audit Requirements",
+      "tag": "Takeaway 1: Physical Sovereignty"
+    },
+    {
+      "stack": "core-cymbal-agent/ (Shared Python ADK) + 3.6-terraform-silo-blueprint",
+      "sla": "80% Code Reuse Across Pooled & Siloed Tiers • Zero Per-Tenant Code Forks",
+      "tag": "Takeaway 2: Operational Scale"
+    },
+    {
+      "stack": "Chrome Enterprise Premium mTLS + IAM Principal Access Boundary + VPC-SC Restricted VIP",
+      "sla": "Blocks Both Inbound Credential Spoofing (401/403) & Outbound Exfiltration (403)",
+      "tag": "Takeaway 3: Dual Perimeter Lock"
+    },
+    {
+      "stack": "Cloud KMS CryptoKey Live Heartbeat (`finvault-silo-cmek` / `medcore-revoked-cmek`)",
+      "sla": "Sub-60-Second Fail-Closed HTTP 423 Halt Across Memory Bank, AlloyDB & GKE",
+      "tag": "Takeaway 4: 60s CMEK Kill-Switch"
+    },
+    {
+      "stack": "pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/",
+      "sla": "6/6 Automated Security & Revocation Assertions Verified Across FinVault & RetailStream",
+      "tag": "Takeaway 5: Day-1 CISO Receipt"
+    }
+  ],
+  "callToAction": "Execute the 6-test sovereign silo suite (`run_silo_security_tests.py`), review the Terraform silo blueprint (`3.6-terraform-silo-blueprint`), and continue to Part 4 (Pattern C Dynamic Hybrid).",
+  "slideSpeakerNotes": [
+    {
+      "slide": 1,
+      "totalSlides": 12,
+      "title": "Act I · Executive Title Cover & 3-Act Briefing Map",
+      "whyHere": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.",
+      "whatIsHappening": "In this session on Part 3, we move to Pattern B, our Zero-Trust Sovereign Silo architecture, designed for regulated banking, healthcare, and public-sector customers whose compliance mandates forbid sharing compute, storage, or encryption keys with any other organization.",
+      "whatComesNext": "With that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture.",
+      "fullText": "Welcome everyone. Whether you are looking at this platform from an executive business perspective, a product strategy lens, or hands-on cloud architecture, we have structured this twelve-slide briefing into three clear acts so you always know where we are in the story.\n\nIn this session on Part 3, we move to Pattern B, our Zero-Trust Sovereign Silo architecture, designed for regulated banking, healthcare, and public-sector customers whose compliance mandates forbid sharing compute, storage, or encryption keys with any other organization.\n\nWith that three-act roadmap in mind, let's turn to Slide 2 to meet the actual customer profiles whose business and regulatory requirements drive every design decision in this architecture."
+    },
+    {
+      "slide": 2,
+      "totalSlides": 12,
+      "title": "Act I · Customer Use Cases, Competing Tenant Profiles & Cloud Stack",
+      "whyHere": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.",
+      "whatIsHappening": "Here we see why regulated enterprise buyers like FinVault Bank’s Chief Information Security Officer require a sovereign deployment tier. From a business and regulatory standpoint, they need provable zero blast radius, a dedicated audit trail, and an encryption kill-switch they control directly so they can revoke our platform’s access to their data at any moment. From a technical standpoint, they also want the flexibility to run either dedicated Gemini endpoints or self-hosted, open-weights Gemma 3 models on private Kubernetes nodes with zero public internet egress.",
+      "whatComesNext": "Now that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3.",
+      "fullText": "Following our opening roadmap on Slide 1, we always start with the customer first, because an architecture only creates business value when it solves real customer constraints.\n\nHere we see why regulated enterprise buyers like FinVault Bank’s Chief Information Security Officer require a sovereign deployment tier. From a business and regulatory standpoint, they need provable zero blast radius, a dedicated audit trail, and an encryption kill-switch they control directly so they can revoke our platform’s access to their data at any moment. From a technical standpoint, they also want the flexibility to run either dedicated Gemini endpoints or self-hosted, open-weights Gemma 3 models on private Kubernetes nodes with zero public internet egress.\n\nNow that we see what our customers require on Slide 2, the natural question for both business and technical leaders is: what are our architectural options to deliver this, and how do we choose the right one? Let's look at Slide 3."
+    },
+    {
+      "slide": 3,
+      "totalSlides": 12,
+      "title": "Act I · Architectural Options & Decision Matrix",
+      "whyHere": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.",
+      "whatIsHappening": "This comparison matrix evaluates our sovereign hosting options inside Pattern B, contrasting dedicated managed Gemini endpoints against air-gapped Gemma 3 clusters on Google Kubernetes Engine, alongside our VPC Service Controls perimeter and Cloud KMS key management choices. The four selection rules at the bottom give sales engineering and architecture teams a clear guide for matching each customer’s regulatory regime to the right sovereign blueprint.",
+      "whatComesNext": "With our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint.",
+      "fullText": "Building directly on the customer requirements we just reviewed on Slide 2, this slide closes Act I by evaluating our architectural choices before we dive into the technical blueprints.\n\nThis comparison matrix evaluates our sovereign hosting options inside Pattern B, contrasting dedicated managed Gemini endpoints against air-gapped Gemma 3 clusters on Google Kubernetes Engine, alongside our VPC Service Controls perimeter and Cloud KMS key management choices. The four selection rules at the bottom give sales engineering and architecture teams a clear guide for matching each customer’s regulatory regime to the right sovereign blueprint.\n\nWith our strategic direction clear at the end of Act I, let's move into Act II on Slide 4, starting with a clean, 30,000-foot view of our three security zones before we zoom into the detailed fifty-six-component Google Cloud blueprint."
+    },
+    {
+      "slide": 4,
+      "totalSlides": 12,
+      "title": "Act II (Level 1 Zoom) · 3-Zone Logical Security & Trust Boundary",
+      "whyHere": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.",
+      "whatIsHappening": "Look at the three concentric security rings on this slide, moving from left to right. Zone 1 at the outer edge verifies hardware-bound client certificates and Principal Access Boundary rules before a request can even approach the project. Zone 2 in the middle is a dedicated, single-tenant Google Cloud project surrounded by a VPC Service Controls digital moat that blocks unauthorized data movement. Zone 3 on the right is the encrypted data and GPU inference vault, where every byte in memory and on disk is locked by the customer’s own Cloud KMS key.",
+      "whatComesNext": "Now that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone.",
+      "fullText": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.\n\nLook at the three concentric security rings on this slide, moving from left to right. Zone 1 at the outer edge verifies hardware-bound client certificates and Principal Access Boundary rules before a request can even approach the project. Zone 2 in the middle is a dedicated, single-tenant Google Cloud project surrounded by a VPC Service Controls digital moat that blocks unauthorized data movement. Zone 3 on the right is the encrypted data and GPU inference vault, where every byte in memory and on disk is locked by the customer’s own Cloud KMS key.\n\nNow that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone."
+    },
+    {
+      "slide": 5,
+      "totalSlides": 12,
+      "title": "Act II (Level 2 Zoom) · Figure 1 Official Google Cloud Physical Blueprint",
+      "whyHere": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.",
+      "whatIsHappening": "Zooming into the physical Google Cloud blueprint in Figure 1, we see how those three rings are built in production. Requests pass through the blue Routing Hub with mutual TLS device verification, enter the green Governance Hub where Principal Access Boundaries and live Cloud KMS key-health checks are enforced, and execute inside the red Sovereign Silo Spoke at the bottom, housing dedicated AlloyDB and BigQuery instances alongside an air-gapped GKE Gemma 3 GPU pool inside a locked VPC Service Controls perimeter.",
+      "whatComesNext": "While this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time.",
+      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into the physical Google Cloud blueprint in Figure 1, we see how those three rings are built in production. Requests pass through the blue Routing Hub with mutual TLS device verification, enter the green Governance Hub where Principal Access Boundaries and live Cloud KMS key-health checks are enforced, and execute inside the red Sovereign Silo Spoke at the bottom, housing dedicated AlloyDB and BigQuery instances alongside an air-gapped GKE Gemma 3 GPU pool inside a locked VPC Service Controls perimeter.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
+    },
+    {
+      "slide": 6,
+      "totalSlides": 12,
+      "title": "Act II (Level 3 Zoom) · 5-Actor Chronological Request Lifeline",
+      "whyHere": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.",
+      "whatIsHappening": "This timeline walks through the single most important compliance test for any regulated customer: what happens chronologically across our five system actors the moment a customer security officer revokes or disables their Cloud KMS encryption key. Watch Steps 1 through 6: within seconds of the customer flipping their key switch, our background health probe detects the revocation, immediately flushes the customer’s active L1 memory cache in Valkey, terminates in-flight agent reasoning, and returns a deterministic HTTP 423 Locked status on every subsequent call.",
+      "whatComesNext": "Having watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7.",
+      "fullText": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.\n\nThis timeline walks through the single most important compliance test for any regulated customer: what happens chronologically across our five system actors the moment a customer security officer revokes or disables their Cloud KMS encryption key. Watch Steps 1 through 6: within seconds of the customer flipping their key switch, our background health probe detects the revocation, immediately flushes the customer’s active L1 memory cache in Valkey, terminates in-flight agent reasoning, and returns a deterministic HTTP 423 Locked status on every subsequent call.\n\nHaving watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7."
+    },
+    {
+      "slide": 7,
+      "totalSlides": 12,
+      "title": "Act II (Level 4 Zoom) · Wire-Level Payload & Cryptographic Context Transformation",
+      "whyHere": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.",
+      "whatIsHappening": "Looking inside the data packet on the wire during a sovereign transaction, you can see how hardware identity and encryption enforcement travel together. On the left, the incoming request must present a valid client certificate fingerprint matching its token. In the center, our gateway performs a live cryptographic ping against the customer’s Cloud KMS key before allowing any memory or database read. On the right, if that key has been revoked by the customer, the payload is rejected with an audited lock receipt and zero plaintext remains in cache.",
+      "whatComesNext": "On Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?",
+      "fullText": "This slide completes our four-level architectural zoom in Act II, taking us from the step-by-step timeline on Slide 6 right inside the JSON message envelope traveling across the wire.\n\nLooking inside the data packet on the wire during a sovereign transaction, you can see how hardware identity and encryption enforcement travel together. On the left, the incoming request must present a valid client certificate fingerprint matching its token. In the center, our gateway performs a live cryptographic ping against the customer’s Cloud KMS key before allowing any memory or database read. On the right, if that key has been revoked by the customer, the payload is rejected with an audited lock receipt and zero plaintext remains in cache.\n\nOn Slides 4 through 7, we saw how the platform handles a normal request. As we enter Act III on Slide 8, let's answer the question every executive, risk officer, and SRE cares about most: what happens when things go wrong?"
+    },
+    {
+      "slide": 8,
+      "totalSlides": 12,
+      "title": "Act III · Deterministic Fail-Closed Circuit Breakers & Recovery Loop",
+      "whyHere": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?",
+      "whatIsHappening": "Here is the complete closed-loop circuit breaker and Day-2 recovery flow for Pattern B. When a customer triggers their Cloud KMS kill-switch, or when VPC Service Controls detects an anomalous egress attempt, the circuit breaker trips closed in under sixty seconds, purging volatile Valkey caches and locking AlloyDB and BigQuery reads. Just as importantly for operations teams, look at the green recovery path at the bottom: once the customer’s security team re-enables their KMS key, our SRE health probe verifies key availability and lazily re-hydrates the cache from encrypted storage with zero manual intervention.",
+      "whatComesNext": "Now that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them.",
+      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nHere is the complete closed-loop circuit breaker and Day-2 recovery flow for Pattern B. When a customer triggers their Cloud KMS kill-switch, or when VPC Service Controls detects an anomalous egress attempt, the circuit breaker trips closed in under sixty seconds, purging volatile Valkey caches and locking AlloyDB and BigQuery reads. Just as importantly for operations teams, look at the green recovery path at the bottom: once the customer’s security team re-enables their KMS key, our SRE health probe verifies key availability and lazily re-hydrates the cache from encrypted storage with zero manual intervention.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
+    },
+    {
+      "slide": 9,
+      "totalSlides": 12,
+      "title": "Act III · Adversarial Breach Matrix & Compensating Controls",
+      "whyHere": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.",
+      "whatIsHappening": "This six-point verification matrix summarizes every sovereign security and isolation test we run against Pattern B. Each row pairs a high-severity regulatory threat, such as cross-project credential replay, VPC Service Controls data exfiltration, or post-revocation cache lingering, with its exact perimeter control and passing automated test result.",
+      "whatComesNext": "A verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console.",
+      "fullText": "Building directly on the circuit-breaker mechanics we just walked through on Slide 8, this slide gives leadership and engineering our complete verification ledger.\n\nThis six-point verification matrix summarizes every sovereign security and isolation test we run against Pattern B. Each row pairs a high-severity regulatory threat, such as cross-project credential replay, VPC Service Controls data exfiltration, or post-revocation cache lingering, with its exact perimeter control and passing automated test result.\n\nA verification matrix on Slide 9 is a strong commitment, but customers and auditors want to see live evidence from a real cloud environment. Let's look at Slide 10 to inspect the actual receipts from our Google Cloud Console."
+    },
+    {
+      "slide": 10,
+      "totalSlides": 12,
+      "title": "Act III · Live Google Cloud Console & Commercial SaaS BEFORE vs. AFTER Verification Proof",
+      "whyHere": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.",
+      "whatIsHappening": "Here is the live Dual-Plane verification proof from our sovereign sandbox environment. On the left, you can see the active Cloud KMS customer-managed keyring, CryptoKeyVersion state toggles, and sovereign BigQuery CMEK datasets; on the right, the telemetry cards confirm that all 6/6 Intra-Cloud sovereign perimeter tests and all 10/10 Inter-Cloud Pattern B 10-SaaS MCP CMEK kill-switch assertions pass with 100% compliance.",
+      "whatComesNext": "With the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways.",
+      "fullText": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.\n\nHere is the live Dual-Plane verification proof from our sovereign sandbox environment. On the left, you can see the active Cloud KMS customer-managed keyring, CryptoKeyVersion state toggles, and sovereign BigQuery CMEK datasets; on the right, the telemetry cards confirm that all 6/6 Intra-Cloud sovereign perimeter tests and all 10/10 Inter-Cloud Pattern B 10-SaaS MCP CMEK kill-switch assertions pass with 100% compliance.\n\nWith the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways."
+    },
+    {
+      "slide": 11,
+      "totalSlides": 12,
+      "title": "Act III · 3-Pillar Well-Architected Solution Summary",
+      "whyHere": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.",
+      "whatIsHappening": "For our executive, business, and technical stakeholders, Pattern B delivers three uncompromising guarantees. Under Security, VPC Service Controls, Principal Access Boundaries, and customer-held KMS kill-switches provide mathematically provable sovereignty. Under Reliability, dedicated per-project quotas and optional private Gemma 3 GPU nodes eliminate external dependency risk. And under Operational Efficiency, our modular Terraform blueprint provisions an entire compliant customer silo repeatably through infrastructure as code.",
+      "whatComesNext": "With those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next.",
+      "fullText": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.\n\nFor our executive, business, and technical stakeholders, Pattern B delivers three uncompromising guarantees. Under Security, VPC Service Controls, Principal Access Boundaries, and customer-held KMS kill-switches provide mathematically provable sovereignty. Under Reliability, dedicated per-project quotas and optional private Gemma 3 GPU nodes eliminate external dependency risk. And under Operational Efficiency, our modular Terraform blueprint provisions an entire compliant customer silo repeatably through infrastructure as code.\n\nWith those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next."
+    },
+    {
+      "slide": 12,
+      "totalSlides": 12,
+      "title": "Act III · What's Next: Series Roadmap & Engineering Deliverables",
+      "whyHere": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.",
+      "whatIsHappening": "With Pattern A serving our commercial pool in Part 2 and Pattern B serving our regulated silos here in Part 3, a critical business question emerges: how do we operate both tiers behind a single product front door, and how do we upgrade a fast-growing customer from the Shared Pool into a Sovereign Silo without taking them offline? That is exactly what we solve next in Part 4 with Pattern C.",
+      "whatComesNext": "That completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench.",
+      "fullText": "Rounding out the three-pillar executive summary from Slide 11, our final slide gives your business and engineering teams an immediate, practical path forward.\n\nWith Pattern A serving our commercial pool in Part 2 and Pattern B serving our regulated silos here in Part 3, a critical business question emerges: how do we operate both tiers behind a single product front door, and how do we upgrade a fast-growing customer from the Shared Pool into a Sovereign Silo without taking them offline? That is exactly what we solve next in Part 4 with Pattern C.\n\nThat completes our twelve-slide walkthrough, I would love to open the floor for your questions, or we can jump straight into the live simulation workbench."
+    }
+  ]
+}

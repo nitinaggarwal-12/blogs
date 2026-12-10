@@ -640,7 +640,7 @@
       <span class="nav-divider" aria-hidden="true"></span>
       <a id="btn-back-to-blog" class="btn btn-sm" href="/?tab=patterns">&#8592; Back to Blog</a>
       <a id="link-diagrams-active" class="btn btn-sm btn-primary" href="#" aria-current="page">Diagrams</a>
-      <a id="link-screenshots-page" class="btn btn-sm" href="/blogs/ws1/screenshots">Screenshots</a>
+      <a id="link-screenshots-page" class="btn btn-sm" href="/blogs/pattern-a-pooled/screenshots">Screenshots</a>
     </nav>
     <div class="action-group">
       <a class="btn btn-sm btn-primary" id="nav-link-create-blog" href="/create-blog" title="Open Create Blog Studio">+ Create Blog</a>
@@ -664,7 +664,7 @@
             <span aria-hidden="true">&middot;</span>
             <span id="stat-shots">0 Screenshots</span>
             <span aria-hidden="true">&middot;</span>
-            <span id="stat-deck">13-Slide Master Deck Linked</span>
+            <span id="stat-deck">12-Slide Pattern Deck &amp; Compendium Linked</span>
           </div>
         </div>
         <div class="action-group">
@@ -705,7 +705,7 @@
         </div>
         <div>
           <label class="field-label" for="clone-new-id">New Unique Diagram ID (letters, numbers, -, _)</label>
-          <input type="text" id="clone-new-id" class="text-input" maxlength="96" placeholder="e.g., ws2-pattern-a-pooled-v2" />
+          <input type="text" id="clone-new-id" class="text-input" maxlength="96" placeholder="e.g., pattern-a-pooled-v2" />
         </div>
         <div>
           <label class="field-label" for="clone-new-title">New Diagram Title</label>
@@ -738,7 +738,7 @@
       <div class="modal-body">
         <div>
           <label class="field-label" for="blank-new-id">Diagram ID (letters, numbers, -, _)</label>
-          <input type="text" id="blank-new-id" class="text-input" maxlength="96" placeholder="e.g., ws2-custom-flow-01" />
+          <input type="text" id="blank-new-id" class="text-input" maxlength="96" placeholder="e.g., pattern-a-custom-flow-01" />
         </div>
         <div>
           <label class="field-label" for="blank-new-title">Diagram Title</label>
@@ -801,7 +801,7 @@
 
       const slugMeta = document.querySelector('meta[name="blog-slug"]');
       const csrfMeta = document.querySelector('meta[name="csrf-token"]');
-      const activeSlug = (slugMeta && slugMeta.getAttribute('content')) || 'ws1';
+      const activeSlug = (slugMeta && slugMeta.getAttribute('content')) || 'pattern-a-pooled';
       let csrfToken = (csrfMeta && csrfMeta.getAttribute('content')) || '';
 
       let payloadData = null;
@@ -993,7 +993,7 @@
           const opt = document.createElement('option');
           opt.value = b.slug;
           opt.textContent = b.shortLabel + ' — ' + b.title;
-          if (b.slug === (activeSlug === 'all' ? 'ws1' : activeSlug)) opt.selected = true;
+          if (b.slug === (activeSlug === 'all' ? 'pattern-a-pooled' : activeSlug)) opt.selected = true;
           sel.appendChild(opt);
         });
         validateDiagModalFields('clone-new-id', 'clone-new-title', 'clone-error', 'clone-modal-submit');
@@ -1170,7 +1170,7 @@
               const newTitle = st.titleInput ? st.titleInput.value.trim() : st.diag.title;
               const newCaption = st.captionInput ? st.captionInput.value.trim() : st.diag.caption;
               const out = await apiPost('/api/blog-diagrams/save', {
-                slug: activeSlug === 'all' ? (st.diag.slug || 'ws1') : activeSlug,
+                slug: activeSlug === 'all' ? (st.diag.slug || 'pattern-a-pooled') : activeSlug,
                 id: st.diag.id,
                 title: newTitle,
                 caption: newCaption,
@@ -1485,7 +1485,7 @@
         const stats = payloadData.stats || {};
         const query = (elFilterInput.value || '').trim().toLowerCase();
 
-        const partLabelMap = { WS1: 'Part 1', WS2: 'Part 2', WS3: 'Part 3', WS4: 'Part 4', WS5: 'Part 5', ATLAS: 'Proofs Atlas', ALL: 'Blog Series' };
+        const partLabelMap = { PATTERN_A: 'Part 1 · Pattern A', PATTERN_B: 'Part 2 · Pattern B', PATTERN_C: 'Part 3 · Pattern C', DECISION_GUIDE: 'Part 4 · Decision Guide', ATLAS: 'Proofs Atlas', ALL: 'Blog Series' };
         const friendlyBack = partLabelMap[blog.wsKey] || blog.wsKey;
         document.title = friendlyBack + ' Diagrams — ' + blog.title;
         elBackBlog.setAttribute('href', blog.blogPortalUrl);
@@ -1526,7 +1526,7 @@
             chip.appendChild(makeActionBtn('btn btn-xs btn-success', '♻️ Restore', async function () {
               try {
                 await apiPost('/api/blog-diagrams/restore', {
-                  slug: activeSlug === 'all' ? (d.slug || 'ws1') : activeSlug,
+                  slug: activeSlug === 'all' ? (d.slug || 'pattern-a-pooled') : activeSlug,
                   id: d.id
                 });
                 showToast('Restored "' + d.id + '".', 'success');
@@ -1655,7 +1655,7 @@
 
       document.getElementById('btn-new-blank-diagram').addEventListener('click', function () {
         const ts = String(Math.floor(Date.now() / 1000) % 100000);
-        document.getElementById('blank-new-id').value = (activeSlug === 'all' ? 'ws1' : activeSlug) + '-custom-diagram-' + ts;
+        document.getElementById('blank-new-id').value = (activeSlug === 'all' ? 'pattern-a-pooled' : activeSlug) + '-custom-diagram-' + ts;
         document.getElementById('blank-new-title').value = 'New ' + activeSlug.toUpperCase() + ' Architecture Diagram';
         document.getElementById('blank-new-caption').value = '';
         validateDiagModalFields('blank-new-id', 'blank-new-title', 'blank-error', 'blank-modal-submit');
@@ -1675,7 +1675,7 @@
         try {
           await apiPost('/api/blog-diagrams/create', {
             newId: newId,
-            targetSlug: activeSlug === 'all' ? 'ws1' : activeSlug,
+            targetSlug: activeSlug === 'all' ? 'pattern-a-pooled' : activeSlug,
             title: title,
             caption: caption
           });
@@ -1698,7 +1698,7 @@
         delBtn.disabled = true;
         try {
           await apiPost('/api/blog-diagrams/delete', {
-            slug: activeSlug === 'all' ? (diag.slug || 'ws1') : activeSlug,
+            slug: activeSlug === 'all' ? (diag.slug || 'pattern-a-pooled') : activeSlug,
             id: diag.id
           });
           closeAllModals();

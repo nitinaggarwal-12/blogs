@@ -48,7 +48,7 @@ pwd && ls -la
 2. In the bottom `root@localhost:/app#` terminal, list all 27 Python & Terraform files:
 
 ```bash
-find core-cymbal-agent workstream-2-pattern-a-pooled workstream-3-pattern-b-siloed workstream-4-pattern-c-hybrid \
+find core-cymbal-agent pattern-a-pooled pattern-b-sovereign-silo pattern-c-hybrid-psc \
  -maxdepth 3 -type f \( -name "*.py" -o -name "*.tf" \) | sort
 ```
 
@@ -58,7 +58,7 @@ find core-cymbal-agent workstream-2-pattern-a-pooled workstream-3-pattern-b-silo
 ### Stage 3 — Execution: Pattern A (Pooled 5-Hop Runtime & BigQuery RLS) — 10-Vector Breach Simulation Suite (`10/10 PASS`)
 
 ```bash
-PYTHONPATH=. python3 workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py
+PYTHONPATH=. python3 pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py
 ```
 
 
@@ -67,7 +67,7 @@ PYTHONPATH=. python3 workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/r
 ### Stage 4 — Execution: Pattern B (Sovereign Silos, VPC-SC & Cloud KMS CMEK Kill-Switch) — 6-Point Suite (`6/6 PASS`)
 
 ```bash
-PYTHONPATH=. python3 workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py
+PYTHONPATH=. python3 pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py
 ```
 
 
@@ -76,7 +76,7 @@ PYTHONPATH=. python3 workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-rev
 ### Stage 5 — Execution: Pattern C (Hybrid Control Plane + Private Service Connect Spoke & Cloud KMS Keyring) — 4-Point Suite (`4/4 PASS`)
 
 ```bash
-PYTHONPATH=. python3 workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py
+PYTHONPATH=. python3 pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py
 ```
 
 
@@ -105,9 +105,9 @@ print('3. BigQuery Audit Row :', bq)
 
 ```bash
 grep -rn "^resource " \
- workstream-2-pattern-a-pooled/2.6-terraform-starter/ \
- workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/ \
- workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/ && \
+ pattern-a-pooled/terraform-starter/ \
+ pattern-b-sovereign-silo/terraform-silo-blueprint/ \
+ pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/ && \
 python3 -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8080/api/health').read().decode())"
 ```
 
@@ -119,9 +119,9 @@ python3 -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.
 ```bash
 gcloud storage cp -r \
  core-cymbal-agent \
- workstream-2-pattern-a-pooled \
- workstream-3-pattern-b-siloed \
- workstream-4-pattern-c-hybrid \
+ pattern-a-pooled \
+ pattern-b-sovereign-silo \
+ pattern-c-hybrid-psc \
  gs://cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase/ \
  --project=ramp-portal-dev
 

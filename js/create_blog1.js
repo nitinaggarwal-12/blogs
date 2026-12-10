@@ -93,13 +93,13 @@
   };
 
   const FALLBACK_DIAGRAM_PREVIEWS = {
-    architecture: '/diagrams/ws1-5hop-governance-baseline.svg',
-    concept: '/diagrams/ws1-multi-tenant-taxonomy-overview.svg',
-    cloudarch: '/diagrams/ws1-cloud-arch-center-5hop-baseline.svg',
-    security: '/diagrams/ws1-c4-l1-logical-security-taxonomy.svg',
-    sequence: '/diagrams/ws1-c4-l3-process-sequence-swimlane.svg',
-    wire: '/diagrams/ws1-c4-l4-wire-protocol-transformation.svg',
-    async: '/diagrams/ws2-async-valkey-prefix-cache-pipeline.svg',
+    architecture: '/diagrams/pattern-a-5hop-governance-baseline.svg',
+    concept: '/diagrams/pattern-a-multi-tenant-taxonomy-overview.svg',
+    cloudarch: '/diagrams/pattern-a-cloud-arch-center-5hop-baseline.svg',
+    security: '/diagrams/pattern-a-c4-l1-logical-security-taxonomy.svg',
+    sequence: '/diagrams/pattern-a-5hop-process-swimlane.svg',
+    wire: '/diagrams/pattern-a-c4-l4-wire-protocol-transformation.svg',
+    async: '/diagrams/pattern-a-async-memorystore-prefix-cache-pipeline.svg',
   };
 
   const state = {
@@ -3163,7 +3163,7 @@
       const diag = ent.diag;
       const parts = [];
       if (diag.engineUsed === 'promptcanvas_vision_v4') parts.push('PromptCanvas Vision 1:1');
-      else if (diag.vertexCount) parts.push('PromptCanvas Canonical WS1');
+      else if (diag.vertexCount) parts.push('PromptCanvas Canonical');
       if (diag.vertexCount) parts.push(diag.vertexCount + 'v / ' + (diag.edgeCount || 0) + 'e');
       if (diag.iconCount) parts.push(diag.iconCount + ' official GCP SVG icons');
       parts.push(diag.geometryValid === false ? 'geometry WARN' : '0 overlaps');
@@ -4504,7 +4504,7 @@
     if (addShotBtn) {
       addShotBtn.addEventListener('click', () => {
         const shots = state.verifiedScreenshots || [];
-        const firstShot = shots[0] || { relPath: 'screenshots/verified-cloud-console/exec_all5_cloudrun_services.png', label: 'Verified Cloud Console Capture' };
+        const firstShot = shots[0] || { relPath: 'screenshots/verified-cloud-console/exec_all_patterns_cloudrun_services.png', label: 'Verified Cloud Console Capture' };
         const newId = 'vis-custom-' + Date.now();
         state.outline.push({
           id: newId,

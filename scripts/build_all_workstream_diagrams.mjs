@@ -24,13 +24,13 @@ import path from 'path';
 import http from 'http';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
-import bp08 from './blueprints_ext/08-ws2-demo-env-and-3p-auth-sandbox-topology.mjs';
-import bp09 from './blueprints_ext/09-ws2-terraform-starter-resource-graph.mjs';
-import bp10 from './blueprints_ext/10-ws3-multi-project-silo-and-cmek-setup-topology.mjs';
-import bp11 from './blueprints_ext/11-ws3-terraform-silo-blueprint-resource-graph.mjs';
-import bp12 from './blueprints_ext/12-ws4-hub-and-spoke-demo-env-setup-topology.mjs';
-import bp13 from './blueprints_ext/13-ws4-zero-downtime-tier-upgrade-sequence.mjs';
-import bp14 from './blueprints_ext/14-ws4-terraform-hybrid-psc-blueprint-resource-graph.mjs';
+import bp08 from './blueprints_ext/08-pattern-a-demo-env-and-3p-auth-sandbox-topology.mjs';
+import bp09 from './blueprints_ext/09-pattern-a-terraform-starter-resource-graph.mjs';
+import bp10 from './blueprints_ext/10-pattern-b-multi-project-silo-and-cmek-setup-topology.mjs';
+import bp11 from './blueprints_ext/11-pattern-b-terraform-silo-blueprint-resource-graph.mjs';
+import bp12 from './blueprints_ext/12-pattern-c-hub-and-spoke-demo-env-setup-topology.mjs';
+import bp13 from './blueprints_ext/13-pattern-c-zero-downtime-tier-upgrade-sequence.mjs';
+import bp14 from './blueprints_ext/14-pattern-c-terraform-hybrid-psc-blueprint-resource-graph.mjs';
 import {
   LAYOUT_HUB_2_SPOKE,
   LAYOUT_POOLED_SHARED_PLANE,
@@ -370,7 +370,7 @@ const WORKSTREAM_BLUEPRINTS = [
   // 1. WORKSTREAM 1.1: B2B SaaS Multi-Tenant Taxonomy Overview (Pattern A, B, C)
   // =========================================================================
   {
-    id: 'ws1-multi-tenant-taxonomy-overview',
+    id: 'pattern-a-multi-tenant-taxonomy-overview',
     badge: 'WORKSTREAM 1.1 BLUEPRINT',
     title: 'Multi-Tenant Agentic AI Taxonomy: Pooled (Pattern A), Sovereign Silos (Pattern B) & Hybrid (Pattern C)',
     subtitle: 'Verified on GCP (cymbal-build-sandbox & ramp-portal-dev) • Cloud Run cymbal-multi-tenant-patterns-00003-wfh',
@@ -438,7 +438,7 @@ const WORKSTREAM_BLUEPRINTS = [
   // 2. WORKSTREAM 1.3: Cloud Architecture Center PR Baseline (5-Hop Context Chain)
   // =========================================================================
   {
-    id: 'ws1-cloud-arch-center-5hop-baseline',
+    id: 'pattern-a-cloud-arch-center-5hop-baseline',
     badge: 'WORKSTREAM 1.3 DOC PR BLUEPRINT',
     title: 'Cloud Architecture Center: Multi-Tenant Agentic AI System with 5-Hop Cryptographic Governance',
     subtitle: 'Official Hub-and-Spoke Reference Architecture (docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)',
@@ -506,11 +506,11 @@ const WORKSTREAM_BLUEPRINTS = [
   // 3. WORKSTREAM 2.1: Pattern A — High-Density Pooled Multi-Tenant Architecture
   // =========================================================================
   {
-    id: 'ws2-pattern-a-pooled-5hop-architecture',
+    id: 'pattern-a-pooled-5hop-architecture',
     badge: 'WORKSTREAM 2.1 • PATTERN A BLUEPRINT',
     title: 'Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance',
     subtitle: 'Milestone 1 (Weeks 1–4) • Live Verified in cymbal-build-sandbox (cymbal-pooled-saas-prod) • 90% Cache Savings',
-    workstreamDir: 'workstream-2-pattern-a-pooled/diagrams',
+    workstreamDir: 'pattern-a-pooled/diagrams',
     topUserTitle: 'FinVault & RetailStream',
     topUserSub: 'Competing SaaS Tenants',
     step1LeftLabel: 'Request',
@@ -596,11 +596,11 @@ const WORKSTREAM_BLUEPRINTS = [
   // 4. WORKSTREAM 2.5: Pattern A — 10-Point Breach Simulation & Defense
   // =========================================================================
   {
-    id: 'ws2-pattern-a-breach-defense-sequence',
+    id: 'pattern-a-breach-defense-sequence',
     badge: 'WORKSTREAM 2.5 • BREACH SUITE BLUEPRINT',
     title: 'Pattern A: 10-Point Cross-Tenant Breach Simulation & Cryptographic Defense Matrix',
     subtitle: 'Workstream 2.2 & 2.5 (run_breach_simulations.py) • 10/10 Adversarial Vectors Neutralized in cymbal-build-sandbox',
-    workstreamDir: 'workstream-2-pattern-a-pooled/diagrams',
+    workstreamDir: 'pattern-a-pooled/diagrams',
     topUserTitle: 'Red-Team Attacker',
     topUserSub: 'Spoofed Headers & Injections',
     step1LeftLabel: 'Attack Probe',
@@ -664,11 +664,11 @@ const WORKSTREAM_BLUEPRINTS = [
   // 5. WORKSTREAM 3.1: Pattern B — Zero-Trust Sovereign Silos (VPC-SC, PAB, CMEK)
   // =========================================================================
   {
-    id: 'ws3-pattern-b-sovereign-silos-architecture',
+    id: 'pattern-b-sovereign-silos-architecture',
     badge: 'WORKSTREAM 3.1 • PATTERN B BLUEPRINT',
     title: 'Pattern B: Zero-Trust Sovereign Silos (VPC-SC, IAM PAB, CMEK Kill-Switch & Air-Gapped Gemma 3 on GKE)',
     subtitle: 'Milestone 2 (Weeks 4–7) • Verified KMS KeyRing cymbal-multi-tenant-kr & BQ Vault cymbal_silo_finvault_usw1 (HTTP 423 Lock)',
-    workstreamDir: 'workstream-3-pattern-b-siloed/diagrams',
+    workstreamDir: 'pattern-b-sovereign-silo/diagrams',
     topUserTitle: 'mTLS SPIFFE Clients',
     topUserSub: 'FinVault & RetailStream',
     step1LeftLabel: 'mTLS Request',
@@ -732,11 +732,11 @@ const WORKSTREAM_BLUEPRINTS = [
   // 6. WORKSTREAM 4.1: Pattern C — Dynamic Hybrid, PSC Bridge & Live Migration
   // =========================================================================
   {
-    id: 'ws4-pattern-c-hybrid-psc-and-migration',
+    id: 'pattern-c-hybrid-psc-and-migration',
     badge: 'WORKSTREAM 4.1 • PATTERN C BLUEPRINT',
     title: 'Pattern C: Dynamic Hybrid Hub-and-Spoke, Private Service Connect (PSC) & Live Tier Migration',
     subtitle: 'Milestone 3 (Weeks 7–10) • Verified Hub VPC cymbal-pattern-c-hub-vpc, /28 PSC NAT 10.240.0.0/28 & Spoke VPC (0 Dropped Turns)',
-    workstreamDir: 'workstream-4-pattern-c-hybrid/diagrams',
+    workstreamDir: 'pattern-c-hybrid-psc/diagrams',
     topUserTitle: 'Standard & Enterprise',
     topUserSub: 'Single Unified SaaS URL',
     step1LeftLabel: 'Request',
@@ -800,7 +800,7 @@ const WORKSTREAM_BLUEPRINTS = [
   // 7. WORKSTREAM 5.1 & 5.2: Executive Decision Tree & The Agentic Triad
   // =========================================================================
   {
-    id: 'ws5-decision-tree-and-agentic-triad',
+    id: 'decision-guide-tree-and-agentic-triad',
     badge: 'WORKSTREAM 5.1 & 5.2 • CAPSTONE BLUEPRINT',
     title: 'Workstream 5 Capstone: Executive Topology Decision Guide & The Multi-Tenant Agentic Triad',
     subtitle: 'Verified 20/20 Suites PASS Across cymbal-build-sandbox & ramp-portal-dev (Security • FinOps 89.1% Savings • Zero-PII OTel)',

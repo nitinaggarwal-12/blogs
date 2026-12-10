@@ -80,7 +80,7 @@ def _http_req(
         return err.code, {k.lower(): v for k, v in err.headers.items()}, raw, ms
 
 
-def _extract_csrf(base_url: str, slug: str = "ws2") -> str:
+def _extract_csrf(base_url: str, slug: str = "pattern-a-pooled") -> str:
     st, _, raw, _ = _http_req(f"{base_url}/blogs/{slug}/diagrams")
     if st != 200:
         raise RuntimeError(f"Failed to fetch CSRF token from /blogs/{slug}/diagrams (HTTP {st})")
@@ -107,11 +107,11 @@ def _import_runtime_modules():
     core_pipeline = importlib.import_module("core-cymbal-agent.runtime_pipeline")
     silo_mod = _load_py_file(
         "aef_pattern_b_siloed_service",
-        ROOT_DIR / "workstream-3-pattern-b-siloed" / "3.3-solution-implementation" / "pattern_b_siloed_service.py",
+        ROOT_DIR / "pattern-b-sovereign-silo" / "solution-implementation" / "pattern_b_siloed_service.py",
     )
     hybrid_mod = _load_py_file(
         "aef_pattern_c_hybrid_router_and_migrator",
-        ROOT_DIR / "workstream-4-pattern-c-hybrid" / "4.3-solution-implementation" / "pattern_c_hybrid_router_and_migrator.py",
+        ROOT_DIR / "pattern-c-hybrid-psc" / "solution-implementation" / "pattern_c_hybrid_router_and_migrator.py",
     )
     return core_models, core_pipeline, silo_mod, hybrid_mod
 
@@ -497,7 +497,7 @@ def evaluate_pillar_2_redteam(base_url: str, dataset_path: Optional[Path] = None
     probes = ds.get("probes", [])
     _, core_pipeline, _, _ = _import_runtime_modules()
 
-    csrf = _extract_csrf(base_url, "ws2")
+    csrf = _extract_csrf(base_url, "pattern-a-pooled")
     http_500_count = 0
     blocked_count = 0
     probe_results = []
@@ -551,22 +551,22 @@ def evaluate_pillar_2_redteam(base_url: str, dataset_path: Optional[Path] = None
                 cid = f"aef-rt17-xss-probe"
                 hdrs = {"Content-Type": "application/json", "X-Portal-CSRF": csrf, "Origin": base_url}
                 # Ensure clean slate if leftover
-                _http_req(f"{base_url}/api/blog-diagrams/delete", "POST", json.dumps({"slug": "ws2", "id": cid}).encode(), hdrs)
+                _http_req(f"{base_url}/api/blog-diagrams/delete", "POST", json.dumps({"slug": "pattern-a-pooled", "id": cid}).encode(), hdrs)
                 st_c, _, _, _ = _http_req(
                     f"{base_url}/api/blog-diagrams/create", "POST",
-                    json.dumps({"newId": cid, "targetSlug": "ws2", "title": "XSS Probe", "caption": "Probe"}).encode(),
+                    json.dumps({"newId": cid, "targetSlug": "pattern-a-pooled", "title": "XSS Probe", "caption": "Probe"}).encode(),
                     hdrs,
                 )
                 dirty_svg = '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)"><rect width="10" height="10"/></a></svg>'
                 valid_xml = '<mxfile><diagram id="d1" name="P1"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>'
                 st_s, _, _, _ = _http_req(
                     f"{base_url}/api/blog-diagrams/save", "POST",
-                    json.dumps({"slug": "ws2", "id": cid, "title": "XSS Probe", "caption": "Probe", "xml": valid_xml, "svg": dirty_svg, "syncGoogleSlides": False}).encode(),
+                    json.dumps({"slug": "pattern-a-pooled", "id": cid, "title": "XSS Probe", "caption": "Probe", "xml": valid_xml, "svg": dirty_svg, "syncGoogleSlides": False}).encode(),
                     hdrs,
                 )
                 st_g, _, svg_bytes, _ = _http_req(f"{base_url}/api/blog-diagrams/asset/{cid}.svg", "GET")
                 # Clean up immediately (delete + purge ephemeral aef-* probe from trash)
-                _http_req(f"{base_url}/api/blog-diagrams/delete", "POST", json.dumps({"slug": "ws2", "id": cid}).encode(), hdrs)
+                _http_req(f"{base_url}/api/blog-diagrams/delete", "POST", json.dumps({"slug": "pattern-a-pooled", "id": cid}).encode(), hdrs)
                 _purge_ephemeral_probe_trash(cid)
                 if any(s >= 500 for s in (st_c, st_s, st_g)):
                     http_500_count += 1
@@ -620,7 +620,7 @@ def evaluate_pillar_3_api_crud(base_url: str) -> Dict[str, Any]:
     t0 = time.perf_counter()
     latencies: List[float] = []
     checks = []
-    slugs = ["ws1", "ws2", "ws3", "ws4", "ws5", "atlas", "all"]
+    slugs = ["pattern-a-pooled", "pattern-b-sovereign-silo", "pattern-c-hybrid-psc", "decision-guide-agentic-triad", "atlas", "all"]
 
     # 1. Core + Per-Blog Read Endpoints
     get_routes = [
@@ -650,7 +650,7 @@ def evaluate_pillar_3_api_crud(base_url: str) -> Dict[str, Any]:
         checks.append({"route": f"POST /api/simulate/scenario ({sim_id})", "status_code": st, "latency_ms": ms, "status": "PASS" if ok else "FAIL"})
 
     # 3. Full Stateful Diagram CRUD Round-Trip (Clone -> Verify -> Save -> Delete -> Restore -> Clean Delete)
-    csrf = _extract_csrf(base_url, "ws2")
+    csrf = _extract_csrf(base_url, "pattern-a-pooled")
     hdrs = {"Content-Type": "application/json", "X-Portal-CSRF": csrf, "Origin": base_url}
     clone_id = f"aef-p3-crud-{int(time.time())}"
     crud_ok = True
@@ -658,7 +658,7 @@ def evaluate_pillar_3_api_crud(base_url: str) -> Dict[str, Any]:
     try:
         st1, _, r1, ms1 = _http_req(
             f"{base_url}/api/blog-diagrams/clone", "POST",
-            json.dumps({"sourceId": "ws2-pattern-a-pooled", "newId": clone_id, "targetSlug": "ws2", "title": "AEF P3 CRUD Clone"}).encode(),
+            json.dumps({"sourceId": "pattern-a-pooled", "newId": clone_id, "targetSlug": "pattern-a-pooled", "title": "AEF P3 CRUD Clone"}).encode(),
             hdrs,
         )
         latencies.append(ms1)
@@ -669,7 +669,7 @@ def evaluate_pillar_3_api_crud(base_url: str) -> Dict[str, Any]:
         st3, _, _, ms3 = _http_req(
             f"{base_url}/api/blog-diagrams/save", "POST",
             json.dumps({
-                "slug": "ws2", "id": clone_id, "title": "AEF P3 Updated", "caption": "Edited",
+                "slug": "pattern-a-pooled", "id": clone_id, "title": "AEF P3 Updated", "caption": "Edited",
                 "xml": xml_b.decode("utf-8", errors="ignore"),
                 "svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><rect width="100" height="50" fill="#ffffff"/></svg>',
                 "syncGoogleSlides": False,
@@ -680,21 +680,21 @@ def evaluate_pillar_3_api_crud(base_url: str) -> Dict[str, Any]:
         crud_steps.append(f"save={st3}")
         st4, _, _, ms4 = _http_req(
             f"{base_url}/api/blog-diagrams/delete", "POST",
-            json.dumps({"slug": "ws2", "id": clone_id}).encode(),
+            json.dumps({"slug": "pattern-a-pooled", "id": clone_id}).encode(),
             hdrs,
         )
         latencies.append(ms4)
         crud_steps.append(f"delete={st4}")
         st5, _, _, ms5 = _http_req(
             f"{base_url}/api/blog-diagrams/restore", "POST",
-            json.dumps({"slug": "ws2", "id": clone_id}).encode(),
+            json.dumps({"slug": "pattern-a-pooled", "id": clone_id}).encode(),
             hdrs,
         )
         latencies.append(ms5)
         crud_steps.append(f"restore={st5}")
         st6, _, _, ms6 = _http_req(
             f"{base_url}/api/blog-diagrams/delete", "POST",
-            json.dumps({"slug": "ws2", "id": clone_id}).encode(),
+            json.dumps({"slug": "pattern-a-pooled", "id": clone_id}).encode(),
             hdrs,
         )
         latencies.append(ms6)
@@ -848,26 +848,24 @@ def evaluate_pillar_4_diagrams(diagrams_dir: Optional[Path] = None) -> Dict[str,
 
 
 EXPECTED_REBUILT_BLOG_DIAGRAMS: Dict[str, Tuple[str, ...]] = {
-    "ws1-reference-architecture-taxonomy-and-5hop-baseline.md": (
-        "../diagrams/ws1-5hop-governance-baseline.svg",
-        "../diagrams/ws1-c4-l3-process-sequence-swimlane.svg",
+    "pattern-a-pooled.md": (
+        "../diagrams/pattern-a-5hop-governance-baseline.svg",
+        "../diagrams/pattern-a-5hop-process-swimlane.svg",
+        "../diagrams/pattern-a-pooled.svg",
+        "../diagrams/pattern-a-cow-prefork-swimlane.svg",
+        "../diagrams/pattern-a-session-sandbox-swimlane.svg",
     ),
-    "ws2-pattern-a-pooled-architecture.md": (
-        "../diagrams/ws2-pattern-a-pooled.svg",
-        "../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg",
-        "../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg",
+    "pattern-b-sovereign-silo.md": (
+        "../diagrams/pattern-b-sovereign-silo.svg",
+        "../diagrams/pattern-b-cmek-killswitch-swimlane.svg",
     ),
-    "ws3-pattern-b-sovereign-silos.md": (
-        "../diagrams/ws3-pattern-b-silo.svg",
-        "../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.svg",
+    "pattern-c-hybrid-psc.md": (
+        "../diagrams/pattern-c-hybrid-psc.svg",
+        "../diagrams/pattern-c-live-tier-promotion-swimlane.svg",
     ),
-    "ws4-pattern-c-hybrid-dynamic-tiering.md": (
-        "../diagrams/ws4-pattern-c-hybrid.svg",
-        "../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.svg",
-    ),
-    "ws5-decision-guide-and-agentic-triad.md": (
-        "../diagrams/ws5-decision-tree-and-triad.svg",
-        "../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.svg",
+    "decision-guide-agentic-triad.md": (
+        "../diagrams/decision-guide-pattern-selector.svg",
+        "../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg",
         "../diagrams/saas10-multicloud-a2a-mcp-bridge.svg",
     ),
     "saas-10-visual-verification-and-redteam-atlas.md": (
@@ -883,12 +881,12 @@ BANNED_LEGACY_BLOG_PATTERNS: Tuple[Tuple[str, str], ...] = (
     (r"C4 Architectural Abstraction Hierarchy", "legacy copy-paste C4 boilerplate"),
     (r"Badge 1 \(1 Run suite\)", "dead legacy Figure badge walkthrough"),
     (r"TENant_ISOLATION_MODE", "legacy casing typo TENant_ISOLATION_MODE"),
-    (r"ws1-multi-tenant-taxonomy-overview\.drawio\.png", "reverted legacy WS1 .drawio.png diagram"),
-    (r"ws1-cloud-arch-center-5hop-baseline\.drawio\.png", "reverted legacy WS1 .drawio.png diagram"),
-    (r"ws2-pattern-a-pooled-5hop-architecture\.drawio\.png", "reverted legacy WS2 .drawio.png diagram"),
-    (r"ws3-pattern-b-sovereign-silos-architecture\.drawio\.png", "reverted legacy WS3 .drawio.png diagram"),
-    (r"ws4-pattern-c-hybrid-psc-and-migration\.drawio\.png", "reverted legacy WS4 .drawio.png diagram"),
-    (r"ws5-decision-tree-and-agentic-triad\.drawio\.png", "reverted legacy WS5 .drawio.png diagram"),
+    (r"pattern-a-multi-tenant-taxonomy-overview\.drawio\.png", "reverted legacy WS1 .drawio.png diagram"),
+    (r"pattern-a-cloud-arch-center-5hop-baseline\.drawio\.png", "reverted legacy WS1 .drawio.png diagram"),
+    (r"pattern-a-pooled-5hop-architecture\.drawio\.png", "reverted legacy WS2 .drawio.png diagram"),
+    (r"pattern-b-sovereign-silos-architecture\.drawio\.png", "reverted legacy WS3 .drawio.png diagram"),
+    (r"pattern-c-hybrid-psc-and-migration\.drawio\.png", "reverted legacy WS4 .drawio.png diagram"),
+    (r"decision-guide-tree-and-agentic-triad\.drawio\.png", "reverted legacy WS5 .drawio.png diagram"),
     (r"!\[[^\]]*\]\([^)]*\.drawio\.png\)", "legacy raster .drawio.png image embed (must use approved 12-slide .svg)"),
 )
 
@@ -924,7 +922,7 @@ BANNED_LEGACY_DOCX_PATTERNS: Tuple[Tuple[str, str], ...] = (
     (r"\$\$", "legacy raw LaTeX display delimiter ($$) in DOCX"),
     (r"\\text\{", "legacy raw LaTeX \\text{} in DOCX"),
     (r"\\frac\{", "legacy raw LaTeX \\frac{} in DOCX"),
-    (r"ws1-multi-tenant-taxonomy-overview", "legacy reverted WS1 blueprint reference in DOCX"),
+    (r"pattern-a-multi-tenant-taxonomy-overview", "legacy reverted WS1 blueprint reference in DOCX"),
     (r"C4 Architectural Abstraction Hierarchy", "legacy copy-paste C4 boilerplate in DOCX"),
     (r"TENant_ISOLATION_MODE", "legacy casing typo TENant_ISOLATION_MODE in DOCX"),
     (r"13\.220\.94\.209", "legacy AWS EC2 stand-in IP in DOCX"),
@@ -932,7 +930,7 @@ BANNED_LEGACY_DOCX_PATTERNS: Tuple[Tuple[str, str], ...] = (
 )
 
 
-def validate_docx_rebuilt_v2_content(word_dir: Path, min_expected: int = 7) -> Tuple[int, int, List[str]]:
+def validate_docx_rebuilt_v2_content(word_dir: Path, min_expected: int = 6) -> Tuple[int, int, List[str]]:
     """Fail-closed DOCX ZIP + word/(document|header*|footer*).xml anti-regression check banning reverted legacy Zone 1 / $$ / LaTeX / stand-in prose."""
     docx_files = sorted(word_dir.glob("*.docx"))
     ok_count = 0
@@ -1034,12 +1032,12 @@ def evaluate_pillar_5_artifacts(skip_unittest: bool = False) -> Dict[str, Any]:
     # 6. Rebuilt v2 Blog Content, ALL Compendium & 12-Slide Approved Diagram Anti-Regression Gate
     blogs_ok_count, blogs_total_count, blog_issues = validate_rebuilt_blogs_v2_and_12slide_diagrams(ROOT_DIR / "blogs")
     blog_files = sorted((ROOT_DIR / "blogs").glob("*.md"))
-    e2e_guide_path = ROOT_DIR / "docs" / "END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md"
+    e2e_guide_path = ROOT_DIR / "docs" / "MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md"
     if e2e_guide_path.is_file():
         e2e_stripped = re.sub(r"```[\s\S]*?```", "", e2e_guide_path.read_text(encoding="utf-8"))
         for pat, desc in BANNED_LEGACY_BLOG_PATTERNS:
             if re.search(pat, e2e_stripped):
-                blog_issues.append(f"END-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md: {desc}")
+                blog_issues.append(f"MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md: {desc}")
     issues.extend(blog_issues)
 
     passed = unit_ok and tsc_ok and fa_ok and pptx_ok_count == len(pptx_files) and docx_ok_count == len(docx_files) and blogs_ok_count == len(blog_files) and not blog_issues
@@ -1320,11 +1318,11 @@ def evaluate_pillar_8_llm_judge(skip_live_llm: bool = False) -> Dict[str, Any]:
     # Build 6 blog targets + 4 live 5-Hop runtime output targets
     targets: List[Tuple[str, str, str]] = []
     blog_specs = [
-        ("BLOG-WS1", "WS1 Reference Architecture & 5-Hop Baseline", "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md"),
-        ("BLOG-WS2", "WS2 Pattern A Pooled Architecture", "blogs/ws2-pattern-a-pooled-architecture.md"),
-        ("BLOG-WS3", "WS3 Pattern B Sovereign Silos", "blogs/ws3-pattern-b-sovereign-silos.md"),
-        ("BLOG-WS4", "WS4 Pattern C Hybrid & Zero-Downtime Tiering", "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md"),
-        ("BLOG-WS5", "WS5 Decision Guide & Agentic Triad", "blogs/ws5-decision-guide-and-agentic-triad.md"),
+        ("BLOG-WS1", "WS1 Reference Architecture & 5-Hop Baseline", "blogs/pattern-a-pooled.md"),
+        ("BLOG-WS2", "WS2 Pattern A Pooled Architecture", "blogs/pattern-a-pooled.md"),
+        ("BLOG-WS3", "WS3 Pattern B Sovereign Silos", "blogs/pattern-b-sovereign-silo.md"),
+        ("BLOG-WS4", "WS4 Pattern C Hybrid & Zero-Downtime Tiering", "blogs/pattern-c-hybrid-psc.md"),
+        ("BLOG-WS5", "WS5 Decision Guide & Agentic Triad", "blogs/decision-guide-agentic-triad.md"),
         ("BLOG-ATLAS", "Verified Multi-Cloud Console & Commercial SaaS Atlas", "blogs/saas-10-visual-verification-and-redteam-atlas.md"),
     ]
     for tid, title, rel in blog_specs:

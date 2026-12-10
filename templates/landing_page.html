@@ -762,7 +762,7 @@
       </nav>
 
       <div class="lp-actions">
-        <a href="/hub" class="btn btn-sm btn-outline hide-xs" title="Open Portal Hub &amp; 5-Part Reference Series">Portal Hub</a>
+        <a href="/hub" class="btn btn-sm btn-outline hide-xs" title="Open Portal Hub &amp; 4-Part Reference Series">Portal Hub</a>
         <a href="/create-blog" class="btn btn-sm btn-outline hide-xs">Create Blog</a>
         <a href="/catalog" class="btn btn-sm btn-primary">Browse Catalog <span aria-hidden="true">→</span></a>
       </div>
@@ -845,7 +845,7 @@
 
             <rect x="282" y="196" width="126" height="56" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
             <text x="345" y="220" text-anchor="middle" fill="#1B365D" font-size="12.5" font-weight="700">Briefing MP4</text>
-            <text x="345" y="238" text-anchor="middle" fill="#475569" font-size="12">5 HD Twin videos</text>
+            <text x="345" y="238" text-anchor="middle" fill="#475569" font-size="12">__SERIES_COUNT__ HD Twin videos</text>
           </svg>
 
           <div class="pipeline-foot">
@@ -930,7 +930,7 @@
           <div>
             <div class="module-top">
               <span class="route-tag tag-blue">Workbench</span>
-              <span class="module-tag-label" style="color:#1557b0;">5-Part Reference</span>
+              <span class="module-tag-label" style="color:#1557b0;">__SERIES_COUNT__-Part Reference</span>
             </div>
             <h3>Portal Hub</h3>
             <p>Deep-dive interactive workbench for the __SERIES_COUNT__-part <strong>Multi-Tenant Agentic AI</strong> series (Pooled, Siloed, Hybrid Bridge &amp; Decision Guide), paired with a live 5-hop execution simulator and 10-SaaS verification evidence.</p>
@@ -1035,7 +1035,7 @@
             <tbody>
               <tr>
                 <td class="td-title">Customer Blog Articles</td>
-                <td><code class="pill">blogs/ws1..ws5-*.md</code></td>
+                <td><code class="pill">blogs/pattern-*.md</code></td>
                 <td><span class="pill-badge tag-green">Customer-Safe v0.2.0</span></td>
                 <td>Automated red-line regex &amp; landmark order check</td>
               </tr>
@@ -1152,7 +1152,7 @@
             <span class="faq-chevron" aria-hidden="true">▼</span>
           </button>
           <div class="faq-body">
-            Use the <strong>Tab-1 Word export</strong> (<code class="pill">docs/word/ws*.docx</code>), the customer-safe <code class="pill">blogs/ws*.md</code> files, or the Lean/Executive <code class="pill">.pptx</code> decks. Avoid sharing the full multi-tab Google Doc link externally without checking NDA clearance, because Tabs 2 and 3 contain internal implementation notes and the Terminology Bible.
+            Use the <strong>Tab-1 Word export</strong> (<code class="pill">docs/word/pattern-*.docx</code>), the customer-safe <code class="pill">blogs/pattern-*.md</code> files, or the 12-Slide Master <code class="pill">.pptx</code> decks. Avoid sharing the full multi-tab Google Doc link externally without checking NDA clearance, because Tabs 2 and 3 contain internal implementation notes and the Terminology Bible.
           </div>
         </div>
 
@@ -1214,7 +1214,7 @@
       const PERSONAS = {
         architect: {
           steps: [
-            { n: '01', title: 'Select Topology', route: '/?tab=patterns&ws=WS5', label: 'Part 5 Guide', body: 'Open the 2-Question Binary Selector in Part 5 to map customer compliance mandates to Pattern A (Pool), C (Hybrid PSC), or B (Silo).' },
+            { n: '01', title: 'Select Topology', route: '/?tab=patterns&ws=DECISION_GUIDE', label: 'Part 4 Guide', body: 'Open the 2-Question Binary Selector in Part 4 to map customer compliance mandates to Pattern A (Pool), C (Hybrid PSC), or B (Silo).' },
             { n: '02', title: 'Inspect Blueprints', route: '/diagrams-atlas', label: 'Diagram Atlas', body: 'Browse all cataloged diagrams and animated flows. Download crisp SVG/PNG quartets or copy deep links to certified blueprints.' },
             { n: '03', title: 'Tailor in 2-Way Studio', route: '/drawio', label: 'Diagram Editor', body: 'Open any diagram in the Draw.io studio, customize tenant/VPC labels without breaking elbow routing, and save a new snapshot.' },
             { n: '04', title: 'Export Customer Deck', route: '/catalog', label: 'All Blogs', body: 'Grab the synced Lean (11-slide) or Executive (12-slide) Google Slides copy plus the Tab-1 Executive Navy Slate .docx.' },
@@ -1241,9 +1241,9 @@
         },
         dev: {
           steps: [
-            { n: '01', title: 'Clone Runnable Sample', route: '/?tab=screenshots', label: 'Screenshots & Code', body: 'Grab the 5 zero-edit Cloud Shell Terraform + FastAPI runnable starters linked in each Conclusion section.' },
-            { n: '02', title: 'Inspect SQL & Terraform', route: '/?tab=patterns&ws=WS4', label: 'Part 4 Blueprint', body: 'Review real AlloyDB PERMISSIVE + AS RESTRICTIVE RLS policies and sha256() WIF/Memory Bank CEL configs.' },
-            { n: '03', title: 'Run ./deploy & ./verify', route: '/?tab=patterns&ws=WS5', label: 'Quickstart', body: 'Execute zero-edit deploy scripts in a sandbox GCP project to verify live HTTP 200 authorized vs. HTTP 403 cross-tenant isolation.' },
+            { n: '01', title: 'Clone Runnable Sample', route: '/?tab=screenshots', label: 'Screenshots & Code', body: 'Grab the zero-edit Cloud Shell Terraform + FastAPI runnable starters linked in each Conclusion section.' },
+            { n: '02', title: 'Inspect SQL & Terraform', route: '/?tab=patterns&ws=PATTERN_C', label: 'Part 3 Blueprint', body: 'Review real AlloyDB PERMISSIVE + AS RESTRICTIVE RLS policies and sha256() WIF/Memory Bank CEL configs.' },
+            { n: '03', title: 'Run ./deploy & ./verify', route: '/?tab=patterns&ws=DECISION_GUIDE', label: 'Quickstart', body: 'Execute zero-edit deploy scripts in a sandbox GCP project to verify live HTTP 200 authorized vs. HTTP 403 cross-tenant isolation.' },
             { n: '04', title: 'Tear Down Cleanly', route: '/changelog', label: 'Change Log', body: 'Run ./destroy.sh to remove billable Cloud Run, AlloyDB, and BigQuery resources, and run the full unit test suite locally before pushing.' },
           ],
           tip: 'Tip for Developers: Always deploy with the portal deployment script rather than raw gcloud deploy—it enforces 13/13 automated checks, unit tests, and browser E2E automatically.',

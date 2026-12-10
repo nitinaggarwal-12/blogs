@@ -458,11 +458,11 @@ def build_architecture_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
 
 # ===========================================================================
 # FIGURE 2: GOOGLE CLOUD ARCHITECTURE CENTER HUB-AND-SPOKE BLUEPRINT
-# (matching ws1-cloud-arch-center-5hop-baseline.drawio.png)
+# (matching pattern-a-cloud-arch-center-5hop-baseline.drawio.png)
 # ===========================================================================
 
 def build_cloudarch_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
-    """Slim 1200x1280 Google Cloud Architecture Center Hub-and-Spoke Blueprint (matching ws1-cloud-arch-center-5hop-baseline)."""
+    """Slim 1200x1280 Google Cloud Architecture Center Hub-and-Spoke Blueprint (matching pattern-a-cloud-arch-center-5hop-baseline)."""
     title = _cc.strip_md(bp.get("title") or "Cloud Architecture Center Blueprint")
     ca = bp.get("cloudArchDiagram") or {}
     caller = ca.get("caller") or {"title": "Authenticated Client / Agent", "subtitle": "OIDC / Bearer JWT"}
@@ -670,7 +670,7 @@ def build_cloudarch_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
 
 # ===========================================================================
 # FIGURE 3: WS1 ACTIVATION-BAR SEQUENCE SWIMLANE (C4 L3)
-# (matching ws1-c4-l3-process-sequence-swimlane.drawio.png)
+# (matching pattern-a-5hop-process-swimlane.drawio.png)
 # ===========================================================================
 
 def build_sequence_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
@@ -942,7 +942,7 @@ def build_sequence_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
 
 # ===========================================================================
 # FIGURE 4: 3-LAYER ZERO-TRUST SECURITY TOPOLOGY & THREAT VAULT (C4 L1)
-# (matching ws1-c4-l1-logical-security-taxonomy.svg)
+# (matching pattern-a-c4-l1-logical-security-taxonomy.svg)
 # ===========================================================================
 
 def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
@@ -1245,7 +1245,7 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
 
 # ===========================================================================
 # FIGURE 5: 3-COLUMN WIRE PAYLOAD & ENVELOPE TRANSFORMATION GATE (C4 L4)
-# (matching ws1-c4-l4-wire-protocol-transformation.svg)
+# (matching pattern-a-c4-l4-wire-protocol-transformation.svg)
 # ===========================================================================
 
 def build_wire_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:

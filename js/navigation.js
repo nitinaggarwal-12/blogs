@@ -32,7 +32,7 @@
 
         // Tab 1 Patterns: sync ?tab=patterns&ws=...&doc=...
         if (tab === 'patterns') {
-          const ws = opts.ws || (typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'WS1');
+          const ws = opts.ws || (typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'PATTERN_A');
           if (ws) params.set('ws', ws);
           if (opts.doc) {
             params.set('doc', opts.doc);
@@ -180,7 +180,7 @@
       if (!skipHistoryPush) {
         syncPortalUrl({
           tab: name,
-          ws: (name === 'patterns') ? (typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'WS1') : null,
+          ws: (name === 'patterns') ? (typeof activeHubWsKey !== 'undefined' ? activeHubWsKey : 'PATTERN_A') : null,
           doc: (name === 'patterns') ? (typeof activeHubDocPath !== 'undefined' ? activeHubDocPath : null) : null,
           hash: ''
         });
@@ -226,7 +226,7 @@
 
         // If on overview tab and one-pager page specified
         if (tab === 'overview' && typeof window.filterOverviewOnePager === 'function') {
-          window.filterOverviewOnePager(page || 'WS1', null, true);
+          window.filterOverviewOnePager(page || 'PATTERN_A', null, true);
         }
 
         // Anchor scroll if hash exists
@@ -280,18 +280,18 @@
         'core-cymbal-agent/governance': 'core-cymbal-agent/governance/hop1_edge_identity_pep.py',
         'core-cymbal-agent/agents': 'core-cymbal-agent/agents/shared_diagnostic_agent.py',
         'core-cymbal-agent/mcp_servers': 'core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py',
-        'diagrams': 'diagrams/ws1-5hop-governance-baseline.drawio',
+        'diagrams': 'diagrams/pattern-a-5hop-governance-baseline.drawio',
         'diagrams/vision_metadata': 'diagrams/diagram_e2e_flows.json',
         'scripts/blueprints_ext': 'scripts/blueprints_ext/arch_center_blueprints.py',
         'slides': 'slides/slides_manifest.json',
-        'workstream-2-pattern-a-pooled/2.3-solution-implementation': 'workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_agent_service.py',
-        'workstream-2-pattern-a-pooled/2.6-terraform-starter': 'workstream-2-pattern-a-pooled/2.6-terraform-starter/main.tf',
-        'workstream-3-pattern-b-siloed/3.3-solution-implementation': 'workstream-3-pattern-b-siloed/3.3-solution-implementation/siloed_agent_service.py',
-        'workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint': 'workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf',
-        'workstream-4-pattern-c-hybrid': 'workstream-4-pattern-c-hybrid/4.1-case-study-and-solution-architecture.md',
-        'workstream-4-pattern-c-hybrid/4.3-solution-implementation': 'workstream-4-pattern-c-hybrid/4.3-solution-implementation/hybrid_router_service.py',
-        'workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite': 'workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/tier_migration_orchestrator.py',
-        'workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint': 'workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf'
+        'pattern-a-pooled/solution-implementation': 'pattern-a-pooled/solution-implementation/pooled_agent_service.py',
+        'pattern-a-pooled/terraform-starter': 'pattern-a-pooled/terraform-starter/main.tf',
+        'pattern-b-sovereign-silo/solution-implementation': 'pattern-b-sovereign-silo/solution-implementation/siloed_agent_service.py',
+        'pattern-b-sovereign-silo/terraform-silo-blueprint': 'pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf',
+        'pattern-c-hybrid-psc': 'pattern-c-hybrid-psc/case-study-and-solution-architecture.md',
+        'pattern-c-hybrid-psc/solution-implementation': 'pattern-c-hybrid-psc/solution-implementation/hybrid_router_service.py',
+        'pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite': 'pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/tier_migration_orchestrator.py',
+        'pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint': 'pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf'
       };
       if (dirAliases[clean]) {
         clean = dirAliases[clean];
@@ -383,7 +383,7 @@
     "marketplace_url": "https://console.cloud.google.com/marketplace/product/thoughtspot-public/thoughtspot-enterprise-saas-gcp?project=ramp-portal-dev",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/thoughtspot-spotter?format=json",
     "before_summary": "Live ThoughtSpot Cloud Executive Analytics Liveboard captured from team2.thoughtspot.cloud with live side-by-side console proof.",
-    "agentic_action_executed": "GEAP MCP tool query_thoughtspot_liveboard_rls (Target HXGGFMZBKE) enforces Hop 1-5 tenant isolation.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool query_thoughtspot_liveboard_rls (Target HXGGFMZBKE) enforces Hop 1-5 tenant isolation.",
     "after_summary": "Live ThoughtSpot Cloud Saved Answer analytics table proving governed multi-tenant BI query execution on team2.thoughtspot.cloud.",
     "has_live_capture": true,
     "before": {
@@ -419,7 +419,7 @@
     "marketplace_url": "https://www.sigmacomputing.com/free-trial",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/sigma-computing?format=json",
     "before_summary": "Commercial Sigma Computing 14-day Free Trial workbook awaiting interactive signup in an authenticated browser session.",
-    "agentic_action_executed": "GEAP MCP tool eval_sigma_workbook_rls (Target IZVODT083Q) enforces Hop 1-5 tenant isolation.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool eval_sigma_workbook_rls (Target IZVODT083Q) enforces Hop 1-5 tenant isolation.",
     "after_summary": "Once signed in, live Sigma Cloud workbook proofs attach automatically.",
     "has_live_capture": false,
     "before": null,
@@ -439,7 +439,7 @@
     "marketplace_url": "https://developer.servicenow.com/",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/servicenow-itsm?format=json",
     "before_summary": "Commercial ServiceNow Personal Developer Instance (PDI) awaiting interactive signup in an authenticated browser session.",
-    "agentic_action_executed": "GEAP MCP tool query_servicenow_change_records (Target ZS9VGYHBQL) enforces Hop 1-5 tenant isolation.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool query_servicenow_change_records (Target ZS9VGYHBQL) enforces Hop 1-5 tenant isolation.",
     "after_summary": "Verified ServiceNow ITSM change workspace screenshots attach automatically after PDI sign-in.",
     "has_live_capture": false,
     "before": null,
@@ -459,8 +459,8 @@
     "marketplace_url": "https://console.cloud.google.com/integration-connectors/connections?project=ramp-portal-dev",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/muse-poc?format=json",
     "before_summary": "Veeva Vault RIM requires an enterprise MSA (no public self-service trial) and is governed via Google Cloud Integration Connectors.",
-    "agentic_action_executed": "GEAP MCP tool sync_clinical_trial_edc_cohort (Target TWQU0KSRVF) enforces Hop 1-5 tenant isolation.",
-    "after_summary": "Live GCP Integration Connectors Console capture (ws5_before_connectors_baseline.png) and AWS AgentCore 30/30 KMS ECDSA receipts provide live control-plane proof.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool sync_clinical_trial_edc_cohort (Target TWQU0KSRVF) enforces Hop 1-5 tenant isolation.",
+    "after_summary": "Live GCP Integration Connectors Console capture (decision_guide_before_connectors_baseline.png) and AWS AgentCore 30/30 KMS ECDSA receipts provide live control-plane proof.",
     "has_live_capture": false,
     "before": null,
     "after": null,
@@ -479,7 +479,7 @@
     "marketplace_url": "https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/salesforce-jira?format=json",
     "before_summary": "Live Atlassian Jira Cloud Scrum Board (BEFORE) showing unfiltered cross-project backlog issues on gcp-team-sbiarllr.atlassian.net.",
-    "agentic_action_executed": "GEAP MCP tool create_redacted_sfdc_jira_escalation (Target K5JAEFCQ6E) enforces Hop 1-5 3LO OAuth scope filtering & Cloud SDP redaction.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool create_redacted_sfdc_jira_escalation (Target K5JAEFCQ6E) enforces Hop 1-5 3LO OAuth scope filtering & Cloud SDP redaction.",
     "after_summary": "Live Atlassian Jira Cloud Scrum Board (AFTER) enforcing live 3LO scope query filter (textfields ~ \"3LO*\"), strictly isolating SCRUM-5 & SCRUM-6.",
     "has_live_capture": true,
     "before": {
@@ -492,8 +492,8 @@
       "sha256": "95ce12f87f1203636099c5fb0772391bb654210466005688d2bc95a41cf53e24"
     },
     "after": {
-      "filename": "ws4_after_jira_3lo_scoped_issue.png",
-      "rel_path": "screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png",
+      "filename": "pattern_c_after_jira_3lo_scoped_issue.png",
+      "rel_path": "screenshots/verified-cloud-console/pattern_c_after_jira_3lo_scoped_issue.png",
       "http_status": 200,
       "page_title": "Atlassian Jira Cloud \u2014 3LO Scope Filtered Board (AFTER)",
       "width": 2880,
@@ -515,7 +515,7 @@
     "marketplace_url": "https://console.cloud.google.com/marketplace/product/databricks-prod/databricks?project=ramp-portal-dev",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/databricks-unity?format=json",
     "before_summary": "Databricks on Google Cloud Marketplace (14-Day Free Trial / PAYG) ready for interactive browser provisioning.",
-    "agentic_action_executed": "GEAP MCP tool execute_uc_genie_federated_sql (Target TERCK8SLBP) enforces Hop 1-5 tenant isolation.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool execute_uc_genie_federated_sql (Target TERCK8SLBP) enforces Hop 1-5 tenant isolation.",
     "after_summary": "Verified Unity Catalog SQL warehouse screenshots attach automatically after GCP SSO and Marketplace provisioning.",
     "has_live_capture": false,
     "before": null,
@@ -535,7 +535,7 @@
     "marketplace_url": "https://console.cloud.google.com/marketplace/browse?q=Snowflake&project=ramp-portal-dev",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/snowflake-cortex?format=json",
     "before_summary": "Snowflake AI Data Cloud on Google Cloud Marketplace (30-Day Free Trial / PAYG) ready for interactive browser provisioning.",
-    "agentic_action_executed": "GEAP MCP tool execute_cortex_analyst_sql (Target CCMDEVZV2S) enforces Hop 1-5 tenant isolation.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool execute_cortex_analyst_sql (Target CCMDEVZV2S) enforces Hop 1-5 tenant isolation.",
     "after_summary": "Verified Snowsight Cortex SQL screenshots attach automatically after GCP SSO and Marketplace provisioning.",
     "has_live_capture": false,
     "before": null,
@@ -555,8 +555,8 @@
     "marketplace_url": "https://console.cloud.google.com/integration-connectors/connections?project=ramp-portal-dev",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/workday-raas?format=json",
     "before_summary": "Workday Enterprise HCM requires an enterprise MSA (no public self-service trial) and is governed via Google Cloud Integration Connectors.",
-    "agentic_action_executed": "GEAP MCP tool fetch_compensation_raas_report (Target RAOTMUMJTZ) enforces Hop 1-5 tenant isolation.",
-    "after_summary": "Live GCP Integration Connectors Console capture (ws5_before_connectors_baseline.png) and AWS AgentCore 30/30 S3 ledger provide live control-plane proof.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool fetch_compensation_raas_report (Target RAOTMUMJTZ) enforces Hop 1-5 tenant isolation.",
+    "after_summary": "Live GCP Integration Connectors Console capture (decision_guide_before_connectors_baseline.png) and AWS AgentCore 30/30 S3 ledger provide live control-plane proof.",
     "has_live_capture": false,
     "before": null,
     "after": null,
@@ -575,7 +575,7 @@
     "marketplace_url": "https://console.cloud.google.com/marketplace/browse?q=Datadog&project=ramp-portal-dev",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/datadog-sre?format=json",
     "before_summary": "Datadog on Google Cloud Marketplace (14-Day Free Trial / PAYG) ready for interactive browser signup.",
-    "agentic_action_executed": "GEAP MCP tool query_tenant_apm_logs (Target G767QR3TQZ) enforces Hop 1-5 tenant isolation.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool query_tenant_apm_logs (Target G767QR3TQZ) enforces Hop 1-5 tenant isolation.",
     "after_summary": "Verified Datadog APM and Log Explorer screenshots attach automatically after GCP SSO and Marketplace signup.",
     "has_live_capture": false,
     "before": null,
@@ -595,7 +595,7 @@
     "marketplace_url": "https://developer.okta.com/signup/",
     "s3_ledger_outcome_url": "https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/crowdstrike-okta?format=json",
     "before_summary": "Okta Integrator Free Plan and CrowdStrike Falcon 15-Day Free Trial ready for interactive browser tenant signup.",
-    "agentic_action_executed": "GEAP MCP tool contain_xdr_host_with_dpop (Target C7EYM614F2) enforces Hop 1-5 tenant isolation.",
+    "agentic_action_executed": "Gemini Enterprise MCP tool contain_xdr_host_with_dpop (Target C7EYM614F2) enforces Hop 1-5 tenant isolation.",
     "after_summary": "Verified Okta / CrowdStrike admin screenshots attach automatically after signup.",
     "has_live_capture": false,
     "before": null,

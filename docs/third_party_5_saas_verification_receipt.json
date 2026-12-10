@@ -1488,7 +1488,7 @@
             "bq_target_table": "bbar-138hf0.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities"
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://cymbal/thoughtspot-spotter-bi-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -1646,7 +1646,7 @@
             "bq_target_table": "bbar-138hf0.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities"
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://cymbal/sigma-computing-workbooks-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -1796,7 +1796,7 @@
             "token_vault_key_template": "{tenant_id}:{user_principal}:mcp://retailstream/servicenow-itom-3lo"
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://retailstream/servicenow-itom-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -1920,7 +1920,7 @@
             "gxp_21cfr11_kms_key": "projects/bbar-138hf0/locations/us-west1/keyRings/cymbal-multi-tenant-kr/cryptoKeys/adk-agent-signing-key"
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://finvault/veeva-muse-clinical-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -2060,7 +2060,7 @@
             ]
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://finvault/salesforce-jira-escalation-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -2193,7 +2193,7 @@
             ]
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://cymbal/databricks-unity-catalog-genie-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -2345,7 +2345,7 @@
             "cortex_semantic_model_bucket": "s3://cymbal-snowflake-cortex/${tenant_id}_semantic_model.yaml"
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -2490,7 +2490,7 @@
             ]
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://finvault/workday-hcm-financials-raas-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -2616,7 +2616,7 @@
             "hop4_indirect_log_injection_guard": true
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://cymbal/datadog-observability-sre-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -2743,7 +2743,7 @@
             "enforce_pattern_b_cmek_killswitch": true
           },
           "setup_steps": [
-            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf`.",
+            "1. Provision dedicated silo project (`cymbal-finvault-silo-prod`, backed by `bbar-138hf0`) via `pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`.",
             "2. Add `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` egress target to VPC Service Controls perimeter `perimeter_finvault_sovereign` and bind IAM PAB.",
             "3. Bind Cloud KMS CMEK key (`finvault-silo-cmek` vs revoked `medcore-revoked-cmek` in `cymbal-multi-tenant-kr`) to Hop 3 Memory Bank, BigQuery/AlloyDB, and 3LO Token Vault."
           ],
@@ -2918,7 +2918,7 @@
             "bq_target_table": "bbar-138hf0.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities"
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://cymbal/thoughtspot-spotter-bi-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/thoughtspot-spotter-bi-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3070,7 +3070,7 @@
             "bq_target_table": "bbar-138hf0.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities"
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://cymbal/sigma-computing-workbooks-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/sigma-computing-workbooks-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3214,7 +3214,7 @@
             "token_vault_key_template": "{tenant_id}:{user_principal}:mcp://retailstream/servicenow-itom-3lo"
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://retailstream/servicenow-itom-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://retailstream/servicenow-itom-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3332,7 +3332,7 @@
             "gxp_21cfr11_kms_key": "projects/bbar-138hf0/locations/us-west1/keyRings/cymbal-multi-tenant-kr/cryptoKeys/adk-agent-signing-key"
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://finvault/veeva-muse-clinical-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/veeva-muse-clinical-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3466,7 +3466,7 @@
             ]
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://finvault/salesforce-jira-escalation-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/salesforce-jira-escalation-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3593,7 +3593,7 @@
             ]
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://cymbal/databricks-unity-catalog-genie-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/databricks-unity-catalog-genie-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3739,7 +3739,7 @@
             "cortex_semantic_model_bucket": "s3://cymbal-snowflake-cortex/${tenant_id}_semantic_model.yaml"
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3878,7 +3878,7 @@
             ]
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://finvault/workday-hcm-financials-raas-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/workday-hcm-financials-raas-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -3998,7 +3998,7 @@
             "hop4_indirect_log_injection_guard": true
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://cymbal/datadog-observability-sre-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/datadog-observability-sre-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
@@ -4119,7 +4119,7 @@
             "enforce_pattern_b_cmek_killswitch": true
           },
           "setup_steps": [
-            "1. Deploy Hub & PSC Spoke via `workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
+            "1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
             "2. Register `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
             "3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns."
           ],
