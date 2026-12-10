@@ -734,6 +734,53 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertIn("never replicates", s11_xml.lower())
             self.assertNotIn("Hop 4 trap", s11_xml)
 
+    def test_10_executive_navy_gdocs_styler_wired_and_valid(self) -> None:
+        from scripts import apply_executive_navy_gdocs_style as gdoc_navy
+
+        pub_src = (ROOT_DIR / "scripts/build_gcp_branded_blog_docs.py").read_text(encoding="utf-8")
+        self.assertIn("apply_executive_navy_to_gdoc_tab", pub_src, "build_gcp_branded_blog_docs.py must apply Executive Navy Slate natively to live Google Docs")
+
+        spec = gdoc_navy.load_spec()
+        sample_body = {
+            "content": [
+                {
+                    "startIndex": 1, "endIndex": 20,
+                    "paragraph": {
+                        "paragraphStyle": {"namedStyleType": "HEADING_2"},
+                        "elements": [{"startIndex": 1, "endIndex": 20, "textRun": {"content": "3. Session & Memory\n", "textStyle": {}}}],
+                    },
+                },
+                {
+                    "startIndex": 20, "endIndex": 21,
+                    "paragraph": {
+                        "paragraphStyle": {
+                            "namedStyleType": "NORMAL_TEXT",
+                            "borderLeft": {"dashStyle": "SOLID"},
+                            "borderRight": {"dashStyle": "SOLID"},
+                            "shading": {"backgroundColor": {}},
+                        },
+                        "elements": [{"startIndex": 20, "endIndex": 21, "textRun": {"content": "\n", "textStyle": {}}}],
+                    },
+                },
+                {
+                    "startIndex": 25, "endIndex": 80,
+                    "table": {
+                        "tableRows": [
+                            {"tableCells": [{"content": [{"startIndex": 28, "endIndex": 36, "paragraph": {"elements": [{"startIndex": 28, "endIndex": 36, "textRun": {"content": "Header\n", "textStyle": {}}}]}}]}]},
+                            {"tableCells": [{"content": [{"startIndex": 40, "endIndex": 48, "paragraph": {"elements": [{"startIndex": 40, "endIndex": 48, "textRun": {"content": "Row 1\n", "textStyle": {}}}]}}]}]},
+                        ]
+                    },
+                },
+            ]
+        }
+        reqs, stats = gdoc_navy.build_tab_style_requests(sample_body, "t.0", spec)
+        self.assertEqual(stats["headings"], 1)
+        self.assertEqual(stats["codeLines"], 1, "Blank code-block lines must retain continuous Navy left accent bar")
+        self.assertEqual(stats["tables"], 1)
+        raw_dump = json.dumps(reqs)
+        self.assertNotIn("tableHeader", raw_dump, "Pageless tabs disallow tableHeader in updateTableRowStyle")
+        self.assertIn("0.1059", raw_dump, "Executive Navy #1B365D RGB missing from generated Google Docs requests")
+
 
 if __name__ == "__main__":
     unittest.main()
