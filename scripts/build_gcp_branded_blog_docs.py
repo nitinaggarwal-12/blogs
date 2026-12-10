@@ -1074,6 +1074,16 @@ def _import_markdown_into_tab(
             timeout_s=360,
             attempts=3,
         )
+        # Apply canonical Executive Navy Slate design system directly to the live Google Doc tab
+        try:
+            from apply_executive_navy_gdocs_style import apply_executive_navy_to_gdoc_tab as _apply_gdoc_navy
+        except ImportError:
+            from scripts.apply_executive_navy_gdocs_style import apply_executive_navy_to_gdoc_tab as _apply_gdoc_navy
+        _gdoc_stats = _apply_gdoc_navy(doc_id, tab_id)
+        print(
+            f"   🎨 [{key}:{tab_id}] Applied canonical Executive Navy Slate style to live Google Doc "
+            f"(hdrs={_gdoc_stats['headings']}, tbls={_gdoc_stats['tables']}, code={_gdoc_stats['codeLines']}, reqs={_gdoc_stats['rawRequests']})"
+        )
         return expected_images
 
 
