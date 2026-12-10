@@ -8,7 +8,7 @@ target_audience: "B2B SaaS CTOs, Platform Architects, Security Engineers, and AI
 reading_time: "14 min read"
 tags: ["Gemini", "Pattern A Pooled", "ADK", "Agent Sandboxes", "Memory Bank", "Auth Manager", "AlloyDB", "Model Armor", "Cloud DLP", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
-diagrams: ["ws2-pattern-a-pooled", "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane", "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane"]
+diagrams: ["ws2-pattern-a-pooled", "ws2-pattern-a-pooled-v7-topology", "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane", "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane"]
 editable_slides: "slides/ws2-12slide-visual-deck.pptx"
 status: "PUBLISH_READY"
 ---
@@ -52,16 +52,16 @@ Applying the **Disaggregated Brain** to **Cymbal CloudOps**, Figure 1 maps these
 
 ![Figure 1: Pooled Multi-Tenant Agent Platform Architecture for Cymbal CloudOps on Google Cloud](../diagrams/ws2-pattern-a-pooled.svg)
 
-*Figure 1: End-to-end Google Cloud reference architecture for Cymbal CloudOps across Identity Platform and WIF, Application / API Ingress Gateway, Cloud Run stateless orchestrators, Agent Sandboxes, Auth Manager Vault, Agent Registry and Egress Agent Gateway, Memory Bank, and AlloyDB.*
+*Figure 1: End-to-end Google Cloud reference architecture for Cymbal CloudOps across Customer BYO IdP Federation (Okta / Entra ID / Ping via Cloud Identity Platform or issuer-bound JWKS), Application / API Ingress Gateway, Cloud Run stateless orchestrators, Agent Sandboxes, Auth Manager Vault (2LO Cloud STS workload identity + 3LO OAuth), Agent Registry and Egress Agent Gateway, Memory Bank, and AlloyDB.*
 
 End to end, running this pooled SRE platform in production combines **six core subsystems** in request-flow order, wrapped by one horizontal trust and governance fabric across every layer (Figure 1):
 
-- **Cross-Cutting Identity, Security & Networking Fabric:** **Identity Platform + WIF**, **Application / API Ingress Gateway**, **Agent-to-Anywhere Egress Agent Gateway**, **The Vault (Auth Manager & Out-of-Process Credential Broker)**, **Model Armor**, and **Cloud Data Loss Prevention (Cloud DLP)** enforce authentication, authorization, encryption, network policy, and audit logging across every subsystem below (Sections 1 and 4).
-- **1. Service & Ingress Layer:** The console and API edge paired with the **Application / API Ingress Gateway (Cloud Run + IAP / Apigee)** authenticate Priya's corporate SSO login, verify DPoP proofs, and sign the short-lived context token (Section 1).
+- **Cross-Cutting Identity, Security & Networking Fabric:** **Customer BYO IdP Federation (Cloud Identity Platform / direct OIDC & SAML JWKS)**, **Application / API Ingress Gateway**, **Agent-to-Anywhere Egress Agent Gateway**, **The Vault (Auth Manager & Out-of-Process Credential Broker with 2LO Cloud STS workload identity and 3LO OAuth)**, **Model Armor**, and **Cloud Data Loss Prevention (Cloud DLP)** enforce authentication, authorization, encryption, network policy, and audit logging across every subsystem below (Sections 1 and 4).
+- **1. Service & Ingress Layer:** The console and SDK sit upstream of the **Application / API Ingress Gateway (Cloud Run / Apigee; optional IAP with Identity Platform)** and inline **SaaS Service Endpoint (Authz PDP)**, where gateway/Apigee/Envoy middleware invokes **Customer BYO IdP Federation** (OIDC/SAML JWKS), verifies RFC 9449 DPoP proofs, reads cached entitlements (configured out-of-band by the **Admin Control Plane**), and signs the short-lived `ctx+jwt` envelope (Section 1). Headless API callers invoke the API Ingress Gateway directly.
 - **2. Agent Registry (Attached to Egress Governance):** The policy decision point governing catalog entitlements, tier limits, encryption key bindings, and active MCP tools per tenant and role. Request-level policy enforcement (CEL expressions and HTTP deny rules) executes at the **Agent-to-Anywhere Egress Agent Gateway** (Sections 2 and 4).
-- **3. Compute Subsystem:** **The Brain** (stateless turn orchestrator) handles multi-tenant reasoning while **The Hands** (**Agent Sandboxes**) execute untrusted diagnostic scripts out-of-process (Section 2).
-- **4. Session & Memory Subsystem:** **Cloud Firestore** (Cloud KMS CMEK) checkpoints active turns while scoped **Memory Bank** serves bounded long-term recall (Section 3).
-- **5. Model Inference Subsystem:** **Governed Gemini Model Routing**, shared prefix caching, and **Memorystore for Redis** quota bulkheads protect latency and token budgets across tiers (Section 4).
+- **3. Compute Subsystem:** **The Brain** (stateless turn orchestrator) handles multi-tenant reasoning while **The Hands** (**Agent Sandboxes**) execute untrusted diagnostic scripts out-of-process with zero standing credentials (Section 2).
+- **4. Session & Memory Subsystem (Hub Data-Plane State):** **Cloud Firestore** (shared platform Cloud KMS + app-layer per-tenant AEAD DEKs; drop-in optional swap to **managed sessions in Gemini** or **AlloyDB**) checkpoints active turns while scoped **Memory Bank** serves bounded long-term recall (Section 3).
+- **5. Model Inference Subsystem:** An **AI Gateway (Apigee / LiteLLM)** routing to **Model Garden** (**Gemini**, Claude, Llama, and open/3P models; optionally collapsed with the Egress Gateway on the LLM path), supported **Gemini** shared prefix caching, and **Memorystore for Redis** quota bulkheads protect latency and token budgets across tiers (Section 4).
 - **6. Data & SaaS Integration Subsystem:** **AlloyDB for PostgreSQL** (with row-level security, portable across Google Cloud databases) and delegated **Jira/ServiceNow** MCP tools ground diagnostics and remediation (Section 4).
 
 > [!NOTE]
@@ -73,28 +73,31 @@ To see how a platform architect builds, secures, and scales this stack without g
 
 Every pooled request starts at the trust boundary before touching an agent container or cloud resource. Instead of trusting tenant IDs from HTTP headers or sharing one coarse service account downstream, Cymbal derives tenant, user, and target agent identity cryptographically at ingress and enforces a three-layer lock before issuing any cloud or SaaS credential.
 
-### User Trigger & Pooled Corporate SSO (Identity Platform + WIF)
+### User Trigger & Customer BYO IdP Federation (OIDC / SAML)
 
-When Priya starts a diagnostic turn from the Cymbal console, CLI, or API, she signs in with FinVault's corporate SSO login using OpenID Connect (OIDC) or SAML. Syncing enterprise employees into Google Cloud IAM across hundreds of customers creates severe credential sprawl and operational friction, so Cymbal combines **Google Cloud Identity Platform** multi-tenancy with **Workload Identity Federation (WIF)**:
+When Priya starts a diagnostic turn from the Cymbal console, CLI, or API, she signs in with FinVault's own corporate Identity Provider (Okta, Microsoft Entra ID, Ping, or any standard OpenID Connect / SAML IdP). Syncing enterprise employees into Google Cloud IAM across hundreds of customers creates severe credential sprawl and operational friction, so Cymbal lets every enterprise tenant **bring its own IdP (BYO IdP)** via **Google Cloud Identity Platform** multi-tenancy or direct issuer-bound OIDC/SAML JWKS validation at ingress:
 
-- **Issuer-Bound Federation (Zero Directory Sync):** Each new tenant binds its corporate issuer and client audience (`1:1` with its tenant identifier) at the ingress gateway. Because identity derives strictly from the verified cryptographic signature and issuer binding, one enterprise's IdP is prevented from asserting a user inside another tenant. Onboarding a new enterprise tenant requires zero new compute or database clusters: bind the tenant's corporate OIDC issuer, provision its dedicated **Cloud KMS** key and per-tenant IAM service account, and register its catalog entitlements in **Agent Registry**.
-- **No Workforce Identity Federation or Per-Human GCP Service Accounts:** End users invoke Cymbal's SaaS application endpoints rather than direct Google Cloud IAM consoles. Enterprise employees never receive personal Google Cloud IAM principals; downstream Google Cloud resource access uses workload federation and per-tenant service accounts managed exclusively by **The Vault**.
+- **Issuer-Bound BYO IdP Federation (Zero Directory Sync):** Admins register each new tenant's corporate OIDC/SAML issuer and client audience (`1:1` with its tenant identifier) out-of-band via the **Admin Control Plane** into the tenant config store (outside the live request path). During initial interactive browser sign-in, Priya's browser redirects to FinVault's corporate IdP; on every subsequent runtime API call, requests hit the **API Ingress Gateway** first and Ingress invokes issuer-bound validation (tenants never call the federation service directly on the runtime path). Because tenant identity derives strictly from the verified cryptographic signature and issuer binding of the customer's IdP, one enterprise's IdP is prevented from asserting a user inside another tenant. Onboarding a new enterprise tenant requires zero Terraform runs and zero new compute or database clusters: register the tenant's corporate OIDC/SAML issuer, store its wrapped per-tenant AEAD Data Encryption Key (DEK, wrapped by the shared platform **Cloud KMS** key, or optional dedicated KMS key for Enterprise), and record its catalog entitlements in **Agent Registry**; relying on **single-binding attribute-based access control (ABAC) / IAM Credential Access Boundaries (CAB)** instead of per-tenant GCP Service Accounts so one shared project genuinely scales to **1,000+ tenants** without hitting Google Cloud's default 100 service-account soft quota, 1,500-principal allow-policy hard limit, or <=100 recommended conditional role bindings.
+- **Zero Per-Human GCP IAM (2LO Cloud STS / CAB Reserved for Workload Brokerage in The Vault):** End users invoke Cymbal's SaaS application endpoints rather than direct Google Cloud IAM consoles. Enterprise employees never receive personal Google Cloud IAM principals or Workforce Identity Federation seats; **2LO Cloud STS** (machine **Workload Identity** downscoped via **IAM Credential Access Boundaries**) is used strictly downstream by **The Vault** for workload-to-cloud access.
 
 ```yaml
-# WIF Pool Provider Attribute Mapping & Issuer Lock (FinVault Okta IdP)
-attribute_mapping:
-  google.subject: "assertion.sub"
-  attribute.tenant_id: "'finvault'"
-  attribute.user_role: "assertion.groups"
-attribute_condition: "assertion.iss == 'https://finvault.okta.com/oauth2/default'"
+# Tenant BYO IdP Issuer Lock & Claim Mapping (FinVault Corporate Okta IdP)
+tenant_id: "finvault"
+idp_provider: "oidc.finvault-okta"
+issuer_uri: "https://finvault.okta.com/oauth2/default"
+jwks_mode: "cloud_identity_platform_or_direct_oidc"
+claim_mapping:
+  sub: "assertion.sub"
+  tenant_id: "'finvault'" # Server-bound 1:1 from verified issuer, never caller header
+  user_role: "assertion.groups"
 ```
 
 ### Sender-Bound DPoP & Application / API Ingress Gateway
 
-Once the identity edge validates Priya's corporate SSO login, the **Application / API Ingress Gateway** prepares the internal trust envelope. The reference deployment runs this ingress boundary on **Cloud Run behind Identity-Aware Proxy (IAP)** and **Cloud Armor** for SaaS portals and upstream callers, with **Apigee** available as an optional enterprise API-management perimeter for external developer portals. Where teams want managed prompt-injection screening directly at the edge, a Google-managed **Client-to-Agent (CTA) Agent Gateway** can optionally front this ingress layer strictly for content authorization (**Model Armor**). Request authentication, DPoP verification, and Cloud KMS context-token signing remain in the Cloud Run, IAP, or Apigee ingress tier:
+On every runtime request from the **Cymbal Web Console & SDK** (or directly from headless API clients), the **Application / API Ingress Gateway** is the first hop reached. The reference deployment runs this ingress boundary on **Cloud Run** behind **Cloud Armor** (with optional **Identity-Aware Proxy (IAP)** paired with **Cloud Identity Platform** for external OIDC/SAML web portals, or **Apigee** for external API management). Because IAP does not natively validate RFC 9449 DPoP proofs (it emits `X-Goog-IAP-JWT-Assertion`), **Apigee, Envoy, or the FastAPI ingress middleware** performs DPoP (`ath`/`htm`/`htu`/`jti` replay) verification and invokes issuer-bound BYO IdP JWKS validation as a sidecar lookup, then hands off to the inline **SaaS Service Endpoint (Authz PDP)** (reading cached config populated out-of-band by the **Admin Control Plane**). Where teams want managed prompt-injection screening at the edge, a Google-managed **Client-to-Agent (CTA) Agent Gateway** can optionally sit **immediately after** API Ingress auth and DPoP verification (off the inline **SaaS Service Endpoint**, before **Pooled Agent Runtime**) strictly for **Model Armor** input content screening so unauthenticated floods cannot burn screening quota:
 
-- **DPoP Token Exchange & Header Hygiene:** Priya's browser or API client exchanges her IdP token once for a short-lived, configurable gateway access token bound via **Demonstrating Proof-of-Possession (DPoP)** to a cryptographic key only her session holds. Each subsequent request carries a single-use proof, while the gateway strips untrusted caller-supplied tenant headers and rejects caller-forged tenant fields.
-- **Cloud KMS Context Token Signing:** Using a non-exportable **Cloud Key Management Service (Cloud KMS)** hardware signing key held exclusively by the gateway, the ingress service signs a short-lived context token binding FinVault (`tenant_id`), Priya (`sub`, `user_role`), the entitled catalog agent (`agent_id`), and allowed scopes. It defers deep prompt and tool inspection to Section 4's outbound agent gateway, where full assembled tool payloads are visible:
+- **DPoP Token Exchange & Header Hygiene:** Priya's browser or API client exchanges her IdP token once for a short-lived, configurable gateway access token bound via **Demonstrating Proof-of-Possession (DPoP)** to a cryptographic key only her session holds. Each subsequent request carries a single-use proof (`jti` replay-checked at the ingress middleware), while the gateway strips untrusted caller-supplied tenant headers and rejects caller-forged tenant fields.
+- **Cloud KMS Context Token Signing:** Using a non-exportable asymmetric **Cloud Key Management Service (Cloud KMS)** signing key (platform software KMS, or optional **Cloud HSM** for the platform signing key; separate from per-tenant data CMEK in Patterns B/C) held exclusively by the inline **API Ingress / SaaS Service Endpoint (Authz PDP)** tier, the PDP signs a short-lived context token binding FinVault (`tenant_id`), Priya (`sub`, `user_role`), the entitled catalog agent (`agent_id`), and allowed scopes. It defers deep prompt and tool inspection to Section 4's outbound agent gateway, where full assembled tool payloads are visible:
 
 ```json
 {
@@ -106,7 +109,7 @@ Once the identity edge validates Priya's corporate SSO login, the **Application 
   "user_role": "sre_admin",
   "agent_id": "cymbal_shared_diagnostic_agent",
   "scope": ["2lo:cymbal.telemetry.read", "3lo:jira.incidents.write"],
-  "exp": 1794888000
+  "exp": 1797292800
 }
 ```
 
@@ -122,10 +125,14 @@ Most multi-tenant breaches happen when an application validates tenant identity 
 
 **The Vault** pairs **Auth Manager** with an out-of-process **Credential Broker** service in the reference deployment. At runtime, whenever **The Brain** (Section 2) needs cloud data or an external SaaS API during Priya's turn, it presents both the signed context token and its SPIFFE workload identity to **The Vault**, which returns two strictly scoped credential types:
 
-- **2LO Cloud Access (Infrastructure IAM Wall):** Mints a short-lived Google Cloud Security Token Service (STS) access token scoped exclusively to FinVault's deterministic per-tenant Cloud Service Account and **Cloud KMS** encryption key.
+- **2LO Cloud Access (Infrastructure IAM Wall via 2LO Cloud STS / IAM CAB):** Mints a short-lived Google Cloud Security Token Service (STS) workload identity token downscoped dynamically with **single-binding ABAC / IAM Credential Access Boundaries (CAB)** to FinVault's exact resource prefix and key policy; scaling past Google Cloud's 100 default service accounts per project quota and 1,500-principal / 100-recommended-conditional-binding allow-policy ceiling without provisioning one IAM service account per tenant (teams serving smaller tenant cells can optionally map one dedicated SA per tenant).
 - **3LO SaaS OAuth (User Consent Partition):** Checks out Priya's user-bound external OAuth handle (Jira or ServiceNow) from a consent vault partitioned strictly by `(tenant_id, user_id, required_scope)`, blocking any cross-tenant or coworker token misuse.
 
 To reduce repeated STS exchange latency on multi-step tool chains without bypassing per-tenant scoping, **The Vault** caches brokered tokens strictly by `(tenant, agent, scope)` with automatic pre-expiry refresh. Agent suspension or tenant offboarding immediately revokes cached credentials and disables **Cloud KMS** decryption access across replicas. Downstream gates also check tenant active status against a shared revocation store (**Cloud Firestore** or **Memorystore for Redis**), failing closed immediately even before a short-lived context token expires.
+
+![Figure 2: End-to-End Pattern A Pooled Request, Control Plane & 4-Target Egress Topology (v7)](../diagrams/ws2-pattern-a-pooled-v7-topology.svg)
+
+*Figure 2: End-to-end Pattern A request and trust topology tracing `<JWT+DPoP>` runtime requests directly into the mandatory API Ingress Gateway (Cloud Run / Apigee; optional IAP + Identity Platform; DPoP verified in middleware), which invokes Customer BYO IdP Federation (Okta / Entra ID / Ping via Cloud Identity Platform or issuer-bound JWKS) as a verification sidecar, routes to the inline SaaS Service Endpoint (Authz PDP) reading cached config written out-of-band by the Admin Control Plane (plus KMS `ctx+jwt` minting and optional Client-to-Agent [CTA] Model Armor input screening), runs Disaggregated Brain & Hands (gVisor Sandboxes) with co-located Hub data-plane stores (Firestore active sessions (opt. Managed Sessions / AlloyDB) Memory Bank, and GCS Runtime Skills), brokers 2LO STS / CAB (ABAC) + 3LO OAuth + SPIFFE mTLS via Auth Manager (The Vault), enforces Agent Registry CEL policy at the mandatory Egress Agent Gateway, and governs all four target classes (AlloyDB/Cloud SQL shared-role FORCE RLS, Spanner FGAC + `DEFINER` views & BigQuery lookup-table RAP; Pooled MCP Servers; AI Gateway [Apigee / LiteLLM] → Model Garden across Gemini, Claude, Llama & open/3P; and Enterprise SaaS & Pooled A2A).*
 
 ## 2. Compute & Execution: Stateless Turn Orchestrator, Agent Sandboxes & Dynamic Skills
 
@@ -148,15 +155,15 @@ A common misconception is that load-balancer session affinity (sticky routing) o
 - **Sticky routing does not isolate SRE sessions:** Affinity cookies only attempt to route Priya's follow-up turn back to the same Cloud Run replica. They do not stop a **RetailStream** SRE's diagnostic turn from landing on that exact same replica milliseconds later.
 - **Single-concurrency containers reuse warm process heaps:** Even with one active request at a time, RetailStream's SRE turn reuses the same warm container process and filesystem where FinVault's payment-API diagnostics just ran unless dirty memory pages are reclaimed or execution is isolated out-of-process.
 
-Figures 2 and 3 illustrate the two complementary isolation patterns Cymbal uses to keep shared compute fast and clean across stateless and stateful workloads:
+Figures 3 and 4 illustrate the two complementary isolation patterns Cymbal uses to keep shared compute fast and clean across stateless and stateful workloads:
 
-![Figure 2: Stateless Per-Turn Copy-on-Write Pre-Fork and Sandbox Execution Flow](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg)
+![Figure 3: Stateless Per-Turn Copy-on-Write Pre-Fork and Sandbox Execution Flow](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg)
 
-*Figure 2: Stateless turn execution flow pairing lightweight orchestration with one-turn Copy-on-Write worker reclamation and out-of-process gVisor sandbox execution.*
+*Figure 3: Stateless turn execution flow pairing lightweight orchestration with one-turn Copy-on-Write worker exit (preloading pure read-only imports only and initializing gRPC/TLS/DB clients strictly `post_fork()`, reclaiming process RAM on `sys.exit(0)`, and explicitly unlinking a per-turn `TMPDIR` or using a private mount namespace, since exiting a process alone does not remove shared `/tmp` files) and out-of-process gVisor sandbox execution.*
 
-![Figure 3: Per-Session Warm-Pool Sandbox Claim and Irreversible Tenant Latch Flow](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg)
+![Figure 4: Per-Session Warm-Pool Sandbox Claim and Irreversible Tenant Latch Flow](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg)
 
-*Figure 3: Stateful multi-turn session sandbox flow claiming a pre-warmed gVisor sandbox, latching it irreversibly to Priya's verified tenant and session (`HTTP 403` on any foreign caller), and destroying the sandbox on session close without recycling it to the pool.*
+*Figure 4: Stateful multi-turn session sandbox flow claiming a generic, zero-credential pre-warmed gVisor sandbox, latching it irreversibly to Priya's verified tenant and session (`HTTP 403` on any foreign caller), and destroying the sandbox on session close without recycling it to the pool.*
 
 By keeping **The Brain** strictly for lightweight orchestration while running FinVault's log parsers and runbook scripts inside **The Hands**, any stateless orchestrator replica can serve Priya's next turn at high concurrency with sub-second warm starts. If a sandbox restarts mid-outage, **The Brain** rehydrates cleanly from external session storage without losing conversation history or risking cross-tenant heap exposure.
 
@@ -175,7 +182,7 @@ When Priya asks her follow-up question (*"Is this like last month's payment-gate
 
 ### Active Session State: Cloud Firestore & Managed Sessions in Gemini
 
-To keep multi-turn investigations consistent across any stateless orchestrator replica, Cymbal persists active session history externally in **Cloud Firestore** (or managed **sessions in Gemini**) partitioned by `{tenant_id}:{user_id}:{session_id}`. Every session record uses **Authenticated Encryption with Associated Data (AEAD) envelope encryption** under FinVault's dedicated **Cloud KMS Customer-Managed Encryption Key (CMEK)** bound cryptographically to `(tenant, user, scope, key)` and screened on read for indirect prompt injection. If a sandbox restarts or a load balancer routes turn two to a different Cloud Run container, Priya's session resumes cleanly without sticky routing.
+To keep multi-turn investigations consistent across any stateless orchestrator replica without sticky routing, Cymbal persists active session history in a **data-plane store co-located in the shared Hub alongside compute**: **Cloud Firestore** partitioned by `{tenant_id}:{user_id}:{session_id}` (with **managed sessions in Gemini** or **AlloyDB / Spanner** as drop-in alternatives behind a pluggable session-store interface). Why **Cloud Firestore** as the framework-agnostic default? Active turns are bursty, schema-evolving JSON/document payloads fetched by direct composite key rather than relational joins; serverless scaling and native document-level TTL fit well, chatty per-turn checkpoints stay off **AlloyDB/PostgreSQL** connection pools, and it reuses Firestore already provisioned for `Tenant Config & Quotas`. Because Cloud Firestore natively encrypts at rest with one CMEK key per database (not one KMS key per document), the orchestrator applies **application-layer Authenticated Encryption with Associated Data (AEAD) envelope encryption** (e.g., AES-256-GCM / Tink) under FinVault's per-tenant DEK; wrapped by the shared platform **Cloud KMS** key in Pattern A, or dedicated CMEK when promoted; bound cryptographically to `(tenant, user, scope, key)` and screened on read for indirect prompt injection. *(Teams standardizing purely on managed Gemini primitives can swap directly to **managed sessions in Gemini** beside Memory Bank to eliminate app-layer AEAD plumbing; note that `examples/blog-02-pattern-a-pooled` uses Firestore specifically for the atomic RPM bulkhead.)*
 
 ### Long-Term Memory: Memory Bank Isolation
 
@@ -185,7 +192,7 @@ For cross-week recall without context bloat, **Memory Bank in Gemini** retrieves
 
 #### Control 1: Exact-Match Scopes & Isolated Consolidation
 
-Every memory is saved with a **scope** dictionary of up to five key-value labels populated strictly by server-verified context token claims (never by model output):
+Every memory is saved with a **4-key scope** dictionary (Memory Bank supports up to five key-value labels) populated strictly by server-verified context token claims (never by model output):
 
 ```json
 {
@@ -200,7 +207,7 @@ Lookups perform exact matching with zero wildcards, so a prompt-injected turn ca
 
 #### Control 2: Cloud IAM `memoryScope` CEL Enforcement
 
-Because application code could contain a bug that constructs the wrong scope label, **Memory Bank** exposes each request's scope attributes directly to **Google Cloud IAM**. Attaching a **Common Expression Language (CEL)** condition to `roles/aiplatform.memoryUser` binds FinVault's brokered 2LO service account to FinVault's own tenant and agent scope at the cloud perimeter, returning `403 PERMISSION_DENIED` on any cross-tenant read or write:
+Because application code could contain a bug that constructs the wrong scope label, **Memory Bank** exposes each request's scope attributes directly to **Google Cloud IAM**. Attaching a **Common Expression Language (CEL)** condition to `roles/aiplatform.memoryUser` binds workload access to the tenant and agent scope at the cloud perimeter (`Tenant ∩ Agent`; while `user_id` and `lob` are enforced by **Control 1**, since end users hold zero per-human GCP IAM principals), returning `403 PERMISSION_DENIED` on any cross-tenant read or write. *(At 1,000+ tenants per shared project, enforce this via **single-binding dynamic ABAC / IAM Credential Access Boundaries** rather than one static conditional role binding per `(tenant, agent)` pair to stay within Google Cloud IAM's 1,500-principal hard limit and <=100 recommended conditional bindings.)*
 
 ```cel
 api.getAttribute('aiplatform.googleapis.com/memoryScope', {})['tenant_id'] == 'finvault' &&
@@ -217,22 +224,23 @@ With FinVault's past outage context hydrated, Priya's turn calls **Gemini** to s
 
 ### Agent-to-Anywhere Egress Agent Gateway & AI Guardrails
 
-Because the platform cannot predict at login which model tier, MCP server, or third-party SaaS endpoint an agent will call mid-turn, every outbound call from **The Brain** or **The Hands** routes through the **Agent-to-Anywhere Egress Agent Gateway**. This egress boundary is where **Agent Registry** request-policy enforcement executes (including CEL expressions, tool allowlists, and HTTP deny rules). In the local-first companion repository ([`pooled-multi-tenant-agents`](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)), Python runtime interceptors and in-memory token buckets model these outbound checks cleanly without requiring cloud dependencies, mapping in production to **ADK** interceptors, **Memorystore for Redis** (or **Firestore** atomic bulkheads in `examples/blog-02-pattern-a-pooled`), and **Managed Agent Gateway (Preview)** paired with **Agent Registry** policies and **Cloud Load Balancing Service Extensions**:
+Because the platform cannot predict at login which model tier, MCP server, or third-party SaaS endpoint an agent will call mid-turn, every outbound call from **The Brain** or **The Hands** routes through the **Agent-to-Anywhere Egress Agent Gateway**. This egress boundary is where **Agent Registry** request-policy enforcement executes (including CEL expressions, tool allowlists, and HTTP deny rules). In our runnable companion starter (`examples/blog-02-pattern-a-pooled`), Python runtime interceptors and **Firestore** atomic bulkheads model these outbound checks cleanly, mapping in production to **ADK** interceptors, **Memorystore for Redis**, and **Managed Agent Gateway (Preview)** paired with **Agent Registry** policies and **Cloud Load Balancing Service Extensions**:
 
 - **AI Security Screening (Model Armor & Cloud DLP):** **Model Armor** inspects outbound prompts and inbound tool responses for prompt or indirect SQL injection. In parallel, **Cloud Data Loss Prevention (Cloud DLP)** redacts sensitive fields (payment card numbers, IBANs, SSNs, routing numbers) before data reaches models or third-party APIs.
 - **Noisy-Neighbor Quota Bulkheads (Memorystore for Redis):** Atomic token-bucket rate limits in **Memorystore for Redis** enforce each tenant's per-minute request (RPM), token (TPM), thinking-budget, and session turn caps, paired with targeted per-tenant key eviction on offboarding rather than global cache flushes. If **RetailStream** launches a flash-sale burst that saturates its Standard-tier bucket, Cymbal returns `HTTP 429` cleanly without starving **FinVault Bank**'s Enterprise latency targets.
 
-### Governed Gemini Model Routing & Shared Prefix Caching
+### AI Gateway (Apigee / LiteLLM), Model Garden Routing & Shared Gemini Prefix Caching
 
-Both Standard and Enterprise tiers run on a shared default **Gemini** model configured with tier-clamped thinking budgets and schema trimming for fast lookups, escalating mid-turn to a frontier **Gemini** reasoning advisor at most once per turn when deep root-cause synthesis is needed. To cut inference latency and token consumption without risking cross-tenant leakage, per-model [context caching in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview) stores strictly static, provider-authored system prompts, tool schemas, and baseline skills. As of November 2026, supported **Gemini** models offer **4,096-token minimum** immutable prefixes for **up to a 90% discount on cached input tokens** (per Google Cloud documentation), while tenant-specific custom skills and retrieved memories are injected post-prefix per turn.
+While the **Egress Agent Gateway** is the *agent-level* Policy Enforcement Point governing all four outbound classes (DBs, MCP tools, models, and SaaS/A2A), inference requests exit through an **AI Gateway (Apigee or LiteLLM)** in front of **Model Garden** to mediate across **Gemini**, **Claude**, **Llama**, and open/3P models; handling API normalization, fallback chains, regional failover, and tier-clamped thinking budgets. *(In production, teams can keep these layers separate or unify both on the LLM path inside a single gateway tier such as Apigee.)* To cut inference latency and token consumption without risking cross-tenant leakage, per-model [context caching in Gemini](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching) lives inside **Gemini model-serving infrastructure** (*not* in Memorystore for Redis, which stores only RPM/TPM counters and lightweight cache-handle/TTL metadata) and caches strictly static, provider-authored system prompts, tool schemas, and baseline skills. As of November 2026, supported **Gemini** models offer **4,096-token minimum** immutable prefixes for **up to a 90% discount on cached input tokens** (per Google Cloud documentation; discount terms apply to supported Gemini models rather than all third-party Model Garden models), while tenant-specific custom skills and retrieved memories are injected post-prefix per turn.
 
 ### Multi-Tenant Data Layer & Enterprise SaaS Actions
 
 At the bottom of the call path sit enterprise telemetry stores and customer SaaS workflows, both verified independently against the signed context envelope.
 
-**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, opens a zero-password per-tenant IAM database connection under a non-bypass database role (defined in [`pooled_gateway_and_rls.sql`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql)), and sets transaction-scoped session claims under forced row-level security. *(PostgreSQL requires at least one `PERMISSIVE` base policy alongside any `AS RESTRICTIVE` write-RBAC policy; a table with only `RESTRICTIVE` policies denies all rows.)*
+**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, borrows a pooled transaction connection via **PgBouncer** authenticating under **one shared, non-bypass IAM service role** (`cymbal_mcp_app`, defined in [`pooled_gateway_and_rls.sql`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql)); rather than separate per-tenant IAM DB users, because PgBouncer keys backend pools by `(database, user)` and separate users would defeat ~50× connection fan-in; and sets transaction-scoped session claims under forced row-level security. *(PostgreSQL requires at least one `PERMISSIVE` base policy alongside any `AS RESTRICTIVE` write-RBAC policies, and `AS RESTRICTIVE` policies must cover **every** granted write command; both `INSERT` and `UPDATE`; so a `read_only_analyst` cannot insert rows. Keep custom per-tenant agent entitlements in a metadata lookup table or signed claim scope rather than hardcoding tenant-specific agent names inside pooled DDL.)*
 
 ```sql
+CREATE EXTENSION IF NOT EXISTS vector;
 ALTER TABLE agent_episodic_memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE agent_episodic_memory FORCE ROW LEVEL SECURITY;
 
@@ -243,12 +251,24 @@ CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
   USING (
     tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
     AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer', 'read_only_analyst')
-    AND current_setting('app.current_agent_id', true) IN ('cymbal_shared_diagnostic_agent', 'finvault_regulatory_escalation_agent')
+    AND current_setting('app.current_agent_id', true) IN ('cymbal_shared_diagnostic_agent', 'cymbal_regulatory_compliance_agent')
   )
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''));
+  WITH CHECK (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+    AND current_setting('app.current_agent_id', true) IN ('cymbal_shared_diagnostic_agent', 'cymbal_regulatory_compliance_agent')
+  );
 
--- 2. RESTRICTIVE write RBAC policy: blocks read_only_analyst mutations
-CREATE POLICY tenant_memory_write_rbac_policy ON agent_episodic_memory
+-- 2. RESTRICTIVE write RBAC policies: block read_only_analyst INSERT and UPDATE mutations
+CREATE POLICY tenant_memory_insert_rbac_policy ON agent_episodic_memory
+  AS RESTRICTIVE
+  FOR INSERT
+  WITH CHECK (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+  );
+
+CREATE POLICY tenant_memory_update_rbac_policy ON agent_episodic_memory
   AS RESTRICTIVE
   FOR UPDATE
   USING (
@@ -268,14 +288,14 @@ BEGIN;
 COMMIT;
 ```
 
-The table below shows how Cymbal's data-lock pattern maps identically across Google Cloud database engines:
+The table below shows how Cymbal's data-lock pattern maps onto each Google Cloud database engine's native isolation mechanism:
 
-| **Database Engine** | **How Tenant RLS & User/Agent RBAC Are Enforced** |
+| **Database Engine** | **How Tenant Isolation & User/Agent RBAC Are Enforced** |
 | --- | --- |
-| **AlloyDB for PostgreSQL & Cloud SQL** | Sets transaction-scoped session variables for the verified tenant, user role, and agent identity under forced row-level security (using a non-bypass role that resets state on connection return) so policies filter rows by tenant while column grants and restrictive write policies govern mutations by role and agent. |
-| **Spanner** | Combines parameterized or definer-rights views over tenant-keyed tables (with optional table interleaving for physical co-location) and **Fine-Grained Access Control (FGAC)** database roles mapped to the verified user role and agent scope. |
-| **Cloud Firestore** | Partitions documents under per-tenant collections and tenant-and-user composite keys, enforcing read and write RBAC against the verified role and agent claims. |
-| **BigQuery** | Pairs **Row-Level Access Policies** over the tenant identifier with **BigQuery column-level access control (policy tags)** and authorized views or table IAM scoped to the verified role and agent identity. |
+| **AlloyDB for PostgreSQL & Cloud SQL** | Connects via PgBouncer under one shared non-bypass IAM service role (preserving ~50× multiplexing) and sets transaction-scoped session variables (`set_config(..., true)`) under `FORCE ROW LEVEL SECURITY` (`PERMISSIVE` base + `AS RESTRICTIVE` `INSERT` and `UPDATE` policies). |
+| **Spanner** | Has no native `CREATE ROW SECURITY POLICY` syntax; combines a leading `TenantId` primary key (split locality) with **Fine-Grained Access Control (FGAC)** database roles granted strictly on **`SQL SECURITY DEFINER` views** (and parameterized views with `SECURE_CONTEXT()`). |
+| **Cloud Firestore** | Partitions documents under per-tenant collections and `{tenant}:{user}:{session}` composite keys with app-layer AEAD envelope encryption (DEKs wrapped by shared platform KMS; native Firestore CMEK is per database), enforcing read/write RBAC against verified claims. |
+| **BigQuery** | Uses a **single entitlement lookup-table Row-Level Access Policy** (`tenant_id IN (SELECT tenant_id FROM entitlement_map WHERE ...)`) to stay under BigQuery's **400 row-access policies per table** hard cap at 1,000+ tenants, paired with column-level policy tags and authorized views. |
 
 Because every backend database checks the verified context envelope independently, agent application code stays insulated from storage-engine differences.
 
@@ -289,21 +309,21 @@ Because every backend database checks the verified context envelope independentl
 > **Live Cloud Console Proof Pair (`WS2-BA-01` Pooled Row-Level Security) & Authenticated Pooled Runtime (`WS2-CTRL-02`):** The live `2880x1620` Retina captures below are part of the series-wide `19/19` cryptographically verified captures (`13` Google Cloud Console + `6` commercial SaaS captures in Atlassian Jira Cloud and ThoughtSpot Cloud across `9` BEFORE-to-AFTER pairs, alongside protocol-level AWS Bedrock AgentCore MCP and Amazon S3 audit ledger verification across all 10 SaaS targets). Explore the full catalog in the [Multi-Cloud Console & Commercial SaaS Verification Atlas](saas-10-visual-verification-and-redteam-atlas.md) and the [Part 2 Internal Architecture & Implementation Guide](../docs/internal-guides/part2-pooled-internal-guide.md).
 
 #### WS2-BA-01 (BEFORE): Unscoped Pooled Query Exposing 7 Rows Across Competing Tenants
-**Provider:** Google Cloud Console (`BigQuery Studio`) · **Table:** `cymbal-ge-hub-2026.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities` · **[Open Live BigQuery Studio ↗](https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&ws=!1m4!1m3!3m2!1scymbal-ge-hub-2026!2scymbal_agentic_finops_otel)**
+**Provider:** Google Cloud Console (`BigQuery Studio`) · **Table:** `<PROJECT_ID>.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities`
 
-![WS2 BEFORE: Live BigQuery Studio query without Pattern A tenant isolation returning 1 to 7 of 7 rows across competing tenants finvault, globex, and medcore in cymbal-ge-hub-2026.](../screenshots/verified-cloud-console/ws2_before_pooled_rls_cross_tenant_bleed.png)
+![WS2 BEFORE: Live BigQuery Studio query without Pattern A tenant isolation returning 1 to 7 of 7 rows across competing tenants finvault, globex, and medcore.](../screenshots/verified-cloud-console/ws2_before_pooled_rls_cross_tenant_bleed.png)
 *WS2-BA-01 BEFORE: Without Pattern A signed context binding, an unscoped pooled query returns 1 to 7 of 7 rows exposing `finvault`, `globex`, `medcore`, and `retailstream` in the same result grid.*
 
 #### WS2-BA-01 (AFTER): Pattern A Signed Context Scoping Returning Strictly 2 FinVault Rows (`0` Foreign Rows)
-**Provider:** Google Cloud Console (`BigQuery Studio`) · **Policy:** Active Row Access Policy `tenant_pooled_rls_policy` · **[Open Live BigQuery Studio ↗](https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&ws=!1m4!1m3!3m2!1scymbal-ge-hub-2026!2scymbal_agentic_finops_otel)**
+**Provider:** Google Cloud Console (`BigQuery Studio`) · **Policy:** Active Row Access Policy `tenant_pooled_rls_policy`
 
 ![WS2 AFTER: Live BigQuery Studio Pattern A JWT tenant-context query returning strictly 1 to 2 of 2 FinVault rows ENT-FV-1001 and ENT-FV-1003 with zero globex, medcore, or retailstream rows leaked.](../screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png)
-*WS2-BA-01 AFTER: Enforcing Pattern A signed tenant-context scoping returns strictly 1 to 2 of 2 authorized FinVault records (`ENT-FV-1001` and `ENT-FV-1003`) with zero rows from `globex`, `medcore`, or `retailstream`.*
+*WS2-BA-01 AFTER: Enforcing Pattern A signed tenant-context scoping returns strictly 1 to 2 of 2 authorized FinVault records (`ENT-FV-1001` and `ENT-FV-1003`) with zero rows from `globex`, `medcore`, or `retailstream`. (Note: because this interactive BigQuery Studio capture ran under the project admin session, the query explicitly binds the verified FinVault claim via a `jwt_claims` CTE alongside the table's active Row Access Policy; see the companion Databricks Unity Catalog proof in the 12-slide deck for an unpredicated `SELECT` with zero `WHERE` or `JOIN` clause.)*
 
 #### WS2-CTRL-02 (Control Plane): Authenticated Pooled Cloud Run Orchestrator & OAuth Gateway
-**Provider:** Google Cloud Console (`Cloud Run Services`, `cymbal-ge-hub-2026`) · **[Open Live Cloud Run Services ↗](https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026)**
+**Provider:** Google Cloud Console (`Cloud Run Services`, authenticated pooled control plane)
 
-![WS2 Control Plane: Live Google Cloud Run Services in cymbal-ge-hub-2026 showing cymbal-multi-tenant-patterns and mcp-oauth21-obo-gateway running in us-west1 with Require authentication.](../screenshots/verified-cloud-console/ws5_after_a2a_gateway_federation.png)
+![WS2 Control Plane: Live Google Cloud Run Services showing cymbal-multi-tenant-patterns and mcp-oauth21-obo-gateway running in us-west1 with Require authentication.](../screenshots/verified-cloud-console/ws5_after_a2a_gateway_federation.png)
 *WS2 Control Plane: Live Cloud Run services verifying the authenticated Pattern A pooled orchestrator tier (`cymbal-multi-tenant-patterns`) and MCP OAuth gateway (`mcp-oauth21-obo-gateway`) with `Require authentication` enforced.*
 
 <!-- GENUINE_3P_BEFORE_AFTER_END -->
@@ -312,12 +332,12 @@ Because every backend database checks the verified context envelope independentl
 
 Priya's investigation traverses six independent security checkpoints in chronological order. Because every gate re-verifies the signed context envelope independently outside the model, this layered design helps prevent a single prompt injection, confused tool call, or container restart from crossing tenant, user, or agent boundaries:
 
-1. **Sign In (Identity Platform & WIF):** Priya signs into the Cymbal console with FinVault's Okta SSO, binding her verified issuer and role (`sre_admin`) to `finvault` and exchanging her login for a short-lived, configurable DPoP sender-bound token.
-2. **Enter Application / API Ingress Gateway & Sign Context Token:** The **Application / API Ingress Gateway (Cloud Run + IAP / Apigee)** strips untrusted caller-supplied tenant headers and verifies single-use DPoP proof and catalog entitlement. It then signs a short-lived **Cloud KMS** `ctx+jwt` token locking tenant, user, and target agent identity.
-3. **Hydrate Session & Scoped Memory + Run Sandbox:** **The Brain** verifies `ctx+jwt` with Cloud KMS public keys only, using FinVault's brokered 2LO identity to hydrate CMEK-encrypted **Cloud Firestore** session state and bounded **Memory Bank** recall. It then dispatches untrusted log parsing to an isolated gVisor **Agent Sandbox** (**The Hands**).
-4. **Mint & Check Out Task-Bound Credentials (Auth Manager Vault):** **Auth Manager** and the out-of-process **Credential Broker** verify both `ctx+jwt` and the caller's SPIFFE workload identity before minting short-lived per-tenant 2LO cloud tokens or checking out Priya's partitioned 3LO Jira OAuth grant.
-5. **Screen Outbound Calls at the Egress Gateway:** Outbound model, MCP, and SaaS calls pass unified egress governance (**ADK** interceptors or **Managed Agent Gateway**). This boundary enforces **Agent Registry** policies (CEL expressions and tool allowlists), **Memorystore for Redis** tenant token buckets, **Model Armor** prompt-injection screening, and **Cloud DLP** PII redaction.
-6. **Enforce Data Locks, Prefix Cache & Scoped Consolidation:** **AlloyDB for PostgreSQL** (or **BigQuery** / **Spanner** / **Cloud Firestore**) enforces transaction-scoped tenant row-level security and role or agent RBAC, **Gemini** serves inference over the shared immutable prompt cache, and **Memory Bank** consolidates distilled takeaways strictly within FinVault's IAM CEL-locked scope.
+1. **Sign In (Browser OIDC Redirect at Tenant Corporate IdP):** During interactive login in the **Cymbal Web Console** (upstream of API Ingress), Priya authenticates with FinVault's corporate Okta SSO and exchanges her assertion for a short-lived, DPoP sender-bound token.
+2. **Enter Application / API Ingress Gateway & Service Endpoint (Authz PDP):** Every runtime request from the console or SDK hits the **Application / API Ingress Gateway (Cloud Run / Apigee; optional IAP + Identity Platform)** first. Middleware strips untrusted caller-supplied tenant headers, invokes **Customer BYO IdP Federation** (Cloud Identity Platform or issuer-bound JWKS) as a sidecar, and checks single-use DPoP proof (`jti`). The inline **SaaS Service Endpoint (Authz PDP)** reads cached entitlements (written out-of-band by the **Admin Control Plane**) and signs a short-lived asymmetric **Cloud KMS** `ctx+jwt` token locking tenant, user, and target agent identity. *(Optional CTA Agent Gateway may screen input prompts right after auth.)*
+3. **Verify Envelope & Broker Task-Bound Credentials (Auth Manager Vault):** **The Brain** verifies `ctx+jwt` with **Cloud KMS public keys only** and presents both `ctx+jwt` and its **SPIFFE** workload identity to **Auth Manager (The Vault)**, which mints a short-lived, single-binding ABAC / **IAM CAB** downscoped 2LO cloud token (or checks out Priya's partitioned 3LO Jira OAuth grant when tool calls require it).
+4. **Hydrate Session & Scoped Memory + Run Sandbox:** Using that brokered 2LO identity, **The Brain** hydrates app-layer AEAD-encrypted **Cloud Firestore** session state (or **managed sessions in Gemini**) and bounded **Memory Bank** recall (`Control 1` 4-key scope incl. `user_id` + `Control 2` IAM CEL on `tenant_id`/`agent_id`). It then dispatches untrusted log parsing to a generic, zero-credential gVisor **Agent Sandbox** (**The Hands**).
+5. **Screen Outbound Calls at the Egress Gateway & Route via AI Gateway:** Outbound DB, MCP, model, and SaaS calls pass unified egress governance (**ADK** interceptors or **Managed Agent Gateway (Preview)**) enforcing **Agent Registry** policies (CEL and tool allowlists), **Memorystore for Redis** tenant token buckets, **Model Armor**, and **Cloud DLP**. Model traffic dispatches through the **AI Gateway (Apigee / LiteLLM)** to **Model Garden** (optionally unified with Egress Gateway on the LLM path).
+6. **Enforce Data Locks, Prefix Cache & Scoped Consolidation:** **AlloyDB / Cloud SQL** (shared non-bypass PgBouncer role + forced RLS), **Spanner** (FGAC + `SQL SECURITY DEFINER` views), or **BigQuery** (single entitlement lookup-table Row Access Policy) isolates rows outside the model; **Model Garden** serves inference (with supported **Gemini** `>=4k` immutable prefix caching inside Gemini serving infrastructure); and **Memory Bank** consolidates distilled takeaways strictly within FinVault's locked scope.
 
 ## 5. Key Takeaways, Upcoming Posts & Conclusion
 
@@ -327,7 +347,7 @@ This design also provides **architectural portability**. Because tenant, user, a
 
 | **Packaging Pattern** | **Primary Fit** | **Infrastructure & Data Boundary** |
 | --- | --- | --- |
-| **Pattern A: Governed Pool** | Default for Standard & Enterprise SaaS tiers | Shared compute pool + ephemeral gVisor sandboxes, per-tenant IAM, Cloud KMS CMEK keys, and database row-level security |
+| **Pattern A: Governed Pool** | Default for Standard & Enterprise SaaS tiers | Shared compute pool + ephemeral gVisor sandboxes, single-binding ABAC / IAM CAB, shared platform Cloud KMS + app-layer per-tenant AEAD DEKs, and shared-role forced database RLS |
 | **Pattern B: Dedicated Silo** | Strict regulatory isolation mandates | Dedicated Google Cloud project, VPC Service Controls perimeter, IAM Principal Access Boundary, agent runtime, and Cloud HSM CMEK database per tenant |
 | **Pattern C: Hybrid Bridge** | Customers keeping data in their own or dedicated spoke VPC | Shared compute pool + Private Service Connect to dedicated CMEK databases and MCP servers with zero-downtime live tier graduation |
 
@@ -343,14 +363,13 @@ In the next installments of this series, we build directly on this pooled founda
 
 ### Conclusion: Deploy and Test the Pooled Architecture
 
-Combining **Application / API Ingress and Agent-to-Anywhere Egress Gateways**, **Pooled Identity Platform and Workload Identity Federation**, **Auth Manager** (**The Vault** for 2LO and 3LO credentials), and scoped **Memory Bank** isolation around a **Disaggregated Brain & Hands** runtime separates trust from execution. With those boundaries enforced outside the model, SaaS providers can serve hundreds of enterprise tenants on shared infrastructure under a **shared responsibility model** (where customers configure and govern their own corporate IdPs, IAM/RLS policies, and deployments). For a zero-GCP local-first FastAPI walkthrough with real EC P-256 `ES256`, RFC 9449 DPoP replay checks, AES-256-GCM AEAD sessions, optional live **Gemini** calls via `google-genai`, and 14 automated `pytest` isolation tests, also explore the official Apache-2.0 [Pooled Multi-Tenant Agents Sample in `GoogleCloudPlatform/generative-ai`](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents). Note that the local Cloud Shell stack below pairs live **BigQuery Row-Level Access Policies**, **Firestore** atomic RPM bulkheads, and authenticated **Cloud Run Gen2** (providing drop-in architectural compatibility with **Apigee**, **Memorystore for Redis**, and **Managed Agent Gateway (Preview)**).
+Combining **Application / API Ingress**, **Agent-to-Anywhere Egress Gateways**, and **AI Gateway (Apigee / LiteLLM) → Model Garden**, **Customer BYO IdP Federation (Cloud Identity Platform / OIDC-SAML JWKS)**, **Auth Manager** (**The Vault** for 2LO STS / CAB and 3LO OAuth credentials), and scoped **Memory Bank** isolation around a **Disaggregated Brain & Hands** runtime separates trust from execution. With those boundaries enforced outside the model, SaaS providers can serve 1,000+ enterprise tenants per shared project under a **shared responsibility model** (where customers configure and govern their own corporate IdPs, IAM/RLS policies, and deployments). In this repository's companion Terraform starter (`examples/blog-02-pattern-a-pooled`), the **minimal runnable Pattern A stack** pairs live **BigQuery Row-Level Access Policies** (single demo grantee; use a lookup-table RAP at 1,000+ tenants), a **Firestore** atomic RPM bulkhead (use Memorystore for Redis Lua buckets or sharded counters for high-RPS bursts), and authenticated **Cloud Run Gen2** (full-Linux microVM, distinct from gVisor **Agent Sandboxes** / Cloud Run Gen1):
 
-Deploy and verify the complete Pattern A reference stack in your own Google Cloud project with zero code edits ([examples/blog-02-pattern-a-pooled/README.md](../examples/blog-02-pattern-a-pooled/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/blog-02-pattern-a-pooled)):
+Deploy and verify the minimal runnable Pattern A starter stack ([examples/blog-02-pattern-a-pooled/README.md](../examples/blog-02-pattern-a-pooled/README.md)):
 
 ```bash
-git clone https://github.com/cloud-ai-fde/ge-blogs.git
-cd ge-blogs/examples/blog-02-pattern-a-pooled
-./deploy.sh    # Provisions pooled BigQuery RLS table, Firestore RPM bulkhead, and Cloud Run gVisor service
+cd examples/blog-02-pattern-a-pooled
+./deploy.sh    # Provisions pooled BigQuery RLS table, Firestore RPM bulkhead, and Cloud Run Gen2 microVM service
 ./verify.sh    # Verifies live BEFORE -> AFTER row isolation (0 foreign rows) and HTTP 429 noisy-neighbor bulkhead
 ./destroy.sh   # Tears down all billable resources cleanly
 ```
@@ -361,24 +380,23 @@ cd ge-blogs/examples/blog-02-pattern-a-pooled
 ## References
 
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-- [Official Companion Sample: `GoogleCloudPlatform/generative-ai` Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
-- [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)
+- [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching)
 - [Identity Platform Multi-Tenancy Overview](https://docs.cloud.google.com/identity-platform/docs/multi-tenancy)
-- [AlloyDB for PostgreSQL Row-Level Security & Vector Search](https://cloud.google.com/alloydb/docs/ai/perform-vector-search)
-- [Model Armor Overview](https://cloud.google.com/security-command-center/docs/model-armor-overview)
+- [AlloyDB for PostgreSQL Vector Search](https://docs.cloud.google.com/alloydb/docs/ai/perform-vector-search)
+- [PostgreSQL Row Security Policies Documentation](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+- [Model Armor Overview](https://docs.cloud.google.com/model-armor/overview)
 - [IETF RFC 9449: OAuth 2.0 Demonstrating Proof of Possession (DPoP)](https://datatracker.ietf.org/doc/html/rfc9449)
 
 ## What's next
 
-- **Companion Presentations & Editable Diagrams:**
-  - [Open Part 2 (10-Slide Lean Visual Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit) · [Download `.pptx`](../slides/ws2-12slide-visual-deck.pptx)
-  - [Open Part 2 (12-Slide Executive Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit) · [Download `.pptx`](../slides/ws2-executive-architecture-10slide-deck.pptx)
-  - [Figure 1 Pattern A Pool (`.drawio`)](../diagrams/ws2-pattern-a-pooled.drawio) · [Figure 2 Mode A CoW Pre-Fork (`.drawio`)](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) · [Figure 3 Mode B Session Sandbox (`.drawio`)](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio)
-- **Implementation Guide, Breach Suite & Editable Google Doc:**
-  - [Part 2 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part2-pooled-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
+- **Companion Presentation & Editable Diagrams:**
+  - [Part 2 · Unified 12-Slide Master Deck (`.pptx`)](../slides/ws2-12slide-visual-deck.pptx)
+  - [Figure 1 Pattern A Platform (`.drawio`)](../diagrams/ws2-pattern-a-pooled.drawio) · [Figure 2 Pattern A E2E Topology v7 (`.drawio`)](../diagrams/ws2-pattern-a-pooled-v7-topology.drawio) · [Figure 3 Stateless CoW Pre-Fork (`.drawio`)](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) · [Figure 4 Per-Session gVisor Sandbox (`.drawio`)](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio)
+- **Implementation Guide, Breach Suite & Offline Document:**
+  - [Part 2 Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/part2-pooled-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
   - [Pattern A Runtime (`pattern_a_pooled_service.py`)](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py) · [AlloyDB RLS DDL (`pooled_gateway_and_rls.sql`)](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql) · [10-Point Breach Suite (`run_breach_simulations.py`)](../workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py) · [Terraform Starter](../workstream-2-pattern-a-pooled/2.6-terraform-starter/README.md) · [WIF & Memory Bank CEL (`wif_and_memory_cel.tf`)](../workstream-2-pattern-a-pooled/2.6-terraform-starter/wif_and_memory_cel.tf)
-  - [Open Part 2 Multi-Tab Google Doc ↗](https://docs.google.com/document/d/15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0/edit?resourcekey=0-lLM1d36y60xMkgO678CtSA) · [Download Clean Customer `.docx`](../docs/word/ws2-pattern-a-pooled-architecture.docx)
+  - [Clean Customer `.docx` (`ws2-pattern-a-pooled-architecture.docx`)](../docs/word/ws2-pattern-a-pooled-architecture.docx)
 - **Series Navigation:**
   - **Previous:** [Part 1: Reference Architecture & Deployment Taxonomy](ws1-reference-architecture-taxonomy-and-5hop-baseline.md) · **Next:** [Part 3: Pattern B Dedicated Silo](ws3-pattern-b-sovereign-silos.md) · [Part 4: Pattern C Hybrid Bridge](ws4-pattern-c-hybrid-dynamic-tiering.md) · [Part 5: Topology Decision Guide & Multi-Agent Catalog](ws5-decision-guide-and-agentic-triad.md)
 

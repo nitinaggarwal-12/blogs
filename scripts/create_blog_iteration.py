@@ -464,12 +464,31 @@ def build_scoped_iteration_prompt(
         '"claimLedger":[...],"faq":[...],"codeStarter":{...},'
         '"conceptDiagram":{...},"platformDiagram":{...},"cloudArchDiagram":{...},"sequenceDiagram":{...},"securityDiagram":{...},"wireDiagram":{...},"asyncDiagram":{...}}'
     )
+    _full_sec = clean_scope in ("all", "prose", "sections", "claims", "faq")
     sec_brief = [
-        {"index": i, "heading": s.get("heading"), "paraCount": len(s.get("paragraphs") or []), "preview": str((s.get("paragraphs") or [""])[0])[:220]}
+        (
+            {
+                "index": i,
+                "heading": s.get("heading"),
+                "paragraphs": [str(p)[:1800] for p in (s.get("paragraphs") or [])[:12]],
+                "bullets": [str(b)[:400] for b in (s.get("bullets") or [])[:16]],
+                "table": s.get("table"),
+                "codeBlocks": s.get("codeBlocks") or [],
+            }
+            if _full_sec
+            else {"index": i, "heading": s.get("heading"), "paraCount": len(s.get("paragraphs") or []), "preview": str((s.get("paragraphs") or [""])[0])[:320]}
+        )
         for i, s in enumerate(bp.get("sections") or [])
     ]
     slide_brief = [
-        {"number": i + 1, "title": s.get("title"), "bullets": (s.get("bullets") or [])[:4], "codeSnippet": str(s.get("codeSnippet") or "")[:600], "speakerNotes": str(s.get("speakerNotes") or "")[:200]}
+        {
+            "number": i + 1,
+            "title": s.get("title"),
+            "subtitle": s.get("subtitle"),
+            "bullets": (s.get("bullets") or [])[:10],
+            "codeSnippet": str(s.get("codeSnippet") or "")[:1200],
+            "speakerNotes": str(s.get("speakerNotes") or "")[:900],
+        }
         for i, s in enumerate(bp.get("slides") or [])
     ]
     user_parts = [
@@ -874,7 +893,7 @@ def apply_manual_edit_patch(
                     affected.update(["blog.md", "docx", "slides"])
         if isinstance(payload.get("heroVisual"), dict) and payload["heroVisual"].get("relPath"):
             hv_rel = str(payload["heroVisual"]["relPath"]).strip().lstrip("/")
-            if ".." not in hv_rel.split("/"):
+            if hv_rel and "\\" not in hv_rel and ".." not in hv_rel.split("/") and (hv_rel.startswith("visuals/") or hv_rel.startswith("screenshots/")):
                 bp["heroVisual"] = {
                     "relPath": hv_rel,
                     "caption": strip_emoji_fn(sanitize_fn(str(payload["heroVisual"].get("caption") or bp.get("title") or ""))).strip()[:340],
@@ -917,14 +936,17 @@ def apply_manual_edit_patch(
                 })
                 vis_in = rs.get("visuals") if isinstance(rs.get("visuals"), list) else old_sec.get("visuals")
                 if isinstance(vis_in, list) and vis_in:
-                    new_sec_obj["visuals"] = [
-                        {
-                            "relPath": str(v.get("relPath") or "").strip().lstrip("/"),
-                            "caption": strip_emoji_fn(sanitize_fn(str(v.get("caption") or "Domain Visual"))).strip()[:340],
-                        }
-                        for v in vis_in[:4]
-                        if isinstance(v, dict) and str(v.get("relPath") or "").strip() and ".." not in str(v.get("relPath") or "").split("/")
-                    ]
+                    safe_vis_list = []
+                    for v in vis_in[:4]:
+                        if not isinstance(v, dict):
+                            continue
+                        vr = str(v.get("relPath") or "").strip().lstrip("/")
+                        if vr and "\\" not in vr and ".." not in vr.split("/") and (vr.startswith("visuals/") or vr.startswith("screenshots/")):
+                            safe_vis_list.append({
+                                "relPath": vr,
+                                "caption": strip_emoji_fn(sanitize_fn(str(v.get("caption") or "Domain Visual"))).strip()[:340],
+                            })
+                    new_sec_obj["visuals"] = safe_vis_list
                 new_secs.append(new_sec_obj)
             if new_secs and new_secs != (bp.get("sections") or []):
                 bp["sections"] = new_secs

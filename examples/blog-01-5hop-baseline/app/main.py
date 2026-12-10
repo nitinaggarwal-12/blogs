@@ -41,7 +41,7 @@ REGION = os.environ.get("GCP_REGION", "us-central1")
 KMS_KEY_VERSION = os.environ.get("KMS_SIGNING_KEY_VERSION", "")
 BEFORE_TEMPLATE = os.environ.get("MODEL_ARMOR_BEFORE_TEMPLATE", "")
 AFTER_TEMPLATE = os.environ.get("MODEL_ARMOR_AFTER_TEMPLATE", "")
-VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-2.5-flash")
+VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-4-hydrogen")
 
 app = FastAPI(title="Cymbal WS1 — 5-Hop Governance Baseline", docs_url=None, redoc_url=None)
 
@@ -129,7 +129,7 @@ def _call_vertex_gemini(prompt: str) -> tuple[str, str]:
         ("global", VERTEX_MODEL),
         ("global", "gemini-3-flash-preview"),
         ("global", "gemini-3.1-pro-preview"),
-        (REGION, "gemini-2.5-pro"),
+        (REGION, "gemini-4-neon"),
     ]
     seen: set[tuple[str, str]] = set()
     last_err = "unknown"
@@ -174,15 +174,20 @@ def _call_vertex_gemini(prompt: str) -> tuple[str, str]:
 
 
 def _verify_authenticated_request(request: Request) -> None:
-    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
-    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
+    """Require an explicit Bearer OIDC token (X-App-Authorization, Authorization, or X-Serverless-Authorization); never trust spoofable trace headers."""
+    auth = (
+        request.headers.get("x-app-authorization")
+        or request.headers.get("authorization")
+        or request.headers.get("x-serverless-authorization")
+        or ""
+    )
     if auth.startswith("Bearer ") and len(auth) > 16:
         return
     raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
 
 
-@app.get("/healthz")
-def healthz() -> dict[str, Any]:
+@app.get("/health")
+def health() -> dict[str, Any]:
     return {"status": "ok", "service": "blog-01-5hop-baseline", "region": REGION}
 
 

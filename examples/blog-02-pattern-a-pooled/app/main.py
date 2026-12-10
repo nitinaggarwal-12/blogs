@@ -1,13 +1,16 @@
 """Blog 2 (WS2) — Live Pattern A Pooled Runtime (BigQuery Parameterized RLS + Firestore RPM Bulkhead)."""
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import time
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from google.auth.transport import requests as google_auth_requests
 from google.cloud import bigquery, firestore
+from google.oauth2 import id_token as google_id_token
 from pydantic import BaseModel, Field
 
 from core import (
@@ -25,9 +28,29 @@ BQ_DATASET = os.environ.get("BQ_DATASET", "")
 BQ_TABLE = os.environ.get("BQ_TABLE", "pooled_rls_entities")
 FIRESTORE_DB = os.environ.get("FIRESTORE_DB", "")
 RPM_LIMIT = int(os.environ.get("RPM_LIMIT_PER_TENANT", "5"))
+OIDC_AUDIENCE = os.environ.get("OIDC_AUDIENCE", "").strip() or None
+# Starter-demo toggle: set VERIFY_OIDC_IN_APP=0 only for offline unit tests lacking Google JWKS reachability.
+VERIFY_OIDC_IN_APP = os.environ.get("VERIFY_OIDC_IN_APP", "1").strip() != "0"
 
 app = FastAPI(title="Cymbal WS2 — Pattern A Pooled Runtime", docs_url=None, redoc_url=None)
 _LOCAL_BULKHEAD = TenantSlidingWindowBulkhead(rpm_limit=RPM_LIMIT)
+_AUTH_REQUEST = google_auth_requests.Request()
+_FIRESTORE_CLIENT: firestore.Client | None = None
+_BQ_CLIENT: bigquery.Client | None = None
+
+
+def _get_firestore_client() -> firestore.Client:
+    global _FIRESTORE_CLIENT
+    if _FIRESTORE_CLIENT is None:
+        _FIRESTORE_CLIENT = firestore.Client(project=PROJECT_ID, database=FIRESTORE_DB)
+    return _FIRESTORE_CLIENT
+
+
+def _get_bq_client() -> bigquery.Client:
+    global _BQ_CLIENT
+    if _BQ_CLIENT is None:
+        _BQ_CLIENT = bigquery.Client(project=PROJECT_ID)
+    return _BQ_CLIENT
 
 
 @app.middleware("http")
@@ -47,12 +70,19 @@ class PooledQueryRequest(BaseModel):
     requested_max_output_tokens: int = Field(default=16000, ge=256, le=64000)
 
 
-def _enforce_distributed_rpm_bulkhead(tenant_id: str) -> dict[str, Any]:
-    """Per-tenant fixed-minute atomic bulkhead in Firestore (falls back safely if DB unset)."""
+def _enforce_distributed_rpm_bulkhead(caller_key: str, tenant_id: str) -> dict[str, Any]:
+    """Per-(verified-caller, tenant) fixed-minute atomic bulkhead in Firestore.
+
+    Scoping the key by verified caller principal prevents one authenticated caller from
+    spoofing another tenant's ID in this minimal starter demo to exhaust their quota.
+    NOTE: Single-document Firestore transactions fit low-RPM demos; high-RPS production
+    workloads should use Memorystore for Redis atomic Lua token buckets (or sharded counters).
+    """
+    scoped_bucket_key = f"{caller_key}_{tenant_id}"
     if FIRESTORE_DB and PROJECT_ID:
         minute_bucket = int(time.time() // 60)
-        doc_id = f"{tenant_id}_{minute_bucket}"
-        fs = firestore.Client(project=PROJECT_ID, database=FIRESTORE_DB)
+        doc_id = f"{scoped_bucket_key}_{minute_bucket}"
+        fs = _get_firestore_client()
         doc_ref = fs.collection("tenant_rpm_windows").document(doc_id)
 
         @firestore.transactional
@@ -73,7 +103,7 @@ def _enforce_distributed_rpm_bulkhead(tenant_id: str) -> dict[str, Any]:
             )
         return {"backend": "firestore", "count": count, "limit": RPM_LIMIT}
 
-    verdict = _LOCAL_BULKHEAD.check_and_record(tenant_id)
+    verdict = _LOCAL_BULKHEAD.check_and_record(scoped_bucket_key)
     if not verdict.allowed:
         raise HTTPException(
             status_code=429,
@@ -83,16 +113,41 @@ def _enforce_distributed_rpm_bulkhead(tenant_id: str) -> dict[str, Any]:
     return {"backend": "in_memory", "count": verdict.current_count, "limit": verdict.limit}
 
 
-def _verify_authenticated_request(request: Request) -> None:
-    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
-    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
-    if auth.startswith("Bearer ") and len(auth) > 16:
-        return
-    raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
+def _verify_authenticated_request(request: Request) -> str:
+    """Require and cryptographically verify a Google OIDC Bearer token; return stable hashed caller key.
+
+    Cloud Run's IAM front-end strips/redacts transport auth headers (`X-Serverless-Authorization` /
+    `Authorization`) after verifying `roles/run.invoker`, so callers pass the intact signed OIDC
+    token for app-layer cryptographic verification in `X-App-Authorization` (falling back to
+    `Authorization` / `X-Serverless-Authorization` for local or gateway-fronted deployments).
+    In multi-tenant production, bind tenant_id strictly from a signed ctx+jwt claim minted by the
+    API Ingress / SaaS Service Endpoint PDP rather than accepting req.tenant_id.
+    """
+    auth = (
+        request.headers.get("x-app-authorization")
+        or request.headers.get("authorization")
+        or request.headers.get("x-serverless-authorization")
+        or ""
+    )
+    if not (auth.startswith("Bearer ") and len(auth) > 16):
+        raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
+    raw_token = auth[len("Bearer "):].strip()
+    if VERIFY_OIDC_IN_APP:
+        try:
+            claims = google_id_token.verify_oauth2_token(raw_token, _AUTH_REQUEST, audience=OIDC_AUDIENCE)
+        except Exception as exc:
+            LOGGER.warning("Rejected invalid OIDC Bearer token: %s", type(exc).__name__)
+            raise HTTPException(status_code=401, detail="Invalid or expired Bearer OIDC token.") from exc
+        principal = str(claims.get("sub") or claims.get("email") or "").strip()
+        if not principal:
+            raise HTTPException(status_code=401, detail="OIDC token missing subject claim.")
+    else:
+        principal = raw_token
+    return hashlib.sha256(principal.encode("utf-8")).hexdigest()[:16]
 
 
-@app.get("/healthz")
-def healthz() -> dict[str, Any]:
+@app.get("/health")
+def health() -> dict[str, Any]:
     return {"status": "ok", "service": "blog-02-pattern-a-pooled", "rpm_limit": RPM_LIMIT}
 
 
@@ -101,18 +156,19 @@ def query_pooled_tenant_rows(
     req: PooledQueryRequest,
     request: Request,
 ) -> dict[str, Any]:
-    _verify_authenticated_request(request)
+    caller_key = _verify_authenticated_request(request)
 
     try:
         tenant = validate_tenant_id(req.tenant_id)
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid tenant_id format.")
 
-    bulkhead = _enforce_distributed_rpm_bulkhead(tenant)
+    bulkhead = _enforce_distributed_rpm_bulkhead(caller_key, tenant)
     clamped_tokens = clamp_output_tokens(req.tier, req.requested_max_output_tokens)
 
-    # Parameterized BigQuery SQL (zero string interpolation of user input!) paired with native BigQuery Row Access Policy
-    bq = bigquery.Client(project=PROJECT_ID)
+    # Parameterized BigQuery SQL paired with native BigQuery Row Access Policy on pooled_sa
+    # (minimal single-grantee starter; use a lookup-table ROW ACCESS POLICY at 1,000+ tenants).
+    bq = _get_bq_client()
     sql = f"""
         SELECT entity_id, tenant_id, domain, record_summary, classification
         FROM `{PROJECT_ID}.{BQ_DATASET}.{BQ_TABLE}`

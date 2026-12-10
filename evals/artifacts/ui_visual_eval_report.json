@@ -1,8 +1,8 @@
 {
   "pillar": "EVAL-P7-VISUAL-UX",
   "status": "PASS",
-  "baseUrl": "http://127.0.0.1:8765",
-  "executedAt": "2026-12-03T00:37:01.693Z",
+  "baseUrl": "http://127.0.0.1:8095",
+  "executedAt": "2026-12-10T01:03:48.707Z",
   "totalCases": 12,
   "passedCases": 12,
   "failedCases": 0,
@@ -10,44 +10,44 @@
     {
       "file": "ui_01_overview_1600.png",
       "relPath": "evals/artifacts/ui_01_overview_1600.png",
-      "sha256": "894d0f9d3c94e765f91e73831b59f51e7715a264d52e247c95bb4d1e51450480",
-      "bytes": 842380
+      "sha256": "2a8cf7ec63261e9bf65ef7aa496d4b2ce261a1c57177cfc090ba4b14e3bfeff9",
+      "bytes": 738180
     },
     {
       "file": "ui_02_patterns_ws2_1600.png",
       "relPath": "evals/artifacts/ui_02_patterns_ws2_1600.png",
-      "sha256": "bd5ef7b5d687981a97d3b8a662bc3725c3dc69f26f70b7426baa7a8e41e06343",
-      "bytes": 683142
+      "sha256": "f44409732d9af73e296259589329826255f6f09f15704d1ad2e2f867ea4b11ed",
+      "bytes": 689759
     },
     {
       "file": "ui_07_ws2_diagrams_1600.png",
       "relPath": "evals/artifacts/ui_07_ws2_diagrams_1600.png",
-      "sha256": "667178852414592c571779646233166f25b870e62848293b97735177228d34a9",
-      "bytes": 676853
+      "sha256": "0f342aecc501f95f049559cf8ea7e4ec31a78e2d88fb4b679093206ac6bf40d5",
+      "bytes": 764655
     },
     {
       "file": "ui_09_atlas_screenshots_1600.png",
       "relPath": "evals/artifacts/ui_09_atlas_screenshots_1600.png",
-      "sha256": "7024d08d2e9e56a5fb2192dc0345739a1b17282c5b754c4c9c98c8a06315160f",
-      "bytes": 634005
+      "sha256": "8d657ffe1c26a8bf2f5d9c32aaa848f5d5c82febc279c178b759500889f6db71",
+      "bytes": 594091
     },
     {
       "file": "ui_12_mobile_390.png",
       "relPath": "evals/artifacts/ui_12_mobile_390.png",
-      "sha256": "a36b55f1a9f0ef9ca0a2825f23f654f0603ad58e942fd35cdc592e687a1004d1",
-      "bytes": 211169
+      "sha256": "8382b6d00e029b2f58086ee35ccba04200c24894c59ca9c4a540282c96267fd2",
+      "bytes": 198877
     }
   ],
   "groundedTestCases": [
     {
       "testCase": "UI-01: Portal Overview Homepage (Desktop 1600x950)",
-      "inputs": "GET http://127.0.0.1:8765/?tab=overview @ 1600x950",
+      "inputs": "GET http://127.0.0.1:8095/?tab=overview @ 1600x950",
       "expectedOutput": "Light Theme, 0 console/page errors, 0 broken images, 0 horizontal overflow, WCAG AA contrast >=4.5:1",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1568,
+      "durationMs": 1536,
       "metrics": {
         "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
         "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
@@ -65,20 +65,20 @@
         "foundBanned": [],
         "proof": {
           "file": "ui_01_overview_1600.png",
-          "sha256": "894d0f9d3c94e765f91e73831b59f51e7715a264d52e247c95bb4d1e51450480"
+          "sha256": "2a8cf7ec63261e9bf65ef7aa496d4b2ce261a1c57177cfc090ba4b14e3bfeff9"
         },
         "_failReason": ""
       }
     },
     {
       "testCase": "UI-02: Patterns Blog Reader & Top-of-Blog Asset Links (WS2)",
-      "inputs": "GET http://127.0.0.1:8765/?tab=patterns&ws=WS2 @ 1600x950",
+      "inputs": "GET http://127.0.0.1:8095/?tab=patterns&ws=WS2 @ 1600x950",
       "expectedOutput": "Top-of-blog bar exposes /blogs/ws2/diagrams and /blogs/ws2/screenshots links with 0 errors",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2447,
+      "durationMs": 2545,
       "metrics": {
         "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
         "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 2: The Pooled Architecture",
@@ -86,7 +86,7 @@
         "clientWidth": 1600,
         "overflowPx": 0,
         "overflowOk": true,
-        "visibleImgCount": 13,
+        "visibleImgCount": 18,
         "brokenImgCount": 0,
         "brokenImgs": [],
         "bgLum": 0.938,
@@ -97,32 +97,32 @@
         "hasBar": true,
         "hasDiagLink": true,
         "hasShotLink": true,
-        "diagBtnText": "📐 All Diagrams Used (3) ↗",
+        "diagBtnText": "📐 All Diagrams Used (4) ↗",
         "diagCountPositive": true,
         "linksSample": [
-          "/blogs/ws1/screenshots?video=live#blog-meet-recording-slot",
           "/blogs/ws1/screenshots",
+          "/blogs/ws1/screenshots?video=live#blog-meet-recording-slot",
           "/blogs/ws1/screenshots?video=slides#blog-meet-recording-slot",
           "https://github.com/cloud-ai-fde/ge-blogs/blob/main/blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-          "/blogs/ws1/screenshots",
+          "/blogs/ws1/diagrams",
           "/blogs/ws1/screenshots"
         ],
         "proof": {
           "file": "ui_02_patterns_ws2_1600.png",
-          "sha256": "bd5ef7b5d687981a97d3b8a662bc3725c3dc69f26f70b7426baa7a8e41e06343"
+          "sha256": "f44409732d9af73e296259589329826255f6f09f15704d1ad2e2f867ea4b11ed"
         },
         "_failReason": ""
       }
     },
     {
       "testCase": "UI-03: Diagrams Atlas Tab (67 Interactive Blueprints)",
-      "inputs": "GET http://127.0.0.1:8765/?tab=diagrams @ 1600x950",
+      "inputs": "GET http://127.0.0.1:8095/?tab=diagrams @ 1600x950",
       "expectedOutput": "Diagrams Atlas renders active grid with SVG/Draw.io cards and 0 errors",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1692,
+      "durationMs": 1728,
       "metrics": {
         "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
         "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
@@ -144,13 +144,13 @@
     },
     {
       "testCase": "UI-04: Live Proofs & Code Tab (17 Live Captures)",
-      "inputs": "GET http://127.0.0.1:8765/?tab=screenshots @ 1600x950",
+      "inputs": "GET http://127.0.0.1:8095/?tab=screenshots @ 1600x950",
       "expectedOutput": "All 17 live Google Cloud Console and Commercial SaaS captures load cleanly (naturalWidth >= 1280), 0 legacy OSS strings",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1918,
+      "durationMs": 1895,
       "metrics": {
         "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
         "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
@@ -172,13 +172,13 @@
     },
     {
       "testCase": "UI-05: 27-File Reference Codebase Explorer & Filter",
-      "inputs": "GET http://127.0.0.1:8765/?tab=screenshots @ 1600x950 + inspect #e2e-pane-codebase",
+      "inputs": "GET http://127.0.0.1:8095/?tab=screenshots @ 1600x950 + inspect #e2e-pane-codebase",
       "expectedOutput": "Renders 27 Python/Terraform source files in #e2e-codebase-file-list with live code preview",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2012,
+      "durationMs": 1956,
       "metrics": {
         "title": "Google Cloud Multi-Tenant Agentic AI · Reference Architecture & Live 5-Hop Execution Portal",
         "h1Text": "Building Multi-Tenant AI Agents on Google Cloud, Part 1: Reference Architecture & Deployment Taxonomy",
@@ -214,7 +214,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1741,
+      "durationMs": 1736,
       "metrics": {
         "xssFired": false,
         "afterReset": "",
@@ -223,21 +223,21 @@
     },
     {
       "testCase": "UI-07: Dedicated Per-Blog Diagrams Page (/blogs/ws2/diagrams)",
-      "inputs": "GET http://127.0.0.1:8765/blogs/ws2/diagrams @ 1600x950",
-      "expectedOutput": "3 approved 12-slide WS2 diagrams rendered with Edit/Clone/Delete/Draw.io/Google Slides links, Light Theme, 0 broken SVGs",
+      "inputs": "GET http://127.0.0.1:8095/blogs/ws2/diagrams @ 1600x950",
+      "expectedOutput": "4 approved 12-slide WS2 diagrams rendered with Edit/Clone/Delete/Draw.io/Google Slides links, Light Theme, 0 broken SVGs",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1973,
+      "durationMs": 1998,
       "metrics": {
-        "title": "WS2 Diagrams — WS2: Pattern A — High-Density Pooled Architecture",
-        "h1Text": "All Diagrams Used — WS2: Pattern A — High-Density Pooled Architecture",
+        "title": "Part 2 Diagrams — Part 2: Pattern A — High-Density Pooled Architecture",
+        "h1Text": "Diagrams — Part 2: Pattern A — High-Density Pooled Architecture",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
         "overflowOk": true,
-        "visibleImgCount": 3,
+        "visibleImgCount": 4,
         "brokenImgCount": 0,
         "brokenImgs": [],
         "bgLum": 0.954,
@@ -245,40 +245,41 @@
         "bodyContrast": 17.06,
         "contrastOk": true,
         "foundBanned": [],
-        "cardCount": 3,
+        "cardCount": 4,
         "cardIds": [
           "ws2-pattern-a-pooled",
+          "ws2-pattern-a-pooled-v7-topology",
           "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane",
           "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane"
         ],
         "hasEditDrawio": true,
         "hasSlidesLink": true,
-        "slidesHrefCount": 10,
+        "slidesHrefCount": 8,
         "hasClone": true,
         "proof": {
           "file": "ui_07_ws2_diagrams_1600.png",
-          "sha256": "667178852414592c571779646233166f25b870e62848293b97735177228d34a9"
+          "sha256": "0f342aecc501f95f049559cf8ea7e4ec31a78e2d88fb4b679093206ac6bf40d5"
         },
         "_failReason": ""
       }
     },
     {
       "testCase": "UI-08: Complete Series Diagrams Page (/blogs/all/diagrams)",
-      "inputs": "GET http://127.0.0.1:8765/blogs/all/diagrams @ 1600x950",
-      "expectedOutput": "All 12 approved simplified-header series diagrams render cleanly with 0 broken images and 0 overflow",
+      "inputs": "GET http://127.0.0.1:8095/blogs/all/diagrams @ 1600x950",
+      "expectedOutput": "All 13 approved simplified-header series diagrams render cleanly with 0 broken images and 0 overflow",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 1575,
+      "durationMs": 1572,
       "metrics": {
-        "title": "ALL Diagrams — Complete Series Master Asset Inventory (All 6 Blogs)",
-        "h1Text": "All Diagrams Used — Complete Series Master Asset Inventory (All 6 Blogs)",
+        "title": "Blog Series Diagrams — Complete Series Master Asset Inventory (All 6 Blogs)",
+        "h1Text": "Diagrams — Complete Series Master Asset Inventory (All 6 Blogs)",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
         "overflowOk": true,
-        "visibleImgCount": 12,
+        "visibleImgCount": 13,
         "brokenImgCount": 0,
         "brokenImgs": [],
         "bgLum": 0.954,
@@ -286,22 +287,22 @@
         "bodyContrast": 17.06,
         "contrastOk": true,
         "foundBanned": [],
-        "cards": 12,
+        "cards": 13,
         "_failReason": ""
       }
     },
     {
       "testCase": "UI-09: Dedicated Per-Blog Screenshots Page (/blogs/atlas/screenshots)",
-      "inputs": "GET http://127.0.0.1:8765/blogs/atlas/screenshots @ 1600x950",
+      "inputs": "GET http://127.0.0.1:8095/blogs/atlas/screenshots @ 1600x950",
       "expectedOutput": "Verified 16:9 Retina ThoughtSpot captures load (naturalWidth >= 2560), 0 legacy stand-ins",
       "iterations": 1,
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2131,
+      "durationMs": 2089,
       "metrics": {
         "title": "ATLAS Before/After Screenshots — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
-        "h1Text": "Before vs. After Proof Gallery — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
+        "h1Text": "Screenshots — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
         "scrollWidth": 1600,
         "clientWidth": 1600,
         "overflowPx": 0,
@@ -318,7 +319,7 @@
         "retinaOk": true,
         "proof": {
           "file": "ui_09_atlas_screenshots_1600.png",
-          "sha256": "7024d08d2e9e56a5fb2192dc0345739a1b17282c5b754c4c9c98c8a06315160f"
+          "sha256": "8d657ffe1c26a8bf2f5d9c32aaa848f5d5c82febc279c178b759500889f6db71"
         },
         "_failReason": ""
       }
@@ -331,7 +332,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 10802,
+      "durationMs": 10884,
       "metrics": {
         "routesChecked": 14,
         "_failReason": ""
@@ -345,7 +346,7 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2800,
+      "durationMs": 3113,
       "metrics": {
         "viewport": "834x1194",
         "_failReason": ""
@@ -359,12 +360,12 @@
       "status": "PASS",
       "issue": "None",
       "solution": "Verified clean — no remediation required",
-      "durationMs": 2621,
+      "durationMs": 2613,
       "metrics": {
         "viewport": "390x844",
         "lastAudit": {
           "title": "ATLAS Before/After Screenshots — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
-          "h1Text": "Before vs. After Proof Gallery — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
+          "h1Text": "Screenshots — Verified Live Cloud Console & Commercial SaaS Proof Atlas",
           "scrollWidth": 390,
           "clientWidth": 390,
           "overflowPx": 0,
@@ -380,7 +381,7 @@
         },
         "proof": {
           "file": "ui_12_mobile_390.png",
-          "sha256": "a36b55f1a9f0ef9ca0a2825f23f654f0603ad58e942fd35cdc592e687a1004d1"
+          "sha256": "8382b6d00e029b2f58086ee35ccba04200c24894c59ca9c4a540282c96267fd2"
         },
         "_failReason": ""
       }

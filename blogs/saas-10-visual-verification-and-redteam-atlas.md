@@ -113,7 +113,7 @@ To keep each architecture guide scannable, every workstream maps its primary com
 **Projects:** `cymbal-ge-hub-2026` → `cymbal-ge-silo-2026` • **BEFORE:** (`10.240.0.0/24` + `/28` PSC NAT `10.240.10.0/28`) • **AFTER:** (`10.140.0.0/24` dedicated sovereign spoke)
 
 ![WS4 BEFORE: Shared Pattern C Hub VPC Subnets tab showing 10.240.0.0/24 and 10.240.10.0/28 PSC NAT.](../screenshots/verified-cloud-console/ws4_before_shared_hub_vpc.png)
-*WS4-BA-02 BEFORE: Shared Hub VPC `cymbal-pattern-c-hub-vpc` (`cymbal-hub-app-us-west1 10.240.0.0/24` + `/28` PSC NAT `10.240.10.0/28`).*
+*WS4-BA-02 BEFORE: Shared Hub VPC `cymbal-pattern-c-hub-vpc` (`cymbal-hub-app-us-west1 10.240.0.0/24`; sandbox screenshot also shows `10.240.10.0/28`; in production PSC, the `/28` NAT subnet resides strictly in the Producer Spoke VPC alongside the `ServiceAttachment`).*
 
 ![WS4 AFTER: Dedicated Sovereign FinVault Spoke VPC Subnets tab showing isolated 10.140.0.0/24 in cymbal-ge-silo-2026.](../screenshots/verified-cloud-console/ws4_after_dedicated_finvault_spoke_vpc.png)
 *WS4-BA-02 AFTER: Dedicated Sovereign FinVault Spoke VPC `cymbal-pattern-c-finvault-spoke-vpc` (`10.140.0.0/24`) isolated in separate project `cymbal-ge-silo-2026`.*

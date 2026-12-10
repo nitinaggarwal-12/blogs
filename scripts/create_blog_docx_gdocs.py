@@ -35,7 +35,7 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 GDOCS_BIN = "/google/bin/releases/gemini-agents-gdocs/gdocs"
 GDRIVE_BIN = "/google/bin/releases/gemini-agents-gdrive/gdrive"
-DEFAULT_PORTAL_ORIGIN = os.environ.get("GE_BLOGS_PUBLIC_ORIGIN", "https://ge-blogs-248990048888.cr.gclb.goog").rstrip("/")
+DEFAULT_PORTAL_ORIGIN = os.environ.get("GE_BLOGS_PUBLIC_ORIGIN", "https://github.com/cloud-ai-fde/ge-blogs").rstrip("/")
 
 SUPPORTED_GDOCS_CODE_LANGS = {
     "python", "java", "javascript", "typescript", "c", "cpp", "go", "rust", "ruby",

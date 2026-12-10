@@ -440,12 +440,32 @@ def normalize_blog_outline(
             sec_counter += 1
             title = str(item.get("title") or f"Architecture Section {sec_counter}").strip()[:110]
             sid = re.sub(r"[^a-zA-Z0-9_-]", "", str(item.get("id") or f"sec-{sec_counter}"))[:40] or f"sec-{sec_counter}"
-            cleaned.append({
+            sec_entry: Dict[str, Any] = {
                 "id": sid,
                 "type": "section",
                 "title": title,
                 "enabled": enabled,
-            })
+            }
+            brief = str(item.get("brief") or "").strip()[:420]
+            if brief:
+                sec_entry["brief"] = brief
+            depth_val = str(item.get("depth") or "").strip().upper()
+            if depth_val in ("L200", "L300", "L400"):
+                sec_entry["depth"] = depth_val
+            if "includeTable" in item and item.get("includeTable") is not None:
+                sec_entry["includeTable"] = bool(item.get("includeTable"))
+            if "includeCode" in item and item.get("includeCode") is not None:
+                sec_entry["includeCode"] = bool(item.get("includeCode"))
+            code_lang = str(item.get("codeLang") or "").strip().lower()
+            if code_lang in ("auto", "hcl", "python", "sql", "bash", "yaml", "formula"):
+                sec_entry["codeLang"] = code_lang
+            if item.get("targetWords") is not None:
+                try:
+                    tw = max(150, min(1200, int(item.get("targetWords"))))
+                    sec_entry["targetWords"] = tw
+                except (TypeError, ValueError):
+                    pass
+            cleaned.append(sec_entry)
         elif itype == "diagram":
             kind = str(item.get("kind") or "").strip().lower()
             if kind not in VALID_DIAGRAM_KINDS or kind in seen_diag_kinds:
@@ -453,27 +473,44 @@ def normalize_blog_outline(
             seen_diag_kinds.add(kind)
             meta = DIAGRAM_KIND_META[kind]
             title = str(item.get("title") or meta["defaultTitle"]).strip()[:110]
-            cleaned.append({
+            diag_entry: Dict[str, Any] = {
                 "id": f"diag-{kind}",
                 "type": "diagram",
                 "kind": kind,
                 "title": title,
                 "enabled": enabled,
-            })
+            }
+            level_val = str(item.get("level") or "").strip()[:48]
+            if level_val:
+                diag_entry["level"] = level_val
+            flow_val = str(item.get("flow") or "").strip()[:360]
+            if flow_val:
+                diag_entry["flow"] = flow_val
+            focus_val = str(item.get("focus") or "").strip()[:220]
+            if focus_val:
+                diag_entry["focus"] = focus_val
+            eng_val = str(item.get("engine") or "").strip().lower()
+            if eng_val in ("inherit", "canonical", "hybrid", "promptcanvas_vision"):
+                diag_entry["engine"] = eng_val
+            cleaned.append(diag_entry)
         elif itype == "visual":
             vrel = str(item.get("relPath") or "").strip().lstrip("/")
-            if not vrel or ".." in vrel.split("/"):
+            if not vrel or "\\" in vrel or ".." in vrel.split("/") or not (vrel.startswith("screenshots/") or vrel.startswith("visuals/")):
                 continue
             vis_counter += 1
             vid = re.sub(r"[^a-zA-Z0-9_-]", "", str(item.get("id") or f"vis-{vis_counter}"))[:40] or f"vis-{vis_counter}"
-            cleaned.append({
+            vis_entry: Dict[str, Any] = {
                 "id": vid,
                 "type": "visual",
                 "relPath": vrel,
                 "title": str(item.get("title") or f"Domain Visual {vis_counter}").strip()[:110],
-                "kicker": str(item.get("kicker") or "DOMAIN SCIENCE & EVIDENCE").strip()[:44].upper(),
+                "kicker": str(item.get("kicker") or "VERIFIED EVIDENCE & PROOF").strip()[:44].upper(),
                 "enabled": enabled,
-            })
+            }
+            cap_val = str(item.get("caption") or "").strip()[:280]
+            if cap_val:
+                vis_entry["caption"] = cap_val
+            cleaned.append(vis_entry)
 
     enabled_secs = [x for x in cleaned if x["type"] == "section" and x["enabled"]]
     if len(enabled_secs) < 2:
@@ -532,23 +569,33 @@ def compute_dynamic_slide_plan(
             continue
         if item.get("type") == "diagram" and item.get("kind") in VALID_DIAGRAM_KINDS:
             fig_counter += 1
-            ordered_media_items.append({
+            d_obj: Dict[str, Any] = {
                 "_mtype": "diagram",
                 "kind": item["kind"],
                 "title": item.get("title") or DIAGRAM_KIND_META[item["kind"]]["defaultTitle"],
-                "layer": DIAGRAM_KIND_META[item["kind"]]["layer"],
+                "layer": item.get("level") or DIAGRAM_KIND_META[item["kind"]]["layer"],
                 "figureNum": fig_counter,
-            })
+            }
+            if item.get("flow"):
+                d_obj["flow"] = str(item["flow"])[:360]
+            if item.get("focus"):
+                d_obj["focus"] = str(item["focus"])[:220]
+            if item.get("engine") and item.get("engine") != "inherit":
+                d_obj["engine"] = str(item["engine"])
+            ordered_media_items.append(d_obj)
         elif item.get("type") == "visual" and str(item.get("relPath") or "").strip():
             vis_idx_counter += 1
-            ordered_media_items.append({
+            v_obj: Dict[str, Any] = {
                 "_mtype": "visual",
                 "id": str(item.get("id") or f"vis-{vis_idx_counter}"),
                 "relPath": str(item["relPath"]).strip().lstrip("/"),
-                "title": str(item.get("title") or f"Domain Visual {vis_idx_counter}"),
-                "kicker": str(item.get("kicker") or "DOMAIN SCIENCE & EVIDENCE").upper(),
+                "title": str(item.get("title") or f"Verified Screenshot {vis_idx_counter}"),
+                "kicker": str(item.get("kicker") or "VERIFIED EVIDENCE & PROOF").upper(),
                 "visualNum": vis_idx_counter,
-            })
+            }
+            if item.get("caption"):
+                v_obj["caption"] = str(item["caption"])[:280]
+            ordered_media_items.append(v_obj)
 
     if fig_counter == 0:
         ordered_media_items.insert(0, {
@@ -744,7 +791,7 @@ def assess_prompt_preflight(
     f13_scanner: Callable[[str], List[str]],
     sanitize_fn: Callable[[str], str],
     api_key_override: Optional[str] = None,
-    preflight_model: str = "gemini-2.5-flash",
+    preflight_model: str = "gemini-4-hydrogen",
 ) -> Dict[str, Any]:
     """
     Fast (<3s) live Gemini prompt assessment.
@@ -788,8 +835,8 @@ def assess_prompt_preflight(
     sys_prompt = (
         f"Today is {today}. You are a fast Google Cloud Architecture Center prompt preflight assessor.\n"
         "GROUNDING FACTS (NEVER falsely reject these real 2026 GCP capabilities):\n"
-        "- Gemini 4 (gemini-4-neon, gemini-4-carbon, gemini-4-argon, gemini-4-hydrogen), Gemini 3.x (3.8/3.7/3.5-flash, 3.1-pro-preview), "
-        "and Gemini 2.5 (pro/flash) are all live Vertex AI models.\n"
+        "- Gemini 4 (gemini-4-neon, gemini-4-carbon, gemini-4-argon, gemini-4-hydrogen) and Gemini 3.x (gemini-3.1-pro-preview, gemini-3-flash-preview, gemini-3-pro-image) "
+        "are live global Vertex AI models; regional Gemini 2.5 (pro/flash) is retired — steer prompts referencing Gemini 2.5 to Gemini 4 or Gemini 3.x.\n"
         "- Cloud Spanner Graph (ISO GQL GRAPH_TABLE, CREATE PROPERTY GRAPH), Spanner vector search, Spanner FGAC (100 roles/db limit; NOT PostgreSQL CREATE POLICY RLS), "
         "AlloyDB for PostgreSQL (DOES support PostgreSQL FORCE ROW LEVEL SECURITY), Cloud Run v2, Identity-Aware Proxy (IAP), VPC Service Controls, Private Service Connect, "
         "Vertex AI Agent Engine, Model Armor, BigQuery RLS, and Cloud KMS CMEK are all real GA Google Cloud capabilities.\n\n"

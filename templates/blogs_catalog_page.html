@@ -185,6 +185,10 @@
       min-width: 158px;
       flex: 0 1 auto;
     }
+    .filter-group.search-wrap {
+      flex: 1.4 1 230px;
+      min-width: 210px;
+    }
     .filter-label {
       font-size: 10px;
       font-weight: 700;
@@ -378,15 +382,17 @@
 <body>
   <header class="portal-top-header">
     <nav class="nav-group" aria-label="Portal Navigation">
-      <a class="nav-pill" href="/hub">&#129517; Multi-Tenant Hub</a>
-      <a class="nav-pill" href="/?tab=patterns">&#128216; Blog Series (5)</a>
-      <a class="nav-pill" href="/?tab=diagrams">&#128208; Diagrams Atlas (67)</a>
-      <a class="nav-pill" href="/?tab=screenshots">&#128444;&#65039; Live Proofs &amp; Code</a>
-      <a class="nav-pill" id="nav-link-product-guide" href="/">&#8505;&#65039; Guide</a>
-<a class="nav-pill active" id="nav-link-blogs-catalog" href="/catalog" aria-current="page">&#128218; All Blogs Catalog</a>
+      <a class="nav-pill" id="nav-link-product-guide" href="/" title="Landing Page &amp; Product Guide">Home</a>
+      <a class="nav-pill" href="/hub" title="Open Portal Hub">Portal Hub</a>
+      <a class="nav-pill active" id="nav-link-blogs-catalog" href="/catalog" aria-current="page">All Blogs</a>
+      <span aria-hidden="true" style="width:1px; height:18px; background:#cbd5e1; margin:0 3px; flex-shrink:0;"></span>
+      <a class="nav-pill" href="/?tab=patterns">Blog Series (5)</a>
+      <a class="nav-pill" href="/?tab=diagrams">Diagrams Atlas (68)</a>
+      <a class="nav-pill" href="/?tab=screenshots">Screenshots &amp; Code</a>
     </nav>
     <div class="nav-group">
-      <a class="nav-pill cta" id="nav-link-create-blog" href="/create-blog">&#10024; Create Blog</a>
+      <a class="nav-pill cta" id="nav-link-create-blog" href="/create-blog">+ Create Blog</a>
+      <a class="nav-pill" href="/#how-to-use" title="How to Use &amp; FAQ">Help</a>
     </div>
   </header>
 
@@ -409,7 +415,7 @@
     <section class="toolbar-card" aria-label="Catalog Search, Filters and Date Sorting">
       <div class="filter-group search-wrap">
         <label class="filter-label" for="catalog-search-input">Search Blogs</label>
-        <input type="search" id="catalog-search-input" class="search-input" placeholder="Search DMTA, Pattern B, CMEK, Spanner, MCP, Voice, RAG..." autocomplete="off" />
+        <input type="search" id="catalog-search-input" class="search-input" placeholder="Search DMTA, Pattern B, CMEK, RAG..." autocomplete="off" />
       </div>
 
       <div class="filter-group">
@@ -648,9 +654,10 @@
           const actions = el('div', { className: 'card-actions' },
             el('a', { className: 'btn btn-primary', href: it.readerUrl }, 'Read Blog'),
             it.source === 'studio' ? el('a', { className: 'btn', href: it.readerUrl + '&edit=1', title: 'Edit blog and save a new immutable version v(N+1)' }, 'Edit / New Version') : null,
+            it.diagramsUrl && (it.source !== 'studio' || (it.diagramCount || 0) > 0) ? el('a', { className: 'btn', href: it.diagramsUrl }, 'Diagrams') : null,
+            it.screenshotsUrl ? el('a', { className: 'btn', href: it.screenshotsUrl }, 'Screenshots') : null,
             it.slidesUrl ? el('a', { className: 'btn', href: it.slidesUrl, target: '_blank', rel: 'noopener' }, 'Google Slides ↗') : null,
-            it.docUrl ? el('a', { className: 'btn', href: it.docUrl, target: '_blank', rel: 'noopener' }, 'Google Doc ↗') : null,
-            it.source !== 'studio' && it.diagramsUrl ? el('a', { className: 'btn', href: it.diagramsUrl }, 'Diagrams') : null
+            it.docUrl ? el('a', { className: 'btn', href: it.docUrl, target: '_blank', rel: 'noopener' }, 'Google Doc ↗') : null
           );
 
           return el('article', { className: 'blog-card', 'data-slug': it.slug, 'data-source': it.source },
@@ -698,6 +705,8 @@
             el('div', { className: 'badge-row', style: { flexWrap: 'nowrap' } },
               el('a', { className: 'btn btn-primary', style: { padding: '4px 8px', fontSize: '11px' }, href: it.readerUrl }, 'Read'),
               it.source === 'studio' ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.readerUrl + '&edit=1', title: 'Open Edit & New Version panel' }, 'Edit') : null,
+              it.diagramsUrl && (it.source !== 'studio' || (it.diagramCount || 0) > 0) ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.diagramsUrl }, 'Diagrams') : null,
+              it.screenshotsUrl ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.screenshotsUrl }, 'Screenshots') : null,
               it.slidesUrl ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.slidesUrl, target: '_blank', rel: 'noopener' }, 'Slides ↗') : null,
               it.docUrl ? el('a', { className: 'btn', style: { padding: '4px 8px', fontSize: '11px' }, href: it.docUrl, target: '_blank', rel: 'noopener' }, 'Doc ↗') : null
             )
@@ -798,5 +807,6 @@
       loadCatalog(false);
     })();
   </script>
+  <script src="/universal_feedback_widget.js" data-app-id="ge-blogs" data-app-name="Google Cloud Architecture Guides (ge-blogs)" defer></script>
 </body>
 </html>

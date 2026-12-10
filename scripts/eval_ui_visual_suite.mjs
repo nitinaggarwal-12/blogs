@@ -393,7 +393,7 @@ async function run() {
       id: 'UI-07',
       name: 'Dedicated Per-Blog Diagrams Page (/blogs/ws2/diagrams)',
       inputs: `GET ${args.baseUrl}/blogs/ws2/diagrams @ 1600x950`,
-      expected: '3 approved 12-slide WS2 diagrams rendered with Edit/Clone/Delete/Draw.io/Google Slides links, Light Theme, 0 broken SVGs',
+      expected: '4 approved 12-slide WS2 diagrams rendered with Edit/Clone/Delete/Draw.io/Google Slides links, Light Theme, 0 broken SVGs',
       fn: async (page) => {
         await page.setViewport({ width: 1600, height: 950, deviceScaleFactor: 2 });
         await page.goto(`${args.baseUrl}/blogs/ws2/diagrams`, { waitUntil: 'networkidle2', timeout: 30000 });
@@ -416,7 +416,7 @@ async function run() {
         const audit = await auditPageState(page);
         const proof = await saveProof(page, 'ui_07_ws2_diagrams_1600.png');
         const fails = [];
-        if (diagInfo.cardCount !== 3) fails.push(`Expected 3 approved 12-slide diagram cards on WS2, got ${diagInfo.cardCount}`);
+        if (diagInfo.cardCount !== 4) fails.push(`Expected 4 approved 12-slide diagram cards on WS2, got ${diagInfo.cardCount}`);
         if (!diagInfo.hasEditDrawio || !diagInfo.hasSlidesLink || !diagInfo.hasClone) {
           fails.push(`Missing diagram actions: ${JSON.stringify(diagInfo)}`);
         }
@@ -432,7 +432,7 @@ async function run() {
       id: 'UI-08',
       name: 'Complete Series Diagrams Page (/blogs/all/diagrams)',
       inputs: `GET ${args.baseUrl}/blogs/all/diagrams @ 1600x950`,
-      expected: 'All 12 approved simplified-header series diagrams render cleanly with 0 broken images and 0 overflow',
+      expected: 'All 13 approved simplified-header series diagrams render cleanly with 0 broken images and 0 overflow',
       fn: async (page) => {
         await page.setViewport({ width: 1600, height: 950, deviceScaleFactor: 2 });
         await page.goto(`${args.baseUrl}/blogs/all/diagrams`, { waitUntil: 'networkidle2', timeout: 30000 });
@@ -441,7 +441,7 @@ async function run() {
         const cards = await page.evaluate(() => document.querySelectorAll('.diag-card, .diagram-card, [data-diagram-id]').length);
         const audit = await auditPageState(page);
         const fails = [];
-        if (cards !== 12) fails.push(`Expected 12 approved 12-slide series diagram cards, got ${cards}`);
+        if (cards !== 13) fails.push(`Expected 13 approved 12-slide series diagram cards, got ${cards}`);
         if (audit.brokenImgCount > 0) fails.push(`Broken images: ${audit.brokenImgs.join(', ')}`);
         if (!audit.overflowOk) fails.push(`Horizontal overflow ${audit.overflowPx}px`);
         return { ...audit, cards, _failReason: fails.join('; ') };

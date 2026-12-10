@@ -551,7 +551,7 @@ def main() -> None:
         "startupProbeLog": startup_probe_log,
         "beyondCorpEdgeUrl": receipt["beyondCorpUrl"],
         "beyondCorpEdgeStatus": bc_status,
-        "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-11) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
+        "preDeployGate": "13/13 Deep Forensic Audit + Full Unit Test Suite (U-01..U-16) + Headless Puppeteer Combinatorial UI/Network/Responsive Gate executed before OCI layer packaging",
         "inVpcOidcJobStatus": in_vpc_status,
         "inVpcOidcJobNote": in_vpc_note,
     }

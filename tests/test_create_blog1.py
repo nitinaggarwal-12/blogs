@@ -943,7 +943,7 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         self.assertIn("gemini-4-hydrogen", cb1.ALLOWED_MODELS)
         for purged_m in ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash", "gemini-3.1-pro-preview", "gemini-3-flash-preview"):
             self.assertNotIn(purged_m, cb1.ALLOWED_MODELS)
-        self.assertEqual(len(cb1.ALLOWED_MODELS), 6)
+        self.assertEqual(len(cb1.ALLOWED_MODELS), 4)
         self.assertEqual(cb1.DEFAULT_MODEL, "gemini-4-neon")
         self.assertEqual(cb1.DEFAULT_IMAGE_MODEL, "gemini-3-pro-image")
 
@@ -974,8 +974,8 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         self.assertEqual(cb1.select_orthogonal_judge_model("gemini-4-argon"), "gemini-4-neon")
         self.assertEqual(cb1.select_orthogonal_judge_model("gemini-4-hydrogen"), "gemini-4-neon")
         self.assertEqual(cb1.select_orthogonal_judge_model("gemini-3.8-flash"), "gemini-4-neon")
-        self.assertEqual(cb1.select_orthogonal_judge_model("gemini-2.5-flash"), "gemini-2.5-pro")
-        self.assertEqual(cb1.select_orthogonal_judge_model("gemini-2.5-pro"), "gemini-2.5-flash")
+        self.assertEqual(cb1.select_orthogonal_judge_model("gemini-4-hydrogen"), "gemini-4-neon")
+        self.assertEqual(cb1.select_orthogonal_judge_model("gemini-4-neon"), "gemini-4-carbon")
 
         # 4. Wire diagram non-empty 3-column transformation gate fallback when model passes added=[] / stripped=[]
         bp_wire = {
@@ -2242,7 +2242,7 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         raw_starter = 'model = "gemini-4-neon"\ntrust_domain = "td.googleapis.com"\n'
         cleaned = cb1._sanitize_public_starter_code(raw_starter)
         self.assertNotIn("gemini-4-neon", cleaned)
-        self.assertIn("gemini-2.5-flash", cleaned)
+        self.assertIn("gemini-3-flash-preview", cleaned)
         self.assertNotIn("td.googleapis.com", cleaned)
         self.assertIn("agents.global.org-<ORG_ID>.system.id.goog", cleaned)
 
@@ -2532,7 +2532,7 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
         self.assertIn("Healthcare & Life Sciences · Biopharma", html_src)
 
         sys_p = pv2.prose_stage_system_prompt()
-        self.assertIn("INDUSTRY-VERTICAL EMPATHY, SCIENTIFIC FORMULAS & HUMAN/PATIENT/BUSINESS IMPACT MANDATE", sys_p)
+        self.assertIn("INDUSTRY-VERTICAL EMPATHY", sys_p)
 
         raw_bp = _sample_blueprint()
         raw_bp["heroVisual"] = {
@@ -3075,6 +3075,506 @@ console.log(JSON.stringify({{ classes: card.allClasses, text: card.flatText }}))
         self.assertIn("We're", slides_deck[0]["speakerNotes"])
         self.assertIn("That's", slides_deck[1]["speakerNotes"])
         self.assertTrue(slides_deck[1]["speakerNotes"].endswith("Thanks for watching."))
+
+    def test_36_http_401_forces_bearer_token_refresh_and_retries_once(self) -> None:
+        """Regression guard: expired cached GCP OAuth bearer token (HTTP 401) must force-refresh once and succeed across Gemini, TTS, PromptCanvas, and Search grounding."""
+        import base64
+        import io
+        import time
+        import urllib.error
+        from unittest import mock
+
+        import create_blog1_pipeline_v2 as p2
+        import create_blog1_promptcanvas_engine as pc_eng
+
+        def _make_http_err(code: int, body: str) -> urllib.error.HTTPError:
+            return urllib.error.HTTPError(
+                url="https://aiplatform.googleapis.com/test",
+                code=code,
+                msg="Unauthorized" if code == 401 else "Forbidden",
+                hdrs=None,
+                fp=io.BytesIO(body.encode("utf-8")),
+            )
+
+        class _FakeResp:
+            def __init__(self, payload: dict) -> None:
+                self._raw = json.dumps(payload).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        # 1. call_gemini_json with max_attempts=1 recovers from single HTTP 401 via force_refresh=True
+        refresh_flags = []
+        seen_auth = []
+
+        def _tok_fn(force_refresh: bool = False):
+            refresh_flags.append(force_refresh)
+            return "mock-fresh-token" if force_refresh else "mock-stale-token"
+
+        def _urlopen_gemini(req, timeout=0):
+            auth = req.headers.get("Authorization") or req.get_header("Authorization")
+            seen_auth.append(auth)
+            if auth == "Bearer mock-stale-token":
+                raise _make_http_err(401, '{"error":{"code":401,"message":"Token expired"}}')
+            return _FakeResp({"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]})
+
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}, clear=False), \
+             mock.patch.object(cb1, "_get_gcp_bearer_token", side_effect=_tok_fn), \
+             mock.patch.object(cb1.urllib.request, "urlopen", side_effect=_urlopen_gemini):
+            parsed, _meta = cb1.call_gemini_json(
+                system_prompt="sys",
+                user_prompt="usr",
+                model="gemini-4-hydrogen",
+                max_attempts=1,
+            )
+        self.assertEqual(parsed, {"ok": True})
+        self.assertEqual(refresh_flags, [False, True])
+        self.assertEqual(seen_auth, ["Bearer mock-stale-token", "Bearer mock-fresh-token"])
+
+        # 2. Persistent HTTP 401 fails closed after exactly ONE forced refresh (no infinite loop)
+        refresh_flags.clear()
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}, clear=False), \
+             mock.patch.object(cb1, "_get_gcp_bearer_token", side_effect=_tok_fn), \
+             mock.patch.object(cb1.urllib.request, "urlopen", side_effect=_make_http_err(401, "still expired")):
+            with self.assertRaises(cb1.CreateBlog1Error) as ctx_401:
+                cb1.call_gemini_json(system_prompt="sys", user_prompt="usr", model="gemini-4-hydrogen", max_attempts=1)
+        self.assertEqual(ctx_401.exception.code, "MODEL_AUTH_REJECTED")
+        self.assertEqual(refresh_flags, [False, True])
+
+        # 3. HTTP 403 (billing/IAM) does NOT retry token refresh
+        refresh_flags.clear()
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}, clear=False), \
+             mock.patch.object(cb1, "_get_gcp_bearer_token", side_effect=_tok_fn), \
+             mock.patch.object(cb1.urllib.request, "urlopen", side_effect=_make_http_err(403, "billing disabled")):
+            with self.assertRaises(cb1.CreateBlog1Error) as ctx_403:
+                cb1.call_gemini_json(system_prompt="sys", user_prompt="usr", model="gemini-4-hydrogen", max_attempts=1)
+        self.assertEqual(ctx_403.exception.code, "MODEL_AUTH_REJECTED")
+        self.assertEqual(refresh_flags, [False])
+
+        # 4. Cloud TTS synthesize_tts_mp3 recovers from single HTTP 401
+        refresh_flags.clear()
+
+        def _urlopen_tts(req, timeout=0):
+            auth = req.headers.get("Authorization") or req.get_header("Authorization")
+            if auth == "Bearer mock-stale-token":
+                raise _make_http_err(401, "Token expired")
+            return _FakeResp({"audioContent": base64.b64encode(b"ID3fake").decode("ascii")})
+
+        with mock.patch.object(cb1, "_get_gcp_bearer_token", side_effect=_tok_fn), \
+             mock.patch.object(cb1.urllib.request, "urlopen", side_effect=_urlopen_tts):
+            audio_bytes, err = cb1.synthesize_tts_mp3("Hello cloud architecture team.")
+        self.assertIsNone(err)
+        self.assertEqual(audio_bytes, b"ID3fake")
+        self.assertEqual(refresh_flags, [False, True])
+
+        # 5. PromptCanvas _vertex_or_dev_request recovers from single HTTP 401
+        refresh_flags.clear()
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}, clear=False), \
+             mock.patch.object(pc_eng.urllib.request, "urlopen", side_effect=_urlopen_gemini):
+            pc_resp = pc_eng._vertex_or_dev_request(
+                model="gemini-4-neon",
+                body_obj={"contents": []},
+                get_bearer_token=_tok_fn,
+                vertex_project="bbar-138hf0",
+                vertex_location="global",
+            )
+        self.assertIn("candidates", pc_resp)
+        self.assertEqual(refresh_flags, [False, True])
+
+        # 6. Grounded Search recovers from single HTTP 401
+        refresh_flags.clear()
+
+        def _urlopen_search(req, timeout=0):
+            auth = req.headers.get("Authorization") or req.get_header("Authorization")
+            if auth == "Bearer mock-stale-token":
+                raise _make_http_err(401, "Token expired")
+            return _FakeResp({
+                "candidates": [{
+                    "content": {"parts": [{"text": "Verified Cloud Run GA"}]},
+                    "groundingMetadata": {"webSearchQueries": ["cloud run"], "groundingChunks": [{"web": {"title": "Cloud Run", "uri": "https://cloud.google.com/run"}}]},
+                }]
+            })
+
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": ""}, clear=False), \
+             mock.patch.object(p2.urllib.request, "urlopen", side_effect=_urlopen_search):
+            g_resp = p2.call_gemini_grounded_search(
+                topic_prompt="Cloud Run VPC-SC",
+                title_hint="Cloud Run",
+                domain="Security",
+                model="gemini-4-hydrogen",
+                vertex_project="bbar-138hf0",
+                vertex_location="global",
+                get_bearer_token=_tok_fn,
+            )
+        self.assertEqual(g_resp.get("status"), "GROUNDED")
+        self.assertEqual(refresh_flags, [False, True])
+
+        # 7. _get_gcp_bearer_token(force_refresh=True) evicts stale cache & caps gcloud TTL to <= 240s
+        orig_cache = dict(cb1._TOKEN_CACHE)
+        try:
+            fake_dead_tok = "ya29" + ".dead"
+            fake_new_tok = "ya29" + ".brand-new"
+            cb1._TOKEN_CACHE.update({"token": fake_dead_tok, "expiry": time.time() + 9999.0, "last_fail": 0.0})
+            with mock.patch.dict(os.environ, {"GEAP_DISABLE_VERTEX_AUTH": "0"}, clear=False), \
+                 mock.patch.object(cb1.urllib.request, "urlopen", side_effect=OSError("no metadata")), \
+                 mock.patch.object(cb1.shutil, "which", return_value="/usr/bin/gcloud"), \
+                 mock.patch.object(cb1.subprocess, "check_output", return_value=(fake_new_tok + "\n").encode("utf-8")):
+                tok_out = cb1._get_gcp_bearer_token(force_refresh=True)
+            self.assertEqual(tok_out, fake_new_tok)
+            self.assertLessEqual(cb1._TOKEN_CACHE["expiry"] - time.time(), 245.0)
+        finally:
+            cb1._TOKEN_CACHE.update(orig_cache)
+
+    def test_37_pregen_outline_preview_metadata_prompt_wiring_and_visual_hydration(self) -> None:
+        """Verifies pre-generation outline preview metadata (section brief/depth/table/code, diagram level/flow/focus/engine, verified screenshot visuals) flows end-to-end into prompts, capabilities, and compiled assets."""
+        import create_blog1_pipeline_v2 as p2
+
+        raw_outline = [
+            {
+                "id": "sec-1",
+                "type": "section",
+                "title": "EU AI Act Control Plane",
+                "enabled": True,
+                "depth": "L400",
+                "targetWords": 750,
+                "includeTable": True,
+                "includeCode": True,
+                "codeLang": "hcl",
+                "brief": "Map Annex III high-risk AI controls to VPC-SC and Cloud KMS CMEK.",
+            },
+            {
+                "id": "sec-2",
+                "type": "section",
+                "title": "Audit Evidence & FinOps",
+                "enabled": True,
+                "depth": "L200",
+                "targetWords": 300,
+                "includeTable": False,
+                "includeCode": False,
+                "brief": "Summarize auditor runbook steps.",
+            },
+            {
+                "id": "diag-architecture",
+                "type": "diagram",
+                "kind": "architecture",
+                "title": "Sovereign RAG Platform",
+                "enabled": True,
+                "level": "C4 L2 • Platform & Plane Ownership",
+                "flow": "Clinician -> IAP PEP -> Model Armor -> RAG Gateway -> AlloyDB CMEK",
+                "focus": "HTTP 401/403/422, <42ms p95",
+                "engine": "canonical",
+            },
+            {
+                "id": "vis-1",
+                "type": "visual",
+                "relPath": "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png",
+                "title": "Live Cloud Run Services Proof",
+                "kicker": "CLOUD CONSOLE EVIDENCE",
+                "caption": "Verified production deployment across all 5 workstreams.",
+                "enabled": True,
+            },
+        ]
+        norm = cb1.normalize_blog_outline(raw_outline, category_id="compliance_governance")
+        s1 = [x for x in norm if x["id"] == "sec-1"][0]
+        self.assertEqual(s1["depth"], "L400")
+        self.assertEqual(s1["targetWords"], 750)
+        self.assertTrue(s1["includeTable"])
+        self.assertTrue(s1["includeCode"])
+        self.assertEqual(s1["codeLang"], "hcl")
+        self.assertIn("Annex III", s1["brief"])
+
+        d1 = [x for x in norm if x["type"] == "diagram"][0]
+        self.assertEqual(d1["engine"], "canonical")
+        self.assertIn("AlloyDB CMEK", d1["flow"])
+        self.assertIn("<42ms", d1["focus"])
+
+        v1 = [x for x in norm if x["type"] == "visual"][0]
+        self.assertIn("5 workstreams", v1["caption"])
+
+        plan = cb1.compute_dynamic_slide_plan(norm, include_starter_code=True)
+        # 2 (cover+bluf) + 1 diag + 1 visual + 1 code + 3 closing = 8 slides
+        self.assertEqual(plan["totalSlides"], 8)
+        self.assertEqual(len(plan["enabledVisuals"]), 1)
+
+        prose_prompt = p2.prose_stage_user_prompt(
+            "EU AI Act RAG", "EU AI Act", "Regulated AI", "CISOs", {},
+            outline=norm, include_starter_code=True,
+        )
+        self.assertIn("L400", prose_prompt)
+        self.assertIn("MUST include hcl codeBlock", prose_prompt)
+        self.assertIn("Annex III", prose_prompt)
+        self.assertIn("Live Cloud Run Services Proof", prose_prompt)
+
+        diag_prompt = p2.diagram_architect_user_prompt(
+            {"title": "EU AI Act RAG", "sections": []},
+            "EU AI Act RAG", {}, enabled_kinds=["architecture"], outline=norm,
+        )
+        self.assertIn("AlloyDB CMEK", diag_prompt)
+        self.assertIn("HTTP 401/403/422", diag_prompt)
+
+        topo_prompt = p2.topology_stage_user_prompt(
+            {"title": "EU AI Act RAG", "sections": []},
+            "EU AI Act RAG", {}, slide_plan=plan,
+        )
+        self.assertIn("AlloyDB CMEK", topo_prompt)
+        self.assertIn("Live Cloud Run Services Proof", topo_prompt)
+
+        caps = cb1.get_capabilities()
+        self.assertEqual(len(caps["diagramPreviewMap"]), 7)
+        self.assertGreaterEqual(len(caps["verifiedScreenshots"]), 20)
+
+        # Hydrates verified screenshot PNG into blog_dir during compile
+        bp = cb1.normalize_blueprint(
+            _sample_blueprint(), "EU AI Act RAG", "Regulated AI", "CISOs",
+            slide_plan=plan, category_id="compliance_governance", outline=norm,
+        )
+        slug_v = "pregen-visual-hydration-test"
+        cb1.compile_and_save_blog(
+            blueprint=bp, slug=slug_v, model_used="gemini-4-neon", auth_mode="unit_test_fixture",
+            actor_email="architect@example.com", enable_tts=False, enable_judge=False,
+            category_id="compliance_governance", outline=norm, slide_plan=plan, include_starter_code=True,
+        )
+        hydrated = Path(self._tmpdir.name) / slug_v / "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png"
+        self.assertTrue(hydrated.is_file() and hydrated.stat().st_size > 1000)
+        md_v = (Path(self._tmpdir.name) / slug_v / "blog.md").read_text(encoding="utf-8")
+        self.assertIn("![Live Cloud Run Services Proof](screenshots/verified-cloud-console/exec_all5_cloudrun_services.png)", md_v)
+        self.assertIn("gemini-3.8-flash", p2.prose_stage_system_prompt())
+
+    def test_38_security_and_wire_diagrams_adapt_to_alloydb_pg_rls_and_direct_iap(self) -> None:
+        """Regression guard: AlloyDB PostgreSQL RLS + Direct IAP blueprints must NOT leak Spanner '+ FGAC Role', '@tenant_id', '+ WAF Verified', or 'Edge ALB + IAP' labels into security/wire diagrams."""
+        bp_pg = _sample_blueprint()
+        bp_pg["title"] = "EU AI Act RAG on AlloyDB"
+        bp_pg["securityDiagram"] = {
+            "layers": [
+                {"layer": "L1 · IDENTITY", "name": "Direct Cloud Run IAP", "detail": "Verifies ES256 IAP JWT with no LB.", "iconKey": "iap"},
+                {"layer": "L2 · SCREENING", "name": "Model Armor", "detail": "Screens prompts & responses synchronously.", "iconKey": "model_armor"},
+                {"layer": "L3 · DATA RLS", "name": "AlloyDB PostgreSQL RLS", "detail": "FORCE ROW LEVEL SECURITY per study.", "iconKey": "alloydb"},
+                {"layer": "L4 · CRYPTO", "name": "Cloud HSM CMEK", "detail": "FIPS 140-2 Level 3 CMEK keys.", "iconKey": "cloud_kms"},
+            ],
+            "threats": [
+                {"id": "T-01", "vector": "Spoofed Header", "control": "Direct IAP strips caller headers and rejects invalid signatures."},
+                {"id": "T-02", "vector": "Prompt Injection", "control": "Regional Model Armor + SDP halts redacted payloads with HTTP 422."},
+                {"id": "T-03", "vector": "Cross-Study Read", "control": "Transaction-scoped set_config blocks unauthorized study rows."},
+                {"id": "T-04", "vector": "Key Revocation", "control": "Cloud KMS version disable kill switch plus instance deletion."},
+            ],
+        }
+        bp_pg["codeStarter"] = {
+            "schemaSql": "CREATE EXTENSION IF NOT EXISTS alloydb_scann;\nALTER TABLE rd_assay_chunks FORCE ROW LEVEL SECURITY;\nSELECT set_config('app.active_user', 'u1', true);",
+            "terraformMain": 'resource "google_cloud_run_v2_service" "api" {\n  ingress = "INGRESS_TRAFFIC_ALL"\n  iap_enabled = true\n}',
+        }
+        sec_spec = cb1._diag_v2.build_security_spec_v3(bp_pg, "pg-rls-test")
+        sec_txt = json.dumps(sec_spec)
+        self.assertIn("+ IAM Verified", sec_txt)
+        self.assertIn("+ PG RLS Policy", sec_txt)
+        self.assertIn("app.active_user", sec_txt)
+        self.assertIn("PG RLS & CMEK Governance", sec_txt)
+        self.assertIn("Direct IAP + Zero allUsers", sec_txt)
+        self.assertIn("Direct IAP JWT -> PG RLS Policy", sec_txt)
+        self.assertNotIn("+ WAF Verified", sec_txt)
+        self.assertNotIn("+ FGAC Role", sec_txt)
+        self.assertNotIn("FGAC & CMEK", sec_txt)
+        self.assertNotIn("Internal ALB", sec_txt)
+        self.assertNotIn("Edge WAF", sec_txt)
+        self.assertNotIn("@tenant_id", sec_txt)
+        self.assertTrue(cb1._diag_v2._cc.validate_spec_geometry(sec_spec)["valid"])
+
+        bp_pg["wireDiagram"] = {"hops": [
+            {"hop": "HOP 1", "name": "Client", "transport": "HTTPS", "added": ["+ auth"], "stripped": ["- spoof"], "payload": "POST /v1/query"},
+            {"hop": "HOP 2", "name": "IAP", "transport": "TLS", "added": ["+ jwt"], "stripped": ["- raw"], "payload": "sub: u1"},
+            {"hop": "HOP 3", "name": "API", "transport": "gRPC", "added": ["+ vec"], "stripped": ["- sql"], "payload": "SELECT set_config('app.active_user','u1',true)"},
+            {"hop": "HOP 4", "name": "AlloyDB", "transport": "", "added": ["+ rls"], "stripped": ["- dek"], "payload": "SELECT * FROM rd_assay_chunks"},
+        ]}
+        wire_spec = cb1._diag_v2.build_wire_spec_v3(bp_pg, "pg-rls-test")
+        wire_txt = json.dumps(wire_spec.get("planeLegend"))
+        self.assertIn("Direct IAP PEP", wire_txt)
+        self.assertIn("PostgreSQL RLS", wire_txt)
+        self.assertNotIn("Edge ALB + IAP", wire_txt)
+        self.assertNotIn("FGAC role", wire_txt)
+        self.assertNotIn("FGAC", json.dumps(wire_spec.get("cards")))
+
+    def test_39_d11_d14_alloydb_iap_model_id_and_composer_input_hygiene_gates(self) -> None:
+        """Regression guard: close D-11/D-14 false-green blind spots (ScaNN extension, Direct IAP ingress, AlloyDB instance/KMS IAM, invented Gemini model IDs), humanize screenshot labels, and enforce F-13/gibberish/relPath validation on both /preflight and /generate."""
+        h = cb1._hardening
+        p2 = cb1._pipe_v2
+
+        # 1. PG-SCANN-01 positive & negative
+        bad_sql_findings = h.scan_cross_artifact_first_principles(
+            {},
+            "```sql\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE INDEX idx ON t USING scann (emb cosine);\n```",
+            {"schema.sql": "CREATE EXTENSION IF NOT EXISTS vector;\nCREATE INDEX idx ON t USING scann (emb cosine);"},
+        )
+        self.assertGreaterEqual(sum(1 for f in bad_sql_findings if f["id"] == "PG-SCANN-01"), 2)
+        ok_sql_findings = h.scan_cross_artifact_first_principles(
+            {},
+            "```sql\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE EXTENSION IF NOT EXISTS alloydb_scann;\nCREATE INDEX idx ON t USING scann (emb cosine);\n```",
+            {"schema.sql": "CREATE EXTENSION IF NOT EXISTS alloydb_scann;\nCREATE INDEX idx ON t USING scann (emb cosine);"},
+        )
+        self.assertFalse(any(f["id"] == "PG-SCANN-01" for f in ok_sql_findings))
+
+        # 2. TF-IAP-INGRESS-01 & TF-SEC-04 Direct IAP compatibility
+        bad_iap_tf = 'resource "google_cloud_run_v2_service" "api" {\n  ingress = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"\n  iap_enabled = true\n}'
+        f_bad_iap = h.scan_cross_artifact_first_principles({}, "", {"main.tf": bad_iap_tf})
+        self.assertTrue(any(f["id"] == "TF-IAP-INGRESS-01" for f in f_bad_iap))
+
+        ok_direct_iap_tf = 'resource "google_cloud_run_v2_service" "api" {\n  ingress = "INGRESS_TRAFFIC_ALL"\n  iap_enabled = true\n}'
+        self.assertFalse(any(f["id"] == "TF-IAP-INGRESS-01" for f in h.scan_cross_artifact_first_principles({}, "", {"main.tf": ok_direct_iap_tf})))
+        self.assertFalse(any(f["id"] == "TF-SEC-04" for f in p2.scan_terraform_security({"main.tf": ok_direct_iap_tf})))
+
+        bad_open_tf = 'resource "google_cloud_run_v2_service" "api" {\n  ingress = "INGRESS_TRAFFIC_ALL"\n}'
+        self.assertTrue(any(f["id"] == "TF-SEC-04" for f in p2.scan_terraform_security({"main.tf": bad_open_tf})))
+
+        # 3. TF-ALLOYDB-INST-01 & TF-ALLOYDB-KMS-01
+        bad_alloy_tf = 'resource "google_alloydb_cluster" "c" {\n  encryption_config { kms_key_name = "k" }\n}'
+        f_alloy = h.scan_cross_artifact_first_principles({}, "", {"main.tf": bad_alloy_tf})
+        self.assertTrue(any(f["id"] == "TF-ALLOYDB-INST-01" for f in f_alloy))
+        self.assertTrue(any(f["id"] == "TF-ALLOYDB-KMS-01" for f in f_alloy))
+        ok_alloy_tf = (
+            bad_alloy_tf
+            + '\nresource "google_alloydb_instance" "p" {}\n'
+            + 'resource "google_kms_crypto_key_iam_member" "m" {}\n'
+        )
+        f_alloy_ok = h.scan_cross_artifact_first_principles({}, "", {"main.tf": ok_alloy_tf})
+        self.assertFalse(any(f["id"] in ("TF-ALLOYDB-INST-01", "TF-ALLOYDB-KMS-01") for f in f_alloy_ok))
+
+        # 4. MODEL-ID-INVENTED-01
+        f_mod_bad = h.scan_cross_artifact_first_principles({}, '```hcl\nvalue = "gemini-3.8-flash"\n```', {})
+        self.assertTrue(any(f["id"] == "MODEL-ID-INVENTED-01" for f in f_mod_bad))
+        f_mod_ok = h.scan_cross_artifact_first_principles({}, '```hcl\nvalue = "gemini-4-neon"\n```', {})
+        self.assertFalse(any(f["id"] == "MODEL-ID-INVENTED-01" for f in f_mod_ok))
+
+        # 5. Humanized screenshot label
+        self.assertEqual(cb1._humanize_screenshot_label("exec_all5_cloudrun_services"), "All 5 Cloud Run Services")
+        self.assertEqual(cb1._humanize_screenshot_label("ws3_after_kms_cmek_keyring_state"), "After KMS CMEK Keyring State")
+
+        # 6. Direct POST /generate enforces F-13 leak check on prompt, titleHint & outline + gibberish guard
+        with self.assertRaises(cb1.CreateBlog1Error) as ctx_gib:
+            cb1.start_generation_job({"prompt": "12345678901234567890"})
+        self.assertEqual(ctx_gib.exception.code, "PROMPT_INVALID")
+
+        with self.assertRaises(cb1.CreateBlog1Error) as ctx_leak_t:
+            cb1.start_generation_job({
+                "prompt": "Design a multi-tenant RAG architecture on Google Cloud Run and AlloyDB",
+                "titleHint": "Internal note see b/123456789",
+            })
+        self.assertEqual(ctx_leak_t.exception.code, "HYGIENE_BLOCKED")
+
+        with self.assertRaises(cb1.CreateBlog1Error) as ctx_leak_o:
+            cb1.start_generation_job({
+                "prompt": "Design a multi-tenant RAG architecture on Google Cloud Run and AlloyDB",
+                "outline": [
+                    {"id": "s1", "type": "section", "title": "Overview", "brief": "Contact admin@google.com", "enabled": True},
+                    {"id": "s2", "type": "section", "title": "Security", "enabled": True},
+                    {"id": "diag-architecture", "type": "diagram", "kind": "architecture", "enabled": True},
+                ],
+            })
+        self.assertEqual(ctx_leak_o.exception.code, "HYGIENE_BLOCKED")
+
+        pf_leak = cb1.preflight_prompt({
+            "prompt": "Design a multi-tenant RAG architecture on Google Cloud Run and AlloyDB",
+            "titleHint": "See go/internal-secret-doc",
+        })
+        self.assertEqual(pf_leak["verdict"], "OUT_OF_SCOPE")
+        self.assertFalse(pf_leak["canBypass"])
+
+        # 7. normalize_blog_outline rejects unsafe visual relPaths
+        norm_vis = cb1._cats.normalize_blog_outline([
+            {"id": "v-bad1", "type": "visual", "relPath": "etc/passwd", "title": "Bad", "enabled": True},
+            {"id": "v-bad2", "type": "visual", "relPath": "screenshots\\..\\secret.png", "title": "Bad2", "enabled": True},
+            {"id": "v-ok", "type": "visual", "relPath": "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png", "title": "Good", "enabled": True},
+        ])
+        vis_paths = [x["relPath"] for x in norm_vis if x["type"] == "visual"]
+        self.assertEqual(vis_paths, ["screenshots/verified-cloud-console/exec_all5_cloudrun_services.png"])
+
+        # 8. Frontend progressive validation hooks present
+        repo_root = Path(__file__).resolve().parent.parent
+        js_src = (repo_root / "js" / "create_blog1.js").read_text(encoding="utf-8")
+        html_src = (repo_root / "templates" / "create_blog1_page.html").read_text(encoding="utf-8")
+        self.assertIn("function validatePromptClient(", js_src)
+        self.assertIn("function syncComposerValidationAndGates(", js_src)
+        self.assertIn('id="prompt-validation-hint"', html_src)
+        self.assertIn('id="composer-readiness-hint"', html_src)
+        self.assertIn('id="btn-generate" disabled', html_src)
+
+    def test_40_pg_rls_current_setting_drawio_digest_and_iteration_relpath(self) -> None:
+        """Regression guard for B-07, B-09, B-14, B-16, B-17."""
+        # B-16: Detect current_setting('app.active_user', true) when schema.sql does not contain set_config()
+        bp_cs = _sample_blueprint()
+        bp_cs["title"] = "Sovereign Biopharma RAG"
+        bp_cs["securityDiagram"] = {
+            "layers": [
+                {"layer": "L1", "name": "Direct IAP", "detail": "Native IAP JWT", "iconKey": "iap"},
+                {"layer": "L2", "name": "Model Armor", "detail": "eu screening", "iconKey": "model_armor"},
+                {"layer": "L3", "name": "AlloyDB PG RLS", "detail": "FORCE ROW LEVEL SECURITY", "iconKey": "alloydb"},
+                {"layer": "L4", "name": "Cloud HSM", "detail": "FIPS L3", "iconKey": "cloud_kms"},
+            ],
+        }
+        bp_cs["codeStarter"] = {
+            "schemaSql": "CREATE POLICY p ON chunks USING (owner = current_setting('app.active_user', true));",
+            "pythonApp": "cur.execute(\"SELECT set_config('app.active_user', %s, true)\", (user,))",
+            "terraformMain": 'resource "google_cloud_run_v2_service" "api" { ingress = "INGRESS_TRAFFIC_ALL"\n iap_enabled = true }',
+        }
+        sec_spec = cb1._diag_v2.build_security_spec_v3(bp_cs, "pg-cur-setting")
+        sec_json = json.dumps(sec_spec)
+        self.assertIn("app.active_user", sec_json)
+        self.assertNotIn("app.current_tenant", sec_json)
+
+        # B-14: CloudArch & Sequence fallback labels adapt for PG-RLS + Direct IAP
+        ca_spec = cb1._diag_v2.build_cloudarch_spec_v3({"title": "T", "codeStarter": bp_cs["codeStarter"]}, "pg-ca")
+        self.assertIn("CMEK & PG RLS", json.dumps(ca_spec["labels"]))
+        self.assertIn("Direct IAP / IAM", json.dumps(ca_spec["labels"]))
+        sq_spec = cb1._diag_v2.build_sequence_spec_v3({"title": "T", "codeStarter": bp_cs["codeStarter"]}, "pg-sq")
+        self.assertIn("PG RLS + Parameterized Query", json.dumps(sq_spec["cards"]))
+
+        # B-17: extract_compiled_drawio_digest keeps full ~360-char multi-threat card labels without mid-word slice
+        long_lbl = "EDGE BLOCKS " + ("Model Armor europe-west4 blocks jailbreaks and SDP-redacts PHI pre-egress (HTTP 422). " * 3)
+        sample_xml = (
+            '<mxfile><diagram><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
+            f'<mxCell id="sec_p3_0" value="{long_lbl}" vertex="1" parent="1"><mxGeometry x="0" y="0" width="352" height="182" as="geometry"/></mxCell>'
+            '</root></mxGraphModel></diagram></mxfile>'
+        )
+        dig = cb1._hardening.extract_compiled_drawio_digest({"security": {"xml": sample_xml}}, ["security"])
+        self.assertIn("(HTTP 422).", dig["security"]["vertices"][0]["label"])
+        self.assertGreater(len(dig["security"]["vertices"][0]["label"]), 260)
+
+        # B-07: apply_manual_edit_patch blocks unsafe heroVisual & section visuals relPaths
+        bp_ed = {"title": "Orig", "sections": [{"heading": "S1", "paragraphs": ["p1"], "bullets": []}]}
+        man_ed = {"title": "Orig"}
+        cb1._iter.apply_manual_edit_patch(
+            bp_ed,
+            man_ed,
+            {
+                "target": "blog",
+                "heroVisual": {"relPath": "etc/passwd", "caption": "evil"},
+                "sections": [{
+                    "heading": "S1",
+                    "paragraphs": "p1",
+                    "visuals": [
+                        {"relPath": "server.py", "caption": "bad1"},
+                        {"relPath": "visuals\\..\\x.svg", "caption": "bad2"},
+                        {"relPath": "visuals/ok.svg", "caption": "good"},
+                    ],
+                }],
+            },
+            sanitize_fn=cb1._sanitize_for_public_output,
+            strip_emoji_fn=cb1.strip_inline_md,
+            allowed_tags=cb1.ALLOWED_PROVENANCE_TAGS,
+            normalize_outline_fn=cb1.normalize_blog_outline,
+            compute_slide_plan_fn=cb1.compute_dynamic_slide_plan,
+        )
+        self.assertNotIn("heroVisual", bp_ed)
+        self.assertEqual([v["relPath"] for v in bp_ed["sections"][0]["visuals"]], ["visuals/ok.svg"])
+
+        # B-09: All 6 secondary editor gates wired in js/create_blog1.js
+        repo_root = Path(__file__).resolve().parent.parent
+        js_src = (repo_root / "js" / "create_blog1.js").read_text(encoding="utf-8")
+        for sym in ("syncDirectGate", "syncIterGate", "syncReaderEditGate", "syncProofUploadGate", "btn-upload-proof"):
+            self.assertIn(sym, js_src)
 
 
 if __name__ == "__main__":

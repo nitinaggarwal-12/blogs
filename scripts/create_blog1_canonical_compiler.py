@@ -1970,6 +1970,13 @@ def compile_spec_to_ooxml_slide(spec: Dict[str, Any], footer_prefix: str, hlink_
                     _ox_p([{"text": r["detail"], "pt": _s_pt(6.3), "color": "#475569"}], "l", 1.5 * pt_scale),
                 ],
             ))
+        if g.get("footnote"):
+            shapes.append(_r(
+                _nid(), f"{g['id']}_foot", g["x"] + 10, g["y"] + g["h"] - foot_h + 1, g["w"] - 20, foot_h - 2,
+                prst="rect", fill="none", stroke="none", anchor="t",
+                l_ins=_s_ins(30480), r_ins=_s_ins(30480), t_ins=0, b_ins=0,
+                paragraphs=[_ox_p([{"text": g["footnote"], "pt": _s_pt(5.6), "color": "#64748B"}], "l", 0.0, 108000)],
+            ))
 
     for leg in spec.get("planeLegend") or []:
         pal = PLANE_PALETTE.get(leg["plane"], PLANE_PALETTE["CONTROL"])

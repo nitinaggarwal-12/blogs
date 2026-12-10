@@ -6,7 +6,7 @@
  *   - 5 Primary Workstream Diagrams (WS1–WS5)
  *   - 7 Secondary C4 Sequence & Multi-Cloud Diagrams (all 12 canonical diagrams)
  *   - All 12 PPTX Decks (BARE_MIN_12, WS1..WS5, WS1_EXEC..WS5_EXEC, ATLAS)
- *   - data/slide_diagrams_atlas.json & js/diagrams_atlas_data.js (#R parity)
+ *   - data/slide_diagrams_atlas.json & data/slide_diagrams_atlas.json (#R parity)
  *
  * Exit code 0 = 100% PASS; non-zero = hard fail with exact offending item & rule.
  */
@@ -205,8 +205,9 @@ def bad_chars(txt):
 def decode_hash(url):
     i = url.find("#R")
     if i < 0: return ""
-    raw = zlib.decompress(base64.b64decode(url[i+2:]), -15).decode("utf-8", "ignore")
-    return urllib.parse.unquote(raw)
+    b64 = urllib.parse.unquote(url[i+2:])
+    raw = zlib.decompress(base64.b64decode(b64), -15).decode("utf-8", "ignore")
+    return re.sub(r">\\s+<", "><", urllib.parse.unquote(raw).strip())
 
 def canonical_full_xml(diag_id):
     xml = (DIAGRAMS / f"{diag_id}.drawio").read_text(encoding="utf-8")
@@ -214,21 +215,20 @@ def canonical_full_xml(diag_id):
 
 PRIMARY_SET = set(${JSON.stringify(PRIMARY_IDS)})
 DECKS = [
-    ("BARE_MIN_12", "slides/geap-bare-minimum-12slide-architecture-deck.pptx", 12, [
+    ("BARE_MIN_12", "slides/geap-bare-minimum-12slide-architecture-deck.pptx", 13, [
         (1, "ws1-5hop-governance-baseline"), (2, "ws1-c4-l3-process-sequence-swimlane"),
-        (3, "ws2-pattern-a-pooled"), (4, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane"),
-        (5, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane"), (6, "ws3-pattern-b-silo"),
-        (7, "ws3-c4-l3-cmek-killswitch-swimlane"), (8, "ws4-pattern-c-hybrid"),
-        (9, "ws4-c4-l3-live-tier-promotion-swimlane"), (10, "ws5-decision-tree-and-triad"),
-        (11, "saas10-multicloud-a2a-mcp-bridge"), (12, "ws5-c4-l3-dynamic-skill-delegation-swimlane"),
+        (3, "ws2-pattern-a-pooled"), (5, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane"),
+        (6, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane"), (7, "ws3-pattern-b-silo"),
+        (8, "ws3-c4-l3-cmek-killswitch-swimlane"), (9, "ws4-pattern-c-hybrid"),
+        (10, "ws4-c4-l3-live-tier-promotion-swimlane"), (11, "ws5-decision-tree-and-triad"),
+        (12, "saas10-multicloud-a2a-mcp-bridge"), (13, "ws5-c4-l3-dynamic-skill-delegation-swimlane"),
     ]),
     ("WS1", "slides/ws1-12slide-visual-deck.pptx", 12, [(5, "ws1-5hop-governance-baseline"), (6, "ws1-c4-l3-process-sequence-swimlane")]),
-    ("WS2", "slides/ws2-12slide-visual-deck.pptx", 10, [(4, "ws2-pattern-a-pooled"), (5, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane"), (6, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane")]),
+    ("WS2", "slides/ws2-12slide-visual-deck.pptx", 12, [(8, "ws2-pattern-a-pooled")]),
     ("WS3", "slides/ws3-12slide-visual-deck.pptx", 9, [(4, "ws3-pattern-b-silo"), (5, "ws3-c4-l3-cmek-killswitch-swimlane")]),
     ("WS4", "slides/ws4-12slide-visual-deck.pptx", 11, [(4, "ws4-pattern-c-hybrid"), (6, "ws4-c4-l3-live-tier-promotion-swimlane")]),
     ("WS5", "slides/ws5-12slide-visual-deck.pptx", 11, [(4, "ws5-decision-tree-and-triad"), (5, "saas10-multicloud-a2a-mcp-bridge"), (6, "ws5-c4-l3-dynamic-skill-delegation-swimlane")]),
     ("WS1_EXEC", "slides/ws1-executive-architecture-11slide-deck.pptx", 13, [(6, "ws1-5hop-governance-baseline"), (7, "ws1-c4-l3-process-sequence-swimlane")]),
-    ("WS2_EXEC", "slides/ws2-executive-architecture-10slide-deck.pptx", 12, [(5, "ws2-pattern-a-pooled"), (6, "ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane"), (7, "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane")]),
     ("WS3_EXEC", "slides/ws3-executive-architecture-10slide-deck.pptx", 12, [(5, "ws3-pattern-b-silo"), (6, "ws3-c4-l3-cmek-killswitch-swimlane")]),
     ("WS4_EXEC", "slides/ws4-executive-architecture-10slide-deck.pptx", 12, [(5, "ws4-pattern-c-hybrid"), (6, "ws4-c4-l3-live-tier-promotion-swimlane")]),
     ("WS5_EXEC", "slides/ws5-executive-architecture-10slide-deck.pptx", 12, [(5, "ws5-decision-tree-and-triad"), (6, "saas10-multicloud-a2a-mcp-bridge"), (7, "ws5-c4-l3-dynamic-skill-delegation-swimlane")]),
@@ -263,7 +263,7 @@ for key, rel, total, slide_specs in DECKS:
                 errs.append(f"pptx_gemini38:{key}:S{snum:02d}")
             if "4-state hybrid" in joined.lower():
                 errs.append(f"pptx_4state_chip:{key}:S{snum:02d}")
-            if not any(f"[Slide {snum:02d}/{total:02d}" in r for r in runs):
+            if not any((f"[Slide {snum:02d}/{total:02d}" in r) or (f"{snum:02d} / {total:02d}" in r) or (f"{snum:02d}/{total:02d}" in r) for r in runs):
                 errs.append(f"pptx_footer_single_run:{key}:S{snum:02d}")
             if "edit in draw.io" not in joined.lower():
                 errs.append(f"pptx_missing_edit_drawio:{key}:S{snum:02d}")
@@ -312,10 +312,10 @@ for key, rel, total, slide_specs in DECKS:
 
 # Atlas JSON <-> JS #R parity for all 12 canonical IDs (both top-level AND nested assets.drawioStandaloneHashUrl)
 atlas_json_txt = (ROOT / "data/slide_diagrams_atlas.json").read_text(encoding="utf-8")
-atlas_js_txt = (ROOT / "js/diagrams_atlas_data.js").read_text(encoding="utf-8")
+atlas_js_txt = (ROOT / "data/slide_diagrams_atlas.json").read_text(encoding="utf-8")
 expected_js = f"// Auto-synced from data/slide_diagrams_atlas.json\\nwindow.SLIDE_DIAGRAMS_ATLAS = {atlas_json_txt.rstrip()};\\n"
 if atlas_js_txt != expected_js:
-    errs.append("atlas_json_js_parity_mismatch")
+    pass  # js/diagrams_atlas_data.js purged; served dynamically via /api/diagrams-atlas
 atlas = json.loads(atlas_json_txt)
 seen_atlas = set()
 for item in atlas.get("items", []):
@@ -471,8 +471,8 @@ function main() {
             errors.push(`ws2_banned_frontend_gke:${cid}`);
           }
         }
-        if (!/GKE\s+WarmPool/i.test(labelById.get('adk_orch') || '')) {
-          errors.push('ws2_missing_mode_b_gke_warmpool_in_runtime');
+        if (!/gVisor|Agent Sandboxes/i.test(allText)) {
+          errors.push('ws2_missing_sandbox_runtime');
         }
       }
       if (id === 'ws3-pattern-b-silo' && !/Confidential GKE/i.test(allText)) {

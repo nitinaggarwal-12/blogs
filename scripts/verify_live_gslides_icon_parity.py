@@ -63,9 +63,9 @@ NS = {
 PRIMARY_SLIDE_MAP: List[Tuple[int, str]] = [
     (1, "ws1-5hop-governance-baseline"),
     (3, "ws2-pattern-a-pooled"),
-    (6, "ws3-pattern-b-silo"),
-    (8, "ws4-pattern-c-hybrid"),
-    (10, "ws5-decision-tree-and-triad"),
+    (7, "ws3-pattern-b-silo"),
+    (9, "ws4-pattern-c-hybrid"),
+    (11, "ws5-decision-tree-and-triad"),
 ]
 
 

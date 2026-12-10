@@ -7,8 +7,12 @@
 -- returns 0 rows for EVERY caller (PostgreSQL requires >= 1 PERMISSIVE policy
 -- AND all RESTRICTIVE policies to pass). Each table below defines:
 --   1) A PERMISSIVE tenant/role/agent read-gate policy (`FOR ALL`), AND
---   2) An `AS RESTRICTIVE` write-RBAC policy (`FOR UPDATE`) restricting
---      mutations strictly to `sre_admin` via `cymbal_shared_diagnostic_agent`.
+--   2) `AS RESTRICTIVE` write-RBAC policies covering EVERY granted write command
+--      (`FOR UPDATE`, and `FOR INSERT` where INSERT is granted) so `read_only_analyst`
+--      cannot mutate rows.
+-- Note: PgBouncer pools connections under the single shared `cymbal_mcp_app` NOBYPASSRLS
+-- role (preserving ~50x connection fan-in). For tenant-specific custom agents beyond shared
+-- catalog agents, check an entitlement lookup table rather than hardcoding tenant IDs in DDL.
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS cymbal_incidents (
@@ -58,12 +62,14 @@ CREATE POLICY tenant_isolation_rls_policy ON cymbal_incidents
         AND NULLIF(current_setting('app.current_agent_id', true), '') IS NOT NULL
         AND current_setting('app.current_agent_id', true) IN (
             'cymbal_shared_diagnostic_agent',
-            'finvault_regulatory_escalation_agent'
+            'cymbal_regulatory_compliance_agent'
         )
     )
     WITH CHECK (
         NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
         AND tenant_id = current_setting('app.current_tenant', true)
+        AND current_setting('app.current_user_role', true) = 'sre_admin'
+        AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     );
 
 -- 2. RESTRICTIVE write RBAC policy: only sre_admin + shared diagnostic agent may UPDATE
@@ -84,6 +90,8 @@ CREATE POLICY tenant_incidents_write_rbac_policy ON cymbal_incidents
     );
 
 -- Episodic vector memory table (pgvector 768d) governed by identical FORCE RLS invariant
+CREATE EXTENSION IF NOT EXISTS vector;
+
 CREATE TABLE IF NOT EXISTS agent_episodic_memory (
     id VARCHAR(64) PRIMARY KEY,
     tenant_id VARCHAR(64) NOT NULL,
@@ -104,6 +112,7 @@ ALTER TABLE agent_episodic_memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE agent_episodic_memory FORCE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS tenant_isolation_policy ON agent_episodic_memory;
+DROP POLICY IF EXISTS tenant_memory_insert_rbac_policy ON agent_episodic_memory;
 DROP POLICY IF EXISTS tenant_memory_write_rbac_policy ON agent_episodic_memory;
 
 -- 1. PERMISSIVE base policy
@@ -122,15 +131,28 @@ CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
         AND NULLIF(current_setting('app.current_agent_id', true), '') IS NOT NULL
         AND current_setting('app.current_agent_id', true) IN (
             'cymbal_shared_diagnostic_agent',
-            'finvault_regulatory_escalation_agent'
+            'cymbal_regulatory_compliance_agent'
         )
     )
     WITH CHECK (
         NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
         AND tenant_id = current_setting('app.current_tenant', true)
+        AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+        AND current_setting('app.current_agent_id', true) IN (
+            'cymbal_shared_diagnostic_agent',
+            'cymbal_regulatory_compliance_agent'
+        )
     );
 
--- 2. RESTRICTIVE write RBAC policy: block read_only_analyst mutations
+-- 2. RESTRICTIVE write RBAC policies: block read_only_analyst INSERT and UPDATE mutations
+CREATE POLICY tenant_memory_insert_rbac_policy ON agent_episodic_memory
+    AS RESTRICTIVE
+    FOR INSERT
+    WITH CHECK (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+    );
+
 CREATE POLICY tenant_memory_write_rbac_policy ON agent_episodic_memory
     AS RESTRICTIVE
     FOR UPDATE

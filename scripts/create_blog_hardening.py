@@ -773,15 +773,19 @@ def inspect_media_pixels_for_f13_leaks(
     }
     if tok:
         url = (
-            f"https://{DEFAULT_VERTEX_LOCATION}-aiplatform.googleapis.com/v1beta1/"
-            f"projects/{DEFAULT_GCP_PROJECT}/locations/{DEFAULT_VERTEX_LOCATION}/"
-            f"publishers/google/models/gemini-2.5-flash:generateContent"
+            f"https://aiplatform.googleapis.com/v1beta1/"
+            f"projects/{DEFAULT_GCP_PROJECT}/locations/global/"
+            f"publishers/google/models/gemini-4-hydrogen:generateContent"
         )
-        hdrs = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+        hdrs = {
+            "Authorization": f"Bearer {tok}",
+            "Content-Type": "application/json",
+            "x-goog-user-project": DEFAULT_GCP_PROJECT,
+        }
     else:
         url = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"gemini-2.5-flash:generateContent?key={urllib.parse.quote(api_key)}"
+            f"gemini-4-hydrogen:generateContent?key={urllib.parse.quote(api_key)}"
         )
         hdrs = {"Content-Type": "application/json"}
 
@@ -790,7 +794,11 @@ def inspect_media_pixels_for_f13_leaks(
         with urllib.request.urlopen(req, timeout=30.0) as resp:
             resp_obj = json.loads(resp.read().decode("utf-8"))
         parts = (((resp_obj.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-        transcript = "\n".join(str(p.get("text") or "") for p in parts if isinstance(p, dict))
+        transcript = "\n".join(
+            str(p.get("text") or "")
+            for p in parts
+            if isinstance(p, dict) and p.get("thought") is not True
+        )
     except Exception as exc:
         if require_ocr:
             raise RuntimeError(f"OCR_INSPECTOR_UNAVAILABLE: {redact_secret(str(exc), api_key)[:180]}") from None
@@ -1420,9 +1428,10 @@ def extract_compiled_drawio_digest(
                         gy = float(g_el.attrib.get("y", 0)) if g_el is not None and g_el.attrib.get("y") else 0
                         gw = float(g_el.attrib.get("width", 0)) if g_el is not None and g_el.attrib.get("width") else 0
                         gh = float(g_el.attrib.get("height", 0)) if g_el is not None and g_el.attrib.get("height") else 0
+                        digest_lbl = lbl if len(lbl) <= 520 else (lbl[:500].rsplit(" ", 1)[0] + " ... [digest truncated]")
                         vertices.append({
                             "id": cid,
-                            "label": lbl[:260],
+                            "label": digest_lbl,
                             "bounds": [int(gx), int(gy), int(gw), int(gh)],
                         })
                 elif cell.attrib.get("edge") == "1":
@@ -1766,6 +1775,96 @@ def scan_cross_artifact_first_principles(
                 "severity": "P1",
                 "detail": "Prose claims verify.sh validates 7-year GCS WORM retention and KMS DATA_WRITE audit logs, but verify.sh omits retentionPolicy or DATA_WRITE checks.",
             })
+
+    # 19. AlloyDB ScaNN vector index requires CREATE EXTENSION IF NOT EXISTS alloydb_scann
+    inline_sql_joined = "\n".join(sql_blocks)
+    if re.search(r"\bUSING\s+scann\b", inline_sql_joined, re.IGNORECASE) and not re.search(
+        r"CREATE\s+EXTENSION\b[^;]*\balloydb_scann\b", inline_sql_joined, re.IGNORECASE
+    ):
+        findings.append({
+            "id": "PG-SCANN-01",
+            "severity": "P1",
+            "detail": "Inline SQL creates an AlloyDB index USING scann without 'CREATE EXTENSION IF NOT EXISTS alloydb_scann;'.",
+        })
+    if schema_sql and re.search(r"\bUSING\s+scann\b", schema_sql, re.IGNORECASE) and not re.search(
+        r"CREATE\s+EXTENSION\b[^;]*\balloydb_scann\b", schema_sql, re.IGNORECASE
+    ):
+        findings.append({
+            "id": "PG-SCANN-01",
+            "severity": "P1",
+            "detail": "schema.sql creates an AlloyDB index USING scann without 'CREATE EXTENSION IF NOT EXISTS alloydb_scann;'.",
+        })
+
+    # 20. Contradictory Cloud Run v2 Direct IAP vs Load Balancer ingress
+    all_tf_files = "\n".join(
+        str(v or "") for k, v in (starter_files or {}).items() if str(k).lower().endswith(".tf")
+    )
+    inline_hcl_joined = "\n".join(
+        m.group(1) for m in re.finditer(r"```(?:hcl|terraform|tf)\s*\n([\s\S]*?)```", md, re.IGNORECASE)
+    )
+    has_lb_resource = bool(
+        re.search(
+            r'resource\s+"google_compute_(?:url_map|region_url_map|backend_service|region_backend_service|global_forwarding_rule|forwarding_rule)"',
+            all_tf_files + "\n" + inline_hcl_joined,
+        )
+    )
+    for _tf_label, _tf_src in (("main.tf", all_tf_files), ("inline HCL", inline_hcl_joined)):
+        if (
+            _tf_src
+            and re.search(r'\bingress\s*=\s*"INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"', _tf_src)
+            and re.search(r'\biap_enabled\s*=\s*true\b', _tf_src)
+            and not has_lb_resource
+        ):
+            findings.append({
+                "id": "TF-IAP-INGRESS-01",
+                "severity": "P1",
+                "detail": (
+                    f"{_tf_label} sets ingress = \"INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER\" alongside iap_enabled = true "
+                    "without provisioning any google_compute_* Load Balancer resource. Use INGRESS_TRAFFIC_ALL + iap_enabled = true "
+                    "for LB-free Direct Cloud Run IAP, or provision a complete Application Load Balancer."
+                ),
+            })
+
+    # 21. AlloyDB cluster must pair with google_alloydb_instance (and KMS IAM binding when CMEK is attached)
+    if all_tf_files and re.search(r'resource\s+"google_alloydb_cluster"(?=\s+")', all_tf_files):
+        if not re.search(r'resource\s+"google_alloydb_instance"(?=\s+")', all_tf_files):
+            findings.append({
+                "id": "TF-ALLOYDB-INST-01",
+                "severity": "P1",
+                "detail": "Terraform defines google_alloydb_cluster without a primary google_alloydb_instance resource.",
+            })
+        if re.search(r"\bencryption_config\s*\{[\s\S]{0,240}\bkms_key_name\b", all_tf_files):
+            if not re.search(r'resource\s+"google_kms_crypto_key_iam_(?:member|binding)"(?=\s+")', all_tf_files):
+                findings.append({
+                    "id": "TF-ALLOYDB-KMS-01",
+                    "severity": "P1",
+                    "detail": "Terraform attaches CMEK encryption_config to google_alloydb_cluster without a google_kms_crypto_key_iam_member/binding granting the AlloyDB service agent cryptoKeyEncrypterDecrypter.",
+                })
+
+    # 22. Invented / non-existent Gemini model IDs across prose, inline code, starter kit, slides, and diagrams
+    _invented_re = re.compile(
+        r"\bgemini-(?:3\.[578]-(?:flash|pro)|4\.0-(?:flash|pro)|4-pro|2\.5-ultra)\b",
+        re.IGNORECASE,
+    )
+    _all_model_surface = "\n".join([
+        md,
+        slides_blob,
+        json.dumps({
+            k: (bp or {}).get(k)
+            for k in ("platformDiagram", "conceptDiagram", "cloudArchDiagram", "securityDiagram", "sequenceDiagram", "wireDiagram", "asyncDiagram")
+        }),
+        "\n".join(str(v or "") for v in (starter_files or {}).values()),
+    ])
+    _bad_models = sorted({m.group(0).lower() for m in _invented_re.finditer(_all_model_surface)})
+    if _bad_models:
+        findings.append({
+            "id": "MODEL-ID-INVENTED-01",
+            "severity": "P1",
+            "detail": (
+                f"Invented/invalid Vertex AI Gemini model ID(s) detected: {', '.join(_bad_models[:4])}. "
+                "Replace with live verified IDs (e.g., gemini-4-neon, gemini-4-hydrogen, gemini-3-flash-preview, or gemini-3.1-pro-preview)."
+            ),
+        })
 
     return findings
 

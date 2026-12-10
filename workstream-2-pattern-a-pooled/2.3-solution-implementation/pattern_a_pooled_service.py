@@ -2,7 +2,7 @@
 Workstream 2.3 — Pattern A (Pooled Architecture) Reference Solution Service.
 
 Wraps the 80% reusable `CymbalMultiTenantRuntime` (`core-cymbal-agent/`) for
-Pattern A (Pooled) deployment on GEAP Agent Runtime / Cloud Run.
+Pattern A (Pooled) deployment on managed Agent Runtime / Cloud Run.
 """
 
 import os

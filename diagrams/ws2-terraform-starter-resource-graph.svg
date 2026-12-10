@@ -8,7 +8,7 @@
 
   <rect x="0" y="0" width="1200" height="1410" fill="#ffffff"/>
 
-  <text x="20" y="22" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#174ea6" textLength="1150" lengthAdjust="spacingAndGlyphs">[PART 2.6 • TERRAFORM STARTER RESOURCE GRAPH] Provider → Cloud Armor → Cloud Run v2 Gateway → Valkey / KMS → BQ OTel</text>
+  <text x="20" y="22" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#174ea6" textLength="1150" lengthAdjust="spacingAndGlyphs">[PART 2.6 • TERRAFORM STARTER RESOURCE GRAPH] Provider → Cloud Armor → Cloud Run v2 Gateway → Redis / KMS → BQ OTel</text>
   <text x="20" y="40" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5f6368">hashicorp/google &gt;= 5.30.0 on Terraform &gt;= 1.5.0 • Verified in cymbal-build-sandbox (cymbal-pooled-saas-prod) • Hop 1, Hop 3 &amp; Hop 5 Resources</text>
 
   <!-- TOP EXTERNAL USER / TENANT BOX -->
@@ -218,7 +218,7 @@
       <image x="352" y="1239" width="32" height="32" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23fef7e0%22%20stroke%3D%22%23ea8600%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%2222%2C7%2011%2C22%2019%2C22%2017%2C33%2029%2C18%2021%2C18%22%20fill%3D%22%23f29900%22%20stroke%3D%22%23b06000%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"/>
       
       <text x="394" y="1251" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202124">BULKHEAD_HOST</text>
-      <text x="394" y="1270" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3c4043">valkey_instance.host ref</text>
+      <text x="394" y="1270" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3c4043">redis_instance.host ref</text>
     
     </g>
   
@@ -254,13 +254,13 @@
 
   <line x1="449" y1="1054" x2="449" y2="1066" stroke="#202124" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="449" y1="1014" x2="449" y2="1000" stroke="#202124" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="449" y="1029" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">Gen2 gVisor</text>
+  <text x="449" y="1029" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">Gen2 microVM</text>
   <text x="449" y="1046" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">sandbox</text>
 
   <line x1="449" y1="1204" x2="449" y2="1216" stroke="#202124" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="449" y1="1158" x2="449" y2="1144" stroke="#202124" stroke-width="2" marker-end="url(#arrow)"/>
   <text x="449" y="1176" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">Implicit dep on</text>
-  <text x="449" y="1193" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">Valkey instance</text>
+  <text x="449" y="1193" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">Redis instance</text>
 
   <!-- ZONE 4: RIGHT TENANT / SPOKE PROJECT (Coral #fad2cf) -->
   <rect x="614" y="772" width="516" height="560" rx="8" ry="8" fill="#ffffff" stroke="#202124" stroke-width="1.2"/>
@@ -272,7 +272,7 @@
       <rect x="640" y="874" width="194" height="72" rx="6" ry="6" fill="#ffffff" stroke="#202124" stroke-width="2"/>
       <image x="650" y="894" width="32" height="32" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%228%22%20fill%3D%22%23fef7e0%22%20stroke%3D%22%23ea8600%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%2222%2C7%2011%2C22%2019%2C22%2017%2C33%2029%2C18%2021%2C18%22%20fill%3D%22%23f29900%22%20stroke%3D%22%23b06000%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3C%2Fsvg%3E"/>
       
-      <text x="692" y="906" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202124" textLength="128" lengthAdjust="spacingAndGlyphs">Memorystore Valkey</text>
+      <text x="692" y="906" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202124" textLength="128" lengthAdjust="spacingAndGlyphs">Memorystore Redis</text>
       <text x="692" y="925" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#3c4043" textLength="128" lengthAdjust="spacingAndGlyphs">cymbal-tenant-bulkhead</text>
     
     </g>
@@ -346,9 +346,9 @@
   <text x="86" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Runtime &amp; Services Graph: google_cloud_run_v2_service.cymbal_pooled_gateway (cymbal-multi-tenant-patterns)</text>
   <text x="104" y="834" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="15" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">Cloud Run v2 Agent Gateway</text>
   <text x="104" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">cymbal-multi-tenant-patterns • EXECUTION_ENVIRONMENT_GEN2</text>
-  <text x="630" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Data Graph: Valkey + AlloyDB/BQ RLS &amp; Firestore</text>
+  <text x="630" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Data Graph: Redis + AlloyDB/BQ RLS &amp; Firestore</text>
   <text x="648" y="834" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="15" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">Tenant Data &amp; Bulkhead Stores</text>
-  <text x="648" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">Memorystore Valkey STANDARD_HA 5GB (Hop 3 FinOps)</text>
+  <text x="648" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">Memorystore for Redis HA (Egress Quota Bulkhead)</text>
 
   
     <g>
@@ -366,7 +366,7 @@
     </g>
   
   <text x="644" y="695" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">pooled_gateway_uri</text>
-  <text x="644" y="713" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">valkey_bulkhead</text>
+  <text x="644" y="713" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">redis_bulkhead</text>
 
   <text x="974" y="688" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" fill="#202124">90-day rotation</text>
   <text x="974" y="705" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" fill="#202124">+ Hop 5 OTel audit</text>

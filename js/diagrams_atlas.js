@@ -17,6 +17,38 @@
 
   const INSERTED_DIAGRAMS_STORAGE_KEY = 'ge_blogs_inserted_diagrams_v2';
 
+  let _atlasFetchPromise = null;
+  function ensureAtlasManifestLoaded(onReady) {
+    var existing = window.SLIDE_DIAGRAMS_ATLAS_MANIFEST || window.SLIDE_DIAGRAMS_ATLAS;
+    if (existing && Array.isArray(existing.items) && existing.items.length > 0) {
+      if (typeof onReady === 'function') onReady(existing);
+      return Promise.resolve(existing);
+    }
+    if (!_atlasFetchPromise) {
+      _atlasFetchPromise = fetch('/api/diagrams-atlas', { credentials: 'same-origin' })
+        .then(function (resp) {
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          return resp.json();
+        })
+        .then(function (data) {
+          if (data && Array.isArray(data.items)) {
+            window.SLIDE_DIAGRAMS_ATLAS = data;
+          }
+          return data || { items: [] };
+        })
+        .catch(function (err) {
+          console.warn('[DiagramsAtlas] Failed to load /api/diagrams-atlas:', err);
+          _atlasFetchPromise = null;
+          return { items: [] };
+        });
+    }
+    return _atlasFetchPromise.then(function (data) {
+      if (typeof onReady === 'function') onReady(data);
+      return data;
+    });
+  }
+  window.ensureAtlasManifestLoaded = ensureAtlasManifestLoaded;
+
   function getAtlasManifest() {
     var m = window.SLIDE_DIAGRAMS_ATLAS_MANIFEST || window.SLIDE_DIAGRAMS_ATLAS;
     if (m && Array.isArray(m.items)) {
@@ -402,6 +434,9 @@
   };
 
   function renderDiagramsAtlasGrid() {
+    if (!(window.SLIDE_DIAGRAMS_ATLAS_MANIFEST || window.SLIDE_DIAGRAMS_ATLAS)) {
+      ensureAtlasManifestLoaded(function (d) { if (d && Array.isArray(d.items) && d.items.length) { applyInitialSlideSelectionFromUrl(); renderDiagramsAtlasGrid(); } });
+    }
     const gridEl = document.getElementById('diagrams-atlas-grid');
     if (!gridEl) return;
     updateAtlasDynamicFilterCounts();
@@ -1277,8 +1312,21 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    applyInitialSlideSelectionFromUrl();
-    renderDiagramsAtlasGrid();
+    const _initParams = new URLSearchParams(window.location.search);
+    const _wantsDiagrams = Boolean(
+      window.__STANDALONE_DIAGRAMS_PAGE ||
+      window.location.pathname.startsWith('/diagrams-atlas') ||
+      window.location.pathname.startsWith('/slide-diagrams') ||
+      _initParams.get('tab') === 'diagrams' ||
+      _initParams.get('slide') ||
+      _initParams.get('diagram')
+    );
+    if (_wantsDiagrams) {
+      ensureAtlasManifestLoaded(function () {
+        applyInitialSlideSelectionFromUrl();
+        renderDiagramsAtlasGrid();
+      });
+    }
     const params = new URLSearchParams(window.location.search);
     if (
       window.__STANDALONE_DIAGRAMS_PAGE ||

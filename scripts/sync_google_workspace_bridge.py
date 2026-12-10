@@ -30,7 +30,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 SLIDES_DIR = ROOT_DIR / "slides"
 MANIFEST_FILE = SLIDES_DIR / "cloud_viewer_manifest.json"
 
-QUOTA_PROJECT = "ramp-portal-dev"
+QUOTA_PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "ramp-portal-dev")
 DEFAULT_USER_EMAIL = os.environ.get("WORKSPACE_SYNC_EMAIL", "248990048888-compute@developer.gserviceaccount.com")
 
 TOKEN_CANDIDATE_PATHS = [
@@ -131,7 +131,6 @@ PREFERRED_WORKSTREAM_SLIDES_IDS: Dict[str, str] = {
     "BP-78-E": "1Lcsf1gQRyt8eNgaeLGvq8kuALFrecx82S8dHpBFldwc",
     "WS1_SOLUTION": "1zbmx5k6_i4yy2NuMO9d4g8r73_ZOOGuyI1J_DI2nLkA",
     "WS1_EXEC": "1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg",
-    "WS2_EXEC": "1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI",
     "WS3_EXEC": "1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A",
     "WS4_EXEC": "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s",
     "WS5_EXEC": "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA",
@@ -730,7 +729,6 @@ WORKSTREAM_DECK_SPECS = [
     ("BP-78-E", "BP-78-E — WS5 Executive Decision Guide & Agentic Triad (12-Slide Editable Deck)", "slides/ws5-wrap-up-editable-slides.pptx", ""),
     ("WS1_SOLUTION", "WS1 — Executive Solution Architecture Deck (16-Slide Editable Deck)", "slides/ws1-executive-solution-deck.pptx", ""),
     ("WS1_EXEC", "Part 1 Executive Architecture (13-Slide Executive Deck)", "slides/ws1-executive-architecture-11slide-deck.pptx", ""),
-    ("WS2_EXEC", "Part 2 Executive Architecture (12-Slide Executive Deck)", "slides/ws2-executive-architecture-10slide-deck.pptx", ""),
     ("WS3_EXEC", "Part 3 Executive Architecture (12-Slide Executive Deck)", "slides/ws3-executive-architecture-10slide-deck.pptx", ""),
     ("WS4_EXEC", "Part 4 Executive Architecture (12-Slide Executive Deck)", "slides/ws4-executive-architecture-10slide-deck.pptx", ""),
     ("WS5_EXEC", "Part 5 Executive Architecture (12-Slide Executive Deck)", "slides/ws5-executive-architecture-10slide-deck.pptx", ""),

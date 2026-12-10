@@ -1,41 +1,49 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.000
-AI Digital Twin · Google Cloud: Hi everyone, let's look at how Pattern A runs high-density pooled multi-tenancy safely inside a single Google Cloud project.
+00:00:00.000 --> 00:00:07.958
+AI Digital Twin · Google Cloud: Hi everyone! Let's see how Pattern A runs competing tenants safely on one shared Google Cloud stack.
 
 2
-00:00:09.000 --> 00:00:18.750
-AI Digital Twin · Google Cloud: When tenants share compute, we've got to eliminate ten risks, including memory residue, cache collisions, noisy neighbors, and unscoped queries.
+00:00:07.958 --> 00:00:16.583
+AI Digital Twin · Google Cloud: With naive web pools, shared memory, scratch disks, and database connections open up five real blast surfaces.
 
 3
-00:00:18.750 --> 00:00:28.777
-AI Digital Twin · Google Cloud: Priya's team co-hosts FinVault and RetailStream safely because stateless workers, Agent Sandboxes, and The Vault never share tenant secrets.
+00:00:16.583 --> 00:00:26.250
+AI Digital Twin · Google Cloud: Before any diagrams, watch live BigQuery Studio drop seven mixed customer rows straight down to FinVault's two rows.
 
 4
-00:00:28.777 --> 00:00:38.319
-AI Digital Twin · Google Cloud: Here's how Pattern A solves that: it layers default-deny identity, dynamic tool pruning, and database row-level security across the pool.
+00:00:26.250 --> 00:00:35.083
+AI Digital Twin · Google Cloud: Tracing one turn left to right, tenants bring their own identity provider while egress policies govern every target.
 
 5
-00:00:38.319 --> 00:00:47.819
-AI Digital Twin · Google Cloud: For stateless turns, Cloud Run Gen2 pairs copy-on-write pre-forking with single-request concurrency so worker memory can't leak across tenants.
+00:00:35.083 --> 00:00:43.625
+AI Digital Twin · Google Cloud: Ingress verifies sign-in, Brain and Hands hold zero secrets, and the Vault brokers every short-lived token.
 
 6
-00:00:47.819 --> 00:00:57.277
-AI Digital Twin · Google Cloud: For stateful sessions, each GKE warm pod latches cryptographically to one tenant, and it's terminated automatically once the session closes.
+00:00:43.625 --> 00:00:51.208
+AI Digital Twin · Google Cloud: Stateless turns fork fresh workers and exit right away, while stateful sessions latch one gVisor pod that's never recycled.
 
 7
-00:00:57.277 --> 00:01:06.610
-AI Digital Twin · Google Cloud: Down in the data plane, storage kernels enforce row-level security natively while OpenTelemetry tracks exact per-tenant token usage.
+00:00:51.208 --> 00:01:00.667
+AI Digital Twin · Google Cloud: Down in the data kernel, forced row-level security blocks injected queries across AlloyDB, Cloud SQL, Spanner, and BigQuery.
 
 8
-00:01:06.610 --> 00:01:16.637
-AI Digital Twin · Google Cloud: Exact-match Memory Bank scopes prevent memory bleed, while all four Google Cloud database engines enforce pooled row-level security.
+00:01:00.667 --> 00:01:08.750
+AI Digital Twin · Google Cloud: Here's the clean ownership split, with shared governance in the control plane, ephemeral compute, and tenant-partitioned data.
 
 9
-00:01:16.637 --> 00:01:25.512
-AI Digital Twin · Google Cloud: In live BigQuery Studio, you'll see seven mixed baseline rows narrow down strictly to FinVault's authorized records.
+00:01:08.750 --> 00:01:17.458
+AI Digital Twin · Google Cloud: Outside Google Cloud, Databricks Unity Catalog filters six mixed rows down to FinVault's two without any app WHERE clause.
 
 10
-00:01:25.512 --> 00:01:35.387
-AI Digital Twin · Google Cloud: Across multi-cloud benchmarks, Pattern A gives commercial SaaS teams high tenant density with strict kernel isolation. Thanks for watching.
+00:01:17.458 --> 00:01:25.833
+AI Digital Twin · Google Cloud: When we're running at scale, connection pooling, Redis rate caps, fast purges, and ten passing breach tests keep everyone safe.
+
+11
+00:01:25.833 --> 00:01:35.042
+AI Digital Twin · Google Cloud: Pooling cuts cached input costs up to ninety percent, though it's not meant for customer HSM keys or dedicated silos.
+
+12
+00:01:35.042 --> 00:01:44.542
+AI Digital Twin · Google Cloud: You'll validate everything in two weeks, from federated login to live breach tests and FinOps chargeback. Thanks for watching.

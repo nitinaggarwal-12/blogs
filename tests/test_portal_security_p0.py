@@ -55,11 +55,32 @@ def _b64url_json(obj: dict) -> str:
     return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
 
 
+from cryptography.hazmat.primitives import hashes as _c_hashes
+from cryptography.hazmat.primitives.asymmetric import ec as _c_ec
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature as _decode_dss
+
+_TEST_IAP_PRIV_KEY = _c_ec.generate_private_key(_c_ec.SECP256R1())
+_TEST_IAP_PUB_NUMS = _TEST_IAP_PRIV_KEY.public_key().public_numbers()
+_TEST_IAP_JWKS_JSON = json.dumps({
+    "keys": [{
+        "kty": "EC",
+        "crv": "P-256",
+        "alg": "ES256",
+        "use": "sig",
+        "kid": "iap-test-key",
+        "x": base64.urlsafe_b64encode(_TEST_IAP_PUB_NUMS.x.to_bytes(32, "big")).decode("ascii").rstrip("="),
+        "y": base64.urlsafe_b64encode(_TEST_IAP_PUB_NUMS.y.to_bytes(32, "big")).decode("ascii").rstrip("="),
+    }]
+})
+os.environ["GEAP_IAP_JWKS_JSON"] = _TEST_IAP_JWKS_JSON
+
+
 def _make_iap_jwt(
     email: str,
     exp_offset_sec: int = 900,
     iss: str = "https://cloud.google.com/iap",
     alg: str = "ES256",
+    forged: bool = False,
 ) -> str:
     hdr = _b64url_json({"alg": alg, "typ": "JWT", "kid": "iap-test-key"})
     pay = _b64url_json(
@@ -71,7 +92,14 @@ def _make_iap_jwt(
             "exp": int(time.time()) + exp_offset_sec,
         }
     )
-    sig = base64.urlsafe_b64encode(b"mock-es256-iap-sig-bytes").decode("ascii").rstrip("=")
+    if forged:
+        sig = base64.urlsafe_b64encode(b"mock-es256-iap-sig-bytes").decode("ascii").rstrip("=")
+        return f"{hdr}.{pay}.{sig}"
+    signing_input = f"{hdr}.{pay}".encode("ascii")
+    der_sig = _TEST_IAP_PRIV_KEY.sign(signing_input, _c_ec.ECDSA(_c_hashes.SHA256()))
+    r_int, s_int = _decode_dss(der_sig)
+    raw_sig = r_int.to_bytes(32, "big") + s_int.to_bytes(32, "big")
+    sig = base64.urlsafe_b64encode(raw_sig).decode("ascii").rstrip("=")
     return f"{hdr}.{pay}.{sig}"
 
 
@@ -457,6 +485,75 @@ class TestPortalSecurityP0(unittest.TestCase):
         self.assertFalse((ROOT_DIR / "templates/create_blog_2_page.html").exists())
         self.assertFalse((ROOT_DIR / "js/create_blog_2.js").exists())
 
+
+    def test_fa09b_rejects_forged_unsigned_iap_jwt(self):
+        """[CWE-347] Forged/unsigned X-Goog-IAP-JWT-Assertion MUST be rejected as iap_verified=False."""
+        forged_jwt = _make_iap_jwt("architect-admin@google.com", forged=True)
+        self.assertFalse(server._verify_iap_jwt_es256(forged_jwt, "architect-admin@google.com"))
+        valid_jwt = _make_iap_jwt("architect-admin@google.com", forged=False)
+        self.assertTrue(server._verify_iap_jwt_es256(valid_jwt, "architect-admin@google.com"))
+        # Tampered payload must also fail signature check
+        parts = valid_jwt.split(".")
+        tampered_pay = _b64url_json({"iss": "https://cloud.google.com/iap", "email": "evil@google.com", "exp": int(time.time()) + 900})
+        self.assertFalse(server._verify_iap_jwt_es256(f"{parts[0]}.{tampered_pay}.{parts[2]}", "evil@google.com"))
+
+    def test_fa09c_app_wide_auth_csrf_ssrf_and_feedback_guards(self) -> None:
+        """Exhaustive P0/P1 regression guards: B-01..B-06 (blog-cards/mutate bypass, feedback IAP spoofing & CSRF, Drive PDF fileId SSRF, drawio sync/pull, runtime/mode, audit/run, feedback input bounds)."""
+        # B-01: /api/blog-cards/mutate requires verified Admin IAP (closes /api/changelog 403 fallback bypass)
+        st_bc, body_bc, _ = self._http_json("POST", "/api/blog-cards/mutate", {"action": "SAVE", "cardId": "x", "htmlContent": "<p>pwn</p>"})
+        self.assertEqual(st_bc, 403)
+        self.assertEqual(body_bc.get("status"), "ADMIN_IAP_REQUIRED")
+        idx_src = (server.ROOT_DIR / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("fallbackResp = await fetch('/api/blog-cards/mutate'", idx_src)
+
+        # B-02: Feedback admin routes reject spoofed unsigned X-Goog-Authenticated-User-Email header
+        st_fm_spoof, body_fm_spoof, _ = self._http_json(
+            "GET",
+            "/api/feedback/messages",
+            headers={"X-Goog-Authenticated-User-Email": "accounts.google.com:spoof@google.com"},
+        )
+        self.assertEqual(st_fm_spoof, 403, f"Unsigned IAP header must not unlock /api/feedback/messages: {body_fm_spoof}")
+        self.assertEqual(body_fm_spoof.get("authMode"), "unverified_iap_header_rejected")
+
+        st_fs_nocsrf, body_fs_nocsrf, _ = self._http_json("POST", "/api/feedback/status", {"id": "FB-1", "status": "Resolved"})
+        self.assertEqual(st_fs_nocsrf, 403)
+        self.assertEqual(body_fs_nocsrf.get("code"), "CSRF_INVALID")
+
+        # B-03: /api/google-workspace/pdf rejects malformed & unregistered fileId (prevents Drive export SSRF / CRLF)
+        st_pdf_bad, body_pdf_bad, _ = self._http_json("GET", "/api/google-workspace/pdf?fileId=../../etc/passwd")
+        self.assertEqual(st_pdf_bad, 400)
+        self.assertEqual(body_pdf_bad.get("code"), "INVALID_FILE_ID")
+        st_pdf_unk, body_pdf_unk, _ = self._http_json("GET", "/api/google-workspace/pdf?fileId=1UnregisteredPrivateDriveFileId999")
+        self.assertEqual(st_pdf_unk, 403)
+        self.assertEqual(body_pdf_unk.get("code"), "FILE_ID_NOT_ALLOWED")
+
+        # B-04 & B-05: Unauthenticated / CSRF-less mutations blocked on drawio sync/pull, runtime/mode, audit/run
+        for ep, pay in (
+            ("/api/drawio/sync-unique", {"id": "ws1-test", "xml": "<mxfile/>"}),
+            ("/api/drawio/pull-unique", {"id": "ws1-test"}),
+            ("/api/runtime/mode", {"mode": "LIVE_GCP"}),
+            ("/api/audit/run", {}),
+        ):
+            st_m, body_m, _ = self._http_json("POST", ep, pay)
+            self.assertEqual(st_m, 403, f"POST {ep} without CSRF must return 403, got {st_m}: {body_m}")
+            self.assertEqual(body_m.get("code"), "CSRF_INVALID")
+
+        # B-04: /drawio live HTTP route serves 200 with injected CSRF token and bans wildcard postMessage
+        req_dr = urllib.request.Request(f"{self.base_url}/drawio?id=ws1-5hop-governance-baseline", method="GET")
+        with urllib.request.urlopen(req_dr, timeout=5) as dr_resp:
+            self.assertEqual(dr_resp.status, 200)
+            dr_html = dr_resp.read().decode("utf-8")
+        self.assertIn(f'content="{server._PORTAL_CSRF_TOKEN}"', dr_html)
+        self.assertNotIn("__CSRF_TOKEN__", dr_html)
+        self.assertNotIn('), "*");', dr_html)
+
+        # B-06: /api/feedback/submit enforces min/max message length & email format
+        st_fb_short, _, _ = self._http_json("POST", "/api/feedback/submit", {"message": "hi"})
+        self.assertEqual(st_fb_short, 400)
+        st_fb_long, _, _ = self._http_json("POST", "/api/feedback/submit", {"message": "x" * 4005})
+        self.assertEqual(st_fb_long, 400)
+        st_fb_email, _, _ = self._http_json("POST", "/api/feedback/submit", {"message": "Valid feedback note", "senderEmail": "not-an-email"})
+        self.assertEqual(st_fb_email, 400)
 
 if __name__ == "__main__":
     unittest.main()

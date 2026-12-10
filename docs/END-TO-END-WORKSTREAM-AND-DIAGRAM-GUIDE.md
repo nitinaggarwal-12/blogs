@@ -54,7 +54,7 @@ status: "PUBLISH_READY"
   - [Diagram 12 (Slide 12/12) — Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel](#diagram-12-slide-1212--shared--private-agents-dynamic-gcs-skills--zero-pii-finops-otel)
 - [Appendix A — Approved 12-Slide Simplified-Header Diagram Index](#appendix-a--approved-12-slide-simplified-header-diagram-index)
 - [Appendix B — Editable v0.2.0 Slide Decks, Internal Guides & Series Deliverables](#appendix-b--editable-v020-slide-decks-internal-guides--series-deliverables)
-  - [B.1 Canonical v0.2.0 Lean Visual Decks (`[12, 10, 9, 11, 11]` = 53 Slides) & Executive Narrative Decks (`[13, 12, 12, 12, 12]` = 61 Slides)](#b1-canonical-v020-lean-visual-decks-12-10-9-11-11--53-slides--executive-narrative-decks-13-12-12-12-12--61-slides)
+  - [B.1 Canonical v0.2.0 Lean Visual Decks (`[12, 12, 9, 11, 11]` = 55 total slides) & Executive Narrative Decks (`[13, 13, 12, 12, 12]` = 62 total slides)](#b1-canonical-v020-lean-visual-decks-12-12-9-11-11--55-total-slides--executive-narrative-decks-13-13-12-12-12--62-total-slides)
   - [B.2 Tier-2 3-Act Blueprint & Master Synthesis Decks](#b2-tier-2-3-act-blueprint--master-synthesis-decks)
 - [Appendix C — Glossary](#appendix-c--glossary)
 - [Appendix D — Verification Status & Agentic Evaluation Certification](#appendix-d--verification-status--agentic-evaluation-certification)
@@ -75,7 +75,7 @@ Autonomous agents introduce four isolation surfaces that stateless CRUD web apps
 | :--- | :--- | :--- | :--- |
 | **Isolation model** | Shared GCP project & runtime pools; logical + cryptographic isolation via Disaggregated Brain | Dedicated GCP project, VPC-SC perimeter, IAM PAB & Cloud KMS HSM CMEK per tenant | Unified control plane routing Standard pool + `/28` PSC Enterprise spokes |
 | **Compute plane** | Shared Cloud Run Gen2 / `Agent Sandboxes in Gemini` (Mode A CoW wipe & Mode B sticky latch) | Dedicated Cloud Run / `Agent Sandboxes in Gemini` or air-gapped **Gemma 3 (27B)** on private GKE | Shared Pool for 950 Standard tenants + Private Service Connect spokes for 50 Enterprise tenants |
-| **Data & memory** | Shared `Memory Bank` (`memoryScope` CEL) + AlloyDB / Cloud SQL / Spanner / BigQuery RLS | Dedicated CMEK `Memory Bank`, AlloyDB, Valkey & BigQuery with `<60s` kill-switch (`HTTP 423`) | Shared RLS Pool + live zero-downtime migration (`0ms` cutover) to dedicated CMEK spokes |
+| **Data & memory** | Shared `Memory Bank` (`memoryScope` CEL) + AlloyDB / Cloud SQL / Spanner / BigQuery RLS | Dedicated CMEK `Memory Bank`, AlloyDB, Memorystore for Redis & BigQuery with `<60s` kill-switch (`HTTP 423`) | Shared RLS Pool + live zero-downtime migration (atomic CAS cutover) to dedicated CMEK spokes |
 | **Operational profile** | **High Density (Shared Pool)** · 89.1% net input token savings via 32k shared prefix cache | **Dedicated Enclave (Sovereign Silo)** · dedicated quotas, regional residency & zero noisy neighbors | **Tiered Portfolio (Hybrid Bridge)** · pooled efficiency for Standard + sovereign SLA for Enterprise |
 | **Verification** | **Part 2** (`10/10` breach defense PASS) | **Part 3** (`6/6` sovereign tests PASS) | **Part 4** (`4/4` live migration tests PASS) |
 
@@ -85,11 +85,11 @@ Every turn across Patterns A, B, and C separates execution into four operational
 
 | Stage / Hop | Module | Control Enforced | Fail-Closed Signal |
 | :--- | :--- | :--- | :--- |
-| **1. Identity (`Policy Gateways` & `The Vault`)** | [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Cloud Armor / External ALB strips caller-forged `X-Tenant-Id`; RFC 8693 OBO + RFC 9449 DPoP (`<0.15ms` JWKS) enforces Three-Layer Lock (`Tenant ∩ User ∩ Agent`) | `HTTP 401` / `403` |
+| **1. Identity (`Policy Gateways` & `The Vault`)** | [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Cloud Armor / External ALB strips caller-forged `X-Tenant-Id`; RFC 8693 OBO + RFC 9449 DPoP (cached public JWKS) enforces Three-Layer Lock (`Tenant ∩ User ∩ Agent`) | `HTTP 401` / `403` |
 | **2A. Catalog Pruning (`Policy Gateways`)** | [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) | Agent Registry (ARD) tenant labels + ADK `before_agent_callback` dynamic tool pruning (`-94%` tool schema tokens) | Hidden agent / `HTTP 403` |
 | **2B & 3. Compute & Session (`The Brain`, `The Hands` & `Memory Bank`)** | [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | `Agent Sandboxes in Gemini`, Firestore checkpoints, `Memory Bank` exact scopes + Cloud IAM `memoryScope` CEL, Valkey 120/600 RPM caps, 32k prefix cache | Clamped budget / `HTTP 429` |
-| **4A. AI Guardrails (`Model Armor`)** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline `Model Armor` prompt & egress screening (`<8ms`), tenant semantic NLC enforcement, SDP PII/PHI redaction | `HTTP 422` / Redacted |
-| **4B. Governed Data (`4-Engine Portability`)** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB / Cloud SQL `SET LOCAL app.current_tenant_id` (`FORCE RLS`), Spanner FGAC, BigQuery `SESSION_USER()` RLS, 2LO/3LO MCP broker, zero-PII BigQuery OTel | `0` foreign rows / `HTTP 423` (CMEK) |
+| **4A. AI Guardrails (`Model Armor`)** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline `Model Armor` prompt & egress screening (inline), tenant semantic NLC enforcement, SDP PII/PHI redaction | `HTTP 422` / Redacted |
+| **4B. Governed Data (`4-Engine Portability`)** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB / Cloud SQL `set_config('app.current_tenant', ..., true)` (`FORCE RLS`), Spanner FGAC, BigQuery `SESSION_USER()` RLS, 2LO/3LO MCP broker, zero-PII BigQuery OTel | `0` foreign rows / `HTTP 423` (CMEK) |
 
 ### 0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps & FinVault (`Priya`, SRE)
 
@@ -145,7 +145,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (Hops 1, 2, 4 + Valkey caps + OTel) • COMPUTE (Front End + Hop 3 ADK gVisor + 32k prefix cache) • DATA (Valkey sessions + Hop 5 Pool / PSC / Silo stores) |
 | **Editable Sources** | [`SVG`](../diagrams/ws1-5hop-governance-baseline.svg) • [`.drawio`](../diagrams/ws1-5hop-governance-baseline.drawio) (`94` vertices • `23` edges) |
-| **Companion Slide Deck** | [`ws1-reference-architecture-editable-slides.pptx`](../slides/ws1-reference-architecture-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws1-12slide-visual-deck.pptx`](../slides/ws1-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) • [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) • [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) • [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) • [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) • [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) |
 
 ![Diagram 01 (Slide 01/12) — Shared 5-Hop Multi-Tenant Agent Platform Architecture](../diagrams/ws1-5hop-governance-baseline.svg)
@@ -157,9 +157,9 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
-| **1. Edge PEP & STS** | Cloud Armor + External ALB strip forged X-Tenant-Id; IAM STS validates OIDC/DPoP (<0.15ms JWKS) and mints ECDSA P-256 STS JWT. |
+| **1. Edge PEP & STS** | Cloud Armor + External ALB strip forged X-Tenant-Id; IAM STS validates OIDC/DPoP (cached public JWKS) and mints ECDSA P-256 STS JWT. |
 | **2. Registry PDP & Bulkhead** | Client-to-Agent Gateway filters ARD catalog (-94% tool tokens), locks Valkey namespace {tenant}:{user}, and enforces 120/600 RPM caps. |
-| **3. Inference & DLP** | ADK Runtime reuses immutable 32k shared prompt prefix (89.1% net savings) under inline Model Armor DLP (<8ms). |
+| **3. Inference & DLP** | ADK Runtime reuses immutable 32k shared prompt prefix (89.1% net savings) under inline Model Armor DLP (inline). |
 | **4. Hop 5 Routing & Audit** | Agent-to-Target Gateway routes to Pool RLS, /28 PSC Spoke, or Sovereign Silo with zero-PII BigQuery OTel chargeback. |
 
 ### Diagram 02 (Slide 02/12) — 5-Hop Cryptographic Request & Token Exchange Swimlane
@@ -171,7 +171,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Hop 1 STS, Hop 2 ARD, Hop 3 RPM cap, Hop 4 Model Armor) • COMPUTE (LLM 32k prefix cache + MCP dispatch) • DATA (Valkey cache:{tenant}:* + AlloyDB FORCE RLS) |
 | **Editable Sources** | [`SVG`](../diagrams/ws1-c4-l3-process-sequence-swimlane.svg) • [`.drawio`](../diagrams/ws1-c4-l3-process-sequence-swimlane.drawio) (`79` vertices • `12` edges) |
-| **Companion Slide Deck** | [`ws1-reference-architecture-editable-slides.pptx`](../slides/ws1-reference-architecture-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws1-12slide-visual-deck.pptx`](../slides/ws1-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) • [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) |
 
 ![Diagram 02 (Slide 02/12) — 5-Hop Cryptographic Request & Token Exchange Swimlane](../diagrams/ws1-c4-l3-process-sequence-swimlane.svg)
@@ -186,8 +186,8 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **1. OIDC + DPoP Proof** | Tenant caller submits signed HTTPS + DPoP JWT; untrusted tenant headers are stripped unconditionally. |
 | **2. 5-Min ECDSA P-256 STS** | Hop 1 validates OBO + 0.4ms JTI replay cache and mints immutable signed TenantContext. |
 | **3. ARD Filter + Valkey Cap** | Hop 2 prunes unauthorized tools; Hop 3 enforces tenant RPM/token caps and single-flight cache lock. |
-| **4. Model Armor + 32k Cache** | Hop 4 screens prompt (<8ms) and hits shared 32k prefix cache (0.10x cached token rate). |
-| **5. SET LOCAL RLS + 3LO** | Hop 5 binds SET LOCAL app.current_tenant_id inside AlloyDB and attaches user-scoped 3LO MCP token. |
+| **4. Model Armor + 32k Cache** | Hop 4 screens prompt (inline) and hits shared 32k prefix cache (0.10x cached token rate). |
+| **5. SET LOCAL RLS + 3LO** | Hop 5 binds set_config('app.current_tenant', ..., true) inside AlloyDB and attaches user-scoped 3LO MCP token. |
 | **6. Zero Foreign Rows + OTel** | Parameterized SQL returns tenant-scoped rows only and emits zero-PII SHA-256 OTel telemetry. |
 
 
@@ -196,7 +196,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 ## Part 2 — Pattern A: The Pooled Architecture (Milestone 1, Week 4)
 
 - **Canonical v0.2.0 Customer Blog & Internal Guide:** [`ws2-pattern-a-pooled-architecture.md`](../blogs/ws2-pattern-a-pooled-architecture.md) • [`part2-pooled-internal-guide.md`](internal-guides/part2-pooled-internal-guide.md)
-- **Objective & Outcome:** Run 950+ competing B2B SaaS tenants inside one shared Google Cloud project (`cymbal-pooled-prod`) with `89.1%` net input token savings via immutable 32k prefix caching, Mode A (CoW 1-turn heap wipe) & Mode B (session-sticky `Agent Sandboxes in Gemini` latch) compute isolation, AlloyDB `FORCE ROW LEVEL SECURITY`, and **10/10 red-team breach simulations blocked**.
+- **Objective & Outcome:** Run 1,000+ competing B2B SaaS tenants inside one shared Google Cloud project (`cymbal-pooled-prod`) with up to `90%` cached input token discounts via immutable `>=4k` prefix caching on supported Gemini models, Disaggregated Brain & Hands compute isolation (Stateless CoW per-turn pre-fork on Cloud Run Gen2 microVM + per-session `Agent Sandboxes` gVisor latch), shared-role AlloyDB `FORCE ROW LEVEL SECURITY` (portable to Cloud SQL, Spanner views, and BigQuery lookup-table RAP), **AI Gateway (Apigee / LiteLLM) → Model Garden**, and **10/10 red-team breach simulations blocked**.
 - **Deliverables Map:**
   - [`2.1-case-study-and-solution-architecture.md`](../workstream-2-pattern-a-pooled/2.1-case-study-and-solution-architecture.md) — Pattern A pooled architecture specification
   - [`2.2-demo-env-and-3p-auth-sandbox.md`](../workstream-2-pattern-a-pooled/2.2-demo-env-and-3p-auth-sandbox.md) — Federated OIDC (Google + Entra ID) & 2LO/3LO sandbox
@@ -213,76 +213,76 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram ID** | `ws2-pattern-a-pooled` |
 | **Workstream & Deliverable** | `WS2` • Deliverable `2.1 / 2.6` |
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
-| **Plane Demarcation** | CONTROL (Edge PEP, Agent Gateways, ARD PDP, Model Armor) • COMPUTE (Shared Cloud Run Gen2 gVisor pool + Gemini 2.5 Flash) • DATA (Shared Valkey namespaced keys + Shared AlloyDB FORCE RLS) |
+| **Plane Demarcation** | CONTROL (BYO IdP sidecar, API Ingress Gateway, Inline SaaS Service Endpoint PDP, Out-of-Band Admin Control Plane, Optional CTA, Egress Agent Gateway, AI Gateway, Auth Vault & Redis) • COMPUTE (Front End upstream of API Ingress, Cloud Run Gen2 microVM Brain + per-session gVisor Agent Sandboxes, Pooled MCP & Model Garden) • DATA (App-layer AEAD Cloud Firestore sessions, IAM CEL Memory Bank, GCS Skills & Shared-Role AlloyDB FORCE RLS) |
 | **Editable Sources** | [`SVG`](../diagrams/ws2-pattern-a-pooled.svg) • [`.drawio`](../diagrams/ws2-pattern-a-pooled.drawio) (`92` vertices • `23` edges) |
-| **Companion Slide Deck** | [`ws2-pattern-a-pooled-editable-slides.pptx`](../slides/ws2-pattern-a-pooled-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`pattern_a_pooled_service.py`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py) • [`pooled_gateway_and_rls.sql`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pooled_gateway_and_rls.sql) • [`run_breach_simulations.py`](../workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py) • [`main.tf`](../workstream-2-pattern-a-pooled/2.6-terraform-starter/main.tf) |
 
 ![Diagram 03 (Slide 03/12) — Pattern A: High-Density Pooled Multi-Tenant Architecture](../diagrams/ws2-pattern-a-pooled.svg)
 
 *Figure 03. Pattern A: High-Density Pooled Multi-Tenant Architecture (`diagrams/ws2-pattern-a-pooled.svg`).*
 
-- **Architectural question answered:** *How do 950+ competing B2B SaaS tenants safely share one GCP project while achieving 89.1% net input token savings?*
-- **Executive & technical summary:** Unifies competing commercial tenants (FinVault Bank and RetailStream Corp) inside one shared Google Cloud project protected by gVisor sandboxes, Valkey token-bucket bulkheads, immutable 32k prefix caching, and AlloyDB FORCE ROW LEVEL SECURITY.
+- **Architectural question answered:** *How do 1,000+ competing B2B SaaS tenants safely share one GCP project while achieving up to 90% cached input token discounts on supported Gemini models?*
+- **Executive & technical summary:** Unifies competing commercial tenants (FinVault Bank and RetailStream Corp) inside one shared Google Cloud project with upstream Front End → API Ingress Gateway (invoking Customer BYO IdP Federation as a sidecar), Inline SaaS Service Endpoint PDP fed out-of-band by an Admin Control Plane, Disaggregated Brain (Cloud Run Gen2 microVM) & Hands (zero-credential per-session gVisor Agent Sandboxes), Memorystore for Redis token-bucket bulkheads, AI Gateway (Apigee / LiteLLM) → Model Garden, and shared-role AlloyDB FORCE ROW LEVEL SECURITY.
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
-| **1. Shared Ingress** | All pooled tenants share External ALB + Cloud Armor; caller X-Tenant-Id headers are stripped before STS verification. |
-| **2. Bulkhead & Prefix Cache** | Shared gVisor ADK pool enforces per-tenant Valkey RPM/token ceilings (120 vs 600 RPM) and shares read-only 32k prompt prefixes. |
-| **3. Kernel RLS Enforcement** | Every pooled SQL transaction executes SET LOCAL app.current_tenant_id under FORCE ROW LEVEL SECURITY (0 foreign rows). |
+| **1. Shared Ingress & BYO IdP** | Browser users enter via Front End → API Ingress Gateway (headless APIs call API Ingress directly); middleware strips spoofed headers, invokes BYO IdP JWKS as a sidecar, and checks DPoP proofs before the inline SaaS Service Endpoint PDP signs KMS `ctx+jwt`. |
+| **2. Bulkhead, Egress & AI Gateway** | Mandatory Egress Agent Gateway enforces Agent Registry CEL rules, per-tenant Memorystore for Redis RPM/TPM ceilings, Model Armor, and Cloud DLP, dispatching LLM traffic via AI Gateway (Apigee / LiteLLM) to Model Garden (with `>=4k` immutable prefix caching on supported Gemini models). |
+| **3. Kernel RLS Enforcement** | Every pooled SQL transaction runs under a shared non-bypass PgBouncer role executing `set_config('app.current_tenant', ..., true)` under `FORCE ROW LEVEL SECURITY` (`0` foreign rows; portable to Spanner FGAC views and BigQuery lookup-table RAP). |
 | **4. 10/10 Breach Defense** | Automated red-team suite verifies 10/10 cross-tenant spoofing, prompt injection, cache poisoning, and tool escape attempts fail closed. |
 
-### Diagram 04 (Slide 04/12) — Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe
+### Diagram 04 (Slide 04/12) — Pattern A Stateless CoW Pre-Fork & Per-Turn Worker Reclamation
 
 | Property | Value |
 | :--- | :--- |
 | **Diagram ID** | `ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane` |
 | **Workstream & Deliverable** | `WS2` • Deliverable `2.3 / 2.5` |
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
-| **Plane Demarcation** | CONTROL (Edge STS + Cloud Run dispatcher) • COMPUTE (Warm gVisor CoW pre-fork worker, 1-turn lifecycle) • DATA (Ephemeral turn scratch wiped + Valkey/AlloyDB persisted state) |
+| **Plane Demarcation** | CONTROL (API Ingress + STS/CAB broker) • COMPUTE (Cloud Run Gen2 microVM CoW pre-fork worker, `post_fork()` clients, 1-turn lifecycle + 1-shot gVisor tool sandbox) • DATA (Unlink `TMPDIR` + `exit(0)` OS reclamation + Firestore/Redis/AlloyDB persisted state) |
 | **Editable Sources** | [`SVG`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg) • [`.drawio`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) (`77` vertices • `12` edges) |
-| **Companion Slide Deck** | [`ws2-pattern-a-pooled-editable-slides.pptx`](../slides/ws2-pattern-a-pooled-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`pattern_a_pooled_service.py`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py) |
 
-![Diagram 04 (Slide 04/12) — Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg)
+![Diagram 04 (Slide 04/12) — Pattern A Stateless CoW Pre-Fork & Per-Turn Worker Reclamation](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg)
 
-*Figure 04. Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe (`diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg`).*
+*Figure 04. Pattern A Stateless CoW Pre-Fork & Per-Turn Worker Reclamation (`diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg`).*
 
-- **Architectural question answered:** *How does Mode A eliminate cross-tenant heap/memory residue in shared serverless workers?*
-- **Executive & technical summary:** Traces Copy-on-Write pre-forked worker dispatch with concurrency=1 and --max-requests=1 hard teardown so each worker executes exactly one tenant turn before kernel memory reclamation.
+- **Architectural question answered:** *How does stateless CoW pre-forking eliminate cross-tenant heap/memory residue in shared serverless workers?*
+- **Executive & technical summary:** Traces Copy-on-Write pre-forked worker dispatch (`post_fork()` gRPC/TLS client init) with `concurrency=1` and `--max-requests=1` hard exit so each worker executes exactly one tenant turn before unlinking its private `TMPDIR` and returning RAM to the OS via `exit(0)`.
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
-| **1. Pre-Fork Warm Pool** | Cloud Run Gen2 maintains warm CoW-initialized gVisor workers with read-only runtime imports. |
-| **2. Single-Turn Bind** | Dispatcher routes exactly 1 authenticated turn (concurrency=1) with signed TenantContext. |
-| **3. Isolated Execution** | Turn reads tenant-scoped Valkey/AlloyDB state and invokes Model Armor + Gemini 2.5 Flash. |
-| **4. Deterministic Heap Wipe** | Upon HTTP 200 response, worker exits immediately (--max-requests=1), guaranteeing zero heap carry-over. |
+| **1. Pre-Fork Warm Pool** | Cloud Run Gen2 microVM maintains warm CoW-initialized workers with read-only runtime imports (gRPC/TLS pools opened in `post_fork()`). |
+| **2. Single-Turn Bind** | Dispatcher routes exactly 1 authenticated turn (`concurrency=1`) with signed KMS `ctx+jwt`. |
+| **3. Isolated Execution** | Turn reads tenant-scoped Firestore/Memorystore for Redis/AlloyDB state, dispatches untrusted code to 1-shot gVisor sandboxes, and calls Model Garden via AI Gateway. |
+| **4. Deterministic Reclamation** | Upon HTTP 200 response, worker unlinks `TMPDIR` and exits immediately (`--max-requests=1`, `exit(0)`), returning memory to the OS with zero heap carry-over. |
 
-### Diagram 05 (Slide 05/12) — Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch
+### Diagram 05 (Slide 05/12) — Pattern A Per-Session gVisor Sandbox & Tenant Latch
 
 | Property | Value |
 | :--- | :--- |
 | **Diagram ID** | `ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane` |
 | **Workstream & Deliverable** | `WS2` • Deliverable `2.3 / 2.5` |
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
-| **Plane Demarcation** | CONTROL (Immutable tenant latch guard + STS verification) • COMPUTE (Session-sticky gVisor sandbox) • DATA (Tenant-latched ephemeral workspace + scoped Valkey checkpoints) |
+| **Plane Demarcation** | CONTROL (Immutable tenant latch guard + STS verification) • COMPUTE (Zero-credential per-session gVisor sandbox) • DATA (Tenant-latched ephemeral workspace + scoped Firestore/Redis checkpoints) |
 | **Editable Sources** | [`SVG`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg) • [`.drawio`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio) (`78` vertices • `12` edges) |
-| **Companion Slide Deck** | [`ws2-pattern-a-pooled-editable-slides.pptx`](../slides/ws2-pattern-a-pooled-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`pattern_a_pooled_service.py`](../workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py) • [`run_breach_simulations.py`](../workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py) |
 
-![Diagram 05 (Slide 05/12) — Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg)
+![Diagram 05 (Slide 05/12) — Pattern A Per-Session gVisor Sandbox & Tenant Latch](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg)
 
-*Figure 05. Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch (`diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg`).*
+*Figure 05. Pattern A Per-Session gVisor Sandbox & Tenant Latch (`diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg`).*
 
-- **Architectural question answered:** *How does Mode B support multi-turn stateful code execution or persistent session sandboxes without cross-tenant reuse?*
-- **Executive & technical summary:** Traces write-once immutable tenant latching on a gVisor sandbox container so a second tenant attempting to bind the same session sandbox fails closed with HTTP 403 before execution.
+- **Architectural question answered:** *How do per-session gVisor sandboxes support multi-turn stateful code execution without cross-tenant reuse or standing credentials?*
+- **Executive & technical summary:** Traces write-once immutable tenant latching on a zero-credential gVisor sandbox container so a second tenant attempting to bind the same session sandbox fails closed with HTTP 403 before execution and pods are one-way deleted on close or idle TTL.
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
-| **1. First-Turn Tenant Latch** | Sandbox binds write-once immutable temp:tenant_id from signed STS JWT on session creation. |
-| **2. Multi-Turn Sticky Reuse** | Subsequent turns from the same tenant_id reuse warm sandbox state for low-latency tool loops. |
-| **3. Cross-Tenant Rejection** | Any request presenting a mismatched tenant_id triggers immediate HTTP 403 latch violation. |
-| **4. Idle TTL Teardown** | Idle timeout or explicit session close destroys sandbox filesystem and unlinks Valkey session key. |
+| **1. First-Turn Tenant Latch** | Sandbox binds write-once immutable `temp:tenant_id` from signed KMS `ctx+jwt` on session creation with zero standing credentials. |
+| **2. Multi-Turn Sticky Reuse** | Subsequent turns from the same `tenant_id` reuse warm sandbox state for low-latency tool loops. |
+| **3. Cross-Tenant Rejection** | Any request presenting a mismatched `tenant_id` triggers immediate HTTP 403 latch violation. |
+| **4. Idle TTL Teardown** | Idle timeout or explicit session close one-way destroys the sandbox pod (`deletePolicy: Delete`) and unlinks the Redis session lease. |
 
 
 ---
@@ -307,9 +307,9 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram ID** | `ws3-pattern-b-silo` |
 | **Workstream & Deliverable** | `WS3` • Deliverable `3.1 / 3.2 / 3.6` |
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
-| **Plane Demarcation** | CONTROL (Per-silo IAM PAB, VPC-SC perimeter, Cloud KMS HSM CMEK) • COMPUTE (Dedicated Cloud Run / Private GKE Gemma 3 27B) • DATA (Dedicated CMEK AlloyDB, Valkey & BigQuery per tenant) |
+| **Plane Demarcation** | CONTROL (Per-silo IAM PAB, VPC-SC perimeter, Cloud KMS HSM CMEK) • COMPUTE (Dedicated Cloud Run / Private GKE Gemma 3 27B) • DATA (Dedicated CMEK AlloyDB, Memorystore for Redis & BigQuery per tenant) |
 | **Editable Sources** | [`SVG`](../diagrams/ws3-pattern-b-silo.svg) • [`.drawio`](../diagrams/ws3-pattern-b-silo.drawio) (`95` vertices • `19` edges) |
-| **Companion Slide Deck** | [`ws3-pattern-b-siloed-editable-slides.pptx`](../slides/ws3-pattern-b-siloed-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws3-12slide-visual-deck.pptx`](../slides/ws3-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`pattern_b_siloed_service.py`](../workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py) • [`gke_gemma3_airgapped_manifest.yaml`](../workstream-3-pattern-b-siloed/3.3-solution-implementation/gke_gemma3_airgapped_manifest.yaml) • [`run_silo_security_tests.py`](../workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py) • [`main.tf`](../workstream-3-pattern-b-siloed/3.6-terraform-silo-blueprint/main.tf) |
 
 ![Diagram 06 (Slide 06/12) — Pattern B: Zero-Trust Sovereign Silos](../diagrams/ws3-pattern-b-silo.svg)
@@ -335,7 +335,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Cloud KMS HSM + Audit Log / Eventarc kill-switch) • COMPUTE (Silo ADK Runtime fail-closed gate) • DATA (Valkey SCAN+UNLINK purge + CMEK-locked AlloyDB/GCS) |
 | **Editable Sources** | [`SVG`](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.svg) • [`.drawio`](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.drawio) (`77` vertices • `12` edges) |
-| **Companion Slide Deck** | [`ws3-pattern-b-siloed-editable-slides.pptx`](../slides/ws3-pattern-b-siloed-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws3-12slide-visual-deck.pptx`](../slides/ws3-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`pattern_b_siloed_service.py`](../workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py) • [`run_silo_security_tests.py`](../workstream-3-pattern-b-siloed/3.5-exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py) |
 
 ![Diagram 07 (Slide 07/12) — Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.svg)
@@ -377,7 +377,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (Unified Hub Edge PEP, Dynamic Tier Router, ARD & Model Armor) • COMPUTE (Shared Hub Pool + PSC-bridged Enterprise Spoke Runtimes) • DATA (Shared RLS Pool + Dedicated CMEK Spoke DBs) |
 | **Editable Sources** | [`SVG`](../diagrams/ws4-pattern-c-hybrid.svg) • [`.drawio`](../diagrams/ws4-pattern-c-hybrid.drawio) (`91` vertices • `24` edges) |
-| **Companion Slide Deck** | [`ws4-pattern-c-hybrid-editable-slides.pptx`](../slides/ws4-pattern-c-hybrid-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws4-12slide-visual-deck.pptx`](../slides/ws4-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`pattern_c_hybrid_router_and_migrator.py`](../workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py) • [`run_tier_migration_suite.py`](../workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py) • [`main.tf`](../workstream-4-pattern-c-hybrid/4.6-terraform-hybrid-psc-blueprint/main.tf) |
 
 ![Diagram 08 (Slide 08/12) — Pattern C: Dynamic Hybrid Hub-and-Spoke & Cross-Project /28 PSC](../diagrams/ws4-pattern-c-hybrid.svg)
@@ -403,21 +403,21 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Migration Orchestrator + Atomic Epoch Pointer) • COMPUTE (Dual-path Hub Router + Target Spoke Warmup) • DATA (CDC Shadow Backfill + Checksum Verification + Pool Tombstone) |
 | **Editable Sources** | [`SVG`](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.svg) • [`.drawio`](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.drawio) (`78` vertices • `12` edges) |
-| **Companion Slide Deck** | [`ws4-pattern-c-hybrid-editable-slides.pptx`](../slides/ws4-pattern-c-hybrid-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws4-12slide-visual-deck.pptx`](../slides/ws4-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`pattern_c_hybrid_router_and_migrator.py`](../workstream-4-pattern-c-hybrid/4.3-solution-implementation/pattern_c_hybrid_router_and_migrator.py) • [`run_tier_migration_suite.py`](../workstream-4-pattern-c-hybrid/4.5-zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py) |
 
 ![Diagram 09 (Slide 09/12) — Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.svg)
 
 *Figure 09. Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover (`diagrams/ws4-c4-l3-live-tier-promotion-swimlane.svg`).*
 
-- **Architectural question answered:** *How does a Standard pooled tenant graduate live to a dedicated CMEK Enterprise spoke with 0ms downtime and 0 dropped turns?*
+- **Architectural question answered:** *How does a Standard pooled tenant graduate live to a dedicated CMEK Enterprise spoke with zero downtime and 0 dropped turns?*
 - **Executive & technical summary:** Details the 3-phase state machine (SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY) migrating AlloyDB rows and Valkey state while dual-writing and verifying checksum parity before flipping the hub routing pointer.
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
 | **1. SHADOW_SYNC** | Provision /28 PSC spoke + CMEK DB; stream AlloyDB logical replication backfill while pool serves live traffic. |
 | **2. Parity Verification** | Compare row counts and SHA-256 checksums across pool RLS slice and target CMEK spoke until lag == 0. |
-| **3. ATOMIC_CUTOVER** | Flip tenant routing epoch atomically in hub router so new turns route over PSC to spoke (0ms downtime). |
+| **3. ATOMIC_CUTOVER** | Flip tenant routing epoch atomically in hub router so new turns route over PSC to spoke (zero downtime). |
 | **4. DRAIN_AND_VERIFY** | Drain in-flight pool turns, confirm 4/4 migration assertions pass, and purge legacy pool rows/keys. |
 
 
@@ -441,7 +441,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | Executive Decision Matrix (Simplified Header) |
 | **Plane Demarcation** | CONTROL (Agentic Triad Pillar 1: Cryptographic Identity) • COMPUTE (Pillar 2: Tiered Compute & Memory Bulkheads) • DATA (Pillar 3: Zero-PII FinOps & RLS/CMEK Persistence) |
 | **Editable Sources** | [`SVG`](../diagrams/ws5-decision-tree-and-triad.svg) • [`.drawio`](../diagrams/ws5-decision-tree-and-triad.drawio) (`34` vertices • `14` edges) |
-| **Companion Slide Deck** | [`ws5-wrap-up-editable-slides.pptx`](../slides/ws5-wrap-up-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`5.1-pattern-comparison-and-decision-guide.md`](../workstream-5-wrap-up-and-backlog/5.1-pattern-comparison-and-decision-guide.md) • [`5.2-capstone-backlog-and-ga-roadmap.md`](../workstream-5-wrap-up-and-backlog/5.2-capstone-backlog-and-ga-roadmap.md) |
 
 ![Diagram 10 (Slide 10/12) — Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad](../diagrams/ws5-decision-tree-and-triad.svg)
@@ -467,7 +467,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | Multi-Cloud Cross-Plane Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (GCP STS OBO/DPoP <-> AWS AgentCore Gateway IAM/SigV4) • COMPUTE (Cloud Run ADK + 10 AgentCore MCP Targets) • DATA (Tenant-scoped 10 Commercial SaaS APIs + S3 Audit Ledgers) |
 | **Editable Sources** | [`SVG`](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg) • [`.drawio`](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio) (`52` vertices • `13` edges) |
-| **Companion Slide Deck** | [`ws5-wrap-up-editable-slides.pptx`](../slides/ws5-wrap-up-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md`](../docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md) • [`third_party_5_saas_verification_receipt.json`](../docs/third_party_5_saas_verification_receipt.json) • [`enterprise_5_saas_bi_mcp.py`](../core-cymbal-agent/mcp_servers/enterprise_5_saas_bi_mcp.py) |
 
 ![Diagram 11 (Slide 11/12) — Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg)
@@ -493,7 +493,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Tenant ownership guard + ARD dynamic routing) • COMPUTE (Shared Diagnostic Agent -> Private Agent Alpha + GCS Skills) • DATA (Firestore tenant config + GCS skill buckets + BigQuery OTel) |
 | **Editable Sources** | [`SVG`](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.svg) • [`.drawio`](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio) (`76` vertices • `12` edges) |
-| **Companion Slide Deck** | [`ws5-wrap-up-editable-slides.pptx`](../slides/ws5-wrap-up-editable-slides.pptx) |
+| **Companion Slide Deck** | [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) |
 | **Grounded Implementation** | [`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py) • [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) • [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) |
 
 ![Diagram 12 (Slide 12/12) — Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.svg)
@@ -517,27 +517,28 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 
 | Slide | Workstream | Title | Geometry (`Draw.io`) | Live Files | Companion Deck |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **01** | `WS1` `1.1 / 1.3` | Shared 5-Hop Multi-Tenant Agent Platform Architecture | `94v / 23e` | [`SVG`](../diagrams/ws1-5hop-governance-baseline.svg) • [`.drawio`](../diagrams/ws1-5hop-governance-baseline.drawio) | [`ws1-reference-architecture-editable-slides.pptx`](../slides/ws1-reference-architecture-editable-slides.pptx) |
-| **02** | `WS1` `1.3` | 5-Hop Cryptographic Request & Token Exchange Swimlane | `79v / 12e` | [`SVG`](../diagrams/ws1-c4-l3-process-sequence-swimlane.svg) • [`.drawio`](../diagrams/ws1-c4-l3-process-sequence-swimlane.drawio) | [`ws1-reference-architecture-editable-slides.pptx`](../slides/ws1-reference-architecture-editable-slides.pptx) |
-| **03** | `WS2` `2.1 / 2.6` | Pattern A: High-Density Pooled Multi-Tenant Architecture | `92v / 23e` | [`SVG`](../diagrams/ws2-pattern-a-pooled.svg) • [`.drawio`](../diagrams/ws2-pattern-a-pooled.drawio) | [`ws2-pattern-a-pooled-editable-slides.pptx`](../slides/ws2-pattern-a-pooled-editable-slides.pptx) |
-| **04** | `WS2` `2.3 / 2.5` | Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe | `77v / 12e` | [`SVG`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg) • [`.drawio`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) | [`ws2-pattern-a-pooled-editable-slides.pptx`](../slides/ws2-pattern-a-pooled-editable-slides.pptx) |
-| **05** | `WS2` `2.3 / 2.5` | Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch | `78v / 12e` | [`SVG`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg) • [`.drawio`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio) | [`ws2-pattern-a-pooled-editable-slides.pptx`](../slides/ws2-pattern-a-pooled-editable-slides.pptx) |
-| **06** | `WS3` `3.1 / 3.2 / 3.6` | Pattern B: Zero-Trust Sovereign Silos | `95v / 19e` | [`SVG`](../diagrams/ws3-pattern-b-silo.svg) • [`.drawio`](../diagrams/ws3-pattern-b-silo.drawio) | [`ws3-pattern-b-siloed-editable-slides.pptx`](../slides/ws3-pattern-b-siloed-editable-slides.pptx) |
-| **07** | `WS3` `3.5` | Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement | `77v / 12e` | [`SVG`](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.svg) • [`.drawio`](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.drawio) | [`ws3-pattern-b-siloed-editable-slides.pptx`](../slides/ws3-pattern-b-siloed-editable-slides.pptx) |
-| **08** | `WS4` `4.1 / 4.2 / 4.6` | Pattern C: Dynamic Hybrid Hub-and-Spoke & Cross-Project /28 PSC | `91v / 24e` | [`SVG`](../diagrams/ws4-pattern-c-hybrid.svg) • [`.drawio`](../diagrams/ws4-pattern-c-hybrid.drawio) | [`ws4-pattern-c-hybrid-editable-slides.pptx`](../slides/ws4-pattern-c-hybrid-editable-slides.pptx) |
-| **09** | `WS4` `4.5` | Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover | `78v / 12e` | [`SVG`](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.svg) • [`.drawio`](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.drawio) | [`ws4-pattern-c-hybrid-editable-slides.pptx`](../slides/ws4-pattern-c-hybrid-editable-slides.pptx) |
-| **10** | `WS5` `5.1 / 5.2` | Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad | `34v / 14e` | [`SVG`](../diagrams/ws5-decision-tree-and-triad.svg) • [`.drawio`](../diagrams/ws5-decision-tree-and-triad.drawio) | [`ws5-wrap-up-editable-slides.pptx`](../slides/ws5-wrap-up-editable-slides.pptx) |
-| **11** | `WS5` `Multi-Cloud` | Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS | `52v / 13e` | [`SVG`](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg) • [`.drawio`](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio) | [`ws5-wrap-up-editable-slides.pptx`](../slides/ws5-wrap-up-editable-slides.pptx) |
-| **12** | `WS5` `5.2` | Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel | `76v / 12e` | [`SVG`](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.svg) • [`.drawio`](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio) | [`ws5-wrap-up-editable-slides.pptx`](../slides/ws5-wrap-up-editable-slides.pptx) |
+| **01** | `WS1` `1.1 / 1.3` | Shared 5-Hop Multi-Tenant Agent Platform Architecture | `94v / 23e` | [`SVG`](../diagrams/ws1-5hop-governance-baseline.svg) • [`.drawio`](../diagrams/ws1-5hop-governance-baseline.drawio) | [`ws1-12slide-visual-deck.pptx`](../slides/ws1-12slide-visual-deck.pptx) |
+| **02** | `WS1` `1.3` | 5-Hop Cryptographic Request & Token Exchange Swimlane | `79v / 12e` | [`SVG`](../diagrams/ws1-c4-l3-process-sequence-swimlane.svg) • [`.drawio`](../diagrams/ws1-c4-l3-process-sequence-swimlane.drawio) | [`ws1-12slide-visual-deck.pptx`](../slides/ws1-12slide-visual-deck.pptx) |
+| **03** | `WS2` `2.1 / 2.6` | Pattern A: High-Density Pooled Multi-Tenant Architecture (BYO IdP & Plane Ownership) | `92v / 23e` | [`SVG`](../diagrams/ws2-pattern-a-pooled.svg) • [`.drawio`](../diagrams/ws2-pattern-a-pooled.drawio) | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) |
+| **04** | `WS2` `2.1 / 2.6` | Pattern A: End-to-End Request, BYO IdP Control Plane & 4-Target Egress Topology (v7) | `v7 Native` | [`SVG`](../diagrams/ws2-pattern-a-pooled-v7-topology.svg) • [`.drawio`](../diagrams/ws2-pattern-a-pooled-v7-topology.drawio) | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) |
+| **05** | `WS2` `2.3 / 2.5` | Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe | `77v / 12e` | [`SVG`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg) • [`.drawio`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.drawio) | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) |
+| **06** | `WS2` `2.3 / 2.5` | Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch | `78v / 12e` | [`SVG`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg) • [`.drawio`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.drawio) | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) |
+| **07** | `WS3` `3.1 / 3.2 / 3.6` | Pattern B: Zero-Trust Sovereign Silos | `95v / 19e` | [`SVG`](../diagrams/ws3-pattern-b-silo.svg) • [`.drawio`](../diagrams/ws3-pattern-b-silo.drawio) | [`ws3-12slide-visual-deck.pptx`](../slides/ws3-12slide-visual-deck.pptx) |
+| **08** | `WS3` `3.5` | Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement | `77v / 12e` | [`SVG`](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.svg) • [`.drawio`](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.drawio) | [`ws3-12slide-visual-deck.pptx`](../slides/ws3-12slide-visual-deck.pptx) |
+| **09** | `WS4` `4.1 / 4.2 / 4.6` | Pattern C: Dynamic Hybrid Hub-and-Spoke & Cross-Project /28 PSC | `91v / 24e` | [`SVG`](../diagrams/ws4-pattern-c-hybrid.svg) • [`.drawio`](../diagrams/ws4-pattern-c-hybrid.drawio) | [`ws4-12slide-visual-deck.pptx`](../slides/ws4-12slide-visual-deck.pptx) |
+| **10** | `WS4` `4.5` | Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover | `78v / 12e` | [`SVG`](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.svg) • [`.drawio`](../diagrams/ws4-c4-l3-live-tier-promotion-swimlane.drawio) | [`ws4-12slide-visual-deck.pptx`](../slides/ws4-12slide-visual-deck.pptx) |
+| **11** | `WS5` `5.1 / 5.2` | Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad | `34v / 14e` | [`SVG`](../diagrams/ws5-decision-tree-and-triad.svg) • [`.drawio`](../diagrams/ws5-decision-tree-and-triad.drawio) | [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) |
+| **12** | `WS5` `Multi-Cloud` | Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS | `52v / 13e` | [`SVG`](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg) • [`.drawio`](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio) | [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) |
+| **13** | `WS5` `5.2` | Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel | `76v / 12e` | [`SVG`](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.svg) • [`.drawio`](../diagrams/ws5-c4-l3-dynamic-skill-delegation-swimlane.drawio) | [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) |
 
 ## Appendix B — Editable v0.2.0 Slide Decks, Internal Guides & Series Deliverables
 
-### B.1 Canonical v0.2.0 Lean Visual Decks (`[12, 10, 9, 11, 11]` = 53 Slides) & Executive Narrative Decks (`[13, 12, 12, 12, 12]` = 61 Slides)
+### B.1 Canonical v0.2.0 Lean Visual Decks (`[12, 12, 9, 11, 11]` = 55 total slides) & Companion Executive / Live Runbook Decks
 
-| Part | Lean Visual Deck (`.pptx` & Google Slides) | Executive Narrative Deck (`.pptx` & Google Slides) | Companion Customer Blog & Internal Guide |
+| Part | Lean Visual / Unified Deck (`.pptx` & Google Slides) | Executive Narrative / Live Runbook Deck | Companion Customer Blog & Internal Guide |
 | :--- | :--- | :--- | :--- |
 | **Part 1 (`WS1`)** | **12 Slides** · [`ws1-12slide-visual-deck.pptx`](../slides/ws1-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA)) | **13 Slides** · [`ws1-executive-architecture-11slide-deck.pptx`](../slides/ws1-executive-architecture-11slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit)) | [`ws1-reference-architecture-taxonomy-and-5hop-baseline.md`](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md) • [`part1-overview-internal-guide.md`](internal-guides/part1-overview-internal-guide.md) |
-| **Part 2 (`WS2`)** | **10 Slides** · [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)) | **12 Slides** · [`ws2-executive-architecture-10slide-deck.pptx`](../slides/ws2-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit)) | [`ws2-pattern-a-pooled-architecture.md`](../blogs/ws2-pattern-a-pooled-architecture.md) • [`part2-pooled-internal-guide.md`](internal-guides/part2-pooled-internal-guide.md) |
+| **Part 2 (`WS2`)** | **12 Slides (Unified Master)** · [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)) | **20 Slides (Zero-to-Hero Live Runbook)** · [Google Slides ↗](https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit) *(superseded duplicate exec fork purged)* | [`ws2-pattern-a-pooled-architecture.md`](../blogs/ws2-pattern-a-pooled-architecture.md) • [`part2-pooled-internal-guide.md`](internal-guides/part2-pooled-internal-guide.md) |
 | **Part 3 (`WS3`)** | **9 Slides** · [`ws3-12slide-visual-deck.pptx`](../slides/ws3-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)) | **12 Slides** · [`ws3-executive-architecture-10slide-deck.pptx`](../slides/ws3-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit)) | [`ws3-pattern-b-sovereign-silos.md`](../blogs/ws3-pattern-b-sovereign-silos.md) • [`part3-siloed-internal-guide.md`](internal-guides/part3-siloed-internal-guide.md) |
 | **Part 4 (`WS4`)** | **11 Slides** · [`ws4-12slide-visual-deck.pptx`](../slides/ws4-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ)) | **12 Slides** · [`ws4-executive-architecture-10slide-deck.pptx`](../slides/ws4-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit)) | [`ws4-pattern-c-hybrid-dynamic-tiering.md`](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md) • [`part4-hybrid-internal-guide.md`](internal-guides/part4-hybrid-internal-guide.md) |
 | **Part 5 (`WS5`)** | **11 Slides** · [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit)) | **12 Slides** · [`ws5-executive-architecture-10slide-deck.pptx`](../slides/ws5-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit)) | [`ws5-decision-guide-and-agentic-triad.md`](../blogs/ws5-decision-guide-and-agentic-triad.md) • [`part5-triad-internal-guide.md`](internal-guides/part5-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md) |
@@ -546,12 +547,12 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 
 | Key | Editable Deck (`.pptx`) | Slides | Companion Blog |
 | :--- | :--- | :--- | :--- |
-| **WS1** | [`ws1-reference-architecture-editable-slides.pptx`](../slides/ws1-reference-architecture-editable-slides.pptx) | 15 | [ws1-reference-architecture-taxonomy-and-5hop-baseline.md](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md) |
-| **WS2** | [`ws2-pattern-a-pooled-editable-slides.pptx`](../slides/ws2-pattern-a-pooled-editable-slides.pptx) | 12 | [ws2-pattern-a-pooled-architecture.md](../blogs/ws2-pattern-a-pooled-architecture.md) |
-| **WS3** | [`ws3-pattern-b-siloed-editable-slides.pptx`](../slides/ws3-pattern-b-siloed-editable-slides.pptx) | 12 | [ws3-pattern-b-sovereign-silos.md](../blogs/ws3-pattern-b-sovereign-silos.md) |
-| **WS4** | [`ws4-pattern-c-hybrid-editable-slides.pptx`](../slides/ws4-pattern-c-hybrid-editable-slides.pptx) | 12 | [ws4-pattern-c-hybrid-dynamic-tiering.md](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md) |
-| **WS5** | [`ws5-wrap-up-editable-slides.pptx`](../slides/ws5-wrap-up-editable-slides.pptx) | 12 | [ws5-decision-guide-and-agentic-triad.md](../blogs/ws5-decision-guide-and-agentic-triad.md) |
-| **ALL** | [`geap-multi-tenancy-all-workstreams-editable-slides.pptx`](../slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx) | 25 | All five parts |
+| **WS1** | [`ws1-12slide-visual-deck.pptx`](../slides/ws1-12slide-visual-deck.pptx) | 12 | [ws1-reference-architecture-taxonomy-and-5hop-baseline.md](../blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md) |
+| **WS2** | [`ws2-12slide-visual-deck.pptx`](../slides/ws2-12slide-visual-deck.pptx) | 12 | [ws2-pattern-a-pooled-architecture.md](../blogs/ws2-pattern-a-pooled-architecture.md) |
+| **WS3** | [`ws3-12slide-visual-deck.pptx`](../slides/ws3-12slide-visual-deck.pptx) | 9 | [ws3-pattern-b-sovereign-silos.md](../blogs/ws3-pattern-b-sovereign-silos.md) |
+| **WS4** | [`ws4-12slide-visual-deck.pptx`](../slides/ws4-12slide-visual-deck.pptx) | 11 | [ws4-pattern-c-hybrid-dynamic-tiering.md](../blogs/ws4-pattern-c-hybrid-dynamic-tiering.md) |
+| **WS5** | [`ws5-12slide-visual-deck.pptx`](../slides/ws5-12slide-visual-deck.pptx) | 11 | [ws5-decision-guide-and-agentic-triad.md](../blogs/ws5-decision-guide-and-agentic-triad.md) |
+| **ALL** | [`geap-multi-tenancy-all-workstreams-editable-slides.pptx`](../slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx) | 26 | All five parts |
 
 ## Appendix C — Glossary
 
@@ -565,7 +566,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **ARD** | Agent Resource Descriptor — catalog driving Hop 2 tenant visibility and schema pruning |
 | **Model Armor / SDP** | Inline prompt/response guardrails and Sensitive Data Protection PII/PHI redaction (Hop 4) |
 | **NLC** | Natural-language constraint — tenant-specific semantic compliance rule (e.g. OCC/FDIC) |
-| **FORCE RLS** | AlloyDB Row-Level Security keyed by `SET LOCAL app.current_tenant_id` (Hop 5) |
+| **FORCE RLS** | AlloyDB Row-Level Security keyed by `set_config('app.current_tenant', ..., true)` (Hop 5) |
 | **VPC-SC / PAB / CMEK** | VPC Service Controls perimeter, IAM Principal Access Boundary, Customer-Managed HSM Encryption Keys (Pattern B) |
 | **PSC (`/28`)** | Private Service Connect producer *ServiceAttachment* in an Enterprise spoke, consumer endpoint in the Hub (Pattern C) |
 | **HTTP 423 `KMS_KEY_DISABLED`** | Fail-closed lock response triggered in `<60s` when a regulated tenant revokes its Cloud KMS CMEK key |
@@ -587,9 +588,9 @@ Every approved diagram across Parts 1–5 maps directly to the shared 80% 5-Hop 
 | :--- | :--- | :--- | :--- |
 | **Slide 01** | `WS1` | [`ws1-5hop-governance-baseline.svg`](../diagrams/ws1-5hop-governance-baseline.svg) | **1. Edge PEP & STS** → **2. Registry PDP & Bulkhead** → **3. Inference & DLP** → **4. Hop 5 Routing & Audit** |
 | **Slide 02** | `WS1` | [`ws1-c4-l3-process-sequence-swimlane.svg`](../diagrams/ws1-c4-l3-process-sequence-swimlane.svg) | **1. OIDC + DPoP Proof** → **2. 5-Min ECDSA P-256 STS** → **3. ARD Filter + Valkey Cap** → **4. Model Armor + 32k Cache** → **5. SET LOCAL RLS + 3LO** → **6. Zero Foreign Rows + OTel** |
-| **Slide 03** | `WS2` | [`ws2-pattern-a-pooled.svg`](../diagrams/ws2-pattern-a-pooled.svg) | **1. Shared Ingress** → **2. Bulkhead & Prefix Cache** → **3. Kernel RLS Enforcement** → **4. 10/10 Breach Defense** |
-| **Slide 04** | `WS2` | [`ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg) | **1. Pre-Fork Warm Pool** → **2. Single-Turn Bind** → **3. Isolated Execution** → **4. Deterministic Heap Wipe** |
-| **Slide 05** | `WS2` | [`ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg) | **1. First-Turn Tenant Latch** → **2. Multi-Turn Sticky Reuse** → **3. Cross-Tenant Rejection** → **4. Idle TTL Teardown** |
+| **Slide 03** | `WS2` | [`ws2-pattern-a-pooled.svg`](../diagrams/ws2-pattern-a-pooled.svg) | **1. Front End → API Ingress (BYO IdP Sidecar)** → **2. Inline Service Endpoint PDP & Egress/AI GW** → **3. Shared-Role Kernel RLS** → **4. 10/10 Breach Defense** |
+| **Slide 04** | `WS2` | [`ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg`](../diagrams/ws2-c4-l3-mode-a-cow-prefork-heap-wipe-swimlane.svg) | **1. Pre-Fork Warm Pool (`post_fork`)** → **2. Single-Turn Bind** → **3. Isolated Execution** → **4. Unlink `TMPDIR` + `exit(0)` Reclaim** |
+| **Slide 05** | `WS2` | [`ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg`](../diagrams/ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane.svg) | **1. First-Turn Tenant Latch (`0` Creds)** → **2. Multi-Turn Sticky Reuse** → **3. Cross-Tenant Rejection (403)** → **4. One-Way Pod Delete** |
 | **Slide 06** | `WS3` | [`ws3-pattern-b-silo.svg`](../diagrams/ws3-pattern-b-silo.svg) | **1. Per-Tenant Project Boundary** → **2. VPC-SC Exfiltration Barrier** → **3. Air-Gapped / Dedicated Compute** → **4. 6/6 Sovereign Verification** |
 | **Slide 07** | `WS3` | [`ws3-c4-l3-cmek-killswitch-swimlane.svg`](../diagrams/ws3-c4-l3-cmek-killswitch-swimlane.svg) | **1. Customer Key Revocation** → **2. Revocation Event Fan-Out** → **3. Hot-State Purge (<5s)** → **4. Deterministic HTTP 423** |
 | **Slide 08** | `WS4` | [`ws4-pattern-c-hybrid.svg`](../diagrams/ws4-pattern-c-hybrid.svg) | **1. Unified Control Plane Ingress** → **2. Tier-Aware Routing Lookup** → **3. Private Service Connect Hop** → **4. Unified Chargeback & Ops** |

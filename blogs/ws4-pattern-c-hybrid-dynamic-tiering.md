@@ -282,7 +282,7 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 **Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-hub-vpc`) · **[Open Live Hub VPC Subnets ↗](https://console.cloud.google.com/networking/networks/details/cymbal-pattern-c-hub-vpc?project=cymbal-ge-hub-2026)**
 
 ![WS4 BEFORE: Live Google Cloud VPC Subnets tab for cymbal-pattern-c-hub-vpc in cymbal-ge-hub-2026 showing cymbal-hub-app-us-west1 10.240.0.0/24 and cymbal-psc-nat-us-west1 10.240.10.0/28.](../screenshots/verified-cloud-console/ws4_before_shared_hub_vpc.png)
-*WS4-BA-02 BEFORE: Standard accounts start in the shared Hub VPC (`cymbal-hub-app-us-west1` `10.240.0.0/24` + `/28` PSC NAT subnet `10.240.10.0/28`).*
+*WS4-BA-02 BEFORE: Standard accounts start in the shared Hub VPC (`cymbal-hub-app-us-west1` `10.240.0.0/24`; sandbox screenshot also displays `10.240.10.0/28`; in production PSC, the `/28` NAT subnet resides strictly in the Producer Spoke VPC alongside the `ServiceAttachment`).*
 
 #### After: Dedicated FinVault PSC Spoke VPC (`WS4-BA-02`, `cymbal-ge-silo-2026`)
 **Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-finvault-spoke-vpc`) · **[Open Live Spoke VPC Subnets ↗](https://console.cloud.google.com/networking/networks/details/cymbal-pattern-c-finvault-spoke-vpc?project=cymbal-ge-silo-2026)**
@@ -308,7 +308,7 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 
 ### Conclusion: Deploy and Test the Hybrid Bridge Architecture
 
-By encoding tenant topology inside Cloud KMS-signed `ctx+jwt` claims and bridging over unidirectional **Private Service Connect**, SaaS providers graduate accounts from shared pooling to sovereign data spokes under a **shared responsibility model** (where Google Cloud secures the underlying managed services and PSC transport, while the SaaS provider and enterprise customers govern corporate IdPs, `BYO-OAuth` app credentials, spoke CMEK key lifecycles, `ACCEPT_MANUAL` producer approvals, IAM/RLS policies, and compliance sign-offs). For the shared zero-GCP local-first FastAPI runtime (`ES256`, RFC 9449 DPoP, AES-256-GCM AEAD, optional live **Gemini**, and `14` `pytest` isolation tests) that underpins Pattern A and extends cleanly across the Hybrid Bridge, also explore the official Apache-2.0 [`GoogleCloudPlatform/generative-ai` Multi-Tenant Agents Sample](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents).
+By encoding tenant topology inside Cloud KMS-signed `ctx+jwt` claims and bridging over unidirectional **Private Service Connect**, SaaS providers graduate accounts from shared pooling to sovereign data spokes under a **shared responsibility model** (where Google Cloud secures the underlying managed services and PSC transport, while the SaaS provider and enterprise customers govern corporate IdPs, `BYO-OAuth` app credentials, spoke CMEK key lifecycles, `ACCEPT_MANUAL` producer approvals, IAM/RLS policies, and compliance sign-offs). For the companion runnable Pattern A pooled starter (`examples/blog-02-pattern-a-pooled`) that extends cleanly across the Hybrid Bridge with zero application forks, see Part 2.
 
 Deploy two isolated VPCs, a real Regional Internal Application Load Balancer + `/28` **Private Service Connect** `ServiceAttachment`, and live atomic **Cloud Firestore** CAS tier promotion in your own Google Cloud project with zero code edits ([examples/blog-04-pattern-c-hybrid/README.md](../examples/blog-04-pattern-c-hybrid/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/blog-04-pattern-c-hybrid)):
 
@@ -331,7 +331,6 @@ cd ge-blogs/examples/blog-04-pattern-c-hybrid
 - [AlloyDB Customer-Managed Encryption Keys (CMEK)](https://cloud.google.com/alloydb/docs/cmek)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-- [Official Shared Runtime Sample: `GoogleCloudPlatform/generative-ai` Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
 - [Context Caching in Gemini Overview](https://ai.google.dev/gemini-api/docs/caching)
 
 ## What's next

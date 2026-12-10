@@ -151,7 +151,7 @@ async function main() {
           await new Promise((r) => setTimeout(r, 80));
 
           // Overview VIEW:* non-blank stage invariant
-          if (rt === '/' && sel.id === 'ov-workstream-select' && val.startsWith('VIEW:')) {
+          if (rt === '/hub' && sel.id === 'ov-workstream-select' && val.startsWith('VIEW:')) {
             const st = await page.evaluate(() => {
               const el = document.getElementById('ov-stage-canvas');
               return {
@@ -396,7 +396,7 @@ async function main() {
       console.log(
         `✅ COMBINATORIAL UI, NETWORK & RESPONSIVE GATE PASSED: ` +
           `${desktopRoutes.length} routes, ${totalOptionsChecked} <select> options, 3 /drawio/* modes, ` +
-          `14 mobile/tablet viewports, 6/6 security headers, 0 pageerror, 0 console.error, 0 HTTP>=400.`
+          `${responsiveRoutes.length * 2} mobile/tablet viewports, 6/6 security headers, 0 pageerror, 0 console.error, 0 HTTP>=400.`
       );
     }
   } finally {

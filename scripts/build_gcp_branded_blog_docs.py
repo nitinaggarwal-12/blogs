@@ -66,7 +66,7 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "docx_rel": "docs/word/ws2-pattern-a-pooled-architecture.docx",
         "series_badge": "Part 2 of 5 • Pattern A (Pooled)",
         "slides_id": "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ",
-        "slides_label": "10 Slides",
+        "slides_label": "11 Slides",
     },
     {
         "key": "WS3",

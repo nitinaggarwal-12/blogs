@@ -105,14 +105,11 @@ ALLOWED_MODELS = (
     "gemini-4-carbon",
     "gemini-4-argon",
     "gemini-4-hydrogen",
-    "gemini-2.5-pro",
-    "gemini-2.5-flash",
 )
 DEFAULT_MODEL = "gemini-4-neon"
 ALLOWED_IMAGE_MODELS = (
     "gemini-3-pro-image",
     "gemini-3.1-flash-image",
-    "gemini-2.5-flash-image",
 )
 DEFAULT_IMAGE_MODEL = "gemini-3-pro-image"
 
@@ -121,8 +118,6 @@ MODEL_CATALOG = (
     {"id": "gemini-4-carbon", "family": "Gemini 4", "label": "Gemini 4 Carbon (Deepest Reasoning)", "endpoint": "global", "stage": "GA (Short)", "thinkingMode": "thinkingLevel"},
     {"id": "gemini-4-argon", "family": "Gemini 4", "label": "Gemini 4 Argon (12-Mo Long GA)", "endpoint": "global", "stage": "GA (Long)", "thinkingMode": "thinkingLevel"},
     {"id": "gemini-4-hydrogen", "family": "Gemini 4", "label": "Gemini 4 Hydrogen (Fast High-Volume)", "endpoint": "global", "stage": "GA (Short)", "thinkingMode": "thinkingLevel"},
-    {"id": "gemini-2.5-pro", "family": "Gemini 2.5", "label": "Gemini 2.5 Pro (Regional Stable)", "endpoint": "us-central1", "stage": "GA", "thinkingMode": "thinkingBudget"},
-    {"id": "gemini-2.5-flash", "family": "Gemini 2.5", "label": "Gemini 2.5 Flash (Regional Fast)", "endpoint": "us-central1", "stage": "GA", "thinkingMode": "thinkingBudget"},
 )
 
 
@@ -200,9 +195,7 @@ def select_orthogonal_judge_model(generator_model: str) -> str:
         return "gemini-4-neon"
     if m.startswith("gemini-3"):
         return "gemini-4-neon"
-    if m == "gemini-2.5-pro":
-        return "gemini-2.5-flash"
-    return "gemini-2.5-pro"
+    return "gemini-4-carbon" if m != "gemini-4-carbon" else "gemini-4-neon"
 
 
 def select_secondary_code_judge_model(generator_model: str, primary_judge_model: str) -> str:
@@ -212,13 +205,13 @@ def select_secondary_code_judge_model(generator_model: str, primary_judge_model:
     candidates = [
         "gemini-4-argon",
         "gemini-4-carbon",
-        "gemini-2.5-pro",
         "gemini-4-hydrogen",
+        "gemini-4-neon",
     ]
     for cand in candidates:
         if cand != gen and cand != prim:
             return cand
-    return "gemini-2.5-pro"
+    return "gemini-4-argon"
 
 
 
@@ -226,14 +219,14 @@ def select_diagram_arch_model(generator_model: str) -> str:
     m = str(generator_model or "").strip()
     if m.startswith(("gemini-4", "gemini-3")):
         return "gemini-4-neon"
-    return "gemini-2.5-pro"
+    return "gemini-4-neon"
 
 
 def select_grounding_model(generator_model: str) -> str:
     m = str(generator_model or "").strip()
     if m.startswith(("gemini-4", "gemini-3")):
         return "gemini-4-hydrogen"
-    return "gemini-2.5-flash"
+    return "gemini-4-hydrogen"
 ALLOWED_VOICES = (
     "en-US-Chirp3-HD-Charon",
     "en-US-Chirp3-HD-Aoede",
@@ -432,8 +425,8 @@ def _sanitize_public_starter_code(text: str) -> str:
     """Ensures customer-downloadable starter templates use public GA Vertex AI model IDs."""
     out = _sanitize_for_public_output(text)
     out = re.sub(
-        r"\bgemini-(?:4-(?:neon|carbon|argon|hydrogen)|3\.(?:5|7|8)-(?:flash|pro)|2\.5-pro-dedicated)\b",
-        "gemini-2.5-flash",
+        r"\bgemini-(?:4-(?:neon|carbon|argon|hydrogen)|3\.(?:5|7|8)-(?:flash|pro)|2\.5-(?:pro-dedicated|pro|flash))\b",
+        "gemini-3-flash-preview",
         out,
     )
     return out
@@ -444,7 +437,10 @@ def _get_gcp_bearer_token(force_refresh: bool = False) -> Optional[str]:
         return None
     now = time.time()
     with _TOKEN_LOCK:
-        if not force_refresh and _TOKEN_CACHE["token"] and now < float(_TOKEN_CACHE["expiry"]):
+        if force_refresh:
+            _TOKEN_CACHE["token"] = None
+            _TOKEN_CACHE["expiry"] = 0.0
+        elif _TOKEN_CACHE["token"] and now < float(_TOKEN_CACHE["expiry"]):
             return str(_TOKEN_CACHE["token"])
         if not force_refresh and _TOKEN_CACHE["last_fail"] and (now - float(_TOKEN_CACHE["last_fail"])) < 20.0:
             return None
@@ -473,11 +469,12 @@ def _get_gcp_bearer_token(force_refresh: bool = False) -> Optional[str]:
                 tok = subprocess.check_output(
                     ["gcloud", "auth", "print-access-token"],
                     stderr=subprocess.DEVNULL,
-                    timeout=4.0,
+                    timeout=12.0,
                 ).decode("utf-8").strip()
                 if tok and tok.startswith("ya29."):
                     _TOKEN_CACHE["token"] = tok
-                    _TOKEN_CACHE["expiry"] = now + 1800.0
+                    # Cap local gcloud cache to 4 min because gcloud may return an already-aged cached token.
+                    _TOKEN_CACHE["expiry"] = now + 240.0
                     _TOKEN_CACHE["last_fail"] = 0.0
                     return tok
             except Exception:
@@ -859,6 +856,59 @@ def _has_workspace_oauth_token() -> bool:
     return False
 
 
+def _humanize_screenshot_label(stem: str) -> str:
+    """Converts internal screenshot filename stems (e.g. exec_all5_cloudrun_services) to clean readable labels."""
+    s = re.sub(r"^(?:exec|ws\d+|saas_\d+)_", "", str(stem or "").strip(), flags=re.IGNORECASE)
+    s = re.sub(r"^blog\d+_", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"[_-]+", " ", s).strip()
+    token_map = {
+        "all5": "All 5",
+        "cloudrun": "Cloud Run",
+        "bigquery": "BigQuery",
+        "thoughtspot": "ThoughtSpot",
+        "finvault": "FinVault",
+        "finops": "FinOps",
+        "killswitch": "Kill-Switch",
+        "rls": "RLS",
+        "kms": "KMS",
+        "cmek": "CMEK",
+        "psc": "PSC",
+        "waf": "WAF",
+        "vpc": "VPC",
+        "a2a": "A2A",
+        "iap": "IAP",
+        "iam": "IAM",
+        "gcp": "GCP",
+        "3lo": "3LO",
+        "hop1": "Hop-1",
+        "sql": "SQL",
+        "dlp": "DLP",
+        "mcp": "MCP",
+        "adk": "ADK",
+        "sso": "SSO",
+        "api": "API",
+    }
+    words = [token_map.get(w.lower(), w.capitalize()) for w in s.split() if w]
+    return " ".join(words) or "Verified Cloud Console Capture"
+
+
+def _scan_composer_inputs_for_f13_leaks(
+    prompt: str,
+    title_hint: str = "",
+    outline: Optional[List[Dict[str, Any]]] = None,
+) -> List[str]:
+    """Scans prompt, titleHint, and all user-editable outline text fields for F-13 secret/corp leaks."""
+    chunks: List[str] = [str(prompt or ""), str(title_hint or "")]
+    for item in (outline or []):
+        if not isinstance(item, dict):
+            continue
+        for k in ("title", "brief", "flow", "focus", "caption", "kicker", "level", "relPath"):
+            v = item.get(k)
+            if v:
+                chunks.append(str(v))
+    return scan_for_f13_leaks("\n".join(chunks))
+
+
 def get_capabilities() -> Dict[str, Any]:
     token = _get_gcp_bearer_token()
     has_vertex = bool(token)
@@ -869,6 +919,32 @@ def get_capabilities() -> Dict[str, Any]:
     sa_drive_ready = bool(_get_cloud_run_drive_sa_token())
     has_workspace = _has_workspace_oauth_token() or gdrive_cli_ready or sa_drive_ready
     is_cloud_run = bool(os.environ.get("K_SERVICE"))
+    repo_root = Path(__file__).resolve().parent.parent
+    shots_dir = repo_root / "screenshots" / "verified-cloud-console"
+    verified_shots: List[Dict[str, str]] = []
+    if shots_dir.is_dir():
+        for sp in sorted(shots_dir.glob("*.png")):
+            stem_lbl = _humanize_screenshot_label(sp.stem)
+            verified_shots.append({
+                "relPath": f"screenshots/verified-cloud-console/{sp.name}",
+                "filename": sp.name,
+                "label": stem_lbl,
+                "url": f"/screenshots/verified-cloud-console/{urllib.parse.quote(sp.name)}",
+            })
+    diag_preview_candidates = {
+        "architecture": "ws1-5hop-governance-baseline.svg",
+        "concept": "ws1-multi-tenant-taxonomy-overview.svg",
+        "cloudarch": "ws1-cloud-arch-center-5hop-baseline.svg",
+        "security": "ws1-c4-l1-logical-security-taxonomy.svg",
+        "sequence": "ws1-c4-l3-process-sequence-swimlane.svg",
+        "wire": "ws1-c4-l4-wire-protocol-transformation.svg",
+        "async": "ws2-async-valkey-prefix-cache-pipeline.svg",
+    }
+    diag_preview_map = {
+        k: f"/diagrams/{fname}"
+        for k, fname in diag_preview_candidates.items()
+        if (repo_root / "diagrams" / fname).is_file()
+    }
     return {
         "ok": True,
         "checkedAt": _now_iso(),
@@ -885,6 +961,8 @@ def get_capabilities() -> Dict[str, Any]:
         "categories": _cats.get_categories_catalog(),
         "defaultCategory": DEFAULT_CATEGORY_ID,
         "diagramCatalog": _cats.DIAGRAM_KIND_META,
+        "diagramPreviewMap": diag_preview_map,
+        "verifiedScreenshots": verified_shots,
         "auth": {
             "vertexAiIamReady": has_vertex,
             "serviceAccount": (
@@ -999,8 +1077,24 @@ def preflight_prompt(
     ]
 
     # Run static hygiene & trivial checks immediately (no network cost needed for obvious leaks/empty input)
-    leaks = scan_for_f13_leaks(prompt)
-    if leaks or _cats._is_gibberish_or_trivial(prompt):
+    title_hint_pf = str(payload.get("titleHint") or "").strip()[:110]
+    leaks = _scan_composer_inputs_for_f13_leaks(prompt, title_hint_pf, outline)
+    if leaks:
+        return {
+            "ok": True,
+            "verdict": "OUT_OF_SCOPE",
+            "score": 0,
+            "canBypass": False,
+            "reason": (
+                f"Input blocked by public-repo hygiene check ({', '.join(leaks[:4])}). "
+                "Remove internal URLs, bug/CL links, tokens, or personal emails from prompt, title hint, or outline."
+            ),
+            "recommendedCategory": cat["id"],
+            "options": _cats._default_fallback_options("Multi-Tenant Agentic AI on Google Cloud", cat["id"]),
+            "model": "static_hygiene_guard",
+            "latencyMs": 0.0,
+        }
+    if _cats._is_gibberish_or_trivial(prompt):
         return _cats.assess_prompt_preflight(
             prompt=prompt,
             category_id=cat["id"],
@@ -1031,7 +1125,7 @@ def preflight_prompt(
         f13_scanner=scan_for_f13_leaks,
         sanitize_fn=_sanitize_for_public_output,
         api_key_override=api_key_override,
-        preflight_model="gemini-2.5-flash",
+        preflight_model="gemini-4-hydrogen",
     )
 
 
@@ -1111,7 +1205,9 @@ def call_gemini_json(
     last_err = ""
     raw_resp: Optional[Dict[str, Any]] = None
     attempts_n = max(1, min(3, int(max_attempts or 1)))
-    for attempt in range(attempts_n):
+    attempt = 0
+    refreshed_401 = False
+    while attempt < attempts_n:
         req = urllib.request.Request(endpoint, data=payload_bytes, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
@@ -1124,6 +1220,12 @@ def call_gemini_json(
             except Exception:
                 pass
             last_err = _redact_secret(f"HTTP {exc.code}: {err_body}", eff_key)
+            if exc.code == 401 and auth_mode == "vertex_ai_iam" and not refreshed_401:
+                refreshed_401 = True
+                fresh_tok = _get_gcp_bearer_token(force_refresh=True)
+                if fresh_tok:
+                    headers["Authorization"] = f"Bearer {fresh_tok}"
+                    continue
             if exc.code in (401, 403):
                 raise CreateBlog1Error(
                     f"Gemini authentication rejected ({auth_mode}): {last_err}",
@@ -1131,6 +1233,7 @@ def call_gemini_json(
                     code="MODEL_AUTH_REJECTED",
                 ) from None
             if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < attempts_n:
+                attempt += 1
                 time.sleep(2.0)
                 continue
             raise CreateBlog1Error(
@@ -1141,6 +1244,7 @@ def call_gemini_json(
         except Exception as exc:
             last_err = _redact_secret(str(exc), eff_key)
             if attempt + 1 < attempts_n:
+                attempt += 1
                 time.sleep(1.5)
                 continue
             raise CreateBlog1Error(
@@ -1190,7 +1294,7 @@ def call_gemini_json(
                 pass
         if parsed is None:
             if int(max_attempts or 1) > 1:
-                retry_model = "gemini-4-hydrogen" if clean_model == "gemini-2.5-flash" else clean_model
+                retry_model = "gemini-4-hydrogen" if clean_model != "gemini-4-hydrogen" else "gemini-4-neon"
                 return call_gemini_json(
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,
@@ -2292,18 +2396,23 @@ def compile_slide_preview_svgs(
                     if cand_vp.is_file():
                         v_uri = _svg_data_uri(cand_vp.read_bytes(), _guess_mime(cand_vp.name))
                         break
+                vis_hdr_lbl = (
+                    xml_esc((kicker or "VERIFIED EVIDENCE & PROOF")[:34])
+                    if str(vrel_cur).startswith("screenshots/")
+                    else "CLINICAL &amp; SAR EVIDENCE"
+                )
                 parts.extend([
                     '<rect x="64" y="178" width="1140" height="638" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>',
                     (f'<image href="{v_uri}" x="72" y="186" width="1124" height="622" preserveAspectRatio="xMidYMid meet"/>' if v_uri else ''),
                     '<rect x="1228" y="178" width="308" height="638" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>',
-                    '<text x="1250" y="214" font-family="Google Sans, Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#065F46">CLINICAL &amp; SAR EVIDENCE</text>',
+                    f'<text x="1250" y="214" font-family="Google Sans, Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#065F46">{vis_hdr_lbl}</text>',
                 ])
                 for bi, b in enumerate(bullets[:4]):
                     by = 238 + bi * 134
                     parts.append(f'<rect x="1248" y="{by}" width="268" height="118" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>')
                     for li, ln in enumerate(_wrap_text(_fit_clean_sentence(b, 132), 29, 5)):
                         parts.append(f'<text x="1262" y="{by + 25 + li * 19}" font-family="Google Sans, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#0F172A">{xml_esc(ln)}</text>')
-                parts.append('<text x="1250" y="794" font-family="Google Sans, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#065F46">Verified Biopharma Figure · 2x Retina</text>')
+                parts.append('<text x="1250" y="794" font-family="Google Sans, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#065F46">Verified Evidence Capture · 2x Retina</text>')
             elif num == code_slide_num:
                 code_raw = sl.get("codeSnippet") or bp["codeStarter"].get("schemaSql") or bp["codeStarter"].get("pythonApp", "")
                 code_lines = _wrap_code_lines(code_raw, max_cols=86, max_lines=21)
@@ -3562,6 +3671,16 @@ def compile_blog_markdown(
                 if dk in fig_lookup and dk not in placed_md_figs:
                     _emit_md_figure(dk)
                     placed_md_figs.add(dk)
+            elif itype == "visual":
+                vrel_o = str(item.get("relPath") or "").strip().lstrip("/")
+                if vrel_o and ".." not in vrel_o.split("/") and vrel_o.startswith("screenshots/"):
+                    vtitle_o = str(item.get("title") or "Verified Evidence Capture").strip()
+                    vcap_o = str(item.get("caption") or "").strip()
+                    lines.append(f"![{vtitle_o}]({vrel_o})")
+                    lines.append("")
+                    cap_line = f"*{vtitle_o} — {vcap_o}*" if vcap_o else f"*{vtitle_o}*"
+                    lines.append(cap_line)
+                    lines.append("")
         while sec_cursor < len(secs_list):
             _emit_md_section(secs_list[sec_cursor])
             sec_cursor += 1
@@ -4090,35 +4209,44 @@ def synthesize_tts_mp3(text: str, voice_name: str = "en-US-Chirp3-HD-Charon") ->
         "Content-Type": "application/json",
         "x-goog-user-project": DEFAULT_GCP_PROJECT,
     }
+    refreshed_401 = False
     for inp_obj in ({"ssml": ssml_body}, {"text": spoken}):
         payload = json.dumps({
             "input": inp_obj,
             "voice": {"languageCode": "en-US", "name": clean_voice},
             "audioConfig": {"audioEncoding": "MP3", "speakingRate": 1.0},
         }).encode("utf-8")
-        req = urllib.request.Request(
-            "https://texttospeech.googleapis.com/v1/text:synthesize",
-            data=payload,
-            headers=headers_tts,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=25.0) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            b64 = data.get("audioContent") or ""
-            if b64:
-                return base64.b64decode(b64), None
-        except urllib.error.HTTPError as exc:
-            if "ssml" in inp_obj:
-                continue
-            body = ""
+        while True:
+            req = urllib.request.Request(
+                "https://texttospeech.googleapis.com/v1/text:synthesize",
+                data=payload,
+                headers=headers_tts,
+                method="POST",
+            )
             try:
-                body = exc.read().decode("utf-8", errors="replace")[:260]
-            except Exception:
-                pass
-            return None, f"Cloud TTS HTTP {exc.code}: {body}"
-        except Exception as exc:
-            return None, f"Cloud TTS error: {exc}"
+                with urllib.request.urlopen(req, timeout=25.0) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                b64 = data.get("audioContent") or ""
+                if b64:
+                    return base64.b64decode(b64), None
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 401 and not refreshed_401:
+                    refreshed_401 = True
+                    fresh_tok = _get_gcp_bearer_token(force_refresh=True)
+                    if fresh_tok:
+                        headers_tts["Authorization"] = f"Bearer {fresh_tok}"
+                        continue
+                if "ssml" in inp_obj and exc.code not in (401, 403):
+                    break
+                body = ""
+                try:
+                    body = exc.read().decode("utf-8", errors="replace")[:260]
+                except Exception:
+                    pass
+                return None, f"Cloud TTS HTTP {exc.code}: {body}"
+            except Exception as exc:
+                return None, f"Cloud TTS error: {exc}"
     return None, "Empty audioContent returned by Cloud TTS."
 
 
@@ -4607,14 +4735,22 @@ def run_deterministic_quality_gate(
     slide_prose_only, _ = _mask_v020_code_urls_currency_and_math("\n".join(slide_visible_chunks), replace_with_space=True)
     brand_hits = V020_RETIRED_AGENT_BRAND_CHECK_RE.findall(md_prose_only + "\n" + slide_prose_only)
     emdash_hits = md_prose_only.count("—") + slide_prose_only.count("—")
-    d14_ok = has_use_case_hdr and (not brand_hits) and (emdash_hits == 0)
+    invented_model_hits = sorted({
+        m.group(0).lower()
+        for m in re.finditer(
+            r"\bgemini-(?:3\.[578]-(?:flash|pro)|4\.0-(?:flash|pro)|4-pro|2\.5-ultra)\b",
+            (md_text or "") + "\n" + "\n".join(slide_visible_chunks),
+            re.IGNORECASE,
+        )
+    })
+    d14_ok = has_use_case_hdr and (not brand_hits) and (emdash_hits == 0) and (not invented_model_hits)
     _add(
         "D-14",
         "v0.2.0 Terminology Bible, Use Case & Prose Hygiene",
         d14_ok,
-        "## Use Case present; 0 retired agent-platform brand terms; 0 prose em-dashes."
+        "## Use Case present; 0 retired agent-platform brand terms; 0 prose em-dashes; 0 invented Gemini model IDs."
         if d14_ok
-        else f"useCaseHdr={has_use_case_hdr}, retiredBrandHits={brand_hits[:4]}, proseEmdashes={emdash_hits}",
+        else f"useCaseHdr={has_use_case_hdr}, retiredBrandHits={brand_hits[:4]}, proseEmdashes={emdash_hits}, inventedModels={invented_model_hits[:4]}",
     )
 
     ooxml_integrity = _hardening.validate_ooxml_package_integrity(
@@ -4777,9 +4913,8 @@ def run_orthogonal_llm_judge(
         f"Today is {today_str}. "
         "GROUNDING FACTS (mandatory): "
         "1. Gemini 4 (`gemini-4-neon`, `gemini-4-carbon`, `gemini-4-argon`, `gemini-4-hydrogen`), "
-        "Gemini 3.x (`gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.5-flash`, `gemini-3.1-pro-preview`, `gemini-3-flash-preview`, `gemini-3-pro-image`, `gemini-3.1-flash-image`), "
-        "AND Gemini 2.5 (`gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-image`) ARE ALL LIVE Google Cloud Vertex AI models — "
-        "NEVER claim these models are fake, unconfirmed, or deprecated, and NEVER recommend downgrading them to Gemini 1.5. Conversely, DO flag invented non-existent IDs like `gemini-4.0-flash` or `gemini-4-pro`. "
+        "and Gemini 3 (`gemini-3.1-pro-preview`, `gemini-3-flash-preview`, `gemini-3-pro-image`, `gemini-3.1-flash-image`) ARE LIVE global Google Cloud Vertex AI models — "
+        "DO flag retired regional Gemini 2.5 (`gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.5-flash-image`), Gemini 1.5/2.0, or invented IDs like `gemini-4.0-flash` / `gemini-4-pro` as P1 deprecated/invalid models. "
         "2. Cloud Spanner Graph (`CREATE PROPERTY GRAPH`, ISO GQL `GRAPH_TABLE`), Spanner vector search, Spanner full-text search (`TOKENLIST`/`TOKENIZE_FULLTEXT`), and Cloud Run v2 (`google_cloud_run_v2_service`) are real Google Cloud capabilities — verify exact syntax against LIVE_GOOGLE_SEARCH_GROUNDING before rejecting. "
         "3. Treat LIVE_GOOGLE_SEARCH_GROUNDING as verified live web evidence. "
         f"4. CATEGORY & DIAGRAM SCOPE: This blog uses category `{cat_id}` with {len(enabled_kinds)} enabled diagram(s) ({', '.join(enabled_diag_names)}), {total_slides_n} slide(s), and starter code {'ENABLED' if inc_code else 'DISABLED (intentionally omitted by category)'}. "
@@ -4865,7 +5000,7 @@ def run_orthogonal_llm_judge(
         )
     )
 
-    def _clamp_int(val: Any, default_v: int = 90) -> int:
+    def _clamp_int(val: Any, default_v: int = 0) -> int:
         try:
             return int(max(0, min(100, round(float(val)))))
         except Exception:
@@ -4932,7 +5067,7 @@ def run_orthogonal_llm_judge(
         meta_a: Dict[str, Any] = {}
         grounded_a = False
         ed_chain = [judge_model]
-        for alt_ed in ("gemini-4-argon", "gemini-4-hydrogen", "gemini-2.5-pro"):
+        for alt_ed in ("gemini-4-argon", "gemini-4-hydrogen", "gemini-4-neon"):
             if alt_ed != generator_model and alt_ed not in ed_chain:
                 ed_chain.append(alt_ed)
         try:
@@ -4945,7 +5080,7 @@ def run_orthogonal_llm_judge(
                 thinking_budget=1536,
                 thinking_level="MEDIUM",
                 temperature=0.1,
-                timeout_s=155.0,
+                timeout_s=210.0,
                 use_google_search=True,
                 max_attempts=1,
             )
@@ -4965,7 +5100,7 @@ def run_orthogonal_llm_judge(
                         thinking_budget=1536,
                         thinking_level="MEDIUM",
                         temperature=0.1,
-                        timeout_s=150.0,
+                        timeout_s=200.0,
                         use_google_search=False,
                         max_attempts=1,
                     )
@@ -4983,7 +5118,7 @@ def run_orthogonal_llm_judge(
             return ({"verdict": "APPROVED", "score": 95, "artifacts": {}, "strengths": [], "findings": []}, {}, code_judge_model)
         # Try code_judge_model first, with automatic fallback to an alternate non-generator model if needed
         fallback_chain = [code_judge_model]
-        for alt_m in ("gemini-4-argon", "gemini-2.5-pro", judge_model):
+        for alt_m in ("gemini-4-argon", "gemini-4-hydrogen", judge_model):
             if alt_m != generator_model and alt_m not in fallback_chain:
                 fallback_chain.append(alt_m)
         last_exc: Optional[Exception] = None
@@ -4998,7 +5133,7 @@ def run_orthogonal_llm_judge(
                     thinking_budget=1536,
                     thinking_level="MEDIUM",
                     temperature=0.1,
-                    timeout_s=95.0,
+                    timeout_s=150.0,
                     use_google_search=False,
                     max_attempts=1,
                 )
@@ -5017,12 +5152,24 @@ def run_orthogonal_llm_judge(
             res_a, meta_a, judge_grounded, judge_fallback_err = fut_a.result()
             try:
                 res_b, meta_b, used_code_judge = fut_b.result()
-            except Exception:
-                # Graceful single-panel fallback when unit tests mock only 1 call_gemini_json response or Panel B errors
-                res_b, meta_b, used_code_judge = ({}, {}, judge_model)
+            except Exception as _panel_b_exc:
+                # Fail closed when independent Code/Terraform Security Judge errors or times out
+                res_b = {
+                    "verdict": "NEEDS_REVISION",
+                    "score": 0,
+                    "artifacts": {},
+                    "strengths": [],
+                    "findings": [{
+                        "severity": "P1",
+                        "artifact": "codeStarter",
+                        "issue": f"Secondary code/security judge panel failed closed: {str(_panel_b_exc)[:160]}",
+                    }],
+                }
+                meta_b = {"error": str(_panel_b_exc)[:200]}
+                used_code_judge = code_judge_model
 
-        fb_score_a = _clamp_int(res_a.get("score"), 90)
-        fb_score_b = _clamp_int(res_b.get("score"), fb_score_a)
+        fb_score_a = _clamp_int(res_a.get("score"), 0)
+        fb_score_b = _clamp_int(res_b.get("score"), 0) if inc_code else fb_score_a
         arts_a = res_a.get("artifacts") if isinstance(res_a.get("artifacts"), dict) else {}
         arts_b = res_b.get("artifacts") if isinstance(res_b.get("artifacts"), dict) else {}
 
@@ -5045,7 +5192,7 @@ def run_orthogonal_llm_judge(
                 label="Blog Content & Prose",
                 j_model=judge_model,
                 applicable=True,
-                det_status="PASS (D-01, D-06, D-08, D-13, D-14)",
+                det_status="PASS (prose & reference checks passed)" if (fb_score_a >= 80 and ref_verify.get("valid", True)) else "REVIEW (check deterministic findings)",
                 fallback_score=fb_score_a,
             ),
             "diagrams": _norm_art(
@@ -5421,6 +5568,22 @@ def compile_and_save_blog(
     blog_dir = get_storage_root() / slug
     for sub in ("diagrams", "slides", "docs", "audio", "proofs", "video", "revisions"):
         (blog_dir / sub).mkdir(parents=True, exist_ok=True)
+    if eff_plan is not None:
+        # Hydrate any genuine repo-verified screenshots attached pre-generation into blog_dir safely.
+        _verified_root = (Path(__file__).resolve().parent.parent / "screenshots" / "verified-cloud-console").resolve()
+        for _ev in (eff_plan.get("enabledVisuals") or []):
+            _vrel = str(_ev.get("relPath") or "").strip().lstrip("/")
+            if _vrel.startswith("screenshots/verified-cloud-console/") and ".." not in _vrel.split("/"):
+                _src = (Path(__file__).resolve().parent.parent / _vrel).resolve()
+                _dst = (blog_dir / _vrel).resolve()
+                if (
+                    _src.is_file()
+                    and _src.is_relative_to(_verified_root)
+                    and _dst.is_relative_to(blog_dir.resolve())
+                    and not _dst.exists()
+                ):
+                    _dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(_src, _dst)
 
     proofs: List[Dict[str, Any]] = []
     g_info = dict(grounding or {"status": "NOT_RUN", "queries": [], "sources": [], "summary": ""})
@@ -5593,17 +5756,34 @@ def compile_and_save_blog(
                 rsys, rusr = _pipe_v2.build_auto_revision_prompt(
                     blueprint, judge_report, det_report.get("tfFindings") or [], g_info
                 )
-                rev_patch, _ = call_gemini_json(
-                    system_prompt=rsys,
-                    user_prompt=rusr,
-                    model=model_used,
-                    api_key_override=api_key_override,
-                    max_output_tokens=24576 if is_global_vertex_model(model_used) else 16384,
-                    thinking_budget=1024 if model_used == "gemini-2.5-flash" else 2048,
-                    thinking_level="LOW",
-                    temperature=0.15,
-                    timeout_s=125.0,
-                )
+                try:
+                    rev_patch, _ = call_gemini_json(
+                        system_prompt=rsys,
+                        user_prompt=rusr,
+                        model=model_used,
+                        api_key_override=api_key_override,
+                        max_output_tokens=24576 if is_global_vertex_model(model_used) else 16384,
+                        thinking_budget=2048,
+                        thinking_level="MEDIUM",
+                        temperature=0.15,
+                        timeout_s=240.0,
+                    )
+                except CreateBlog1Error as exc_rev:
+                    if exc_rev.code not in ("MODEL_CALL_FAILED", "MODEL_INVALID_JSON", "MODEL_EMPTY_CANDIDATE", "MODEL_EMPTY_RESPONSE"):
+                        raise
+                    fb_rev = "gemini-4-hydrogen" if model_used != "gemini-4-hydrogen" else "gemini-4-neon"
+                    _step(81, "AUTO_REVISE", f"Auto-revision timed out or retried on {model_used}; applying surgical fixes with {fb_rev}...")
+                    rev_patch, _ = call_gemini_json(
+                        system_prompt=rsys,
+                        user_prompt=rusr,
+                        model=fb_rev,
+                        api_key_override=api_key_override,
+                        max_output_tokens=24576 if is_global_vertex_model(fb_rev) else 16384,
+                        thinking_budget=1024,
+                        thinking_level="LOW",
+                        temperature=0.12,
+                        timeout_s=210.0,
+                    )
                 import copy as _copy
                 r1_bp_backup = _copy.deepcopy(blueprint)
                 r1_tf_cnt = len(det_report.get("tfFindings") or [])
@@ -5906,7 +6086,7 @@ def compile_and_save_blog(
     index_bytes = _update_index_entry(manifest)
     _sync_blog_dir_to_gcs_async(slug, blog_dir, index_bytes)
     _hardening.enforce_tmp_cache_budget(get_storage_root(), protected_slugs={slug})
-    _step(100, "COMPLETED", "All deliverables compiled & verified.")
+    _step(96, "BUNDLE_AND_SYNC", "Local bundle compiled & verified.")
     return manifest
 
 
@@ -5938,12 +6118,23 @@ def start_generation_job(
         raise CreateBlog1Error("Please enter a prompt of at least 12 characters describing your architecture topic.", 400, "PROMPT_TOO_SHORT")
     if len(prompt) > 4000:
         raise CreateBlog1Error("Prompt exceeds maximum length (4,000 characters).", 400, "PROMPT_TOO_LONG")
+    gib_err = _cats._is_gibberish_or_trivial(prompt)
+    if gib_err:
+        raise CreateBlog1Error(gib_err, 400, "PROMPT_INVALID")
 
     title_hint = str(payload.get("titleHint") or "").strip()[:110]
     category_id = str(payload.get("category") or DEFAULT_CATEGORY_ID).strip().lower()
     cat_meta = get_category(category_id)
     category_id = cat_meta["id"]
     outline = normalize_blog_outline(payload.get("outline"), category_id=category_id)
+    input_leaks = _scan_composer_inputs_for_f13_leaks(prompt, title_hint, outline)
+    if input_leaks:
+        raise CreateBlog1Error(
+            f"Generation blocked by F-13 public-repo hygiene gate ({', '.join(input_leaks[:4])}). "
+            "Remove internal URLs, bug/CL links, tokens, or personal emails from prompt, title hint, or outline.",
+            400,
+            "HYGIENE_BLOCKED",
+        )
     if "includeStarterCode" in payload:
         include_starter_code = bool(payload.get("includeStarterCode"))
     else:
@@ -6075,12 +6266,12 @@ def start_generation_job(
                     api_key_override=transient_key,
                     timeout_s=50.0,
                 )
-                if grounding.get("status") == "UNAVAILABLE" and g_model != "gemini-2.5-flash":
+                if grounding.get("status") == "UNAVAILABLE" and g_model != "gemini-4-neon":
                     grounding = _pipe_v2.call_gemini_grounded_search(
                         topic_prompt=prompt,
                         title_hint=title_hint,
                         domain=domain,
-                        model="gemini-2.5-flash",
+                        model="gemini-4-neon",
                         vertex_project=DEFAULT_GCP_PROJECT,
                         vertex_location=DEFAULT_VERTEX_LOCATION,
                         get_bearer_token=_get_gcp_bearer_token,
@@ -6089,20 +6280,40 @@ def start_generation_job(
                     )
 
             _update_step(20, "LLM_SYNTHESIS", f"Stage 1/2: Authoring {cat_meta['shortName']} outline prose & claims ({model})...")
-            prose_raw, meta_p = call_gemini_json(
-                system_prompt=_pipe_v2.prose_stage_system_prompt(),
-                user_prompt=_pipe_v2.prose_stage_user_prompt(
-                    prompt, title_hint, domain, audience, grounding,
-                    category_meta=cat_meta, outline=outline, include_starter_code=include_starter_code,
-                ),
-                model=model,
-                api_key_override=transient_key,
-                max_output_tokens=32768 if is_global_vertex_model(model) else 24576,
-                thinking_budget=1024 if model == "gemini-2.5-flash" else 2048,
-                thinking_level="LOW",
-                temperature=0.22,
-                timeout_s=160.0,
-            )
+            try:
+                prose_raw, meta_p = call_gemini_json(
+                    system_prompt=_pipe_v2.prose_stage_system_prompt(),
+                    user_prompt=_pipe_v2.prose_stage_user_prompt(
+                        prompt, title_hint, domain, audience, grounding,
+                        category_meta=cat_meta, outline=outline, include_starter_code=include_starter_code,
+                    ),
+                    model=model,
+                    api_key_override=transient_key,
+                    max_output_tokens=32768 if is_global_vertex_model(model) else 24576,
+                    thinking_budget=2048,
+                    thinking_level="MEDIUM",
+                    temperature=0.22,
+                    timeout_s=240.0,
+                )
+            except CreateBlog1Error as exc_p:
+                if exc_p.code not in ("MODEL_CALL_FAILED", "MODEL_INVALID_JSON", "MODEL_EMPTY_CANDIDATE", "MODEL_EMPTY_RESPONSE"):
+                    raise
+                fb_prose = "gemini-4-hydrogen" if model != "gemini-4-hydrogen" else "gemini-4-neon"
+                _update_step(26, "LLM_SYNTHESIS", f"Stage 1/2 timed out or retried on {model}; finishing prose with {fb_prose}...")
+                prose_raw, meta_p = call_gemini_json(
+                    system_prompt=_pipe_v2.prose_stage_system_prompt(),
+                    user_prompt=_pipe_v2.prose_stage_user_prompt(
+                        prompt, title_hint, domain, audience, grounding,
+                        category_meta=cat_meta, outline=outline, include_starter_code=include_starter_code,
+                    ),
+                    model=fb_prose,
+                    api_key_override=transient_key,
+                    max_output_tokens=32768 if is_global_vertex_model(fb_prose) else 24576,
+                    thinking_budget=1024,
+                    thinking_level="LOW",
+                    temperature=0.18,
+                    timeout_s=210.0,
+                )
 
             arch_model = select_diagram_arch_model(model)
             _update_step(36, "TOPOLOGY_AND_DECK", f"Stage 2/2: Authoring {diag_n} diagram(s) ({arch_model}) & {total_slides_n}-slide deck in parallel...")
@@ -6113,30 +6324,30 @@ def start_generation_job(
                     return call_gemini_json(
                         system_prompt=_pipe_v2.diagram_architect_system_prompt(),
                         user_prompt=_pipe_v2.diagram_architect_user_prompt(
-                            prose_raw, prompt, grounding, enabled_kinds=enabled_diag_kinds
+                            prose_raw, prompt, grounding, enabled_kinds=enabled_diag_kinds, outline=outline
                         ),
                         model=arch_model,
                         api_key_override=transient_key,
                         max_output_tokens=32768 if is_global_vertex_model(arch_model) else 24576,
                         thinking_budget=1024,
-                        thinking_level="LOW",
+                        thinking_level="MEDIUM",
                         temperature=0.18,
-                        timeout_s=155.0,
+                        timeout_s=240.0,
                     )
                 except Exception:
-                    fb_arch = "gemini-2.5-pro" if arch_model != "gemini-2.5-pro" else model
+                    fb_arch = "gemini-4-hydrogen" if arch_model != "gemini-4-hydrogen" else "gemini-4-carbon"
                     return call_gemini_json(
                         system_prompt=_pipe_v2.diagram_architect_system_prompt(),
                         user_prompt=_pipe_v2.diagram_architect_user_prompt(
-                            prose_raw, prompt, grounding, enabled_kinds=enabled_diag_kinds
+                            prose_raw, prompt, grounding, enabled_kinds=enabled_diag_kinds, outline=outline
                         ),
                         model=fb_arch,
                         api_key_override=transient_key,
                         max_output_tokens=24576,
                         thinking_budget=1024,
                         thinking_level="LOW",
-                        temperature=0.2,
-                        timeout_s=125.0,
+                        temperature=0.18,
+                        timeout_s=180.0,
                     )
 
             def _run_topo_deck():
@@ -6149,15 +6360,16 @@ def start_generation_job(
                         model=model,
                         api_key_override=transient_key,
                         max_output_tokens=32768 if is_global_vertex_model(model) else 24576,
-                        thinking_budget=1024 if model == "gemini-2.5-flash" else 2048,
-                        thinking_level="LOW",
+                        thinking_budget=2048,
+                        thinking_level="MEDIUM",
                         temperature=0.15,
-                        timeout_s=155.0,
+                        timeout_s=260.0,
                     )
                 except CreateBlog1Error as exc:
-                    if exc.code not in ("MODEL_INVALID_JSON", "MODEL_EMPTY_CANDIDATE", "MODEL_EMPTY_RESPONSE"):
+                    if exc.code not in ("MODEL_CALL_FAILED", "MODEL_INVALID_JSON", "MODEL_EMPTY_CANDIDATE", "MODEL_EMPTY_RESPONSE"):
                         raise
-                    fallback_m = "gemini-4-hydrogen" if model.startswith("gemini-4") else ("gemini-2.5-pro" if model == "gemini-2.5-flash" else "gemini-2.5-flash")
+                    fallback_m = "gemini-4-hydrogen" if model != "gemini-4-hydrogen" else "gemini-4-neon"
+                    _update_step(40, "TOPOLOGY_AND_DECK", f"Stage 2/2 deck call switched to fast fallback ({fallback_m})...")
                     return call_gemini_json(
                         system_prompt=_pipe_v2.topology_stage_system_prompt(slide_plan=slide_plan),
                         user_prompt=_pipe_v2.topology_stage_user_prompt(
@@ -6170,7 +6382,7 @@ def start_generation_job(
                         thinking_budget=1024,
                         thinking_level="LOW",
                         temperature=0.08,
-                        timeout_s=145.0,
+                        timeout_s=210.0,
                     )
 
             diag_raw, meta_d = {}, {}
@@ -6208,21 +6420,45 @@ def start_generation_job(
                 _JOBS[job_id]["slug"] = slug
 
             vision_overrides: Dict[str, Dict[str, Any]] = {}
-            if diagram_engine in ("hybrid", "promptcanvas_vision"):
-                v_kinds = tuple(k for k in ("architecture", "cloudarch") if k in enabled_diag_kinds) if diagram_engine == "hybrid" else tuple(enabled_diag_kinds)
-                if not v_kinds:
-                    v_kinds = (enabled_diag_kinds[0],)
-                _update_step(48, "TOPOLOGY_AND_DECK", f"Running PromptCanvas 4-Stage Vision-to-Draw.io engine on {len(v_kinds)} view(s) ({diagram_engine})...")
+            _diag_item_by_kind = {
+                str(it.get("kind") or "").lower(): it
+                for it in (outline or [])
+                if isinstance(it, dict) and it.get("type") == "diagram" and it.get("enabled")
+            }
+            _v_kind_list: List[str] = []
+            for _dk in enabled_diag_kinds:
+                _ov_eng = str((_diag_item_by_kind.get(_dk) or {}).get("engine") or "inherit").lower()
+                _eff_eng = diagram_engine if _ov_eng == "inherit" else _ov_eng
+                if _eff_eng == "promptcanvas_vision":
+                    _v_kind_list.append(_dk)
+                elif _eff_eng == "hybrid" and _dk in ("architecture", "cloudarch"):
+                    _v_kind_list.append(_dk)
+            if not _v_kind_list and diagram_engine == "hybrid" and enabled_diag_kinds:
+                _first_ov = str((_diag_item_by_kind.get(enabled_diag_kinds[0]) or {}).get("engine") or "inherit").lower()
+                if _first_ov in ("inherit", "hybrid"):
+                    _v_kind_list.append(enabled_diag_kinds[0])
+            if _v_kind_list:
+                v_kinds = tuple(_v_kind_list)
+                _update_step(48, "TOPOLOGY_AND_DECK", f"Running PromptCanvas 4-Stage Vision-to-Draw.io engine on {len(v_kinds)} view(s)...")
                 sec_heads = [str(s.get("heading") or "") for s in (bp.get("sections") or [])[:10] if isinstance(s, dict)]
                 g_brief = str((grounding or {}).get("summary") or "").strip()
 
                 def _run_pc_view(vk: str) -> Tuple[str, Optional[Dict[str, Any]]]:
+                    _d_meta = _diag_item_by_kind.get(vk) or {}
+                    _custom_bits = []
+                    if _d_meta.get("level"):
+                        _custom_bits.append(f"Diagram Level: {_d_meta['level']}")
+                    if _d_meta.get("flow"):
+                        _custom_bits.append(f"Required Flow / Nodes: {_d_meta['flow']}")
+                    if _d_meta.get("focus"):
+                        _custom_bits.append(f"Focus Metrics / Labels: {_d_meta['focus']}")
+                    _eff_prompt = prompt + ("\n\n" + "\n".join(_custom_bits) if _custom_bits else "")
                     try:
                         return vk, _pc_engine.run_promptcanvas_vision_diagram(
                             kind=vk,
                             slug=slug,
-                            blog_title=bp["title"],
-                            topic_prompt=prompt,
+                            blog_title=str(_d_meta.get("title") or bp["title"]),
+                            topic_prompt=_eff_prompt,
                             grounding_summary=g_brief,
                             section_headings=sec_heads,
                             get_bearer_token=_get_gcp_bearer_token,
@@ -6264,12 +6500,14 @@ def start_generation_job(
                 include_starter_code=include_starter_code,
             )
             if _can_use_cloud_run_sa_drive() or _has_local_gdrive_cli() or _has_workspace_oauth_token():
+                _update_step(98, "BUNDLE_AND_SYNC", "Auto-syncing native editable Google Slides & Google Docs to Drive...")
                 try:
                     ws_auto = sync_to_google_workspace(slug, actor_email=actor_email)
                     if isinstance(ws_auto, dict) and ws_auto.get("ok") and ws_auto.get("workspaceSync"):
                         manifest["workspaceSync"] = ws_auto["workspaceSync"]
                 except Exception:
                     pass
+            _update_step(100, "COMPLETED", "All deliverables compiled & verified.")
             with _JOBS_LOCK:
                 jr = _JOBS[job_id]
                 jr["status"] = "COMPLETED"

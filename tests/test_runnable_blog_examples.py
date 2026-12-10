@@ -131,6 +131,32 @@ class TestRunnableBlogExamples(unittest.TestCase):
         # Tenant isolation: finvault must remain unaffected while globex is throttled
         self.assertTrue(bh.check_and_record("finvault", now=105.0).allowed)
 
+        # Regression lock: Cloud Run GFE strips transport auth headers after IAM check,
+        # so ALL 5 blog stacks MUST read X-App-Authorization before Authorization/X-Serverless-Authorization
+        # and verify.sh MUST send X-App-Authorization on authenticated API calls.
+        for stack in EXPECTED_STACKS:
+            mp = EXAMPLES_DIR / stack / "app/main.py"
+            main_src = mp.read_text(encoding="utf-8")
+            self.assertIn('request.headers.get("x-app-authorization")', main_src, f"{stack}: missing x-app-authorization")
+            self.assertLess(
+                main_src.index('request.headers.get("x-app-authorization")'),
+                main_src.index('request.headers.get("authorization")'),
+                f"{stack}: x-app-authorization must take precedence over stripped transport headers",
+            )
+            verify_src = (EXAMPLES_DIR / stack / "verify.sh").read_text(encoding="utf-8")
+            self.assertGreaterEqual(
+                verify_src.count('X-App-Authorization: Bearer ${ID_TOKEN}'),
+                2,
+                f"{stack}/verify.sh missing X-App-Authorization header",
+            )
+            # Regression lock: Cloud Run GFE intercepts /healthz and returns 404 before reaching container.
+            self.assertNotIn("/healthz", main_src, f"{stack}/app/main.py must not use GFE-reserved /healthz")
+            self.assertNotIn("/healthz", verify_src, f"{stack}/verify.sh must not poll GFE-reserved /healthz")
+            self.assertIn('@app.get("/health")', main_src, f"{stack}/app/main.py must expose /health")
+            self.assertIn('/health"', verify_src, f"{stack}/verify.sh must poll /health")
+        blog02_src = (EXAMPLES_DIR / "blog-02-pattern-a-pooled/app/main.py").read_text(encoding="utf-8")
+        self.assertIn("google_id_token.verify_oauth2_token", blog02_src)
+
     def test_04_blog03_pattern_b_silo_cmek_killswitch_and_egress(self) -> None:
         m = _load_module("ex_blog03_core", EXAMPLES_DIR / "blog-03-pattern-b-siloed/app/core.py")
         self.assertTrue(m.evaluate_cmek_key_state("ENABLED").allowed)

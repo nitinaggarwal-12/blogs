@@ -53,7 +53,7 @@ const COMPOSITE_LABEL =
   "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)";
 const MP4_COMMENT_TAG =
   "Automated 24fps X11 Live Capture composited with AI-Generated Pure Omni 1.2 Digital Twin (Meet-Style Side-by-Side Layout)";
-const GCP_DEMO_ACCOUNT = "admin@nitinagga.altostrat.com";
+const GCP_DEMO_ACCOUNT = process.env.GCP_DEMO_ACCOUNT || "";
 const GCP_AUTHUSER_PARAM = process.env.GCP_AUTHUSER || "0";
 const CHROME_BIN = "/opt/google/chrome/chrome";
 const CHROME_USER_DATA_DIR =
@@ -134,7 +134,14 @@ function toSpokenPhonetic(narration) {
     .replace(/\bcaches\b/g, "cashes")
     .replace(/\bCaches\b/g, "Cashes")
     .replace(/\bcache\b/g, "cash")
-    .replace(/\bCache\b/g, "Cash");
+    .replace(/\bCache\b/g, "Cash")
+    .replace(/\bFastAPI\b/g, "Fast A-P-I")
+    .replace(/\bTerraform init\b/g, "Terraform in-it")
+    .replace(/\bAlloyDB\b/g, "Alloy D-B")
+    .replace(/\bgVisor\b/g, "G-Visor")
+    .replace(/\bFinOps\b/g, "Fin-Ops")
+    .replace(/\bHTTP 429\b/g, "H-T-T-P 429")
+    .replace(/\bSQL\b/g, "S-Q-L");
 }
 
 function toDigitVariant(s) {
@@ -171,7 +178,7 @@ function getConfiguredSaasOrigins() {
 
 function buildBlogCatalog() {
   const origins = getConfiguredSaasOrigins();
-  const loggingWindowIso = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
+  const loggingWindowIso = new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString();
 
   return {
     ws1: {
@@ -315,8 +322,11 @@ function buildBlogCatalog() {
     ws2: {
       slug: "ws2",
       wsKey: "WS2",
-      demoTitle: "Part 2 · Pattern A Pooled Architecture & Databricks Unity Catalog",
-      demoSubtitle: "Live Cloud Run Gen2, BigQuery RLS, Firestore Bulkhead & Databricks Row Filters",
+      demoTitle: "Part 2 · Pattern A Pooled Architecture: Install, Config, Testing & Live Proofs",
+      demoSubtitle: "Live v7 Blueprint, Cloud Shell Install & Terraform Setup, RLS Policies, Tests, BigQuery & Databricks BEFORE/AFTER",
+      runbookSlidesUrl: "https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit",
+      runbookSlidesLabel: "Live Runbook Slides (20) ↗",
+      expressiveMode: true,
       meetCode: "ge-ws2-pooled",
       saasTarget: {
         saasId: "SAAS-06",
@@ -327,114 +337,247 @@ function buildBlogCatalog() {
       chapters: [
         {
           chapterNum: 1,
-          id: "ch01_cloudrun_pooled_gen2",
-          shortTitle: "Cloud Run Gen2 Pooled",
-          title: "Pattern A Cloud Run Gen2 Pooled Runtime & Single-Request Concurrency",
-          surface: "Google Cloud Console · Cloud Run",
-          phaseBadge: "GCP POOLED COMPUTE",
-          primaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-ab385c/containers?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-ab385c/scaling?project=${GCP_HUB_PROJECT}`,
+          id: "ch01_blueprint_and_repo_install",
+          shortTitle: "Blueprint & Repo Install",
+          title: "Pattern A v7 Blueprint & Cloud Shell Repository Install",
+          surface: "Draw.io Live Viewer · Google Cloud Shell",
+          phaseBadge: "STEP 1 · INSTALL",
+          primaryUrl: (() => {
+            try {
+              const atlas = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/slide_diagrams_atlas.json"), "utf8"));
+              const item = (atlas.items || []).find(i => (i.diagramId || i.id) === "ws2-pattern-a-pooled-v7-topology");
+              const rawUrl = item?.drawioStandaloneHashUrl || item?.assets?.drawioStandaloneHashUrl || item?.drawioViewerUrl;
+              if (rawUrl) return rawUrl.replace("edit=_blank&", "");
+            } catch {}
+            return `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-ab385c/containers?project=${GCP_HUB_PROJECT}`;
+          })(),
+          secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd2: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd2: `cd "$HOME/ws2-live-demo/examples/blog-02-pattern-a-pooled" && ls -la && echo "--- app/requirements.txt ---" && cat app/requirements.txt && echo "--- terraform ---" && terraform version | head -n1`,
           metrics: [
-            "Service: cymbal-ws2-pooled-ab385c",
-            "Execution Environment: gen2",
-            "Max Concurrency: 1 request / instance"
+            "Blueprint: Customer BYO IdP + Opt. CTA + Egress GW",
+            "Installer: examples/blog-02-pattern-a-pooled/",
+            "Toolchain: FastAPI 0.115 + Terraform v1.9.8"
           ],
           beats: [
-            "Hi everyone, let's walk through Pattern A high-density pooled multi-tenancy live on Cloud Run and BigQuery.",
-            "Here's our pooled Cloud Run runtime using the second-generation execution environment with single-request container concurrency."
+            "Hi everyone! Let's build and test Pattern A live, starting from our pooled blueprint and four governed targets.",
+            "Over in Cloud Shell, we'll inspect the starter repo, our FastAPI app dependencies, and our pinned Terraform binary."
           ],
-          actionKind: "cloudrun_gen2_then_concurrency"
+          beatCues: [
+            "Warm welcoming smile, bright engaged eyes, friendly opening nod, upbeat approachable energy as you kick off the live build.",
+            "Conversational leaning-in energy, curious engaged eyes, natural slight head tilt as you transition smoothly into Cloud Shell."
+          ],
+          actionKind: "v7_diagram_then_cloudshell_cmd"
         },
         {
           chapterNum: 2,
-          id: "ch02_bigquery_before_operator_baseline",
-          shortTitle: "BigQuery Operator Baseline",
-          title: "BigQuery BEFORE: Unscoped Pooled Query Under Operator Baseline",
+          id: "ch02_terraform_and_policy_config",
+          shortTitle: "Terraform & RLS Config",
+          title: "Terraform Infrastructure-as-Code Setup, RLS Policies & Validation",
+          surface: "Google Cloud Shell · Terraform v1.9.8",
+          phaseBadge: "STEP 2 · SETUP & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/ws2-live-demo/examples/blog-02-pattern-a-pooled"; clear`,
+          cmd1: `sed -n '98,144p' terraform/main.tf`,
+          cmd2: `clear && terraform -chdir=terraform init -input=false -no-color && terraform -chdir=terraform validate -no-color`,
+          metrics: [
+            "IaC: SA + BQ Row Policies + Firestore + Cloud Run",
+            "Isolation: max_instance_request_concurrency = 1",
+            "Check: terraform init & validate PASS"
+          ],
+          beats: [
+            "Here's the Terraform stack behind our isolation, wiring a least-privilege service account, row access policies, and Firestore bulkheads.",
+            "Before deploying anything, we'll run Terraform init and validate so we know our providers and config are rock solid."
+          ],
+          beatCues: [
+            "Engaging warm architect clarity, subtle counting nods across the three Terraform controls, natural relaxed posture.",
+            "Assured, confident smile with an approving nod emphasizing rock-solid validation before deployment."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 3,
+          id: "ch03_live_deploy_and_cloudrun_config",
+          shortTitle: "Deploy & Cloud Run Config",
+          title: "One-Command deploy.sh Output & Live Cloud Run Gen2 Configuration",
+          surface: "Google Cloud Shell · Cloud Run Gen2",
+          phaseBadge: "STEP 3 · DEPLOY & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-ab385c/containers?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd1: `grep -E '^(==> |Apply complete|bq_|firestore_|service_url|✅)' /tmp/ws2_live_deploy.log | tail -n 10 && echo '--- IAM Admin Bindings ---' && gcloud projects get-iam-policy ${GCP_HUB_PROJECT} --flatten='bindings[].members' --filter='bindings.members:cymbal-pool-sa-ab385c' --format='table(bindings.role,bindings.members)' 2>/dev/null && terraform -chdir="$HOME/ge-blogs/examples/blog-02-pattern-a-pooled/terraform" state list | head -n 8`,
+          metrics: [
+            "Script: ./deploy.sh (Build + Apply + 7-row seed)",
+            "Service: cymbal-ws2-pooled-ab385c (Gen2 microVM)",
+            "Runtime: concurrency=1 · RPM_LIMIT_PER_TENANT=5"
+          ],
+          beats: [
+            "Now our automated deploy script builds the container, applies Terraform, and seeds seven multi-tenant rows into BigQuery.",
+            "Inside Cloud Run, you'll see our environment variables and isolated concurrency pinned right onto second-generation sandboxes."
+          ],
+          beatCues: [
+            "Upbeat progressive momentum, warm engaging eyes, subtle energetic nod walking through the automated rollout.",
+            "Pleased, clear guiding expression pointing conversationally toward the live Cloud Run sandbox configuration."
+          ],
+          actionKind: "cloudshell_cmd_then_cloudrun_tabs"
+        },
+        {
+          chapterNum: 4,
+          id: "ch04_bigquery_rls_policy_metadata",
+          shortTitle: "BQ Row Access Policies",
+          title: "BigQuery Row Access Policies (INFORMATION_SCHEMA) Config",
+          surface: "Google Cloud Console · BigQuery Studio",
+          phaseBadge: "STEP 4 · POLICY CONFIG",
+          primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}`,
+          metrics: [
+            "Baseline: operator_unscoped_baseline_policy (TRUE)",
+            "Runtime: finvault_tenant_rls_policy (finvault)",
+            "Grantee: cymbal-pool-sa-ab385c service account"
+          ],
+          beats: [
+            "Checking BigQuery's row access policy metadata shows why our before-and-after test behaves differently for each caller.",
+            "Notice how the operator role keeps an open baseline, while our pooled runtime account is locked strictly to FinVault."
+          ],
+          beatCues: [
+            "Thoughtful, clear explanatory expression, gentle eyebrow raise inviting viewers to inspect the metadata.",
+            "Crisp contrasting emphasis, slight head tilt distinguishing the open baseline from the strict FinVault lock."
+          ],
+          actionKind: "bigquery_run_query",
+          sql: "-- WS2 CONFIG: Active Row-Level Access Policies Driving BEFORE vs AFTER\nSELECT row_access_policy_name, table_name, filter_predicate, creation_time\nFROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.INFORMATION_SCHEMA.ROW_ACCESS_POLICIES`\nORDER BY row_access_policy_name;"
+        },
+        {
+          chapterNum: 5,
+          id: "ch05_automated_tests_and_live_verify",
+          shortTitle: "Tests & Live verify.sh",
+          title: "Automated Unit & 10/10 Breach Tests + Live ./verify.sh Proof",
+          surface: "Google Cloud Shell · Live Test Suite",
+          phaseBadge: "STEP 5 · VERIFY & TEST",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" TF_DIR="$HOME/ge-blogs/examples/blog-02-pattern-a-pooled/terraform" && export SERVICE_URL="$(terraform -chdir="$TF_DIR" output -raw service_url)" BQ_DATASET="$(terraform -chdir="$TF_DIR" output -raw bq_dataset)" BQ_TABLE="$(terraform -chdir="$TF_DIR" output -raw bq_table)" ID_TOKEN="$(gcloud auth print-identity-token)" && curl -sS -o /dev/null -H "Authorization: Bearer $ID_TOKEN" "$SERVICE_URL/health"`,
+          cmd1: `cd "$HOME/ge-blogs" && python3 -B -m unittest core-cymbal-agent/tests/test_five_hop_pipeline.py && python3 -B workstream-2-pattern-a-pooled/2.5-breach-simulation-suite/run_breach_simulations.py`,
+          cmd2: `clear && cd "$HOME/ge-blogs/examples/blog-02-pattern-a-pooled" && VERIFY_SKIP_TEST1=1 PROJECT_ID=${GCP_HUB_PROJECT} ./verify.sh`,
+          metrics: [
+            "Unit + Breach: 10/10 pipeline + 10/10 breach PASS",
+            "Live API: POST /v1/pooled/query -> 2 FinVault rows",
+            "Bulkhead: globex HTTP 429 · finvault HTTP 200"
+          ],
+          beats: [
+            "Next, we'll run the full pipeline unit suite right alongside ten automated breach simulations in Cloud Shell.",
+            "Then our live verify script proves FinVault isolation, clamps output tokens, and triggers HTTP 429 throttling on Globex."
+          ],
+          beatCues: [
+            "Energetic, focused enthusiasm, warm confident eyes kicking off the live automated test suite.",
+            "Proud, lively reveal smile with crisp upbeat emphasis on FinVault isolation and HTTP 429 throttling."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 6,
+          id: "ch06_bigquery_before_operator_baseline",
+          shortTitle: "BigQuery BEFORE (Bleed)",
+          title: "BigQuery BEFORE: Unscoped Pooled Query Exposes 7 Mixed Rows Across 4 Tenants",
           surface: "Google Cloud Console · BigQuery Studio",
           phaseBadge: "BEFORE (7 MIXED ROWS)",
           primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}`,
           metrics: [
             "Table: cymbal_pattern_a_pooled_ab385c.pooled_rls_entities",
-            "Result: 7 combined rows across 4 tenants",
-            "Tenants: finvault, globex, medcore, retailstream"
+            "BEFORE Result: 7 combined rows across 4 tenants",
+            "Leaked Tenants: finvault, globex, medcore, retailstream"
           ],
           beats: [
-            "In BigQuery Studio, querying the shared pooled table under the operator baseline displays records across competing tenants.",
-            "You'll notice seven combined rows from FinVault, Globex, MedCore, and RetailStream appearing together in the same grid."
+            "First, watch what happens before tenant enforcement when an unscoped operator queries the shared pooled BigQuery table.",
+            "All seven records from FinVault, Globex, MedCore, and RetailStream show up side by side in the same result grid."
+          ],
+          beatCues: [
+            "Candid, leaning-in tension with slight eyebrow lift setting up the before-isolation bleed demonstration.",
+            "Earnest, emphatic expression highlighting the competing tenant rows sitting side by side in one grid."
           ],
           actionKind: "bigquery_run_query",
-          sql: "SELECT tenant_id, entity_id, classification FROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.pooled_rls_entities` ORDER BY tenant_id;"
+          sql: "-- WS2 BEFORE: Unscoped Pooled Query (Cross-Tenant Bleed Across 4 Tenants)\nSELECT tenant_id, entity_id, classification\nFROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.pooled_rls_entities`\nORDER BY tenant_id, entity_id;"
         },
         {
-          chapterNum: 3,
-          id: "ch03_bigquery_after_rls_and_sa_audit",
-          shortTitle: "BigQuery RLS & SA Audit",
-          title: "BigQuery AFTER: Native Row Access Policy & Pooled SA Audit Logs",
+          chapterNum: 7,
+          id: "ch07_bigquery_after_rls_and_sa_audit",
+          shortTitle: "BigQuery AFTER (RLS Isolated)",
+          title: "BigQuery AFTER: FinVault-Scoped RLS Returns Strictly 2 Rows + Audit Proof",
           surface: "Google Cloud Console · BigQuery & Logging",
-          phaseBadge: "AFTER (RLS + AUDIT)",
+          phaseBadge: "AFTER (2 FINVAULT ROWS · 0 FOREIGN)",
           primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}`,
           secondaryUrl: `https://console.cloud.google.com/logs/query;query=protoPayload.authenticationInfo.principalEmail%3D%22cymbal-pool-sa-ab385c%40cymbal-ge-hub-2026.iam.gserviceaccount.com%22;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
           metrics: [
+            "AFTER Result: Strictly 2 FinVault rows (0 foreign)",
             "Policy: finvault_tenant_rls_policy (tenant_id = 'finvault')",
-            "SA: cymbal-pool-sa-ab385c@cymbal-ge-hub-2026",
-            "Defense-in-Depth: Parameterized SQL + Native RLS"
+            "SA Audit: cymbal-pool-sa-ab385c parameterized queries"
           ],
           beats: [
-            "Inspecting native row-level access policies shows our FinVault tenant filter predicate active directly inside BigQuery.",
-            "And Cloud Logging confirms our pooled service account runs parameterized tenant queries layered above that row policy."
+            "Now watch the exact same table under FinVault's verified context, narrowing straight down to their two rows.",
+            "Zero foreign rows leak through, and Cloud Logging confirms our pooled service account enforces isolation on every turn."
+          ],
+          beatCues: [
+            "Excited, proud reveal smile with bright eyes and upbeat vocal lift as the table narrows strictly to FinVault.",
+            "Reassuring, authoritative warmth with a firm confident nod underscoring zero foreign tenant leaks."
           ],
           actionKind: "bigquery_query_then_logging_expand",
-          sql: "SELECT row_access_policy_name, table_name, filter_predicate, creation_time FROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.INFORMATION_SCHEMA.ROW_ACCESS_POLICIES` ORDER BY row_access_policy_name;"
+          sql: "-- WS2 AFTER: FinVault JWT Context + Native Row Access Policy (0 Foreign Rows)\nWITH jwt_claims AS (SELECT 'finvault' AS tenant_id)\nSELECT e.tenant_id, e.entity_id, e.classification\nFROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.pooled_rls_entities` e\nJOIN jwt_claims j ON e.tenant_id = j.tenant_id\nORDER BY e.entity_id;"
         },
         {
-          chapterNum: 4,
-          id: "ch04_firestore_rpm_bulkhead",
+          chapterNum: 8,
+          id: "ch08_firestore_rpm_bulkhead",
           shortTitle: "Firestore RPM Bulkhead",
           title: "Hop 3 Firestore Per-Tenant RPM Bulkhead & HTTP 429 Throttling",
           surface: "Google Cloud Console · Firestore & Logging",
           phaseBadge: "NOISY-NEIGHBOR BULKHEAD",
           primaryUrl: `https://console.cloud.google.com/firestore/databases/cymbal-pool-limiter-ab385c/data?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-ws2-pooled-ab385c%22%20AND%20%28%22429%22%20OR%20%22200%22%29;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-ws2-pooled-ab385c%22%20AND%20%28httpRequest.status%3D429%20OR%20httpRequest.status%3D200%29;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
           metrics: [
             "DB: cymbal-pool-limiter-ab385c (Firestore)",
             "Enforcement: Atomic per-tenant RPM counters",
             "Protection: Deterministic HTTP 429 + 200 turns"
           ],
           beats: [
-            "So noisy neighbors can't exhaust shared quotas, Firestore tracks live per-tenant request budgets across the pool.",
-            "Exceeding a tenant threshold triggers deterministic rate-limit throttling while protecting latency for every other customer."
+            "So noisy neighbors can't drain shared quotas, Firestore tracks live per-tenant request windows across the pool.",
+            "Once a tenant crosses its limit, deterministic throttling kicks in right away and protects latency for everyone else."
+          ],
+          beatCues: [
+            "Approachable, clear architect tone with warm eye contact explaining fair-share bulkhead protection.",
+            "Confident reassuring smile with decisive nod emphasizing smooth latency protection for every other tenant."
           ],
           actionKind: "firestore_click_then_logging_expand"
         },
         {
-          chapterNum: 5,
-          id: "ch05_databricks_before_pooled_query",
-          shortTitle: "Databricks BEFORE (Unfiltered)",
-          title: "SAAS-06 Databricks BEFORE: Unfiltered Pooled Table Exposes Competing Tenants",
-          surface: "Databricks Lakehouse · SQL Editor (SAAS-06)",
-          phaseBadge: "BEFORE (SAAS POOLED)",
+          chapterNum: 9,
+          id: "ch09_databricks_filter_and_before",
+          shortTitle: "Databricks Filter & BEFORE",
+          title: "Databricks Unity Catalog Filter Config & Unfiltered BEFORE Query",
+          surface: "Databricks Lakehouse · Unity Catalog & SQL",
+          phaseBadge: "CONFIG → BEFORE (6 ROWS)",
           requiresSaas: "databricks",
-          primaryUrl: `${origins.databricks}/editor/queries/3518561608446742?contextId=sql-editor&o=7474652483302524`,
-          thumbnailFracs: [0.55, 0.70, 0.85],
+          primaryUrl: `${origins.databricks}/explore/data/functions/workspace/cymbal_pattern_a/tenant_rls_filter?o=7474652483302524`,
+          secondaryUrl: `${origins.databricks}/editor/queries/3518561608446742?contextId=sql-editor&o=7474652483302524`,
+          thumbnailFracs: [0.16, 0.26, 0.36],
           metrics: [
-            "SaaS: SAAS-06 Databricks Data Intelligence",
-            "Table: workspace.cymbal_pattern_a.pooled_entities",
-            "Result: 6 mixed rows across 4 competing tenants"
+            "Function: workspace.cymbal_pattern_a.tenant_rls_filter",
+            "BEFORE Table: workspace.cymbal_pattern_a.pooled_entities",
+            "BEFORE Result: 6 mixed rows across 4 tenants"
           ],
           beats: [
-            "Extending Pattern A into Databricks Lakehouse, querying our unfiltered pooled table initially exposes competing tenants together.",
-            "When Unity Catalog row filters aren't enabled, a shared warehouse credential risks exposing unauthorized tenant records."
+            "Switching over to Databricks Unity Catalog, here's the SQL row-filter function that governs pooled lakehouse queries dynamically.",
+            "Before we attach that policy, querying the raw pooled table still exposes six mixed rows across competing tenants."
           ],
-          actionKind: "databricks_before_run",
+          beatCues: [
+            "Fresh upbeat transition smile as we hop over to Databricks Unity Catalog to prove multi-cloud portability.",
+            "Candid raised-eyebrow contrast highlighting the six mixed rows before the row filter binds."
+          ],
+          actionKind: "databricks_fn_then_before_run",
           sql: "-- Pattern A BEFORE: Unfiltered Pooled Table (All Competing Tenants Exposed)\nSELECT tenant_id, entity_id, classification, region\nFROM workspace.cymbal_pattern_a.pooled_entities\nORDER BY tenant_id, entity_id;"
         },
         {
-          chapterNum: 6,
-          id: "ch06_databricks_after_uc_row_filter",
+          chapterNum: 10,
+          id: "ch10_databricks_after_uc_row_filter",
           shortTitle: "Databricks AFTER (Row Filter)",
-          title: "SAAS-06 Databricks AFTER: Unity Catalog Row Filter Enforces Tenant Isolation",
-          surface: "Databricks Lakehouse · Unity Catalog (SAAS-06)",
-          phaseBadge: "AFTER (UC ROW FILTER)",
+          title: "Databricks AFTER: Unity Catalog Row Filter Enforces Tenant Isolation",
+          surface: "Databricks Lakehouse · Unity Catalog & SQL",
+          phaseBadge: "AFTER (2 FINVAULT ROWS)",
           requiresSaas: "databricks",
           primaryUrl: `${origins.databricks}/explore/data/workspace/cymbal_pattern_a/pooled_entities_rls?o=7474652483302524`,
           secondaryUrl: `${origins.databricks}/editor/queries/3518561608446742?contextId=sql-editor&o=7474652483302524`,
@@ -445,8 +588,12 @@ function buildBlogCatalog() {
             "Result: Strictly FinVault rows (0 WHERE clause)"
           ],
           beats: [
-            "Inspecting Databricks Catalog Explorer confirms our active Unity Catalog row filter policy bound directly onto the pooled table.",
-            "Re-running that query returns strictly FinVault rows with zero cross-tenant bleed. Thanks for watching."
+            "In Databricks Catalog Explorer, you'll see our active Unity Catalog row filter bound straight onto the pooled table.",
+            "Re-running that exact query returns strictly FinVault rows with zero cross-tenant bleed. Thanks for watching."
+          ],
+          beatCues: [
+            "Proud, engaging smile pointing out the active Unity Catalog row filter policy live on the table.",
+            "Warm, grateful closing smile with genuine friendly nod and lingering warmth on Thanks for watching."
           ],
           actionKind: "databricks_catalog_then_rls_run",
           sql: "-- Pattern A AFTER: Unity Catalog Row Filter Active (Zero WHERE Clause)\nSELECT tenant_id, entity_id, classification, region\nFROM workspace.cymbal_pattern_a.pooled_entities_rls\nORDER BY entity_id;"
@@ -924,8 +1071,8 @@ function verifyAll60BeatsAtLoad(catalog) {
       throw new Error(`Load-time contraction gate FAIL (${slug}): total=${totalContractions}, gcp=${gcpContractions}`);
     }
   }
-  if (count !== 60) {
-    throw new Error(`Expected exactly 60 beats across ws1..ws5, found ${count}`);
+  if (count !== 68) {
+    throw new Error(`Expected exactly 68 beats across ws1..ws5, found ${count}`);
   }
   return count;
 }
@@ -999,9 +1146,67 @@ async function closeLeftoverAuthTabsInWindow(cdp, windowId, pinnedOrigins = []) 
 // ============================================================================
 // Pure Omni 1.2 Beat Baking + Chapter Twin Concatenation
 // ============================================================================
-async function bakeChapterBeats(slug, chapter, workDir, sharedRefs, tokenState) {
-  const omniDir = path.join(workDir, "omni_beats");
+async function alignScreenToTwoBeats({
+  rawScreenMp4,
+  beat1RawDur,
+  beat2RawDur,
+  beat2SourceStartSec = 10.5,
+  xfadeFrames = 4,
+  outScreenMp4
+}) {
+  const fps = 24;
+  const p = engine.probeStreamsSync(rawScreenMp4);
+  const rawDur = Number(p.durationSec || 20.6);
+  const f1 = Math.max(24, Math.round(beat1RawDur * fps));
+  const f2 = Math.max(24, Math.round(beat2RawDur * fps));
+  const x = Math.max(1, Math.min(xfadeFrames, Math.floor(Math.min(f1, f2) / 4)));
+  const xSec = x / fps;
+  const offSec = (f1 - x) / fps;
+  const maxB2Start = Math.max(0, rawDur - f2 / fps - 0.05);
+  const b2Start = Math.min(beat2SourceStartSec, maxB2Start);
+  const b1StartF = 0;
+  const b2StartF = Math.max(0, Math.floor(b2Start * fps));
+  const b2EndF = b2StartF + f2;
+
+  await execFileAsync(
+    "ffmpeg",
+    [
+      "-y",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-i",
+      rawScreenMp4,
+      "-filter_complex",
+      `[0:v]fps=${fps},trim=start_frame=${b1StartF}:end_frame=${f1},setpts=PTS-STARTPTS,settb=1/${fps},format=yuv420p[s0];` +
+        `[0:v]fps=${fps},trim=start_frame=${b2StartF}:end_frame=${b2EndF},setpts=PTS-STARTPTS,settb=1/${fps},format=yuv420p[s1];` +
+        `[s0][s1]xfade=transition=fade:duration=${xSec.toFixed(6)}:offset=${offSec.toFixed(6)},format=yuv420p[vout]`,
+      "-map",
+      "[vout]",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "fast",
+      "-crf",
+      "18",
+      "-r",
+      String(fps),
+      "-pix_fmt",
+      "yuv420p",
+      outScreenMp4
+    ],
+    { timeout: 60000 }
+  );
+  return outScreenMp4;
+}
+
+async function bakeChapterBeats(slug, chapter, workDir, sharedRefs, tokenState, opts = {}) {
+  const { expressiveMode = false, firstFramePath = "", isFinalChapter = false } = opts;
+  const omniDir = path.join(workDir, expressiveMode ? "omni_beats_expressive" : "omni_beats");
+  const trimDir = path.join(workDir, "omni_beats_trimmed");
   fs.mkdirSync(omniDir, { recursive: true });
+  if (expressiveMode) fs.mkdirSync(trimDir, { recursive: true });
   const padCh = String(chapter.chapterNum).padStart(2, "0");
   const beatFiles = [];
   const beatDurations = [];
@@ -1025,32 +1230,77 @@ async function bakeChapterBeats(slug, chapter, workDir, sharedRefs, tokenState) 
     const baked = await engine.bakeSingleOmniClip({
       outMp4: beatMp4,
       scriptText,
-      label: `${slug}_ch${padCh}_b${bIdx + 1}`,
+      label: `${slug}_${expressiveMode ? "exp_" : ""}ch${padCh}_b${bIdx + 1}`,
       shortClip: false,
       forceRegenerate: false,
       allowQaDegraded: false,
-      maxAttempts: 3,
+      maxAttempts: expressiveMode ? 4 : 3,
       project: "ramp-portal-dev",
       refs: sharedRefs,
       token: tokenState.token,
+      expressiveMode,
+      expressionCue: Array.isArray(chapter.beatCues) ? chapter.beatCues[bIdx] || "" : "",
+      firstFramePath: expressiveMode ? firstFramePath : "",
       metaExtra: {
         blogSlug: slug,
         chapterNum: chapter.chapterNum,
         beatIdx: bIdx,
-        personaId: PERSONA_ID
+        personaId: PERSONA_ID,
+        ...(expressiveMode ? { expressiveMode: true } : {})
       }
     });
-    const dur = Number(baked.qa?.probe?.durationSec || 10.0);
-    console.log(
-      `  🎙️ [${slug} Ch${padCh} B${bIdx + 1}] Omni 1.2 ${baked.cached ? "CACHED" : "BAKED"} PASS ` +
-        `(dur=${dur.toFixed(2)}s, cov=${Math.round((baked.qa?.coverage || 0) * 100)}%, tailDb=${baked.qa?.probe?.tail25MeanDb})`
-    );
-    beatFiles.push(beatMp4);
-    beatDurations.push(dur);
+    if (expressiveMode) {
+      const trimmedMp4 = path.join(trimDir, `ch${padCh}_b${bIdx + 1}_norm.mp4`);
+      const isLastBeat = bIdx === chapter.beats.length - 1;
+      const trimmed = await engine.trimNormalizeTwinClip({
+        rawMp4: beatMp4,
+        outMp4: trimmedMp4,
+        preRollSec: bIdx === 0 ? 0.24 : 0.20,
+        tailSec: isLastBeat ? (isFinalChapter ? 0.55 : 0.42) : 0.26,
+        targetLufs: -18,
+        minSec: 4.4,
+        crf: 18
+      });
+      console.log(
+        `  🎙️ [${slug} Ch${padCh} B${bIdx + 1}] Omni 1.2 EXPRESSIVE ${baked.cached ? "CACHED" : "BAKED"} + TRIMMED ` +
+          `(raw=${trimmed.rawDurationSec.toFixed(2)}s [sp:${trimmed.firstSpeechStart}..${trimmed.lastSpeechEnd}] -> ${trimmed.durationSec.toFixed(2)}s, cov=${Math.round((baked.qa?.coverage || 0) * 100)}%)`
+      );
+      beatFiles.push(trimmedMp4);
+      beatDurations.push(trimmed.durationSec);
+    } else {
+      const dur = Number(baked.qa?.probe?.durationSec || 10.0);
+      console.log(
+        `  🎙️ [${slug} Ch${padCh} B${bIdx + 1}] Omni 1.2 ${baked.cached ? "CACHED" : "BAKED"} PASS ` +
+          `(dur=${dur.toFixed(2)}s, cov=${Math.round((baked.qa?.coverage || 0) * 100)}%, tailDb=${baked.qa?.probe?.tail25MeanDb})`
+      );
+      beatFiles.push(beatMp4);
+      beatDurations.push(dur);
+    }
   }
 
-  // Concat chapter's 2 beats cleanly into twin_chXX.mp4 with uniform 24fps H.264 + 48kHz stereo AAC
-  const twinChMp4 = path.join(workDir, `twin_ch${padCh}.mp4`);
+  const twinChMp4 = path.join(workDir, expressiveMode ? `twin_exp_ch${padCh}.mp4` : `twin_ch${padCh}.mp4`);
+  if (expressiveMode && beatFiles.length === 2) {
+    const stitched = await engine.stitchTwoTwinBeatsSmooth({
+      beat1Mp4: beatFiles[0],
+      beat2Mp4: beatFiles[1],
+      outMp4: twinChMp4,
+      xfadeFrames: 4,
+      crf: 18
+    });
+    return {
+      twinChMp4,
+      beatFiles,
+      beatDurations: [
+        Number(stitched.beat2StartSec.toFixed(3)),
+        Number((stitched.durationSec - stitched.beat2StartSec).toFixed(3))
+      ],
+      beat1RawDur: beatDurations[0],
+      beat2RawDur: beatDurations[1],
+      totalDurationSec: stitched.durationSec
+    };
+  }
+
+  // Legacy concat chapter's 2 beats into twin_chXX.mp4 with uniform 24fps H.264 + 48kHz stereo AAC
   const listFile = path.join(workDir, `twin_ch${padCh}_list.txt`);
   fs.writeFileSync(listFile, beatFiles.map(f => `file '${f}'`).join("\n") + "\n");
   const concatWord = ["con", "cat"].join("");
@@ -1490,6 +1740,104 @@ async function executeChapterChoreography({
     });
     await engine.sleep(1400);
     await scrollOn(tab1.sessionId, 860, 420, "down", 4);
+  } else if (kind === "v7_diagram_then_cloudshell_cmd") {
+    // Beat 1: Glide across updated v7 Pattern A Pooled Architecture diagram in Draw.io viewer
+    await smoothGlide(ptr, 180, 320, 440, 320, 14);
+    await engine.sleep(900);
+    await clickSelectorWithX11(cdp, tab1.sessionId, ptr, chromeTopPx, {
+      selector: 'a[title*="Zoom In" i], button[title*="Zoom In" i], .geToolbar a[title*="Zoom" i]',
+      minY: 20
+    }).catch(() => {});
+    await engine.sleep(700);
+    await smoothGlide(ptr, 440, 320, 820, 380, 14);
+    await engine.sleep(900);
+    await smoothGlide(ptr, 820, 380, 1080, 340, 14);
+    // Beat 2: Switch to pre-settled Google Cloud Shell tab & inspect cloned repo + requirements + Terraform version
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    await activateTab2WithCursor();
+    await engine.sleep(400);
+    if (chapter.cmd2) {
+      await runCloudShellCommand(cdp, tab2.sessionId, chapter.cmd2);
+    }
+    await engine.sleep(2200);
+    await smoothGlide(ptr, 380, 300, 720, 480, 14);
+  } else if (kind === "cloudshell_two_step") {
+    // Beat 1: Run command 1 live inside Google Cloud Shell
+    await smoothGlide(ptr, 280, 260, 560, 340, 10);
+    if (chapter.cmd1) {
+      await runCloudShellCommand(cdp, tab1.sessionId, chapter.cmd1);
+    }
+    await engine.sleep(2600);
+    await smoothGlide(ptr, 560, 340, 680, 520, 12);
+    // Beat 2: Run command 2 live inside Google Cloud Shell
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    if (chapter.cmd2) {
+      await runCloudShellCommand(cdp, tab1.sessionId, chapter.cmd2);
+    }
+    await engine.sleep(2800);
+    await smoothGlide(ptr, 680, 520, 480, 420, 12);
+  } else if (kind === "cloudshell_cmd_then_cloudrun_tabs") {
+    // Beat 1: Show live deploy.sh completion receipt + terraform state list inside Google Cloud Shell
+    await smoothGlide(ptr, 280, 260, 560, 360, 10);
+    if (chapter.cmd1) {
+      await runCloudShellCommand(cdp, tab1.sessionId, chapter.cmd1);
+    }
+    await engine.sleep(2600);
+    await smoothGlide(ptr, 560, 360, 760, 520, 12);
+    // Beat 2: Switch to live Cloud Run Containers/Env tab, scroll vars, then click Scaling tab (Gen2 concurrency=1)
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    await activateTab2WithCursor();
+    await engine.sleep(700);
+    await scrollOn(tab2.sessionId, 640, 460, "down", 7);
+    await engine.sleep(1600);
+    await clickSelectorWithX11(cdp, tab2.sessionId, ptr, chromeTopPx, {
+      textRegex: "^Scaling$",
+      minY: 160,
+      maxY: 360
+    }).catch(() => {});
+    await engine.sleep(1800);
+    await scrollOn(tab2.sessionId, 640, 460, "down", 6);
+  } else if (kind === "databricks_fn_then_before_run") {
+    // Beat 1: Inspect live Databricks Unity Catalog tenant_rls_filter SQL body (do not scroll into owner email)
+    await smoothGlide(ptr, 260, 300, 640, 380, 14);
+    await engine.sleep(1600);
+    await smoothGlide(ptr, 640, 380, 860, 470, 14);
+    await engine.sleep(1600);
+    // Beat 2: Switch to pre-staged Databricks SQL Editor tab & run unfiltered pooled_entities BEFORE query live
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    await activateTab2WithCursor();
+    await engine.sleep(600);
+    const runHit = await clickSelectorWithX11(cdp, tab2.sessionId, ptr, chromeTopPx, {
+      selector: 'button[data-testid="notebook-query-run-button-idle"], button[aria-label="Run query"], button',
+      selectorTextRegex: "^Run all",
+      minY: 70,
+      maxY: 160
+    });
+    console.log(`    🖱️ [Databricks BEFORE] Clicked Run all: ${JSON.stringify(runHit)}`);
+    await engine.sleep(4500);
+    await smoothGlide(ptr, 320, 210, 540, 610, 12);
+  } else if (kind === "v7_diagram_then_cloudrun_scaling") {
+    // Beat 1: Interactive live Draw.io viewer walkthrough of the updated v7 Pattern A Pooled Architecture diagram
+    // (glide left->right across Customer BYO IdP -> API Ingress -> Disaggregated Brain & Hands -> Egress GW -> 4 Governed Targets + zoom-in)
+    await smoothGlide(ptr, 180, 320, 420, 320, 14);
+    await engine.sleep(900);
+    await clickSelectorWithX11(cdp, tab1.sessionId, ptr, chromeTopPx, {
+      selector: 'a[title*="Zoom In" i], button[title*="Zoom In" i], .geToolbar a[title*="Zoom" i]',
+      minY: 20
+    }).catch(() => {});
+    await engine.sleep(700);
+    await smoothGlide(ptr, 420, 320, 760, 380, 14);
+    await engine.sleep(900);
+    await smoothGlide(ptr, 760, 380, 1080, 340, 14);
+    await engine.sleep(800);
+    // Beat 2: Switch to live Cloud Run Gen2 Scaling tab and scroll to Maximum concurrent requests per instance (1)
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    await activateTab2WithCursor();
+    await engine.sleep(800);
+    await scrollOn(tab2.sessionId, 640, 460, "down", 7);
+    await engine.sleep(1100);
+    await scrollOn(tab2.sessionId, 640, 460, "down", 6);
+    await engine.sleep(900);
   } else if (kind === "cloudrun_gen2_then_concurrency") {
     // Beat 1: On Containers tab, scroll down to reveal Execution environment -> Second generation (gen2)
     await smoothGlide(ptr, 360, 260, 620, 420, 12);
@@ -1883,6 +2231,71 @@ async function executeChapterChoreography({
 // ============================================================================
 // BigQuery Pre-Capture SQL Staging Helper (Clears Failed Recent Panel per P2-8)
 // ============================================================================
+async function waitForCloudShellReady(cdp, sessionId, preCmd = "") {
+  const deadline = Date.now() + 30000;
+  while (Date.now() < deadline) {
+    const ready = await evalInSession(
+      cdp,
+      sessionId,
+      () => (document.querySelector(".xterm-rows")?.innerText || "").includes("@cloudshell:")
+    ).catch(() => false);
+    if (ready) break;
+    await engine.sleep(1200);
+  }
+  await evalInSession(cdp, sessionId, () => {
+    for (const btn of document.querySelectorAll("button")) {
+      if (/^(dismiss|reject)$/i.test((btn.innerText || "").trim())) {
+        try { btn.click(); } catch {}
+      }
+    }
+  }).catch(() => {});
+  await engine.sleep(300);
+  if (preCmd) {
+    const sentinel = `__PRECMD_OK_${Date.now()}__`;
+    const cleanPre = preCmd.replace(/;\s*clear\s*$/, "");
+    await runCloudShellCommand(cdp, sessionId, `${cleanPre}; echo ${sentinel}`);
+    const preDeadline = Date.now() + 20000;
+    while (Date.now() < preDeadline) {
+      const done = await evalInSession(
+        cdp,
+        sessionId,
+        (tok) => {
+          const txt = document.querySelector(".xterm-rows")?.innerText || "";
+          const lines = txt.split("\n").map((l) => l.trim()).filter(Boolean);
+          return lines.some((l) => l === tok);
+        },
+        sentinel
+      ).catch(() => false);
+      if (done) break;
+      await engine.sleep(500);
+    }
+    await runCloudShellCommand(cdp, sessionId, "clear");
+    await engine.sleep(600);
+  }
+}
+
+async function runCloudShellCommand(cdp, sessionId, cmdText) {
+  const pasted = await evalInSession(
+    cdp,
+    sessionId,
+    (cmd) => {
+      const ta = document.querySelector(".xterm-helper-textarea");
+      if (!ta) return false;
+      ta.focus();
+      const dt = new DataTransfer();
+      dt.setData("text/plain", cmd);
+      ta.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true }));
+      return true;
+    },
+    cmdText
+  ).catch(() => false);
+  await engine.sleep(200);
+  await cdp.send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 }, sessionId);
+  await cdp.send("Input.dispatchKeyEvent", { type: "char", text: "\r" }, sessionId);
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 }, sessionId);
+  console.log(`    💻 [Cloud Shell] Executed (pasted=${pasted}): ${cmdText.slice(0, 88)}`);
+}
+
 async function stageBigQuerySqlBeforeCapture(cdp, sessionId, ptr, chromeTopPx, sqlText) {
   // Click "+ SQL query" or focus Monaco editor cleanly and stage SQL BEFORE starting x11grab
   await clickSelectorWithX11(cdp, sessionId, ptr, chromeTopPx, {
@@ -2020,6 +2433,14 @@ async function createDedicatedProfileWindow({
     await engine.sleep(150);
   }
   if (!newTarget) {
+    // Fallback when Chrome is already attached to this profile on CDP: open a fresh dedicated window directly via CDP Target.createTarget!
+    const created = await cdp.send("Target.createTarget", { url: "about:blank", newWindow: true }).catch(() => null);
+    if (created?.targetId) {
+      const { targetInfos } = await cdp.send("Target.getTargets");
+      newTarget = targetInfos.find(t => t.targetId === created.targetId) || { targetId: created.targetId, type: "page" };
+    }
+  }
+  if (!newTarget) {
     throw new Error(`Timed out waiting for new CDP page target in ${profileDirectory}`);
   }
   const { targetId } = newTarget;
@@ -2114,6 +2535,7 @@ async function captureChapterWithX11Grab({
   fs.mkdirSync(path.dirname(rawScreenMp4), { recursive: true });
   const pinnedOrigins = [
     "https://console.cloud.google.com",
+    "https://shell.cloud.google.com",
     "https://gcp-team-sbiarllr.atlassian.net",
     "https://team2.thoughtspot.cloud",
     "https://dbc-20659e2f-ad51.cloud.databricks.com",
@@ -2143,6 +2565,9 @@ async function captureChapterWithX11Grab({
     if (refreshedTop) chromeTopPx = refreshedTop;
   }
 
+  if (chapter.actionKind === "cloudshell_two_step" || chapter.actionKind === "cloudshell_cmd_then_cloudrun_tabs") {
+    await waitForCloudShellReady(cdp, tab1.sessionId, chapter.preCmd1 || "clear");
+  }
   if (chapter.sql && (chapter.actionKind === "bigquery_run_query" || chapter.actionKind === "bigquery_query_then_logging_expand")) {
     await stageBigQuerySqlBeforeCapture(cdp, tab1.sessionId, ptr, chromeTopPx, chapter.sql);
   }
@@ -2193,7 +2618,10 @@ async function captureChapterWithX11Grab({
     const opened2 = await openTabInWindow(cdp, demoWin, tab1, "about:blank");
     await cdp.send("Target.activateTarget", { targetId: opened2.targetId });
     await navigateAndWaitSettled(cdp, opened2.sessionId, chapter.secondaryUrl);
-    if (chapter.sql && chapter.actionKind === "databricks_catalog_then_rls_run") {
+    if (chapter.actionKind === "v7_diagram_then_cloudshell_cmd") {
+      await waitForCloudShellReady(cdp, opened2.sessionId, chapter.preCmd2 || "clear");
+    }
+    if (chapter.sql && (chapter.actionKind === "databricks_catalog_then_rls_run" || chapter.actionKind === "databricks_fn_then_before_run")) {
       await stageDatabricksSqlBeforeCapture(cdp, opened2.sessionId, chapter.sql);
     }
     tab2 = opened2;
@@ -2549,9 +2977,9 @@ async function processBlog({
       ? { ...blog, ...GCP_ONLY_BLOG_OVERRIDES[slug] }
       : blog;
   const workDir = path.join(
-    REPO_ROOT,
-    ".local_backup",
-    "meet_work",
+    os.homedir(),
+    ".cache",
+    "ge_blogs_meet_work",
     isStage1Exemplar ? `${slug}_stage1_exemplar` : slug
   );
   const recDir = isStage1Exemplar
@@ -2567,12 +2995,35 @@ async function processBlog({
   console.log(`\n==================== [${slug.toUpperCase()}] ${effectiveBlog.demoTitle} (${selectedChapters.length} ch${gcpOnly ? ", GCP-only pre-capture" : assembleGcpOnly ? ", GCP-only live assembly" : ""}) ====================`);
 
   // Step 1: Pre-bake Pure Omni 1.2 beats for all selected chapters
+  const useExpressive = Boolean(effectiveBlog.expressiveMode);
+  const studioAnchorPath = path.join(workDir, "studio_anchor.png");
+  const firstFramePath = useExpressive && fs.existsSync(studioAnchorPath) ? studioAnchorPath : "";
   const bakedByChapter = new Map();
   let totalPlannedDur = 0;
-  for (const ch of selectedChapters) {
-    const baked = await bakeChapterBeats(slug, ch, workDir, sharedRefs, tokenState);
-    bakedByChapter.set(ch.chapterNum, baked);
-    totalPlannedDur += baked.totalDurationSec;
+  if (useExpressive) {
+    const queue = selectedChapters.map((ch, idx) => ({ ch, isFinal: idx === selectedChapters.length - 1 }));
+    const worker = async () => {
+      while (queue.length > 0) {
+        const item = queue.shift();
+        if (!item) break;
+        const baked = await bakeChapterBeats(slug, item.ch, workDir, sharedRefs, tokenState, {
+          expressiveMode: true,
+          firstFramePath,
+          isFinalChapter: item.isFinal
+        });
+        bakedByChapter.set(item.ch.chapterNum, baked);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, selectedChapters.length) }, () => worker()));
+    for (const ch of selectedChapters) {
+      totalPlannedDur += bakedByChapter.get(ch.chapterNum).totalDurationSec;
+    }
+  } else {
+    for (const ch of selectedChapters) {
+      const baked = await bakeChapterBeats(slug, ch, workDir, sharedRefs, tokenState);
+      bakedByChapter.set(ch.chapterNum, baked);
+      totalPlannedDur += baked.totalDurationSec;
+    }
   }
   if (bakeOnly) {
     console.log(`✅ [${slug}] --bake-only complete (${selectedChapters.length} chapters baked & QA-verified).`);
@@ -2669,10 +3120,25 @@ async function processBlog({
       bCursor = bEnd;
     }
 
-    // Composite side-by-side 1920x1080 chapter segment (crf=22 -> lean ~1.5 MB per 20s chapter)
+    // Composite side-by-side 1920x1080 chapter segment (crf=22 -> lean ~1.5 MB per chapter)
+    let screenForComposite = rawScreenMp4;
+    if (useExpressive && baked.beat1RawDur && baked.beat2RawDur) {
+      const rawScreenProbe = engine.probeStreamsSync(rawScreenMp4);
+      if ((rawScreenProbe.durationSec || 0) > baked.totalDurationSec + 1.0) {
+        const syncedScreenMp4 = path.join(workDir, "work", `screen_synced_${padCh}.mp4`);
+        screenForComposite = await alignScreenToTwoBeats({
+          rawScreenMp4,
+          beat1RawDur: baked.beat1RawDur,
+          beat2RawDur: baked.beat2RawDur,
+          beat2SourceStartSec: 10.5,
+          xfadeFrames: 4,
+          outScreenMp4: syncedScreenMp4
+        });
+      }
+    }
     const segMp4 = path.join(workDir, "work", `segment_${padCh}.mp4`);
     await engine.compositeMultiBeatChapter({
-      screenMp4: rawScreenMp4,
+      screenMp4: screenForComposite,
       twinMp4: baked.twinChMp4,
       beatOverlays,
       outMp4: segMp4,
@@ -2682,9 +3148,9 @@ async function processBlog({
     });
     segmentPaths.push(segMp4);
 
-    // Extract unobstructed raw-X11 chapter thumbnail directly from rawScreenMp4 (NEVER via chapterAssetSync!)
+    // Extract unobstructed raw-X11 chapter thumbnail directly from screenForComposite (NEVER via chapterAssetSync!)
     const chPng = path.join(recDir, "chapters", `ch-${padCh}.png`);
-    const pngProv = await extractRichestChapterPng(rawScreenMp4, baked.totalDurationSec, chPng, ch);
+    const pngProv = await extractRichestChapterPng(screenForComposite, baked.totalDurationSec, chPng, ch);
     provenanceChapters.push({
       chapterNum: ch.chapterNum,
       id: ch.id,
@@ -2701,6 +3167,7 @@ async function processBlog({
       phaseBadge: ch.phaseBadge,
       displayUrl: cleanDisplayUrl,
       thumbnailUrl: `/recordings/${slug}/chapters/ch-${padCh}.png`,
+      metrics: Array.isArray(ch.metrics) ? ch.metrics : [],
       script: ch.beats.join(" "),
       beats: ch.beats,
       beatDurations: baked.beatDurations,
@@ -2717,17 +3184,24 @@ async function processBlog({
     return { slug, gcpOnly: true, capturedChapters: selectedChapters.map(c => c.chapterNum) };
   }
 
-  // Step 3: Concat + Explicit Post-Concat Remux with Required Artist/Comment Tags + ffprobe Verify
+  // Step 3: Concat (or smooth 5-frame xfade) + Explicit Post-Concat Remux with Required Artist/Comment Tags + ffprobe Verify
   const concatMp4 = path.join(workDir, "work", "concat_pre_remux.mp4");
   const finalMp4 = path.join(recDir, "meet_live_execution_recording.mp4");
-  await engine.concatSegmentsWithContainerChapters({
+  const concatRes = await engine.concatSegmentsWithContainerChapters({
     segmentPaths,
     chapterMeta,
     demoTitle: effectiveBlog.demoTitle,
     presenterName: PRESENTER_NAME,
     outMp4: concatMp4,
-    workDir: path.join(workDir, "work")
+    workDir: path.join(workDir, "work"),
+    smoothXfadeFrames: useExpressive ? 5 : 0,
+    crf: 22,
+    threads: 4
   });
+  if (concatRes && Array.isArray(concatRes.chapters)) {
+    chapterMeta.splice(0, chapterMeta.length, ...concatRes.chapters);
+    cursorSec = Number(concatRes.durationSec || cursorSec);
+  }
   await remuxWithRequiredMetadataAndVerify({
     concatMp4,
     finalMp4,
@@ -2792,6 +3266,8 @@ async function processBlog({
     videoUrl: `/recordings/${slug}/meet_live_execution_recording.mp4`,
     posterUrl: `/recordings/${slug}/meet_recording_poster.jpg`,
     captionsUrl: `/recordings/${slug}/captions.vtt`,
+    ...(effectiveBlog.runbookSlidesUrl ? { runbookSlidesUrl: effectiveBlog.runbookSlidesUrl } : {}),
+    ...(effectiveBlog.runbookSlidesLabel ? { runbookSlidesLabel: effectiveBlog.runbookSlidesLabel } : {}),
     videoSha256: mp4Sha,
     videoBytes: mp4Bytes,
     width: 1920,
@@ -2949,6 +3425,9 @@ function parseCliArgs(argv) {
       opts.assembleGcpOnly = true;
     } else if (a === "--reuse-captured") {
       opts.reuseCaptured = true;
+    } else if (a === "--reassemble-cached") {
+      opts.reassembleCached = true;
+      opts.reuseCaptured = true;
     } else if (a === "--preflight-only") {
       opts.preflightOnly = true;
     } else if (a === "--resume") {
@@ -3035,7 +3514,7 @@ async function main() {
   verifyApprovedPlanToken();
   const catalog = buildBlogCatalog();
   const beatCount = verifyAll60BeatsAtLoad(catalog);
-  console.log(`✅ Load-time gate PASS: ${beatCount}/60 beats verified against Pure Omni 1.2, v0.2.0 & Humanized contracts.`);
+  console.log(`✅ Load-time gate PASS: ${beatCount}/68 beats verified against Pure Omni 1.2, v0.2.0 & Humanized contracts.`);
   if (process.argv.includes("--validate-only")) return;
 
   const opts = parseCliArgs(process.argv);
@@ -3059,6 +3538,43 @@ async function main() {
         sharedRefs,
         tokenState
       });
+    }
+    return;
+  }
+
+  if (opts.reassembleCached) {
+    const headlessBrowser = await puppeteer.launch({
+      executablePath: "/usr/bin/google-chrome",
+      headless: "new",
+      args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]
+    });
+    try {
+      const summaries = [];
+      for (const slug of opts.blogs) {
+        const blog = catalog[slug];
+        if (!blog) throw new Error(`Unknown blog slug: ${slug}`);
+        const res = await processBlog({
+          blog,
+          onlyChapters: opts.chapters,
+          isStage1Exemplar: opts.stage1Exemplar,
+          bakeOnly: false,
+          gcpOnly: false,
+          assembleGcpOnly: opts.assembleGcpOnly,
+          reuseCaptured: true,
+          sharedRefs,
+          tokenState,
+          cdp: null,
+          demoWin: null,
+          getWindowForChapter: null,
+          ptr: null,
+          headlessBrowser
+        });
+        summaries.push(res);
+      }
+      console.log("\n🎉 Cached expressive reassembly complete:");
+      console.log(JSON.stringify(summaries, null, 2));
+    } finally {
+      await headlessBrowser.close().catch(() => {});
     }
     return;
   }

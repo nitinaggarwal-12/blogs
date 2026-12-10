@@ -13,9 +13,9 @@ from ..models import CryptographicContext, TENANT_PROFILES, TenantProfile
 
 
 ALLOWED_MODEL_GARDEN_MODELS = {
-    "gemini-2.5-pro",
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+    "gemini-4-neon",
+    "gemini-4-hydrogen",
+    "gemini-4-hydrogen",
     "gemma-3-27b-it",
 }
 
@@ -25,7 +25,7 @@ class FinVaultPrivateAgentAlpha:
 
     def __init__(self, tenant_profiles: Optional[Dict[str, TenantProfile]] = None) -> None:
         self.tenant_profiles = tenant_profiles if tenant_profiles is not None else TENANT_PROFILES
-        self.active_model: str = "gemini-2.5-pro"
+        self.active_model: str = "gemini-4-neon"
         self.request_type: str = "dedicated"
         self.provisioned_manifest: Dict[str, object] = {
             "agent_uri": self.AGENT_URI,
@@ -42,7 +42,7 @@ class FinVaultPrivateAgentAlpha:
     def provision_via_agents_cli(
         self,
         caller_ctx: CryptographicContext,
-        model_id: str = "gemini-2.5-pro",
+        model_id: str = "gemini-4-neon",
         request_type: str = "dedicated",
     ) -> Dict[str, object]:
         """Provisions FinVault Agent Alpha via ADK / Vertex AI Agent Engine (`reasoningEngines`)."""

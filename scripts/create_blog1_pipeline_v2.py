@@ -64,15 +64,15 @@ def call_gemini_grounded_search(
         "gemini-4-carbon",
         "gemini-4-argon",
         "gemini-4-hydrogen",
-        "gemini-3.8-flash",
-        "gemini-3.7-flash",
-        "gemini-3.5-flash",
+        "gemini-4-hydrogen",
+        "gemini-3-flash-preview",
+        "gemini-3-flash-preview",
         "gemini-3.1-pro-preview",
         "gemini-3-flash-preview",
-        "gemini-2.5-flash",
-        "gemini-2.5-pro",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
     )
-    clean_model = model if model in _supported_search_models else "gemini-3.8-flash"
+    clean_model = model if model in _supported_search_models else "gemini-4-hydrogen"
     is_g4 = clean_model.startswith("gemini-4")
     is_g3 = clean_model.startswith("gemini-3")
     if is_g4:
@@ -128,7 +128,9 @@ def call_gemini_grounded_search(
     t0 = time.perf_counter()
     data = None
     last_reason = ""
-    for attempt in range(2):
+    attempt = 0
+    refreshed_401 = False
+    while attempt < 2:
         req = urllib.request.Request(endpoint, data=payload, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=max(float(timeout_s), 55.0)) as resp:
@@ -141,13 +143,24 @@ def call_gemini_grounded_search(
             except Exception:
                 pass
             last_reason = f"Google Search grounding returned HTTP {exc.code}: {msg}"
+            if exc.code == 401 and not eff_key and not refreshed_401:
+                refreshed_401 = True
+                try:
+                    fresh_tok = get_bearer_token(force_refresh=True)  # type: ignore[call-arg]
+                except TypeError:
+                    fresh_tok = get_bearer_token()
+                if fresh_tok:
+                    headers["Authorization"] = f"Bearer {fresh_tok}"
+                    continue
             if exc.code in (429, 500, 502, 503, 504) and attempt == 0:
+                attempt += 1
                 time.sleep(2.0)
                 continue
             break
         except Exception as exc:
             last_reason = str(exc)[:220]
             if attempt == 0:
+                attempt += 1
                 time.sleep(1.5)
                 continue
             break
@@ -245,11 +258,11 @@ def scan_terraform_security(starter_files: Dict[str, str]) -> List[Dict[str, str
             "severity": "HIGH",
             "detail": "Wide-open 0.0.0.0/0 firewall ingress to sensitive management/DB port.",
         })
-    if re.search(r'\bingress\s*=\s*["\']INGRESS_TRAFFIC_ALL["\']', active_tf):
+    if re.search(r'\bingress\s*=\s*["\']INGRESS_TRAFFIC_ALL["\']', active_tf) and not re.search(r'\biap_enabled\s*=\s*true\b', active_tf):
         findings.append({
             "id": "TF-SEC-04",
             "severity": "MEDIUM",
-            "detail": "Cloud Run ingress set to INGRESS_TRAFFIC_ALL; prefer INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER behind LB/IAP.",
+            "detail": "Cloud Run ingress set to INGRESS_TRAFFIC_ALL without iap_enabled = true; enable Direct Cloud Run IAP or use INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER behind LB/IAP.",
         })
     if re.search(r'(?i)(api_key|secret_key|password)\s*=\s*["\'][A-Za-z0-9_\-]{12,}["\']', active_tf + "\n" + dep):
         findings.append({
@@ -324,24 +337,22 @@ def prose_stage_system_prompt() -> str:
         "4. Write DEEP, publication-clean Google Cloud blog prose — keep inline `codeBlocks` surgical and concise (`8` to `22` lines proving ONE architectural invariant, policy, SQL/GQL query, or FinOps equation; give inline snippets descriptive architectural captions rather than filenames like `main.tf` or `app.py`, leaving full multi-resource files to `codeStarter`). Use exact language tags (`sql`, `hcl` for Terraform NEVER `yaml`, `python`, `bash`, `formula`), crisp comparative tables, failure modes, and compensating controls.\n"
         "5. Tag EVERY numeric claim/SLA/latency/cost assumption in `claimLedger` strictly as one of: "
         "GCP_DOCUMENTED | PEER_REVIEWED_PUBLISHED | DERIVED_MODEL | EXAMPLE_TARGET | USER_SUPPLIED.\n"
-        "6. Use current live Vertex AI model names (Gemini 4: gemini-4-neon / carbon / argon / hydrogen with location='global'; Gemini 3.x: gemini-3.8-flash; Gemini 2.5: gemini-2.5-pro / flash; Gemini Live API native audio/video: gemini-2.5-flash or gemini-3.8-flash via `client.aio.live.connect`; embeddings: prefer gemini-embedding-001, or explicitly note text-embedding-005 retirement April 1, 2027) — NEVER invent non-existent model IDs like `gemini-4.0-flash`, `gemini-4-pro`, `gemini-3.8-live`, or `gemini-3.8-live-extended-thinking`, and NEVER reference retired Gemini 1.0/1.5 checkpoints.\n"
-        "7. STRICT GCP ENGINEERING ACCURACY:\n"
-        "   - External B2B SaaS Identity: ALWAYS use Identity Platform multi-tenancy + Workload Identity Federation (WIF) for external B2B SaaS customer tenants; NEVER recommend Workforce Identity Federation for external B2B SaaS users (Workforce WIF is strictly for an organization's own workforce/employees).\n"
+        "6. Use current live Vertex AI model names (Gemini 4: gemini-4-neon / carbon / argon / hydrogen with location='global'; Gemini 3: gemini-3.1-pro-preview, gemini-3-flash-preview, gemini-3-pro-image; embeddings: prefer gemini-embedding-001, or explicitly note text-embedding-005 retirement April 1, 2027) — NEVER invent non-existent model IDs like `gemini-4.0-flash`, `gemini-4-pro`, `gemini-3.8-flash`, `gemini-3.7-flash`, or `gemini-3.5-flash`, and NEVER recommend retired regional Gemini 1.0/1.5/2.0/2.5 checkpoints.\n"
+        "7. STRICT GCP ENGINEERING ACCURACY (apply ONLY the clauses relevant to services in the user's prompt — do NOT force Spanner or unrelated services into prompts that don't need them!):\n"
+        "   - External B2B SaaS Identity (when multi-tenant B2B SaaS applies): ALWAYS use Identity Platform multi-tenancy + Workload Identity Federation (WIF) for external B2B SaaS customer tenants; NEVER recommend Workforce Identity Federation for external B2B SaaS users.\n"
+        "   - Cloud HSM Compliance: Cloud HSM is FIPS 140-2 Level 3 (never claim FIPS 140-3 HSM; software Cloud KMS BoringCrypto is FIPS 140-3 Level 1).\n"
         "   - Disaggregated Agentic Architecture (where agentic AI applies): separate the stateless Brain (Cloud Run v2 / Vertex AI Agent Engine), isolated zero-credential Hands (Agent Sandboxes in Gemini / gVisor), out-of-process Vault (Auth Manager / Secret Manager + Cloud KMS minting short-lived task-scoped 2LO/3LO credentials), and Policy Gateways (Model Armor + Cloud DLP).\n"
-        "   - Gemini Context Caching: shared immutable system/tool prefix requires a 4,096-token minimum (delivering up to 90% input token savings); NEVER cite a stale 32,768-token minimum.\n"
-        "   - Memory Bank in Gemini & Agent Identity: enforce exact-match scope keys plus perimeter Cloud IAM CEL conditions on `aiplatform.googleapis.com/memoryScope` (`roles/aiplatform.memoryUser`), and note Cloud Run Agent Identity (SPIFFE X.509 mTLS, Preview) where service-to-service agent auth applies.\n"
-        "   - Google Cloud Model Armor ALWAYS requires a regional API endpoint (`modelarmor.<region>.rep.googleapis.com` via `ClientOptions(api_endpoint=...)`) and regional template resource paths (`projects/<project>/locations/<region>/templates/<template>`); NEVER use `locations/global/templates/...` or an unconfigured default `ModelArmorClient()`.\n"
-        "   - Cloud Spanner Graph requires Enterprise or Enterprise Plus edition (`edition = \"ENTERPRISE\"` on `google_spanner_instance`), and `APPROX_COSINE_DISTANCE` inside `GRAPH_TABLE` MUST use the 2-stage pattern placing `APPROX_COSINE_DISTANCE(...) AS dist` directly in `MATCH (@{FORCE_INDEX=...} src:Label) WHERE src.embedding IS NOT NULL RETURN src, APPROX_COSINE_DISTANCE(...) AS dist ORDER BY dist ASC LIMIT @k NEXT MATCH (src)-[rel:...]->(dst:...)` (NEVER put `APPROX_COSINE_DISTANCE` inside a `LET` clause, and NEVER use a single-stage join).\n"
-        "   - Cloud Spanner FGAC has a hard quota of 100 database roles per database (use workload/service-tier roles + mandatory parameterized `@tenantId`, NEVER claim 1:1 per-tenant DB roles for >100 SaaS tenants!). Grant `roles/spanner.fineGrainedAccessUser` + conditional `roles/spanner.databaseRoleUser`, NEVER `roles/spanner.databaseUser` when using FGAC; ensure the runtime role actually has `INSERT`/`UPDATE` privileges on every table it mutates.\n"
-        "   - Cloud Spanner Editions: Enterprise is regional-only (99.99% SLA; us-central1 list rate $1.23/hr per 1,000 PUs = 3 replicas x $0.41/replica-hr); 99.999% multi-region SLA requires Enterprise Plus.\n"
+        "   - Gemini Context Caching: shared immutable system/tool prefix requires a 4,096-token minimum (NEVER cite a stale 32,768-token minimum).\n"
+        "   - Memory Bank in Gemini & Agent Identity: enforce exact-match scope keys plus perimeter Cloud IAM CEL conditions on `aiplatform.googleapis.com/memoryScope` (`roles/aiplatform.memoryUser`).\n"
+        "   - Model Armor (when used): ALWAYS requires a regional API endpoint (`modelarmor.<region>.rep.googleapis.com` via `ClientOptions(api_endpoint=...)`) and regional template paths (`projects/<project>/locations/<region>/templates/<template>`).\n"
+        "   - Cloud Spanner (ONLY if the prompt involves Cloud Spanner): Enterprise edition is regional (99.99% SLA); Enterprise Plus for multi-region (99.999% SLA). FGAC hard quota is 100 database roles per DB (use workload roles + `@tenantId`, never `roles/spanner.databaseUser` under FGAC). `APPROX_COSINE_DISTANCE` inside `GRAPH_TABLE` uses 2-stage `MATCH ... ORDER BY dist LIMIT @k NEXT MATCH ...`.\n"
+        "   - AlloyDB for PostgreSQL (ONLY if the prompt involves AlloyDB): whenever DDL uses `USING scann`, MUST execute BOTH `CREATE EXTENSION IF NOT EXISTS vector;` AND `CREATE EXTENSION IF NOT EXISTS alloydb_scann;`. Include `google_alloydb_instance` primary instance + `google_kms_crypto_key_iam_member` granting AlloyDB service agent `roles/cloudkms.cryptoKeyEncrypterDecrypter` when CMEK is used.\n"
+        "   - Cloud Run v2 Direct IAP vs Load Balancer: NEVER mix `ingress = \"INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER\"` with claims of LB-free Direct IAP on `.run.app`. Either use LB-free Direct IAP (`INGRESS_TRAFFIC_ALL` + `iap_enabled = true`) OR explicitly provision and cost the Load Balancer resource in Terraform.\n"
         "   - Cloud Run ingress describe MUST check top-level `metadata.annotations['run.googleapis.com/ingress']` (NEVER `spec.template.metadata.annotations`).\n"
-        "   - IAP JWTs expire in 600s (10 min), verify via `google.oauth2.id_token.verify_token(..., certs_url='https://www.gstatic.com/iap/verify/public_key-jwk')`, and extract identity via `email`/`sub`/`hd` or `gcip.firebase.tenant`.\n"
-        "   - NEVER reference services (like Memorystore) in diagrams unless provisioned in Terraform and costed in FinOps.\n"
-        "8. Zero emojis in headings, bullets, tables, or labels. Real public https://cloud.google.com/ URLs matching each exact topic (use `/spanner/docs/find-approximate-nearest-neighbors` for ANN vector indexes, NOT `/find-k-nearest-neighbors`).\n"
-        "9. INDUSTRY-VERTICAL EMPATHY, SCIENTIFIC FORMULAS & HUMAN/PATIENT/BUSINESS IMPACT MANDATE:\n"
-        "   - Whenever the user's prompt addresses an industry vertical (e.g., Biopharma & Drug Discovery, Clinical Healthcare, Quantitative Finance, Manufacturing Robotics, Retail Supply Chain, Energy), NEVER write dry generic IT/cloud-plumbing prose that ignores why domain practitioners care!\n"
-        "   - Open the Executive Summary and Section 1 with the real human, clinical, or industry mission (e.g., in Biopharma: patient survival urgency, preclinical valley-of-death attrition, hERG/CYP3A4 safety pharmacology, activity cliffs, medicinal chemistry SAR, wet-lab CRO synthesis cycle times) BEFORE introducing IAM/VPC/Cloud Run mechanics as the enabling architecture.\n"
-        "   - Include authentic, domain-native LaTeX scientific/quantitative equations inside `formula` `codeBlocks` (using real LaTeX notation like `\\Delta G^\\circ = R T \\ln K_d`, `\\frac{...}{...}`, `\\sum`, `\\prod`, subscripts `IC_{50}`, and variable `where:` legends) so domain scientists, quants, and engineers immediately recognize rigorous first-principles mastery."
+        "   - IAP JWTs verify ES256 signatures via `https://www.gstatic.com/iap/verify/public_key-jwk` and check `aud` + `exp`.\n"
+        "   - NEVER reference services in diagrams unless provisioned in Terraform and costed in FinOps.\n"
+        "8. Zero emojis in headings, bullets, tables, or labels. Real public https://cloud.google.com/ URLs matching each exact topic.\n"
+        "9. INDUSTRY-VERTICAL EMPATHY (when the prompt targets a specific vertical like Healthcare, Finance, Manufacturing, Retail, or Energy): open with the practitioner's concrete business/domain mission before cloud mechanics, and include authentic domain formulas only where naturally warranted."
     )
 
 
@@ -361,10 +372,14 @@ def prose_stage_user_prompt(
         if g_text
         else "LIVE_SEARCH_GROUNDING: unavailable (be conservative; mark unverified numbers as EXAMPLE_TARGET or DERIVED_MODEL).\n\n"
     )
-    enabled_secs = [
-        str(x.get("title") or "").strip()
-        for x in (outline or [])
+    enabled_sec_items = [
+        x for x in (outline or [])
         if isinstance(x, dict) and x.get("type") == "section" and x.get("enabled") and str(x.get("title") or "").strip()
+    ]
+    enabled_secs = [str(x.get("title") or "").strip() for x in enabled_sec_items]
+    enabled_vis_items = [
+        x for x in (outline or [])
+        if isinstance(x, dict) and x.get("type") == "visual" and x.get("enabled") and str(x.get("relPath") or "").strip()
     ]
     cat_name = str((category_meta or {}).get("name") or "Reference Architecture (Full Stack)")
     cat_desc = str((category_meta or {}).get("description") or "")
@@ -401,7 +416,34 @@ def prose_stage_user_prompt(
         "references": [{"title": "Official Google Cloud doc title", "url": "https://cloud.google.com/...", "note": "What this doc verifies"}],
     }
     if enabled_secs:
-        sec_lines = "\n".join(f"  {i}. {h}" for i, h in enumerate(enabled_secs, 1))
+        sec_fmt_lines: List[str] = []
+        for i, item_s in enumerate(enabled_sec_items, 1):
+            h = str(item_s.get("title") or "").strip()
+            tags: List[str] = []
+            if item_s.get("depth"):
+                tags.append(str(item_s["depth"]))
+            if item_s.get("targetWords"):
+                tags.append(f"~{item_s['targetWords']} words")
+            if item_s.get("includeTable") is True:
+                tags.append("MUST include table")
+            elif item_s.get("includeTable") is False:
+                tags.append("no table needed")
+            if item_s.get("includeCode") is True:
+                cl = str(item_s.get("codeLang") or "auto")
+                tags.append(f"MUST include {cl} codeBlock" if cl != "auto" else "MUST include codeBlock")
+            elif item_s.get("includeCode") is False:
+                tags.append("no codeBlock needed")
+            meta_suffix = f" [{'; '.join(tags)}]" if tags else ""
+            brief_txt = str(item_s.get("brief") or "").strip()
+            sec_fmt_lines.append(f"  {i}. {h}{meta_suffix}" + (f"\n     User brief / required points: {brief_txt}" if brief_txt else ""))
+        sec_lines = "\n".join(sec_fmt_lines)
+        vis_note = ""
+        if enabled_vis_items:
+            v_lines = "\n".join(
+                f"  - {str(v.get('title') or v.get('relPath'))}: {str(v.get('caption') or 'Verified console/SaaS capture').strip()}"
+                for v in enabled_vis_items
+            )
+            vis_note = f"ATTACHED VERIFIED SCREENSHOTS (reference naturally where placed):\n{v_lines}\n"
         code_req = (
             "- Include `codeBlocks` on at least 3 sections (realistic SQL/DDL/GQL, formula math, HCL/bash verify)."
             if include_starter_code
@@ -411,6 +453,7 @@ def prose_stage_user_prompt(
             f"BLOG CATEGORY: {cat_name}" + (f" — {cat_desc}" if cat_desc else "") + "\n"
             f"REQUIRED EXACT ORDERED SECTIONS ({len(enabled_secs)} sections — match the user's outline order 1:1!):\n"
             f"{sec_lines}\n"
+            f"{vis_note}"
             f"- Author ALL {len(enabled_secs)} sections in that exact order, totaling ~{max(1800, len(enabled_secs) * 480)} to {max(2800, len(enabled_secs) * 720)} words of authentic technical depth.\n"
             f"- Include structured `table` on at least {min(4, max(2, len(enabled_secs) - 1))} sections (`<= 6` columns, `4-7` concrete rows each).\n"
             f"{code_req}\n"
@@ -453,8 +496,9 @@ def topology_stage_system_prompt(slide_plan: Optional[Dict[str, Any]] = None) ->
     inc_code = bool((slide_plan or {}).get("includeStarterCode", True))
     code_rule = (
         "5. Hardened `codeStarter` MUST be 100% consistent with `blog.md` (same graph/table/column/env-var/service names — NEVER use placeholder 'PolicyGraph' or 'acme'!):\n"
-        "   - `terraformMain`: MUST use `google_cloud_run_v2_service` with `ingress = \"INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER\"`, ZERO `allUsers` or `allAuthenticatedUsers`, set EVERY `os.environ[...]` variable read by `pythonApp`, declare any `data` block referenced, and when using Spanner FGAC grant `roles/spanner.fineGrainedAccessUser` + conditional `roles/spanner.databaseRoleUser` (NEVER `roles/spanner.databaseUser`!).\n"
-        "   - `pythonApp`: MUST be complete, syntactically valid Python 3.11 (`ast.parse()` verified), cryptographically verify `X-Goog-IAP-JWT-Assertion` via `google.oauth2.id_token.verify_token(..., certs_url='https://www.gstatic.com/iap/verify/public_key-jwk')`, use `from google import genai` with valid live Vertex AI model IDs (`gemini-4-neon` with `location='global'`, or `gemini-2.5-pro`/`gemini-2.5-flash` — NEVER invent `gemini-4.0-flash`), configure regional `ClientOptions(api_endpoint=f'modelarmor.{region}.rep.googleapis.com')` and regional `locations/{region}/templates/...` whenever using Model Armor, pass `database_role=...` for Spanner FGAC, and ONLY reference tables/columns/graphs that exist verbatim in `schemaSql`!\n"
+        "   - `terraformMain`: MUST use `google_cloud_run_v2_service` with ZERO `allUsers` or `allAuthenticatedUsers`. Match ingress truthfully to the blog's topology: for LB-free Direct Cloud Run IAP (`iap_enabled = true`), set `ingress = \"INGRESS_TRAFFIC_ALL\"` alongside `iap_enabled = true`; for Load-Balancer-fronted Cloud Armor + IAP, set `ingress = \"INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER\"` AND provision the Application Load Balancer resources (`google_compute_url_map` / `google_compute_backend_service` / forwarding rule). When provisioning `google_alloydb_cluster`, ALWAYS also define a primary `google_alloydb_instance` resource and (when CMEK `encryption_config` is attached) a `google_kms_crypto_key_iam_member` granting `service-${data.google_project.current.number}@gcp-sa-alloydb.iam.gserviceaccount.com` `roles/cloudkms.cryptoKeyEncrypterDecrypter`. Set EVERY `os.environ[...]` variable read by `pythonApp`, declare any `data` block referenced, and when using Spanner FGAC grant `roles/spanner.fineGrainedAccessUser` + conditional `roles/spanner.databaseRoleUser` (NEVER `roles/spanner.databaseUser`!).\n"
+        "   - `schemaSql`: When creating an AlloyDB index `USING scann`, ALWAYS include `CREATE EXTENSION IF NOT EXISTS alloydb_scann;` alongside `CREATE EXTENSION IF NOT EXISTS vector;`. Use the EXACT same PostgreSQL `set_config('app.<var>', ..., true)` variable name across `schemaSql`, `pythonApp`, `blog.md`, `wireDiagram`, and `slides`.\n"
+        "   - `pythonApp`: MUST be complete, syntactically valid Python 3.11 (`ast.parse()` verified), cryptographically verify `X-Goog-IAP-JWT-Assertion` via `google.oauth2.id_token.verify_token(..., certs_url='https://www.gstatic.com/iap/verify/public_key-jwk')`, use `from google import genai` with valid live Vertex AI model IDs (`gemini-4-neon` with `location='global'`, or `gemini-4-neon`/`gemini-4-hydrogen` — NEVER invent `gemini-4.0-flash`), configure regional `ClientOptions(api_endpoint=f'modelarmor.{region}.rep.googleapis.com')` and regional `locations/{region}/templates/...` whenever using Model Armor, pass `database_role=...` for Spanner FGAC, and ONLY reference tables/columns/graphs that exist verbatim in `schemaSql`!\n"
         "   - `dockerfile` & `requirementsTxt`: MUST be complete and runnable for `gcloud builds submit`.\n"
         "   - `deploySh`: MUST use `--no-allow-unauthenticated` and pass the exact same env vars & service account as `terraformMain`.\n"
         "   - `verifySh`: MUST check Cloud Run ingress via top-level `metadata.annotations['run.googleapis.com/ingress']` (NEVER `spec.template.metadata.annotations`), verify zero `allUsers|allAuthenticatedUsers`, and match what the closing slide describes.\n"
@@ -536,10 +580,21 @@ def topology_stage_user_prompt(
     diag_lines: List[str] = []
     if enabled_diags:
         for d in enabled_diags:
+            extra_bits = []
+            if d.get("flow"):
+                extra_bits.append(f"flow: {str(d['flow'])[:180]}")
+            if d.get("focus"):
+                extra_bits.append(f"focus: {str(d['focus'])[:120]}")
+            extra_txt = ("; " + " | ".join(extra_bits)) if extra_bits else ""
             diag_lines.append(
-                f"  {d['slideNumber']}=Figure {d['figureNum']} {d['title']} ({d['layer']} — narrate the exact visual diagram faithfully)"
+                f"  {d['slideNumber']}=Figure {d['figureNum']} {d['title']} ({d['layer']}{extra_txt} — narrate the exact visual diagram faithfully)"
             )
-    else:
+    for ev in list((slide_plan or {}).get("enabledVisuals") or []):
+        cap_hint = f" — {str(ev['caption'])[:160]}" if ev.get("caption") else ""
+        diag_lines.append(
+            f"  {ev['slideNumber']}=Verified Screenshot: {ev.get('title') or ev.get('relPath')} ({ev.get('kicker') or 'VERIFIED EVIDENCE'}{cap_hint} — describe ONLY what the reference capture genuinely proves; NEVER claim a specific GCP region or project inside the image unless stated in the caption!)"
+        )
+    if not diag_lines:
         diag_lines = [
             "  3=Figure 1 Master Platform Architecture (C4 L2 — narrate the 3-plane 5-stage platform flow)",
             "  4=Figure 2 Cloud Architecture Center Hub-and-Spoke Blueprint (narrate the hub-and-spoke VPC-SC perimeter & sync/async spokes)",
@@ -590,7 +645,7 @@ def build_auto_revision_prompt(
     sys_p = (
         "You are a Principal Google Cloud Solutions Architect performing a surgical peer-review revision. "
         "Apply IN-PLACE targeted fixes for EVERY genuine P0/P1 DDL/SQL/security/clarity finding and Terraform security finding. "
-        "NEVER remove or downgrade real current GA/Preview Google Cloud products or Gemini 4 / Gemini 3.x / Gemini 2.5 models verified in the grounding dossier. "
+        "NEVER remove or downgrade real current GA/Preview Google Cloud products or Gemini 4 / Gemini 3.x models verified in the grounding dossier. "
         "NEVER replace the customer-facing `summary` with a changelog note like 'Revised the architecture document...'. "
         "Do NOT invent fake claims, fake benchmarks, emojis, internal links, or `allUsers` bindings. "
         "Output ONLY a JSON object with any subset of these keys:\n"
@@ -871,7 +926,7 @@ def diagram_architect_system_prompt() -> str:
         "- For `cloudArchDiagram`, provide accurate `edgeLabels` (`sec0`, `sec1`, `sec2`, `spokeA`, `spokeB`), set `spokeB.mode` to `'async'` when Spoke B is Change Streams/CDC (fed from Spoke A, NOT from Cloud Run!), and place Private Service Connect / Entry at Spoke A `nodes[0]`, Primary Data Engine at `nodes[1]`, Vertex AI at `nodes[2]`, KMS/Secondary at `nodes[3]`.\n"
         "- Keep strings concise so they fit neatly inside their boxes (headings <= 30 chars, caller tier titles <= 24 chars, short bullets <= 34 chars).\n"
         "- Use ONLY valid icon keys from: " + ALLOWED_ICON_KEYS_LIST + " (use `dataflow` for Cloud Dataflow!).\n"
-        "- Reference current Vertex AI models requested by the prompt (e.g., Gemini 4 Neon, Gemini 3.8 Flash, Gemini 2.5 Pro) — NEVER write retired 'Gemini 1.5 Pro' or 'Gemini 1.0'.\n"
+        "- Reference current Vertex AI models requested by the prompt (e.g., Gemini 4 Neon, Gemini 4 Carbon, Gemini 3.1 Pro, Gemini 3 Flash) — NEVER write retired 'Gemini 2.5', 'Gemini 1.5 Pro', or 'Gemini 1.0'.\n"
         "- Zero emojis. Zero markdown `**bold**` asterisks. Zero internal/corp URLs.\n\n"
         "Output ONLY a single JSON object containing the requested subset of these top-level diagram keys:\n"
         "{\n"
@@ -982,6 +1037,7 @@ def diagram_architect_user_prompt(
     topic_prompt: str,
     grounding: Dict[str, Any],
     enabled_kinds: Optional[List[str]] = None,
+    outline: Optional[List[Dict[str, Any]]] = None,
 ) -> str:
     sec_headings = [s.get("heading", "") for s in (prose_raw.get("sections") or [])[:10] if isinstance(s, dict)]
     inline_snippets = []
@@ -1008,6 +1064,27 @@ def diagram_architect_user_prompt(
         f"Synthesize the ultra-crisp, domain-specific JSON specification for ONLY these {len(req_keys)} enabled diagram keys: {', '.join(req_keys)}. "
         "CRITICAL FIDELITY INVARIANT: Every funnel stage count, throughput/latency figure, database/graph name, and Spanner FGAC role name in EVERY diagram MUST match VERIFIED CLAIMS and INLINE CODE SNIPPETS 1:1 (ZERO numeric or identifier drift!). Omit disabled diagram keys. Output ONLY valid raw JSON."
     )
+    user_diag_notes: List[str] = []
+    for item in (outline or []):
+        if isinstance(item, dict) and item.get("type") == "diagram" and item.get("enabled"):
+            dk = str(item.get("kind") or "").strip().lower()
+            bkey = kind_to_bp.get(dk, dk)
+            bits = [f"title={str(item.get('title') or '').strip()}"]
+            if item.get("level"):
+                bits.append(f"level={str(item['level']).strip()}")
+            if item.get("flow"):
+                bits.append(f"requiredFlow={str(item['flow']).strip()}")
+            if item.get("focus"):
+                bits.append(f"focusMetrics={str(item['focus']).strip()}")
+            if len(bits) > 1 or bits[0] != "title=":
+                user_diag_notes.append(f"  - {bkey} ({dk}): " + " | ".join(bits))
+    user_diag_block = (
+        "USER-CUSTOMIZED DIAGRAM DIRECTIVES (honor exact titles, levels, node flows & callouts):\n"
+        + "\n".join(user_diag_notes)
+        + "\n\n"
+        if user_diag_notes
+        else ""
+    )
     return (
         f"TITLE: {prose_raw.get('title', '')}\n"
         f"SUBTITLE: {prose_raw.get('subtitle', '')}\n"
@@ -1015,6 +1092,7 @@ def diagram_architect_user_prompt(
         f"SECTION HEADINGS: {json.dumps(sec_headings)}\n"
         f"VERIFIED CLAIMS (MUST MATCH 1:1 IN DIAGRAMS): {json.dumps(claims)[:3200]}\n"
         + (f"INLINE SQL / CODE IDENTIFIERS & ROLES (USE EXACT NAMES): {json.dumps(inline_snippets)[:2200]}\n\n" if inline_snippets else "\n")
+        + user_diag_block
         + f"ORIGINAL USER REQUEST:\n{topic_prompt[:4200]}\n\n"
         + (f"LIVE GOOGLE SEARCH GROUNDING DOSSIER:\n{g_sum}\n\n" if g_sum else "")
         + diag_instruction

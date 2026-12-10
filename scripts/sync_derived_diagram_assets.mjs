@@ -294,12 +294,9 @@ async function main() {
   atlas.updatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const jsonText = JSON.stringify(atlas, null, 2) + '\n';
   fs.writeFileSync(ATLAS_JSON_PATH, jsonText, 'utf8');
-  fs.writeFileSync(
-    ATLAS_JS_PATH,
-    `// Auto-synced from data/slide_diagrams_atlas.json\nwindow.SLIDE_DIAGRAMS_ATLAS = ${jsonText.trimEnd()};\n`,
-    'utf8'
-  );
-  console.log('✅ Synced data/slide_diagrams_atlas.json & js/diagrams_atlas_data.js (67/67 items).');
+  // js/diagrams_atlas_data.js was purged (Gate U-09); atlas is served dynamically via /api/diagrams-atlas
+  if (fs.existsSync(ATLAS_JS_PATH)) fs.rmSync(ATLAS_JS_PATH, { force: true });
+  console.log(`✅ Synced data/slide_diagrams_atlas.json (${items.length}/${items.length} items).`);
 }
 
 main().catch((err) => {
