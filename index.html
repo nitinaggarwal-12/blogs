@@ -13,7 +13,7 @@
   <!-- Modular CSS Tokens, Layout & Components (Item 10) -->
   <link rel="stylesheet" href="/css/tokens.css?v=20261125-v107">
   <link rel="stylesheet" href="/css/layout.css?v=20261125-v107">
-  <link rel="stylesheet" href="/css/components.css?v=20261125-v107">
+  <link rel="stylesheet" href="/css/components.css?v=20261208-v109">
 </head>
 <body>
   <script>
@@ -71,8 +71,7 @@
   <!-- Modular ES Modules (Item 10) -->
   <script src="/js/data.js"></script>
   <script src="/js/navigation.js?v=20261125-v107"></script>
-  <script src="/js/diagrams_atlas_data.js?v=20261117-v104"></script>
-  <script src="/js/diagrams_atlas.js?v=20261117-v104"></script>
+<script src="/js/diagrams_atlas.js?v=20261117-v104"></script>
   <script src="/js/modals.js"></script>
   <script src="/js/telemetry.js"></script>
   <script src="/js/blog_meet_player.js"></script>
@@ -88,7 +87,7 @@
       let tagline = 'Production-grade reference architecture for multi-tenant agentic AI systems on Google Cloud, combining zero-trust security with optimal FinOps efficiency.';
       let p1Title = 'Compute & Ingress', p1Sub = 'Cloud Run Gen2 + Cloud Armor', p1Desc = 'Stateless auto-scaling with zero-trust PEP';
       let p2Title = 'Data & Memory', p2Sub = 'AlloyDB + Memory Bank', p2Desc = 'PostgreSQL RLS & isolated namespaces';
-      let p3Title = 'AI Foundation', p3Sub = 'Gemini 2.5 Flash + Agent Sandboxes', p3Desc = 'Prompt prefix caching & Model Armor';
+      let p3Title = 'AI Foundation', p3Sub = 'Gemini 4 Neon + Agent Sandboxes', p3Desc = 'Prompt prefix caching & Model Armor';
       let p4Title = 'Multi-Cloud Egress', p4Sub = 'AWS Bedrock AgentCore MCP', p4Desc = '10 upstream SaaS verification targets';
       let jumps = [
         ['use-case', 'Use Case'],
@@ -98,11 +97,11 @@
 
       if (dp.includes('ws2')) {
         patternTitle = 'Part 2 &bull; Pattern A: The Pooled Architecture';
-        tagline = 'Deploy 1,000+ competing B2B SaaS tenants in one shared project on shared pooled infrastructure with Mode A CoW heap wipe, Mode B WarmPool 403 latch, Valkey bulkheads, and AlloyDB FORCE RLS.';
-        p1Title = 'Compute & Runtime'; p1Sub = 'Agent Sandboxes in Gemini'; p1Desc = 'Mode A 1-shot heap wipe & Mode B 403 latch';
-        p2Title = 'Data & Persistence'; p2Sub = 'AlloyDB PostgreSQL FORCE RLS'; p2Desc = 'PgBouncer DISCARD ALL & kernel RLS isolation';
-        p3Title = 'AI & Caching'; p3Sub = 'Gemini 32k Context Caching'; p3Desc = '89.1% net input token savings + Valkey RPM gate';
-        p4Title = 'Security & Ingress'; p4Sub = 'Cloud Armor + Model Armor'; p4Desc = '10-point red-team breach defense';
+        tagline = 'Deploy competing B2B SaaS tenants in one shared Google Cloud project with Customer BYO IdP federation, Disaggregated Brain &amp; Hands (gVisor Agent Sandboxes), Memorystore Redis bulkheads, and AlloyDB FORCE RLS.';
+        p1Title = 'Compute &amp; Sandboxes'; p1Sub = 'Disaggregated Brain &amp; Hands'; p1Desc = 'Stateless Cloud Run + per-session gVisor Sandboxes';
+        p2Title = 'Data &amp; Persistence'; p2Sub = '4-Engine Row-Level Security'; p2Desc = 'AlloyDB FORCE RLS, Cloud SQL, Spanner FGAC &amp; BigQuery';
+        p3Title = 'AI &amp; Caching'; p3Sub = 'Gemini &gt;=4k Context Caching'; p3Desc = 'Up to 90% off cached input + Memorystore Redis quotas';
+        p4Title = 'Identity &amp; Egress'; p4Sub = 'BYO IdP + Egress Agent Gateway'; p4Desc = 'Okta/Entra/Ping OIDC + The Vault (2LO Cloud STS &amp; 3LO)';
         jumps = [
           ['use-case', 'Use Case'],
           ['disaggregated-brain', 'Disaggregated Brain'],
@@ -111,9 +110,9 @@
       } else if (dp.includes('ws1')) {
         patternTitle = 'Part 1 &bull; Reference Architecture &amp; Deployment Taxonomy';
         tagline = 'One 80% reusable Python ADK 5-Hop cryptographic pipeline (<42ms p95 overhead) isolating 950+ pooled tenants and dedicated silos across Patterns A, B &amp; C, enforcing STS DPoP, ARD tool pruning (-94%), Valkey bulkheads, Model Armor DLP, and AlloyDB FORCE RLS.';
-        p1Title = 'Edge & Discovery (H1–H2)'; p1Sub = 'ALB Strip + Auth Manager + ARD'; p1Desc = 'RFC 8693 OBO & <0.15ms JWKS + -94% schema prune';
+        p1Title = 'Edge & Discovery (H1–H2)'; p1Sub = 'ALB Strip + Auth Manager + ARD'; p1Desc = 'RFC 8693 OBO & sub-ms cached JWKS + -94% schema prune';
         p2Title = 'Runtime & Caching (H3)'; p2Sub = 'Agent Sandboxes + 32k Cache'; p2Desc = '0.4ms 120/600 RPM bulkhead + 89.1% net token savings';
-        p3Title = 'Safety & Kernel RLS (H4–H5)'; p3Sub = 'Model Armor + AlloyDB FORCE RLS'; p3Desc = '<8ms inline DLP + <60s (41.2s) HSM CMEK halt';
+        p3Title = 'Safety & Kernel RLS (H4–H5)'; p3Sub = 'Model Armor + AlloyDB FORCE RLS'; p3Desc = 'inline inline DLP + <60s (41.2s) HSM CMEK halt';
         p4Title = 'Multi-Cloud Proof'; p4Sub = '10 SaaS × 3 Patterns (30/30 PASS)'; p4Desc = 'AWS AgentCore MCP + S3 Ledger & Cross-Cloud WIF';
         jumps = [
           ['use-case', 'Use Case'],
@@ -137,7 +136,7 @@
         tagline = 'Intelligent hybrid architecture that routes standard tenants to the pooled cluster and dynamically upgrades enterprise tenants to Private Service Connect spokes with zero downtime and state-preserving migration.';
         p1Title = 'Smart Ingress'; p1Sub = 'Hybrid Routing Proxy'; p1Desc = 'Dynamic tenant tier inspection & routing';
         p2Title = 'Live Migration'; p2Sub = 'Dual-Plane CDC Streaming'; p2Desc = 'Zero-downtime state replication & cutover';
-        p3Title = 'Tiered AI'; p3Sub = 'Governed Gemini Model Routing'; p3Desc = 'Gemini 2.5 Flash shared vs. Dedicated PT';
+        p3Title = 'Tiered AI'; p3Sub = 'Governed Gemini Model Routing'; p3Desc = 'Gemini 4 Neon shared vs. Dedicated PT';
         p4Title = 'Private Ingress'; p4Sub = 'Dynamic Private Service Connect'; p4Desc = 'Per-tenant /28 PSC endpoints & firewalls';
         jumps = [
           ['use-case', 'Use Case'],
@@ -173,7 +172,7 @@
               <span class="badge badge-purple" style="font-size:11px; font-weight:700;">Level 300 Blueprint</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-size:12px; color:#64748b; font-weight:600;">Zero-Trust 10/10 PASS &bull; 89.1% Net FinOps Savings</span>
+              <span style="font-size:12px; color:#64748b; font-weight:600;">Zero-Trust 10/10 PASS &bull; Up to 90% Cached Input Savings</span>
               <button type="button" class="sim-btn" style="padding:2px 8px; font-size:11px; color:#1a73e8; font-weight:700;" onclick="switchTab('overview', document.getElementById('tab-btn-overview')); if (typeof switchOverviewStageView === 'function') switchOverviewStageView('tree', document.getElementById('ov-pill-view-tree')); switchPatternSelectorMode('mcda'); setTimeout(function(){ var el = document.getElementById('ov-pattern-selector'); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 40);">🎯 Tenancy Fit Scorer &rarr;</button>
             </div>
           </div>
@@ -876,11 +875,18 @@
       const topSlideEntry = ((cloudViewerManifest && cloudViewerManifest.slides) || {})[topSlideKey] || null;
       const topSlideUrl = topSlideEntry ? (topSlideEntry.webViewLink || topSlideEntry.googleSlidesEditUrl || '') : '';
       const topSlideCount = topSlideEntry && topSlideEntry.slideCount ? topSlideEntry.slideCount : '';
+      const topRunbookSlideUrl = topSlideEntry ? (topSlideEntry.runbookSlidesEditUrl || '') : '';
+      const topRunbookSlideCount = topSlideEntry && topSlideEntry.runbookSlideCount ? topSlideEntry.runbookSlideCount : '';
       const topDocEntry = ((cloudViewerManifest && cloudViewerManifest.docs) || {})[topSlideKey] || null;
       const topDocUrl = topDocEntry ? (topDocEntry.webViewLink || topDocEntry.googleDocsEditUrl || '') : '';
       const topSlideBtnHtml = topSlideUrl
         ? `<a href="${escapeHtml(topSlideUrl)}" target="_blank" rel="noopener noreferrer" data-testid="blog-top-slides-link" style="display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:8px; background:#fffbeb; color:#b45309; border:1px solid #fcd34d; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap;">
               &#128202; Google Slides${topSlideCount ? ' (' + topSlideCount + ')' : ''} &#8599;
+            </a>`
+        : '';
+      const topRunbookSlideBtnHtml = topRunbookSlideUrl
+        ? `<a href="${escapeHtml(topRunbookSlideUrl)}" target="_blank" rel="noopener noreferrer" data-testid="blog-top-runbook-slides-link" style="display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:8px; background:#ecfdf5; color:#047857; border:1px solid #6ee7b7; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap;">
+              &#128216; Live Runbook Slides${topRunbookSlideCount ? ' (' + topRunbookSlideCount + ')' : ''} &#8599;
             </a>`
         : '';
       const topDocBtnHtml = topDocUrl
@@ -901,6 +907,7 @@
           </div>
           <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
             ${topSlideBtnHtml}
+            ${topRunbookSlideBtnHtml}
             ${topDocBtnHtml}
             ${topWatchVideoBtnHtml}
             <a href="/blogs/${blogSlugKey}/diagrams" target="_blank" rel="noopener noreferrer" data-testid="blog-top-diagrams-link" style="display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:8px; background:#1a73e8; color:#ffffff; border:1px solid #1a73e8; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap;">
@@ -1670,6 +1677,18 @@
           visLink.style.display = 'none';
         }
       }
+      const rbLink = document.getElementById('hub-runbook-deck-link');
+      if (rbLink) {
+        const rbUrl = visEntry && visEntry.runbookSlidesEditUrl ? visEntry.runbookSlidesEditUrl : '';
+        const rbCnt = visEntry && visEntry.runbookSlideCount ? visEntry.runbookSlideCount : 20;
+        if (rbUrl) {
+          rbLink.href = rbUrl;
+          rbLink.style.display = 'flex';
+          rbLink.innerHTML = `<span class="pc-gpdf-icon" style="background:#059669;">${rbCnt}</span> <span>${ws.key} Zero-to-Hero Live Runbook (${rbCnt} Slides &nearr;)</span>`;
+        } else {
+          rbLink.style.display = 'none';
+        }
+      }
       const execCnt = ws.execSlideCount || (ws.key === 'WS1' ? 13 : 12);
       const execSectionLabel = document.getElementById('hub-exec-deck-section-label');
       if (execSectionLabel) {
@@ -1754,12 +1773,15 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/export/pdf?resourcekey=0-77zXQOQhM63BNHXHkhxpjA'
         },
         WS2: {
-          slideCount: 10,
+          slideCount: 12,
           googleSlidesId: '1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/preview',
           googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/embed?start=false&loop=false&delayms=5000',
-          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/export/pdf'
+          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/export/pdf',
+          runbookSlidesId: '1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s',
+          runbookSlidesEditUrl: 'https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit',
+          runbookSlideCount: 20
         },
         WS3: {
           slideCount: 9,
@@ -1800,14 +1822,6 @@
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/preview',
           googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/embed?start=false&loop=false&delayms=5000',
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/export/pdf'
-        },
-        WS2_EXEC: {
-          slideCount: 12,
-          googleSlidesId: '1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI',
-          googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/edit',
-          googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/preview',
-          googleSlidesEmbedUrl: 'https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/embed?start=false&loop=false&delayms=5000',
-          googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI/export/pdf'
         },
         WS3_EXEC: {
           slideCount: 12,
@@ -1957,12 +1971,13 @@
         }
       }
 
+      const safeModeLabel = String(targetMode || 'slides').replace(/[^a-zA-Z0-9_-]/g, '').toUpperCase() || 'SLIDES';
       const popup = window.open('about:blank', '_blank');
       if (popup && popup.document) {
         popup.document.write(
           '<!DOCTYPE html><html><body style="background:#f8fafc;color:#0f172a;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">' +
           '<div style="text-align:center;padding:28px;border:1px solid #cbd5e1;border-radius:14px;background:#ffffff;box-shadow:0 10px 25px -5px rgba(0,0,0,0.1);">' +
-          '<div style="font-size:18px;font-weight:700;color:#1a73e8;margin-bottom:8px;">☁️ Syncing to Google Workspace (' + targetMode.toUpperCase() + ')...</div>' +
+          '<div style="font-size:18px;font-weight:700;color:#1a73e8;margin-bottom:8px;">☁️ Syncing to Google Workspace (' + safeModeLabel + ')...</div>' +
           '<div style="font-size:13px;color:#64748b;">Opening document in Google Drive...</div>' +
           '</div></body></html>'
         );
@@ -1981,9 +1996,10 @@
         const data = await resp.json();
         await loadCloudViewerManifest();
       loadPortalCanonicalMetrics();
-        if (data && data.url) {
-          if (popup) popup.location.href = data.url;
-          else window.open(data.url, '_blank', 'noopener,noreferrer');
+        const safeTargetUrl = (data && typeof data.url === 'string' && (data.url.startsWith('https://') || data.url.startsWith('/'))) ? data.url : '';
+        if (safeTargetUrl) {
+          if (popup) popup.location.href = safeTargetUrl;
+          else window.open(safeTargetUrl, '_blank', 'noopener,noreferrer');
         } else if (popup) {
           popup.close();
         }
@@ -2626,19 +2642,6 @@
           return data.entry;
         }
         if (resp.status === 401 || resp.status === 403) {
-          const fallbackResp = await fetch('/api/blog-cards/mutate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(fullPayload)
-          }).catch(() => null);
-          if (fallbackResp && fallbackResp.ok) {
-            const fbData = await fallbackResp.json();
-            if (Array.isArray(fbData.entries)) portalChangeLogEntries = fbData.entries;
-            if (fbData.cardOverrides) portalCardOverrides = fbData.cardOverrides;
-            updateChangeLogCountBadges();
-            renderChangeLogTable();
-            return fbData.entry;
-          }
           const errBody = await resp.json().catch(() => ({}));
           showPortalToast('🔒 Admin IAP Required (HTTP ' + resp.status + ')', errBody.error || 'Persistent portal mutations require verified Google Cloud IAP admin login.');
         }
@@ -3162,10 +3165,21 @@
       });
     }
 
+    function syncCommentPostBtnState() {
+      const txtEl = document.getElementById('drawer-new-comment-text');
+      const btn = document.getElementById('btn-post-drawer-comment');
+      if (!btn || !txtEl) return;
+      const len = txtEl.value.trim().length;
+      btn.disabled = len === 0 || len > 4000;
+    }
+    window.syncCommentPostBtnState = syncCommentPostBtnState;
+
     async function submitNewCommentFromDrawer() {
       const txtEl = document.getElementById('drawer-new-comment-text');
+      const btn = document.getElementById('btn-post-drawer-comment');
       const text = txtEl ? txtEl.value.trim() : '';
-      if (!text) return;
+      if (!text || text.length > 4000) return;
+      if (btn) btn.disabled = true;
       const targetIdEl = document.getElementById('drawer-target-card-id');
       const targetTitleEl = document.getElementById('drawer-target-card-title');
       const quoteEl = document.getElementById('drawer-quoted-preview');
@@ -3203,9 +3217,15 @@
           renderCommentsDrawerAndInlineBadges();
           await fetchAndRenderChangeLog();
           showPortalToast('💬 Comment Saved', `Posted comment by ${portalActiveActor.name} on "${sectionTitle}".`);
+        } else {
+          const errData = await resp.json().catch(() => ({}));
+          showPortalToast('⚠️ Comment Failed (HTTP ' + resp.status + ')', errData.error || 'Could not save comment.');
         }
       } catch (err) {
         console.warn('Error posting comment:', err);
+        showPortalToast('⚠️ Network Error', 'Could not post comment. Check server connection.');
+      } finally {
+        syncCommentPostBtnState();
       }
     }
 
@@ -4029,7 +4049,7 @@
         recTitle.textContent = "Pattern C: Dynamic Hybrid Routing & Zero-Downtime Tier Upgrades (Blog 4 • WS4)";
         recDesc.textContent = "Unified global ingress routing Standard tenants to shared pool and bridging Regulated Enterprise tenants over Private Service Connect (PSC) to dedicated spokes with sub-ms zero-downtime tier graduation.";
         if (recTags) {
-          recTags.innerHTML = '<span class="badge badge-blue" style="font-size:10.5px;">Unidirectional PSC Spoke Bridge</span><span class="badge badge-green" style="font-size:10.5px;">0ms-Downtime Live Tier Graduation</span><span class="badge badge-amber" style="font-size:10.5px;">Bimodal Standard + Enterprise Mix</span>';
+          recTags.innerHTML = '<span class="badge badge-blue" style="font-size:10.5px;">Unidirectional PSC Spoke Bridge</span><span class="badge badge-green" style="font-size:10.5px;">near-zero-Downtime Live Tier Graduation</span><span class="badge badge-amber" style="font-size:10.5px;">Bimodal Standard + Enterprise Mix</span>';
         }
         if (recCta) {
           recCta.setAttribute('data-target-ws', 'WS4');
@@ -4178,7 +4198,8 @@
       });
       const badge = document.getElementById('ov-filter-count-badge');
       if (badge) {
-        badge.textContent = isAll ? `Showing All ${cards.length} Briefs` : `Showing 1 / ${cards.length} (${pageKey})`;
+        const partMap = { WS1: 'Part 1 of 6', WS2: 'Part 2 of 6', WS3: 'Part 3 of 6', WS4: 'Part 4 of 6', WS5: 'Part 5 of 6', ALL: 'Master Synthesis (6 of 6)' };
+        badge.textContent = isAll ? `All ${cards.length} Briefs` : (partMap[pageKey] || `1 of ${cards.length}`);
       }
       if (!skipUrlSync) {
         try {

@@ -80,7 +80,7 @@ WORKSTREAM_SPECS: List[Dict[str, Any]] = [
             "ws2-c4-l3-mode-b-session-sandbox-sticky-latch-swimlane",
         ],
         "lean_pptx": ("slides/ws2-12slide-visual-deck.pptx", 10),
-        "exec_pptx": ("slides/ws2-executive-architecture-10slide-deck.pptx", 12),
+        "exec_pptx": ("slides/ws2-12slide-visual-deck.pptx", 12),
         "example_dir": "examples/blog-02-pattern-a-pooled",
         "ws_code_files": [
             "workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py",

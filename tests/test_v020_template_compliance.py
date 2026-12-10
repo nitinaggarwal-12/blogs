@@ -73,7 +73,6 @@ class TestV020TemplateCompliance(unittest.TestCase):
         "slides/ws4-12slide-visual-deck.pptx",
         "slides/ws5-12slide-visual-deck.pptx",
         "slides/ws1-executive-architecture-11slide-deck.pptx",
-        "slides/ws2-executive-architecture-10slide-deck.pptx",
         "slides/ws3-executive-architecture-10slide-deck.pptx",
         "slides/ws4-executive-architecture-10slide-deck.pptx",
         "slides/ws5-executive-architecture-10slide-deck.pptx",
@@ -524,12 +523,11 @@ class TestV020TemplateCompliance(unittest.TestCase):
         ov_txt = (ROOT_DIR / "templates/tab_overview.html").read_text(encoding="utf-8")
         for req_ov in (
             "Part 1 Executive Narrative Deck (13 Slides)",
-            "Part 2 Executive Narrative Deck (12 Slides)",
+            "Part 2 Unified Master Deck (12 Slides)",
             "Part 3 Executive Narrative Deck (12 Slides)",
             "Part 4 Executive Narrative Deck (12 Slides)",
             "Part 5 Executive Narrative Deck (12 Slides)",
             "Part 1 Companion Slides (12 Slides)",
-            "Part 2 Companion Slides (10 Slides)",
             "Part 3 Companion Slides (9 Slides)",
             "Part 4 Companion Slides (11 Slides)",
             "Part 5 Companion Slides (11 Slides)",
@@ -569,8 +567,8 @@ class TestV020TemplateCompliance(unittest.TestCase):
         for req_e2e in (
             "ws1-12slide-visual-deck.pptx",
             "ws1-executive-architecture-11slide-deck.pptx",
-            "[12, 10, 9, 11, 11]",
-            "[13, 12, 12, 12, 12]",
+            "[12, 12, 9, 11, 11]",
+            "[13, 13, 12, 12, 12]",
             "terminology-bible.md",
         ):
             self.assertIn(req_e2e, e2e_md, f"END-TO-END guide missing {req_e2e!r}")
@@ -604,7 +602,6 @@ class TestV020TemplateCompliance(unittest.TestCase):
         text_files = [
             ROOT_DIR / "templates/tab_patterns.html",
             ROOT_DIR / "templates/tab_screenshots.html",
-            ROOT_DIR / "js/diagrams_atlas_data.js",
             ROOT_DIR / "js/data.js",
             ROOT_DIR / "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.deck.json",
         ]

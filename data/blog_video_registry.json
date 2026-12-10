@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.2.0",
   "deliveryFormat": "ge-demos-dual-video-v2-clean-exec",
-  "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
-  "slideCompositeLabel": "Narrated Slide Deck Presentation · Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
-  "presenterName": "AI Digital Twin · Google Cloud",
+  "compositeLabel": "Automated 24fps X11 Live Capture \u00b7 Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
+  "slideCompositeLabel": "Narrated Slide Deck Presentation \u00b7 Pure Omni 1.2 AI Digital Twin (ge-demos Side-by-Side Format)",
+  "presenterName": "AI Digital Twin \u00b7 Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "blogs": {
@@ -11,8 +11,8 @@
       "slug": "ws1",
       "wsKey": "WS1",
       "blogMarkdown": "blogs/ws1-reference-architecture-taxonomy-and-5hop-baseline.md",
-      "title": "Part 1 · 5-Hop Governance Baseline & ThoughtSpot Cloud Live Walkthrough",
-      "subtitle": "Live Cloud Run IAM, Cloud Armor WAF, Model Armor Before/After, Cloud KMS EC-P256 & ThoughtSpot Spotter (6 Product Lines → Clinical Analytics)",
+      "title": "Part 1 \u00b7 5-Hop Governance Baseline & ThoughtSpot Cloud Live Walkthrough",
+      "subtitle": "Live Cloud Run IAM, Cloud Armor WAF, Model Armor Before/After, Cloud KMS EC-P256 & ThoughtSpot Spotter (6 Product Lines \u2192 Clinical Analytics)",
       "recordingDir": "recordings/ws1",
       "videoUrl": "/recordings/ws1/meet_live_execution_recording.mp4",
       "posterUrl": "/recordings/ws1/meet_recording_poster.jpg",
@@ -27,7 +27,7 @@
         "googleSlidesUrl": "https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA",
         "pptxUrl": "/slides/ws1-12slide-visual-deck.pptx",
         "slidesCount": 12,
-        "title": "Part 1 · Reference Architecture & Deployment Taxonomy · Digital Twin Slide Presentation",
+        "title": "Part 1 \u00b7 Reference Architecture & Deployment Taxonomy \u00b7 Digital Twin Slide Presentation",
         "subtitle": "12-Slide Disaggregated Brain, 4-Engine Portability & Live Proofs",
         "durationSec": 115.11,
         "fileSizeBytes": 6039509,
@@ -38,15 +38,15 @@
         "saasId": "SAAS-01",
         "name": "ThoughtSpot Cloud Spotter",
         "origin": "https://team2.thoughtspot.cloud",
-        "mode": "SPOTTER (6 LINES → 1 SCOPE)"
+        "mode": "SPOTTER (6 LINES \u2192 1 SCOPE)"
       }
     },
     "ws2": {
       "slug": "ws2",
       "wsKey": "WS2",
       "blogMarkdown": "blogs/ws2-pattern-a-pooled-architecture.md",
-      "title": "Part 2 · Pattern A Pooled Architecture & Databricks Unity Catalog Live Walkthrough",
-      "subtitle": "Live Cloud Run Gen2, BigQuery Operator Baseline → Native RLS + SA Audit, Firestore RPM Bulkhead & Databricks Unity Catalog Row Filters",
+      "title": "Part 2 \u00b7 Pattern A Pooled Architecture & Databricks Unity Catalog Live Walkthrough",
+      "subtitle": "Live Cloud Run Gen2, BigQuery Operator Baseline \u2192 Native RLS + SA Audit, Firestore RPM Bulkhead & Databricks Unity Catalog Row Filters",
       "recordingDir": "recordings/ws2",
       "videoUrl": "/recordings/ws2/meet_live_execution_recording.mp4",
       "posterUrl": "/recordings/ws2/meet_recording_poster.jpg",
@@ -60,26 +60,26 @@
         "manifestUrl": "/recordings/ws2/slide_deck_delivery_manifest.json",
         "googleSlidesUrl": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit",
         "pptxUrl": "/slides/ws2-12slide-visual-deck.pptx",
-        "slidesCount": 10,
-        "title": "Part 2 · Pattern A: The Pooled Architecture · Digital Twin Slide Presentation",
-        "subtitle": "10-Slide Disaggregated Brain, Sandbox Isolation, 4-Engine RLS & BigQuery Proof",
-        "durationSec": 95.41,
-        "fileSizeBytes": 4984213,
-        "videoSha256": "6f4cebdee1d6d9e0b9ad98492ce3fc5a540289a26d9f2cfba122cc9d14d34d4b",
+        "slidesCount": 12,
+        "title": "Part 2 \u00b7 Pattern A: High-Density Pooled Architecture \u00b7 Digital Twin Slide Presentation",
+        "subtitle": "12-Slide Unified Master Deck \u00b7 BYO IdP, v7 Topology, CoW vs. gVisor, 4-Engine RLS & Live Proofs",
+        "durationSec": 114.84,
+        "fileSizeBytes": 5971773,
+        "videoSha256": "2e632905a4f7c01879ede72b75d4723f6b2bc9e8d38967daf816e566ffba905b",
         "ready": true
       },
       "saasTarget": {
         "saasId": "SAAS-06",
         "name": "Databricks Data Intelligence Platform",
         "origin": "https://dbc-20659e2f-ad51.cloud.databricks.com",
-        "mode": "BEFORE → AFTER"
+        "mode": "BEFORE \u2192 AFTER"
       }
     },
     "ws3": {
       "slug": "ws3",
       "wsKey": "WS3",
       "blogMarkdown": "blogs/ws3-pattern-b-sovereign-silos.md",
-      "title": "Part 3 · Pattern B Dedicated Silos & Cloud KMS CMEK Kill-Switch Live Walkthrough",
+      "title": "Part 3 \u00b7 Pattern B Dedicated Silos & Cloud KMS CMEK Kill-Switch Live Walkthrough",
       "subtitle": "Live Sovereign VPC & Cloud Run Silo, Cloud KMS CMEK States, BigQuery CMEK Revocation Kill-Switch & CMEK GCS Vault",
       "recordingDir": "recordings/ws3",
       "videoUrl": "/recordings/ws3/meet_live_execution_recording.mp4",
@@ -95,7 +95,7 @@
         "googleSlidesUrl": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit",
         "pptxUrl": "/slides/ws3-12slide-visual-deck.pptx",
         "slidesCount": 9,
-        "title": "Part 3 · Pattern B: The Dedicated Silo Architecture · Digital Twin Slide Presentation",
+        "title": "Part 3 \u00b7 Pattern B: The Dedicated Silo Architecture \u00b7 Digital Twin Slide Presentation",
         "subtitle": "9-Slide Dedicated Enclave, Disaggregated Brain, CMEK Portability & Kill-Switch Proof",
         "durationSec": 84.84,
         "fileSizeBytes": 4568115,
@@ -106,14 +106,14 @@
         "saasId": "GCP-SILO-PART3",
         "name": "Google Cloud Sovereign Silos (CMEK + VPC)",
         "origin": "https://console.cloud.google.com",
-        "mode": "BEFORE → AFTER (CMEK KILL-SWITCH)"
+        "mode": "BEFORE \u2192 AFTER (CMEK KILL-SWITCH)"
       }
     },
     "ws4": {
       "slug": "ws4",
       "wsKey": "WS4",
       "blogMarkdown": "blogs/ws4-pattern-c-hybrid-dynamic-tiering.md",
-      "title": "Part 4 · Pattern C Hybrid PSC Bridge & Atlassian Jira Cloud Live Walkthrough",
+      "title": "Part 4 \u00b7 Pattern C Hybrid PSC Bridge & Atlassian Jira Cloud Live Walkthrough",
       "subtitle": "Live Hub Router & VPC, Private Service Connect Service Attachment, Sovereign Spoke VPC, Firestore Cutover & Atlassian Jira 3LO Scope",
       "recordingDir": "recordings/ws4",
       "videoUrl": "/recordings/ws4/meet_live_execution_recording.mp4",
@@ -129,7 +129,7 @@
         "googleSlidesUrl": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
         "pptxUrl": "/slides/ws4-12slide-visual-deck.pptx",
         "slidesCount": 11,
-        "title": "Part 4 · Pattern C: The Hybrid Bridge Architecture · Digital Twin Slide Presentation",
+        "title": "Part 4 \u00b7 Pattern C: The Hybrid Bridge Architecture \u00b7 Digital Twin Slide Presentation",
         "subtitle": "11-Slide Shared Hub, Disaggregated Brain, PSC Spokes, 0ms Cutover & Jira Proof",
         "durationSec": 101.26,
         "fileSizeBytes": 6120046,
@@ -140,15 +140,15 @@
         "saasId": "SAAS-05a",
         "name": "Atlassian Jira Cloud",
         "origin": "https://gcp-team-sbiarllr.atlassian.net",
-        "mode": "BEFORE → AFTER"
+        "mode": "BEFORE \u2192 AFTER"
       }
     },
     "ws5": {
       "slug": "ws5",
       "wsKey": "WS5",
       "blogMarkdown": "blogs/ws5-decision-guide-and-agentic-triad.md",
-      "title": "Part 5 · Multi-Tenant Agentic Triad & BigQuery Token Telemetry Live Walkthrough",
-      "subtitle": "Live Integration Connectors Baseline → Cloud Run Triad & BigQuery Zero-PII Telemetry Ledger & Attribution Schema",
+      "title": "Part 5 \u00b7 Multi-Tenant Agentic Triad & BigQuery Token Telemetry Live Walkthrough",
+      "subtitle": "Live Integration Connectors Baseline \u2192 Cloud Run Triad & BigQuery Zero-PII Telemetry Ledger & Attribution Schema",
       "recordingDir": "recordings/ws5",
       "videoUrl": "/recordings/ws5/meet_live_execution_recording.mp4",
       "posterUrl": "/recordings/ws5/meet_recording_poster.jpg",
@@ -163,7 +163,7 @@
         "googleSlidesUrl": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit",
         "pptxUrl": "/slides/ws5-12slide-visual-deck.pptx",
         "slidesCount": 11,
-        "title": "Part 5 · Topology Decision Guide & Multi-Agent Catalog · Digital Twin Slide Presentation",
+        "title": "Part 5 \u00b7 Topology Decision Guide & Multi-Agent Catalog \u00b7 Digital Twin Slide Presentation",
         "subtitle": "11-Slide Pattern Selector, Disaggregated Brain, 4-Engine Matrix & Live Proofs",
         "durationSec": 105.74,
         "fileSizeBytes": 6346221,
@@ -174,7 +174,7 @@
         "saasId": "GCP-TRIAD-PART5",
         "name": "Google Cloud Agentic Triad & BigQuery Telemetry",
         "origin": "https://console.cloud.google.com",
-        "mode": "BEFORE → AFTER (CONNECTORS → TRIAD)"
+        "mode": "BEFORE \u2192 AFTER (CONNECTORS \u2192 TRIAD)"
       }
     }
   },

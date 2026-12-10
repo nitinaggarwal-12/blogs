@@ -53,7 +53,7 @@
         <mxCell id="tc_0_1_3" value="USD 14,250,000" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="576.0" y="214.8" width="180.0" height="52.8" as="geometry" />
         </mxCell>
-        <mxCell id="tc_0_1_4" value="current_setting(&amp;#x27;app.current_tenant_id&amp;#x27;) = &amp;#x27;tenant-a&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
+        <mxCell id="tc_0_1_4" value="current_setting(&amp;#x27;app.current_tenant&amp;#x27;) = &amp;#x27;tenant-a&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="756.0" y="214.8" width="412.0" height="52.8" as="geometry" />
         </mxCell>
         <mxCell id="tc_0_1_5" value="✔ VISIBLE (PERMITTED)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
@@ -74,7 +74,7 @@
         <mxCell id="tc_0_2_3" value="USD 312,500,000" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="576.0" y="267.6" width="180.0" height="52.8" as="geometry" />
         </mxCell>
-        <mxCell id="tc_0_2_4" value="current_setting(&amp;#x27;app.current_tenant_id&amp;#x27;) = &amp;#x27;tenant-a&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
+        <mxCell id="tc_0_2_4" value="current_setting(&amp;#x27;app.current_tenant&amp;#x27;) = &amp;#x27;tenant-a&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="756.0" y="267.6" width="412.0" height="52.8" as="geometry" />
         </mxCell>
         <mxCell id="tc_0_2_5" value="✔ VISIBLE (PERMITTED)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
@@ -95,7 +95,7 @@
         <mxCell id="tc_0_3_3" value="USD 1,850,200" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="576.0" y="320.4" width="180.0" height="52.8" as="geometry" />
         </mxCell>
-        <mxCell id="tc_0_3_4" value="current_setting(&amp;#x27;app.current_tenant_id&amp;#x27;) = &amp;#x27;tenant-b&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
+        <mxCell id="tc_0_3_4" value="current_setting(&amp;#x27;app.current_tenant&amp;#x27;) = &amp;#x27;tenant-b&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="756.0" y="320.4" width="412.0" height="52.8" as="geometry" />
         </mxCell>
         <mxCell id="tc_0_3_5" value="✖ HIDDEN (RLS FILTERED)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
@@ -116,7 +116,7 @@
         <mxCell id="tc_0_4_3" value="USD 4,320,000" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="576.0" y="373.2" width="180.0" height="52.8" as="geometry" />
         </mxCell>
-        <mxCell id="tc_0_4_4" value="current_setting(&amp;#x27;app.current_tenant_id&amp;#x27;) = &amp;#x27;tenant-b&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
+        <mxCell id="tc_0_4_4" value="current_setting(&amp;#x27;app.current_tenant&amp;#x27;) = &amp;#x27;tenant-b&amp;#x27;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
           <mxGeometry x="756.0" y="373.2" width="412.0" height="52.8" as="geometry" />
         </mxCell>
         <mxCell id="tc_0_4_5" value="✖ HIDDEN (RLS FILTERED)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#CBD5E1;fontColor=#0F172A;fontSize=9;align=left;spacingLeft=4;" vertex="1" parent="1">
@@ -155,7 +155,7 @@
         <mxCell id="sp_1184" value="&lt;div style=&quot;line-height:1.06;margin:0;padding:0;&quot;&gt;&lt;span style=&quot;font-size:11.1px;color:#0D47A1;&quot;&gt;&lt;b&gt;STEP 3: AUTOMATIC PREDICATE ENFORCEMENT&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontColor=#0D47A1;fontSize=11.1;align=left;verticalAlign=middle;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
           <mxGeometry x="811.2" y="552.0" width="294.0" height="54.0" as="geometry" />
         </mxCell>
-        <mxCell id="sp_1185" value="&lt;div style=&quot;line-height:1.06;margin:0;padding:0;&quot;&gt;&lt;span style=&quot;font-size:10.4px;color:#5F6368;&quot;&gt;AlloyDB rewrites all queries internally: SELECT * FROM ledger WHERE tenant_id = current_setting(&amp;#x27;app.current_tenant_id&amp;#x27;).&lt;/span&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=10.4;align=left;verticalAlign=middle;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
+        <mxCell id="sp_1185" value="&lt;div style=&quot;line-height:1.06;margin:0;padding:0;&quot;&gt;&lt;span style=&quot;font-size:10.4px;color:#5F6368;&quot;&gt;AlloyDB rewrites all queries internally: SELECT * FROM ledger WHERE tenant_id = current_setting(&amp;#x27;app.current_tenant&amp;#x27;).&lt;/span&gt;&lt;/div&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontColor=#5F6368;fontSize=10.4;align=left;verticalAlign=middle;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;" vertex="1" parent="1">
           <mxGeometry x="811.2" y="618.0" width="294.0" height="150.0" as="geometry" />
         </mxCell>
         <mxCell id="sp_1186" value="" style="html=1;whiteSpace=wrap;rounded=1;absoluteArcSize=1;arcSize=18;fillColor=#FFFFFF;strokeColor=#DADCE0;strokeWidth=1.0;fontColor=#0F172A;fontSize=10.0;align=left;verticalAlign=middle;spacing=0;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=12;" vertex="1" parent="1">

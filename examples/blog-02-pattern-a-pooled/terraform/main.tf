@@ -58,6 +58,12 @@ resource "google_project_iam_member" "pooled_firestore_user" {
   project = var.project_id
   role    = "roles/datastore.user"
   member  = "serviceAccount:${google_service_account.pooled_sa.email}"
+
+  condition {
+    title       = "scoped-ratelimit-db-only"
+    description = "Restrict Firestore access strictly to this starter's named RPM bulkhead database."
+    expression  = "resource.name.startsWith(\"projects/${var.project_id}/databases/cymbal-pool-limiter-${local.suffix}\")"
+  }
 }
 
 # 2. Shared Multi-Tenant BigQuery Dataset + Table + Native Row-Level Access Policy
@@ -89,6 +95,9 @@ resource "google_bigquery_table" "pooled_entities" {
   ])
 }
 
+# Minimal starter policy pinning pooled_sa to 'finvault'.
+# At 1,000+ tenants, replace per-tenant policies with ONE entitlement lookup-table
+# ROW ACCESS POLICY to stay under BigQuery's 400 row-access policies per table hard cap.
 resource "google_bigquery_row_access_policy" "finvault_rls" {
   dataset_id       = google_bigquery_dataset.pooled_dataset.dataset_id
   table_id         = google_bigquery_table.pooled_entities.table_id
@@ -118,7 +127,8 @@ resource "google_firestore_database" "ratelimit_db" {
   depends_on              = [google_project_service.required]
 }
 
-# 4. Authenticated Cloud Run Gen2 Pooled Runtime (concurrency=1 gVisor Mode A)
+# 4. Authenticated Cloud Run Gen2 Pooled Runtime (concurrency=1 full-Linux microVM;
+#    distinct from gVisor Agent Sandboxes / Cloud Run Gen1)
 resource "google_cloud_run_v2_service" "pooled_service" {
   name                = "cymbal-ws2-pooled-${local.suffix}"
   location            = var.region

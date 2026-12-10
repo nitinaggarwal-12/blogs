@@ -40,7 +40,7 @@ Even inside a single-tenant Google Cloud project, co-locating reasoning, untrust
 - **Policy Gateways (Dedicated Silo Ingress & VPC-SC Egress Gateways):** Single-tenant **Application / API Ingress Gateway** and **Agent-to-Anywhere Egress Agent Gateway** operating inside a dedicated **VPC Service Controls (`VPC-SC`)** perimeter that denies public internet egress (`0.0.0.0/0`).
 - **The Brain (Dedicated Stateless Turn Orchestrator):** Single-tenant **Cloud Run** or **Confidential GKE** (`n2d` `AMD SEV-SNP`) CPU orchestrators running the unchanged **ADK**, **LangGraph**, or **BYO** agent code with zero in-process session state.
 - **The Hands (Dedicated Per-Session Sandboxes):** Dedicated **Agent Sandboxes in Gemini** or isolated **GKE gVisor** pods scoped per user session (`(finvault, priya, agent, session)`).
-- **The Vault (Dedicated Auth Manager, Credential Broker & Cloud HSM):** Single-tenant **Auth Manager** and Credential Broker backed by customer-held **FIPS 140-3 Level 3 Cloud HSM** keys and **Cloud Access Approval (`CAA`)**.
+- **The Vault (Dedicated Auth Manager, Credential Broker & Cloud HSM):** Single-tenant **Auth Manager** and Credential Broker backed by customer-held **FIPS 140-2 Level 3 Cloud HSM** keys and **Cloud Access Approval (`CAA`)**.
 
 ### System Architecture & Core Subsystems (Cymbal on Google Cloud)
 
@@ -122,7 +122,7 @@ In Pattern B, FinVault operates on **Control 3B** (a dedicated regional single-t
 
 A critical blindspot in sovereign designs is assuming that disabling a Cloud KMS key halts every Google Cloud storage engine instantaneously. In reality, native GCP storage services validate cached Key Encryption Keys (`KEKs`) asynchronously (up to `5 minutes` on **AlloyDB**, `10 minutes` on **Cloud SQL** and **Cloud Firestore**, up to `1 hour` for full **BigQuery** metadata/cache eviction after uncached reads fail, and up to `3 hours` on **Spanner**, while mounted GKE persistent disks and in-memory **Memorystore** clusters continue serving warm RAM). Pattern B closes that gap at the **agent runtime gateway** via four deterministic steps to guarantee a sub-60-second (`41.2s` verified) full enclave halt:
 
-1. **Instant HSM Key Disablement (sub-second):** FinVault's CISO disables `finvault-silo-cmek` (`gcloud kms keys versions disable`) in FinVault's **FIPS 140-3 Level 3 Cloud HSM** keyring, immediately rejecting all new KMS `Decrypt`/`Encrypt` calls.
+1. **Instant HSM Key Disablement (sub-second):** FinVault's CISO disables `finvault-silo-cmek` (`gcloud kms keys versions disable`) in FinVault's **FIPS 140-2 Level 3 Cloud HSM** keyring, immediately rejecting all new KMS `Decrypt`/`Encrypt` calls.
 2. **Active KMS Liveness Heartbeat (`<= 30s` poll within `60s` SLA):** Every active orchestrator and inference worker executes a `<= 30s` `kms.encrypt(ping)` heartbeat (plus per-turn preflight) against `finvault-silo-cmek` and trips its local `CMEK_LOCKED` circuit breaker immediately on `FAILED_PRECONDITION` (`<= 30s` poll + `<5s` cache unlink + `~5.7s` drain stays strictly below `60s`).
 3. **Scoped L1 Cache Eviction (`<5s`):** Because **Memorystore** CMEK encrypts persistence rather than live RAM, the runtime controller runs cursor-based `SCAN + UNLINK` across FinVault's dedicated **Memorystore** instance in `<5s` so zero cached prompt or session tokens survive in memory.
 4. **Deterministic `HTTP 423 Locked` & SCC Audit:** In-flight turns halt (`41.2s` total elapsed), returning `HTTP 423 Locked` on all subsequent requests and writing an immutable compliance finding to **Security Command Center (`SCC`)** while underlying databases finish asynchronous KEK shutdown as a defense-in-depth backstop.
@@ -233,12 +233,12 @@ Figure 2 traces the sovereign execution and CISO revocation lifecycle across all
 
 ### What Comes Next in This Series
 
-- **[Part 4: Pattern C (Hybrid Bridge)](ws4-pattern-c-hybrid-dynamic-tiering.md):** Combining the shared Pattern A control and stateless compute hub with unidirectional `/28` **Private Service Connect** spokes and `0 ms` live tier promotion from Pool to dedicated CMEK storage.
+- **[Part 4: Pattern C (Hybrid Bridge)](ws4-pattern-c-hybrid-dynamic-tiering.md):** Combining the shared Pattern A control and stateless compute hub with unidirectional `/28` **Private Service Connect** spokes and zero-downtime live tier promotion from Pool to dedicated CMEK storage.
 - **[Part 5: Topology Decision Guide & Multi-Agent Catalog](ws5-decision-guide-and-agentic-triad.md):** Applying a 2-question compliance selector across Patterns A, B, and C, delegating across shared and private catalog agents (`A2A`) with **Dynamic Runtime Skills**, and federating across multi-cloud SaaS tools.
 
 ### Conclusion: Deploy and Test the Dedicated Silo Architecture
 
-With **VPC Service Controls**, **IAM Principal Access Boundaries**, single-tenant **WIF + Memory Bank CEL**, and a customer-held **Cloud HSM** kill-switch enforced outside the model, SaaS providers can stamp the exact same **Disaggregated Brain** agent codebase into dedicated regulated enclaves under a **shared responsibility model** (where customers govern their own corporate IdPs, HSM key lifecycle/revocation drills, IAM/RLS policies, and compliance sign-offs). For the shared zero-GCP local-first FastAPI runtime (`ES256`, RFC 9449 DPoP, AES-256-GCM AEAD, optional live **Gemini**, and 14 `pytest` isolation tests) that underpins Pattern A and stamps cleanly into Pattern B with zero application forks, also explore the official Apache-2.0 [`GoogleCloudPlatform/generative-ai` Multi-Tenant Agents Sample](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents).
+With **VPC Service Controls**, **IAM Principal Access Boundaries**, single-tenant **WIF + Memory Bank CEL**, and a customer-held **Cloud HSM** kill-switch enforced outside the model, SaaS providers can stamp the exact same **Disaggregated Brain** agent codebase into dedicated regulated enclaves under a **shared responsibility model** (where customers govern their own corporate IdPs, HSM key lifecycle/revocation drills, IAM/RLS policies, and compliance sign-offs). For the companion runnable Pattern A pooled starter (`examples/blog-02-pattern-a-pooled`) that underpins the shared runtime stamped into Pattern B with zero application forks, see Part 2.
 
 Deploy and test the live Cloud KMS CMEK sovereign vault and `HTTP 423` kill-switch on the exact same key (`ENABLED -> DISABLED -> re-ENABLED`) in your own Google Cloud project with zero code edits ([examples/blog-03-pattern-b-siloed/README.md](../examples/blog-03-pattern-b-siloed/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/blog-03-pattern-b-siloed)):
 
@@ -262,7 +262,6 @@ cd ge-blogs/examples/blog-03-pattern-b-siloed
 - [Confidential GKE Nodes (`AMD SEV-SNP` CPU & `Intel TDX / H100` Confidential GPU)](https://cloud.google.com/kubernetes-engine/docs/how-to/confidential-gke-nodes)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-- [Official Shared Runtime Sample: `GoogleCloudPlatform/generative-ai` Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
 - [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)
 
 ## What's next

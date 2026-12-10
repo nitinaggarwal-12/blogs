@@ -20,6 +20,7 @@ Figures emitted per blog (`v3`):
 """
 from __future__ import annotations
 
+import json
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -622,10 +623,13 @@ def build_cloudarch_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         {"id": "cb_7", "cx": 632, "cy": 174, "r": 15, "fontSize": 13, "text": "7", "fill": "#137333"},
     ]
 
-    lbl_s0 = _cc.fit_single_line_px(el_in.get("sec0") or "WAF / L7 policy", 108, 10.2)[0]
+    _ca_cs = bp.get("codeStarter") or {}
+    _ca_is_pg = any(k in str(_ca_cs.get("schemaSql") or "").lower() for k in ("row level security", "set_config(", "current_setting(", "alloydb"))
+    _ca_has_alb = any(k in str(_ca_cs.get("terraformMain") or "").lower() for k in ("google_compute_url_map", "google_compute_backend_service", "security_policy"))
+    lbl_s0 = _cc.fit_single_line_px(el_in.get("sec0") or ("WAF / L7 policy" if _ca_has_alb else "Direct IAP / IAM"), 108, 10.2)[0]
     lbl_s1 = _cc.fit_single_line_px(el_in.get("sec1") or "Identity / JWT", 108, 10.2)[0]
     lbl_s2 = _cc.fit_single_line_px(el_in.get("sec2") or "Perimeter guard", 128, 10.2)[0]
-    lbl_a = _cc.fit_single_line_px(el_in.get("spokeA") or "CMEK & FGAC", 96, 10.2)[0]
+    lbl_a = _cc.fit_single_line_px(el_in.get("spokeA") or ("CMEK & PG RLS" if _ca_is_pg else "CMEK & FGAC"), 96, 10.2)[0]
     lbl_b = _cc.fit_single_line_px(el_in.get("spokeB") or "Streaming sink", 92, 9.6)[0]
     labels = [
         {"id": "cl_req", "x": 456, "y": 162, "w": 86, "h": 24, "text": "Request", "size": 12.2, "color": "#0F172A", "align": "right", "bold": False},
@@ -860,10 +864,13 @@ def build_sequence_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
             *[{"text": ln, "size": 8.6, "color": "#1E293B", "gapTop": 5 if idx == 0 else 1} for idx, ln in enumerate(hl_met_lines)],
         ],
     })
+    _sq_cs = bp.get("codeStarter") or {}
+    _sq_is_pg = any(k in str(_sq_cs.get("schemaSql") or "").lower() for k in ("row level security", "set_config(", "current_setting(", "alloydb"))
+    _sq_has_alb = any(k in str(_sq_cs.get("terraformMain") or "").lower() for k in ("google_compute_url_map", "google_compute_backend_service", "security_policy"))
     cards.append({
         "id": "scard_guard_tag", "x": 1274, "y": 380, "w": 286, "h": 30,
         "fill": "#475569", "stroke": "none", "rx": 6, "align": "center",
-        "lines": [{"text": _cc.fit_single_line_px(sq.get("guardBadge") or "FGAC + Parameterized Query", 264, 9.4, bold=True)[0], "bold": True, "size": 9.4, "color": "#FFFFFF"}],
+        "lines": [{"text": _cc.fit_single_line_px(sq.get("guardBadge") or ("PG RLS + Parameterized Query" if _sq_is_pg else "FGAC + Parameterized Query"), 264, 9.4, bold=True)[0], "bold": True, "size": 9.4, "color": "#FFFFFF"}],
     })
     otel_bullets = sq.get("otelBullets") or ["traceparent propagated end-to-end", "Zero-PII audit span emitted"]
     cards.append({
@@ -909,7 +916,7 @@ def build_sequence_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
 
     leg_in = sq.get("legendStrip") or {}
     plane_legend = [
-        {"id": "pl_ctl", "plane": "CONTROL", "x": 64, "y": 838, "w": 476, "h": 24, "text": leg_in.get("control") or "Edge ALB/WAF, IAP auth verification, policy guard & telemetry"},
+        {"id": "pl_ctl", "plane": "CONTROL", "x": 64, "y": 838, "w": 476, "h": 24, "text": leg_in.get("control") or ("Edge ALB/WAF, IAP auth verification, policy guard & telemetry" if _sq_has_alb else "Direct IAP JWT verification, policy guard & telemetry")},
         {"id": "pl_cmp", "plane": "COMPUTE", "x": 556, "y": 838, "w": 484, "h": 24, "text": leg_in.get("compute") or "Stateless API runtime, embedding call & grounded reasoning lane"},
         {"id": "pl_dat", "plane": "DATA", "x": 1056, "y": 838, "w": 480, "h": 24, "text": leg_in.get("data") or "Primary datastore isolation, KMS CMEK & immutable audit logs"},
     ]
@@ -975,6 +982,41 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
     l0, l1, l2, l3 = layers[0], layers[1], layers[2], layers[3]
     t0, t1, t2, t3 = threats[0], threats[1], threats[2], threats[3]
 
+    _cs_all = bp.get("codeStarter") or {}
+    _schema_txt = str(_cs_all.get("schemaSql") or "")
+    _py_txt = str(_cs_all.get("pythonApp") or "")
+    _tf_txt = str(_cs_all.get("terraformMain") or "")
+    _wire_blob = json.dumps(bp.get("wireDiagram") or {})
+    _sec_blob = (_schema_txt + " " + _tf_txt + " " + str(bp.get("title") or "") + " " + str(l2.get("name") or "") + " " + str(l2.get("detail") or "")).lower()
+    _has_waf_alb = any(k in (_tf_txt + " " + str(l0.get("name") or "") + " " + str(l0.get("detail") or "")).lower() for k in ("cloud armor", "security_policy", "google_compute_url_map", "google_compute_backend_service", "application load balancer"))
+    _is_pg_rls = any(k in _sec_blob for k in ("row level security", "set_config(", "current_setting(", "alloydb", "cloud sql", "postgresql rls")) and "spanner" not in str(l2.get("name") or "").lower()
+    _pg_search_src = "\n".join([
+        _schema_txt,
+        _py_txt,
+        str(l2.get("detail") or ""),
+        str(l2.get("name") or ""),
+        _wire_blob,
+        str(bp.get("prompt") or ""),
+    ])
+    _m_pg_var = re.search(
+        r"(?:current_setting\(\s*['\"]|set_config\(\s*['\"]|SET\s+LOCAL\s+)(app\.[a-zA-Z0-9_]+)|\b(app\.(?!diagrams\.net)[a-zA-Z][a-zA-Z0-9_]{2,32})\b",
+        _pg_search_src,
+        re.I,
+    )
+    is_prog = "program_id" in _schema_txt and not _is_pg_rls
+    if _is_pg_rls:
+        part_param = (_m_pg_var.group(1) or _m_pg_var.group(2)) if _m_pg_var else "app.current_tenant"
+        _iso_role_lbl = "+ PG RLS Policy"
+        _ctx_title = "Verified RLS Session Bind"
+    elif is_prog:
+        part_param = "@program_id"
+        _iso_role_lbl = "+ FGAC Role"
+        _ctx_title = "Verified Program Context Bind"
+    else:
+        part_param = "@tenant_id"
+        _iso_role_lbl = "+ FGAC Role"
+        _ctx_title = "Verified Tenant Context Bind"
+
     zones: List[Dict[str, Any]] = [
         # Pillar 1: Edge & Identity Ingress (crisp slate border, airy white-slate fill)
         {
@@ -988,7 +1030,7 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
             "id": "sec_p2", "x": 584, "y": 78, "w": 432, "h": 738, "rx": 18,
             "fill": "#FFFFFF", "stroke": "#0F766E", "strokeWidth": 1.8,
             "title": "LAYER 2: ISOLATION & CRYPTO CONTROL", "titleAlign": "center",
-            "subtitle": "(Zero-Trust AuthZ, FGAC & CMEK Governance)", "titleColor": "#0F172A", "titleSize": 14.5,
+            "subtitle": "(Zero-Trust AuthZ, PG RLS & CMEK Governance)" if _is_pg_rls else "(Zero-Trust AuthZ, FGAC & CMEK Governance)", "titleColor": "#0F172A", "titleSize": 14.5,
         },
         # Pillar 3: Threat Interception & Fail-Closed Vault (Google Teal border, deep navy inner vault)
         {
@@ -1025,9 +1067,13 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         (
             "sec_p1_2", 586, "#0F766E", "#FFFFFF", "#99F6E4",
             "vpc_service_controls",
-            "PRIVATE INGRESS CONTRACT",
-            "Internal ALB + Zero allUsers",
-            "Cloud Run rejects direct public traffic; VPC-SC blocks egress exfiltration.",
+            "PRIVATE INGRESS CONTRACT" if _has_waf_alb else "ZERO-TRUST INGRESS CONTRACT",
+            "Internal ALB + Zero allUsers" if _has_waf_alb else "Direct IAP + Zero allUsers",
+            (
+                "Cloud Run rejects direct public traffic; VPC-SC blocks egress exfiltration."
+                if _has_waf_alb
+                else "Cloud Run enforces native IAP ES256 JWT auth; VPC-SC blocks egress exfiltration."
+            ),
         ),
     ]
     for cid, cy, acc, bg, bd, ic, tag, nm, det in p1_items:
@@ -1050,9 +1096,10 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         {"id": "sec_m_bot", "rawPoints": [(430, 670), (470, 670), (470, 458)], "stroke": "#1E293B", "strokeWidth": 1.8, "noArrow": True},
         {"id": "sec_m_mid", "rawPoints": [(430, 458), (584, 458)], "stroke": "#1E293B", "strokeWidth": 2.2},
     ])
+
     labels.extend([
         {"id": "sec_lbl_1a", "x": 478, "y": 392, "w": 98, "h": 18, "text": "ES256 IAP JWT", "size": 11.2, "color": "#0F172A", "align": "center", "bold": True},
-        {"id": "sec_lbl_1b", "x": 478, "y": 412, "w": 98, "h": 18, "text": "+ WAF Verified", "size": 10.4, "color": "#475569", "align": "center", "bold": False},
+        {"id": "sec_lbl_1b", "x": 478, "y": 412, "w": 98, "h": 18, "text": "+ WAF Verified" if _has_waf_alb else "+ IAM Verified", "size": 10.4, "color": "#475569", "align": "center", "bold": False},
         {"id": "sec_lbl_1c", "x": 478, "y": 476, "w": 98, "h": 18, "text": "Header Strip", "size": 10.6, "color": "#475569", "align": "center", "bold": True},
         {"id": "sec_lbl_1d", "x": 478, "y": 496, "w": 98, "h": 18, "text": "Zero allUsers", "size": 10.2, "color": "#64748B", "align": "center", "bold": False},
     ])
@@ -1063,14 +1110,12 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         "fill": "#EEF2F6", "stroke": "#CBD5E1", "strokeWidth": 1.2, "rx": 14,
         "isContainer": True, "lines": [],
     })
-    is_prog = "program_id" in str(((bp.get("codeStarter") or {}).get("schemaSql") or ""))
-    part_param = "@program_id" if is_prog else "@tenant_id"
     p2_items = [
         (
             "sec_p2_0", 174, "#1A73E8", "#E8F0FE", "#8AB4F8",
-            _cc.resolve_icon_key("cloud_run", "Verified Program Context" if is_prog else "Verified Tenant Context", "cloud_run"),
+            _cc.resolve_icon_key("cloud_run", _ctx_title, "cloud_run"),
             "CLAIM EXTRACTION & BINDING",
-            "Verified Program Context Bind" if is_prog else "Verified Tenant Context Bind",
+            _ctx_title,
             f"Cryptographically binds verified {part_param} from ES256 assertion; drops raw caller headers.",
         ),
         (
@@ -1109,8 +1154,8 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
     # Outbound bus arrow Pillar 2 -> Pillar 3
     edges.append({"id": "sec_p2_to_p3", "rawPoints": [(1016, 458), (1142, 458)], "stroke": "#0F766E", "strokeWidth": 2.2})
     labels.extend([
-        {"id": "sec_lbl_2a", "x": 1022, "y": 392, "w": 114, "h": 18, "text": part_param, "size": 11.2, "color": "#0F172A", "align": "center", "bold": True},
-        {"id": "sec_lbl_2b", "x": 1022, "y": 412, "w": 114, "h": 18, "text": "+ FGAC Role", "size": 10.4, "color": "#475569", "align": "center", "bold": False},
+        {"id": "sec_lbl_2a", "x": 1022, "y": 392, "w": 114, "h": 18, "text": _cc.fit_single_line_px(part_param, 112, 11.0, bold=True)[0], "size": 10.6 if len(part_param) > 13 else 11.2, "color": "#0F172A", "align": "center", "bold": True},
+        {"id": "sec_lbl_2b", "x": 1022, "y": 412, "w": 114, "h": 18, "text": _iso_role_lbl, "size": 10.4, "color": "#475569", "align": "center", "bold": False},
         {"id": "sec_lbl_2c", "x": 1022, "y": 476, "w": 114, "h": 18, "text": "VPC-SC Lock", "size": 10.6, "color": "#0F766E", "align": "center", "bold": True},
         {"id": "sec_lbl_2d", "x": 1022, "y": 496, "w": 114, "h": 18, "text": "+ KMS CMEK", "size": 10.2, "color": "#64748B", "align": "center", "bold": False},
     ])
@@ -1128,10 +1173,10 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
             tid = _cc.strip_md(tx.get("id") or "T-0X")
             vec_raw = tx.get("vector") or tx.get("name") or tx.get("title") or "Threat"
             ctrl_raw = tx.get("control") or tx.get("mitigation") or tx.get("detail") or "Blocked at perimeter"
-            tvec, tvec_fs = _cc.fit_single_line_px(f"{tid} · {vec_raw}", 296, 12.2, bold=True)
-            out_l.append({"text": tvec, "bold": True, "size": tvec_fs, "color": "#0F172A", "gapTop": 10})
-            for wl in _cc.wrap_px(ctrl_raw, 296, 10.8, max_lines=2):
-                out_l.append({"text": wl, "size": 10.8, "color": "#334155", "gapTop": 3})
+            tvec, tvec_fs = _cc.fit_single_line_px(f"{tid} · {vec_raw}", 316, 12.0, bold=True)
+            out_l.append({"text": tvec, "bold": True, "size": tvec_fs, "color": "#0F172A", "gapTop": 8})
+            for wl in _cc.wrap_px(ctrl_raw, 316, 10.3, max_lines=3, ellipsis_last=False):
+                out_l.append({"text": wl, "size": 10.3, "color": "#334155", "gapTop": 2})
         return out_l
 
     # Card 1 inside Navy Vault: Edge & Auth Threats Blocked (T-01, T-02)
@@ -1192,7 +1237,7 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         "edges": edges,
         "pills": pills,
         "planeLegend": [
-            {"id": "sl_1", "plane": "CONTROL", "x": 34, "y": 838, "w": 756, "h": 24, "text": f"3-Layer Trust Flow: Edge WAF + IAP JWT -> FGAC Role & {'Part 11 HSM' if is_prog else 'KMS CMEK'} -> Threat Vault"},
+            {"id": "sl_1", "plane": "CONTROL", "x": 34, "y": 838, "w": 756, "h": 24, "text": f"3-Layer Trust Flow: {'Edge WAF + ' if _has_waf_alb else 'Direct '}IAP JWT -> {'PG RLS Policy' if _is_pg_rls else 'FGAC Role'} & {'Part 11 HSM' if is_prog else 'KMS CMEK'} -> Threat Vault"},
             {"id": "sl_2", "plane": "SECURITY", "x": 810, "y": 838, "w": 756, "h": 24, "text": "Fail-closed default: zero public allUsers, zero raw header pass-through, HTTP 400/401/403 & 200-DLQ" if is_prog else "Fail-closed default: zero public allUsers, zero raw header pass-through, HTTP 401/403/422/429"},
         ],
     }
@@ -1411,7 +1456,9 @@ def build_wire_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
     # =========================================================================
     # RIGHT COLUMN (x=1114..1566, w=452): VERIFIED PARAMETERIZED PAYLOAD (GREEN)
     # =========================================================================
-    out_tr = _cc.strip_md(h3.get("transport") or "gRPC / PSC + FGAC")
+    _w_sql = str(((bp.get("codeStarter") or {}).get("schemaSql") or "")).lower()
+    _w_is_pg = any(k in _w_sql for k in ("row level security", "set_config(", "alloydb"))
+    out_tr = _cc.strip_md(h3.get("transport") or ("TLS / PSC + PG RLS" if _w_is_pg else "gRPC / PSC + FGAC"))
     wr_sub_t, wr_sub_fs = _cc.fit_single_line_px(
         f"{_cc.strip_md(h3.get('name') or 'Parameterized Target')} · {out_tr}", 338, 11.6
     )
@@ -1472,11 +1519,31 @@ def build_wire_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
         "cards": cards,
         "edges": edges,
         "pills": pills,
-        "planeLegend": [
-            {"id": "wl_1", "plane": "CONTROL", "x": 34, "y": 838, "w": 496, "h": 24, "text": "Edge ALB + IAP strips client headers & verifies ES256 assertion"},
-            {"id": "wl_2", "plane": "COMPUTE", "x": 552, "y": 838, "w": 496, "h": 24, "text": "Cloud Run embeds query & binds parameterized variables (0 string concat)"},
-            {"id": "wl_3", "plane": "DATA", "x": 1070, "y": 838, "w": 496, "h": 24, "text": "FGAC role + @program_id + Part 11 HSM/WORM audit enforce strict isolation" if "program_id" in str(((bp.get("codeStarter") or {}).get("schemaSql") or "")) else "FGAC role + @tenant_id + KMS DEK audit enforce strict isolation"},
-        ],
+        "planeLegend": (lambda _cs: (
+            lambda _sql, _tf: [
+                {
+                    "id": "wl_1", "plane": "CONTROL", "x": 34, "y": 838, "w": 496, "h": 24,
+                    "text": (
+                        "Edge ALB + IAP strips client headers & verifies ES256 assertion"
+                        if any(k in _tf.lower() for k in ("google_compute_url_map", "google_compute_backend_service", "security_policy"))
+                        else "Direct IAP PEP strips client headers & verifies ES256 assertion"
+                    ),
+                },
+                {"id": "wl_2", "plane": "COMPUTE", "x": 552, "y": 838, "w": 496, "h": 24, "text": "Cloud Run embeds query & binds parameterized variables (0 string concat)"},
+                {
+                    "id": "wl_3", "plane": "DATA", "x": 1070, "y": 838, "w": 496, "h": 24,
+                    "text": (
+                        "PostgreSQL RLS + transaction-scoped set_config + KMS CMEK enforce isolation"
+                        if any(k in _sql.lower() for k in ("row level security", "set_config(", "alloydb"))
+                        else (
+                            "FGAC role + @program_id + Part 11 HSM/WORM audit enforce strict isolation"
+                            if "program_id" in _sql
+                            else "FGAC role + @tenant_id + KMS DEK audit enforce strict isolation"
+                        )
+                    ),
+                },
+            ]
+        )(str(_cs.get("schemaSql") or ""), str(_cs.get("terraformMain") or "")))(bp.get("codeStarter") or {}),
     }
 
 

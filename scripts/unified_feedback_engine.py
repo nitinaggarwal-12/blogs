@@ -17,6 +17,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -28,7 +29,7 @@ ADMIN_EMAIL = os.environ.get("FEEDBACK_ADMIN_EMAIL", "")
 DEFAULT_SPREADSHEET_ID = "1iPv52nblJISD7WNeEe3m4VovG_JS1qh79MYftMxrnhY"
 DEFAULT_SPREADSHEET_URL = f"https://docs.google.com/spreadsheets/d/{DEFAULT_SPREADSHEET_ID}/edit"
 DEFAULT_SHEET_NAME = "FeedbackInbox"
-QUOTA_PROJECT = "ramp-portal-dev"
+QUOTA_PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "ramp-portal-dev")
 
 CONFIG_PATH = Path.home() / ".gemini" / "config" / "unified_feedback_config.json"
 SHARED_LEDGER_PATH = Path.home() / ".gemini" / "config" / "shared_app_feedback_ledger.json"
@@ -126,21 +127,28 @@ def verify_admin_access(
     headers: Optional[Dict[str, str]] = None,
     remote_addr: Optional[str] = None,
     query_params: Optional[Dict[str, Any]] = None,
+    verified_iap_email: Optional[str] = None,
 ) -> Tuple[bool, str, str]:
     """
     Verifies whether the caller is authorized to view/manage the Admin Feedback Inbox.
-    1. Production BeyondCorp IAP: verified @google.com IAP header (or explicit FEEDBACK_ADMIN_EMAIL).
+    1. Production BeyondCorp IAP: ONLY cryptographically verified `verified_iap_email`
+       supplied by the server's ES256 IAP JWT verifier (NEVER raw unsigned headers!).
     2. Localhost development (never on Cloud Run K_SERVICE): strict loopback socket without forwarded IPs.
-    Spoofable headers (X-Feedback-Admin-Email) and query params (?adminEmail=) are never trusted.
+    Spoofable headers (X-Goog-Authenticated-User-Email without ES256 JWT, X-Feedback-Admin-Email)
+    and query params (?adminEmail=) are never trusted.
     """
     _ = query_params
     hdrs = {str(k).lower(): str(v) for k, v in (headers or {}).items() if v is not None}
-    iap_email = normalize_iap_email(hdrs.get("x-goog-authenticated-user-email"))
-    if iap_email:
-        allowed = (iap_email == ADMIN_EMAIL.lower()) if ADMIN_EMAIL else iap_email.endswith("@google.com")
+    v_email = normalize_iap_email(verified_iap_email)
+    if v_email:
+        allowed = (v_email == ADMIN_EMAIL.lower()) if ADMIN_EMAIL else v_email.endswith("@google.com")
         if allowed:
-            return True, iap_email, "iap_verified"
-        return False, iap_email, "iap_denied_non_admin"
+            return True, v_email, "iap_verified"
+        return False, v_email, "iap_denied_non_admin"
+
+    # Reject any unsigned X-Goog-Authenticated-User-Email header that failed upstream JWT verification
+    if hdrs.get("x-goog-authenticated-user-email", "").strip():
+        return False, "anonymous", "unverified_iap_header_rejected"
 
     if bool(os.environ.get("K_SERVICE", "").strip()):
         return False, "anonymous", "unauthorized"
@@ -356,13 +364,17 @@ def submit_feedback(
     default_app_name: str,
     local_store_path: Optional[Path] = None,
     headers: Optional[Dict[str, str]] = None,
+    verified_iap_email: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Validates and persists a real user feedback submission.
     """
+    _ = headers
     message = str(payload.get("message") or payload.get("feedback") or "").strip()
-    if not message:
-        raise ValueError("Feedback message is required and cannot be empty.")
+    if len(message) < 3:
+        raise ValueError("Feedback message must be at least 3 characters long.")
+    if len(message) > 4000:
+        raise ValueError("Feedback message exceeds maximum length (4,000 characters).")
 
     category = str(payload.get("category") or "General").strip()
     if category not in VALID_CATEGORIES:
@@ -372,20 +384,24 @@ def submit_feedback(
     if priority not in VALID_PRIORITIES:
         priority = "Medium"
 
-    app_id = str(payload.get("appId") or default_app_id).strip()
-    app_name = str(payload.get("appName") or default_app_name).strip()
-    page_url = str(payload.get("pageUrl") or payload.get("route") or "/").strip()
+    app_id = str(payload.get("appId") or default_app_id).strip()[:120]
+    app_name = str(payload.get("appName") or default_app_name).strip()[:160]
+    page_url = str(payload.get("pageUrl") or payload.get("route") or "/").strip()[:300]
 
-    hdrs = {str(k).lower(): str(v) for k, v in (headers or {}).items() if v is not None}
-    iap_email = normalize_iap_email(hdrs.get("x-goog-authenticated-user-email"))
-    sender_email = str(payload.get("senderEmail") or iap_email or "").strip()
-    sender_name = str(payload.get("senderName") or "").strip()
+    iap_email = normalize_iap_email(verified_iap_email)
+    sender_email = str(payload.get("senderEmail") or iap_email or "").strip()[:160]
+    if sender_email and not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", sender_email):
+        raise ValueError("Please provide a valid email address or leave email blank.")
+    sender_name = str(payload.get("senderName") or "").strip()[:100]
     if not sender_name and sender_email and "@" in sender_email:
-        sender_name = sender_email.split("@")[0]
+        sender_name = sender_email.split("@")[0][:100]
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
-    est_tz = datetime.timezone(datetime.timedelta(hours=-4), name="EDT")
-    now_est = now_utc.astimezone(est_tz)
+    try:
+        from zoneinfo import ZoneInfo
+        now_est = now_utc.astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        now_est = now_utc.astimezone(datetime.timezone(datetime.timedelta(hours=-5), name="EST"))
     created_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     timestamp_est = now_est.strftime("%Y-%m-%d %H:%M:%S ET")
 
@@ -395,10 +411,14 @@ def submit_feedback(
     short_msg = " ".join(message.split())
     if len(short_msg) > 64:
         short_msg = short_msg[:61] + "..."
-    subject = str(payload.get("subject") or f"[{app_name}] [{priority}] {category}: {short_msg}").strip()
+    subject = str(payload.get("subject") or f"[{app_name}] [{priority}] {category}: {short_msg}").strip()[:240]
 
     raw_meta = payload.get("contextMeta")
-    context_meta: Dict[str, Any] = dict(raw_meta) if isinstance(raw_meta, dict) else {}
+    context_meta: Dict[str, Any] = {}
+    if isinstance(raw_meta, dict):
+        for mk in ("url", "viewport"):
+            if mk in raw_meta:
+                context_meta[mk] = str(raw_meta[mk])[:300]
     context_meta["createdAt"] = created_iso
     if iap_email:
         context_meta["iapAuthenticatedEmail"] = iap_email
@@ -422,19 +442,19 @@ def submit_feedback(
         "updatedAt": created_iso,
     }
 
-    # 1. App-local JSON store
+    # 1. App-local JSON store (bounded to 2,000 most recent entries)
     persisted_local = False
     if local_store_path is not None:
         local_items = _read_json_list(local_store_path)
         local_items.insert(0, record)
-        _write_json_list(local_store_path, local_items)
+        _write_json_list(local_store_path, local_items[:2000])
         persisted_local = True
 
-    # 2. Shared local cross-app ledger
+    # 2. Shared local cross-app ledger (bounded to 2,000 most recent entries)
     shared_items = _read_json_list(SHARED_LEDGER_PATH)
     shared_items = [x for x in shared_items if x.get("id") != fb_id]
     shared_items.insert(0, record)
-    _write_json_list(SHARED_LEDGER_PATH, shared_items)
+    _write_json_list(SHARED_LEDGER_PATH, shared_items[:2000])
 
     # 3. Live Google Sheet + Drive comment
     sheet_ok, drive_comment_id, sheet_err = append_feedback_to_google_sheet(record)

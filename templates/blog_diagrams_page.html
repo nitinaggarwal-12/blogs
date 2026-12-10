@@ -48,14 +48,50 @@
       z-index: 60;
       background: var(--surface);
       border-bottom: 1px solid var(--border-strong);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      padding: 12px clamp(16px, 2vw, 28px);
+      padding: 8px clamp(16px, 2vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-divider { width: 1px; height: 18px; background: var(--border-strong); margin: 0 3px; flex-shrink: 0; }
+    .page-intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+    .page-intro-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .page-meta-inline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .page-intro-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
     @media (max-width: 768px) {
-      .topbar { position: static; padding: 10px 12px; gap: 8px; }
+      .topbar { position: static; padding: 8px 12px; }
     }
     .topbar-row {
       display: flex;
@@ -196,7 +232,9 @@
       background: var(--surface);
       color: var(--text);
       font-size: 13px;
-      min-width: 240px;
+      min-width: 0;
+      width: 290px;
+      max-width: 100%;
     }
 
     .trash-banner {
@@ -227,9 +265,51 @@
       border: 1px solid var(--border-strong);
       border-radius: 14px;
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
-      overflow: hidden;
+      overflow: visible;
       display: flex;
       flex-direction: column;
+    }
+    .diagram-card > .card-header { border-radius: 14px 14px 0 0; }
+    .diagram-card > .preview-stage,
+    .diagram-card > .editor-panel { border-radius: 0 0 14px 14px; }
+    .diag-more-menu { position: relative; }
+    .diag-more-menu > summary { list-style: none; }
+    .diag-more-menu > summary::-webkit-details-marker { display: none; }
+    .diag-more-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 90;
+      min-width: 260px;
+      max-width: min(320px, 90vw);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .diag-more-sec-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 6px 8px 2px;
+    }
+    .diag-more-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+    .diag-more-panel .btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      font-size: 12px;
+      padding: 6px 10px;
     }
     .diagram-card.maximized {
       position: fixed;
@@ -552,42 +632,52 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-row">
-      <div class="brand-block">
-        <a id="btn-back-to-blog" class="btn btn-sm" href="/?tab=patterns">&#8592; Back to Blog</a>
-        <div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="hdr-badge" class="pill pill-blue">DIAGRAMS STUDIO</span>
-            <h1 id="hdr-title" class="page-title">Loading Blog Diagrams...</h1>
-          </div>
-          <p id="hdr-subtitle" class="page-subtitle">Full interactive Draw.io editing, save, clone, delete, 2-way Google Slides sync, and direct URLs.</p>
-        </div>
-      </div>
-      <div class="action-group">
-        <a id="link-screenshots-page" class="btn btn-sm" href="/blogs/ws1/screenshots">&#128248; Blog Screenshots Page &#8599;</a>
-        <button type="button" id="btn-new-blank-diagram" class="btn btn-sm btn-primary">&#10133; New Blank Diagram</button>
-      </div>
-    </div>
-    <div class="topbar-row">
-      <nav id="blog-switcher" class="blog-switcher" aria-label="Switch Blog Diagrams Page"></nav>
-      <div class="action-group">
-        <input type="search" id="diagram-filter-input" class="search-input" placeholder="Filter diagrams by ID, title, or slide..." aria-label="Filter diagrams" />
-      </div>
+  <header class="topbar" aria-label="Portal Navigation">
+    <nav class="action-group" aria-label="Primary Navigation">
+      <a class="btn btn-sm" id="nav-link-product-guide" href="/" title="Landing Page &amp; Product Guide">Home</a>
+      <a class="btn btn-sm" href="/hub" title="Open Portal Hub">Portal Hub</a>
+      <a class="btn btn-sm" id="nav-link-blogs-catalog" href="/catalog" title="Browse All Blogs">All Blogs</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a id="btn-back-to-blog" class="btn btn-sm" href="/?tab=patterns">&#8592; Back to Blog</a>
+      <a id="link-diagrams-active" class="btn btn-sm btn-primary" href="#" aria-current="page">Diagrams</a>
+      <a id="link-screenshots-page" class="btn btn-sm" href="/blogs/ws1/screenshots">Screenshots</a>
+    </nav>
+    <div class="action-group">
+      <a class="btn btn-sm btn-primary" id="nav-link-create-blog" href="/create-blog" title="Open Create Blog Studio">+ Create Blog</a>
+      <a class="btn btn-sm" href="/#how-to-use" title="How to Use &amp; FAQ">Help</a>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="kpi-strip" aria-label="Blog Diagram Inventory Summary">
-      <div class="kpi-group">
-        <span id="stat-active" class="pill pill-blue">0 Active Diagrams</span>
-        <span id="stat-custom" class="pill pill-purple">0 Cloned / Custom</span>
-        <span id="stat-shots" class="pill pill-green">0 Blog Screenshots</span>
-        <span id="stat-deck" class="pill pill-amber">Approved 12-Slide Deck Linked</span>
+    <section class="page-intro" aria-label="Diagrams Page Header">
+      <div class="page-intro-top">
+        <div style="min-width:0; flex:1 1 360px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="hdr-badge" class="pill pill-blue">DIAGRAMS</span>
+            <h1 id="hdr-title" class="page-title">Loading Blog Diagrams...</h1>
+          </div>
+          <p id="hdr-subtitle" class="page-subtitle">Interactive architecture diagrams with Draw.io editing, downloads, and Google Slides sync.</p>
+          <div class="page-meta-inline">
+            <span id="stat-active">0 Active Diagrams</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="stat-custom">0 Custom</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="stat-shots">0 Screenshots</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="stat-deck">13-Slide Master Deck Linked</span>
+          </div>
+        </div>
+        <div class="action-group">
+          <button type="button" id="btn-new-blank-diagram" class="btn btn-sm btn-primary">+ New Diagram</button>
+          <a id="btn-open-full-deck" class="btn btn-sm btn-slides" href="https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p1" target="_blank" rel="noopener noreferrer">Master Deck &#8599;</a>
+          <button type="button" id="btn-reload-assets" class="btn btn-sm" title="Refresh diagrams">&#8635; Refresh</button>
+        </div>
       </div>
-      <div class="action-group">
-        <a id="btn-open-full-deck" class="btn btn-xs btn-slides" href="https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p1" target="_blank" rel="noopener noreferrer">&#128202; Open 12-Slide Master Deck &#8599;</a>
-        <button type="button" id="btn-reload-assets" class="btn btn-xs">&#8635; Refresh</button>
+      <div class="page-intro-controls">
+        <nav id="blog-switcher" class="blog-switcher" aria-label="Switch Blog Diagrams Page"></nav>
+        <div class="action-group">
+          <input type="search" id="diagram-filter-input" class="search-input" placeholder="Filter diagrams by ID, title, or slide..." aria-label="Filter diagrams" />
+        </div>
       </div>
     </section>
 
@@ -615,11 +705,11 @@
         </div>
         <div>
           <label class="field-label" for="clone-new-id">New Unique Diagram ID (letters, numbers, -, _)</label>
-          <input type="text" id="clone-new-id" class="text-input" placeholder="e.g., ws2-pattern-a-pooled-v2" />
+          <input type="text" id="clone-new-id" class="text-input" maxlength="96" placeholder="e.g., ws2-pattern-a-pooled-v2" />
         </div>
         <div>
           <label class="field-label" for="clone-new-title">New Diagram Title</label>
-          <input type="text" id="clone-new-title" class="text-input" placeholder="Custom Architecture Variant Title" />
+          <input type="text" id="clone-new-title" class="text-input" maxlength="200" placeholder="Custom Architecture Variant Title" />
         </div>
         <div>
           <label class="field-label" for="clone-target-blog">Target Blog Page</label>
@@ -627,7 +717,7 @@
         </div>
         <div>
           <label class="field-label" for="clone-new-caption">Caption / Notes</label>
-          <input type="text" id="clone-new-caption" class="text-input" placeholder="Optional caption for the cloned diagram" />
+          <input type="text" id="clone-new-caption" class="text-input" maxlength="360" placeholder="Optional caption for the cloned diagram" />
         </div>
         <div id="clone-error" style="display:none; color:#dc2626; font-size:12.5px; font-weight:700;"></div>
       </div>
@@ -647,16 +737,16 @@
       </div>
       <div class="modal-body">
         <div>
-          <label class="field-label" for="blank-new-id">Diagram ID</label>
-          <input type="text" id="blank-new-id" class="text-input" placeholder="e.g., ws2-custom-flow-01" />
+          <label class="field-label" for="blank-new-id">Diagram ID (letters, numbers, -, _)</label>
+          <input type="text" id="blank-new-id" class="text-input" maxlength="96" placeholder="e.g., ws2-custom-flow-01" />
         </div>
         <div>
           <label class="field-label" for="blank-new-title">Diagram Title</label>
-          <input type="text" id="blank-new-title" class="text-input" placeholder="e.g., Custom Multi-Tenant Topology" />
+          <input type="text" id="blank-new-title" class="text-input" maxlength="200" placeholder="e.g., Custom Multi-Tenant Topology" />
         </div>
         <div>
           <label class="field-label" for="blank-new-caption">Caption / Notes</label>
-          <input type="text" id="blank-new-caption" class="text-input" placeholder="Describe this architecture diagram..." />
+          <input type="text" id="blank-new-caption" class="text-input" maxlength="360" placeholder="Describe this architecture diagram..." />
         </div>
         <div id="blank-error" style="display:none; color:#dc2626; font-size:12.5px; font-weight:700;"></div>
       </div>
@@ -712,7 +802,7 @@
       const slugMeta = document.querySelector('meta[name="blog-slug"]');
       const csrfMeta = document.querySelector('meta[name="csrf-token"]');
       const activeSlug = (slugMeta && slugMeta.getAttribute('content')) || 'ws1';
-      const csrfToken = (csrfMeta && csrfMeta.getAttribute('content')) || '';
+      let csrfToken = (csrfMeta && csrfMeta.getAttribute('content')) || '';
 
       let payloadData = null;
       let pendingDeleteDiagram = null;
@@ -767,9 +857,25 @@
         }
       }
 
-      async function apiPost(url, bodyObj) {
+      async function refreshDiagCsrfToken() {
+        try {
+          const r = await fetch(window.location.pathname + window.location.search, { credentials: 'same-origin', cache: 'no-store' });
+          if (!r.ok) return '';
+          const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+          const m = doc.querySelector('meta[name="csrf-token"]');
+          const fresh = (m && m.getAttribute('content') || '').trim();
+          if (fresh) {
+            csrfToken = fresh;
+            if (csrfMeta) csrfMeta.setAttribute('content', fresh);
+          }
+          return fresh;
+        } catch (_e) { return ''; }
+      }
+
+      async function apiPost(url, bodyObj, _retriedCsrf) {
         const res = await fetch(url, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
             'X-Portal-CSRF': csrfToken
@@ -777,6 +883,10 @@
           body: JSON.stringify(bodyObj)
         });
         const data = await res.json().catch(function () { return {}; });
+        if (res.status === 403 && data && data.code === 'CSRF_INVALID' && !_retriedCsrf) {
+          const fresh = await refreshDiagCsrfToken();
+          if (fresh) return apiPost(url, bodyObj, true);
+        }
         if (!res.ok || data.ok === false || data.status === 'error') {
           throw new Error(data.error || ('Request failed (HTTP ' + res.status + ')'));
         }
@@ -886,6 +996,7 @@
           if (b.slug === (activeSlug === 'all' ? 'ws1' : activeSlug)) opt.selected = true;
           sel.appendChild(opt);
         });
+        validateDiagModalFields('clone-new-id', 'clone-new-title', 'clone-error', 'clone-modal-submit');
         document.getElementById('clone-modal').classList.add('open');
       }
 
@@ -992,7 +1103,7 @@
 
         const badges = makeEl('div', 'card-badges');
         if (diag.slideNumber) {
-          badges.appendChild(makeEl('span', 'pill pill-amber', 'Slide #' + String(diag.slideNumber).padStart(2, '0') + ' / 12'));
+          badges.appendChild(makeEl('span', 'pill pill-amber', 'Slide #' + String(diag.slideNumber).padStart(2, '0') + ' / 13'));
         }
         badges.appendChild(makeEl('span', diag.isCustom ? 'pill pill-purple' : 'pill pill-blue', diag.isCustom ? 'Cloned / Custom' : 'Blog Canonical'));
         const statusPill = makeEl('span', 'pill pill-green', 'Saved');
@@ -1088,16 +1199,31 @@
         };
         editorStates.set(diag.id, st);
 
-        // Action Toolbar (ALL Requested Diagram Controls)
+        // Action Toolbar (Progressive Disclosure: View/Export on left, Edit + Separated Sync & Manage menu on right)
         const actionBar = makeEl('div', 'action-bar');
         const leftActions = makeEl('div', 'action-group');
         const rightActions = makeEl('div', 'action-group');
 
-        const btnFullEdit = makeActionBtn('btn btn-sm btn-primary', '✏️ Full Edit Here', async function () {
+        const btnMaximize = makeActionBtn('btn btn-sm', '🔍 Expand Fullscreen', function () {
+          const isMax = card.classList.toggle('maximized');
+          btnMaximize.textContent = isMax ? '🗗 Restore Size' : '🔍 Expand Fullscreen';
+        }, 'btn-max-' + diag.id);
+        const dlSvg = makeLinkBtn('btn btn-sm', '⬇ .svg', diag.svgUrl, true);
+        const dlDrawio = makeLinkBtn('btn btn-sm', '⬇ .drawio', diag.drawioXmlUrl, false);
+        dlDrawio.setAttribute('download', diag.id + '.drawio');
+        const btnEditSlide = makeLinkBtn('btn btn-sm btn-slides', '📊 View Slide ↗', diag.slideEditUrl, true);
+        btnEditSlide.setAttribute('data-testid', 'btn-edit-slide-' + diag.id);
+
+        leftActions.appendChild(btnMaximize);
+        leftActions.appendChild(dlSvg);
+        leftActions.appendChild(dlDrawio);
+        leftActions.appendChild(btnEditSlide);
+
+        const btnFullEdit = makeActionBtn('btn btn-sm btn-primary', '✏️ Edit Diagram', async function () {
           st.editorOpen = !st.editorOpen;
           editorPanel.classList.toggle('open', st.editorOpen);
           previewStage.classList.toggle('hidden', st.editorOpen);
-          btnFullEdit.textContent = st.editorOpen ? '👁️ Preview Mode' : '✏️ Full Edit Here';
+          btnFullEdit.textContent = st.editorOpen ? '👁️ Preview Mode' : '✏️ Edit Diagram';
           if (st.editorOpen) {
             st.setStatus('Loading XML...', 'pill-amber');
             try {
@@ -1127,38 +1253,42 @@
           }
         }, 'btn-full-edit-' + diag.id);
 
-        const btnSave = makeActionBtn('btn btn-sm btn-success', '💾 Save', function () {
-          st.triggerSave(false);
-        }, 'btn-save-' + diag.id);
-
-        const btnClone = makeActionBtn('btn btn-sm btn-clone', '🧬 Clone', function () {
-          openCloneModal(st.diag);
-        }, 'btn-clone-' + diag.id);
-
-        const btnDelete = makeActionBtn('btn btn-sm btn-danger', '🗑️ Delete', function () {
-          openDeleteModal(st.diag);
-        }, 'btn-delete-' + diag.id);
-
-        leftActions.appendChild(btnFullEdit);
-        leftActions.appendChild(btnSave);
-        leftActions.appendChild(btnClone);
-        leftActions.appendChild(btnDelete);
-
-        // External Draw.io + Google Slides Editing & 2-Way Sync
-        const btnEditDrawio = makeLinkBtn('btn btn-sm btn-drawio', '📐 Edit in Draw.io ↗', diag.drawioStudioUrl, true);
+        const btnEditDrawio = makeLinkBtn('btn btn-sm btn-drawio', '📐 Draw.io Studio ↗', diag.drawioStudioUrl, true);
         btnEditDrawio.setAttribute('data-testid', 'btn-edit-drawio-' + diag.id);
 
-        const btnEditSlide = makeLinkBtn('btn btn-sm btn-slides', '📊 Edit on Slide ↗', diag.slideEditUrl, true);
-        btnEditSlide.setAttribute('data-testid', 'btn-edit-slide-' + diag.id);
+        // Separated Sync, Share Links & Destructive Actions popover
+        const moreDetails = document.createElement('details');
+        moreDetails.className = 'diag-more-menu';
+        const moreSummary = document.createElement('summary');
+        moreSummary.className = 'btn btn-sm';
+        moreSummary.textContent = '⚙️ Sync & Manage ▾';
+        moreSummary.setAttribute('title', 'Save, clone, 2-way Google Slides sync, copy shareable URLs, or delete diagram');
+        moreDetails.appendChild(moreSummary);
 
-        rightActions.appendChild(btnEditDrawio);
-        rightActions.appendChild(btnEditSlide);
+        const morePanel = makeEl('div', 'diag-more-panel');
+        morePanel.appendChild(makeEl('div', 'diag-more-sec-label', 'Edit & Duplicate'));
+
+        const btnSave = makeActionBtn('btn btn-sm btn-success', '💾 Save Changes', function () {
+          moreDetails.removeAttribute('open');
+          st.triggerSave(false);
+        }, 'btn-save-' + diag.id);
+        const btnClone = makeActionBtn('btn btn-sm btn-clone', '🧬 Clone Diagram', function () {
+          moreDetails.removeAttribute('open');
+          openCloneModal(st.diag);
+        }, 'btn-clone-' + diag.id);
+        morePanel.appendChild(btnSave);
+        morePanel.appendChild(btnClone);
 
         if (diag.can2WaySlideSync) {
-          const btnPushSlide = makeActionBtn('btn btn-sm', '⬆️ Push to Slide', function () {
+          morePanel.appendChild(makeEl('div', 'diag-more-divider'));
+          morePanel.appendChild(makeEl('div', 'diag-more-sec-label', 'Google Slides 2-Way Sync (Mutates Deck)'));
+          const btnPushSlide = makeActionBtn('btn btn-sm', '⬆️ Push to Google Slides', function () {
+            moreDetails.removeAttribute('open');
             st.triggerSave(true);
           }, 'btn-push-slide-' + diag.id);
-          const btnPullSlide = makeActionBtn('btn btn-sm', '⬇️ Pull from Slide', async function () {
+          btnPushSlide.setAttribute('title', 'Overwrite this diagram inside Google Slides with your saved portal version');
+          const btnPullSlide = makeActionBtn('btn btn-sm', '⬇️ Pull from Google Slides', async function () {
+            moreDetails.removeAttribute('open');
             st.setStatus('Pulling from Google Slides...', 'pill-amber');
             try {
               const out = await apiPost('/api/drawio/pull-unique', {
@@ -1176,36 +1306,47 @@
               showToast('Pull from Slide failed: ' + err.message, 'error');
             }
           }, 'btn-pull-slide-' + diag.id);
-          rightActions.appendChild(btnPushSlide);
-          rightActions.appendChild(btnPullSlide);
+          btnPullSlide.setAttribute('title', 'Fetch the latest edits from Google Slides back into this portal');
+          morePanel.appendChild(btnPushSlide);
+          morePanel.appendChild(btnPullSlide);
         }
 
-        const btnMaximize = makeActionBtn('btn btn-sm', '⛶ Maximize', function () {
-          const isMax = card.classList.toggle('maximized');
-          btnMaximize.textContent = isMax ? '🗗 Restore' : '⛶ Maximize';
-        }, 'btn-max-' + diag.id);
-        rightActions.appendChild(btnMaximize);
+        if (diag.compendiumSlideUrl) {
+          morePanel.appendChild(makeLinkBtn('btn btn-sm', '📑 Master 12-Slide Deck #' + (diag.compendiumSlideNumber || '') + ' ↗', diag.compendiumSlideUrl, true));
+        }
+
+        morePanel.appendChild(makeEl('div', 'diag-more-divider'));
+        morePanel.appendChild(makeEl('div', 'diag-more-sec-label', 'Copy Direct Share Links'));
+        morePanel.appendChild(makeActionBtn('btn btn-sm', '📋 Copy Google Slides URL', function () {
+          moreDetails.removeAttribute('open');
+          copyToClipboard(diag.slideEditUrl, 'Google Slides URL');
+        }, 'slide-url-' + diag.id));
+        morePanel.appendChild(makeActionBtn('btn btn-sm', '📋 Copy Draw.io App URL', function () {
+          moreDetails.removeAttribute('open');
+          copyToClipboard(diag.drawioAppUrl, 'Draw.io App URL');
+        }, 'drawio-app-url-' + diag.id));
+        morePanel.appendChild(makeActionBtn('btn btn-sm', '📋 Copy 2-Way Studio URL', function () {
+          moreDetails.removeAttribute('open');
+          copyToClipboard(diag.drawioStudioFullUrl || (window.location.origin + diag.drawioStudioUrl), '2-Way Studio URL');
+        }, 'drawio-studio-url-' + diag.id));
+
+        morePanel.appendChild(makeEl('div', 'diag-more-divider'));
+        morePanel.appendChild(makeEl('div', 'diag-more-sec-label', 'Danger Zone'));
+        const btnDelete = makeActionBtn('btn btn-sm btn-danger', '🗑️ Delete Diagram', function () {
+          moreDetails.removeAttribute('open');
+          openDeleteModal(st.diag);
+        }, 'btn-delete-' + diag.id);
+        morePanel.appendChild(btnDelete);
+
+        moreDetails.appendChild(morePanel);
+
+        rightActions.appendChild(btnFullEdit);
+        rightActions.appendChild(btnEditDrawio);
+        rightActions.appendChild(moreDetails);
 
         actionBar.appendChild(leftActions);
         actionBar.appendChild(rightActions);
         card.appendChild(actionBar);
-
-        // Direct Open-As-URL Strip (Slide URL + Draw.io URL + Studio URL + Download .drawio/.svg)
-        const urlStrip = makeEl('div', 'url-strip');
-        urlStrip.appendChild(buildUrlChip('Slide URL', diag.slideEditUrl, 'Google Slides URL', 'slide-url-' + diag.id));
-        urlStrip.appendChild(buildUrlChip('Draw.io URL', diag.drawioAppUrl, 'Draw.io App URL', 'drawio-app-url-' + diag.id));
-        urlStrip.appendChild(buildUrlChip('Studio URL', diag.drawioStudioFullUrl || (window.location.origin + diag.drawioStudioUrl), '2-Way Studio URL', 'drawio-studio-url-' + diag.id));
-
-        const dlDrawio = makeLinkBtn('btn btn-xs', '⬇ .drawio', diag.drawioXmlUrl, false);
-        dlDrawio.setAttribute('download', diag.id + '.drawio');
-        const dlSvg = makeLinkBtn('btn btn-xs', '⬇ .svg', diag.svgUrl, true);
-        urlStrip.appendChild(dlDrawio);
-        urlStrip.appendChild(dlSvg);
-
-        if (diag.compendiumSlideUrl) {
-          urlStrip.appendChild(makeLinkBtn('btn btn-xs', 'Approved 12-Slide Deck #' + (diag.compendiumSlideNumber || '') + ' ↗', diag.compendiumSlideUrl, true));
-        }
-        card.appendChild(urlStrip);
 
         // Preview Stage
         const previewStage = makeEl('div', 'preview-stage');
@@ -1270,7 +1411,7 @@
           st.editorOpen = false;
           editorPanel.classList.remove('open');
           previewStage.classList.remove('hidden');
-          btnFullEdit.textContent = '✏️ Full Edit Here';
+          btnFullEdit.textContent = '✏️ Edit Diagram';
         }));
 
         subbar.appendChild(tabWrap);
@@ -1344,14 +1485,21 @@
         const stats = payloadData.stats || {};
         const query = (elFilterInput.value || '').trim().toLowerCase();
 
-        document.title = blog.wsKey + ' Diagrams — ' + blog.title;
+        const partLabelMap = { WS1: 'Part 1', WS2: 'Part 2', WS3: 'Part 3', WS4: 'Part 4', WS5: 'Part 5', ATLAS: 'Proofs Atlas', ALL: 'Blog Series' };
+        const friendlyBack = partLabelMap[blog.wsKey] || blog.wsKey;
+        document.title = friendlyBack + ' Diagrams — ' + blog.title;
         elBackBlog.setAttribute('href', blog.blogPortalUrl);
-        elBackBlog.textContent = '← Back to ' + blog.wsKey + ' Blog';
+        elBackBlog.textContent = '← Back to ' + friendlyBack + (blog.wsKey && blog.wsKey.startsWith('WS') ? ' Blog' : '');
         elHdrBadge.textContent = blog.badge || (blog.wsKey + ' DIAGRAMS');
-        elHdrTitle.textContent = 'All Diagrams Used — ' + blog.title;
+        elHdrTitle.textContent = 'Diagrams — ' + blog.title;
         elHdrSubtitle.textContent = blog.subtitle;
         elLinkShots.setAttribute('href', blog.screenshotsPageUrl);
-        elLinkShots.textContent = '📸 All Screenshots Used (' + (stats.screenshotCount || 0) + ') ↗';
+        elLinkShots.textContent = 'Screenshots (' + (stats.screenshotCount || 0) + ')';
+        const elDiagActive = document.getElementById('link-diagrams-active');
+        if (elDiagActive) {
+          elDiagActive.setAttribute('href', blog.diagramsPageUrl || window.location.pathname);
+          elDiagActive.textContent = 'Diagrams (' + (stats.activeDiagramCount || 0) + ')';
+        }
 
         elStatActive.textContent = (stats.activeDiagramCount || 0) + ' Active Diagram(s)';
         elStatCustom.textContent = (stats.customDiagramCount || 0) + ' Cloned / Custom';
@@ -1432,16 +1580,58 @@
       elFilterInput.addEventListener('input', renderPage);
       document.getElementById('btn-reload-assets').addEventListener('click', loadAssets);
 
+      const SAFE_DIAG_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{1,95}$/;
+      function validateDiagModalFields(idInputId, titleInputId, errId, submitBtnId) {
+        const idEl = document.getElementById(idInputId);
+        const titleEl = document.getElementById(titleInputId);
+        const errEl = document.getElementById(errId);
+        const btn = document.getElementById(submitBtnId);
+        if (!idEl || !titleEl || !errEl || !btn) return false;
+        const vid = idEl.value.trim();
+        const vtitle = titleEl.value.trim();
+        const loadedList = (payloadData && Array.isArray(payloadData.diagrams)) ? payloadData.diagrams : [];
+        const existingIds = new Set(loadedList.map(function (d) { return String(d.id || '').toLowerCase(); }));
+        let msg = '';
+        let idBad = false;
+        let titleBad = false;
+        if (!vid) { msg = 'Diagram ID is required.'; idBad = true; }
+        else if (!SAFE_DIAG_ID_RE.test(vid)) { msg = 'ID must be 2–96 chars starting with a letter/number (only letters, numbers, -, _).'; idBad = true; }
+        else if (existingIds.has(vid.toLowerCase())) { msg = 'Diagram ID "' + vid + '" already exists. Choose a unique ID.'; idBad = true; }
+        else if (!vtitle) { msg = 'Diagram title is required.'; titleBad = true; }
+        idEl.style.borderColor = idBad ? '#dc2626' : '';
+        idEl.setAttribute('aria-invalid', idBad ? 'true' : 'false');
+        titleEl.style.borderColor = titleBad ? '#dc2626' : '';
+        titleEl.setAttribute('aria-invalid', titleBad ? 'true' : 'false');
+        errEl.textContent = msg;
+        errEl.style.display = msg ? 'block' : 'none';
+        btn.disabled = Boolean(msg);
+        return !msg;
+      }
+
+      ['clone-new-id', 'clone-new-title'].forEach(function (cid) {
+        document.getElementById(cid).addEventListener('input', function () {
+          validateDiagModalFields('clone-new-id', 'clone-new-title', 'clone-error', 'clone-modal-submit');
+        });
+      });
+      ['blank-new-id', 'blank-new-title'].forEach(function (cid) {
+        document.getElementById(cid).addEventListener('input', function () {
+          validateDiagModalFields('blank-new-id', 'blank-new-title', 'blank-error', 'blank-modal-submit');
+        });
+      });
+
       document.getElementById('clone-modal-close').addEventListener('click', closeAllModals);
       document.getElementById('clone-modal-cancel').addEventListener('click', closeAllModals);
       document.getElementById('clone-modal-submit').addEventListener('click', async function () {
         if (!pendingCloneDiagram) return;
+        if (!validateDiagModalFields('clone-new-id', 'clone-new-title', 'clone-error', 'clone-modal-submit')) return;
+        const submitBtn = document.getElementById('clone-modal-submit');
         const newId = document.getElementById('clone-new-id').value.trim();
         const newTitle = document.getElementById('clone-new-title').value.trim();
         const targetSlug = document.getElementById('clone-target-blog').value;
         const newCaption = document.getElementById('clone-new-caption').value.trim();
         const errEl = document.getElementById('clone-error');
         errEl.style.display = 'none';
+        submitBtn.disabled = true;
         try {
           await apiPost('/api/blog-diagrams/clone', {
             sourceId: pendingCloneDiagram.id,
@@ -1459,6 +1649,7 @@
         } catch (err) {
           errEl.textContent = err.message;
           errEl.style.display = 'block';
+          submitBtn.disabled = false;
         }
       });
 
@@ -1467,18 +1658,20 @@
         document.getElementById('blank-new-id').value = (activeSlug === 'all' ? 'ws1' : activeSlug) + '-custom-diagram-' + ts;
         document.getElementById('blank-new-title').value = 'New ' + activeSlug.toUpperCase() + ' Architecture Diagram';
         document.getElementById('blank-new-caption').value = '';
-        const errEl = document.getElementById('blank-error');
-        errEl.style.display = 'none';
+        validateDiagModalFields('blank-new-id', 'blank-new-title', 'blank-error', 'blank-modal-submit');
         document.getElementById('blank-modal').classList.add('open');
       });
       document.getElementById('blank-modal-close').addEventListener('click', closeAllModals);
       document.getElementById('blank-modal-cancel').addEventListener('click', closeAllModals);
       document.getElementById('blank-modal-submit').addEventListener('click', async function () {
+        if (!validateDiagModalFields('blank-new-id', 'blank-new-title', 'blank-error', 'blank-modal-submit')) return;
+        const submitBtn = document.getElementById('blank-modal-submit');
         const newId = document.getElementById('blank-new-id').value.trim();
         const title = document.getElementById('blank-new-title').value.trim();
         const caption = document.getElementById('blank-new-caption').value.trim();
         const errEl = document.getElementById('blank-error');
         errEl.style.display = 'none';
+        submitBtn.disabled = true;
         try {
           await apiPost('/api/blog-diagrams/create', {
             newId: newId,
@@ -1492,6 +1685,7 @@
         } catch (err) {
           errEl.textContent = err.message;
           errEl.style.display = 'block';
+          submitBtn.disabled = false;
         }
       });
 
@@ -1499,7 +1693,9 @@
       document.getElementById('delete-modal-cancel').addEventListener('click', closeAllModals);
       document.getElementById('delete-modal-confirm').addEventListener('click', async function () {
         if (!pendingDeleteDiagram) return;
+        const delBtn = document.getElementById('delete-modal-confirm');
         const diag = pendingDeleteDiagram;
+        delBtn.disabled = true;
         try {
           await apiPost('/api/blog-diagrams/delete', {
             slug: activeSlug === 'all' ? (diag.slug || 'ws1') : activeSlug,
@@ -1510,6 +1706,8 @@
           await loadAssets();
         } catch (err) {
           showToast('Delete failed: ' + err.message, 'error');
+        } finally {
+          delBtn.disabled = false;
         }
       });
 
@@ -1526,5 +1724,6 @@
       loadAssets();
     })();
   </script>
+  <script src="/universal_feedback_widget.js" data-app-id="ge-blogs" data-app-name="Google Cloud Architecture Guides (ge-blogs)" defer></script>
 </body>
 </html>

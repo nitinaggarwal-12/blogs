@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="__CSRF_TOKEN__" />
   <title>2-Way Draw.io ↔ Google Slides Sync Studio &amp; Interactive Flow Player</title>
   <style>
     :root {
@@ -43,6 +44,7 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       z-index: 10;
     }
+    .left-group select { min-width: 185px; max-width: 280px; text-overflow: ellipsis; }
     .left-group {
       display: flex;
       align-items: center;
@@ -244,6 +246,10 @@
 <body>
   <header class="topbar">
     <div class="left-group">
+      <a href="/" class="mode-btn" style="text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#0f172a;white-space:nowrap;flex-shrink:0;" title="Landing Page &amp; Product Guide">Home</a>
+      <a href="/hub" class="mode-btn" style="text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#0f172a;white-space:nowrap;flex-shrink:0;" title="Open Portal Hub">Portal Hub</a>
+      <a href="/catalog" class="mode-btn" style="text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#0f172a;white-space:nowrap;flex-shrink:0;" title="Browse All Blogs">All Blogs</a>
+      <a href="/hub?tab=diagrams" class="mode-btn" style="text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#0f172a;white-space:nowrap;flex-shrink:0;" title="Back to Diagrams Atlas">&#8592; Diagrams Atlas</a>
       <div class="mode-switch">
         <button class="mode-btn" id="modeEditorBtn">✏️ 2-Way Draw.io Editor</button>
         <button class="mode-btn active" id="modeHybridBtn">✨ Interactive Flow Player</button>
@@ -568,26 +574,55 @@
         setStatus("🟢 2-Way Sync Ready", false);
       }
 
+      let liveCsrfToken = ((document.querySelector('meta[name="csrf-token"]') || {}).content || "").trim();
+      async function refreshLiveCsrfToken() {
+        try {
+          const r = await fetch(window.location.pathname + window.location.search, { credentials: "same-origin", cache: "no-store", headers: { Accept: "text/html" } });
+          if (!r.ok) return "";
+          const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+          const m = doc.querySelector('meta[name="csrf-token"]');
+          const fresh = (m && m.getAttribute("content") || "").trim();
+          if (fresh) {
+            liveCsrfToken = fresh;
+            const cur = document.querySelector('meta[name="csrf-token"]');
+            if (cur) cur.setAttribute("content", fresh);
+          }
+          return fresh;
+        } catch (_e) {
+          return "";
+        }
+      }
+      async function postWithCsrf(url, payload, _retried) {
+        const res = await fetch(url, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-Portal-CSRF": liveCsrfToken },
+          body: JSON.stringify(payload)
+        });
+        const out = await res.json().catch(function () { return { status: "error", error: "HTTP " + res.status }; });
+        if (res.status === 403 && out && out.code === "CSRF_INVALID" && !_retried) {
+          const fresh = await refreshLiveCsrfToken();
+          if (fresh) return postWithCsrf(url, payload, true);
+        }
+        if (!res.ok || out.status === "error") {
+          throw new Error(out.error || ("HTTP " + res.status));
+        }
+        return out;
+      }
+
       async function pushXmlToBackend(xmlToSave, reason) {
         if (!xmlToSave || isPushing) return;
         isPushing = true;
+        if (btnPushToSlides) btnPushToSlides.disabled = true;
         currentXml = xmlToSave;
         setStatus("☁️ Syncing " + currentDiagramId + " → Google Slides (" + reason + ")...", true);
         try {
-          const res = await fetch("/api/drawio/sync-unique", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              id: currentDiagramId,
-              compSlide: activeCompSlide || "",
-              xml: xmlToSave,
-              syncGoogleSlides: true
-            })
+          const out = await postWithCsrf("/api/drawio/sync-unique", {
+            id: currentDiagramId,
+            compSlide: activeCompSlide || "",
+            xml: xmlToSave,
+            syncGoogleSlides: true
           });
-          const out = await res.json();
-          if (!res.ok || out.status === "error") {
-            throw new Error(out.error || ("HTTP " + res.status));
-          }
           if (out.manifestVersion) lastKnownVersion = out.manifestVersion;
           setStatus(
             out.googleSlidesSynced
@@ -599,11 +634,12 @@
           setStatus("⚠️ Sync error: " + err.message, true);
         } finally {
           isPushing = false;
+          if (btnPushToSlides) btnPushToSlides.disabled = false;
         }
       }
 
       window.addEventListener("message", function (evt) {
-        if (evt.origin && evt.origin !== "https://embed.diagrams.net" && evt.origin !== window.location.origin) return;
+        if (evt.origin !== "https://embed.diagrams.net" && evt.origin !== window.location.origin) return;
         if (!evt.data || typeof evt.data !== "string") return;
         let msg;
         try { msg = JSON.parse(evt.data); } catch (e) { return; }
@@ -618,7 +654,7 @@
               action: "load",
               xml: currentXml,
               autosave: 1
-            }), "*");
+            }), "https://embed.diagrams.net");
           }
         } else if (msg.event === "autosave" && msg.xml) {
           currentXml = msg.xml;
@@ -643,23 +679,22 @@
         if (currentXml) pushXmlToBackend(currentXml, "1-click push");
       });
 
+      let isPulling = false;
       btnPullFromSlides.addEventListener("click", async function () {
+        if (isPulling) return;
+        isPulling = true;
+        btnPullFromSlides.disabled = true;
         setStatus("⬇️ Pulling live edits from Google Slides for " + currentDiagramId + "...", true);
         try {
-          const res = await fetch("/api/drawio/pull-unique", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ id: currentDiagramId, compSlide: activeCompSlide || "" })
-          });
-          const out = await res.json();
-          if (!res.ok || out.status === "error") {
-            throw new Error(out.error || ("HTTP " + res.status));
-          }
+          const out = await postWithCsrf("/api/drawio/pull-unique", { id: currentDiagramId, compSlide: activeCompSlide || "" });
           await loadDiagramData(currentDiagramId, true);
           const count = out.changesCount || out.changedCount || 0;
           setStatus(count > 0 ? ("✅ Pulled " + count + " edit(s) from Google Slides") : "✅ Up to date (0 diffs)", false);
         } catch (err) {
           setStatus("⚠️ Pull error: " + err.message, true);
+        } finally {
+          isPulling = false;
+          btnPullFromSlides.disabled = false;
         }
       });
 

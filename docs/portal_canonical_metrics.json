@@ -33,32 +33,32 @@
       "description": "Comprehensive visual decks synced 1:1 with Google Slides Cloud Viewer",
       "decks": {
         "WS1": {
-          "title": "Part 1 \u2014 Multi-Tenant Reference Architecture & Disaggregated Brain",
+          "title": "Part 1 — Multi-Tenant Reference Architecture & Disaggregated Brain",
           "file": "slides/ws1-12slide-visual-deck.pptx",
           "slides": 12
         },
         "WS2": {
-          "title": "Part 2 \u2014 Pattern A: Shared Multi-Tenant Pool",
+          "title": "Part 2 — Pattern A: Shared Multi-Tenant Pool",
           "file": "slides/ws2-12slide-visual-deck.pptx",
-          "slides": 10
+          "slides": 12
         },
         "WS3": {
-          "title": "Part 3 \u2014 Pattern B: Dedicated Sovereign Silo Vaults",
+          "title": "Part 3 — Pattern B: Dedicated Sovereign Silo Vaults",
           "file": "slides/ws3-12slide-visual-deck.pptx",
           "slides": 9
         },
         "WS4": {
-          "title": "Part 4 \u2014 Pattern C: Hybrid PSC Router & Zero-Downtime Upgrade",
+          "title": "Part 4 — Pattern C: Hybrid PSC Router & Zero-Downtime Upgrade",
           "file": "slides/ws4-12slide-visual-deck.pptx",
           "slides": 11
         },
         "WS5": {
-          "title": "Part 5 \u2014 Topology Decision Guide & Multi-Agent Catalog",
+          "title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog",
           "file": "slides/ws5-12slide-visual-deck.pptx",
           "slides": 11
         },
         "ALL": {
-          "title": "Master Synthesis \u2014 End-to-End Multi-Tenancy & Disaggregated Brain Guide",
+          "title": "Master Synthesis — End-to-End Multi-Tenancy & Disaggregated Brain Guide",
           "file": "slides/geap-multi-tenancy-all-workstreams-editable-slides.pptx",
           "slides": 25
         }
@@ -69,27 +69,27 @@
       "description": "Compact 3-act executive briefing decks (12-15 slides each) for rapid architecture review",
       "decks": {
         "WS1": {
-          "title": "Part 1 \u2014 Compact 3-Act Reference Briefing",
+          "title": "Part 1 — Compact 3-Act Reference Briefing",
           "file": "slides/ws1-reference-architecture-editable-slides.pptx",
           "slides": 15
         },
         "WS2": {
-          "title": "Part 2 \u2014 Compact 3-Act Briefing",
+          "title": "Part 2 — Compact 3-Act Briefing",
           "file": "slides/ws2-pattern-a-pooled-editable-slides.pptx",
           "slides": 12
         },
         "WS3": {
-          "title": "Part 3 \u2014 Compact 3-Act Briefing",
+          "title": "Part 3 — Compact 3-Act Briefing",
           "file": "slides/ws3-pattern-b-siloed-editable-slides.pptx",
           "slides": 12
         },
         "WS4": {
-          "title": "Part 4 \u2014 Compact 3-Act Briefing",
+          "title": "Part 4 — Compact 3-Act Briefing",
           "file": "slides/ws4-pattern-c-hybrid-editable-slides.pptx",
           "slides": 12
         },
         "WS5": {
-          "title": "Part 5 \u2014 Compact 3-Act Briefing",
+          "title": "Part 5 — Compact 3-Act Briefing",
           "file": "slides/ws5-wrap-up-editable-slides.pptx",
           "slides": 12
         },
@@ -120,32 +120,32 @@
     },
     "supplementary_executiveDecks": {
       "WS1_EXEC": {
-        "title": "Part 1 \u2014 Executive Architecture Briefing",
+        "title": "Part 1 — Executive Architecture Briefing",
         "file": "slides/ws1-executive-architecture-11slide-deck.pptx",
         "slides": 13
       },
       "WS2_EXEC": {
-        "title": "Part 2 \u2014 Pattern A Executive Architecture Briefing",
+        "title": "Part 2 — Pattern A Executive Architecture Briefing",
         "file": "slides/ws2-executive-architecture-10slide-deck.pptx",
         "slides": 12
       },
       "WS3_EXEC": {
-        "title": "Part 3 \u2014 Pattern B Executive Architecture Briefing",
+        "title": "Part 3 — Pattern B Executive Architecture Briefing",
         "file": "slides/ws3-executive-architecture-10slide-deck.pptx",
         "slides": 12
       },
       "WS4_EXEC": {
-        "title": "Part 4 \u2014 Pattern C Executive Architecture Briefing",
+        "title": "Part 4 — Pattern C Executive Architecture Briefing",
         "file": "slides/ws4-executive-architecture-10slide-deck.pptx",
         "slides": 12
       },
       "WS5_EXEC": {
-        "title": "Part 5 \u2014 Decision Capstone Executive Briefing",
+        "title": "Part 5 — Decision Capstone Executive Briefing",
         "file": "slides/ws5-executive-architecture-10slide-deck.pptx",
         "slides": 12
       },
       "WS1_SOLUTION": {
-        "title": "Part 1 \u2014 Executive Solution Architecture Deck",
+        "title": "Part 1 — Executive Solution Architecture Deck",
         "file": "slides/ws1-executive-solution-deck.pptx",
         "slides": 16
       },
@@ -160,7 +160,7 @@
         "slides": 16
       },
       "ATLAS": {
-        "title": "10-SaaS Multi-Cloud Visual Verification Atlas (19 Retina Captures \u2022 9/9 Pairs)",
+        "title": "10-SaaS Multi-Cloud Visual Verification Atlas (19 Retina Captures • 9/9 Pairs)",
         "file": "slides/saas-10-visual-verification-atlas-16slide-deck.pptx",
         "slides": 17
       }
@@ -200,7 +200,7 @@
       "evaluationsPassed": 10,
       "evaluationsTotal": 10,
       "consensusMeanScore": 99.94,
-      "reconciliationNotes": "Same-Family Pro + Flash (`gemini-2.5-pro` + `gemini-2.5-flash`, single Google Gemini family \u2014 not independent vendor-family separation). Both awarded 99.94% rubric-weighted PASS across all 6 rubric dimensions on full un-truncated markdown content across all 5 blogs.",
+      "reconciliationNotes": "Same-Family Pro + Flash (`gemini-2.5-pro` + `gemini-2.5-flash`, single Google Gemini family — not independent vendor-family separation). Both awarded 99.94% rubric-weighted PASS across all 6 rubric dimensions on full un-truncated markdown content across all 5 blogs.",
       "judgeArchitecture": "Same-Family Pro + Flash (`gemini-2.5-pro` + `gemini-2.5-flash`)"
     },
     "fiveHopUnitAssertions": 28,
@@ -252,7 +252,7 @@
           "saasId": "SAAS-04",
           "name": "Veeva Vault RIM (21 CFR Part 11 GxP)",
           "targetId": "TWQU0KSRVF",
-          "channel": "Enterprise Sales-Assisted Only (No Self-Service Marketplace Trial) \u2014 Backed by GCP Integration Connectors",
+          "channel": "Enterprise Sales-Assisted Only (No Self-Service Marketplace Trial) — Backed by GCP Integration Connectors",
           "billing": "Enterprise MSA Only"
         },
         {
@@ -284,7 +284,7 @@
           "saasId": "SAAS-08",
           "name": "Workday Enterprise HCM & RaaS",
           "targetId": "RAOTMUMJTZ",
-          "channel": "Enterprise Sales-Assisted Only (No Self-Service Marketplace Trial) \u2014 Backed by GCP Integration Connectors",
+          "channel": "Enterprise Sales-Assisted Only (No Self-Service Marketplace Trial) — Backed by GCP Integration Connectors",
           "billing": "Enterprise MSA Only"
         },
         {

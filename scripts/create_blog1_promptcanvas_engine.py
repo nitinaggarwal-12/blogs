@@ -5,9 +5,9 @@ Architecture Diagram Engine (compoundPromptToDiagramEngine).
 
 Pipeline per diagram:
   Stage 1: Live Google Search web grounding brief (shared from blog Stage 0)
-  Stage 2: High-thinking architecture plan + 16:9 flat-2D visual blueprint prompt (gemini-2.5-pro)
-  Stage 3: 16:9 flat-2D reference architecture image generation (gemini-2.5-flash-image via Vertex AI IAM or Gemini API key)
-  Stage 4: Multimodal 1:1 image-to-Draw.io scene decompiler (gemini-2.5-pro, box_2d 0..1000)
+  Stage 2: Medium/high-thinking architecture plan + 16:9 flat-2D visual blueprint prompt (gemini-4-neon)
+  Stage 3: 16:9 flat-2D reference architecture image generation (gemini-3-pro-image via Vertex AI IAM)
+  Stage 4: Multimodal 1:1 image-to-Draw.io scene decompiler (gemini-4-neon, box_2d 0..1000)
            -> Proportional mxGraphModel XML compiler (URL-encoded official GCP SVG vector icons,
               zero overlaps, parent-enclosing micro-polish, orthogonalized bendPoints,
               edgeStyle=none;rounded=1; per PromptCanvas Pillar 9)
@@ -53,7 +53,7 @@ _cc = _load_canonical_compiler()
 DEFAULT_CANVAS_W = 1600
 DEFAULT_CANVAS_H = 900
 IMAGE_MODEL_ID = "gemini-3-pro-image"
-IMAGE_MODEL_FALLBACKS = ("gemini-3-pro-image", "gemini-3.1-flash-image", "gemini-2.5-flash-image")
+IMAGE_MODEL_FALLBACKS = ("gemini-3-pro-image", "gemini-3.1-flash-image")
 PLAN_MODEL_ID = "gemini-4-neon"
 VISION_MODEL_ID = "gemini-4-neon"
 
@@ -244,7 +244,9 @@ def _vertex_or_dev_request(
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {token}"}
 
     last_err = ""
-    for attempt in range(2):
+    attempt = 0
+    refreshed_401 = False
+    while attempt < 2:
         req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout_s) as resp:
@@ -256,13 +258,24 @@ def _vertex_or_dev_request(
             except Exception:
                 pass
             last_err = f"HTTP {exc.code}: {msg}"
+            if exc.code == 401 and not eff_key and not refreshed_401:
+                refreshed_401 = True
+                try:
+                    fresh_tok = get_bearer_token(force_refresh=True)  # type: ignore[call-arg]
+                except TypeError:
+                    fresh_tok = get_bearer_token()
+                if fresh_tok:
+                    headers["Authorization"] = f"Bearer {fresh_tok}"
+                    continue
             if exc.code in (429, 500, 502, 503, 504) and attempt == 0:
+                attempt += 1
                 time.sleep(2.0)
                 continue
             raise RuntimeError(f"PromptCanvas {model} call failed: {last_err}") from None
         except Exception as exc:
             last_err = str(exc)[:240]
             if attempt == 0:
+                attempt += 1
                 time.sleep(1.5)
                 continue
             raise RuntimeError(f"PromptCanvas {model} transport failed: {last_err}") from None
@@ -333,14 +346,14 @@ def plan_diagram_visual_prompt(
         p_cfg: Dict[str, Any] = {
             "maxOutputTokens": 8192,
             "responseMimeType": "application/json",
-            "thinkingConfig": {"thinkingLevel": "LOW"},
+            "thinkingConfig": {"thinkingLevel": "MEDIUM"},
         }
     elif p_model.startswith("gemini-3"):
         p_cfg = {
             "temperature": 0.2,
             "maxOutputTokens": 8192,
             "responseMimeType": "application/json",
-            "thinkingConfig": {"thinkingLevel": "LOW"},
+            "thinkingConfig": {"thinkingLevel": "MEDIUM"},
         }
     else:
         p_cfg = {
@@ -377,7 +390,7 @@ def plan_diagram_visual_prompt(
 
 
 # =============================================================================
-# STAGE 3: 16:9 REFERENCE ARCHITECTURE IMAGE GENERATION (gemini-2.5-flash-image)
+# STAGE 3: 16:9 REFERENCE ARCHITECTURE IMAGE GENERATION (gemini-3-pro-image)
 # =============================================================================
 def generate_reference_image(
     *,
@@ -456,7 +469,7 @@ def generate_reference_image(
 
 
 # =============================================================================
-# STAGE 4: MULTIMODAL 1:1 IMAGE -> DRAW.IO SCENE DECOMPILATION (gemini-2.5-pro)
+# STAGE 4: MULTIMODAL 1:1 IMAGE -> DRAW.IO SCENE DECOMPILATION (gemini-4-neon)
 # =============================================================================
 def decompile_image_to_scene(
     *,

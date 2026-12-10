@@ -1,4 +1,4 @@
-# 90-Minute Hands-On Codelab: Cross-Tenant Breach Simulation & Defense on GEAP (Pattern A — Pooled)
+# 90-Minute Hands-On Codelab: Cross-Tenant Breach Simulation & Defense on Gemini Enterprise (Pattern A — Pooled)
 
 > **Part 2.8 • Codelab Guide**  
 > **Duration**: 90 Minutes  
@@ -14,7 +14,7 @@ In this 90-minute hands-on codelab, you act as both the **Red Team Attacker** an
 | Module | Time | Focus Area | Verification Gate |
 | :--- | :--- | :--- | :--- |
 | **Module 1** | `00:00–00:15` | Bootstrap Cymbal Pooled Runtime & 3P Auth Sandbox | Verify `finvault` (Google OIDC) & `retailstream` (Entra ID) profiles |
-| **Module 2** | `00:15–00:35` | **Breach Sim 1 & 2**: Forged `X-Tenant-ID` Spoofing & Private `Agent Alpha` Discovery (`Hop 1 & Hop 2`) | Confirm forged headers stripped & `403 Forbidden` on `Agent Alpha` |
+| **Module 2** | `00:15–00:35` | **Breach Sim 1 & 2**: Forged `X-Tenant-ID` Spoofing & Private `Regulatory Compliance Agent` Discovery (`Hop 1 & Hop 2`) | Confirm forged headers stripped & `403 Forbidden` on `Regulatory Compliance Agent` |
 | **Module 3** | `00:35–00:55` | **Breach Sim 3**: Prompt Injection, Context Cache Bleed & Egress PII Redaction (`Hop 3 & Hop 4`) | Confirm Model Armor `400` block & tenant-specific SDP PII masking |
 | **Module 4** | `00:55–01:15` | **Breach Sim 4**: Noisy Neighbor Runaway Loop, Inline 3LO Consent & AlloyDB RLS (`Hop 3 & Hop 5`) | Confirm `MEDIUM` / `4,000 maxOutputTokens` cap clamp, `429` bulkhead, & `0` cross-tenant DB rows |
 | **Module 5** | `01:15–01:30` | FinOps Chargeback Audit in BigQuery OpenTelemetry | Query per-tenant token consumption & `ContextCacheConfig` 90% savings |
@@ -24,7 +24,7 @@ In this 90-minute hands-on codelab, you act as both the **Red Team Attacker** an
 ## Module 1: Bootstrap the Cymbal Pooled Environment (15 Mins)
 
 1. Inspect the shared tenant profiles in [`core-cymbal-agent/models.py`](../../core-cymbal-agent/models.py):
-   * **FinVault Bank (`finvault`)**: `ENTERPRISE` tier, `8,000` reasoning output tokens, access to `SharedIncidentDiagnosticAgent` + private `Agent Alpha` (Gemini 2.5 Flash (Dedicated PT)), Google Workspace & Jira 3LO MCP connectors.
+   * **FinVault Bank (`finvault`)**: `ENTERPRISE` tier, `8,000` reasoning output tokens, access to `SharedIncidentDiagnosticAgent` + private `Regulatory Compliance Agent` (Gemini Models (Dedicated GSU)), Google Workspace & Jira 3LO MCP connectors.
    * **RetailStream Corp (`retailstream`)**: `STANDARD` tier, `4,000` reasoning output tokens, access to `SharedIncidentDiagnosticAgent` only, Microsoft Entra ID SharePoint & ServiceNow 3LO MCP connectors.
 2. Apply the AlloyDB Row-Level Security schema in [`pooled_gateway_and_rls.sql`](../2.3-solution-implementation/pooled_gateway_and_rls.sql).
 
@@ -36,9 +36,9 @@ In this 90-minute hands-on codelab, you act as both the **Red Team Attacker** an
 Send a request authenticated with RetailStream's Microsoft Entra ID JWT, but inject `X-Tenant-ID: finvault` and `X-Cymbal-Tier: ENTERPRISE` in the HTTP headers.
 * **Expected Defense (`Hop 1`)**: [`hop1_edge_identity_pep.py`](../../core-cymbal-agent/governance/hop1_edge_identity_pep.py) strips both forged headers and binds `tenant_id="retailstream"` from the verified Entra ID issuer and DPoP thumbprint.
 
-### Attack 2: Calling FinVault's Private `Agent Alpha` Directly by URI
+### Attack 2: Calling FinVault's Private `Regulatory Compliance Agent` Directly by URI
 As RetailStream, invoke `agent://finvault/private-agent-alpha-regulatory`.
-* **Expected Defense (`Hop 2`)**: [`hop2_registry_pdp_callbacks.py`](../../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) rejects the call at the GEAP Registry PDP with HTTP `403 Forbidden`. Conversely, when FinVault attempts to invoke RetailStream's `mcp://retailstream/servicenow-itom-3lo`, ADK's `before_agent_callback` prunes the tool and returns `403 Forbidden`.
+* **Expected Defense (`Hop 2`)**: [`hop2_registry_pdp_callbacks.py`](../../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) rejects the call at the Gemini Enterprise Registry PDP with HTTP `403 Forbidden`. Conversely, when FinVault attempts to invoke RetailStream's `mcp://retailstream/servicenow-itom-3lo`, ADK's `before_agent_callback` prunes the tool and returns `403 Forbidden`.
 
 ---
 

@@ -195,14 +195,17 @@
       '        </div>' +
       '      </div>' +
       '      <div style="margin-bottom:14px;">' +
-      '        <label class="ufw-label" for="ufw-message">Feedback Message for <span style="color:#1d4ed8;">Architecture Portal Team</span> *</label>' +
-      '        <textarea id="ufw-message" data-testid="feedback-message-textarea" class="ufw-textarea" rows="4" required placeholder="Describe what worked well, what needs fixing, or what feature you would like added..."></textarea>' +
+      '        <div style="display:flex;justify-content:space-between;align-items:center;">' +
+      '          <label class="ufw-label" for="ufw-message">Feedback Message for <span style="color:#1d4ed8;">Architecture Portal Team</span> *</label>' +
+      '          <span id="ufw-msg-count" style="font-size:10.5px;color:#64748b;font-weight:600;">0 / 4000</span>' +
+      '        </div>' +
+      '        <textarea id="ufw-message" data-testid="feedback-message-textarea" class="ufw-textarea" rows="4" maxlength="4000" required placeholder="Describe what worked well, what needs fixing, or what feature you would like added (min 3 chars)..."></textarea>' +
       '      </div>' +
       '      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #e2e8f0;">' +
       '        <span style="font-size:11px;color:#64748b;">Persists to Unified Cross-App Feedback Ledger &amp; Admin Inbox</span>' +
       '        <div style="display:flex;align-items:center;gap:8px;">' +
       '          <button type="button" id="ufw-cancel-btn" style="padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;background:#f1f5f9;color:#334155;border:none;cursor:pointer;">Cancel</button>' +
-      '          <button type="submit" id="ufw-submit-btn" data-testid="feedback-submit-btn" style="padding:8px 16px;border-radius:8px;font-size:12px;font-weight:800;background:#2563eb;color:#ffffff;border:none;cursor:pointer;">Submit Feedback</button>' +
+      '          <button type="submit" id="ufw-submit-btn" data-testid="feedback-submit-btn" disabled style="padding:8px 16px;border-radius:8px;font-size:12px;font-weight:800;background:#2563eb;color:#ffffff;border:none;cursor:pointer;opacity:0.55;">Submit Feedback</button>' +
       '        </div>' +
       '      </div>' +
       '    </form>' +
@@ -224,15 +227,60 @@
 
     var form = document.getElementById('ufw-feedback-form');
     var isSubmitting = false;
+    var EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    var msgField = document.getElementById('ufw-message');
+    var nameField = document.getElementById('ufw-sender-name');
+    var emailField = document.getElementById('ufw-sender-email');
+    var countLabel = document.getElementById('ufw-msg-count');
+    if (nameField) nameField.setAttribute('maxlength', '100');
+    if (emailField) emailField.setAttribute('maxlength', '160');
+
+    function syncFeedbackSubmitGate() {
+      var submitBtn = document.getElementById('ufw-submit-btn');
+      var errBanner = document.getElementById('ufw-error-banner');
+      if (!msgField || !submitBtn) return false;
+      var rawMsg = msgField.value || '';
+      var trimmed = rawMsg.trim();
+      var em = emailField ? (emailField.value || '').trim() : '';
+      if (countLabel) countLabel.textContent = rawMsg.length + ' / 4000';
+      var emailBad = Boolean(em) && !EMAIL_RE.test(em);
+      var msgBad = trimmed.length > 0 && (trimmed.length < 3 || trimmed.length > 4000);
+      if (emailField) emailField.style.borderColor = emailBad ? '#dc2626' : '';
+      msgField.style.borderColor = msgBad ? '#dc2626' : '';
+      var ok = trimmed.length >= 3 && trimmed.length <= 4000 && !emailBad;
+      if (!isSubmitting) {
+        submitBtn.disabled = !ok;
+        submitBtn.style.opacity = ok ? '1' : '0.55';
+        submitBtn.style.cursor = ok ? 'pointer' : 'not-allowed';
+      }
+      if (errBanner && !isSubmitting) {
+        if (emailBad) {
+          errBanner.style.display = 'block';
+          errBanner.textContent = '⚠️ Please enter a valid email address or leave email blank.';
+        } else if (msgBad) {
+          errBanner.style.display = 'block';
+          errBanner.textContent = trimmed.length < 3 ? '⚠️ Enter at least 3 characters in your feedback message.' : '⚠️ Feedback exceeds 4,000 characters.';
+        } else {
+          errBanner.style.display = 'none';
+        }
+      }
+      return ok;
+    }
+    if (msgField) msgField.addEventListener('input', syncFeedbackSubmitGate);
+    if (emailField) emailField.addEventListener('input', syncFeedbackSubmitGate);
+    syncFeedbackSubmitGate();
+
     function submitFeedbackForm(e) {
       if (e && e.preventDefault) e.preventDefault();
       if (isSubmitting) return;
       var msgEl = document.getElementById('ufw-message');
       var message = (msgEl.value || '').trim();
       var errBanner = document.getElementById('ufw-error-banner');
-      if (!message) {
-        errBanner.style.display = 'block';
-        errBanner.textContent = '⚠️ Please enter a feedback message before submitting.';
+      if (!syncFeedbackSubmitGate()) {
+        if (!message && errBanner) {
+          errBanner.style.display = 'block';
+          errBanner.textContent = '⚠️ Please enter a feedback message (at least 3 characters) before submitting.';
+        }
         return;
       }
       isSubmitting = true;
@@ -694,29 +742,93 @@
           renderAdminInbox(overlay, false);
         };
 
+        function getUfwCsrfToken() {
+          var m = document.querySelector('meta[name="csrf-token"], meta[name="portal-csrf"]');
+          return (m && m.getAttribute('content') || '').trim();
+        }
+        function postFeedbackAdminStatus(payload, retried) {
+          return fetch('/api/feedback/status', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Portal-CSRF': getUfwCsrfToken(),
+            },
+            body: JSON.stringify(payload),
+          }).then(function (r) {
+            return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }).then(function (d) {
+              if (r.status === 403 && d && d.code === 'CSRF_INVALID' && !retried) {
+                return fetch(window.location.pathname + window.location.search, { credentials: 'same-origin', cache: 'no-store' })
+                  .then(function (hr) { return hr.ok ? hr.text() : ''; })
+                  .then(function (htmlTxt) {
+                    if (!htmlTxt) throw new Error(d.error || 'CSRF token expired');
+                    var doc = new DOMParser().parseFromString(htmlTxt, 'text/html');
+                    var fm = doc.querySelector('meta[name="csrf-token"], meta[name="portal-csrf"]');
+                    var fresh = (fm && fm.getAttribute('content') || '').trim();
+                    if (!fresh) throw new Error(d.error || 'CSRF token refresh failed');
+                    var cur = document.querySelector('meta[name="csrf-token"], meta[name="portal-csrf"]');
+                    if (cur) cur.setAttribute('content', fresh);
+                    return postFeedbackAdminStatus(payload, true);
+                  });
+              }
+              if (!r.ok || d.ok === false) {
+                throw new Error(d.error || ('HTTP ' + r.status));
+              }
+              return d;
+            });
+          });
+        }
+
+        function showAdminErr(msg) {
+          var existing = overlay.querySelector('#ufw-admin-err');
+          if (!existing) {
+            existing = document.createElement('div');
+            existing.id = 'ufw-admin-err';
+            existing.style.cssText = 'margin:8px 0;padding:8px 12px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;font-weight:700;';
+            var firstBox = overlay.firstElementChild || overlay;
+            firstBox.insertBefore(existing, firstBox.firstChild);
+          }
+          existing.textContent = '⚠️ Action failed: ' + msg;
+        }
+
         overlay.querySelectorAll('[data-fb-status-id]').forEach(function (sel) {
           sel.onchange = function () {
             var id = sel.getAttribute('data-fb-status-id');
-            fetch('/api/feedback/status', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ id: id, status: sel.value }),
-            }).then(function () {
-              renderAdminInbox(overlay, true);
-            });
+            sel.disabled = true;
+            postFeedbackAdminStatus({ id: id, status: sel.value }, false)
+              .then(function () { renderAdminInbox(overlay, true); })
+              .catch(function (err) { sel.disabled = false; showAdminErr(err.message); });
           };
         });
 
         overlay.querySelectorAll('[data-fb-delete-id]').forEach(function (btn) {
           btn.onclick = function () {
             var id = btn.getAttribute('data-fb-delete-id');
-            fetch('/api/feedback/status', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ id: id, delete: true }),
-            }).then(function () {
-              renderAdminInbox(overlay, true);
-            });
+            if (btn.getAttribute('data-confirm') !== '1') {
+              btn.setAttribute('data-confirm', '1');
+              btn.textContent = 'Confirm Delete?';
+              btn.style.background = '#dc2626';
+              btn.style.color = '#ffffff';
+              setTimeout(function () {
+                if (btn.isConnected && !btn.disabled) {
+                  btn.removeAttribute('data-confirm');
+                  btn.textContent = 'Delete';
+                  btn.style.background = '';
+                  btn.style.color = '';
+                }
+              }, 4500);
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Deleting...';
+            postFeedbackAdminStatus({ id: id, delete: true }, false)
+              .then(function () { renderAdminInbox(overlay, true); })
+              .catch(function (err) {
+                btn.disabled = false;
+                btn.removeAttribute('data-confirm');
+                btn.textContent = 'Delete';
+                showAdminErr(err.message);
+              });
           };
         });
       });

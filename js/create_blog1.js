@@ -13,7 +13,7 @@
       label: 'BigQuery RAG w/ RLS',
       title: 'Enterprise RAG with BigQuery Row-Level Security & Vertex AI',
       domain: 'Data & Analytics / RAG',
-      prompt: 'Architect an enterprise Retrieval-Augmented Generation (RAG) system using BigQuery vector search with tenant row-level access policies, Vertex AI Gemini 2.5 Pro grounding, Cloud KMS CMEK key-revocation kill switches, and VPC Service Controls perimeter protection. Include latency/cost budgets and fail-closed authorization sequence steps.',
+      prompt: 'Architect an enterprise Retrieval-Augmented Generation (RAG) system using BigQuery vector search with tenant row-level access policies, Vertex AI Gemini 4 Neon grounding, Cloud KMS CMEK key-revocation kill switches, and VPC Service Controls perimeter protection. Include latency/cost budgets and fail-closed authorization sequence steps.',
     },
     {
       label: 'Multi-Region Spanner Agent State',
@@ -60,6 +60,48 @@
     async: 'Async / Recovery Loop',
   };
 
+  const DIAGRAM_KIND_ORDER = ['architecture', 'concept', 'cloudarch', 'security', 'sequence', 'wire', 'async'];
+
+  const DIAGRAM_DEFAULT_LEVELS = {
+    architecture: 'C4 L2 • Platform & Plane Ownership',
+    concept: 'Micro-Concept • Core Mental Model',
+    cloudarch: 'Hub-and-Spoke • Cloud Topology',
+    security: 'C4 L1 • Trust & Security Boundary',
+    sequence: 'C4 L3 • Request Lifecycle Sequence',
+    wire: 'C4 L4 • Wire Payload & Schema',
+    async: 'Async Loop • Export, Recovery & Audit',
+  };
+
+  const DIAGRAM_LEVEL_CHOICES = [
+    'C4 L1 • Trust & Security Boundary',
+    'C4 L2 • Platform & Plane Ownership',
+    'C4 L3 • Request Lifecycle Sequence',
+    'C4 L4 • Wire Payload & Schema',
+    'Hub-and-Spoke • Cloud Topology',
+    'Micro-Concept • Core Mental Model',
+    'Async Loop • Export, Recovery & Audit',
+  ];
+
+  const DIAGRAM_DEFAULT_FLOWS = {
+    architecture: 'Caller -> Edge PEP (Cloud Armor / IAP) -> Agent Gateway -> ADK Runtime -> Policy Gate -> Data / Tool Plane',
+    concept: 'Identity Lock + Sandboxed Hands + Credential Vault -> Policy Invariant Gate -> Allowed (200) | Blocked (401/403/429)',
+    cloudarch: 'External Clients -> Cloud Load Balancing -> VPC Hub -> Private Service Connect -> Spoke Workloads & KMS / VPC-SC',
+    security: 'Untrusted Ingress -> L1 WAF / IAP -> L2 mTLS + IAM PAB -> L3 Model Armor & DLP -> L4 RLS / CMEK Enclave',
+    sequence: '1. Authenticate (OIDC/STS) -> 2. Discover Tools -> 3. Screen Prompt -> 4. Execute Sandboxed Call -> 5. Emit Audit Span',
+    wire: 'Inbound Envelope -> Strip Spoofed Headers -> Bind Signed Claims -> Redact PII / Secrets -> Scoped Query Payload',
+    async: 'Trigger Event -> Pub/Sub Topic -> Background Worker -> Idempotent State Store -> DLQ / CMEK Audit Log',
+  };
+
+  const FALLBACK_DIAGRAM_PREVIEWS = {
+    architecture: '/diagrams/ws1-5hop-governance-baseline.svg',
+    concept: '/diagrams/ws1-multi-tenant-taxonomy-overview.svg',
+    cloudarch: '/diagrams/ws1-cloud-arch-center-5hop-baseline.svg',
+    security: '/diagrams/ws1-c4-l1-logical-security-taxonomy.svg',
+    sequence: '/diagrams/ws1-c4-l3-process-sequence-swimlane.svg',
+    wire: '/diagrams/ws1-c4-l4-wire-protocol-transformation.svg',
+    async: '/diagrams/ws2-async-valkey-prefix-cache-pipeline.svg',
+  };
+
   const state = {
     csrfToken: (document.querySelector('meta[name="csrf-token"]') || {}).content || '',
     capabilities: null,
@@ -68,8 +110,14 @@
     outline: JSON.parse(JSON.stringify(FALLBACK_CATEGORIES[0].recommendedOutline)),
     outlineCustomized: false,
     includeStarterCode: true,
+    diagramPreviewMap: Object.assign({}, FALLBACK_DIAGRAM_PREVIEWS),
+    verifiedScreenshots: [],
+    outlineExpanded: {},
+    outlineAllCollapsed: false,
     preflightResult: null,
     preflightBusy: false,
+    vettedPromptText: '',
+    lastGeneratePayload: null,
     blogs: [],
     activeSlug: null,
     activeBlog: null,
@@ -315,7 +363,31 @@
     return data;
   }
 
-  async function apiPost(url, body, extraHeaders) {
+  async function refreshCsrfToken() {
+    try {
+      const r = await fetch('/create-blog', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { Accept: 'text/html' },
+      });
+      if (!r.ok) return '';
+      const html = await r.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const meta = doc.querySelector('meta[name="csrf-token"]');
+      const fresh = (meta && meta.getAttribute('content') || '').trim();
+      if (fresh) {
+        state.csrfToken = fresh;
+        const curMeta = document.querySelector('meta[name="csrf-token"]');
+        if (curMeta) curMeta.setAttribute('content', fresh);
+      }
+      return fresh;
+    } catch (_err) {
+      return '';
+    }
+  }
+
+  async function apiPost(url, body, extraHeaders, _retriedCsrf) {
     const headers = Object.assign({
       'Content-Type': 'application/json',
       'X-Portal-CSRF': state.csrfToken,
@@ -327,6 +399,12 @@
       body: JSON.stringify(body || {}),
     });
     const data = await resp.json().catch(() => ({ ok: false, error: 'HTTP ' + resp.status }));
+    if (resp.status === 403 && data && data.code === 'CSRF_INVALID' && !_retriedCsrf) {
+      const fresh = await refreshCsrfToken();
+      if (fresh) {
+        return apiPost(url, body, extraHeaders, true);
+      }
+    }
     if (!resp.ok) {
       const err = new Error(data.error || ('Request failed: HTTP ' + resp.status));
       err.status = resp.status;
@@ -362,8 +440,76 @@
   function computeOutlineStats() {
     const secs = state.outline.filter((x) => x.type === 'section' && x.enabled).length;
     const diags = state.outline.filter((x) => x.type === 'diagram' && x.enabled).length;
-    const slides = 2 + Math.max(1, diags) + (state.includeStarterCode ? 1 : 0) + 3;
-    return { secs, diags, slides };
+    const visuals = state.outline.filter((x) => x.type === 'visual' && x.enabled && x.relPath).length;
+    const slides = 2 + Math.max(1, diags) + visuals + (state.includeStarterCode ? 1 : 0) + 3;
+    return { secs, diags, visuals, slides };
+  }
+
+  function openPreviewImageLightbox(label, imgUrl, note) {
+    const modal = document.getElementById('diag-lightbox');
+    if (!modal || !imgUrl) return;
+    const t = document.getElementById('diag-lightbox-title');
+    const acts = document.getElementById('diag-lightbox-actions');
+    const body = document.getElementById('diag-lightbox-body');
+    if (t) t.textContent = label || 'Preview';
+    if (acts) {
+      acts.replaceChildren(
+        el('a', { className: 'btn btn-sm', href: imgUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Open Full Asset ↗'),
+        el('button', { type: 'button', className: 'btn btn-primary btn-sm', onClick: closeDiagramLightbox }, 'Close (Esc)')
+      );
+    }
+    if (body) {
+      const children = [
+        el('img', {
+          src: imgUrl,
+          alt: label || 'Preview asset',
+          style: { maxWidth: '100%', maxHeight: '76vh', objectFit: 'contain', background: '#ffffff', borderRadius: '8px', border: '1px solid #cbd5e1' },
+        }),
+      ];
+      if (note) {
+        children.push(el('div', { style: { fontSize: '12px', color: '#475569', marginTop: '8px', textAlign: 'center' } }, note));
+      }
+      body.replaceChildren(...children);
+    }
+    modal.classList.remove('hidden');
+  }
+
+  function renderFlowChipChain(container, flowStr) {
+    const steps = String(flowStr || '')
+      .split(/\s*(?:->|→|\|)\s*/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 8);
+    const nodes = [];
+    steps.forEach((st, i) => {
+      if (i > 0) nodes.push(el('span', { className: 'flow-arrow' }, '→'));
+      nodes.push(el('span', { className: 'flow-step-chip' }, st.length > 34 ? (st.slice(0, 32) + '…') : st));
+    });
+    if (!nodes.length) {
+      nodes.push(el('span', { style: { fontSize: '10.5px', color: '#64748b' } }, 'Add steps separated by "->" to preview flow nodes.'));
+    }
+    container.replaceChildren(...nodes);
+  }
+
+  function syncPlannerTopicLabels() {
+    const raw = ((document.getElementById('inp-prompt') || {}).value || '').trim();
+    const okTopic = raw && validatePromptClient(raw).ok;
+    const lbl = okTopic ? (raw.length > 68 ? (raw.slice(0, 66) + '…') : raw) : 'your topic prompt';
+    document.querySelectorAll('#outline-planner-list .outline-topic-ref').forEach((n) => {
+      n.textContent = lbl;
+    });
+    document.querySelectorAll('#outline-planner-list .outline-sec-brief').forEach((ta) => {
+      ta.placeholder = 'Optional section brief: exact mechanisms, quotas, failure modes, comparison columns, or takeaways to include for "' + lbl + '"...';
+    });
+  }
+
+  function isOutlineItemExpanded(item) {
+    const key = String(item.id || '');
+    if (key && Object.prototype.hasOwnProperty.call(state.outlineExpanded, key)) {
+      return Boolean(state.outlineExpanded[key]);
+    }
+    if (state.outlineAllCollapsed) return false;
+    return Boolean(item.enabled);
   }
 
   function populateCategorySelect() {
@@ -385,6 +531,8 @@
     state.categoryId = cat.id;
     state.outline = JSON.parse(JSON.stringify(cat.recommendedOutline || FALLBACK_CATEGORIES[0].recommendedOutline));
     state.outlineCustomized = false;
+    state.outlineExpanded = {};
+    state.outlineAllCollapsed = false;
     state.includeStarterCode = Boolean(cat.includeStarterCode !== false);
     const sel = document.getElementById('inp-category');
     if (sel) sel.value = cat.id;
@@ -415,25 +563,101 @@
 
     if (catBadge) catBadge.textContent = cat.shortName || cat.name;
     if (sumBadge) {
-      sumBadge.textContent = stats.secs + ' Sections · ' + stats.diags + ' Diagrams · ' + stats.slides + ' Slides · ' + (state.includeStarterCode ? 'Code ON' : 'Code OFF');
+      const visPart = stats.visuals ? (' · ' + stats.visuals + ' Shot' + (stats.visuals === 1 ? '' : 's')) : '';
+      sumBadge.textContent = stats.secs + ' Sections · ' + stats.diags + ' Diagrams' + visPart + ' · ' + stats.slides + ' Slides · ' + (state.includeStarterCode ? 'Code ON' : 'Code OFF');
     }
     if (smallBadge) smallBadge.textContent = stats.diags + 'd / ' + stats.slides + 's';
+    const catSelLive = document.getElementById('inp-category');
+    if (catSelLive && state.categories.length) {
+      Array.from(catSelLive.options).forEach((opt) => {
+        const cObj = state.categories.find((c) => c.id === opt.value);
+        if (!cObj) return;
+        if (opt.value === state.categoryId) {
+          opt.textContent = cObj.name + ' (' + stats.diags + 'd / ' + stats.slides + 's)';
+        } else {
+          const dc = cObj.recommendedDiagramCount || (cObj.recommendedOutline || []).filter((x) => x.type === 'diagram' && x.enabled).length;
+          const sc = cObj.recommendedSlideCount || (2 + dc + (cObj.includeStarterCode ? 1 : 0) + 3);
+          opt.textContent = cObj.name + ' (' + dc + 'd / ' + sc + 's)';
+        }
+      });
+    }
     if (custBadge) custBadge.classList.toggle('hidden', !state.outlineCustomized);
-    if (descEl && cat.description) descEl.textContent = cat.description + ' Toggle items on/off, edit titles, or move any diagram up/down to its exact logical position.';
+    if (descEl && cat.description) descEl.textContent = cat.description + ' Preview and edit every section brief, diagram type/level/flow, or verified screenshot below before clicking Generate Blog.';
+    const toggleAllBtn = document.getElementById('btn-planner-toggle-all');
+    if (toggleAllBtn) {
+      const anyOpen = state.outline.some((it) => isOutlineItemExpanded(it));
+      toggleAllBtn.textContent = anyOpen ? 'Collapse Previews' : 'Expand Previews';
+    }
+    const slideMapEl = document.getElementById('planner-slide-map');
+    const slideNumById = {};
+    let slideCursor = 3;
+    const mapChips = [
+      el('span', { style: { fontSize: '10.5px', fontWeight: '800', color: '#475569', marginRight: '3px' } }, 'SLIDE PLAN:'),
+      el('span', { className: 'slide-chip' }, 'S1 Cover'),
+      el('span', { className: 'slide-chip' }, 'S2 BLUF'),
+    ];
+    let mapFig = 0;
+    let mapVis = 0;
+    state.outline.forEach((it) => {
+      if (!it.enabled) return;
+      if (it.type === 'diagram') {
+        mapFig += 1;
+        slideNumById[it.id] = slideCursor;
+        mapChips.push(el('span', { className: 'slide-chip is-diag' }, 'S' + slideCursor + ' Fig ' + mapFig + ' · ' + (DIAGRAM_SHORT_LABELS[it.kind] || it.kind)));
+        slideCursor += 1;
+      } else if (it.type === 'visual' && it.relPath) {
+        mapVis += 1;
+        slideNumById[it.id] = slideCursor;
+        mapChips.push(el('span', { className: 'slide-chip is-vis' }, 'S' + slideCursor + ' Shot ' + mapVis));
+        slideCursor += 1;
+      }
+    });
+    if (state.includeStarterCode) {
+      mapChips.push(el('span', { className: 'slide-chip is-code' }, 'S' + slideCursor + ' Starter Code'));
+      slideCursor += 1;
+    }
+    mapChips.push(el('span', { className: 'slide-chip' }, 'S' + slideCursor + ' Proof Vault'));
+    mapChips.push(el('span', { className: 'slide-chip' }, 'S' + (slideCursor + 1) + ' Trade-offs'));
+    mapChips.push(el('span', { className: 'slide-chip' }, 'S' + (slideCursor + 2) + ' Next Steps'));
+    if (slideMapEl) slideMapEl.replaceChildren(...mapChips);
     if (!listEl) return;
+
+    const addDiagBtn = document.getElementById('btn-planner-add-diag');
+    const usedDiagKinds = new Set(state.outline.filter((x) => x.type === 'diagram').map((x) => x.kind));
+    if (addDiagBtn) {
+      const hasUnused = DIAGRAM_KIND_ORDER.some((k) => !usedDiagKinds.has(k));
+      addDiagBtn.disabled = !hasUnused && !state.outline.some((x) => x.type === 'diagram' && !x.enabled);
+      addDiagBtn.title = hasUnused ? 'Add another diagram layer' : 'All 7 diagram layers are in the outline';
+    }
 
     const enabledSecCount = stats.secs;
     const enabledDiagCount = stats.diags;
+    const promptPreviewTxt = ((document.getElementById('inp-prompt') || {}).value || '').trim();
+    const topicLabel = (promptPreviewTxt && validatePromptClient(promptPreviewTxt).ok)
+      ? (promptPreviewTxt.length > 68 ? (promptPreviewTxt.slice(0, 66) + '…') : promptPreviewTxt)
+      : 'your topic prompt';
     let figCounter = 0;
+    let secCounter = 0;
+    let visCounter = 0;
 
     const rows = state.outline.map((item, idx) => {
+      if (!item.id) item.id = (item.type || 'item') + '-' + idx + '-' + Date.now();
       const isDiag = item.type === 'diagram';
+      const isVisual = item.type === 'visual';
+      const isSec = !isDiag && !isVisual;
       const isEnabled = Boolean(item.enabled);
       if (isDiag && isEnabled) figCounter += 1;
+      if (isSec && isEnabled) secCounter += 1;
+      if (isVisual && isEnabled) visCounter += 1;
+      const sNum = slideNumById[item.id];
       const figTag = isDiag
-        ? (isEnabled ? ('FIG ' + figCounter + ' · ' + (DIAGRAM_SHORT_LABELS[item.kind] || item.kind)) : ('OFF · ' + (DIAGRAM_SHORT_LABELS[item.kind] || item.kind)))
-        : 'SECTION';
-      const disableToggle = isEnabled && ((isDiag && enabledDiagCount <= 1) || (!isDiag && enabledSecCount <= 2));
+        ? (isEnabled ? ('FIG ' + figCounter + ' · ' + (DIAGRAM_SHORT_LABELS[item.kind] || item.kind) + (sNum ? (' · S' + sNum) : '')) : ('OFF · ' + (DIAGRAM_SHORT_LABELS[item.kind] || item.kind)))
+        : (isVisual
+          ? (isEnabled ? ('SHOT ' + visCounter + (sNum ? (' · S' + sNum) : '')) : 'OFF · SHOT')
+          : (isEnabled ? ('SEC ' + secCounter + ' · ' + (item.depth || 'L300')) : 'OFF · SECTION'));
+      const disableToggle = isEnabled && ((isDiag && enabledDiagCount <= 1) || (isSec && enabledSecCount <= 2));
+      const canRemove = isVisual || (isSec && (!isEnabled || enabledSecCount > 2)) || (isDiag && (!isEnabled || enabledDiagCount > 1));
+      const expanded = isOutlineItemExpanded(item);
 
       const chk = el('input', {
         type: 'checkbox',
@@ -441,22 +665,42 @@
         disabled: disableToggle,
         onChange: (ev) => {
           item.enabled = Boolean(ev.target.checked);
+          state.outlineExpanded[item.id] = item.enabled && !state.outlineAllCollapsed;
           state.outlineCustomized = true;
           renderOutlinePlanner();
         },
       });
       chk.checked = isEnabled;
 
+      const expandBtn = el('button', {
+        type: 'button',
+        className: 'btn-icon',
+        title: expanded ? 'Hide inline preview' : 'Show inline preview & editor',
+        'aria-label': (expanded ? 'Collapse preview for ' : 'Expand preview for ') + (item.title || 'item'),
+        'aria-expanded': expanded ? 'true' : 'false',
+        onClick: () => {
+          state.outlineExpanded[item.id] = !expanded;
+          renderOutlinePlanner();
+        },
+      }, expanded ? '▾' : '▸');
+
+      const isBlankTitle = isEnabled && !String(item.title || '').trim();
       const titleInp = el('input', {
         type: 'text',
-        className: 'outline-title-inp',
+        className: 'outline-title-inp' + (isBlankTitle ? ' is-invalid' : ''),
         value: item.title || '',
         maxlength: '110',
-        'aria-label': (isDiag ? 'Diagram title' : 'Section heading'),
+        placeholder: isDiag ? 'Required diagram title...' : (isVisual ? 'Required screenshot title...' : 'Required section heading...'),
+        'aria-invalid': isBlankTitle ? 'true' : 'false',
+        'aria-label': isDiag ? 'Diagram title' : (isVisual ? 'Screenshot title' : 'Section heading'),
         onInput: (ev) => {
           item.title = ev.target.value;
+          const emptyNow = Boolean(item.enabled) && !String(item.title || '').trim();
+          titleInp.classList.toggle('is-invalid', emptyNow);
+          titleInp.setAttribute('aria-invalid', emptyNow ? 'true' : 'false');
           state.outlineCustomized = true;
           if (custBadge) custBadge.classList.remove('hidden');
+          syncComposerValidationAndGates();
         },
       });
 
@@ -492,31 +736,430 @@
         },
       }, '↓');
 
-      const moveGrp = el('div', { className: 'outline-move-grp' }, moveUp, moveDown);
-      if (!isDiag && String(item.id || '').startsWith('sec-custom-')) {
-        moveGrp.appendChild(el('button', {
-          type: 'button',
-          className: 'btn-icon',
-          title: 'Remove custom section',
-          'aria-label': 'Remove section',
-          onClick: () => {
-            state.outline.splice(idx, 1);
-            state.outlineCustomized = true;
-            renderOutlinePlanner();
-          },
-        }, '×'));
-      }
+      const cloneBtn = el('button', {
+        type: 'button',
+        className: 'btn-icon',
+        title: isDiag ? 'Clone into next available diagram layer' : 'Clone item right below',
+        'aria-label': 'Clone ' + (item.title || 'item'),
+        disabled: isDiag && !DIAGRAM_KIND_ORDER.some((k) => !usedDiagKinds.has(k)),
+        onClick: () => {
+          const copy = JSON.parse(JSON.stringify(item));
+          copy.enabled = true;
+          if (isDiag) {
+            const nextKind = DIAGRAM_KIND_ORDER.find((k) => !usedDiagKinds.has(k));
+            if (!nextKind) return;
+            copy.kind = nextKind;
+            copy.id = 'diag-' + nextKind;
+            copy.title = (item.title || DIAGRAM_SHORT_LABELS[nextKind]) + ' (' + (DIAGRAM_SHORT_LABELS[nextKind] || nextKind) + ')';
+            copy.level = DIAGRAM_DEFAULT_LEVELS[nextKind] || copy.level;
+          } else {
+            copy.id = (isVisual ? 'vis-clone-' : 'sec-custom-') + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            copy.title = ((item.title || 'Item') + ' (Copy)').slice(0, 110);
+          }
+          state.outline.splice(idx + 1, 0, copy);
+          state.outlineExpanded[copy.id] = true;
+          state.outlineCustomized = true;
+          renderOutlinePlanner();
+        },
+      }, '⧉');
 
-      return el('div', {
-        className: 'outline-row' + (isDiag ? ' is-diagram' : '') + (isEnabled ? '' : ' is-disabled'),
-      },
+      const removeBtn = el('button', {
+        type: 'button',
+        className: 'btn-icon is-danger',
+        title: canRemove ? 'Remove item' : (isDiag ? 'At least 1 enabled diagram is required' : 'At least 2 enabled sections are required'),
+        'aria-label': 'Remove ' + (item.title || 'item'),
+        disabled: !canRemove,
+        onClick: () => {
+          if (!canRemove) return;
+          state.outline.splice(idx, 1);
+          delete state.outlineExpanded[item.id];
+          state.outlineCustomized = true;
+          renderOutlinePlanner();
+        },
+      }, '×');
+
+      const moveGrp = el('div', { className: 'outline-move-grp' }, moveUp, moveDown, cloneBtn, removeBtn);
+      const pillCls = isDiag ? (isEnabled ? 'pill-blue' : '') : (isVisual ? (isEnabled ? 'pill-green' : '') : (isEnabled ? 'pill-purple' : ''));
+      const headerRow = el('div', { className: 'outline-row' },
         chk,
-        makePill(figTag, isDiag ? (isEnabled ? 'pill-blue' : '') : 'pill-purple', false),
+        expandBtn,
+        makePill(figTag, pillCls, false),
         titleInp,
         moveGrp
       );
+
+      let previewBox = null;
+      if (isSec) {
+        const curDepth = item.depth || 'L300';
+        const curWords = Number(item.targetWords || 520);
+        const incTbl = item.includeTable !== undefined ? Boolean(item.includeTable) : (secCounter % 2 === 1);
+        const incCode = item.includeCode !== undefined ? Boolean(item.includeCode) : (state.includeStarterCode && secCounter <= 3);
+        const curLang = item.codeLang || 'auto';
+
+        const depthSel = el('select', {
+          'aria-label': 'Section depth',
+          onChange: (ev) => { item.depth = ev.target.value; state.outlineCustomized = true; renderOutlinePlanner(); },
+        }, ...['L200', 'L300', 'L400'].map((lv) => {
+          const o = el('option', { value: lv }, lv === 'L200' ? 'L200 · Overview' : (lv === 'L300' ? 'L300 · Production' : 'L400 · Deep Internals'));
+          o.selected = curDepth === lv;
+          return o;
+        }));
+
+        const wordsSel = el('select', {
+          'aria-label': 'Target words',
+          onChange: (ev) => { item.targetWords = Number(ev.target.value); state.outlineCustomized = true; renderOutlinePlanner(); },
+        }, ...[300, 520, 750, 1000].map((w) => {
+          const o = el('option', { value: String(w) }, '~' + w + ' words');
+          o.selected = curWords === w;
+          return o;
+        }));
+
+        const tblChk = el('input', {
+          type: 'checkbox',
+          onChange: (ev) => { item.includeTable = Boolean(ev.target.checked); state.outlineCustomized = true; renderOutlinePlanner(); },
+        });
+        tblChk.checked = incTbl;
+
+        const codeChk = el('input', {
+          type: 'checkbox',
+          onChange: (ev) => { item.includeCode = Boolean(ev.target.checked); state.outlineCustomized = true; renderOutlinePlanner(); },
+        });
+        codeChk.checked = incCode;
+
+        const langSel = el('select', {
+          'aria-label': 'Code block language',
+          disabled: !incCode,
+          onChange: (ev) => { item.codeLang = ev.target.value; state.outlineCustomized = true; renderOutlinePlanner(); },
+        }, ...['auto', 'hcl', 'python', 'sql', 'bash', 'yaml', 'formula'].map((lg) => {
+          const o = el('option', { value: lg }, lg === 'auto' ? 'Auto lang' : lg.toUpperCase());
+          o.selected = curLang === lg;
+          return o;
+        }));
+
+        const briefTa = el('textarea', {
+          className: 'outline-mini-ta outline-sec-brief',
+          maxlength: '420',
+          placeholder: 'Optional section brief: exact mechanisms, quotas, failure modes, comparison columns, or takeaways to include for "' + topicLabel + '"...',
+          onInput: (ev) => { item.brief = ev.target.value; state.outlineCustomized = true; if (custBadge) custBadge.classList.remove('hidden'); },
+        });
+        briefTa.value = item.brief || '';
+
+        const mockParts = [
+          el('span', null, 'Preview: 2–4 prose paragraphs (~' + curWords + 'w) · grounded bullets · tailored to ', el('strong', { className: 'outline-topic-ref' }, topicLabel)),
+          el('span', { style: { display: 'inline-flex', gap: '4px', flexWrap: 'wrap' } },
+            makePill(curDepth, 'pill-purple', false),
+            incTbl ? makePill('+ Table', 'pill-blue', false) : null,
+            incCode ? makePill('+ Code (' + curLang.toUpperCase() + ')', 'pill-green', false) : null
+          ),
+        ];
+
+        previewBox = el('div', { className: 'outline-preview' + (expanded ? '' : ' hidden') },
+          el('div', { className: 'outline-fields' },
+            el('div', { className: 'outline-live-mock' }, ...mockParts),
+            el('div', { className: 'outline-field-row' },
+              el('label', { className: 'outline-field-grp' }, 'Depth:', depthSel),
+              el('label', { className: 'outline-field-grp' }, 'Length:', wordsSel),
+              el('label', { className: 'outline-field-grp', style: { cursor: 'pointer' } }, tblChk, 'Table'),
+              el('label', { className: 'outline-field-grp', style: { cursor: 'pointer' } }, codeChk, 'Code'),
+              langSel
+            ),
+            briefTa
+          )
+        );
+      } else if (isDiag) {
+        const previewUrl = (state.diagramPreviewMap && state.diagramPreviewMap[item.kind]) || FALLBACK_DIAGRAM_PREVIEWS[item.kind] || '';
+        const curLevel = item.level || DIAGRAM_DEFAULT_LEVELS[item.kind] || DIAGRAM_LEVEL_CHOICES[1];
+        const curEngine = item.engine || 'inherit';
+        const effectiveFlow = item.flow || DIAGRAM_DEFAULT_FLOWS[item.kind] || '';
+
+        const kindSel = el('select', {
+          'aria-label': 'Diagram pattern',
+          onChange: (ev) => {
+            const newKind = ev.target.value;
+            const prevKind = item.kind;
+            if (newKind === prevKind) return;
+            const conflict = state.outline.find((x, i2) => i2 !== idx && x.type === 'diagram' && x.kind === newKind);
+            if (conflict) {
+              conflict.kind = prevKind;
+              conflict.id = 'diag-' + prevKind;
+            }
+            item.kind = newKind;
+            item.id = 'diag-' + newKind;
+            item.level = DIAGRAM_DEFAULT_LEVELS[newKind] || item.level;
+            state.outlineExpanded[item.id] = true;
+            state.outlineCustomized = true;
+            renderOutlinePlanner();
+          },
+        }, ...DIAGRAM_KIND_ORDER.map((dk) => {
+          const taken = dk !== item.kind && usedDiagKinds.has(dk);
+          const o = el('option', { value: dk }, (DIAGRAM_SHORT_LABELS[dk] || dk) + (taken ? ' (swap)' : ''));
+          o.selected = dk === item.kind;
+          return o;
+        }));
+
+        const lvlSel = el('select', {
+          'aria-label': 'Diagram abstraction level',
+          onChange: (ev) => { item.level = ev.target.value; state.outlineCustomized = true; if (custBadge) custBadge.classList.remove('hidden'); },
+        }, ...DIAGRAM_LEVEL_CHOICES.map((lv) => {
+          const o = el('option', { value: lv }, lv);
+          o.selected = curLevel === lv;
+          return o;
+        }));
+
+        const engSel = el('select', {
+          'aria-label': 'Diagram render engine override',
+          onChange: (ev) => {
+            item.engine = ev.target.value;
+            state.outlineCustomized = true;
+            if (custBadge) custBadge.classList.remove('hidden');
+            syncComposerValidationAndGates();
+          },
+        }, ...[
+          ['inherit', 'Engine: Global'],
+          ['promptcanvas_vision', '4-Stage Vision'],
+          ['hybrid', 'Hybrid'],
+          ['canonical', 'Canonical Draw.io'],
+        ].map(([v, lbl]) => {
+          const o = el('option', { value: v }, lbl);
+          o.selected = curEngine === v;
+          return o;
+        }));
+
+        const flowChipBar = el('div', { className: 'outline-flow-chips' });
+        renderFlowChipChain(flowChipBar, effectiveFlow);
+
+        const flowTa = el('textarea', {
+          className: 'outline-mini-ta',
+          maxlength: '360',
+          placeholder: DIAGRAM_DEFAULT_FLOWS[item.kind] || 'Describe flow steps using "->" (e.g. Caller -> Gateway -> Runtime -> Data Plane)',
+          onInput: (ev) => {
+            item.flow = ev.target.value;
+            renderFlowChipChain(flowChipBar, item.flow || DIAGRAM_DEFAULT_FLOWS[item.kind] || '');
+            state.outlineCustomized = true;
+            if (custBadge) custBadge.classList.remove('hidden');
+          },
+        });
+        flowTa.value = item.flow || '';
+
+        const focusInp = el('input', {
+          type: 'text',
+          maxlength: '220',
+          value: item.focus || '',
+          placeholder: 'Focus metrics / labels / fail-closed breakers (e.g. HTTP 401/403/422, CMEK rotation, p95 latency)...',
+          style: { width: '100%', padding: '4px 8px', fontSize: '11px', border: '1px solid var(--border-strong)', borderRadius: '6px', background: '#ffffff' },
+          onInput: (ev) => { item.focus = ev.target.value; state.outlineCustomized = true; if (custBadge) custBadge.classList.remove('hidden'); },
+        });
+
+        const thumbBox = previewUrl
+          ? el('div', {
+              className: 'outline-thumb-box',
+              title: 'Click to zoom layout preview',
+              onClick: () => openPreviewImageLightbox(
+                (item.title || DIAGRAM_SHORT_LABELS[item.kind]) + ' — Template Layout Preview',
+                previewUrl,
+                'Reference topology template for "' + (DIAGRAM_SHORT_LABELS[item.kind] || item.kind) + '". Your generated diagram will be compiled 100% live from your prompt & flow notes.'
+              ),
+            },
+              el('img', { src: previewUrl, alt: (DIAGRAM_SHORT_LABELS[item.kind] || item.kind) + ' layout template preview', loading: 'lazy' }),
+              el('div', { className: 'outline-thumb-cap' }, 'Layout Template · Click to zoom ↗')
+            )
+          : null;
+
+        previewBox = el('div', { className: 'outline-preview' + (thumbBox ? ' has-thumb' : '') + (expanded ? '' : ' hidden') },
+          thumbBox,
+          el('div', { className: 'outline-fields' },
+            el('div', { className: 'outline-field-row' },
+              el('label', { className: 'outline-field-grp' }, 'Type:', kindSel),
+              el('label', { className: 'outline-field-grp' }, 'Level:', lvlSel),
+              engSel
+            ),
+            flowChipBar,
+            flowTa,
+            focusInp
+          )
+        );
+      } else {
+        const shots = state.verifiedScreenshots || [];
+        const curRel = String(item.relPath || (shots[0] ? shots[0].relPath : '')).replace(/^\/+/, '');
+        if (!item.relPath && curRel) item.relPath = curRel;
+        const matchedShot = shots.find((s) => s.relPath === curRel);
+        const shotUrl = matchedShot ? matchedShot.url : (curRel ? ('/' + curRel) : '');
+
+        const shotSel = el('select', {
+          'aria-label': 'Choose verified screenshot',
+          style: { maxWidth: '340px' },
+          onChange: (ev) => {
+            const picked = shots.find((s) => s.relPath === ev.target.value);
+            item.relPath = ev.target.value;
+            if (picked && (!item.title || item.title.startsWith('Verified Screenshot'))) {
+              item.title = picked.label.slice(0, 110);
+            }
+            state.outlineCustomized = true;
+            renderOutlinePlanner();
+          },
+        }, ...(shots.length ? shots : [{ relPath: curRel, label: curRel || 'No verified screenshots found' }]).map((s) => {
+          const o = el('option', { value: s.relPath }, s.label);
+          o.selected = s.relPath === curRel;
+          return o;
+        }));
+
+        const kickerInp = el('input', {
+          type: 'text',
+          maxlength: '44',
+          value: item.kicker || 'VERIFIED EVIDENCE & PROOF',
+          style: { width: '200px' },
+          onInput: (ev) => { item.kicker = ev.target.value.toUpperCase(); state.outlineCustomized = true; if (custBadge) custBadge.classList.remove('hidden'); },
+        });
+
+        const capTa = el('textarea', {
+          className: 'outline-mini-ta',
+          maxlength: '280',
+          placeholder: 'Caption / what this live Cloud Console or SaaS capture proves (referenced directly in slide narration & blog prose)...',
+          onInput: (ev) => { item.caption = ev.target.value; state.outlineCustomized = true; if (custBadge) custBadge.classList.remove('hidden'); },
+        });
+        capTa.value = item.caption || '';
+
+        const shotThumb = shotUrl
+          ? el('div', {
+              className: 'outline-thumb-box',
+              title: 'Click to inspect full 2x Retina screenshot',
+              onClick: () => openPreviewImageLightbox(item.title || 'Verified Screenshot', shotUrl, item.caption || curRel),
+            },
+              el('img', { src: shotUrl, alt: item.title || 'Verified console screenshot', loading: 'lazy' }),
+              el('div', { className: 'outline-thumb-cap' }, 'Verified 2× Retina · Zoom ↗')
+            )
+          : null;
+
+        previewBox = el('div', { className: 'outline-preview' + (shotThumb ? ' has-thumb' : '') + (expanded ? '' : ' hidden') },
+          shotThumb,
+          el('div', { className: 'outline-fields' },
+            el('div', { className: 'outline-field-row' },
+              el('label', { className: 'outline-field-grp' }, 'Capture:', shotSel),
+              el('label', { className: 'outline-field-grp' }, 'Kicker:', kickerInp)
+            ),
+            capTa
+          )
+        );
+      }
+
+      return el('div', {
+        className: 'outline-card'
+          + (isDiag ? ' is-diagram' : (isVisual ? ' is-visual' : ' is-section'))
+          + (isEnabled ? '' : ' is-disabled'),
+      }, headerRow, previewBox);
     });
     listEl.replaceChildren(...rows);
+    syncComposerValidationAndGates();
+  }
+
+  function validatePromptClient(raw) {
+    const s = String(raw || '').trim();
+    if (!s) {
+      return { ok: false, state: 'empty', message: 'Enter at least 12 characters & 3 meaningful words to unlock generation.' };
+    }
+    if (s.length < 12) {
+      return { ok: false, state: 'err', message: 'Prompt is too short — add ' + (12 - s.length) + ' more character' + (12 - s.length === 1 ? '' : 's') + ' (min 12).' };
+    }
+    if (s.length > 4000) {
+      return { ok: false, state: 'err', message: 'Prompt exceeds maximum length (4,000 characters).' };
+    }
+    const words = s.match(/[A-Za-z0-9][A-Za-z0-9_-]*/g) || [];
+    if (words.length < 3) {
+      return { ok: false, state: 'err', message: 'Add at least 3 meaningful words describing a technical topic.' };
+    }
+    if (/(.)\1{7,}/.test(s)) {
+      return { ok: false, state: 'err', message: 'Prompt appears to contain repeated placeholder characters (8+ identical chars).' };
+    }
+    const alphaCount = (s.match(/[A-Za-z]/g) || []).length;
+    if ((alphaCount / Math.max(1, s.length)) < 0.35) {
+      return { ok: false, state: 'err', message: 'Prompt needs recognizable natural-language technical intent (at least 35% letters).' };
+    }
+    return { ok: true, state: 'ok', message: 'Valid prompt (' + words.length + ' words) — live Gemini preflight runs on submit.' };
+  }
+
+  function syncComposerValidationAndGates() {
+    const promptEl = document.getElementById('inp-prompt');
+    const promptHint = document.getElementById('prompt-validation-hint');
+    const charCountEl = document.getElementById('prompt-char-count');
+    const rawPrompt = promptEl ? promptEl.value : '';
+    const pCheck = validatePromptClient(rawPrompt);
+
+    if (charCountEl) {
+      charCountEl.textContent = rawPrompt.length + ' / 4000';
+      charCountEl.style.color = pCheck.state === 'err' ? '#b91c1c' : (pCheck.ok ? '#137333' : '#64748b');
+    }
+    if (promptEl) {
+      const showInvalid = pCheck.state === 'err';
+      promptEl.classList.toggle('is-invalid', showInvalid);
+      promptEl.setAttribute('aria-invalid', showInvalid ? 'true' : 'false');
+    }
+    if (promptHint) {
+      promptHint.textContent = pCheck.message;
+      promptHint.className = 'field-status' + (pCheck.state === 'ok' ? ' is-ok' : (pCheck.state === 'err' ? ' is-err' : ''));
+    }
+
+    // Dependent pipeline controls: disable options whose prerequisite toggle is OFF
+    const chkTts = document.getElementById('chk-tts');
+    const voiceSel = document.getElementById('inp-voice');
+    if (chkTts && voiceSel) {
+      voiceSel.disabled = !chkTts.checked;
+      voiceSel.title = chkTts.checked ? '' : 'Enable Cloud TTS narration below to select a voice';
+    }
+    const engSel = document.getElementById('inp-diagram-engine');
+    const imgModelSel = document.getElementById('inp-image-model');
+    if (engSel && imgModelSel) {
+      const anyDiagVision = (state.outline || []).some(
+        (it) => it && it.type === 'diagram' && it.enabled && (it.engine === 'hybrid' || it.engine === 'promptcanvas_vision')
+      );
+      const needsVision = engSel.value !== 'canonical' || anyDiagVision;
+      imgModelSel.disabled = !needsVision;
+      imgModelSel.title = needsVision ? '' : 'Switch Diagram Engine to Hybrid or 4-Stage Vision to pick an image model';
+    }
+    const chkJudge = document.getElementById('chk-judge');
+    const chkGroundLbl = document.getElementById('chk-ground-label');
+    if (chkJudge && chkGroundLbl) {
+      chkGroundLbl.textContent = chkJudge.checked
+        ? 'Live Google Search grounding + auto-revise P0/P1'
+        : 'Live Google Search grounding (auto-revise paused — enable Judge)';
+    }
+
+    // Enabled outline items must have non-empty titles
+    const blankItems = (state.outline || []).filter(
+      (it) => it && it.enabled && !String(it.title || '').trim()
+    );
+    const authBlocked = Boolean(
+      state.capabilities && state.capabilities.auth && state.capabilities.auth.llmReady === false
+    );
+
+    const genBtn = document.getElementById('btn-generate');
+    const readyHint = document.getElementById('composer-readiness-hint');
+    const busy = Boolean(state.preflightBusy || state.pollTimer);
+    if (!busy && genBtn) {
+      const canRun = pCheck.ok && blankItems.length === 0 && !authBlocked;
+      genBtn.disabled = !canRun;
+      if (readyHint) {
+        if (authBlocked) {
+          readyHint.textContent = 'Blocked: live Gemini auth unavailable (check Vertex AI IAM / API key).';
+          readyHint.className = 'field-status is-err';
+        } else if (!pCheck.ok) {
+          readyHint.textContent = pCheck.state === 'empty'
+            ? 'Step 1: Enter a topic prompt (or pick a Quick Starter chip) to enable Generate Blog.'
+            : 'Fix the highlighted prompt above to enable Generate Blog.';
+          readyHint.className = 'field-status' + (pCheck.state === 'err' ? ' is-err' : '');
+        } else if (blankItems.length > 0) {
+          readyHint.textContent = 'Fix outline: ' + blankItems.length + ' enabled outline item' + (blankItems.length === 1 ? ' needs' : 's need') + ' a non-empty title.';
+          readyHint.className = 'field-status is-err';
+        } else {
+          const st = computeOutlineStats();
+          readyHint.textContent = 'Ready: ' + st.secs + ' sections · ' + st.diags + ' diagrams' + (st.visuals ? (' · ' + st.visuals + ' shot' + (st.visuals > 1 ? 's' : '')) : '') + ' · ' + st.slides + ' slides.';
+          readyHint.className = 'field-status is-ok';
+        }
+      }
+    } else if (busy && readyHint) {
+      readyHint.textContent = state.preflightBusy ? 'Running live Gemini prompt assessment...' : 'Live generation pipeline running...';
+      readyHint.className = 'field-status is-warn';
+    }
+    return { pCheck, blankItems, authBlocked };
   }
 
   function updateStudioHeaderMode(mode, blog) {
@@ -675,7 +1318,21 @@
     try {
       const cap = await apiGet('/api/create-blog/capabilities');
       state.capabilities = cap;
+      if (cap && cap.diagramPreviewMap && typeof cap.diagramPreviewMap === 'object') {
+        state.diagramPreviewMap = Object.assign({}, FALLBACK_DIAGRAM_PREVIEWS, cap.diagramPreviewMap);
+      }
+      if (cap && Array.isArray(cap.verifiedScreenshots)) {
+        state.verifiedScreenshots = cap.verifiedScreenshots;
+      }
       renderCapabilities(cap);
+      syncComposerValidationAndGates();
+      if (state.blogs && state.blogs.length) renderLibrary();
+      if (state.activeBlog) {
+        updateStudioHeaderMode(state.iterateDrawerOpen ? 'edit' : 'read', state.activeBlog);
+        renderHero(state.activeBlog);
+      } else if (!state.activeSlug) {
+        renderOutlinePlanner();
+      }
     } catch (err) {
       const msg = String(err && err.message ? err.message : err || '');
       const transient = /HTTP\s*50[234]|Failed to fetch|NetworkError/i.test(msg);
@@ -1421,8 +2078,11 @@
         const params = new URLSearchParams(window.location.search);
         const urlSlug = (params.get('slug') || '').trim();
         const wantEdit = params.get('edit') === '1';
+        const wantTab = (params.get('tab') || '').trim().toLowerCase();
+        const validTabs = ['reader', 'diagrams', 'slides', 'player', 'proofs', 'code', 'quality'];
         if (urlSlug && state.blogs.some((x) => x.slug === urlSlug)) {
           await selectBlog(urlSlug, { openEdit: wantEdit });
+          if (validTabs.includes(wantTab)) switchTab(wantTab, true);
         } else {
           openOutlinePlannerView({ pushHistory: false });
           if (urlSlug) {
@@ -1866,28 +2526,29 @@
       const titleInp = el('input', {
         type: 'text',
         id: 'direct-edit-title',
+        maxlength: '140',
         value: origTitle,
-        onInput: markDirectDirty,
         style: { width: '100%', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontSize: '12.5px', marginBottom: '7px' },
       });
       const subInp = el('input', {
         type: 'text',
         id: 'direct-edit-subtitle',
+        maxlength: '260',
         value: origSub,
-        onInput: markDirectDirty,
         style: { width: '100%', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontSize: '12.5px', marginBottom: '7px' },
       });
       const sumInp = el('textarea', {
         id: 'direct-edit-summary',
-        onInput: markDirectDirty,
+        maxlength: '2400',
         style: { width: '100%', minHeight: '92px', padding: '7px 10px', borderRadius: '7px', border: '1px solid var(--border-strong)', fontFamily: 'inherit', fontSize: '12.5px', marginBottom: '8px' },
       });
       sumInp.value = origSum;
-      const statusDirect = el('div', { className: 'hint', style: { fontWeight: '600', color: '#1e3a8a' } }, '');
+      const statusDirect = el('div', { className: 'hint', style: { fontWeight: '600', color: '#475569' } }, 'No changes detected — edit Title, Subtitle, or Executive Summary to unlock Save.');
       const saveMetaBtn = el('button', {
         type: 'button',
         className: 'btn btn-primary btn-sm',
         id: 'btn-save-direct-version',
+        disabled: true,
         onClick: async () => {
           const nextTitle = titleInp.value.trim();
           const nextSub = subInp.value.trim();
@@ -1923,6 +2584,27 @@
           }
         },
       }, `Save Changes as v${nextRev}`);
+      const syncDirectGate = () => {
+        markDirectDirty();
+        const nt = titleInp.value.trim();
+        const changed = nt !== origTitle || subInp.value.trim() !== origSub || sumInp.value.trim() !== origSum;
+        titleInp.classList.toggle('is-invalid', !nt);
+        titleInp.setAttribute('aria-invalid', nt ? 'false' : 'true');
+        saveMetaBtn.disabled = !nt || !changed;
+        if (!nt) {
+          statusDirect.style.color = '#b91c1c';
+          statusDirect.textContent = 'Title is required.';
+        } else if (!changed) {
+          statusDirect.style.color = '#475569';
+          statusDirect.textContent = 'No changes detected — edit Title, Subtitle, or Executive Summary to unlock Save.';
+        } else {
+          statusDirect.style.color = '#137333';
+          statusDirect.textContent = `Unsaved changes ready to save as v${nextRev}.`;
+        }
+      };
+      titleInp.addEventListener('input', syncDirectGate);
+      subInp.addEventListener('input', syncDirectGate);
+      sumInp.addEventListener('input', syncDirectGate);
       const fullSecBtn = el('button', {
         type: 'button',
         className: 'btn btn-sm',
@@ -1988,11 +2670,11 @@
       type: 'button',
       className: 'btn btn-primary btn-sm',
       id: 'btn-run-iterate',
-      disabled: state.iterateBusy,
+      disabled: state.iterateBusy || instrArea.value.trim().length < 6,
       onClick: async () => {
         const txt = instrArea.value.trim();
-        if (txt.length < 6) {
-          statusLine.textContent = 'Enter at least 6 characters describing what to refine.';
+        if (txt.length < 6 || txt.length > 2500) {
+          statusLine.textContent = txt.length < 6 ? 'Enter at least 6 characters describing what to refine.' : 'Instruction exceeds 2,500 characters.';
           return;
         }
         state.iterateBusy = true;
@@ -2014,12 +2696,33 @@
           pollIterationJob(slug, job.jobId, statusLine, applyBtn);
         } catch (err) {
           state.iterateBusy = false;
-          applyBtn.disabled = false;
+          applyBtn.disabled = instrArea.value.trim().length < 6;
           applyBtn.textContent = `Apply AI Edit & Save v${nextRev}`;
           statusLine.textContent = 'Error: ' + err.message;
         }
       },
     }, state.iterateBusy ? 'Refining...' : `Apply AI Edit & Save v${nextRev}`);
+    const syncIterGate = () => {
+      if (state.iterateBusy) return;
+      const raw = instrArea.value;
+      const len = raw.trim().length;
+      const bad = len > 0 && (len < 6 || raw.length > 2500);
+      instrArea.classList.toggle('is-invalid', bad);
+      instrArea.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      applyBtn.disabled = len < 6 || raw.length > 2500;
+      if (!len) {
+        statusLine.style.color = '#64748b';
+        statusLine.textContent = '0 / 2500 · Enter at least 6 characters to unlock AI refinement.';
+      } else if (len < 6) {
+        statusLine.style.color = '#b91c1c';
+        statusLine.textContent = raw.length + ' / 2500 · Add ' + (6 - len) + ' more character(s) (min 6).';
+      } else {
+        statusLine.style.color = '#137333';
+        statusLine.textContent = raw.length + ' / 2500 · Ready to apply surgical AI edit.';
+      }
+    };
+    instrArea.addEventListener('input', syncIterGate);
+    syncIterGate();
 
     const diffBox = (state.iterateDiffSummary && state.iterateDiffSummary.length)
       ? el('div', { className: 'banner banner-ok', style: { marginTop: '8px', marginBottom: '0', fontSize: '11.5px' } },
@@ -2311,16 +3014,16 @@
     if (isEditing) {
       const bp = blog.blueprint || {};
       const statusMsg = el('div', { className: 'banner hidden' });
-      const titleInp = el('input', { type: 'text', id: 'edit-blog-title', value: bp.title || '', maxlength: '140', onInput: () => { state.dirtyUnsaved = true; } });
-      const subInp = el('input', { type: 'text', id: 'edit-blog-sub', value: bp.subtitle || '', maxlength: '260', onInput: () => { state.dirtyUnsaved = true; } });
-      const sumInp = el('textarea', { id: 'edit-blog-summary', style: { minHeight: '78px' }, onInput: () => { state.dirtyUnsaved = true; } });
+      const titleInp = el('input', { type: 'text', id: 'edit-blog-title', value: bp.title || '', maxlength: '140' });
+      const subInp = el('input', { type: 'text', id: 'edit-blog-sub', value: bp.subtitle || '', maxlength: '260' });
+      const sumInp = el('textarea', { id: 'edit-blog-summary', maxlength: '2400', style: { minHeight: '78px' } });
       sumInp.value = bp.summary || '';
       const secInputs = [];
       const secCards = (bp.sections || []).map((sec, sIdx) => {
-        const hInp = el('input', { type: 'text', value: sec.heading || '', maxlength: '140', onInput: () => { state.dirtyUnsaved = true; } });
-        const pInp = el('textarea', { style: { minHeight: '110px' }, onInput: () => { state.dirtyUnsaved = true; } });
+        const hInp = el('input', { type: 'text', value: sec.heading || '', maxlength: '140' });
+        const pInp = el('textarea', { style: { minHeight: '110px' } });
         pInp.value = (sec.paragraphs || []).join('\n\n');
-        const bInp = el('textarea', { style: { minHeight: '64px' }, onInput: () => { state.dirtyUnsaved = true; } });
+        const bInp = el('textarea', { style: { minHeight: '64px' } });
         bInp.value = (sec.bullets || []).join('\n');
         secInputs.push({ hInp, pInp, bInp });
         return el('div', { className: 'edit-card' },
@@ -2334,6 +3037,10 @@
         className: 'btn btn-primary btn-sm',
         id: 'btn-save-blog-edit',
         onClick: async () => {
+          if (!titleInp.value.trim() || secInputs.some((si) => !si.hInp.value.trim())) {
+            setBanner(statusMsg, 'banner-err', 'Blog title and all section headings must be non-empty before saving.');
+            return;
+          }
           saveBtn.disabled = true;
           saveBtn.textContent = 'Saving & Recompiling...';
           try {
@@ -2361,6 +3068,29 @@
           }
         },
       }, 'Save & Recompile All');
+      const syncReaderEditGate = () => {
+        state.dirtyUnsaved = true;
+        const titleEmpty = !titleInp.value.trim();
+        titleInp.classList.toggle('is-invalid', titleEmpty);
+        let blankSecs = 0;
+        secInputs.forEach((si) => {
+          const empty = !si.hInp.value.trim();
+          si.hInp.classList.toggle('is-invalid', empty);
+          if (empty) blankSecs += 1;
+        });
+        saveBtn.disabled = titleEmpty || blankSecs > 0;
+        if (titleEmpty || blankSecs > 0) {
+          setBanner(statusMsg, 'banner-err', titleEmpty ? 'Blog title cannot be empty.' : (blankSecs + ' section heading(s) cannot be empty.'));
+        } else if (statusMsg.textContent && statusMsg.textContent.includes('cannot be empty')) {
+          setBanner(statusMsg, '', '');
+        }
+      };
+      [titleInp, subInp, sumInp].forEach((n) => n.addEventListener('input', syncReaderEditGate));
+      secInputs.forEach((si) => {
+        si.hInp.addEventListener('input', syncReaderEditGate);
+        si.pInp.addEventListener('input', () => { state.dirtyUnsaved = true; });
+        si.bInp.addEventListener('input', () => { state.dirtyUnsaved = true; });
+      });
       panel.replaceChildren(
         topBar,
         statusMsg,
@@ -2603,7 +3333,12 @@
         type: 'button',
         className: 'btn btn-primary btn-sm',
         id: 'btn-save-slide-edit',
+        disabled: !String(cur.title || '').trim(),
         onClick: async () => {
+          if (!titleInp.value.trim()) {
+            setBanner(statusBox, 'banner-err', 'Slide title cannot be empty.');
+            return;
+          }
           saveBtn.disabled = true;
           saveBtn.textContent = 'Saving & Delta-Syncing Audio...';
           try {
@@ -2625,11 +3360,18 @@
             await refreshLibrary(false);
           } catch (err) {
             setBanner(statusBox, 'banner-err', 'Save slide failed: ' + err.message);
-            saveBtn.disabled = false;
+            saveBtn.disabled = !titleInp.value.trim();
             saveBtn.textContent = 'Save Slide & Delta-Sync Audio';
           }
         },
       }, 'Save Slide & Delta-Sync Audio');
+      titleInp.addEventListener('input', () => {
+        const empty = !titleInp.value.trim();
+        titleInp.classList.toggle('is-invalid', empty);
+        saveBtn.disabled = empty;
+        if (empty) setBanner(statusBox, 'banner-err', 'Slide title cannot be empty.');
+        else if (statusBox.textContent === 'Slide title cannot be empty.') setBanner(statusBox, '', '');
+      });
       const editorBox = el('div', { className: 'edit-card', style: { marginTop: '12px' } },
         statusBox,
         el('div', { className: 'two-col' },
@@ -2887,16 +3629,48 @@
     const captionInp = el('input', { type: 'text', id: 'prf-caption', maxlength: '160', placeholder: 'e.g., Cloud Console IAP & VPC-SC perimeter BEFORE/AFTER state' });
     const urlInp = el('input', { type: 'url', id: 'prf-url', maxlength: '300', placeholder: 'https://console.cloud.google.com/... (optional genuine source URL)' });
     const fileInp = el('input', { type: 'file', id: 'prf-file', accept: 'image/png,image/jpeg' });
-    const uploadBtn = el('button', { type: 'submit', className: 'btn btn-primary btn-sm' }, 'Upload Proof & Rebuild Deck / Doc');
+    const uploadBtn = el('button', { type: 'submit', className: 'btn btn-primary btn-sm', id: 'btn-upload-proof', disabled: true }, 'Upload Proof & Rebuild Deck / Doc');
+    const proofGateHint = el('div', { className: 'field-status', id: 'prf-gate-hint', style: { marginBottom: '8px' } }, 'Select a PNG/JPEG file (<= 6 MiB) and enter a caption (>= 3 chars) to unlock upload.');
+
+    const syncProofUploadGate = () => {
+      const f = fileInp.files && fileInp.files[0];
+      const cap = captionInp.value.trim();
+      const rawUrl = urlInp.value.trim();
+      const lowUrl = rawUrl.toLowerCase();
+      const urlUnsafe = Boolean(rawUrl) && (
+        ['localhost', '127.0.0.1', '0.0.0.0', 'file://', 'data:', 'javascript:'].some((b) => lowUrl.includes(b))
+        || !rawUrl.startsWith('https://')
+      );
+      const mimeBad = Boolean(f) && f.type && !['image/png', 'image/jpeg'].includes(f.type);
+      const sizeBad = Boolean(f) && f.size > 6 * 1024 * 1024;
+      const capBad = cap.length > 0 && cap.length < 3;
+      captionInp.classList.toggle('is-invalid', capBad);
+      urlInp.classList.toggle('is-invalid', urlUnsafe);
+      let msg = '';
+      let isErr = false;
+      if (!f) msg = 'Step 1: Select a PNG or JPEG screenshot file (max 6 MiB).';
+      else if (mimeBad) { msg = 'Only PNG or JPEG image files are accepted.'; isErr = true; }
+      else if (sizeBad) { msg = 'Selected file exceeds 6 MiB upload cap (' + formatBytes(f.size) + ').'; isErr = true; }
+      else if (cap.length < 3) { msg = cap.length === 0 ? 'Step 2: Enter a descriptive caption (at least 3 characters).' : 'Caption needs at least 3 characters.'; isErr = cap.length > 0; }
+      else if (urlUnsafe) { msg = 'Source URL must be a genuine public https:// URL (no localhost, file://, or data:).'; isErr = true; }
+      const ready = !msg;
+      uploadBtn.disabled = !ready;
+      proofGateHint.textContent = ready ? ('Ready to upload ' + f.name + ' (' + formatBytes(f.size) + ').') : msg;
+      proofGateHint.className = 'field-status' + (ready ? ' is-ok' : (isErr ? ' is-err' : ''));
+      return { ready, msg };
+    };
+    fileInp.addEventListener('change', syncProofUploadGate);
+    captionInp.addEventListener('input', syncProofUploadGate);
+    urlInp.addEventListener('input', syncProofUploadGate);
 
     const form = el('form', {
       className: 'card',
       style: { padding: '14px', marginBottom: '16px', background: '#f8fafc' },
       onSubmit: async (ev) => {
         ev.preventDefault();
-        const f = fileInp.files && fileInp.files[0];
-        if (!f) { setBanner(statusBox, 'banner-err', 'Select a PNG or JPEG screenshot file first.'); return; }
-        if (f.size > 6 * 1024 * 1024) { setBanner(statusBox, 'banner-err', 'File exceeds 6 MiB upload cap.'); return; }
+        const chk = syncProofUploadGate();
+        if (!chk.ready) { setBanner(statusBox, 'banner-err', chk.msg); return; }
+        const f = fileInp.files[0];
         uploadBtn.disabled = true;
         uploadBtn.textContent = 'Validating & recompiling...';
         try {
@@ -2918,8 +3692,8 @@
         } catch (err) {
           setBanner(statusBox, 'banner-err', err.message);
         } finally {
-          uploadBtn.disabled = false;
           uploadBtn.textContent = 'Upload Proof & Rebuild Deck / Doc';
+          syncProofUploadGate();
         }
       },
     },
@@ -2929,10 +3703,11 @@
         el('div', { className: 'field' }, el('label', { for: 'prf-file' }, 'PNG / JPEG Image (max 6 MiB)'), fileInp)
       ),
       el('div', { className: 'two-col' },
-        el('div', { className: 'field' }, el('label', { for: 'prf-caption' }, 'Caption (required)'), captionInp),
-        el('div', { className: 'field' }, el('label', { for: 'prf-url' }, 'Genuine Source URL (optional)'), urlInp)
+        el('div', { className: 'field' }, el('label', { for: 'prf-caption' }, 'Caption (required, min 3 chars)'), captionInp),
+        el('div', { className: 'field' }, el('label', { for: 'prf-url' }, 'Genuine Source URL (optional https://)'), urlInp)
       ),
       statusBox,
+      proofGateHint,
       uploadBtn
     );
 
@@ -3101,17 +3876,23 @@
     );
     if (isEditingCode && curKey) {
       const codeStatus = el('div', { className: 'banner hidden' });
+      const origCodeVal = files[curKey] || '';
       const codeArea = el('textarea', {
         id: 'edit-code-area',
         style: { width: '100%', minHeight: '360px', fontFamily: 'var(--mono)', fontSize: '12px', padding: '12px', borderRadius: '8px', background: '#0f172a', color: '#e2e8f0', border: '1px solid #334155' },
-        onInput: () => { state.dirtyUnsaved = true; },
       });
-      codeArea.value = files[curKey] || '';
+      codeArea.value = origCodeVal;
+      const codeHint = el('span', { className: 'hint', style: { alignSelf: 'center' } }, 'Edit ' + curKey + ' to unlock Save & AST / D-11 validation.');
       const saveCodeBtn = el('button', {
         type: 'button',
         className: 'btn btn-primary btn-sm',
         id: 'btn-save-code-edit',
+        disabled: true,
         onClick: async () => {
+          if (!codeArea.value.trim()) {
+            setBanner(codeStatus, 'banner-err', curKey + ' cannot be empty.');
+            return;
+          }
           saveCodeBtn.disabled = true;
           saveCodeBtn.textContent = 'Saving & Checking AST / D-11...';
           try {
@@ -3133,7 +3914,14 @@
           }
         },
       }, 'Save & Validate File');
-      panel.replaceChildren(banner, hdr, tabs, codeStatus, codeArea, el('div', { style: { display: 'flex', gap: '8px', marginTop: '8px' } }, saveCodeBtn));
+      codeArea.addEventListener('input', () => {
+        const empty = !codeArea.value.trim();
+        const changed = codeArea.value !== origCodeVal;
+        state.dirtyUnsaved = changed;
+        saveCodeBtn.disabled = empty || !changed;
+        codeHint.textContent = empty ? (curKey + ' cannot be empty.') : (changed ? ('Unsaved edits to ' + curKey + ' ready for validation.') : ('No changes to ' + curKey + '.'));
+      });
+      panel.replaceChildren(banner, hdr, tabs, codeStatus, codeArea, el('div', { style: { display: 'flex', gap: '10px', marginTop: '8px', flexWrap: 'wrap' } }, saveCodeBtn, codeHint));
       return;
     }
     const viewer = el('pre', { className: 'code-viewer', style: curKey === 'README.md' ? { whiteSpace: 'pre-wrap' } : {} }, files[curKey] || '(empty)');
@@ -3315,13 +4103,51 @@
     panel.replaceChildren(hdrRow, detTable, ...extraCards, judgeCard, ledgerHdr, ledgerTbl);
   }
 
+  function setUrlJobParam(jobId) {
+    try {
+      const u = new URL(window.location.href);
+      if (jobId) u.searchParams.set('job', String(jobId));
+      else u.searchParams.delete('job');
+      window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (_e) {}
+  }
+
+  function formatElapsedMmSs(createdAtIso) {
+    if (!createdAtIso) return '';
+    const t0 = Date.parse(createdAtIso);
+    if (!Number.isFinite(t0)) return '';
+    const secs = Math.max(0, Math.floor((Date.now() - t0) / 1000));
+    const mm = Math.floor(secs / 60);
+    const ss = String(secs % 60).padStart(2, '0');
+    return mm + ':' + ss;
+  }
+
   function renderJobProgress(job) {
     const panel = document.getElementById('job-panel');
     panel.classList.remove('hidden');
     document.getElementById('job-stage-label').textContent = job.status === 'COMPLETED' ? 'Completed!' : (job.status === 'FAILED' ? 'Failed' : ('Running: ' + (job.stage || '')));
-    document.getElementById('job-pct-label').textContent = String(job.progress || 0) + '%';
+    const elapsed = formatElapsedMmSs(job.createdAt);
+    document.getElementById('job-pct-label').textContent = String(job.progress || 0) + '%' + (elapsed ? (' · ' + elapsed) : '');
     document.getElementById('job-bar').style.width = Math.max(4, Number(job.progress || 0)) + '%';
-    document.getElementById('job-msg').textContent = job.message || '';
+    const msgEl = document.getElementById('job-msg');
+    if (job.status === 'FAILED' && state.lastGeneratePayload) {
+      msgEl.replaceChildren(
+        el('span', null, job.message || job.error || 'Generation failed.'),
+        el('div', { style: { marginTop: '6px' } },
+          el('button', {
+            type: 'button',
+            className: 'btn btn-primary btn-sm',
+            id: 'btn-job-retry',
+            onClick: () => {
+              const p = state.lastGeneratePayload;
+              if (p) launchGenerationWithPayload(p);
+            },
+          }, 'Retry with Same Outline →')
+        )
+      );
+    } else {
+      msgEl.textContent = job.message || '';
+    }
     const ul = document.getElementById('job-steps');
     ul.replaceChildren(...(job.steps || []).map((st) => el('li', { className: 'step-item ' + (st.status || 'pending') },
       el('span', null, st.label),
@@ -3340,16 +4166,18 @@
       if (job.status === 'COMPLETED') {
         clearInterval(state.pollTimer);
         state.pollTimer = null;
-        document.getElementById('btn-generate').disabled = false;
+        setUrlJobParam('');
         document.getElementById('btn-generate').textContent = 'Generate Blog';
+        syncComposerValidationAndGates();
         setBanner(document.getElementById('composer-msg'), 'banner-ok', 'Generated "' + (job.title || job.slug) + '". Ready for review & download.');
         await refreshLibrary(false, true);
         if (job.slug) await selectBlog(job.slug);
       } else if (job.status === 'FAILED') {
         clearInterval(state.pollTimer);
         state.pollTimer = null;
-        document.getElementById('btn-generate').disabled = false;
+        setUrlJobParam('');
         document.getElementById('btn-generate').textContent = 'Generate Blog';
+        syncComposerValidationAndGates();
         setBanner(document.getElementById('composer-msg'), 'banner-err', (job.errorCode ? '[' + job.errorCode + '] ' : '') + (job.error || 'Generation failed.'));
       }
     } catch (err) {
@@ -3360,8 +4188,8 @@
       }
       clearInterval(state.pollTimer);
       state.pollTimer = null;
-      document.getElementById('btn-generate').disabled = false;
       document.getElementById('btn-generate').textContent = 'Generate Blog';
+      syncComposerValidationAndGates();
       setBanner(document.getElementById('composer-msg'), 'banner-err', 'Job polling error: ' + err.message);
     } finally {
       state.pollInFlight = false;
@@ -3375,6 +4203,9 @@
       pfBox.classList.add('hidden');
       pfBox.replaceChildren();
     }
+    const genBtn = document.getElementById('btn-generate');
+    if (genBtn) genBtn.classList.remove('hidden');
+    syncComposerValidationAndGates();
   }
 
   function collectGeneratePayload(promptOverride) {
@@ -3404,21 +4235,28 @@
     const genBtn = document.getElementById('btn-generate');
     setBanner(msgBox, '', '');
     hidePreflightPanel();
+    state.lastGeneratePayload = JSON.parse(JSON.stringify(payload || {}));
+    state.vettedPromptText = '';
     const extraHeaders = {};
     genBtn.disabled = true;
     genBtn.textContent = 'Running Live Pipeline...';
     try {
       const res = await apiPost('/api/create-blog/generate', payload, extraHeaders);
-            const job = res.job || res;
+      const job = res.job || res;
       state.activeJobId = job.jobId;
+      setUrlJobParam(job.jobId);
       state.pollErrorCount = 0;
       state.pollInFlight = false;
       renderJobProgress(job);
+      const jpShow = document.getElementById('job-panel');
+      if (jpShow && typeof jpShow.scrollIntoView === 'function') {
+        jpShow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       if (state.pollTimer) clearInterval(state.pollTimer);
       state.pollTimer = setInterval(() => pollJob(job.jobId), 1200);
     } catch (err) {
-      genBtn.disabled = false;
       genBtn.textContent = 'Generate Blog';
+      syncComposerValidationAndGates();
       const code = err.payload && err.payload.code ? '[' + err.payload.code + '] ' : '';
       setBanner(msgBox, 'banner-err', code + err.message);
     }
@@ -3448,30 +4286,73 @@
     const optNodes = (pf.options || []).slice(0, 3).map((opt, idx) => {
       const oc = getCategoryById(opt.category);
       const diagChips = (opt.recommendedDiagrams || []).map((dk) => makePill(DIAGRAM_SHORT_LABELS[dk] || dk, 'pill-blue', false));
-      return el('button', {
-        type: 'button',
+      const applyOptionToPlanner = () => {
+        const titleInp = document.getElementById('inp-title');
+        const promptArea = document.getElementById('inp-prompt');
+        if (titleInp && opt.title) titleInp.value = opt.title;
+        if (promptArea && opt.prompt) {
+          promptArea.value = opt.prompt;
+          document.getElementById('prompt-char-count').textContent = opt.prompt.length + ' / 4000';
+          syncPlannerTopicLabels();
+        }
+        if (applyCatOpt && opt.category) {
+          const prevStarterCode = state.includeStarterCode;
+          // Preserve the user's chosen Domain / Pillar and Primary Audience (syncFilters=false).
+          applyCategorySelection(opt.category, false);
+          state.includeStarterCode = prevStarterCode;
+          const chkCodeEl = document.getElementById('chk-starter-code');
+          if (chkCodeEl) chkCodeEl.checked = prevStarterCode;
+          const recKinds = Array.isArray(opt.recommendedDiagrams)
+            ? opt.recommendedDiagrams.map((k) => String(k || '').trim()).filter(Boolean)
+            : [];
+          if (recKinds.length) {
+            const recSet = new Set(recKinds);
+            const matched = state.outline.some((item) => item.type === 'diagram' && recSet.has(item.kind));
+            if (matched) {
+              state.outline.forEach((item) => {
+                if (item.type === 'diagram') item.enabled = recSet.has(item.kind);
+              });
+            }
+          }
+          renderOutlinePlanner();
+        }
+      };
+      return el('div', {
         className: 'preflight-opt-btn',
         'data-preflight-option': String(idx),
-        onClick: async () => {
-          const titleInp = document.getElementById('inp-title');
-          const promptArea = document.getElementById('inp-prompt');
-          if (titleInp && opt.title) titleInp.value = opt.title;
-          if (promptArea && opt.prompt) {
-            promptArea.value = opt.prompt;
-            document.getElementById('prompt-char-count').textContent = opt.prompt.length + ' / 4000';
-          }
-          if (applyCatOpt && opt.category) {
-            applyCategorySelection(opt.category, true);
-          }
-          await launchGenerationWithPayload(collectGeneratePayload(opt.prompt));
-        },
+        style: { cursor: 'default' },
       },
         el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', width: '100%' } },
           el('strong', { style: { fontSize: '12px', color: '#0f172a' } }, (idx + 1) + '. ' + (opt.title || 'Option ' + (idx + 1))),
           makePill(oc ? oc.shortName : (opt.category || 'Architecture'), 'pill-purple', false)
         ),
         el('div', { style: { fontSize: '11px', color: '#334155', lineHeight: '1.35' } }, opt.angle || ''),
-        el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '2px' } }, ...diagChips)
+        el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '2px' } }, ...diagChips),
+        el('div', { style: { display: 'flex', gap: '6px', marginTop: '6px', width: '100%' } },
+          el('button', {
+            type: 'button',
+            className: 'btn btn-sm',
+            'data-preflight-preview': String(idx),
+            onClick: () => {
+              applyOptionToPlanner();
+              state.vettedPromptText = String(opt.prompt || '').trim();
+              hidePreflightPanel();
+              const plannerEl = document.getElementById('empty-state');
+              if (plannerEl && typeof plannerEl.scrollIntoView === 'function') {
+                plannerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            },
+          }, 'Preview & Edit First'),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-primary btn-sm',
+            'data-preflight-launch': String(idx),
+            onClick: async () => {
+              applyOptionToPlanner();
+              await launchGenerationWithPayload(collectGeneratePayload(opt.prompt));
+            },
+          }, 'Generate Now →')
+        )
       );
     });
 
@@ -3503,6 +4384,8 @@
       footerRow
     );
     pfBox.classList.remove('hidden');
+    const genBtn = document.getElementById('btn-generate');
+    if (genBtn) genBtn.classList.add('hidden');
     if (typeof pfBox.scrollIntoView === 'function') {
       pfBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -3518,14 +4401,33 @@
         document.getElementById('inp-prompt').value = sp.prompt;
         document.getElementById('inp-domain').value = sp.domain;
         document.getElementById('prompt-char-count').textContent = sp.prompt.length + ' / 4000';
+        syncPlannerTopicLabels();
         hidePreflightPanel();
+        syncComposerValidationAndGates();
       },
     }, sp.label)));
 
     const promptArea = document.getElementById('inp-prompt');
     promptArea.addEventListener('input', () => {
       document.getElementById('prompt-char-count').textContent = promptArea.value.length + ' / 4000';
+      if (state.vettedPromptText && promptArea.value.trim() !== state.vettedPromptText) {
+        state.vettedPromptText = '';
+      }
+      syncPlannerTopicLabels();
       if (state.preflightResult) hidePreflightPanel();
+      syncComposerValidationAndGates();
+    });
+
+    const titleInpMain = document.getElementById('inp-title');
+    if (titleInpMain) {
+      titleInpMain.addEventListener('input', () => {
+        if (state.preflightResult) hidePreflightPanel();
+      });
+    }
+
+    ['chk-tts', 'chk-judge', 'chk-ground', 'inp-diagram-engine'].forEach((cid) => {
+      const node = document.getElementById(cid);
+      if (node) node.addEventListener('change', syncComposerValidationAndGates);
     });
 
     const catSel = document.getElementById('inp-category');
@@ -3533,6 +4435,18 @@
       catSel.addEventListener('change', () => {
         if (state.preflightResult) hidePreflightPanel();
         applyCategorySelection(catSel.value, true);
+      });
+    }
+    const domSelEl = document.getElementById('inp-domain');
+    if (domSelEl) {
+      domSelEl.addEventListener('change', () => {
+        if (state.preflightResult) hidePreflightPanel();
+      });
+    }
+    const audSelEl = document.getElementById('inp-audience');
+    if (audSelEl) {
+      audSelEl.addEventListener('change', () => {
+        if (state.preflightResult) hidePreflightPanel();
       });
     }
     const chkStarter = document.getElementById('chk-starter-code');
@@ -3546,13 +4460,73 @@
     if (addSecBtn) {
       addSecBtn.addEventListener('click', () => {
         const nextN = state.outline.filter((x) => x.type === 'section').length + 1;
+        const newId = 'sec-custom-' + Date.now();
         state.outline.push({
-          id: 'sec-custom-' + Date.now(),
+          id: newId,
           type: 'section',
           title: 'Custom Architecture Section ' + nextN,
+          depth: 'L300',
+          targetWords: 520,
           enabled: true,
         });
+        state.outlineExpanded[newId] = true;
         state.outlineCustomized = true;
+        renderOutlinePlanner();
+      });
+    }
+    const addDiagBtn = document.getElementById('btn-planner-add-diag');
+    if (addDiagBtn) {
+      addDiagBtn.addEventListener('click', () => {
+        const used = new Set(state.outline.filter((x) => x.type === 'diagram').map((x) => x.kind));
+        const nextKind = DIAGRAM_KIND_ORDER.find((k) => !used.has(k));
+        if (nextKind) {
+          const newId = 'diag-' + nextKind;
+          state.outline.push({
+            id: newId,
+            type: 'diagram',
+            kind: nextKind,
+            title: DIAGRAM_SHORT_LABELS[nextKind] + ' Blueprint',
+            level: DIAGRAM_DEFAULT_LEVELS[nextKind],
+            enabled: true,
+          });
+          state.outlineExpanded[newId] = true;
+        } else {
+          const disabledDiag = state.outline.find((x) => x.type === 'diagram' && !x.enabled);
+          if (!disabledDiag) return;
+          disabledDiag.enabled = true;
+          state.outlineExpanded[disabledDiag.id] = true;
+        }
+        state.outlineCustomized = true;
+        renderOutlinePlanner();
+      });
+    }
+    const addShotBtn = document.getElementById('btn-planner-add-shot');
+    if (addShotBtn) {
+      addShotBtn.addEventListener('click', () => {
+        const shots = state.verifiedScreenshots || [];
+        const firstShot = shots[0] || { relPath: 'screenshots/verified-cloud-console/exec_all5_cloudrun_services.png', label: 'Verified Cloud Console Capture' };
+        const newId = 'vis-custom-' + Date.now();
+        state.outline.push({
+          id: newId,
+          type: 'visual',
+          relPath: firstShot.relPath,
+          title: ('Verified Screenshot: ' + firstShot.label).slice(0, 110),
+          kicker: 'VERIFIED EVIDENCE & PROOF',
+          caption: '',
+          enabled: true,
+        });
+        state.outlineExpanded[newId] = true;
+        state.outlineCustomized = true;
+        renderOutlinePlanner();
+      });
+    }
+    const toggleAllBtn = document.getElementById('btn-planner-toggle-all');
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', () => {
+        const anyOpen = state.outline.some((it) => isOutlineItemExpanded(it));
+        state.outlineAllCollapsed = anyOpen;
+        state.outlineExpanded = {};
+        state.outline.forEach((it) => { state.outlineExpanded[it.id] = !anyOpen; });
         renderOutlinePlanner();
       });
     }
@@ -3586,21 +4560,37 @@
       const msgBox = document.getElementById('composer-msg');
       const genBtn = document.getElementById('btn-generate');
       setBanner(msgBox, '', '');
+      const gateCheck = syncComposerValidationAndGates();
       const prompt = promptArea.value.trim();
-      if (!prompt) {
-        setBanner(msgBox, 'banner-err', 'Please enter a topic or architecture prompt first.');
+      if (!gateCheck.pCheck.ok) {
+        setBanner(msgBox, 'banner-err', gateCheck.pCheck.message);
+        promptArea.focus();
+        return;
+      }
+      if (gateCheck.blankItems.length > 0) {
+        setBanner(msgBox, 'banner-err', 'Please fill in all enabled outline titles before generating (' + gateCheck.blankItems.length + ' blank).');
+        return;
+      }
+      if (gateCheck.authBlocked) {
+        setBanner(msgBox, 'banner-err', 'Live Gemini credentials are unavailable. Refresh status or verify Vertex AI IAM.');
+        return;
+      }
+      if (state.vettedPromptText && prompt === state.vettedPromptText) {
+        await launchGenerationWithPayload(collectGeneratePayload());
         return;
       }
       const extraHeaders = {};
       state.preflightBusy = true;
       genBtn.disabled = true;
       genBtn.textContent = 'Assessing Prompt with Gemini...';
+      syncComposerValidationAndGates();
       const jpPre = document.getElementById('job-panel');
       const jlPre = document.getElementById('job-stage-label');
       if (jpPre) jpPre.classList.add('hidden');
       if (jlPre) jlPre.textContent = 'Assessing prompt...';
       try {
         const pf = await apiPost('/api/create-blog/preflight', {
+          titleHint: document.getElementById('inp-title').value.trim(),
           prompt,
           category: state.categoryId,
           domain: document.getElementById('inp-domain').value,
@@ -3612,13 +4602,13 @@
           await launchGenerationWithPayload(collectGeneratePayload());
           return;
         }
-        genBtn.disabled = false;
         genBtn.textContent = 'Generate Blog';
         renderPreflightPanel(pf);
+        syncComposerValidationAndGates();
       } catch (err) {
         state.preflightBusy = false;
-        genBtn.disabled = false;
         genBtn.textContent = 'Generate Blog';
+        syncComposerValidationAndGates();
         const code = err.payload && err.payload.code ? '[' + err.payload.code + '] ' : '';
         setBanner(msgBox, 'banner-err', code + err.message);
       }
@@ -3663,17 +4653,20 @@
     }
 
     window.addEventListener('beforeunload', (ev) => {
-      if (state.dirtyUnsaved) {
+      if (state.dirtyUnsaved || state.pollTimer || state.iteratePollTimer) {
         ev.preventDefault();
         ev.returnValue = '';
       }
     });
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', async () => {
       const params = new URLSearchParams(window.location.search);
       const urlSlug = (params.get('slug') || '').trim();
       const wantEdit = params.get('edit') === '1';
+      const wantTab = (params.get('tab') || '').trim().toLowerCase();
+      const validTabs = ['reader', 'diagrams', 'slides', 'player', 'proofs', 'code', 'quality'];
       if (urlSlug) {
-        selectBlog(urlSlug, { openEdit: wantEdit, pushHistory: false });
+        await selectBlog(urlSlug, { openEdit: wantEdit, pushHistory: false });
+        if (validTabs.includes(wantTab)) switchTab(wantTab, true);
       } else {
         openOutlinePlannerView({ pushHistory: false });
       }
@@ -3682,6 +4675,16 @@
     renderOutlinePlanner();
     refreshCapabilities();
     refreshLibrary(true);
+    try {
+      const initJob = (new URLSearchParams(window.location.search).get('job') || '').trim();
+      if (/^cb1-[a-f0-9]{6,24}$/i.test(initJob)) {
+        state.activeJobId = initJob;
+        const gb = document.getElementById('btn-generate');
+        if (gb) { gb.disabled = true; gb.textContent = 'Running Live Pipeline...'; }
+        pollJob(initJob);
+        state.pollTimer = setInterval(() => pollJob(initJob), 1200);
+      }
+    } catch (_e) {}
   }
 
   document.addEventListener('DOMContentLoaded', init);

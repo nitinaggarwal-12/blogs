@@ -653,11 +653,11 @@ class DurableGcsStore:
                 import subprocess
                 token = subprocess.check_output(
                     ["gcloud", "auth", "print-access-token"],
-                    stderr=subprocess.DEVNULL, timeout=2.0
+                    stderr=subprocess.DEVNULL, timeout=10.0
                 ).decode("utf-8").strip()
                 if token and token.startswith("ya29."):
                     cls._cached_token = token
-                    cls._token_expiry = now + 1800
+                    cls._token_expiry = now + 240
                     cls._last_failed_check = 0.0
                     return token
             except Exception:
@@ -760,7 +760,7 @@ def probe_live_gcp_kms() -> Dict[str, Any]:
             "latency_ms": 0.0,
         }
     t_start = time.perf_counter()
-    url = "https://cloudkms.googleapis.com/v1/projects/ramp-portal-dev/locations/us-west1/keyRings"
+    url = f"https://cloudkms.googleapis.com/v1/projects/{os.environ.get('GOOGLE_CLOUD_PROJECT', 'ramp-portal-dev')}/locations/us-west1/keyRings"
     req = urllib.request.Request(
         url,
         headers={"Authorization": f"Bearer {token}", "User-Agent": "Cymbal-MultiTenant-KMS-Prober/1.0"}
@@ -771,7 +771,7 @@ def probe_live_gcp_kms() -> Dict[str, Any]:
             rtt_ms = round((time.perf_counter() - t_start) * 1000, 1)
             return {
                 "verified": True,
-                "project_id": "ramp-portal-dev",
+                "project_id": os.environ.get("GOOGLE_CLOUD_PROJECT", "ramp-portal-dev"),
                 "location": "us-west1",
                 "api_endpoint": "cloudkms.googleapis.com",
                 "http_status": resp.status,
@@ -784,7 +784,7 @@ def probe_live_gcp_kms() -> Dict[str, Any]:
         return {
             "verified": False,
             "error": f"Cloud KMS API returned HTTP {he.code}",
-            "project_id": "ramp-portal-dev",
+            "project_id": os.environ.get("GOOGLE_CLOUD_PROJECT", "ramp-portal-dev"),
             "location": "us-west1",
             "api_endpoint": "cloudkms.googleapis.com",
             "http_status": he.code,
@@ -1380,13 +1380,14 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
             "hasStarterCode": True,
             "readerUrl": "/?tab=patterns&ws=WS1&doc=blogs%2Fws1-reference-architecture-taxonomy-and-5hop-baseline.md",
             "diagramsUrl": "/blogs/ws1/diagrams",
+            "screenshotsUrl": "/blogs/ws1/screenshots",
             "qualityBadge": "5-Part Flagship · Verified",
         },
         {
             "slug": "ws2-pattern-a-pooled-architecture",
             "manifestKey": "WS2",
             "title": "Part 2 · Pattern A: High-Density Pooled Multi-Tenant Architecture",
-            "subtitle": "Shared Cloud Run Gen2 gVisor runtime, Gemini 2.5 Flash 89.1% prefix cache efficiency, AlloyDB FORCE RLS, and 10/10 breach simulation proofs.",
+            "subtitle": "Shared Cloud Run Gen2 gVisor runtime, Gemini context prefix caching, AlloyDB FORCE RLS, and 10/10 breach simulation proofs.",
             "category": "pattern_tradeoff",
             "createdAt": "2026-10-18T00:00:00Z",
             "diagramCount": 12,
@@ -1395,6 +1396,7 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
             "hasStarterCode": True,
             "readerUrl": "/?tab=patterns&ws=WS2&doc=blogs%2Fws2-pattern-a-pooled-architecture.md",
             "diagramsUrl": "/blogs/ws2/diagrams",
+            "screenshotsUrl": "/blogs/ws2/screenshots",
             "qualityBadge": "5-Part Flagship · 10/10 Breach Proofs",
         },
         {
@@ -1410,6 +1412,7 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
             "hasStarterCode": True,
             "readerUrl": "/?tab=patterns&ws=WS3&doc=blogs%2Fws3-pattern-b-sovereign-silos.md",
             "diagramsUrl": "/blogs/ws3/diagrams",
+            "screenshotsUrl": "/blogs/ws3/screenshots",
             "qualityBadge": "5-Part Flagship · Sovereign Silo",
         },
         {
@@ -1425,6 +1428,7 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
             "hasStarterCode": True,
             "readerUrl": "/?tab=patterns&ws=WS4&doc=blogs%2Fws4-pattern-c-hybrid-dynamic-tiering.md",
             "diagramsUrl": "/blogs/ws4/diagrams",
+            "screenshotsUrl": "/blogs/ws4/screenshots",
             "qualityBadge": "5-Part Flagship · Zero-Downtime",
         },
         {
@@ -1440,13 +1444,14 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
             "hasStarterCode": True,
             "readerUrl": "/?tab=patterns&ws=WS5&doc=blogs%2Fws5-decision-guide-and-agentic-triad.md",
             "diagramsUrl": "/blogs/ws5/diagrams",
+            "screenshotsUrl": "/blogs/ws5/screenshots",
             "qualityBadge": "5-Part Flagship · Capstone",
         },
         {
             "slug": "all-end-to-end-workstream-and-diagram-guide",
             "manifestKey": "ALL",
             "title": "Master Synthesis · End-to-End Multi-Tenant Agentic AI Architecture Guide",
-            "subtitle": "Unified executive synthesis spanning Parts 1–5, all 12 approved blueprints, 25-slide program deck, and cross-pattern governance baselines.",
+            "subtitle": "Unified executive synthesis spanning Parts 1–5, the full Diagrams Atlas, program slide deck, and cross-pattern governance baselines.",
             "category": "executive_brief",
             "createdAt": "2026-10-30T00:00:00Z",
             "diagramCount": 67,
@@ -1454,7 +1459,8 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
             "videoLabel": "",
             "hasStarterCode": True,
             "readerUrl": "/?tab=patterns&ws=ALL&doc=docs%2FEND-TO-END-WORKSTREAM-AND-DIAGRAM-GUIDE.md",
-            "diagramsUrl": "/?tab=diagrams",
+            "diagramsUrl": "/blogs/all/diagrams",
+            "screenshotsUrl": "/blogs/all/screenshots",
             "qualityBadge": "Master Compendium · 67 Diagrams",
         },
         {
@@ -1469,7 +1475,9 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
             "videoLabel": "",
             "hasStarterCode": True,
             "readerUrl": "/?tab=patterns&ws=ALL&doc=blogs%2Fsaas-10-visual-verification-and-redteam-atlas.md",
-            "diagramsUrl": "/?tab=screenshots",
+            "diagramsUrl": "/blogs/atlas/diagrams",
+            "screenshotsUrl": "/blogs/atlas/screenshots",
+            "wordDocxUrl": "/docs/word/saas-10-visual-verification-and-redteam-atlas.docx",
             "qualityBadge": "Live Proofs · 25 Retina Captures",
         },
     ]
@@ -1506,6 +1514,7 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
                 "slidesUrl": slides_url,
                 "docUrl": doc_url,
                 "diagramsUrl": sp["diagramsUrl"],
+                "screenshotsUrl": sp.get("screenshotsUrl", ""),
                 "qualityBadge": sp["qualityBadge"],
             }
         )
@@ -1551,7 +1560,8 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
                 "readerUrl": f"/create-blog?slug={urllib.parse.quote(slug)}",
                 "slidesUrl": slides_url,
                 "docUrl": doc_url,
-                "diagramsUrl": f"/create-blog?slug={urllib.parse.quote(slug)}",
+                "diagramsUrl": f"/create-blog?slug={urllib.parse.quote(slug)}&tab=diagrams",
+                "screenshotsUrl": f"/create-blog?slug={urllib.parse.quote(slug)}&tab=proofs",
                 "qualityBadge": q_badge,
             }
         )
@@ -1567,6 +1577,107 @@ def _build_unified_blogs_catalog(refresh_gcs: bool = False) -> Dict[str, Any]:
         },
         "items": items,
     }
+
+
+
+_IAP_JWKS_CACHE: dict[str, object] = {"ts": 0.0, "keys": []}
+_IAP_JWKS_URL = "https://www.gstatic.com/iap/verify/public_key-jwk"
+
+
+def _load_iap_jwks() -> list[dict]:
+    """Load Google Cloud IAP ES256 public JWKs (supports GEAP_IAP_JWKS_JSON override for tests)."""
+    env_jwks = os.environ.get("GEAP_IAP_JWKS_JSON", "").strip()
+    if env_jwks:
+        try:
+            obj = json.loads(env_jwks)
+            keys = obj.get("keys") if isinstance(obj, dict) else (obj if isinstance(obj, list) else [])
+            return [k for k in keys if isinstance(k, dict)]
+        except Exception as exc:
+            sys.stderr.write(f"[IAP-WARN] Invalid GEAP_IAP_JWKS_JSON: {exc}\n")
+            return []
+    now = time.time()
+    cached = _IAP_JWKS_CACHE.get("keys")
+    if isinstance(cached, list) and cached and (now - float(_IAP_JWKS_CACHE.get("ts") or 0.0)) < 3600:
+        return cached
+    try:
+        req = urllib.request.Request(_IAP_JWKS_URL, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            obj = json.loads(resp.read().decode("utf-8"))
+        keys = [k for k in (obj.get("keys") or []) if isinstance(k, dict)]
+        if keys:
+            _IAP_JWKS_CACHE["ts"] = now
+            _IAP_JWKS_CACHE["keys"] = keys
+        return keys
+    except Exception as exc:
+        sys.stderr.write(f"[IAP-WARN] Unable to fetch Google IAP JWKS: {exc}\n")
+        return []
+
+
+def _b64url_decode(segment: str) -> bytes:
+    pad = "=" * ((4 - len(segment) % 4) % 4)
+    return base64.urlsafe_b64decode(segment + pad)
+
+
+def _verify_iap_jwt_es256(raw_jwt: str, expected_email: str) -> bool:
+    """Verify Google Cloud IAP X-Goog-IAP-JWT-Assertion ES256 cryptographic signature (CWE-347)."""
+    try:
+        parts = raw_jwt.split(".")
+        if len(parts) != 3 or not parts[0] or not parts[1] or not parts[2]:
+            return False
+        hdr_obj = json.loads(_b64url_decode(parts[0]).decode("utf-8"))
+        pay_obj = json.loads(_b64url_decode(parts[1]).decode("utf-8"))
+        if (
+            hdr_obj.get("alg") != "ES256"
+            or pay_obj.get("iss") != "https://cloud.google.com/iap"
+            or str(pay_obj.get("email") or "").strip().lower() != expected_email
+            or float(pay_obj.get("exp") or 0) <= time.time()
+        ):
+            return False
+        expected_aud = os.environ.get("IAP_JWT_AUDIENCE", "").strip()
+        if expected_aud and str(pay_obj.get("aud") or "").strip() != expected_aud:
+            return False
+        sig_raw = _b64url_decode(parts[2])
+        if len(sig_raw) != 64:
+            return False
+        signing_input = f"{parts[0]}.{parts[1]}".encode("ascii")
+        kid = str(hdr_obj.get("kid") or "").strip()
+        jwks = _load_iap_jwks()
+        if not jwks:
+            return False
+        candidates = [k for k in jwks if (not kid or str(k.get("kid") or "") == kid) and k.get("kty") == "EC" and k.get("crv") == "P-256"]
+        if not candidates:
+            return False
+        try:
+            from cryptography.hazmat.primitives import hashes
+            from cryptography.hazmat.primitives.asymmetric import ec
+            from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+        except ImportError:
+            sys.stderr.write("[IAP-WARN] cryptography package unavailable; failing closed on IAP JWT\n")
+            return False
+        r_int = int.from_bytes(sig_raw[:32], "big")
+        s_int = int.from_bytes(sig_raw[32:], "big")
+        der_sig = encode_dss_signature(r_int, s_int)
+        for jwk in candidates:
+            try:
+                x_int = int.from_bytes(_b64url_decode(str(jwk["x"])), "big")
+                y_int = int.from_bytes(_b64url_decode(str(jwk["y"])), "big")
+                pub = ec.EllipticCurvePublicNumbers(x_int, y_int, ec.SECP256R1()).public_key()
+                pub.verify(der_sig, signing_input, ec.ECDSA(hashes.SHA256()))
+                return True
+            except Exception:
+                continue
+        return False
+    except Exception:
+        return False
+
+
+def _mask_email_for_viewer(email: str) -> str:
+    s = str(email or "").strip()
+    if "@" not in s or s.endswith(".session"):
+        return s
+    local, dom = s.split("@", 1)
+    prefix = local[:1] if local else "u"
+    return f"{prefix}***@{dom}"
 
 
 class PortalRequestHandler(BaseHTTPRequestHandler):
@@ -1624,22 +1735,9 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         raw_jwt = str(self.headers.get("X-Goog-IAP-JWT-Assertion") or "").strip()
         if raw_jwt:
-            try:
-                parts = raw_jwt.split(".")
-                if len(parts) != 3 or not parts[2]:
-                    return ""
-                hdr_obj = json.loads(base64.urlsafe_b64decode(parts[0] + "===").decode("utf-8"))
-                pay_obj = json.loads(base64.urlsafe_b64decode(parts[1] + "===").decode("utf-8"))
-                if (
-                    hdr_obj.get("alg") != "ES256"
-                    or pay_obj.get("iss") != "https://cloud.google.com/iap"
-                    or str(pay_obj.get("email") or "").strip().lower() != candidate
-                    or float(pay_obj.get("exp") or 0) <= time.time()
-                ):
-                    return ""
+            if _verify_iap_jwt_es256(raw_jwt, expected_email=candidate):
                 return candidate
-            except Exception:
-                return ""
+            return ""
 
         # Reject unsigned X-Goog-Authenticated-User-Email outside loopback explicit unit-test harness ([FA-09])
         remote_ip = str(self.client_address[0] if self.client_address else "")
@@ -1899,9 +1997,16 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 )
                 req_headers = {k: v for k, v in self.headers.items()}
                 client_ip = self.client_address[0] if self.client_address else ""
-                is_auth, resolved_email, auth_mode = _ufe.verify_admin_access(
-                    headers=req_headers, remote_addr=client_ip, query_params=qs
-                )
+                ok_iap_admin, verified_iap_email, _ = self._verify_verified_admin_iap()
+                if ok_iap_admin:
+                    is_auth, resolved_email, auth_mode = True, verified_iap_email, "iap_verified"
+                else:
+                    is_auth, resolved_email, auth_mode = _ufe.verify_admin_access(
+                        headers=req_headers,
+                        remote_addr=client_ip,
+                        query_params=qs,
+                        verified_iap_email=self._extract_verified_iap_email(),
+                    )
                 if not is_auth:
                     self._send_json(
                         403,
@@ -1935,12 +2040,38 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         _HUB_QUERY_KEYS = ("tab", "ws", "wb", "doc", "view", "diagram", "slide", "compSlide")
         _is_bare_root_landing = (path == "/" and not any((qs.get(k) or [""])[0].strip() for k in _HUB_QUERY_KEYS))
-        if _is_bare_root_landing or path in ("/landing", "/landing/", "/landing.html", "/about", "/about/", "/product", "/product/", "/welcome", "/welcome/"):
+        if path in ("/landing.html", "/product", "/product/", "/welcome", "/welcome/"):
+            self.send_response(301)
+            self.send_header("Location", "/")
+            self._send_security_headers()
+            self.end_headers()
+            return
+        if path in ("/portal", "/portal/", "/index.html"):
+            self.send_response(301)
+            self.send_header("Location", "/hub" + (f"?{parsed.query}" if parsed.query else ""))
+            self._send_security_headers()
+            self.end_headers()
+            return
+        if path == "/diagrams.html":
+            self.send_response(301)
+            self.send_header("Location", "/diagrams-atlas" + (f"?{parsed.query}" if parsed.query else ""))
+            self._send_security_headers()
+            self.end_headers()
+            return
+        if _is_bare_root_landing or path in ("/landing", "/landing/", "/about", "/about/"):
             tpl_path = ROOT_DIR / "templates" / "landing_page.html"
             if not tpl_path.is_file():
                 self._send_json(404, {"ok": False, "error": "Template missing: landing_page.html"})
                 return
-            revision = os.environ.get("K_REVISION", "").strip() or "live"
+            k_rev = os.environ.get("K_REVISION", "").strip()
+            active_proj = os.environ.get("GOOGLE_CLOUD_PROJECT", "ramp-portal-dev")
+            port_lbl = os.environ.get("PORT", "8080")
+            runtime_pill = (
+                f"Live on Cloud Run · Revision {k_rev} · v0.2.0"
+                if k_rev
+                else f"Local Cloudtop Dev (:{port_lbl}) · Vertex: {active_proj} · v0.2.0"
+            )
+            revision = k_rev or f"local-dev-{port_lbl}"
             atlas_count = 67
             certified_count = 14
             series_count = 5
@@ -1953,8 +2084,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 rcpt_path = ROOT_DIR / "data" / "cloudrun_deploy_receipt.json"
                 if rcpt_path.is_file():
                     rcpt = json.loads(rcpt_path.read_text(encoding="utf-8"))
-                    if revision == "live":
-                        revision = str(rcpt.get("latestReadyRevisionName") or revision)
+                    if k_rev:
+                        revision = k_rev
                     if rcpt.get("atlasDiagramsCount") is not None:
                         atlas_count = int(rcpt["atlasDiagramsCount"])
                     if rcpt.get("certifiedDiagramsCount") is not None:
@@ -1983,6 +2114,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             lp_html = tpl_path.read_text(encoding="utf-8")
             for tok, val in (
                 ("__CSRF_TOKEN__", _html.escape(_PORTAL_CSRF_TOKEN)),
+                ("__RUNTIME_PILL__", _html.escape(runtime_pill)),
                 ("__REVISION__", _html.escape(revision)),
                 ("__ATLAS_COUNT__", str(atlas_count)),
                 ("__CERTIFIED_COUNT__", str(certified_count)),
@@ -1997,7 +2129,17 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_html(200, lp_html.encode("utf-8"))
             return
 
-        if path in ("/", "/hub", "/hub/", "/portal", "/portal/", "/index.html", "/admin/feedback"):
+        if path in ("/admin/feedback", "/admin/feedback/"):
+            fb_tpl = ROOT_DIR / "templates" / "admin_feedback_page.html"
+            if not fb_tpl.is_file():
+                self._send_json(404, {"ok": False, "error": "Template missing: admin_feedback_page.html"})
+                return
+            import html as _html
+            fb_html = fb_tpl.read_text(encoding="utf-8").replace("__CSRF_TOKEN__", _html.escape(_PORTAL_CSRF_TOKEN))
+            self._send_html(200, fb_html.encode("utf-8"))
+            return
+
+        if path in ("/", "/hub", "/hub/"):
             html_text = render_assembled_portal_html()
             if "universal_feedback_widget.js" not in html_text and "</body>" in html_text:
                 head_part, sep, tail_part = html_text.rpartition("</body>")
@@ -2263,7 +2405,9 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if path == "/drawio" or path.startswith("/drawio/"):
             editor_file = ROOT_DIR / "templates" / "drawio_live_editor.html"
             if editor_file.is_file():
-                self._send_html(200, editor_file.read_bytes())
+                import html as _html
+                html_out = editor_file.read_text(encoding="utf-8").replace("__CSRF_TOKEN__", _html.escape(_PORTAL_CSRF_TOKEN))
+                self._send_html(200, html_out.encode("utf-8"))
                 return
 
         if path in ("/api/diagrams-atlas", "/api/drawio/registry"):
@@ -2454,6 +2598,36 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         if path in ("/api/telemetry/clickstream", "/api/telemetry/summary"):
             store = load_portal_clickstream()
+            is_admin_viewer, _, _ = self._verify_verified_admin_iap()
+            raw_visitors = store.get("visitors", {})
+            raw_events = store.get("events", [])[:100]
+            if not is_admin_viewer:
+                masked_visitors = {}
+                for vk, vv in (raw_visitors.items() if isinstance(raw_visitors, dict) else []):
+                    mk = _mask_email_for_viewer(vk)
+                    if isinstance(vv, dict):
+                        cv = dict(vv)
+                        if cv.get("email"):
+                            cv["email"] = _mask_email_for_viewer(cv["email"])
+                        if cv.get("name") and "@" not in str(cv["name"]) and "guest" not in str(cv["name"]).lower():
+                            cv["name"] = "Verified Team Member"
+                        masked_visitors[mk] = cv
+                    else:
+                        masked_visitors[mk] = vv
+                masked_events = []
+                for ev in raw_events:
+                    if isinstance(ev, dict):
+                        ce = dict(ev)
+                        if ce.get("email"):
+                            ce["email"] = _mask_email_for_viewer(ce["email"])
+                        if ce.get("user") and "@" in str(ce["user"]):
+                            ce["user"] = _mask_email_for_viewer(ce["user"])
+                        if ce.get("name") and "guest" not in str(ce["name"]).lower():
+                            ce["name"] = "Verified Team Member"
+                        masked_events.append(ce)
+                out_visitors, out_events = masked_visitors, masked_events
+            else:
+                out_visitors, out_events = raw_visitors, raw_events
             self._send_json(
                 200,
                 {
@@ -2461,10 +2635,10 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     "schemaVersion": store.get("schemaVersion", "1.0"),
                     "updatedAt": store.get("updatedAt", ""),
                     "totalEvents": store.get("totalEvents", 0),
-                    "uniqueVisitorsCount": store.get("uniqueVisitorsCount", len(store.get("visitors", {}))),
-                    "visitors": store.get("visitors", {}),
+                    "uniqueVisitorsCount": store.get("uniqueVisitorsCount", len(raw_visitors)),
+                    "visitors": out_visitors,
                     "eventTypeCounts": store.get("eventTypeCounts", {}),
-                    "recentEvents": store.get("events", [])[:100],
+                    "recentEvents": out_events,
                 },
             )
             return
@@ -2509,7 +2683,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         if (token and os.environ.get("K_SERVICE"))
                         else ("local_adc_credentials" if token else "offline_or_local")
                     ),
-                    "project_id": "ramp-portal-dev",
+                    "project_id": os.environ.get("GOOGLE_CLOUD_PROJECT", "ramp-portal-dev"),
                     "argolis_validation_project_number": "638420508320",
                     "supported_modes": [
                         {
@@ -2521,7 +2695,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         {
                             "id": "LIVE_GCP",
                             "name": "Live Cloud KMS KeyRing Probe + In-Memory 5-Hop Policy",
-                            "description": "Live Cloud KMS KeyRing GET probe in ramp-portal-dev + Deterministic In-Memory 5-Hop Policy Engine (isLiveLlmCall: false)",
+                            "description": f"Live Cloud KMS KeyRing GET probe in {os.environ.get('GOOGLE_CLOUD_PROJECT', 'ramp-portal-dev')} + Deterministic In-Memory 5-Hop Policy Engine (isLiveLlmCall: false)",
                             "latency_guarantee": "150-350ms KMS Probe + <10ms In-Memory Policy",
                         },
                     ],
@@ -2710,12 +2884,37 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 mode = "slides"
             file_id = (qs.get("fileId") or [""])[0].strip()
             manifest = bridge_mod.load_cloud_manifest()
-            if not file_id:
+            allowed_file_ids = set()
+            for _m_sec in ("docs", "slides"):
+                for _m_ent in (manifest.get(_m_sec) or {}).values():
+                    if isinstance(_m_ent, dict):
+                        for _idk in ("googleDocsId", "googleSlidesId", "fileId", "id"):
+                            _fv = str(_m_ent.get(_idk) or "").strip()
+                            if _fv:
+                                allowed_file_ids.add(_fv)
+            try:
+                for _sb in create_blog1_mod.list_blogs(refresh_gcs=False):
+                    _ws_sync = _sb.get("workspaceSync") if isinstance(_sb, dict) else None
+                    if isinstance(_ws_sync, dict):
+                        for _idk in ("slidesId", "docId"):
+                            _fv = str(_ws_sync.get(_idk) or "").strip()
+                            if _fv:
+                                allowed_file_ids.add(_fv)
+            except Exception as _exc_sb:
+                print(f"[WorkspacePDF] blog allowlist scan warning: {_exc_sb}", file=sys.stderr)
+            if file_id:
+                if not re.fullmatch(r"[A-Za-z0-9_-]{10,120}", file_id):
+                    self._send_json(400, {"ok": False, "code": "INVALID_FILE_ID", "error": "Malformed Google Drive fileId parameter."})
+                    return
+                if file_id not in allowed_file_ids:
+                    self._send_json(403, {"ok": False, "code": "FILE_ID_NOT_ALLOWED", "error": "Requested fileId is not registered in the portal manifest."})
+                    return
+            else:
                 if mode == "docs":
                     file_id = manifest.get("docs", {}).get(key, {}).get("googleDocsId", "")
                 else:
                     file_id = manifest.get("slides", {}).get(key, {}).get("googleSlidesId", "")
-            if not file_id:
+            if not file_id or not re.fullmatch(r"[A-Za-z0-9_-]{10,120}", file_id):
                 self._send_json(404, {"error": f"No Google Drive fileId found for key={key} mode={mode}"})
                 return
             # Authoritative direct export URL with resourcekey preserved
@@ -2771,12 +2970,6 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             if engine_mode not in ("cloud", "native"):
                 engine_mode = "cloud"
             safe_id = "".join(ch for ch in diag_id if ch.isalnum() or ch in ("-", "_")) or "ws1-5hop-governance-baseline"
-            if re.match(r"^ws[1-5]-l[134]-", safe_id, re.IGNORECASE):
-                has_local_diag = (ROOT_DIR / "diagrams" / f"{safe_id}.drawio").is_file() or (
-                    ROOT_DIR / "diagrams" / "compendium" / "drawio" / f"{safe_id}.drawio"
-                ).is_file()
-                if not has_local_diag:
-                    safe_id = "ws1-5hop-governance-baseline"
             initial_zoom = "0.56" if is_inline else "0.65"
             inspector_w = "260px" if is_inline else "320px"
             select_html = "" if is_inline else f"""
@@ -2813,980 +3006,30 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         </optgroup>
       </select>"""
             back_btn_html = '<button type="button" id="btn-exit-inline" class="studio-btn" style="background:#dc2626;border-color:#b91c1c;color:#ffffff;" onclick="exitInlineStudio()">&#10005; Exit Inline</button>' if is_inline else '<a id="studio-back-link" class="studio-btn" href="/">&#8592; Back to Portal</a>'
-            html_doc = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Draw.io Interactive Architecture Studio — {safe_id}</title>
-  <style>
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{ font-family: 'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; height: 100vh; width: 100%; overflow-x: clip; overflow-y: clip; display: flex; flex-direction: column; }}
-    .studio-bar {{ min-height: 44px; background: #ffffff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }}
-    .studio-left {{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }}
-    .studio-badge {{ background: #1d4ed8; color: #ffffff; font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 5px; white-space: nowrap; letter-spacing: 0.03em; }}
-    .studio-select {{ background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 9px; font-size: 12px; font-weight: 600; min-width: 220px; max-width: 100%; }}
-    .studio-right {{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }}
-    .studio-status {{ font-size: 11px; color: #1d4ed8; margin-right: 4px; font-weight: 600; }}
-    .studio-btn {{ background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }}
-    .studio-btn:hover {{ background: #f1f5f9; }}
-    .studio-btn.active {{ background: #2563eb; border-color: #3b82f6; color: #ffffff; }}
-    .studio-btn.primary {{ background: #16a34a; border-color: #15803d; color: #ffffff; }}
-    .studio-btn.primary:hover {{ background: #15803d; }}
-    .studio-workspace {{ flex: 1; display: flex; overflow: hidden; background: #f1f5f9; position: relative; }}
-    .canvas-scroll {{ flex: 1; overflow: auto; padding: 14px; display: block; background: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 16px 16px; background-color: #f8fafc; }}
-    .drawio-stage {{ position: relative; width: 1200px; height: 1410px; margin: 0 auto; background: #ffffff; box-shadow: 0 10px 30px rgba(15,23,42,0.12); border: 1px solid #cbd5e1; border-radius: 6px; user-select: none; zoom: {initial_zoom}; }}
-    .mx-vertex {{ position: absolute; cursor: grab; transition: box-shadow 0.1s ease; }}
-    .mx-vertex:hover {{ outline: 1.5px dashed #3b82f6; }}
-    .mx-vertex.selected {{ outline: 2.5px solid #2563eb !important; box-shadow: 0 0 0 4px rgba(37,99,235,0.2); z-index: 50 !important; }}
-    .mx-handle {{ position: absolute; width: 8px; height: 8px; background: #ffffff; border: 2px solid #2563eb; border-radius: 50%; display: none; pointer-events: none; }}
-    .mx-vertex.selected .mx-handle {{ display: block; }}
-    .mx-handle.tl {{ top: -5px; left: -5px; }}
-    .mx-handle.tr {{ top: -5px; right: -5px; }}
-    .mx-handle.bl {{ bottom: -5px; left: -5px; }}
-    .mx-handle.br {{ bottom: -5px; right: -5px; }}
-    .inspector-sidebar {{ width: {inspector_w}; background: #ffffff; border-left: 1px solid #e2e8f0; color: #0f172a; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 12px; gap: 10px; flex-shrink: 0; }}
-    .insp-card {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; flex-shrink: 0; }}
-    .insp-title {{ font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin-bottom: 8px; }}
-    .insp-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }}
-    .insp-field label {{ display: block; font-size: 10.5px; color: #475569; margin-bottom: 2px; }}
-    .insp-field input, .insp-field textarea {{ width: 100%; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 4px; padding: 5px 7px; font-size: 11.5px; font-family: monospace; }}
-    .edge-pill {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px 8px; font-size: 11px; margin-bottom: 5px; line-height: 1.35; color: #0f172a; }}
-    .edge-pill code {{ color: #1d4ed8; font-weight: 700; }}
-    #drawio-studio-iframe {{ flex: 1; width: 100%; height: 100%; border: 0; background: #ffffff; display: {'block' if engine_mode == 'cloud' else 'none'}; }}
-    @media (max-width: 820px) {{
-      body {{ height: auto; min-height: 100vh; overflow-x: clip; overflow-y: visible; }}
-      .studio-select {{ min-width: 0; width: 100%; }}
-      .studio-workspace {{ flex-direction: column; overflow: visible; }}
-      .canvas-scroll {{ min-height: 55vh; }}
-      .inspector-sidebar {{ width: 100%; border-left: none; border-top: 1px solid #e2e8f0; overflow-y: visible; }}
-    }}
-  </style>
-</head>
-<body>
-  <div class="studio-bar">
-    <div class="studio-left">
-      <span id="tb-topology-badge" class="studio-badge">STUDIO • LOADING</span>{select_html}
-      <button type="button" id="btn-mode-cloud" class="studio-btn {'active' if engine_mode == 'cloud' else ''}" onclick="setStudioEngine('cloud')">&#128208; Cloud Architecture Studio</button>
-      <button type="button" id="btn-mode-native" class="studio-btn {'active' if engine_mode == 'native' else ''}" onclick="setStudioEngine('native')">&#9889; Interactive mxGraph Canvas</button>
-      <button type="button" id="btn-zoom-out" class="studio-btn" onclick="adjustCanvasZoom(-0.1)" title="Zoom Out">&#8722;</button>
-      <button type="button" id="btn-zoom-fit" class="studio-btn" onclick="fitCanvasToViewport()" title="Fit Diagram to Viewport">Fit (<span id="zoom-pct-label">{int(round(float(initial_zoom) * 100))}%</span>)</button>
-      <button type="button" id="btn-zoom-in" class="studio-btn" onclick="adjustCanvasZoom(0.1)" title="Zoom In">&#43;</button>
-    </div>
-    <div class="studio-right">
-      <span id="studio-status" class="studio-status">Loading diagram...</span>
-      <button type="button" class="studio-btn primary" onclick="saveCurrentStudioXml()">&#128190; Save .drawio</button>
-      <a id="studio-diagramsnet-link" class="studio-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Edit in diagrams.net &#8599;</a>
-      <a id="studio-download-link" class="studio-btn" href="/api/drawio/download/{safe_id}?fmt=drawio" download>&#11015; .drawio</a>
-      <a id="studio-svg-link" class="studio-btn" href="/api/drawio/download/{safe_id}?fmt=svg" download>&#11015; .svg</a>
-      {back_btn_html}
-    </div>
-  </div>
-
-  <div class="studio-workspace" id="native-studio-workspace" style="display:{'none' if engine_mode == 'cloud' else 'flex'};">
-    <div class="canvas-scroll">
-      <div class="drawio-stage" id="drawio-stage">
-        <div id="drawio-bg-layer" style="position:absolute;inset:0;"></div>
-        <svg id="drawio-edge-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1410" width="1200" height="1410" style="position:absolute;inset:0;pointer-events:none;z-index:20;">
-          <defs>
-            <marker id="mx-arrow-open" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="mx-arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-          </defs>
-          <g id="drawio-edges-group"></g>
-        </svg>
-        <div id="drawio-fg-layer" style="position:absolute;inset:0;z-index:30;pointer-events:none;"></div>
-      </div>
-    </div>
-    <div class="inspector-sidebar">
-      <div class="insp-card">
-        <div class="insp-title">Draw.io mxGraphModel Summary</div>
-        <div style="font-size:12px;line-height:1.5;color:#334155;">
-          <div>&#8226; Vertices: <strong id="insp-total-vertices" style="color:#1d4ed8;">0</strong> editable <code>&lt;mxCell vertex="1"&gt;</code></div>
-          <div>&#8226; Connectors: <strong id="insp-total-edges" style="color:#15803d;">0</strong> vertex-bound <code>&lt;mxCell edge="1"&gt;</code></div>
-          <div style="font-size:11px;color:#475569;margin-top:4px;">Click or drag any shape on the canvas to reposition it and rubber-band its attached Draw.io connectors in real time.</div>
-        </div>
-      </div>
-      <div class="insp-card" id="insp-selected-card">
-        <div class="insp-title">Selected &lt;mxCell&gt; Vertex Inspector</div>
-        <div style="margin-bottom:8px;font-size:11.5px;">ID: <code id="insp-cell-id" style="color:#b45309;font-weight:700;">—</code></div>
-        <div class="insp-grid" style="margin-bottom:8px;">
-          <div class="insp-field"><label>X (px)</label><input type="number" id="insp-x" onchange="applyInspectorGeometry()" /></div>
-          <div class="insp-field"><label>Y (px)</label><input type="number" id="insp-y" onchange="applyInspectorGeometry()" /></div>
-          <div class="insp-field"><label>Width (px)</label><input type="number" id="insp-w" onchange="applyInspectorGeometry()" /></div>
-          <div class="insp-field"><label>Height (px)</label><input type="number" id="insp-h" onchange="applyInspectorGeometry()" /></div>
-          <div class="insp-field"><label>Fill Color</label><input type="text" id="insp-fill" onchange="applyInspectorStyle()" /></div>
-          <div class="insp-field"><label>Stroke Color</label><input type="text" id="insp-stroke" onchange="applyInspectorStyle()" /></div>
-        </div>
-        <div class="insp-field">
-          <label>Cell Label / HTML Value</label>
-          <textarea id="insp-value" rows="3" onchange="applyInspectorValue()"></textarea>
-        </div>
-      </div>
-      <div class="insp-card" style="flex:1;overflow-y:auto;">
-        <div class="insp-title">Bound &lt;mxCell edge="1"&gt; Ports (<span id="insp-edge-count">0</span>)</div>
-        <div id="insp-edges-list"></div>
-      </div>
-    </div>
-  </div>
-
-  <iframe id="drawio-studio-iframe" src="{'https://embed.diagrams.net/?embed=1&ui=kennedy&spin=1&proto=json&configure=1&saveAndExit=0&noSaveBtn=0' if engine_mode == 'cloud' else 'about:blank'}" style="flex: 1; width: 100%; height: 100%; border: 0; background: #ffffff; display: {'block' if engine_mode == 'cloud' else 'none'};" onerror="fallbackToNativeEngine('Cloud UI network unreachable')" title="Full-Screen Draw.io Cloud Editor"></iframe>
-
-  <script>
-    let currentDiagramId = {json.dumps(safe_id)};
-    let currentItemMeta = null;
-    const studioCsrfToken = {json.dumps(_PORTAL_CSRF_TOKEN)};
-    const isInlineStudio = {json.dumps(bool(is_inline))};
-    let xmlDoc = null;
-    let latestXml = '';
-    let verticesMap = new Map();
-    let edgesList = [];
-    let selectedCellId = '';
-    let dragState = null;
-    let iframeReady = false;
-    let activeEngine = {json.dumps(engine_mode)};
-    let currentZoom = parseFloat({json.dumps(initial_zoom)});
-    let currentStageWidth = 1200;
-    let currentStageHeight = 1410;
-    let manualZoomOverride = false;
-
-    function escHtml(s) {{
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }}
-
-    function sanitizeCellHtml(rawHtml) {{
-      const ALLOWED = new Set(['div','span','b','strong','i','em','u','br','code','small','sub','sup','p','ul','ol','li','font']);
-      const parser = new DOMParser();
-      const doc = parser.parseFromString('<body>' + String(rawHtml || '') + '</body>', 'text/html');
-      function clean(node) {{
-        for (const ch of Array.from(node.childNodes)) {{
-          if (ch.nodeType === Node.ELEMENT_NODE) {{
-            const tag = ch.tagName.toLowerCase();
-            if (!ALLOWED.has(tag)) {{ ch.remove(); continue; }}
-            for (const a of Array.from(ch.attributes)) {{
-              const n = a.name.toLowerCase();
-              if (n === 'color' && /^#[0-9a-fA-F]{{3,8}}$/.test(a.value.trim())) continue;
-              if (n === 'class' || n === 'title') continue;
-              if (n === 'style') {{
-                const safeDecl = [];
-                String(a.value || '').split(';').forEach(decl => {{
-                  const idx = decl.indexOf(':');
-                  if (idx <= 0) return;
-                  const prop = decl.slice(0, idx).trim().toLowerCase();
-                  const val = decl.slice(idx + 1).trim();
-                  if (!val || /url\\s*\\(|expression\\s*\\(|javascript:/i.test(val)) return;
-                  if (prop === 'font-size' && /^\\d+(?:\\.\\d+)?(?:px|pt|em|rem|%)$/.test(val)) safeDecl.push(prop + ':' + val);
-                  else if (prop === 'font-weight' && /^(?:normal|bold|[1-9]00)$/.test(val)) safeDecl.push(prop + ':' + val);
-                  else if (prop === 'color' && /^(?:#[0-9a-fA-F]{{3,8}}|rgb\\(\\s*\\d+\\s*,\\s*\\d+\\s*,\\s*\\d+\\s*\\))$/.test(val)) safeDecl.push(prop + ':' + val);
-                  else if (prop === 'line-height' && /^\\d+(?:\\.\\d+)?(?:px|em|%)?$/.test(val)) safeDecl.push(prop + ':' + val);
-                  else if ((prop === 'margin-top' || prop === 'margin-bottom') && /^-?\\d+(?:\\.\\d+)?px$/.test(val)) safeDecl.push(prop + ':' + val);
-                  else if (prop === 'text-align' && /^(?:left|center|right)$/.test(val)) safeDecl.push(prop + ':' + val);
-                  else if (prop === 'font-family' && /^[A-Za-z0-9 ,'"\\-]+$/.test(val)) safeDecl.push(prop + ':' + val);
-                }});
-                if (safeDecl.length) ch.setAttribute('style', safeDecl.join(';'));
-                else ch.removeAttribute(a.name);
-                continue;
-              }}
-              ch.removeAttribute(a.name);
-            }}
-            clean(ch);
-          }} else if (ch.nodeType !== Node.TEXT_NODE) {{
-            ch.remove();
-          }}
-        }}
-      }}
-      clean(doc.body);
-      return doc.body.innerHTML;
-    }}
-
-    function exitInlineStudio() {{
-      try {{
-        if (window.parent && window.parent !== window) {{
-          if (typeof window.parent.exitInlineDrawioEditor === 'function') {{
-            window.parent.exitInlineDrawioEditor(currentDiagramId);
-            return;
-          }}
-          if (typeof window.parent.setInlineFigureMode === 'function') {{
-            window.parent.setInlineFigureMode(currentDiagramId, 'png');
-          }}
-          if (typeof window.parent.setHubDiagramRenderMode === 'function') {{
-            window.parent.setHubDiagramRenderMode('drawio');
-          }}
-          window.parent.postMessage({{ type: 'EXIT_INLINE_DRAWIO', diagId: currentDiagramId }}, window.location.origin);
-          return;
-        }}
-      }} catch (err) {{
-        try {{
-          window.parent.postMessage({{ type: 'EXIT_INLINE_DRAWIO', diagId: currentDiagramId }}, window.location.origin);
-          return;
-        }} catch (_) {{}}
-      }}
-      window.location.href = '/';
-    }}
-
-    window.addEventListener('keydown', (e) => {{
-      if (e.key === 'Escape' && isInlineStudio) {{
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {{
-          exitInlineStudio();
-        }}
-      }}
-    }});
-
-    function computeFitZoom(pw, ph) {{
-      const scroller = document.querySelector('.canvas-scroll');
-      const availW = Math.max(
-        320,
-        ((scroller && scroller.clientWidth) ? scroller.clientWidth : (window.innerWidth - (isInlineStudio ? 40 : 380))) - 32
-      );
-      const widthFit = availW / Math.max(400, pw || currentStageWidth || 1200);
-      const minZoom = isInlineStudio ? 0.30 : 0.35;
-      const maxZoom = 1.25;
-      return Math.max(minZoom, Math.min(maxZoom, Math.round(widthFit * 100) / 100));
-    }}
-
-    function applyCanvasZoom(z, isManual) {{
-      const clamped = Math.max(0.25, Math.min(1.5, Math.round(z * 100) / 100));
-      currentZoom = clamped;
-      if (typeof isManual === 'boolean') manualZoomOverride = isManual;
-      const stg = document.getElementById('drawio-stage');
-      if (stg) {{
-        stg.style.zoom = String(currentZoom);
-        stg.dataset.zoom = String(currentZoom);
-        stg.dataset.zoomMode = manualZoomOverride ? 'manual' : 'fit';
-      }}
-      const pctEl = document.getElementById('zoom-pct-label');
-      if (pctEl) pctEl.textContent = Math.round(currentZoom * 100) + '%';
-    }}
-
-    function fitCanvasToViewport() {{
-      manualZoomOverride = false;
-      applyCanvasZoom(computeFitZoom(currentStageWidth, currentStageHeight), false);
-    }}
-
-    function adjustCanvasZoom(delta) {{
-      applyCanvasZoom(currentZoom + delta, true);
-    }}
-
-    let resizeFitTimer = null;
-    window.addEventListener('resize', () => {{
-      if (manualZoomOverride || activeEngine !== 'native') return;
-      clearTimeout(resizeFitTimer);
-      resizeFitTimer = setTimeout(() => {{
-        applyCanvasZoom(computeFitZoom(currentStageWidth, currentStageHeight), false);
-      }}, 80);
-    }});
-
-    const selectEl = document.getElementById('studio-diag-select');
-    if (selectEl) selectEl.value = currentDiagramId;
-
-    function parseStyleStr(styleStr) {{
-      const map = {{}};
-      (styleStr || '').split(';').forEach(part => {{
-        const idx = part.indexOf('=');
-        if (idx > 0) {{
-          map[part.slice(0, idx).trim()] = part.slice(idx + 1).trim();
-        }} else if (part.trim()) {{
-          map[part.trim()] = '1';
-        }}
-      }});
-      return map;
-    }}
-
-    function serializeStyleMap(map, origStyle) {{
-      const parts = (origStyle || '').split(';').filter(Boolean);
-      const updated = new Set();
-      const out = parts.map(p => {{
-        const idx = p.indexOf('=');
-        if (idx > 0) {{
-          const k = p.slice(0, idx).trim();
-          if (k in map) {{
-            updated.add(k);
-            return k + '=' + map[k];
-          }}
-        }}
-        return p;
-      }});
-      Object.keys(map).forEach(k => {{
-        if (!updated.has(k) && map[k] !== undefined) out.push(k + '=' + map[k]);
-      }});
-      return out.join(';') + ';';
-    }}
-
-    let cloudWatchdogTimer = null;
-
-    function startCloudWatchdog() {{
-      if (cloudWatchdogTimer) clearTimeout(cloudWatchdogTimer);
-      cloudWatchdogTimer = setTimeout(() => {{
-        if (!iframeReady && activeEngine === 'cloud') {{
-          fallbackToNativeEngine('Cloud UI handshake timed out (offline / restricted network)');
-        }}
-      }}, 4500);
-    }}
-
-    function fallbackToNativeEngine(reason) {{
-      if (cloudWatchdogTimer) clearTimeout(cloudWatchdogTimer);
-      setStudioEngine('native');
-      const statusEl = document.getElementById('studio-status');
-      if (statusEl) {{
-        statusEl.textContent = '⚡ Local Offline Canvas Active — ' + (reason || 'Zero External Dependencies');
-      }}
-    }}
-
-    function setStudioEngine(engine) {{
-      activeEngine = engine;
-      document.getElementById('btn-mode-native').className = engine === 'native' ? 'studio-btn active' : 'studio-btn';
-      document.getElementById('btn-mode-cloud').className = engine === 'cloud' ? 'studio-btn active' : 'studio-btn';
-      document.getElementById('native-studio-workspace').style.display = engine === 'native' ? 'flex' : 'none';
-      const frame = document.getElementById('drawio-studio-iframe');
-      frame.style.display = engine === 'cloud' ? 'block' : 'none';
-      if (engine === 'cloud') {{
-        if (!iframeReady) startCloudWatchdog();
-        if (!frame.src || frame.src === 'about:blank') {{
-          frame.src = 'https://embed.diagrams.net/?embed=1&ui=kennedy&spin=1&proto=json&configure=1&saveAndExit=0&noSaveBtn=0';
-        }} else if (iframeReady && latestXml) {{
-          frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), 'https://embed.diagrams.net');
-        }}
-      }} else {{
-        if (cloudWatchdogTimer) clearTimeout(cloudWatchdogTimer);
-        if (!manualZoomOverride) setTimeout(() => fitCanvasToViewport(), 0);
-      }}
-    }}
-
-    async function fetchAndLoadDiagram(diagId) {{
-      const statusEl = document.getElementById('studio-status');
-      const dlEl = document.getElementById('studio-download-link');
-      const svgEl = document.getElementById('studio-svg-link');
-      const dnEl = document.getElementById('studio-diagramsnet-link');
-      const backEl = document.getElementById('studio-back-link');
-      if (dlEl) dlEl.href = '/api/drawio/download/' + encodeURIComponent(diagId) + '?fmt=drawio';
-      if (svgEl) svgEl.href = '/api/drawio/download/' + encodeURIComponent(diagId) + '?fmt=svg';
-      if (statusEl) statusEl.textContent = '⏳ Loading ' + diagId + '...';
-      try {{
-        let xmlStr = '';
-        let itemMeta = null;
-        // 1. Primary unified lookup (/api/drawio/item/ supports Create Blog1 opaque alphanumeric IDs, GCS hydration & static atlas)
-        try {{
-          const rItem = await fetch('/api/drawio/item/' + encodeURIComponent(diagId));
-          if (rItem.ok) {{
-            const dItem = await rItem.json();
-            if (dItem && dItem.xml) {{
-              xmlStr = dItem.xml;
-              itemMeta = dItem.item || null;
-            }}
-          }}
-        }} catch (_e) {{}}
-        // 2. Fallback to static repo diagrams/ artifact
-        if (!xmlStr) {{
-          const res = await fetch('/api/artifact?path=diagrams/' + encodeURIComponent(diagId) + '.drawio');
-          if (res.ok) {{
-            const data = await res.json();
-            if (data && data.content) xmlStr = data.content;
-          }}
-        }}
-        if (xmlStr) {{
-          latestXml = xmlStr;
-          currentItemMeta = itemMeta;
-          const displayLabel = (itemMeta && itemMeta.title) ? itemMeta.title : diagId;
-          // Populate dropdown cleanly if this diagram uses a dynamic/opaque ID not in the static list
-          const selEl = document.getElementById('studio-diag-select');
-          if (selEl) {{
-            let hasOpt = Array.from(selEl.options).some(o => o.value === diagId);
-            if (!hasOpt) {{
-              let grp = document.getElementById('optgrp-active-diag');
-              if (!grp) {{
-                grp = document.createElement('optgroup');
-                grp.id = 'optgrp-active-diag';
-                grp.label = 'Active Create Blog Diagram';
-                selEl.insertBefore(grp, selEl.firstChild);
-              }}
-              grp.replaceChildren();
-              const opt = document.createElement('option');
-              opt.value = diagId;
-              opt.textContent = displayLabel + ' (' + diagId + ')';
-              grp.appendChild(opt);
-            }}
-            selEl.value = diagId;
-          }}
-          if (itemMeta) {{
-            if (dlEl && itemMeta.drawioDownloadUrl) dlEl.href = itemMeta.drawioDownloadUrl;
-            if (svgEl && itemMeta.svgDownloadUrl) svgEl.href = itemMeta.svgDownloadUrl;
-            if (dnEl && itemMeta.standaloneAppDiagramsNetUrl) {{
-              dnEl.href = itemMeta.standaloneAppDiagramsNetUrl;
-              dnEl.style.display = 'inline-flex';
-            }}
-            if (backEl && (itemMeta.origin === 'create-blog' || itemMeta.origin === 'create-blog1')) {{
-              const backSlug = String(itemMeta.slug || '').trim();
-              backEl.href = backSlug ? ('/create-blog?slug=' + encodeURIComponent(backSlug)) : '/create-blog';
-              backEl.textContent = backSlug ? '← Back to Blog' : '← Back to Create Blog';
-            }}
-          }}
-          renderInteractiveMxGraph(latestXml);
-          if (statusEl) statusEl.textContent = '🟢 Ready — ' + verticesMap.size + ' Shapes & ' + edgesList.length + ' Connectors (' + diagId + ')';
-          const frame = document.getElementById('drawio-studio-iframe');
-          if (frame && frame.contentWindow && iframeReady) {{
-            frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), 'https://embed.diagrams.net');
-          }}
-        }} else {{
-          if (statusEl) statusEl.textContent = '⚠️ Diagram not found: ' + diagId;
-        }}
-      }} catch (err) {{
-        if (statusEl) statusEl.textContent = '⚠️ Failed to load XML: ' + err.message;
-      }}
-    }}
-
-    function renderInteractiveMxGraph(xmlStr) {{
-      const parser = new DOMParser();
-      xmlDoc = parser.parseFromString(xmlStr, 'text/xml');
-      verticesMap.clear();
-      edgesList = [];
-
-      const modelEl = xmlDoc.querySelector('mxGraphModel');
-      const pw = Math.max(400, parseInt((modelEl && modelEl.getAttribute('pageWidth')) || '1200', 10) || 1200);
-      const ph = Math.max(400, parseInt((modelEl && modelEl.getAttribute('pageHeight')) || '1410', 10) || 1410);
-      currentStageWidth = pw;
-      currentStageHeight = ph;
-      const stgEl = document.getElementById('drawio-stage');
-      if (stgEl) {{ stgEl.style.width = pw + 'px'; stgEl.style.height = ph + 'px'; }}
-      const edgesSvgEl = document.getElementById('drawio-edge-svg') || document.getElementById('drawio-edges-svg');
-      if (edgesSvgEl) {{
-        edgesSvgEl.setAttribute('width', String(pw));
-        edgesSvgEl.setAttribute('height', String(ph));
-        edgesSvgEl.setAttribute('viewBox', '0 0 ' + pw + ' ' + ph);
-      }}
-      if (!manualZoomOverride) {{
-        applyCanvasZoom(computeFitZoom(pw, ph), false);
-      }} else {{
-        applyCanvasZoom(currentZoom, true);
-      }}
-      const tbBadgeEl = document.getElementById('tb-topology-badge');
-      const bgLayer = document.getElementById('drawio-bg-layer');
-      const fgLayer = document.getElementById('drawio-fg-layer');
-      bgLayer.replaceChildren();
-      fgLayer.replaceChildren();
-
-      const cells = Array.from(xmlDoc.querySelectorAll('mxCell'));
-      const rawCellById = new Map();
-      cells.forEach(c => {{
-        const cid = c.getAttribute('id');
-        if (cid) rawCellById.set(cid, c);
-      }});
-      function resolveParentOffset(cell) {{
-        let offX = 0;
-        let offY = 0;
-        let pid = cell.getAttribute('parent');
-        const seen = new Set();
-        while (pid && pid !== '0' && pid !== '1' && !seen.has(pid)) {{
-          seen.add(pid);
-          const pCell = rawCellById.get(pid);
-          if (!pCell) break;
-          const pGeom = pCell.querySelector('mxGeometry');
-          if (pGeom) {{
-            offX += parseFloat(pGeom.getAttribute('x') || '0');
-            offY += parseFloat(pGeom.getAttribute('y') || '0');
-          }}
-          pid = pCell.getAttribute('parent');
-        }}
-        return {{ offX, offY }};
-      }}
-      cells.forEach(cell => {{
-        const id = cell.getAttribute('id');
-        if (id === '0' || id === '1') return;
-        const isVertex = cell.getAttribute('vertex') === '1';
-        const isEdge = cell.getAttribute('edge') === '1';
-        const styleStr = cell.getAttribute('style') || '';
-        const styleMap = parseStyleStr(styleStr);
-        const geom = cell.querySelector('mxGeometry');
-
-        if (isVertex && geom) {{
-          const rawX = parseFloat(geom.getAttribute('x') || '0');
-          const rawY = parseFloat(geom.getAttribute('y') || '0');
-          const pOff = resolveParentOffset(cell);
-          const x = rawX + pOff.offX;
-          const y = rawY + pOff.offY;
-          const w = parseFloat(geom.getAttribute('width') || '100');
-          const h = parseFloat(geom.getAttribute('height') || '40');
-          const val = cell.getAttribute('value') || '';
-          const vObj = {{ id, cell, geom, x, y, w, h, val, styleStr, styleMap, origX: x, origY: y, parentOffX: pOff.offX, parentOffY: pOff.offY }};
-          verticesMap.set(id, vObj);
-
-          const isContainerZone = styleMap.container === '1';
-          const isBgZone = isContainerZone || id.startsWith('gcp_') || id.startsWith('wrapper_') || id.startsWith('zone_') || id.startsWith('layer_') || id === 'hdr_title_box';
-          const isImageCell = styleMap.shape === 'image' && typeof styleMap.image === 'string';
-          const el = document.createElement('div');
-          el.className = 'mx-vertex' + (id === selectedCellId ? ' selected' : '');
-          el.dataset.cellId = id;
-          el.style.left = x + 'px';
-          el.style.top = y + 'px';
-          el.style.width = w + 'px';
-          el.style.height = h + 'px';
-          el.style.pointerEvents = isImageCell ? 'none' : 'auto';
-          el.style.boxSizing = 'border-box';
-          const isCompactBadge = h <= 30 || styleMap.ellipse === '1';
-          const isZeroPad = isImageCell || styleMap.ellipse === '1';
-          if (isCompactBadge || isImageCell) {{
-            el.style.overflowX = 'visible';
-            el.style.overflowY = 'visible';
-          }} else {{
-            el.style.overflowX = 'hidden';
-            el.style.overflowY = 'auto';
-          }}
-          el.style.lineHeight = isCompactBadge ? '1.05' : '1.25';
-
-          const fill = styleMap.fillColor && styleMap.fillColor !== 'none' ? styleMap.fillColor : 'transparent';
-          const stroke = styleMap.strokeColor && styleMap.strokeColor !== 'none' ? styleMap.strokeColor : 'transparent';
-          const sw = parseFloat(styleMap.strokeWidth || '1');
-          el.style.backgroundColor = fill;
-          if (stroke !== 'transparent') {{
-            const borderStyle = styleMap.dashed === '1' ? 'dashed' : 'solid';
-            el.style.border = sw + 'px ' + borderStyle + ' ' + stroke;
-          }}
-          if (styleMap.ellipse === '1') {{
-            el.style.borderRadius = '50%';
-          }} else if (styleMap.rounded === '1') {{
-            el.style.borderRadius = (w > 400 ? 12 : 6) + 'px';
-          }}
-
-          el.style.display = 'flex';
-          el.style.flexDirection = 'column';
-          const vAlign = styleMap.verticalAlign || '';
-          el.style.justifyContent = vAlign === 'middle' ? 'center' : (vAlign === 'bottom' ? 'flex-end' : (isCompactBadge ? 'center' : 'flex-start'));
-          el.style.alignItems = styleMap.align === 'center' ? 'center' : (styleMap.align === 'right' ? 'flex-end' : 'flex-start');
-          el.style.textAlign = styleMap.align === 'center' ? 'center' : (styleMap.align === 'right' ? 'right' : 'left');
-          if (styleMap.fontSize) el.style.fontSize = styleMap.fontSize + 'px';
-          if (styleMap.fontColor) el.style.color = styleMap.fontColor;
-          if (String(styleMap.fontStyle || '') === '1') el.style.fontWeight = '700';
-          el.style.paddingLeft = (isZeroPad ? 0 : (styleMap.spacingLeft || (isCompactBadge ? 2 : 10))) + 'px';
-          el.style.paddingTop = (isZeroPad ? 0 : (styleMap.spacingTop || (isCompactBadge ? 0 : 6))) + 'px';
-          el.style.paddingRight = (isZeroPad ? 0 : (styleMap.spacingRight || (isCompactBadge ? 2 : 10))) + 'px';
-          el.style.paddingBottom = (isZeroPad ? 0 : (styleMap.spacingBottom || (isCompactBadge ? 0 : 6))) + 'px';
-
-          if (isImageCell) {{
-            const imgSpec = String(styleMap.image || '').trim();
-            const safeB64Match = /^data:image\\/svg\\+xml,(?:base64,)?([A-Za-z0-9+/=]+)$/.exec(imgSpec);
-            const safeUtf8Match = /^data:image\\/svg\\+xml,(%3Csvg[A-Za-z0-9%._~:\\/\\-]+%3C%2Fsvg%3E)$/i.exec(imgSpec);
-            let safeSrc = '';
-            if (safeB64Match) {{
-              safeSrc = 'data:image/svg+xml;base64,' + safeB64Match[1];
-            }} else if (safeUtf8Match) {{
-              let dec = '';
-              try {{ dec = decodeURIComponent(safeUtf8Match[1]); }} catch (_e) {{ dec = ''; }}
-              if (dec && !/<script|on[a-z]+\\s*=|javascript:|foreignObject/i.test(dec)) {{
-                safeSrc = 'data:image/svg+xml;utf8,' + safeUtf8Match[1];
-              }}
-            }}
-            if (safeSrc) {{
-              const imgNode = document.createElement('img');
-              imgNode.src = safeSrc;
-              imgNode.alt = '';
-              imgNode.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;';
-              el.replaceChildren(imgNode);
-            }} else {{
-              el.replaceChildren();
-            }}
-          }} else {{
-            el.innerHTML = '<div style="width:100%;">' + sanitizeCellHtml(val) + '</div><span class="mx-handle tl"></span><span class="mx-handle tr"></span><span class="mx-handle bl"></span><span class="mx-handle br"></span>';
-            el.addEventListener('mousedown', (e) => onVertexMouseDown(e, id));
-          }}
-          vObj.el = el;
-
-          if (isBgZone) {{
-            bgLayer.appendChild(el);
-          }} else {{
-            fgLayer.appendChild(el);
-          }}
-        }} else if (isEdge && geom) {{
-          const source = cell.getAttribute('source') || '';
-          const target = cell.getAttribute('target') || '';
-          const srcPtEl = geom.querySelector('mxPoint[as="sourcePoint"]');
-          const tgtPtEl = geom.querySelector('mxPoint[as="targetPoint"]');
-          const ptsArr = Array.from(geom.querySelectorAll('Array[as="points"] > mxPoint')).map(p => ({{
-            el: p,
-            x: parseFloat(p.getAttribute('x') || '0'),
-            y: parseFloat(p.getAttribute('y') || '0')
-          }}));
-          edgesList.push({{
-            id, cell, geom, source, target, styleStr, styleMap,
-            val: cell.getAttribute('value') || '',
-            srcPtEl, tgtPtEl,
-            x1: srcPtEl ? parseFloat(srcPtEl.getAttribute('x') || '0') : 0,
-            y1: srcPtEl ? parseFloat(srcPtEl.getAttribute('y') || '0') : 0,
-            x2: tgtPtEl ? parseFloat(tgtPtEl.getAttribute('x') || '0') : 0,
-            y2: tgtPtEl ? parseFloat(tgtPtEl.getAttribute('y') || '0') : 0,
-            points: ptsArr
-          }});
-        }}
-      }});
-
-      document.getElementById('insp-total-vertices').textContent = String(verticesMap.size);
-      document.getElementById('insp-total-edges').textContent = String(edgesList.length);
-      const tbBadge = document.getElementById('tb-topology-badge');
-      if (tbBadge) tbBadge.textContent = verticesMap.size + ' SHAPES • ' + edgesList.length + ' EDGES';
-      if (!verticesMap.has(selectedCellId)) {{
-        selectedCellId = verticesMap.has('card_rc_alb') ? 'card_rc_alb' : (Array.from(verticesMap.keys())[0] || '');
-      }}
-      redrawEdgesAndInspector();
-    }}
-
-    function getEdgePoints(eObj) {{
-      let p1 = {{ x: eObj.x1, y: eObj.y1 }};
-      let p2 = {{ x: eObj.x2, y: eObj.y2 }};
-      let dx1 = 0, dy1 = 0, dx2 = 0, dy2 = 0;
-      const srcV = verticesMap.get(eObj.source);
-      const tgtV = verticesMap.get(eObj.target);
-      if (srcV) {{
-        const ex = parseFloat(eObj.styleMap.exitX ?? '0.5');
-        const ey = parseFloat(eObj.styleMap.exitY ?? '0.5');
-        const computedX1 = Math.round(srcV.x + ex * srcV.w);
-        const computedY1 = Math.round(srcV.y + ey * srcV.h);
-        if (eObj.x1 === 0 && eObj.y1 === 0) {{
-          p1 = {{ x: computedX1, y: computedY1 }};
-        }} else if (srcV.x !== srcV.origX || srcV.y !== srcV.origY) {{
-          p1 = {{ x: computedX1, y: computedY1 }};
-          dx1 = p1.x - eObj.x1;
-          dy1 = p1.y - eObj.y1;
-        }}
-      }}
-      if (tgtV) {{
-        const nx = parseFloat(eObj.styleMap.entryX ?? '0.5');
-        const ny = parseFloat(eObj.styleMap.entryY ?? '0.5');
-        const computedX2 = Math.round(tgtV.x + nx * tgtV.w);
-        const computedY2 = Math.round(tgtV.y + ny * tgtV.h);
-        if (eObj.x2 === 0 && eObj.y2 === 0) {{
-          p2 = {{ x: computedX2, y: computedY2 }};
-        }} else if (tgtV.x !== tgtV.origX || tgtV.y !== tgtV.origY) {{
-          p2 = {{ x: computedX2, y: computedY2 }};
-          dx2 = p2.x - eObj.x2;
-          dy2 = p2.y - eObj.y2;
-        }}
-      }}
-      const nPts = eObj.points.length;
-      const adjMid = eObj.points.map((pt, idx) => {{
-        if (dx1 === 0 && dy1 === 0 && dx2 === 0 && dy2 === 0) return {{ x: pt.x, y: pt.y }};
-        const t = (idx + 1) / (nPts + 1);
-        const mx = Math.round(pt.x + (1 - t) * dx1 + t * dx2);
-        const my = Math.round(pt.y + (1 - t) * dy1 + t * dy2);
-        if (pt.el) {{
-          pt.el.setAttribute('x', String(mx));
-          pt.el.setAttribute('y', String(my));
-        }}
-        return {{ x: mx, y: my }};
-      }});
-      if (eObj.srcPtEl && (dx1 !== 0 || dy1 !== 0)) {{
-        eObj.srcPtEl.setAttribute('x', String(p1.x));
-        eObj.srcPtEl.setAttribute('y', String(p1.y));
-      }}
-      if (eObj.tgtPtEl && (dx2 !== 0 || dy2 !== 0)) {{
-        eObj.tgtPtEl.setAttribute('x', String(p2.x));
-        eObj.tgtPtEl.setAttribute('y', String(p2.y));
-      }}
-      return [p1, ...adjMid, p2];
-    }}
-
-    function redrawEdgesAndInspector() {{
-      const g = document.getElementById('drawio-edges-group');
-      g.replaceChildren();
-      const boundEdges = [];
-
-      edgesList.forEach(eObj => {{
-        const isAttached = eObj.source === selectedCellId || eObj.target === selectedCellId;
-        if (isAttached) boundEdges.push(eObj);
-        const pts = getEdgePoints(eObj);
-        const d = pts.map((p, i) => (i === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y).join(' ');
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', d);
-        path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', isAttached ? '#f97316' : (eObj.styleMap.strokeColor || '#202124'));
-        path.setAttribute('stroke-width', isAttached ? '2.8' : (eObj.styleMap.strokeWidth || '2'));
-        if (eObj.styleMap.dashed === '1') {{
-          path.setAttribute('stroke-dasharray', '5,5');
-        }}
-        const markerId = isAttached ? 'url(#mx-arrow-active)' : 'url(#mx-arrow-open)';
-        if (eObj.styleMap.endArrow && eObj.styleMap.endArrow !== 'none') {{
-          path.setAttribute('marker-end', markerId);
-        }}
-        if (eObj.styleMap.startArrow && eObj.styleMap.startArrow !== 'none') {{
-          path.setAttribute('marker-start', markerId);
-        }}
-        g.appendChild(path);
-
-        if (eObj.val) {{
-          const cleanTxt = eObj.val.replace(/<[^>]+>/g, '').trim();
-          if (cleanTxt) {{
-            const midIdx = Math.floor(pts.length / 2);
-            const pA = pts[Math.max(0, midIdx - 1)];
-            const pB = pts[midIdx];
-            const mx = Math.round((pA.x + pB.x) / 2);
-            const my = Math.round((pA.y + pB.y) / 2);
-            const lblBg = eObj.styleMap.labelBackgroundColor || '#ffffff';
-            const lblBorder = eObj.styleMap.labelBorderColor || eObj.styleMap.strokeColor || '#cbd5e1';
-            const lblColor = eObj.styleMap.fontColor || '#0f172a';
-            const lblSize = parseInt(eObj.styleMap.fontSize || '10');
-
-            const textEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-            textEl.setAttribute('x', String(mx));
-            textEl.setAttribute('y', String(my));
-            textEl.setAttribute('text-anchor', 'middle');
-            textEl.setAttribute('dominant-baseline', 'central');
-            textEl.setAttribute('fill', lblColor);
-            textEl.setAttribute('font-size', lblSize + 'px');
-            textEl.setAttribute('font-weight', '600');
-            textEl.setAttribute('font-family', "'Google Sans', Roboto, sans-serif");
-            textEl.textContent = cleanTxt;
-
-            const padX = 6;
-            const padY = 3;
-            const approxW = cleanTxt.length * (lblSize * 0.58) + padX * 2;
-            const approxH = lblSize + padY * 2 + 2;
-
-            const rectEl = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-            rectEl.setAttribute('x', String(Math.round(mx - approxW / 2)));
-            rectEl.setAttribute('y', String(Math.round(my - approxH / 2)));
-            rectEl.setAttribute('width', String(Math.round(approxW)));
-            rectEl.setAttribute('height', String(Math.round(approxH)));
-            rectEl.setAttribute('rx', '4');
-            rectEl.setAttribute('fill', lblBg);
-            rectEl.setAttribute('stroke', lblBorder);
-            rectEl.setAttribute('stroke-width', '1');
-
-            g.appendChild(rectEl);
-            g.appendChild(textEl);
-          }}
-        }}
-      }});
-
-      const selV = verticesMap.get(selectedCellId);
-      if (selV) {{
-        document.getElementById('insp-cell-id').textContent = selV.id;
-        document.getElementById('insp-x').value = Math.round(selV.x);
-        document.getElementById('insp-y').value = Math.round(selV.y);
-        document.getElementById('insp-w').value = Math.round(selV.w);
-        document.getElementById('insp-h').value = Math.round(selV.h);
-        document.getElementById('insp-fill').value = selV.styleMap.fillColor || '#ffffff';
-        document.getElementById('insp-stroke').value = selV.styleMap.strokeColor || '#202124';
-        const divMatches = Array.from(selV.val.matchAll(/<div[^>]*>([\\s\\S]*?)<\\/div>/gi)).map(m => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean);
-        document.getElementById('insp-value').value = divMatches.length >= 2 ? (divMatches[0] + ' | ' + divMatches.slice(1).join(' ')) : selV.val.replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
-      }}
-      document.getElementById('insp-edge-count').textContent = String(boundEdges.length);
-      const listEl = document.getElementById('insp-edges-list');
-      if (boundEdges.length === 0) {{
-        const hint = document.createElement('div');
-        hint.style.cssText = 'font-size:11px;color:#64748b;';
-        hint.textContent = 'Select a component card to inspect its vertex-bound connectors.';
-        listEl.replaceChildren(hint);
-      }} else {{
-        const frag = document.createDocumentFragment();
-        boundEdges.forEach(e => {{
-          const pill = document.createElement('div');
-          pill.className = 'edge-pill';
-          const row1 = document.createElement('div');
-          const cId = document.createElement('code');
-          cId.textContent = String(e.id || '');
-          row1.appendChild(cId);
-          const row2 = document.createElement('div');
-          const cSrc = document.createElement('code');
-          cSrc.textContent = String(e.source || '');
-          const cTgt = document.createElement('code');
-          cTgt.textContent = String(e.target || '');
-          row2.append(
-            cSrc,
-            document.createTextNode(' (' + String(e.styleMap.exitX ?? '0.5') + ',' + String(e.styleMap.exitY ?? '0.5') + ') → '),
-            cTgt,
-            document.createTextNode(' (' + String(e.styleMap.entryX ?? '0.5') + ',' + String(e.styleMap.entryY ?? '0.5') + ')')
-          );
-          pill.append(row1, row2);
-          frag.appendChild(pill);
-        }});
-        listEl.replaceChildren(frag);
-      }}
-    }}
-
-    function onVertexMouseDown(e, id) {{
-      e.stopPropagation();
-      selectedCellId = id;
-      verticesMap.forEach((v, k) => {{
-        if (v.el) v.el.classList.toggle('selected', k === id);
-      }});
-      redrawEdgesAndInspector();
-      const v = verticesMap.get(id);
-      if (!v) return;
-      dragState = {{
-        id,
-        startX: e.clientX,
-        startY: e.clientY,
-        origX: v.x,
-        origY: v.y
-      }};
-    }}
-
-    window.addEventListener('mousemove', (e) => {{
-      if (!dragState) return;
-      const v = verticesMap.get(dragState.id);
-      if (!v) return;
-      const zoomScale = currentZoom || 1;
-      const dx = Math.round(((e.clientX - dragState.startX) / zoomScale) / 2) * 2;
-      const dy = Math.round(((e.clientY - dragState.startY) / zoomScale) / 2) * 2;
-      v.x = dragState.origX + dx;
-      v.y = dragState.origY + dy;
-      v.el.style.left = v.x + 'px';
-      v.el.style.top = v.y + 'px';
-      v.geom.setAttribute('x', String(v.x - (v.parentOffX || 0)));
-      v.geom.setAttribute('y', String(v.y - (v.parentOffY || 0)));
-      redrawEdgesAndInspector();
-      syncXmlDocToString();
-    }});
-
-    window.addEventListener('mouseup', () => {{
-      if (dragState) {{
-        const statusEl = document.getElementById('studio-status');
-        if (statusEl) statusEl.textContent = '✏️ Moved ' + dragState.id + ' — click Save to .drawio to persist';
-        dragState = null;
-      }}
-    }});
-
-    function syncXmlDocToString() {{
-      if (!xmlDoc) return;
-      const serializer = new XMLSerializer();
-      latestXml = serializer.serializeToString(xmlDoc);
-    }}
-
-    function applyInspectorGeometry() {{
-      const v = verticesMap.get(selectedCellId);
-      if (!v) return;
-      v.x = parseFloat(document.getElementById('insp-x').value || '0');
-      v.y = parseFloat(document.getElementById('insp-y').value || '0');
-      v.w = parseFloat(document.getElementById('insp-w').value || '100');
-      v.h = parseFloat(document.getElementById('insp-h').value || '40');
-      v.el.style.left = v.x + 'px';
-      v.el.style.top = v.y + 'px';
-      v.el.style.width = v.w + 'px';
-      v.el.style.height = v.h + 'px';
-      v.geom.setAttribute('x', String(v.x - (v.parentOffX || 0)));
-      v.geom.setAttribute('y', String(v.y - (v.parentOffY || 0)));
-      v.geom.setAttribute('width', String(v.w));
-      v.geom.setAttribute('height', String(v.h));
-      redrawEdgesAndInspector();
-      syncXmlDocToString();
-    }}
-
-    function applyInspectorStyle() {{
-      const v = verticesMap.get(selectedCellId);
-      if (!v) return;
-      v.styleMap.fillColor = document.getElementById('insp-fill').value.trim();
-      v.styleMap.strokeColor = document.getElementById('insp-stroke').value.trim();
-      v.el.style.backgroundColor = v.styleMap.fillColor;
-      v.el.style.borderColor = v.styleMap.strokeColor;
-      v.styleStr = serializeStyleMap(v.styleMap, v.styleStr);
-      v.cell.setAttribute('style', v.styleStr);
-      syncXmlDocToString();
-    }}
-
-    function applyInspectorValue() {{
-      const v = verticesMap.get(selectedCellId);
-      if (!v) return;
-      const newText = document.getElementById('insp-value').value.trim();
-      if (!newText) return;
-      const safeEsc = newText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const imgMatch = v.val.match(/<img[^>]+src="[^"]+"[^>]*>/i);
-      if (imgMatch && v.val.includes('<table')) {{
-        const parts = safeEsc.split(/\\s*\\|\\s*|\\n+/);
-        const titlePart = parts[0] || safeEsc;
-        const subPart = parts.slice(1).join(' • ');
-        const subHtml = subPart ? '<div style="font-family:Roboto,Arial,sans-serif;font-size:10px;color:#5f6368;line-height:1.2;margin-top:2px;white-space:nowrap;">' + subPart + '</div>' : '';
-        v.val = '<table cellpadding="0" cellspacing="0" border="0" style="width:100%;height:100%;border-collapse:collapse;"><tr><td style="width:42px;min-width:42px;text-align:center;vertical-align:middle;padding-left:6px;">' + imgMatch[0] + '</td><td style="text-align:left;vertical-align:middle;padding-left:6px;padding-right:8px;"><div style="font-family:\\'Google Sans\\',Roboto,Arial,sans-serif;font-size:12px;font-weight:600;color:#202124;line-height:1.2;white-space:nowrap;">' + titlePart + '</div>' + subHtml + '</td></tr></table>';
-      }} else {{
-        v.val = '<div style="font-family:\\'Google Sans\\',Roboto,sans-serif;font-size:12.5px;font-weight:700;color:#202124;padding:6px;">' + safeEsc + '</div>';
-      }}
-      v.el.innerHTML = sanitizeCellHtml(v.val) + '<span class="mx-handle tl"></span><span class="mx-handle tr"></span><span class="mx-handle bl"></span><span class="mx-handle br"></span>';
-      v.cell.setAttribute('value', v.val);
-      syncXmlDocToString();
-    }}
-
-    function switchStudioDiagram(newId) {{
-      manualZoomOverride = false;
-      currentDiagramId = newId;
-      const url = new URL(window.location.href);
-      url.searchParams.set('id', newId);
-      url.searchParams.set('engine', activeEngine);
-      window.history.replaceState({{}}, '', url.toString());
-      document.title = 'Draw.io Interactive Architecture Studio — ' + newId;
-      fetchAndLoadDiagram(newId);
-    }}
-
-    async function saveXmlToServer(xmlContent) {{
-      const statusEl = document.getElementById('studio-status');
-      if (!xmlContent) return;
-      const isCreateBlog = Boolean(currentItemMeta && currentItemMeta.saveApiUrl && String(currentItemMeta.saveApiUrl).startsWith('/api/create-blog/'));
-      const endpoint = isCreateBlog ? currentItemMeta.saveApiUrl : '/api/save-drawio';
-      if (statusEl) statusEl.textContent = isCreateBlog ? '💾 Saving & recompiling Slides/Docs/SVG...' : ('💾 Saving to diagrams/' + currentDiagramId + '.drawio...');
-      try {{
-        const res = await fetch(endpoint, {{
-          method: 'POST',
-          headers: {{ 'Content-Type': 'application/json', 'X-Portal-CSRF': studioCsrfToken }},
-          body: JSON.stringify(isCreateBlog ? {{ xml: xmlContent }} : {{ id: currentDiagramId, xml: xmlContent }})
-        }});
-        const out = await res.json();
-        if (out && out.ok) {{
-          if (out.viewerUrl) {{
-            const dnEl = document.getElementById('studio-diagramsnet-link');
-            if (dnEl) dnEl.href = out.viewerUrl;
-          }}
-          if (statusEl) statusEl.textContent = isCreateBlog
-            ? ('✅ Saved v' + (out.revision || '') + ' & synced SVG + Slides + Docs (' + Math.round((out.bytes || 0) / 1024) + ' KB)')
-            : ('✅ Saved to ' + out.path + ' (' + Math.round(out.bytes / 1024) + ' KB)');
-        }} else {{
-          if (statusEl) statusEl.textContent = '⚠️ Save error: ' + (out.error || 'Unknown');
-        }}
-      }} catch (err) {{
-        if (statusEl) statusEl.textContent = '⚠️ Save failed: ' + err.message;
-      }}
-    }}
-
-    function saveCurrentStudioXml() {{
-      if (latestXml) {{
-        saveXmlToServer(latestXml);
-      }}
-    }}
-
-    window.addEventListener('message', (evt) => {{
-      if (evt.origin !== window.location.origin && evt.origin !== 'https://embed.diagrams.net') return;
-      if (!evt.data || typeof evt.data !== 'string') return;
-      const frame = document.getElementById('drawio-studio-iframe');
-      if (frame && frame.contentWindow && evt.source !== frame.contentWindow) return;
-      let msg;
-      try {{ msg = JSON.parse(evt.data); }} catch {{ return; }}
-      if (msg.event === 'configure' && frame && frame.contentWindow) {{
-        if (cloudWatchdogTimer) clearTimeout(cloudWatchdogTimer);
-        frame.contentWindow.postMessage(JSON.stringify({{
-          action: 'configure',
-          config: {{ defaultFonts: ['Google Sans', 'Roboto', 'Inter', 'Arial'] }}
-        }}), 'https://embed.diagrams.net');
-      }} else if (msg.event === 'init') {{
-        if (cloudWatchdogTimer) clearTimeout(cloudWatchdogTimer);
-        iframeReady = true;
-        if (latestXml && frame && frame.contentWindow) {{
-          frame.contentWindow.postMessage(JSON.stringify({{ action: 'load', xml: latestXml, autosave: 1 }}), 'https://embed.diagrams.net');
-        }}
-      }} else if (msg.event === 'autosave' && msg.xml) {{
-        latestXml = msg.xml;
-        renderInteractiveMxGraph(latestXml);
-      }} else if (msg.event === 'save' && msg.xml) {{
-        latestXml = msg.xml;
-        saveXmlToServer(msg.xml);
-      }} else if (msg.event === 'exit') {{
-        if (isInlineStudio) exitInlineStudio();
-        else setStudioEngine('native');
-      }}
-    }});
-
-    if (activeEngine === 'cloud') startCloudWatchdog();
-    fetchAndLoadDiagram(currentDiagramId);
-  </script>
-</body>
-</html>"""
+            tpl_mx = ROOT_DIR / "templates" / "drawio_mxgraph_editor.html"
+            if not tpl_mx.is_file():
+                self._send_json(404, {"ok": False, "error": "Template missing: drawio_mxgraph_editor.html"})
+                return
+            html_doc = tpl_mx.read_text(encoding="utf-8")
+            for _k, _v in (
+                ("__CLOUD_ACTIVE__", "active" if engine_mode == "cloud" else ""),
+                ("__NATIVE_ACTIVE__", "active" if engine_mode == "native" else ""),
+                ("__CLOUD_DISPLAY__", "block" if engine_mode == "cloud" else "none"),
+                ("__CLOUD_IFRAME_SRC__", "https://embed.diagrams.net/?embed=1&ui=kennedy&spin=1&proto=json&configure=1&saveAndExit=0&noSaveBtn=0" if engine_mode == "cloud" else "about:blank"),
+                ("__NATIVE_DISPLAY__", "none" if engine_mode == "cloud" else "flex"),
+                ("__BACK_BTN_HTML__", back_btn_html),
+                ("__ZOOM_PCT__", str(int(round(float(initial_zoom) * 100)))),
+                ("__CSRF_JSON__", json.dumps(_PORTAL_CSRF_TOKEN)),
+                ("__IS_INLINE_JSON__", json.dumps(bool(is_inline))),
+                ("__ENGINE_MODE_JSON__", json.dumps(engine_mode)),
+                ("__INITIAL_ZOOM_JSON__", json.dumps(initial_zoom)),
+                ("__SAFE_ID_JSON__", json.dumps(safe_id)),
+                ("__INITIAL_ZOOM__", initial_zoom),
+                ("__INSPECTOR_W__", inspector_w),
+                ("__SAFE_ID__", safe_id),
+                ("__SELECT_HTML__", select_html),
+            ):
+                html_doc = html_doc.replace(_k, _v)
             data = html_doc.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -3824,7 +3067,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             "diagrams": "diagrams/ws1-5hop-governance-baseline.drawio",
             "diagrams/vision_metadata": "diagrams/diagram_e2e_flows.json",
             "scripts/blueprints_ext": "scripts/blueprints_ext/11-ws3-terraform-silo-blueprint-resource-graph.mjs",
-            "slides": "slides/slides_manifest.json",
+            "slides": "slides/cloud_viewer_manifest.json",
             "workstream-2-pattern-a-pooled/2.3-solution-implementation": "workstream-2-pattern-a-pooled/2.3-solution-implementation/pattern_a_pooled_service.py",
             "workstream-2-pattern-a-pooled/2.6-terraform-starter": "workstream-2-pattern-a-pooled/2.6-terraform-starter/main.tf",
             "workstream-3-pattern-b-siloed/3.3-solution-implementation": "workstream-3-pattern-b-siloed/3.3-solution-implementation/pattern_b_siloed_service.py",
@@ -4253,9 +3496,16 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json(413, {"ok": False, "error": f"Payload exceeds {MAX_POST_BODY_BYTES} bytes limit"})
             return
         raw_body = self.rfile.read(content_len) if content_len > 0 else b"{}"
-        try:
-            body = json.loads(raw_body.decode("utf-8"))
-        except Exception:
+        if raw_body.strip():
+            try:
+                body = json.loads(raw_body.decode("utf-8"))
+                if not isinstance(body, dict):
+                    self._send_json(400, {"ok": False, "error": "JSON request body must be an object"})
+                    return
+            except Exception:
+                self._send_json(400, {"ok": False, "error": "Malformed JSON request body"})
+                return
+        else:
             body = {}
 
         try:
@@ -4319,6 +3569,16 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/feedback/submit":
+                client_ip_fb = str(self.client_address[0] if self.client_address else "unknown")
+                now_fb = time.time()
+                with _BLOG_MUTATION_RATE_LOCK:
+                    fb_bucket = _BLOG_MUTATION_RATE_HITS.setdefault(f"fb:{client_ip_fb}", deque())
+                    while fb_bucket and (now_fb - fb_bucket[0]) > 60.0:
+                        fb_bucket.popleft()
+                    if len(fb_bucket) >= 30:
+                        self._send_json(429, {"ok": False, "code": "RATE_LIMITED", "error": "Too many feedback submissions; retry shortly."})
+                        return
+                    fb_bucket.append(now_fb)
                 try:
                     _ufe = load_module_from_path(
                         "unified_feedback_engine", ROOT_DIR / "scripts/unified_feedback_engine.py"
@@ -4331,15 +3591,19 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         default_app_name="Google Cloud Architecture Guides (ge-blogs)",
                         local_store_path=local_fb,
                         headers=req_headers,
+                        verified_iap_email=self._extract_verified_iap_email(),
                     )
                     try:
                         fb_data = json.loads(local_fb.read_text(encoding="utf-8")) if local_fb.is_file() else res
                         DurableGcsStore.persist_async("portal_feedback.json", fb_data, FEEDBACK_RUNTIME_FILE)
-                    except Exception:
-                        pass
+                    except Exception as _exc_fbp:
+                        print(f"[Feedback] GCS persist warning: {_exc_fbp}", file=sys.stderr)
                     self._send_json(200, res)
-                except Exception as exc:
+                except ValueError as exc:
                     self._send_json(400, {"ok": False, "error": str(exc)})
+                except Exception as exc:
+                    print(f"[Feedback] submit error: {exc}", file=sys.stderr)
+                    self._send_json(500, {"ok": False, "error": "Feedback submission failed internally."})
                 return
 
             if path in ("/api/feedback/status", "/api/feedback/update"):
@@ -4348,9 +3612,15 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 )
                 req_headers = {k: v for k, v in self.headers.items()}
                 client_ip = self.client_address[0] if self.client_address else ""
-                is_auth, resolved_email, auth_mode = _ufe.verify_admin_access(
-                    headers=req_headers, remote_addr=client_ip
-                )
+                ok_iap_admin, verified_iap_email, _ = self._verify_verified_admin_iap()
+                if ok_iap_admin:
+                    is_auth, resolved_email, auth_mode = True, verified_iap_email, "iap_verified"
+                else:
+                    is_auth, resolved_email, auth_mode = _ufe.verify_admin_access(
+                        headers=req_headers,
+                        remote_addr=client_ip,
+                        verified_iap_email=self._extract_verified_iap_email(),
+                    )
                 if not is_auth:
                     self._send_json(
                         403,
@@ -4363,6 +3633,11 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         },
                     )
                     return
+                if not os.environ.get("K_SERVICE"):
+                    provided_csrf = str(self.headers.get("X-Portal-CSRF") or "").strip()
+                    if not provided_csrf or not secrets.compare_digest(provided_csrf, _PORTAL_CSRF_TOKEN):
+                        self._send_json(403, {"ok": False, "code": "CSRF_INVALID", "error": "Missing or invalid X-Portal-CSRF token."})
+                        return
                 local_fb = FEEDBACK_RUNTIME_FILE
                 res = _ufe.update_feedback_status(
                     feedback_id=str(body.get("id") or body.get("feedbackId") or ""),
@@ -4553,6 +3828,10 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     return
 
             if path == "/api/drawio/sync-unique":
+                ok_auth, auth_status, auth_code, auth_msg = self._authorize_blog_diagram_mutation()
+                if not ok_auth:
+                    self._send_json(auth_status, {"ok": False, "status": "error", "code": auth_code, "error": auth_msg})
+                    return
                 raw_id = str(body.get("id") or "").strip()
                 xml_str = str(body.get("xml") or "").strip()
                 if not raw_id or not xml_str:
@@ -4634,6 +3913,10 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/drawio/pull-unique":
+                ok_auth, auth_status, auth_code, auth_msg = self._authorize_blog_diagram_mutation()
+                if not ok_auth:
+                    self._send_json(auth_status, {"ok": False, "status": "error", "code": auth_code, "error": auth_msg})
+                    return
                 raw_id = str(body.get("id") or "").strip()
                 if not raw_id or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", raw_id):
                     self._send_json(400, {"status": "error", "error": "Valid diagram 'id' is required"})
@@ -4684,6 +3967,19 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/blog-cards/mutate":
+                is_admin, verified_email, deny_reason = self._verify_verified_admin_iap()
+                if not is_admin:
+                    self._send_json(
+                        403,
+                        {
+                            "ok": False,
+                            "status": "ADMIN_IAP_REQUIRED",
+                            "code": "ADMIN_IAP_REQUIRED",
+                            "resolvedEmail": verified_email,
+                            "error": deny_reason,
+                        },
+                    )
+                    return
                 actor_name, actor_email, actor_role = self._detect_iap_actor(body)
                 action = re.sub(r"[^A-Z0-9_]", "", str(body.get("action") or "SAVE").strip().upper())[:32] or "SAVE"
                 target_type = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("targetType") or "blog_section").strip())[:64]
@@ -4895,6 +4191,16 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/comments":
+                client_ip_cm = str(self.client_address[0] if self.client_address else "unknown")
+                now_cm = time.time()
+                with _BLOG_MUTATION_RATE_LOCK:
+                    cm_bucket = _BLOG_MUTATION_RATE_HITS.setdefault(f"cmt:{client_ip_cm}", deque())
+                    while cm_bucket and (now_cm - cm_bucket[0]) > 60.0:
+                        cm_bucket.popleft()
+                    if len(cm_bucket) >= 60:
+                        self._send_json(429, {"ok": False, "code": "RATE_LIMITED", "error": "Too many comment requests; retry shortly."})
+                        return
+                    cm_bucket.append(now_cm)
                 op = str(body.get("op") or "add_thread").strip().lower()
                 actor_name, actor_email, actor_role = self._detect_iap_actor(body)
                 raw_avatar_color = str(body.get("avatarColor") or "#1a73e8").strip()
@@ -5246,6 +4552,10 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/runtime/mode":
+                ok_auth, auth_status, auth_code, auth_msg = self._authorize_blog_diagram_mutation()
+                if not ok_auth:
+                    self._send_json(auth_status, {"ok": False, "code": auth_code, "error": auth_msg})
+                    return
                 new_mode = str(body.get("mode") or "").upper().strip()
                 if new_mode in ("LIVE_GCP", "IN_MEMORY"):
                     global _CURRENT_EXECUTION_MODE, _ALL_SIMS_CACHE
@@ -5496,6 +4806,10 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/audit/run":
+                ok_auth, auth_status, auth_code, auth_msg = self._authorize_blog_diagram_mutation()
+                if not ok_auth:
+                    self._send_json(auth_status, {"ok": False, "code": auth_code, "error": auth_msg})
+                    return
                 t0 = time.perf_counter()
                 checks = forensic_mod.run_all_forensic_checks()
                 passed = sum(1 for c in checks if c["status"] == "PASS")

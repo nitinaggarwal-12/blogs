@@ -30,7 +30,7 @@
 <rect x="576.0" y="214.8" width="180.0" height="52.8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
 <text x="581.0" y="244.2" fill="#0F172A" font-size="9">USD 14,250,000</text>
 <rect x="756.0" y="214.8" width="412.0" height="52.8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="761.0" y="244.2" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant_id&#x27;) = &#x27;tenant-a&#x27;</text>
+<text x="761.0" y="244.2" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant&#x27;) = &#x27;tenant-a&#x27;</text>
 <rect x="1168.0" y="214.8" width="180.0" height="52.8" fill="#E6F4EA" stroke="#CBD5E1" stroke-width="1"/>
 <text x="1173.0" y="244.2" fill="#0F172A" font-size="9">✔ VISIBLE (PERMITTED)</text>
 <rect x="1348.0" y="214.8" width="180.0" height="52.8" fill="#FCE8E6" stroke="#CBD5E1" stroke-width="1"/>
@@ -44,7 +44,7 @@
 <rect x="576.0" y="267.6" width="180.0" height="52.8" fill="#F8F9FA" stroke="#CBD5E1" stroke-width="1"/>
 <text x="581.0" y="297.0" fill="#0F172A" font-size="9">USD 312,500,000</text>
 <rect x="756.0" y="267.6" width="412.0" height="52.8" fill="#F8F9FA" stroke="#CBD5E1" stroke-width="1"/>
-<text x="761.0" y="297.0" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant_id&#x27;) = &#x27;tenant-a&#x27;</text>
+<text x="761.0" y="297.0" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant&#x27;) = &#x27;tenant-a&#x27;</text>
 <rect x="1168.0" y="267.6" width="180.0" height="52.8" fill="#E6F4EA" stroke="#CBD5E1" stroke-width="1"/>
 <text x="1173.0" y="297.0" fill="#0F172A" font-size="9">✔ VISIBLE (PERMITTED)</text>
 <rect x="1348.0" y="267.6" width="180.0" height="52.8" fill="#FCE8E6" stroke="#CBD5E1" stroke-width="1"/>
@@ -58,7 +58,7 @@
 <rect x="576.0" y="320.4" width="180.0" height="52.8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
 <text x="581.0" y="349.8" fill="#0F172A" font-size="9">USD 1,850,200</text>
 <rect x="756.0" y="320.4" width="412.0" height="52.8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="761.0" y="349.8" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant_id&#x27;) = &#x27;tenant-b&#x27;</text>
+<text x="761.0" y="349.8" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant&#x27;) = &#x27;tenant-b&#x27;</text>
 <rect x="1168.0" y="320.4" width="180.0" height="52.8" fill="#FCE8E6" stroke="#CBD5E1" stroke-width="1"/>
 <text x="1173.0" y="349.8" fill="#0F172A" font-size="9">✖ HIDDEN (RLS FILTERED)</text>
 <rect x="1348.0" y="320.4" width="180.0" height="52.8" fill="#E6F4EA" stroke="#CBD5E1" stroke-width="1"/>
@@ -72,7 +72,7 @@
 <rect x="576.0" y="373.2" width="180.0" height="52.8" fill="#F8F9FA" stroke="#CBD5E1" stroke-width="1"/>
 <text x="581.0" y="402.6" fill="#0F172A" font-size="9">USD 4,320,000</text>
 <rect x="756.0" y="373.2" width="412.0" height="52.8" fill="#F8F9FA" stroke="#CBD5E1" stroke-width="1"/>
-<text x="761.0" y="402.6" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant_id&#x27;) = &#x27;tenant-b&#x27;</text>
+<text x="761.0" y="402.6" fill="#0F172A" font-size="9">current_setting(&#x27;app.current_tenant&#x27;) = &#x27;tenant-b&#x27;</text>
 <rect x="1168.0" y="373.2" width="180.0" height="52.8" fill="#FCE8E6" stroke="#CBD5E1" stroke-width="1"/>
 <text x="1173.0" y="402.6" fill="#0F172A" font-size="9">✖ HIDDEN (RLS FILTERED)</text>
 <rect x="1348.0" y="373.2" width="180.0" height="52.8" fill="#E6F4EA" stroke="#CBD5E1" stroke-width="1"/>
@@ -87,7 +87,7 @@
 <text x="477.6" y="648.0" text-anchor="start" fill="#5F6368" font-size="10.4" font-weight="bold"><tspan x="477.6" dy="0">Middleware extracts verified tenant_id</tspan><tspan x="477.6" dy="15.5">from JWT and issues SET LOCAL. Caveat:</tspan><tspan x="477.6" dy="15.5">Auto-resets on COMMIT; with PgBouncer</tspan><tspan x="477.6" dy="15.5">session mode, pool hooks must issue</tspan><tspan x="477.6" dy="15.5">DISCARD ALL.</tspan></text>
 <rect x="799.2" y="534.0" width="318.0" height="252.0" rx="18" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.0"/>
 <text x="823.2" y="581.9" text-anchor="start" fill="#0D47A1" font-size="11.1" font-weight="bold">STEP 3: AUTOMATIC PREDICATE ENFORCEMENT</text>
-<text x="823.2" y="648.0" text-anchor="start" fill="#5F6368" font-size="10.4" font-weight="bold"><tspan x="823.2" dy="0">AlloyDB rewrites all queries internally:</tspan><tspan x="823.2" dy="15.5">SELECT * FROM ledger WHERE tenant_id =</tspan><tspan x="823.2" dy="15.5">current_setting(&#x27;app.current_tenant_id&#x27;).</tspan></text>
+<text x="823.2" y="648.0" text-anchor="start" fill="#5F6368" font-size="10.4" font-weight="bold"><tspan x="823.2" dy="0">AlloyDB rewrites all queries internally:</tspan><tspan x="823.2" dy="15.5">SELECT * FROM ledger WHERE tenant_id =</tspan><tspan x="823.2" dy="15.5">current_setting(&#x27;app.current_tenant&#x27;).</tspan></text>
 <rect x="1144.8" y="534.0" width="318.0" height="252.0" rx="18" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.0"/>
 <text x="1168.8" y="581.9" text-anchor="start" fill="#0D47A1" font-size="11.1" font-weight="bold">STEP 4: SUB-15MS ENGINE FILTERING</text>
 <text x="1168.8" y="648.0" text-anchor="start" fill="#5F6368" font-size="10.4" font-weight="bold"><tspan x="1168.8" dy="0">Competitor records are filtered by the</tspan><tspan x="1168.8" dy="15.5">PostgreSQL engine before disk pages enter</tspan><tspan x="1168.8" dy="15.5">memory. 0 leaked rows guaranteed.</tspan></text>

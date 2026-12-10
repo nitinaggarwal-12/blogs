@@ -78,11 +78,14 @@ _CACHED_TOKEN_EXPIRES_AT: float = 0.0
 _CACHED_SECRETS: Dict[str, Dict[str, Any]] = {}
 
 
-def get_gcp_access_token() -> Optional[str]:
+def get_gcp_access_token(force_refresh: bool = False) -> Optional[str]:
     """Fetches an active OAuth2 access token from the metadata server or `gcloud auth print-access-token` with TTL refresh."""
     global _CACHED_TOKEN, _CACHED_TOKEN_EXPIRES_AT
     now = time.time()
-    if _CACHED_TOKEN and now < _CACHED_TOKEN_EXPIRES_AT:
+    if force_refresh:
+        _CACHED_TOKEN = None
+        _CACHED_TOKEN_EXPIRES_AT = 0.0
+    elif _CACHED_TOKEN and now < _CACHED_TOKEN_EXPIRES_AT:
         return _CACHED_TOKEN
 
     # 1. Try Cloud Run Metadata Server first
@@ -108,11 +111,11 @@ def get_gcp_access_token() -> Optional[str]:
             ["gcloud", "auth", "print-access-token"],
             capture_output=True,
             text=True,
-            timeout=5,
+            timeout=12,
         )
         if proc.returncode == 0 and proc.stdout.strip():
             _CACHED_TOKEN = proc.stdout.strip()
-            _CACHED_TOKEN_EXPIRES_AT = now + 2400.0
+            _CACHED_TOKEN_EXPIRES_AT = now + 240.0
             return _CACHED_TOKEN
     except Exception:
         pass
@@ -138,19 +141,26 @@ def _gcp_json_request(
     if body_bytes is not None:
         headers["Content-Type"] = "application/json"
 
-    req = urllib.request.Request(url, data=body_bytes, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
-            return resp.status, json.loads(raw) if raw else {}
-    except urllib.error.HTTPError as exc:
-        err_raw = exc.read().decode("utf-8", errors="replace")
+    for attempt in range(2):
+        req = urllib.request.Request(url, data=body_bytes, headers=headers, method=method)
         try:
-            return exc.code, json.loads(err_raw)
-        except Exception:
-            return exc.code, {"raw_error": err_raw}
-    except Exception as exc:
-        return 0, {"error": str(exc)}
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8")
+                return resp.status, json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as exc:
+            err_raw = exc.read().decode("utf-8", errors="replace")
+            if exc.code == 401 and attempt == 0:
+                fresh = get_gcp_access_token(force_refresh=True)
+                if fresh:
+                    headers["Authorization"] = f"Bearer {fresh}"
+                    continue
+            try:
+                return exc.code, json.loads(err_raw)
+            except Exception:
+                return exc.code, {"raw_error": err_raw}
+        except Exception as exc:
+            return 0, {"error": str(exc)}
+    return 0, {"error": "EXHAUSTED_RETRIES"}
 
 
 def read_gcp_secret_json(secret_id: str = "aws-cognito-agentcore-config") -> Optional[Dict[str, Any]]:
@@ -417,7 +427,7 @@ def bigquery_stream_audit_row(
 
 def vertex_ai_generate_content(
     prompt: str,
-    model_id: str = "gemini-2.5-flash",
+    model_id: str = "gemini-4-hydrogen",
     temperature: float = 0.0,
     max_output_tokens: int = 512,
 ) -> Dict[str, Any]:
@@ -817,12 +827,12 @@ def run_live_gcp_bridge_self_test() -> Dict[str, object]:
     # 4. Live Vertex AI Gemini 2.5 Pro & Gemini 2.5 Flash model execution in `ramp-portal-dev`
     vertex_pro = vertex_ai_generate_content(
         "In one sentence, confirm Pattern A (Pooled RLS), Pattern B (Sovereign Silos CMEK), and Pattern C (Dynamic Hybrid PSC) isolation invariants.",
-        model_id="gemini-2.5-pro",
+        model_id="gemini-4-neon",
         max_output_tokens=1024,
     )
     vertex_flash = vertex_ai_generate_content(
         "Return compact JSON with keys hop1_edge, hop3_bulkhead, and hop5_data summarizing the cryptographic primitive enforced at each hop (RFC 9449 DPoP/OBO, Valkey RPM token bucket, and PostgreSQL FORCE ROW LEVEL SECURITY + Cloud KMS CMEK).",
-        model_id="gemini-2.5-flash",
+        model_id="gemini-4-hydrogen",
         max_output_tokens=2048,
     )
     # 5. Live AWS (Account 393036065405) + Third-Party (ServiceNow, Muse, Entra ID OBO, S3)

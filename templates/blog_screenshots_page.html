@@ -46,14 +46,50 @@
       z-index: 60;
       background: var(--surface);
       border-bottom: 1px solid var(--border-strong);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      padding: 12px clamp(16px, 2vw, 28px);
+      padding: 8px clamp(16px, 2vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-divider { width: 1px; height: 18px; background: var(--border-strong); margin: 0 3px; flex-shrink: 0; }
+    .page-intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+    .page-intro-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .page-meta-inline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .page-intro-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
     @media (max-width: 768px) {
-      .topbar { position: static; padding: 10px 12px; gap: 8px; }
+      .topbar { position: static; padding: 8px 12px; }
     }
     .topbar-row {
       display: flex;
@@ -182,7 +218,8 @@
       color: var(--text);
       font-size: 13px;
       min-width: 0;
-      width: min(100%, 280px);
+      width: 290px;
+      max-width: 100%;
     }
     .provider-filter-row {
       display: flex;
@@ -487,42 +524,51 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-row">
-      <div class="brand-block">
-        <a id="btn-back-to-blog" class="btn btn-sm" href="/?tab=patterns">&#8592; Back to Blog</a>
-        <div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span id="hdr-badge" class="pill pill-green">LIVE CLOUD &amp; SAAS PROOFS</span>
-            <h1 id="hdr-title" class="page-title">Loading Blog Screenshots...</h1>
-          </div>
-          <p id="hdr-subtitle" class="page-subtitle">Live Before &amp; After captures across Google Cloud Console and commercial SaaS applications.</p>
-        </div>
-      </div>
-      <div class="control-group">
-        <a id="link-diagrams-page" class="btn btn-sm btn-primary" href="/blogs/ws1/diagrams">&#128208; Blog Diagrams Page &#8599;</a>
-      </div>
-    </div>
-    <div class="topbar-row">
-      <nav id="blog-switcher" class="blog-switcher" aria-label="Switch Blog Screenshots Page"></nav>
-      <div class="control-group">
-        <input type="search" id="shot-filter-input" class="search-input" placeholder="Filter provider, service, or resource..." aria-label="Filter screenshots" />
-      </div>
+  <header class="topbar" aria-label="Portal Navigation">
+    <nav class="control-group" aria-label="Primary Navigation">
+      <a class="btn btn-sm" id="nav-link-product-guide" href="/" title="Landing Page &amp; Product Guide">Home</a>
+      <a class="btn btn-sm" href="/hub" title="Open Portal Hub">Portal Hub</a>
+      <a class="btn btn-sm" id="nav-link-blogs-catalog" href="/catalog" title="Browse All Blogs">All Blogs</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a id="btn-back-to-blog" class="btn btn-sm" href="/?tab=patterns">&#8592; Back to Blog</a>
+      <a id="link-diagrams-page" class="btn btn-sm" href="/blogs/ws1/diagrams">Diagrams</a>
+      <a id="link-screenshots-active" class="btn btn-sm btn-primary" href="#" aria-current="page">Screenshots</a>
+    </nav>
+    <div class="control-group">
+      <a class="btn btn-sm btn-primary" id="nav-link-create-blog" href="/create-blog" title="Open Create Blog Studio">+ Create Blog</a>
+      <a class="btn btn-sm" href="/#how-to-use" title="How to Use &amp; FAQ">Help</a>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="controls-strip" aria-label="Screenshot Display Controls">
-      <div class="control-group">
-        <span id="stat-shots" class="pill pill-green">0 Screenshots</span>
-        <span id="stat-verified" class="pill pill-blue">0 Before &rarr; After Pairs</span>
-        <span id="stat-diags" class="pill pill-amber">0 Blog Diagrams</span>
+    <section class="page-intro" aria-label="Screenshots Page Header">
+      <div class="page-intro-top">
+        <div style="min-width:0; flex:1 1 360px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="hdr-badge" class="pill pill-green">SCREENSHOTS &amp; PROOFS</span>
+            <h1 id="hdr-title" class="page-title">Loading Screenshots...</h1>
+          </div>
+          <p id="hdr-subtitle" class="page-subtitle">Live Before &amp; After captures across Google Cloud Console and commercial SaaS applications.</p>
+          <div class="page-meta-inline">
+            <span id="stat-shots">0 Screenshots</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="stat-verified">0 Before &rarr; After Pairs</span>
+            <span aria-hidden="true">&middot;</span>
+            <span id="stat-diags">0 Diagrams</span>
+          </div>
+        </div>
+        <div class="control-group">
+          <button type="button" id="mode-side" class="btn btn-xs active">2-Column Grid</button>
+          <button type="button" id="mode-slider" class="btn btn-xs hidden">Interactive Split Slider</button>
+          <button type="button" id="mode-single" class="btn btn-xs">Full-Width Stack</button>
+        </div>
       </div>
-      <div id="provider-filter-row" class="provider-filter-row" aria-label="Filter by Cloud or SaaS Provider"></div>
-      <div class="control-group">
-        <button type="button" id="mode-side" class="btn btn-xs active">2-Column Grid</button>
-        <button type="button" id="mode-slider" class="btn btn-xs hidden">Interactive Split Slider</button>
-        <button type="button" id="mode-single" class="btn btn-xs">Full-Width Stack</button>
+      <div class="page-intro-controls">
+        <nav id="blog-switcher" class="blog-switcher" aria-label="Switch Blog Screenshots Page"></nav>
+        <div class="control-group">
+          <div id="provider-filter-row" class="provider-filter-row" aria-label="Filter by Cloud or SaaS Provider"></div>
+          <input type="search" id="shot-filter-input" class="search-input" placeholder="Filter provider, service, or resource..." aria-label="Filter screenshots" />
+        </div>
       </div>
     </section>
 
@@ -1004,12 +1050,19 @@
 
         document.title = blog.wsKey + ' Before/After Screenshots — ' + blog.title;
         elBack.setAttribute('href', safeHref(blog.blogPortalUrl));
-        elBack.textContent = '← Back to ' + blog.wsKey + ' Blog';
-        elBadge.textContent = blog.wsKey + ' · LIVE BEFORE vs. AFTER RESOLUTION PROOFS';
-        elTitle.textContent = 'Before vs. After Proof Gallery — ' + blog.title;
+        const partLabelMap = { WS1: 'Part 1', WS2: 'Part 2', WS3: 'Part 3', WS4: 'Part 4', WS5: 'Part 5', ATLAS: 'Proofs Atlas', ALL: 'Blog Series' };
+        const friendlyBack = partLabelMap[blog.wsKey] || blog.wsKey;
+        elBack.textContent = '← Back to ' + friendlyBack + (blog.wsKey && blog.wsKey.startsWith('WS') ? ' Blog' : '');
+        elBadge.textContent = friendlyBack.toUpperCase() + ' · SCREENSHOTS & VERIFIED PROOFS';
+        elTitle.textContent = 'Screenshots — ' + blog.title;
         elSub.textContent = blog.subtitle;
         elLinkDiag.setAttribute('href', safeHref(blog.diagramsPageUrl));
-        elLinkDiag.textContent = '📐 All Diagrams Used (' + (stats.activeDiagramCount || 0) + ') ↗';
+        elLinkDiag.textContent = 'Diagrams (' + (stats.activeDiagramCount || 0) + ')';
+        const elShotActive = document.getElementById('link-screenshots-active');
+        if (elShotActive) {
+          elShotActive.setAttribute('href', safeHref(blog.screenshotsPageUrl || window.location.pathname));
+          elShotActive.textContent = 'Screenshots (' + (stats.screenshotCount || 0) + ')';
+        }
 
         elStatShots.textContent = (stats.screenshotCount || 0) + ' Live Screenshots';
         const capPairs = stats.capturedBeforeAfterPairCount || 0;
@@ -1137,5 +1190,6 @@
       window.hydrateBlogMeetRecordingCard(document);
     }
   </script>
+  <script src="/universal_feedback_widget.js" data-app-id="ge-blogs" data-app-name="Google Cloud Architecture Guides (ge-blogs)" defer></script>
 </body>
 </html>

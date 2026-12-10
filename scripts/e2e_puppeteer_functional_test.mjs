@@ -51,7 +51,7 @@ async function probePortalUrl(url) {
       res.on("end", () => {
         try {
           const parsed = JSON.parse(body);
-          resolve(res.statusCode === 200 && parsed && parsed.status === "ok");
+          resolve(res.statusCode === 200 && parsed && (parsed.status === "HEALTHY" || parsed.status === "ok"));
         } catch {
           resolve(false);
         }
@@ -80,7 +80,7 @@ async function resolveDefaultBaseUrl() {
 
 const BASE_URL = await resolveDefaultBaseUrl();
 const chromeCandidates = [
-  process.env.CHROME_BIN,
+  (process.env.CHROME_BIN || process.env.CHROME_PATH),
   "/usr/bin/google-chrome",
   "/usr/bin/google-chrome-stable",
   "/usr/bin/chromium",

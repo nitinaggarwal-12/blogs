@@ -19,6 +19,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import sys
 from pathlib import Path
 import re
 import threading
@@ -52,8 +53,8 @@ def ensure_runtime_store_file(runtime_file: Path, readonly_seed_file: Path, defa
                 if isinstance(parsed, dict):
                     runtime_file.write_text(json.dumps(parsed, indent=2), encoding="utf-8")
                     return runtime_file
-            except Exception:
-                pass
+            except Exception as _exc:
+                sys.stderr.write(f"[STORAGE-WARN] {_exc}\n")
         runtime_file.write_text(json.dumps(default_payload, indent=2), encoding="utf-8")
     return runtime_file
 
@@ -214,8 +215,8 @@ def load_drawio_overlays(overlays_file: Path) -> Dict[str, Any]:
                 if isinstance(d, dict):
                     d.setdefault("diagrams", {})
                     return d
-            except Exception:
-                pass
+            except Exception as _exc:
+                sys.stderr.write(f"[STORAGE-WARN] {_exc}\n")
         return {"schemaVersion": "1.0", "diagrams": {}}
 
 
@@ -235,8 +236,8 @@ def save_drawio_overlay(
                 if isinstance(existing, dict):
                     store = existing
                     store.setdefault("diagrams", {})
-            except Exception:
-                pass
+            except Exception as _exc:
+                sys.stderr.write(f"[STORAGE-WARN] {_exc}\n")
         entry = {
             "id": diag_id,
             "xml": xml_content,
@@ -262,8 +263,8 @@ def remove_drawio_overlay(overlays_file: Path, diag_id: str, updated_at: str) ->
                 if isinstance(existing, dict):
                     store = existing
                     store.setdefault("diagrams", {})
-            except Exception:
-                pass
+            except Exception as _exc:
+                sys.stderr.write(f"[STORAGE-WARN] {_exc}\n")
         store["diagrams"].pop(diag_id, None)
         store["updatedAt"] = updated_at
         overlays_file.parent.mkdir(parents=True, exist_ok=True)

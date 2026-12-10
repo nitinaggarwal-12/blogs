@@ -56,15 +56,20 @@ def _live_cmek_state() -> tuple[str, str]:
 
 
 def _verify_authenticated_request(request: Request) -> None:
-    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
-    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
+    """Require an explicit Bearer OIDC token (X-App-Authorization, Authorization, or X-Serverless-Authorization); never trust spoofable trace headers."""
+    auth = (
+        request.headers.get("x-app-authorization")
+        or request.headers.get("authorization")
+        or request.headers.get("x-serverless-authorization")
+        or ""
+    )
     if auth.startswith("Bearer ") and len(auth) > 16:
         return
     raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
 
 
-@app.get("/healthz")
-def healthz() -> dict[str, Any]:
+@app.get("/health")
+def health() -> dict[str, Any]:
     return {"status": "ok", "service": "blog-03-pattern-b-siloed"}
 
 

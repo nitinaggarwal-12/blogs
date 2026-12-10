@@ -35,7 +35,7 @@ Part 3 (`WS3`) implements **Pattern B (Dedicated Sovereign Silo)** for regulated
 - `n2d` `AMD SEV-SNP` encrypts orchestrator CPU DRAM while `a3-highgpu-1g` (`Intel TDX` + `NVIDIA H100 80GB`) encrypts Gemma 3 (27B) CPU and GPU memory; `<= 30s` KMS liveness heartbeats prevent warm workers from serving stale DEKs after key revocation.
 
 ### C. Dedicated Auth Manager & CMEK Vault (`3.6/main.tf` HSM vs. `cymbal-multi-tenant-kr` Sandbox)
-- Production Terraform (`3.6/main.tf`) provisions dedicated single-tenant **FIPS 140-3 Level 3 Cloud HSM** keys (`protection_level = "HSM"`, separating the GKE `etcd` cluster KEK from the tenant kill-switch CMEK), while the shared continuous verification sandbox (`cymbal-ge-silo-2026`) uses symmetric `Software` CMEK keys (`finvault-silo-cmek` active + companion `medcore-revoked-cmek` disabled).
+- Production Terraform (`3.6/main.tf`) provisions dedicated single-tenant **FIPS 140-2 Level 3 Cloud HSM** keys (`protection_level = "HSM"`, separating the GKE `etcd` cluster KEK from the tenant kill-switch CMEK), while the shared continuous verification sandbox (`cymbal-ge-silo-2026`) uses symmetric `Software` CMEK keys (`finvault-silo-cmek` active + companion `medcore-revoked-cmek` disabled).
 - **Multi-Region DR & Regional KMS Non-Replication Rule:** Regional Cloud KMS / HSM keys are never replicated across regions; standby DR regions provision an independent regional KMS keyring and re-encrypt cross-region AlloyDB read pools, WAL streams, and backups under the standby regional CMEK key (with emergency revocation disabling both primary and standby keys together).
 
 ### D. Dedicated CMEK Data Plane (`BigQuery` / `AlloyDB` / `Cloud SQL` / `Spanner` / `Firestore` / `Memorystore`)
@@ -67,7 +67,7 @@ Part 3 (`WS3`) implements **Pattern B (Dedicated Sovereign Silo)** for regulated
 | --- | --- | --- |
 | **`google_access_context_manager_service_perimeter`** | Wraps dedicated project across 16+ Google APIs (`restricted.googleapis.com` + regional PSC endpoint + `0.0.0.0/0` firewall deny). | Added declaratively on top of the shared 80% ADK application container. |
 | **`google_iam_principal_access_boundary_policy` + `binding`** | Binds silo principals strictly to `projects/${tenant_silo_project_id}` (`effect = "ALLOW"`). | Complements intra-tenant `ctx+jwt` + SPIFFE mTLS enforced in all 3 patterns. |
-| **`google_kms_crypto_key` (`protection_level = "HSM"`)** | Dedicated FIPS 140-3 L3 HSM data-plane kill-switch key (separate from GKE `etcd` KEK) + service-agent IAM grants. | Reuses the same `tenant_cmek` interface as Pattern C spoke CMEK keys. |
+| **`google_kms_crypto_key` (`protection_level = "HSM"`)** | Dedicated FIPS 140-2 L3 HSM data-plane kill-switch key (separate from GKE `etcd` KEK) + service-agent IAM grants. | Reuses the same `tenant_cmek` interface as Pattern C spoke CMEK keys. |
 | **Confidential GKE (`SEV_SNP` CPU + `TDX / H100` GPU)** | `n2d` `SEV_SNP` orchestrator pool + `a3-highgpu-1g` `TDX` H100 (or `4x L4`) Gemma 3 pool. | Swaps inference backend via config without rewriting `core-cymbal-agent/` tool/MCP logic. |
 
 ---

@@ -84,7 +84,7 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq chromium-browser || sudo apt-get install -y -qq chromium
             CHROME_BIN=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
           fi
-          export CHROME_PATH="$CHROME_BIN"
+          export CHROME_BIN="$CHROME_BIN"
           echo "Using headless browser: $CHROME_PATH"
           node scripts/test_combinatorial_ui_and_network_gates.mjs
           GEAP_DISABLE_GCS_SYNC=1 python3 -B server.py --port 8765 >/dev/null 2>&1 &
@@ -97,7 +97,7 @@ jobs:
             sleep 0.5
           done
           PORTAL_BASE_URL=http://127.0.0.1:8765 node scripts/e2e_puppeteer_functional_test.mjs
-          node scripts/eval_ui_visual_suite.mjs --base-url=http://127.0.0.1:8765
+          node scripts/eval_ui_visual_suite.mjs --base-url http://127.0.0.1:8765
           kill $SRV_PID 2>/dev/null || true
           node scripts/test_blog_meet_video_playback_e2e.mjs
 
@@ -120,7 +120,7 @@ jobs:
         id: auth
         if: vars.GCP_WIF_PROVIDER != ''
         uses: google-github-actions/auth@v2
-        continue-on-error: true
+        # fail-closed: continue-on-error removed
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_WIF_SERVICE_ACCOUNT || 'ge-blogs-deployer@ramp-portal-dev.iam.gserviceaccount.com' }}
@@ -158,7 +158,7 @@ jobs:
           if [[ -n $(git status --porcelain data/cloudrun_deploy_receipt.json) ]]; then
             git add data/cloudrun_deploy_receipt.json
             git commit -m "chore(deploy): record live Cloud Run revision receipt [skip ci] (TAG=agy)"
-            git push origin HEAD:main || true
+            git push origin HEAD:main
           else
             echo "Receipt unchanged."
           fi

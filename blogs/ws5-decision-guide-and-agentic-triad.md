@@ -50,8 +50,8 @@ Figure 1 codifies the **Binary Topology Selector** that maps any customer's comp
 
 *Figure 1: Binary governance selector mapping customer data-plane and compute-perimeter mandates deterministically to Pattern A (Governed Pool), Pattern C (Hybrid Private Service Connect Bridge), and Pattern B (Dedicated Sovereign Silo) over one shared architecture.*
 
-1. **Question 1 (Data & Network Residency):** *Does the customer contract require dedicated CMEK databases, regional data pinning, or private MCP servers inside a dedicated or customer-hosted VPC?* If **No** (and Question 2 is **No**), deploy in **Pattern A (The Governed Pool)**.
-2. **Question 2 (Compute & Project Sovereignty):** *Does a banking, healthcare, or defense regulator forbid shared Google Cloud projects, shared compute kernels, or require a customer-held Cloud HSM project kill-switch and `VPC Service Controls` (`0.0.0.0/0` denied)?* If **No** (with Question 1 **Yes**), deploy in **Pattern C (Hybrid Bridge)**; if **Yes**, deploy in **Pattern B (Dedicated Silo)**.
+1. **Question 1 (Full Silo & Project Sovereignty):** *Does a banking, healthcare, or defense regulator forbid shared Google Cloud projects, shared compute kernels, or require a customer-held Cloud HSM project kill-switch and `VPC Service Controls` (plus VPC firewall `0.0.0.0/0` egress deny)?* If **Yes**, deploy in **Pattern B (Dedicated Silo)** regardless of Question 2.
+2. **Question 2 (Data & Network Residency, when Q1 is No):** *Does the customer contract require dedicated CMEK databases, regional data pinning, or private MCP servers inside a dedicated or customer-hosted VPC?* If **Yes**, deploy in **Pattern C (Hybrid Bridge)**; if **No**, deploy in **Pattern A (The Governed Pool)**.
 
 Across all three outcomes, the same **six core subsystems** operate in request-flow order: **1. Service & Ingress Layer** (`Identity Platform + WIF` & `Application / API Ingress Gateway`), **2. Agent Registry** (catalog visibility & `A2A` / MCP policy), **3. Compute Subsystem** (`The Brain` & `Agent Sandboxes`), **4. Session & Memory Subsystem** (`Cloud Firestore` & `Memory Bank`), **5. Model Inference Subsystem** (`Governed Gemini Model Routing`, shared prefix cache, & `Memorystore for Redis` bulkheads), and **6. Data & Multi-Cloud SaaS Subsystem** (`AlloyDB`/`Spanner`/`Firestore`/`BigQuery` & federated MCP tools).
 
@@ -199,7 +199,7 @@ Across all five parts of this series, one architectural principle holds everythi
 | --- | --- | --- |
 | **Pattern A: Governed Pool** ([Part 2](ws2-pattern-a-pooled-architecture.md)) | Default for Standard & Enterprise SaaS tiers | Shared compute pool + ephemeral gVisor sandboxes, shared platform Cloud KMS key + per-tenant AEAD envelope encryption (DEK), per-tenant IAM, and PostgreSQL `PERMISSIVE` + `AS RESTRICTIVE` row-level security |
 | **Pattern B: Dedicated Silo** ([Part 3](ws3-pattern-b-sovereign-silos.md)) | Strict regulatory isolation mandates | Dedicated Google Cloud project, VPC Service Controls perimeter, IAM Principal Access Boundary, dedicated CMEK & sub-60s Cloud HSM kill-switch, and intra-tenant `PERMISSIVE` + `AS RESTRICTIVE` row-level security |
-| **Pattern C: Hybrid Bridge** ([Part 4](ws4-pattern-c-hybrid-dynamic-tiering.md)) | Customers keeping data in their own or dedicated spoke VPC (`C1` dedicated private spoke / `C2` customer-hosted spoke) | Shared compute pool + unidirectional `/28` Private Service Connect spokes to dedicated CMEK databases and MCP servers, optional `GSU` Provisioned Throughput isolation, `BYO-OAuth`, and zero-downtime live tier promotion |
+| **Pattern C: Hybrid Bridge** ([Part 4](ws4-pattern-c-hybrid-dynamic-tiering.md)) | Customers keeping data in their own or dedicated spoke VPC (`C1` layer-decoupled hub compute + data/MCP spokes / `C2` tier-based dynamic routing to dedicated spoke compute) | Shared compute pool + unidirectional `/28` Private Service Connect spokes to dedicated CMEK databases and MCP servers, optional `GSU` Provisioned Throughput isolation, `BYO-OAuth`, and zero-downtime live tier promotion |
 
 ### What Comes Next Beyond This Core Series
 
@@ -211,7 +211,7 @@ Building on this five-part synchronous architecture foundation, three companion 
 
 ### Conclusion: Deploy and Test the Multi-Agent Catalog Architecture
 
-Deploy three least-privilege authenticated **Cloud Run** services (`a2a-orchestrator` -> `a2a-specialist` publishing `/.well-known/agent.json` -> `mcp-tool-gateway`) and a Zero-PII **BigQuery** OpenTelemetry ledger in your own Google Cloud project with zero code edits ([examples/blog-05-agentic-triad/README.md](../examples/blog-05-agentic-triad/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/blog-05-agentic-triad)). For the companion zero-GCP local-first FastAPI runtime (`ES256`, RFC 9449 DPoP, AES-256-GCM AEAD, optional live **Gemini**, and `14` `pytest` isolation tests) that underpins the shared architecture across the series, also explore the official Apache-2.0 [`GoogleCloudPlatform/generative-ai` Multi-Tenant Agents Sample](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents):
+Deploy three least-privilege authenticated **Cloud Run** services (`a2a-orchestrator` -> `a2a-specialist` publishing `/.well-known/agent.json` -> `mcp-tool-gateway`) and a Zero-PII **BigQuery** OpenTelemetry ledger in your own Google Cloud project with zero code edits ([examples/blog-05-agentic-triad/README.md](../examples/blog-05-agentic-triad/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/blog-05-agentic-triad)):
 
 ```bash
 git clone https://github.com/cloud-ai-fde/ge-blogs.git
@@ -227,7 +227,6 @@ cd ge-blogs/examples/blog-05-agentic-triad
 ## References
 
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-- [Official Shared Runtime Sample: `GoogleCloudPlatform/generative-ai` Pooled Multi-Tenant Agents (Apache-2.0)](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/agents/pooled-multi-tenant-agents)
 - [Workload Identity Federation with AWS & Other Clouds](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)

@@ -802,21 +802,23 @@ def evaluate_pillar_4_diagrams(diagrams_dir: Optional[Path] = None) -> Dict[str,
     if diagrams_dir is None:
         atlas_path = ROOT_DIR / "data" / "slide_diagrams_atlas.json"
         atlas_js_path = ROOT_DIR / "js" / "diagrams_atlas_data.js"
-        if atlas_path.is_file() and atlas_js_path.is_file():
+        if atlas_path.is_file():
             atlas_doc = json.loads(atlas_path.read_text(encoding="utf-8"))
             items = atlas_doc if isinstance(atlas_doc, list) else atlas_doc.get("items", atlas_doc.get("diagrams", []))
             atlas_count = len(items)
-            js_txt = atlas_js_path.read_text(encoding="utf-8")
-            js_json_start = js_txt.find("{")
-            js_json_end = js_txt.rfind("}")
-            js_parity = False
-            if js_json_start != -1 and js_json_end > js_json_start:
-                try:
-                    js_doc = json.loads(js_txt[js_json_start : js_json_end + 1])
-                    js_items = js_doc.get("items", js_doc.get("diagrams", []))
-                    js_parity = len(js_items) == atlas_count
-                except Exception:
-                    js_parity = False
+            js_parity = True
+            if atlas_js_path.is_file():
+                js_txt = atlas_js_path.read_text(encoding="utf-8")
+                js_json_start = js_txt.find("{")
+                js_json_end = js_txt.rfind("}")
+                js_parity = False
+                if js_json_start != -1 and js_json_end > js_json_start:
+                    try:
+                        js_doc = json.loads(js_txt[js_json_start : js_json_end + 1])
+                        js_items = js_doc.get("items", js_doc.get("diagrams", []))
+                        js_parity = len(js_items) == atlas_count
+                    except Exception:
+                        js_parity = False
             atlas_ok = atlas_count >= 60 and js_parity
             if not js_parity:
                 xml_issues.append("js/diagrams_atlas_data.js out of parity with data/slide_diagrams_atlas.json")

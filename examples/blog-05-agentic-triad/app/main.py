@@ -67,15 +67,20 @@ def _record_finops_row(row: dict[str, Any]) -> bool:
 
 
 def _verify_authenticated_request(request: Request) -> None:
-    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
-    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
+    """Require an explicit Bearer OIDC token (X-App-Authorization, Authorization, or X-Serverless-Authorization); never trust spoofable trace headers."""
+    auth = (
+        request.headers.get("x-app-authorization")
+        or request.headers.get("authorization")
+        or request.headers.get("x-serverless-authorization")
+        or ""
+    )
     if auth.startswith("Bearer ") and len(auth) > 16:
         return
     raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
 
 
-@app.get("/healthz")
-def healthz() -> dict[str, Any]:
+@app.get("/health")
+def health() -> dict[str, Any]:
     return {"status": "ok", "role": TRIAD_ROLE}
 
 
@@ -113,7 +118,7 @@ def a2a_specialist_task(
     with httpx.Client(timeout=15.0) as http:
         mcp_res = http.post(
             f"{MCP_GATEWAY_URL}/v1/mcp/invoke",
-            headers={"X-Serverless-Authorization": f"Bearer {id_token}", "Authorization": f"Bearer {id_token}", "Content-Type": "application/json"},
+            headers={"X-Serverless-Authorization": f"Bearer {id_token}", "Authorization": f"Bearer {id_token}", "X-App-Authorization": f"Bearer {id_token}", "Content-Type": "application/json"},
             json={"tenant_id": tenant, "mcp_tool": req.mcp_tool, "prompt": req.prompt},
         )
     if mcp_res.status_code != 200:
@@ -140,7 +145,7 @@ def orchestrator_execute(
         )
         task_res = http.post(
             f"{A2A_SPECIALIST_URL}/v1/a2a/task",
-            headers={"X-Serverless-Authorization": f"Bearer {id_token}", "Authorization": f"Bearer {id_token}", "Content-Type": "application/json"},
+            headers={"X-Serverless-Authorization": f"Bearer {id_token}", "Authorization": f"Bearer {id_token}", "X-App-Authorization": f"Bearer {id_token}", "Content-Type": "application/json"},
             json={"tenant_id": tenant, "mcp_tool": req.mcp_tool, "prompt": req.prompt},
         )
 

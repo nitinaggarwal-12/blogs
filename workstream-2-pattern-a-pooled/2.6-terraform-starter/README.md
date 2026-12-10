@@ -1,8 +1,8 @@
 # Part 2.6: 1-Click Terraform Starter — Pattern A (Pooled Architecture)
 
 Deploys the shared **Cymbal Multi-Tenant Pooled Architecture** on Google Cloud:
-* **Hop 1**: Google Cloud Armor WAF (`cymbal-pooled-edge-waf`) plus issuer-locked **Workload Identity Federation (WIF)** OIDC pool providers (`wif_and_memory_cel.tf`, deterministic `sha256` provider & per-tenant 2LO SA naming)
-* **Hop 3**: Memorystore for Redis (`cymbal-tenant-bulkhead-redis`), Cloud KMS CMEK key ring (`cymbal-pooled-tenant-kr`), **Memory Bank in Gemini** `roles/aiplatform.memoryUser` IAM `memoryScope` **CEL** conditions (`wif_and_memory_cel.tf`), and Gen2 gVisor Cloud Run / GEAP Agent Gateway (`cymbal-pooled-agent-gateway`)
+* **Hop 1**: Google Cloud Armor WAF policy (`cymbal-pooled-edge-waf`, attach to your External HTTPS LB backend service) plus issuer-bound **Customer BYO IdP Federation** (`google_identity_platform_tenant` + OIDC issuer metadata in `wif_and_memory_cel.tf`; zero per-human GCP IAM)
+* **Hop 3**: TLS + AUTH-enabled Memorystore for Redis (`cymbal-tenant-bulkhead-redis`), shared platform Cloud KMS KEK (`cymbal-pooled-tenant-kr`), single-binding **Memory Bank in Gemini** ABAC / IAM Credential Access Boundary pattern (`wif_and_memory_cel.tf`), and least-privilege `concurrency=1` **Cloud Run Gen2 microVM** Agent Gateway (`cymbal-pooled-agent-gateway`, with Direct VPC Egress to Redis; distinct from gVisor Agent Sandboxes / Cloud Run Gen1)
 * **Hop 5**: BigQuery OpenTelemetry dataset (`cymbal_agentic_finops_otel`)
 
 ## Quickstart (1-Click Automated Script or Manual CLI)

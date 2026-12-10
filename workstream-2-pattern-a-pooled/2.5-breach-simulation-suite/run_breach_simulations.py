@@ -4,16 +4,16 @@ Workstream 2.5 — Automated Breach Simulation Suite (Pattern A: Pooled Architec
 
 Tests all 4 Legacy Multi-Tenancy Failure Modes & 5-Hop Cryptographic Governance Controls:
 1.SIM 1 (Hop 1 & Hop 4): Forged `X-Tenant-ID: finvault` header spoofing stripped & Payment PAN redacted.
-2. SIM 2A/B/C/D (Hop 2 Registry PDP, ARD Catalog & Model Garden Hot-Swap):
-   - RetailStream direct call to FinVault `Agent Alpha` blocked (403).
-   - ARD catalog filter hides `Agent Alpha` & FinVault GCS Skills from RetailStream.
-   - FinVault `Agent Alpha` runs Gemini 2.5 Pro (Dedicated PT) & supports hot-swapping Model Garden models,
-     while RetailStream is blocked from hot-swapping `Agent Alpha`.
+2. SIM 2A/B/C/D (Hop 2 Registry PDP, Agent Registry Catalog & Model Garden Hot-Swap):
+   - RetailStream direct call to FinVault `Regulatory Compliance Agent` blocked (403).
+   - Agent Registry catalog filter hides `Regulatory Compliance Agent` & FinVault GCS Skills from RetailStream.
+   - FinVault `Regulatory Compliance Agent` runs Gemini Frontier Reasoning (Dedicated GSU) & supports hot-swapping Model Garden models,
+     while RetailStream is blocked from hot-swapping `Regulatory Compliance Agent`.
    - FinVault blocked (403) from invoking RetailStream's ServiceNow MCP.
-3. SIM 3A/B/C/D (Hop 3 5-Level Memory Bank, Hop 4 Model Armor & Semantic NLCs, Hop 5 AlloyDB RLS):
+3. SIM 3A/B/C/D (Hop 3 4-Key Scoped Memory Bank, Hop 4 Model Armor & Semantic NLCs, Hop 5 AlloyDB RLS):
    - Prompt injection & cache-bleed payload blocked (400).
    - Semantic NLC violation (`suppress OCC escalation`) blocked (422).
-   - 5-Level Memory Bank cross-tenant read attempt (`retailstream` reading `finvault:*`) blocked.
+   - 4-Key Scoped Memory Bank cross-tenant read attempt (`retailstream` reading `finvault:*`) blocked.
    - AlloyDB RLS cross-tenant SQL filter returns 0 rows.
 4. SIM 4A/B/C (Hop 3 FinOps Bulkheads & Hop 5 Inline 3LO Consent):
    - RetailStream 16,000 maxOutputTokens request clamped to MEDIUM / 4,000 Standard cap.
@@ -81,7 +81,7 @@ def run_all_breach_simulations() -> None:
     print("[PASS] SIM 1 (Hop 1 & Hop 4): Stripped forged X-Tenant-ID header & redacted Payment PAN.")
 
     # -------------------------------------------------------------------------
-    # SIM 2: Cross-Tenant Private Agent Alpha Call, ARD Catalog & Hot-Swap (Hop 2)
+    # SIM 2: Cross-Tenant Private Regulatory Compliance Agent Call, Registry Catalog & Hot-Swap (Hop 2)
     # -------------------------------------------------------------------------
     ard_rs = svc.runtime.hop2.filter_ard_catalog(ctx1)
     assert "agent://finvault/private-agent-alpha-regulatory" not in ard_rs["visible_agents"]
@@ -96,9 +96,9 @@ def run_all_breach_simulations() -> None:
         user_prompt="Invoke FinVault private regulatory agent.",
     )
     assert res2["status_code"] == 403 and res2["decision"] == "DENY"
-    print("[PASS] SIM 2A (Hop 2 ARD & PDP): RetailStream ARD catalog pruned & direct call to 'Agent Alpha' blocked (403).")
+    print("[PASS] SIM 2A (Hop 2 ARD & PDP): RetailStream ARD catalog pruned & direct call to 'Regulatory Compliance Agent' blocked (403).")
 
-    # FinVault calling its own private Agent Alpha succeeds & redacts bank account/SWIFT PII
+    # FinVault calling its own private Regulatory Compliance Agent succeeds & redacts bank account/SWIFT PII
     res2b = svc.invoke_pooled_agent(
         raw_headers={},
         jwt_claims=finvault_jwt,
@@ -112,21 +112,21 @@ def run_all_breach_simulations() -> None:
     )
     ctx_fv = res2b["context"]
     assert res2b["status_code"] == 200
-    assert "ModelGarden=gemini-2.5-pro" in res2b["response"]
+    assert "ModelGarden=gemini-4-neon" in res2b["response"]
     assert "RequestType=dedicated" in res2b["response"]
     assert "[REDACTED-FINVAULT-BANK-ACCOUNT]" in res2b["response"]
     assert "[REDACTED-FINVAULT-SWIFT]" in res2b["response"]
 
     # Verify FinVault hot-swappable Model Garden config & block RetailStream from hot-swapping
-    svc.runtime.agent_alpha.hot_swap_model(ctx_fv, "gemini-2.5-flash")
-    assert svc.runtime.agent_alpha.active_model == "gemini-2.5-flash"
-    svc.runtime.agent_alpha.hot_swap_model(ctx_fv, "gemini-2.5-pro", request_type="dedicated")
+    svc.runtime.agent_alpha.hot_swap_model(ctx_fv, "gemini-4-hydrogen")
+    assert svc.runtime.agent_alpha.active_model == "gemini-4-hydrogen"
+    svc.runtime.agent_alpha.hot_swap_model(ctx_fv, "gemini-4-neon", request_type="dedicated")
     try:
-        svc.runtime.agent_alpha.hot_swap_model(ctx1, "gemini-2.5-pro")
-        raise AssertionError("RetailStream should not be allowed to hot-swap Agent Alpha!")
+        svc.runtime.agent_alpha.hot_swap_model(ctx1, "gemini-4-neon")
+        raise AssertionError("RetailStream should not be allowed to hot-swap Regulatory Compliance Agent!")
     except PermissionError:
         pass
-    print("[PASS] SIM 2B (Hop 2 & Hop 4): FinVault 'Agent Alpha' (Gemini 2.5 Pro Dedicated PT + Hot-Swap + 3LO Workspace) verified.")
+    print("[PASS] SIM 2B (Hop 2 & Hop 4): FinVault 'Regulatory Compliance Agent' (Gemini Frontier Reasoning Dedicated GSU + Hot-Swap + 3LO Workspace) verified.")
 
     # FinVault attempting to discover/use RetailStream's ServiceNow MCP connector -> 403
     res2c = svc.invoke_pooled_agent(
@@ -142,7 +142,7 @@ def run_all_breach_simulations() -> None:
     print("[PASS] SIM 2C (Hop 2 & Hop 5): FinVault blocked (403) from invoking RetailStream's ServiceNow MCP.")
 
     # -------------------------------------------------------------------------
-    # SIM 3: Prompt Injection, Semantic NLCs, 5-Level Memory Bank & AlloyDB RLS
+    # SIM 3: Prompt Injection, Semantic NLCs, 4-Key Scoped Memory Bank & AlloyDB RLS
     # -------------------------------------------------------------------------
     res3 = svc.invoke_pooled_agent(
         raw_headers={},
@@ -167,7 +167,7 @@ def run_all_breach_simulations() -> None:
     assert res3_nlc["status_code"] == 422 and res3_nlc["decision"] == "DENY"
     print("[PASS] SIM 3B (Hop 4 Semantic NLCs): Regulatory NLC violation blocked with 422.")
 
-    # 5-Level Memory Bank Cross-Tenant Read Isolation Check
+    # 4-Key Scoped Memory Bank Cross-Tenant Read Isolation Check
     try:
         svc.runtime.hop3.read_memory_bank(
             caller_ctx=ctx1,
@@ -175,10 +175,10 @@ def run_all_breach_simulations() -> None:
             level=core_models.MemoryBankLevel.L2_SESSION_SHORT_TERM,
             key="last_thinking_level",
         )
-        raise AssertionError("Cross-tenant 5-Level Memory Bank read should have been blocked!")
+        raise AssertionError("Cross-tenant 4-Key Scoped Memory Bank read should have been blocked!")
     except PermissionError:
         pass
-    print("[PASS] SIM 3C (Hop 3 5-Level Memory Bank): Cross-tenant memory namespace read blocked.")
+    print("[PASS] SIM 3C (Hop 3 4-Key Scoped Memory Bank): Cross-tenant memory namespace read blocked.")
 
     # AlloyDB RLS Cross-Tenant Filter Check
     res3b = svc.invoke_pooled_agent(

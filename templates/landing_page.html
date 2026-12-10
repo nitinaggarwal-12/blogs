@@ -67,12 +67,14 @@
       justify-content: space-between;
       gap: 16px;
       height: 64px;
+      max-width: 1280px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       min-width: 0;
+      flex-shrink: 0;
     }
     .brand-icon {
       width: 36px;
@@ -106,11 +108,13 @@
     .lp-nav {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 13.5px;
+      gap: 18px;
+      font-size: 13px;
       font-weight: 600;
       color: #334e68;
+      flex-shrink: 0;
     }
+    .lp-nav a { white-space: nowrap; }
     .lp-nav a:hover { color: #1a73e8; }
     .lp-actions {
       display: flex;
@@ -118,8 +122,9 @@
       gap: 8px;
       flex-shrink: 0;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1120px) {
       .lp-nav { display: none; }
+      .brand { flex-shrink: 1; }
     }
     @media (max-width: 520px) {
       .hide-xs { display: none !important; }
@@ -757,7 +762,8 @@
       </nav>
 
       <div class="lp-actions">
-        <a href="/create-blog" class="btn btn-sm btn-outline hide-xs">Open Studio</a>
+        <a href="/hub" class="btn btn-sm btn-outline hide-xs" title="Open Portal Hub &amp; 5-Part Reference Series">Portal Hub</a>
+        <a href="/create-blog" class="btn btn-sm btn-outline hide-xs">Create Blog</a>
         <a href="/catalog" class="btn btn-sm btn-primary">Browse Catalog <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -770,13 +776,13 @@
         <div>
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Live on Cloud Run · Revision __REVISION__ · v0.2.0</span>
+            <span>__RUNTIME_PILL__</span>
           </div>
 
           <h1>Author, verify, and ship enterprise AI architecture blogs from one governed hub.</h1>
 
           <p class="hero-lead">
-            <strong>GE Blogs</strong> pairs a verified __SERIES_COUNT__-part Google Cloud Multi-Tenant Agentic AI reference library with an end-to-end authoring studio—keeping Markdown blogs, Executive Navy Slate Word docs, 3-tab Google Docs, editable slide decks, Draw.io diagrams, and narrated briefings synchronized under fail-closed quality gates.
+            <strong>GE Blogs</strong> pairs a verified __SERIES_COUNT__-part Google Cloud Multi-Tenant Agentic AI reference library with an end-to-end authoring studio—keeping Markdown blogs, Executive Navy Slate Word docs, 3-tab Google Docs, editable slide decks, Draw.io diagrams, and narrated briefings synchronized under automated quality checks.
           </p>
 
           <div class="hero-cta-row">
@@ -788,7 +794,7 @@
           <p class="hero-meta">
             <span>Internal Load-Balanced Portal</span>
             <span aria-hidden="true">·</span>
-            <span>Fail-Closed QA Gates (<code class="pill">F-01</code>–<code class="pill">F-13</code>)</span>
+            <span title="Automated fail-closed QA gates F-01 through F-13">13 Automated Quality &amp; Security Checks</span>
             <span aria-hidden="true">·</span>
             <span>Zero Synthetic Screenshots</span>
           </p>
@@ -807,11 +813,11 @@
           <svg viewBox="0 0 420 265" style="width:100%; height:auto; display:block;" role="img" aria-label="Single source of truth artifact pipeline from Markdown and Draw.io to Google Docs, Word, Slides, and Digital Twin briefings">
             <rect x="12" y="12" width="186" height="58" rx="10" fill="#EFF6FF" stroke="#1A73E8" stroke-width="1.5"/>
             <text x="105" y="36" text-anchor="middle" fill="#1B365D" font-size="13" font-weight="700">Markdown + Specs</text>
-            <text x="105" y="54" text-anchor="middle" fill="#475569" font-size="12">blogs/*.md · v0.2.0</text>
+            <text x="105" y="54" text-anchor="middle" fill="#475569" font-size="12">Structured Markdown guides</text>
 
             <rect x="222" y="12" width="186" height="58" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
-            <text x="315" y="36" text-anchor="middle" fill="#1B365D" font-size="13" font-weight="700">Draw.io Source XML</text>
-            <text x="315" y="54" text-anchor="middle" fill="#475569" font-size="12">__ATLAS_COUNT__ diagrams · #R sync</text>
+            <text x="315" y="36" text-anchor="middle" fill="#1B365D" font-size="13" font-weight="700">Draw.io Diagrams</text>
+            <text x="315" y="54" text-anchor="middle" fill="#475569" font-size="12">__ATLAS_COUNT__ diagrams · 2-way sync</text>
 
             <line x1="105" y1="70" x2="105" y2="104" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3"/>
             <line x1="315" y1="70" x2="315" y2="104" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4 3"/>
@@ -819,8 +825,8 @@
             <polygon points="315,108 310,100 320,100" fill="#64748B"/>
 
             <rect x="12" y="110" width="396" height="46" rx="10" fill="#1B365D"/>
-            <text x="210" y="131" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">Fail-Closed Verification &amp; Compilation Layer</text>
-            <text x="210" y="147" text-anchor="middle" fill="#BFDBFE" font-size="12">Unit tests · v0.2.0 red-lines · Puppeteer E2E</text>
+            <text x="210" y="131" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">Automated Verification &amp; Build Pipeline</text>
+            <text x="210" y="147" text-anchor="middle" fill="#BFDBFE" font-size="12">Unit tests · Accuracy &amp; DLP checks · Browser E2E</text>
 
             <line x1="76" y1="156" x2="76" y2="190" stroke="#188038" stroke-width="1.5"/>
             <line x1="210" y1="156" x2="210" y2="190" stroke="#188038" stroke-width="1.5"/>
@@ -843,8 +849,8 @@
           </svg>
 
           <div class="pipeline-foot">
-            <div class="mini-stat"><strong>SHA-256</strong><span>Manifest Lock</span></div>
-            <div class="mini-stat"><strong>2880×1620</strong><span>Retina Proofs</span></div>
+            <div class="mini-stat" title="Verified with SHA-256 manifest checksums"><strong>Verified</strong><span>Version Integrity</span></div>
+            <div class="mini-stat"><strong>High-Res</strong><span>Live Screenshots</span></div>
             <div class="mini-stat"><strong>2-Way</strong><span>Draw.io Sync</span></div>
           </div>
         </div>
@@ -866,15 +872,15 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-val kpi-green">__RETINA_COUNT__</div>
-          <div class="kpi-label">Live Retina Screenshots</div>
+          <div class="kpi-label">Verified Cloud &amp; SaaS Screenshots</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val kpi-purple">__DOCS_COUNT__</div>
-          <div class="kpi-label">Native 3-Tab Docs</div>
+          <div class="kpi-label">Synced Google Docs</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val kpi-green">13 / 13</div>
-          <div class="kpi-label">Forensic Audit Gates</div>
+          <div class="kpi-label">Automated Quality Gates</div>
         </div>
       </div>
     </div>
@@ -893,10 +899,10 @@
         <a href="/catalog" class="module-card">
           <div>
             <div class="module-top">
-              <span class="route-tag tag-green">/catalog</span>
+              <span class="route-tag tag-green">Blog Library</span>
               <span class="module-tag-label" style="color:#188038;">Start Here · Unified Library</span>
             </div>
-            <h3>Published Blog Catalog</h3>
+            <h3>All Blogs</h3>
             <p>Searchable directory combining the official flagship blog series with custom team-created studio articles, complete with 1-click links to live Google Docs, Slides, <code class="pill">.docx</code>, and Digital Twin video briefings.</p>
           </div>
           <div class="module-foot">
@@ -908,14 +914,14 @@
         <a href="/create-blog" class="module-card">
           <div>
             <div class="module-top">
-              <span class="route-tag tag-purple">/create-blog</span>
+              <span class="route-tag tag-purple">Authoring Studio</span>
               <span class="module-tag-label" style="color:#6d28d9;">AI + Direct</span>
             </div>
-            <h3>Blog &amp; Architecture Studio</h3>
+            <h3>Create Blog</h3>
             <p>Author net-new technical blogs or iterate on existing drafts in <strong>Read</strong>, <strong>AI Edit</strong>, and <strong>Direct Edit</strong> modes. Generates Markdown, Executive Navy <code class="pill">.docx</code>, Google Docs, <code class="pill">.pptx</code>, Draw.io diagrams, and Chirp3-HD narration.</p>
           </div>
           <div class="module-foot">
-            <span>Strict v0.2.0 Red-Line Sanitizer</span>
+            <span title="Automated v0.2.0 terminology, accuracy, and DLP sanitizer">Automated Accuracy &amp; DLP Checks</span>
             <span aria-hidden="true">→</span>
           </div>
         </a>
@@ -923,14 +929,14 @@
         <a href="/hub" class="module-card">
           <div>
             <div class="module-top">
-              <span class="route-tag tag-blue">/hub</span>
-              <span class="module-tag-label" style="color:#1557b0;">5-Part Workbench</span>
+              <span class="route-tag tag-blue">Workbench</span>
+              <span class="module-tag-label" style="color:#1557b0;">5-Part Reference</span>
             </div>
-            <h3>Multi-Tenant Reference Hub</h3>
+            <h3>Portal Hub</h3>
             <p>Deep-dive interactive workbench for the __SERIES_COUNT__-part <strong>Multi-Tenant Agentic AI</strong> series (Pooled, Siloed, Hybrid Bridge &amp; Decision Guide), paired with a live 5-hop execution simulator and 10-SaaS verification evidence.</p>
           </div>
           <div class="module-foot">
-            <span>4-Engine DB Matrix · Terraform 2.6/3.6/4.6</span>
+            <span>4-Engine DB Matrix · Starter Terraform</span>
             <span aria-hidden="true">→</span>
           </div>
         </a>
@@ -938,7 +944,7 @@
         <a href="/diagrams-atlas" class="module-card">
           <div>
             <div class="module-top">
-              <span class="route-tag tag-amber">/diagrams-atlas</span>
+              <span class="route-tag tag-amber">Diagram Atlas</span>
               <span class="module-tag-label" style="color:#92400e;">__ATLAS_COUNT__ Blueprints</span>
             </div>
             <h3>Visual Diagram Atlas</h3>
@@ -953,11 +959,11 @@
         <a href="/drawio" class="module-card">
           <div>
             <div class="module-top">
-              <span class="route-tag tag-blue">/drawio</span>
+              <span class="route-tag tag-blue">Diagram Editor</span>
               <span class="module-tag-label" style="color:#1557b0;">2-Way Sync</span>
             </div>
             <h3>2-Way Draw.io Studio</h3>
-            <p>Edit any diagram directly in the browser via canonical deep links (<code class="pill">/drawio/&lt;id&gt;</code>), save lossless spatial edits, clone or delete versions, and push updated <code class="pill">#R</code> hash URLs back into <code class="pill">.pptx</code> and Google Slides.</p>
+            <p>Edit any diagram directly in the browser, save lossless spatial edits, clone or delete versions, and sync updated diagrams straight back into <code class="pill">.pptx</code> and Google Slides.</p>
           </div>
           <div class="module-foot">
             <span>Unique Shareable Diagram URLs</span>
@@ -968,14 +974,14 @@
         <a href="/changelog" class="module-card">
           <div>
             <div class="module-top">
-              <span class="route-tag tag-slate">/changelog</span>
+              <span class="route-tag tag-slate">Version History</span>
               <span class="module-tag-label" style="color:#334e68;">Governance</span>
             </div>
             <h3>Audit Trail &amp; Rollback</h3>
-            <p>Every diagram save, blog card edit, and deployment receipt is timestamped with SHA-256 verification and one-click snapshot restore—backed by 13/13 forensic checks before every Cloud Run release.</p>
+            <p>Every diagram save, blog card edit, and deployment receipt is timestamped with integrity verification and one-click snapshot restore—backed by 13 automated quality checks before every release.</p>
           </div>
           <div class="module-foot">
-            <span>Inline Feedback &amp; Comments API</span>
+            <span>Inline Feedback &amp; Review Comments</span>
             <span aria-hidden="true">→</span>
           </div>
         </a>
@@ -1090,7 +1096,7 @@
 
         <article class="limit-card limit-red">
           <div class="limit-head">
-            <h3>2. Fail-Closed AI Quota Behavior</h3>
+            <h3>2. AI Quota &amp; Rate-Limit Behavior</h3>
             <span class="route-tag tag-red">AI / Quota</span>
           </div>
           <p><code class="pill">/create-blog</code> runs with <code class="pill">strict_no_fake_fallback</code>. If Vertex AI IAM credentials expire or Gemini quota throttles, generation stops with an explicit error rather than fabricating placeholder text or unverified metrics.</p>
@@ -1191,13 +1197,13 @@
         <p>Explore the verified __SERIES_COUNT__-part series or open Blog Studio to generate a new governed architecture package.</p>
       </div>
       <div class="lp-footer-actions">
-        <a href="/catalog" class="btn btn-sm btn-white">Open Catalog (/catalog)</a>
-        <a href="/create-blog" class="btn btn-sm btn-primary">Launch Studio (/create-blog)</a>
-        <a href="/hub" class="btn btn-sm btn-ghost-white">Multi-Tenant Hub (/hub)</a>
+        <a href="/catalog" class="btn btn-sm btn-white">All Blogs</a>
+        <a href="/create-blog" class="btn btn-sm btn-primary">Create Blog</a>
+        <a href="/hub" class="btn btn-sm btn-ghost-white">Portal Hub</a>
       </div>
     </div>
     <div class="lp-footer-bottom">
-      Google Cloud Forward Deployed Engineering &amp; AI Architecture Team · Verified __GCP_RETINA_COUNT__ Cloud Console + __SAAS_RETINA_COUNT__ SaaS Retina captures · Informational reference portal; not an officially supported Google product.
+      Google Cloud Forward Deployed Engineering &amp; AI Architecture Team · Verified __GCP_RETINA_COUNT__ Cloud Console + __SAAS_RETINA_COUNT__ SaaS live screenshots · Informational reference portal; not an officially supported Google product.
     </div>
   </footer>
 
@@ -1208,39 +1214,39 @@
       const PERSONAS = {
         architect: {
           steps: [
-            { n: '01', title: 'Select Topology', route: '/?tab=patterns&ws=WS5', label: 'Part 5', body: 'Open the 2-Question Binary Selector in Part 5 to map customer compliance mandates to Pattern A (Pool), C (Hybrid PSC), or B (Silo).' },
-            { n: '02', title: 'Inspect Blueprints', route: '/diagrams-atlas', label: '/diagrams-atlas', body: 'Browse all cataloged diagrams and animated flows. Download crisp SVG/PNG quartets or copy deep links to certified blueprints.' },
-            { n: '03', title: 'Tailor in 2-Way Studio', route: '/drawio', label: '/drawio', body: 'Open any diagram in /drawio/<id>, customize tenant/VPC labels without breaking elbow routing, and save a new snapshot.' },
-            { n: '04', title: 'Export Customer Deck', route: '/catalog', label: '/catalog', body: 'Grab the synced Lean (11-slide) or Executive (12-slide) Google Slides copy plus the Tab-1 Executive Navy Slate .docx.' },
+            { n: '01', title: 'Select Topology', route: '/?tab=patterns&ws=WS5', label: 'Part 5 Guide', body: 'Open the 2-Question Binary Selector in Part 5 to map customer compliance mandates to Pattern A (Pool), C (Hybrid PSC), or B (Silo).' },
+            { n: '02', title: 'Inspect Blueprints', route: '/diagrams-atlas', label: 'Diagram Atlas', body: 'Browse all cataloged diagrams and animated flows. Download crisp SVG/PNG quartets or copy deep links to certified blueprints.' },
+            { n: '03', title: 'Tailor in 2-Way Studio', route: '/drawio', label: 'Diagram Editor', body: 'Open any diagram in the Draw.io studio, customize tenant/VPC labels without breaking elbow routing, and save a new snapshot.' },
+            { n: '04', title: 'Export Customer Deck', route: '/catalog', label: 'All Blogs', body: 'Grab the synced Lean (11-slide) or Executive (12-slide) Google Slides copy plus the Tab-1 Executive Navy Slate .docx.' },
           ],
-          tip: 'Tip for Solutions Architects: Start with the BARE_MIN_12 master deck for executive briefings, then drop down to individual Pattern A/B/C Terraform folders (2.6, 3.6, 4.6) for deep-dive reviews.',
+          tip: 'Tip for Solutions Architects: Start with the 12-slide master deck for executive briefings, then drop down to individual Pattern A/B/C Terraform folders for deep-dive reviews.',
         },
         author: {
           steps: [
-            { n: '01', title: 'Pick Category & Brief', route: '/create-blog', label: '/create-blog', body: 'Launch Blog Studio, pick your template archetype, and enter a topic brief, audience tier, and optional grounded reference URLs.' },
-            { n: '02', title: 'Generate Full Package', route: '/create-blog', label: '/create-blog', body: 'Produce structured Markdown, collision-free Draw.io diagrams, editable slides, and Chirp3-HD spoken narration in one pipeline.' },
-            { n: '03', title: 'Refine with AI or Direct', route: '/create-blog', label: '/create-blog', body: 'Switch between AI Edit (targeted section prompts) and Direct Edit (exact prose/YAML tweaks) with automatic v0.2.0 red-line checking.' },
-            { n: '04', title: 'Publish & Sync Docs', route: '/catalog', label: '/catalog', body: 'Save to the durable GCS Catalog and export a styled Executive Navy Slate Word document or 3-tab Google Doc.' },
+            { n: '01', title: 'Pick Category & Brief', route: '/create-blog', label: 'Create Blog', body: 'Launch Create Blog Studio, pick your template archetype, and enter a topic brief, audience tier, and optional grounded reference URLs.' },
+            { n: '02', title: 'Generate Full Package', route: '/create-blog', label: 'Create Blog', body: 'Produce structured Markdown, collision-free Draw.io diagrams, editable slides, and Chirp3-HD spoken narration in one pipeline.' },
+            { n: '03', title: 'Refine with AI or Direct', route: '/create-blog', label: 'Create Blog', body: 'Switch between AI Edit (targeted section prompts) and Direct Edit (exact prose/YAML tweaks) with automatic quality & DLP checking.' },
+            { n: '04', title: 'Publish & Sync Docs', route: '/catalog', label: 'All Blogs', body: 'Save to the durable GCS Catalog and export a styled Executive Navy Slate Word document or 3-tab Google Doc.' },
           ],
-          tip: 'Tip for Blog Authors: Keep all customer-facing prose free of internal codenames, dollar multipliers, and non-series em-dashes—the studio sanitizer flags violations fail-closed.',
+          tip: 'Tip for Blog Authors: Keep all customer-facing prose free of internal codenames and customer PII—the studio sanitizer flags violations automatically.',
         },
         ciso: {
           steps: [
-            { n: '01', title: 'Verify 3-Layer Lock', route: '/hub', label: '/hub', body: 'Run the interactive 5-Hop Simulator to inspect Tenant ∩ User ∩ Agent enforcement across Ingress, The Brain, Sandboxes, and The Vault.' },
-            { n: '02', title: 'Review Retina Proofs', route: '/?tab=screenshots', label: '/?tab=screenshots', body: 'Inspect every genuine 2880×1620 Cloud Console & commercial SaaS screenshot (ThoughtSpot, Jira 3LO, Cloud Run, VPC PSC).' },
-            { n: '03', title: 'Check Red-Team Atlas', route: '/catalog', label: '/catalog', body: 'Open the 10-SaaS Verification Atlas covering 30/30 protocol-level MCP OBO & cross-tenant HTTP 403 block assertions.' },
-            { n: '04', title: 'Audit Change History', route: '/changelog', label: '/changelog', body: 'Inspect SHA-256 deployment receipts, forensic audit scores (13/13), and immutable revision history before sign-off.' },
+            { n: '01', title: 'Verify 3-Layer Lock', route: '/hub', label: 'Portal Hub', body: 'Run the interactive 5-Hop Simulator to inspect Tenant ∩ User ∩ Agent enforcement across Ingress, The Brain, Sandboxes, and The Vault.' },
+            { n: '02', title: 'Review Live Screenshots', route: '/?tab=screenshots', label: 'Screenshots & Code', body: 'Inspect every genuine high-resolution Cloud Console & commercial SaaS screenshot (ThoughtSpot, Jira 3LO, Cloud Run, VPC PSC).' },
+            { n: '03', title: 'Check Red-Team Atlas', route: '/catalog', label: 'All Blogs', body: 'Open the 10-SaaS Verification Atlas covering 30/30 protocol-level MCP OBO & cross-tenant HTTP 403 block assertions.' },
+            { n: '04', title: 'Audit Change History', route: '/changelog', label: 'Change Log', body: 'Inspect verified deployment receipts, automated quality scores (13/13), and immutable revision history before sign-off.' },
           ],
-          tip: 'Tip for Reviewers: Check the Tab-1-only .docx boundary—automated unit test test_03 guarantees zero Tab-2 internal guide or Tab-3 glossary leakage.',
+          tip: 'Tip for Reviewers: Check the Tab-1-only .docx boundary—automated tests guarantee zero internal guide or glossary leakage into customer exports.',
         },
         dev: {
           steps: [
-            { n: '01', title: 'Clone Runnable Sample', route: '/?tab=screenshots', label: 'Code & Samples', body: 'Grab examples/blog-01..05 or the official Apache-2.0 pooled-multi-tenant-agents repo linked in each Conclusion section.' },
-            { n: '02', title: 'Inspect SQL & Terraform', route: '/?tab=patterns&ws=WS4', label: 'Part 4 Blueprint', body: 'Review real AlloyDB PERMISSIVE + AS RESTRICTIVE RLS policies and sha256() WIF/Memory Bank CEL configs across 2.6, 3.6, and 4.6.' },
+            { n: '01', title: 'Clone Runnable Sample', route: '/?tab=screenshots', label: 'Screenshots & Code', body: 'Grab the 5 zero-edit Cloud Shell Terraform + FastAPI runnable starters linked in each Conclusion section.' },
+            { n: '02', title: 'Inspect SQL & Terraform', route: '/?tab=patterns&ws=WS4', label: 'Part 4 Blueprint', body: 'Review real AlloyDB PERMISSIVE + AS RESTRICTIVE RLS policies and sha256() WIF/Memory Bank CEL configs.' },
             { n: '03', title: 'Run ./deploy & ./verify', route: '/?tab=patterns&ws=WS5', label: 'Quickstart', body: 'Execute zero-edit deploy scripts in a sandbox GCP project to verify live HTTP 200 authorized vs. HTTP 403 cross-tenant isolation.' },
-            { n: '04', title: 'Tear Down Cleanly', route: '/changelog', label: '/changelog', body: 'Run ./destroy.sh to remove billable Cloud Run, AlloyDB, and BigQuery resources, and run the full unit test suite locally before pushing.' },
+            { n: '04', title: 'Tear Down Cleanly', route: '/changelog', label: 'Change Log', body: 'Run ./destroy.sh to remove billable Cloud Run, AlloyDB, and BigQuery resources, and run the full unit test suite locally before pushing.' },
           ],
-          tip: 'Tip for Developers: Always deploy with scripts/deploy_ge_blogs_cloudrun.py rather than raw gcloud deploy—it enforces 13/13 forensic checks, unit tests, and the headless Puppeteer gate automatically.',
+          tip: 'Tip for Developers: Always deploy with the portal deployment script rather than raw gcloud deploy—it enforces 13/13 automated checks, unit tests, and browser E2E automatically.',
         },
       };
 

@@ -12,11 +12,11 @@
 Part 1 (`WS1`) establishes the foundational multi-tenant taxonomy (**Pattern A: Governed Pool**, **Pattern B: Dedicated Silo**, **Pattern C: Hybrid Bridge**) and the reusable **80% Python ADK 5-Hop governance core** (`core-cymbal-agent/runtime_pipeline.py`, `<42 ms` p95 total control-plane overhead) shared across **FinVault Bank** (`finvault`, Enterprise tier) and **RetailStream** (`retailstream`, Standard tier) on **Cymbal CloudOps**.
 
 1. **Five Deterministic Governance Hops (`core-cymbal-agent/governance/hop1..hop5`):**
-   - **Hop 1 (`hop1_edge_identity_pep.py`):** Unconditionally strips client-supplied `X-Tenant-ID` headers behind Cloud Armor WAF (`cymbal-pooled-edge-waf`), validates corporate OIDC + RFC 9449 `DPoP` (`cnf.jkt`), checks `revoked_jti:{tenant}` in `0.4 ms`, and signs Cloud KMS `ECDSA P-256` `ctx+jwt` tokens (`<0.15 ms` cached JWKS verify downstream).
+   - **Hop 1 (`hop1_edge_identity_pep.py`):** Unconditionally strips client-supplied `X-Tenant-ID` headers behind Cloud Armor WAF (`cymbal-pooled-edge-waf`), validates corporate OIDC + RFC 9449 `DPoP` (`cnf.jkt`), checks `revoked_jti:{tenant}` in `0.4 ms`, and signs Cloud KMS `ECDSA P-256` `ctx+jwt` tokens (sub-millisecond local cached JWKS verify downstream).
    - **Hop 2 (`hop2_registry_pdp_callbacks.py`):** Filters Agent Registry capabilities per tenant and role, pruning unauthorized MCP tool schemas (`3,200 -> 192` tokens, `-94%` reduction) and blocking cross-tenant agent calls (`HTTP 403`).
    - **Hop 3 (`hop3_compute_finops_bulkhead.py`):** Enforces `120/600 RPM` Lua token buckets (`HTTP 429`), `4,000/8,000` thinking-token clamps, `SET NX PX 5000` single-flight cache locks, `<5s` targeted `SCAN + UNLINK cache:{tenant}:*` eviction, and `memoryScope` IAM CEL-scoped **Memory Bank in Gemini** (`L1–L5`).
-   - **Hop 4 (`hop4_model_armor_guardrails.py`):** Screens inbound prompts and RAG/tool chunks in `<8 ms` with **Model Armor** (`HTTP 400 / 422`) and masks `US_SSN`, `IBAN_CODE`, and `SWIFT` with **Cloud DLP**.
-   - **Hop 5 (`hop5_data_rls_and_otel.py`):** Checks out `{tenant}:{user}` `DPoP`-bound `3LO` OAuth grants (`HTTP 401 CHALLENGE_3LO_OAUTH` on missing consent), binds `SET LOCAL app.current_tenant_id` under `FORCE ROW LEVEL SECURITY` (`0` foreign rows), and streams Zero-PII BigQuery OpenTelemetry FinOps spans (`0.10x` cached prefix weight).
+   - **Hop 4 (`hop4_model_armor_guardrails.py`):** Screens inbound prompts and RAG/tool chunks inline with **Model Armor** (`HTTP 400 / 422`) and masks `US_SSN`, `IBAN_CODE`, and `SWIFT` with **Cloud DLP**.
+   - **Hop 5 (`hop5_data_rls_and_otel.py`):** Checks out `{tenant}:{user}` `DPoP`-bound `3LO` OAuth grants (`HTTP 401 CHALLENGE_3LO_OAUTH` on missing consent), binds `set_config('app.current_tenant', ..., true)` under `FORCE ROW LEVEL SECURITY` (`0` foreign rows), and streams Zero-PII BigQuery OpenTelemetry FinOps spans (`0.10x` cached prefix weight).
 2. **Runnable Zero-Edit Terraform Baseline (`examples/blog-01-5hop-baseline/`):**
    - Deploys live Cloud Armor open vs. hardened WAF policies, live unprotected vs. zero-trust Model Armor templates, Cloud KMS `EC_SIGN_P256_SHA256`, and an authenticated Cloud Run Gen2 5-Hop gateway.
 3. **107-Assertion Unit & Multi-Turn Trajectory Suite (`core-cymbal-agent/tests/test_five_hop_pipeline.py` & `scripts/run_agentic_eval_framework.py`):**
@@ -39,7 +39,7 @@ Part 1 (`WS1`) establishes the foundational multi-tenant taxonomy (**Pattern A: 
 - Enforces `Tenant ∩ User ∩ Agent` before minting per-tenant `2LO` STS tokens or releasing `{tenant}:{user}` `DPoP`-bound `3LO` SaaS tokens.
 
 ### D. Egress Governance, Model Routing & Data Plane (`hop4` & `hop5`)
-- Routes `>= 4,096`-token (`32,768`-token reference) zero-PII instructions through **context caching in Gemini** (`0.10x` cached input weight), applies Model Armor + Cloud DLP on outbound/inbound tool flows, and enforcesOutbox Saga idempotency (`SHA256(tenant_id || session_id || turn_id || tool_name || args_hash)`) for external SaaS mutations.
+- Routes `>= 4,096`-token (`32,768`-token reference) zero-PII instructions through **context caching in Gemini** (`0.10x` cached input weight), applies Model Armor + Cloud DLP on outbound/inbound tool flows, and enforces Outbox Saga idempotency (`SHA256(tenant_id || session_id || turn_id || tool_name || args_hash)`) for external SaaS mutations.
 
 ---
 
@@ -49,7 +49,7 @@ Part 1 (`WS1`) establishes the foundational multi-tenant taxonomy (**Pattern A: 
 | --- | --- | --- |
 | **1. Edge Admission PEP (`Hop 1`)** | [`core-cymbal-agent/governance/hop1_edge_identity_pep.py`](../../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Strips `X-Tenant-ID`, validates OIDC + `DPoP` + JTI deny-list (`~8 ms` p95), and signs `ctx+jwt`. |
 | **2. Catalog & Bulkhead PEP (`Hops 2–3`)** | [`hop2_registry_pdp_callbacks.py`](../../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py), [`hop3_compute_finops_bulkhead.py`](../../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | Prunes unentitled MCP tools (`-94%`, `~4 ms`), enforces `120/600 RPM` + `4k/8k` thinking clamp (`~3 ms`), and scopes `L1–L5` Memory Bank. |
-| **3. AI Guardrail & DLP PEP (`Hop 4`)** | [`hop4_model_armor_guardrails.py`](../../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Runs `<8 ms` Model Armor prompt/RAG screening + `~14 ms` Cloud DLP PII masking (`HTTP 400/422` on violation). |
+| **3. AI Guardrail & DLP PEP (`Hop 4`)** | [`hop4_model_armor_guardrails.py`](../../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Runs inline Model Armor prompt/RAG screening + Cloud DLP PII masking (`HTTP 400/422` on violation). |
 | **4. Data RLS, 3LO & OTel PEP (`Hop 5`)** | [`hop5_data_rls_and_otel.py`](../../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | Verifies `{tenant}:{user}` `3LO` `DPoP` binding, sets `SET LOCAL` RLS (`~1.8 ms`), and streams Zero-PII BigQuery OTel spans (`~2.8 ms`). |
 
 ### Tracing a Baseline Request Across Six Steps
@@ -68,7 +68,7 @@ Part 1 (`WS1`) establishes the foundational multi-tenant taxonomy (**Pattern A: 
 | --- | --- | --- |
 | **Control Plane** | Identity Platform + WIF, Cloud Armor WAF, Cloud KMS `ctx+jwt`, Agent Registry, Model Armor, Cloud DLP | Shared Hub in **Pattern A & C**; dedicated per-tenant project + `VPC-SC` + `IAM PAB` in **Pattern B**. |
 | **Compute Plane** | Stateless Cloud Run orchestrators (`ADK`/`LangGraph`/`BYO`), `gVisor` **Agent Sandboxes**, `32k` shared prefix cache | Pooled in **Pattern A & C**; dedicated Confidential GKE (`AMD SEV-SNP` CPU + `Intel TDX / H100` Confidential GPU) **Gemma 3 (27B)** / regional Provisioned Throughput in **Pattern B**. |
-| **Data Plane** | Cloud Firestore sessions, `memoryScope` CEL Memory Bank, Zero-PII OTel schema | Shared `FORCE RLS` (**Pattern A**), unidirectional `/28` PSC Spoke with `0 ms` CAS cutover (**Pattern C**), or customer Cloud HSM CMEK silo with `41.2s` halt (**Pattern B**). |
+| **Data Plane** | Cloud Firestore sessions, `memoryScope` CEL Memory Bank, Zero-PII OTel schema | Shared `FORCE RLS` (**Pattern A**), unidirectional `/28` PSC Spoke with atomic CAS cutover (**Pattern C**), or customer Cloud HSM CMEK silo with `41.2s` halt (**Pattern B**). |
 
 ---
 

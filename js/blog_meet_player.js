@@ -83,6 +83,14 @@
     return '';
   }
 
+  function withMediaVersion(localUrl, shaOrTs) {
+    if (!localUrl) return '';
+    const raw = String(shaOrTs || '').trim();
+    const tag = raw.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 12);
+    if (!tag) return localUrl;
+    return localUrl + (localUrl.includes('?') ? '&' : '?') + 'v=' + tag;
+  }
+
   function safeExternalUrl(rawUrl) {
     const s = String(rawUrl || '').trim();
     if (s.startsWith('https://docs.google.com/presentation/d/')) return s;
@@ -244,16 +252,18 @@
       card.appendChild(hdr);
 
       // HTML5 <video> element with opt-in WebVTT captions track (NO default attribute to prevent doubling burned-in CC)
-      const videoUrl = safeLocalUrl(manifest.videoUrl);
-      const posterUrl = safeLocalUrl(manifest.posterUrl);
-      const captionsUrl = safeLocalUrl(manifest.captionsUrl);
+      const mediaVer = manifest.videoSha256 || manifest.generatedAt || '';
+      const posterVer = manifest.posterSha256 || mediaVer;
+      const videoUrl = withMediaVersion(safeLocalUrl(manifest.videoUrl), mediaVer);
+      const posterUrl = withMediaVersion(safeLocalUrl(manifest.posterUrl), posterVer);
+      const captionsUrl = withMediaVersion(safeLocalUrl(manifest.captionsUrl), mediaVer);
 
       const videoWrap = makeEl('div', 'blog-meet-video-wrap');
       const video = document.createElement('video');
       video.id = 'blog-meet-video-el-' + slug + '-' + activeTrack;
       video.className = 'blog-meet-video';
       video.controls = true;
-      video.preload = 'metadata';
+      video.preload = 'none';
       video.playsInline = true;
       video.playbackRate = currentSpeed;
       video.setAttribute('data-testid', 'blog-meet-video-player');
@@ -329,7 +339,7 @@
           gLink.rel = 'noopener noreferrer';
           ctrlRight.appendChild(gLink);
         }
-        const sUrl = safeLocalUrl(slideManifest.videoUrl);
+        const sUrl = withMediaVersion(safeLocalUrl(slideManifest.videoUrl), slideManifest.videoSha256 || slideManifest.generatedAt || '');
         if (sUrl) {
           const sDl = makeEl(
             'a',
@@ -344,12 +354,29 @@
       }
 
       if (hasLive) {
-        const lUrl = safeLocalUrl(liveManifest.videoUrl);
+        const runbookUrl = safeExternalUrl(liveManifest.runbookSlidesUrl);
+        if (runbookUrl) {
+          const rLink = makeEl(
+            'a',
+            'blog-meet-btn',
+            liveManifest.runbookSlidesLabel || 'Live Runbook Slides ↗'
+          );
+          rLink.href = runbookUrl;
+          rLink.target = '_blank';
+          rLink.rel = 'noopener noreferrer';
+          rLink.setAttribute('data-testid', 'blog-meet-runbook-slides-link');
+          rLink.style.background = '#ecfdf5';
+          rLink.style.color = '#047857';
+          rLink.style.borderColor = '#6ee7b7';
+          ctrlRight.appendChild(rLink);
+        }
+        const lUrl = withMediaVersion(safeLocalUrl(liveManifest.videoUrl), liveManifest.videoSha256 || liveManifest.generatedAt || '');
         if (lUrl) {
+          const liveBytes = liveManifest.fileSizeBytes || liveManifest.videoBytes || 0;
           const lDl = makeEl(
             'a',
             'blog-meet-btn' + (!isSlideTrack ? ' primary' : ''),
-            '⬇ Video 2: Live Demo' + (liveManifest.fileSizeBytes ? ' (' + fmtMb(liveManifest.fileSizeBytes) + ')' : '')
+            '⬇ Video 2: Live Demo' + (liveBytes ? ' (' + fmtMb(liveBytes) + ')' : '')
           );
           lDl.href = lUrl;
           lDl.setAttribute('download', liveManifest.downloadFilename || slug + '_meet_live_execution.mp4');
@@ -428,7 +455,8 @@
           if (thumbUrl) {
             const img = document.createElement('img');
             img.className = 'blog-meet-ch-thumb';
-            img.src = thumbUrl;
+            img.loading = 'lazy';
+        img.src = thumbUrl;
             img.alt = (isSlideTrack ? 'Slide ' : 'Chapter ') + chNum + ' preview: ' + (ch.shortTitle || ch.title || '');
             img.loading = 'eager';
             img.decoding = 'async';

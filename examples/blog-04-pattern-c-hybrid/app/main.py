@@ -57,15 +57,20 @@ def _fetch_oidc_id_token(audience: str) -> str:
 
 
 def _verify_authenticated_request(request: Request) -> None:
-    """Require an explicit Bearer OIDC token (Authorization or X-Serverless-Authorization); never trust spoofable trace headers."""
-    auth = request.headers.get("x-serverless-authorization") or request.headers.get("authorization") or ""
+    """Require an explicit Bearer OIDC token (X-App-Authorization, Authorization, or X-Serverless-Authorization); never trust spoofable trace headers."""
+    auth = (
+        request.headers.get("x-app-authorization")
+        or request.headers.get("authorization")
+        or request.headers.get("x-serverless-authorization")
+        or ""
+    )
     if auth.startswith("Bearer ") and len(auth) > 16:
         return
     raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
 
 
-@app.get("/healthz")
-def healthz() -> dict[str, Any]:
+@app.get("/health")
+def health() -> dict[str, Any]:
     return {"status": "ok", "role": SERVICE_ROLE}
 
 
@@ -110,7 +115,7 @@ def route_hybrid_turn(
     with httpx.Client(timeout=15.0) as http:
         upstream = http.post(
             f"{target_url}/v1/backend/execute",
-            headers={"X-Serverless-Authorization": f"Bearer {id_token}", "Authorization": f"Bearer {id_token}", "Content-Type": "application/json"},
+            headers={"X-Serverless-Authorization": f"Bearer {id_token}", "Authorization": f"Bearer {id_token}", "X-App-Authorization": f"Bearer {id_token}", "Content-Type": "application/json"},
             json={"tenant_id": tenant, "prompt": req.prompt},
         )
     if upstream.status_code != 200:

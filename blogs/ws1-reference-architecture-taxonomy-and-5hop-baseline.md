@@ -102,7 +102,7 @@ Behind **Cloud Armor** L7 WAF rules that strip unauthenticated `X-Tenant-ID` hea
 }
 ```
 
-Because **Cloud KMS** signs `ctx+jwt` once at ingress and downstream services validate it against cached public JWKS keys in `<0.15 ms` (`0` per-hop KMS RPCs), Cymbal stays well clear of regional KMS signing quota ceilings even at high request volume.
+Because **Cloud KMS** signs `ctx+jwt` once at ingress and downstream services validate it locally against cached public JWKS keys (`0` per-hop KMS RPCs), Cymbal stays well clear of regional KMS signing quota ceilings even at high request volume.
 
 ### Three-Layer Identity Lock (Tenant ∩ User ∩ Agent) & The Vault
 
@@ -170,7 +170,7 @@ Every outbound model inference, database query, and external SaaS mutation trave
 
 Outbound calls from **The Brain** and **The Hands** cross the **Agent-to-Anywhere Egress Agent Gateway** (implemented via **ADK** runtime interceptors and MCP wire checks in the reference codebase, compatible with **Managed Agent Gateway (Preview)** and **Agent Registry** CEL policies):
 
-- **Model Armor & Cloud DLP:** **Model Armor** screens prompts and retrieved tool payloads in `<8 ms` (`HTTP 400 / 422` on prompt injection or policy violations), while **Cloud DLP** masks `US_SSN`, `IBAN_CODE`, and payment card fields prior to model or SaaS egress.
+- **Model Armor & Cloud DLP:** **Model Armor** screens prompts and retrieved tool payloads inline (`HTTP 400 / 422` on prompt injection or policy violations), while **Cloud DLP** masks `US_SSN`, `IBAN_CODE`, and payment card fields prior to model or SaaS egress.
 - **Memorystore for Redis Bulkheads & Outbox Sagas:** Per-tenant token buckets (`120 RPM` Standard / `600 RPM` Enterprise) throttle **RetailStream** bursts (`HTTP 429`) without impacting **FinVault Bank**, while mutating external SaaS calls attach deterministic idempotency keys recorded in an append-only Outbox Saga ledger for clean compensation on mid-flight interruptions.
 
 ### Governed Gemini Model Routing & Shared Prefix Caching
@@ -242,10 +242,10 @@ Figure 2 traces Priya's complete request and token exchange across all six check
 *Figure 2: Sequence swimlane tracing caller OIDC and DPoP authentication, Cloud KMS context-token signing, Agent Registry pruning, Memorystore bulkheads, Model Armor and Cloud DLP screening, forced row-level security, and Zero-PII BigQuery OpenTelemetry emission.*
 
 1. **Sign In (Identity Platform & WIF):** Priya signs in with FinVault's corporate OIDC login, binding her verified issuer and `sre_admin` role to `finvault` and obtaining a short-lived, configurable DPoP-bound gateway token.
-2. **Enter Application / API Ingress Gateway & Sign Context Token:** Cloud Armor and the **Application / API Ingress Gateway** strip untrusted tenant headers, verify single-use DPoP proof, and sign a short-lived **Cloud KMS** `ctx+jwt` token (`<0.15 ms` downstream public-key verification).
+2. **Enter Application / API Ingress Gateway & Sign Context Token:** Cloud Armor and the **Application / API Ingress Gateway** strip untrusted tenant headers, verify single-use DPoP proof, and sign a short-lived **Cloud KMS** `ctx+jwt` token (sub-millisecond local cached public-key verification).
 3. **Prune Catalog, Hydrate Scoped Memory & Run Sandbox:** **The Brain** prunes unauthorized MCP schemas via **Agent Registry** (`-94%` schema tokens), hydrates CMEK **Cloud Firestore** session state and **Memory Bank** recall, and dispatches log parsing to **Agent Sandboxes** (**The Hands**).
 4. **Mint & Check Out Task-Bound Credentials (Auth Manager Vault):** **The Vault** verifies `ctx+jwt` and workload SPIFFE mTLS identity before minting FinVault's 2LO STS token or checking out Priya's 3LO Jira OAuth grant.
-5. **Screen Outbound Calls at the Egress Gateway:** **Memorystore for Redis** enforces tenant rate and thinking-token bulkheads (`HTTP 429`), **Model Armor** screens prompts and tool outputs (`<8 ms`), and **Cloud DLP** masks sensitive fields (`IBAN`, `SSN`).
+5. **Screen Outbound Calls at the Egress Gateway:** **Memorystore for Redis** enforces tenant rate and thinking-token bulkheads (`HTTP 429`), **Model Armor** screens prompts and tool outputs inline, and **Cloud DLP** masks sensitive fields (`IBAN`, `SSN`).
 6. **Enforce Tiered Data Locks & Emit Zero-PII Telemetry:** Hop 5 executes against **Pattern A** forced row-level security, **Pattern C** Private Service Connect spokes, or **Pattern B** Cloud HSM CMEK silos, streaming a Zero-PII OpenTelemetry span (`raw_pii_logged = FALSE`) to **BigQuery**.
 
 ## 5. Key Takeaways, Upcoming Posts & Conclusion
@@ -262,7 +262,7 @@ Disaggregating **The Brain**, **The Hands**, and **The Vault** between an **Appl
 
 - **[Part 2: Pattern A (The Governed Pool)](ws2-pattern-a-pooled-architecture.md):** Deep dive into stateless Copy-on-Write vs. stateful warm-pool **Agent Sandboxes**, **Memory Bank** Controls 1 to 3B, and 10-vector pooled breach defense.
 - **[Part 3: Pattern B (Dedicated Silo)](ws3-pattern-b-sovereign-silos.md):** Provisioning single-tenant **VPC Service Controls** enclaves, Confidential GKE **Gemma 3**, and sub-60-second **Cloud HSM CMEK** revocation (`41.2s` verified).
-- **[Part 4: Pattern C (Hybrid Bridge)](ws4-pattern-c-hybrid-dynamic-tiering.md):** Unidirectional `/28` **Private Service Connect** spokes and `0 ms` atomic **Cloud Firestore** Compare-And-Swap live tier upgrades.
+- **[Part 4: Pattern C (Hybrid Bridge)](ws4-pattern-c-hybrid-dynamic-tiering.md):** Unidirectional `/28` **Private Service Connect** spokes and atomic **Cloud Firestore** Compare-And-Swap live tier upgrades.
 - **[Part 5: Topology Decision Guide & Multi-Agent Catalog](ws5-decision-guide-and-agentic-triad.md):** Deterministic 2-question topology selection, shared-to-private **A2A** delegation with **Dynamic Runtime Skills**, and keyless multi-cloud SaaS federation.
 
 ### Conclusion: Deploy and Test the Baseline Architecture

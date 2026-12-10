@@ -7,7 +7,7 @@
   "entries": [
     {
       "relFile": "exec_all5_cloudrun_services.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/exec_all5_cloudrun_services.png",
+      "absPath": "screenshots/verified-cloud-console/exec_all5_cloudrun_services.png",
       "capturedAt": "2026-11-22T02:52:35.674Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -41,7 +41,7 @@
     },
     {
       "relFile": "exec_blog01_model_armor_templates.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/exec_blog01_model_armor_templates.png",
+      "absPath": "screenshots/verified-cloud-console/exec_blog01_model_armor_templates.png",
       "capturedAt": "2026-11-22T02:51:07.362Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -75,7 +75,7 @@
     },
     {
       "relFile": "exec_blog02_bigquery_rls_pooled.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/exec_blog02_bigquery_rls_pooled.png",
+      "absPath": "screenshots/verified-cloud-console/exec_blog02_bigquery_rls_pooled.png",
       "capturedAt": "2026-11-22T03:51:30.721Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -109,7 +109,7 @@
     },
     {
       "relFile": "exec_blog03_kms_cmek_silo.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/exec_blog03_kms_cmek_silo.png",
+      "absPath": "screenshots/verified-cloud-console/exec_blog03_kms_cmek_silo.png",
       "capturedAt": "2026-11-22T02:57:08.703Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -143,7 +143,7 @@
     },
     {
       "relFile": "exec_blog04_psc_service_attachment.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/exec_blog04_psc_service_attachment.png",
+      "absPath": "screenshots/verified-cloud-console/exec_blog04_psc_service_attachment.png",
       "capturedAt": "2026-11-22T03:39:42.056Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -177,7 +177,7 @@
     },
     {
       "relFile": "exec_blog05_bigquery_finops_ledger.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/exec_blog05_bigquery_finops_ledger.png",
+      "absPath": "screenshots/verified-cloud-console/exec_blog05_bigquery_finops_ledger.png",
       "capturedAt": "2026-11-22T03:00:16.391Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -211,7 +211,7 @@
     },
     {
       "relFile": "saas_01_thoughtspot_liveboard.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png",
+      "absPath": "screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png",
       "capturedAt": "2026-11-17T04:26:51.361Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -243,7 +243,7 @@
     },
     {
       "relFile": "saas_02_thoughtspot_saved_answer.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png",
+      "absPath": "screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png",
       "capturedAt": "2026-11-17T04:26:53.905Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -275,7 +275,7 @@
     },
     {
       "relFile": "saas_06_atlassian_jira_confluence.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png",
+      "absPath": "screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png",
       "capturedAt": "2026-11-20T04:19:41.785Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -306,7 +306,7 @@
     },
     {
       "relFile": "ws1_after_cloud_armor_hop1_waf.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws1_after_cloud_armor_hop1_waf.png",
+      "absPath": "screenshots/verified-cloud-console/ws1_after_cloud_armor_hop1_waf.png",
       "capturedAt": "2026-11-20T17:44:44.203Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -340,7 +340,7 @@
     },
     {
       "relFile": "ws1_after_model_armor_blocked.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png",
+      "absPath": "screenshots/verified-cloud-console/ws1_after_model_armor_blocked.png",
       "capturedAt": "2026-11-20T17:44:18.990Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -374,7 +374,7 @@
     },
     {
       "relFile": "ws1_after_thoughtspot_spotter_scoped.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws1_after_thoughtspot_spotter_scoped.png",
+      "absPath": "screenshots/verified-cloud-console/ws1_after_thoughtspot_spotter_scoped.png",
       "capturedAt": "2026-11-23T16:07:51.751Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -406,7 +406,7 @@
     },
     {
       "relFile": "ws1_before_model_armor_unprotected.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws1_before_model_armor_unprotected.png",
+      "absPath": "screenshots/verified-cloud-console/ws1_before_model_armor_unprotected.png",
       "capturedAt": "2026-11-20T17:43:48.858Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -440,7 +440,7 @@
     },
     {
       "relFile": "ws1_before_open_edge_baseline.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws1_before_open_edge_baseline.png",
+      "absPath": "screenshots/verified-cloud-console/ws1_before_open_edge_baseline.png",
       "capturedAt": "2026-11-20T17:44:31.705Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -474,7 +474,7 @@
     },
     {
       "relFile": "ws1_before_thoughtspot_spotter_unscoped.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws1_before_thoughtspot_spotter_unscoped.png",
+      "absPath": "screenshots/verified-cloud-console/ws1_before_thoughtspot_spotter_unscoped.png",
       "capturedAt": "2026-11-23T16:03:37.819Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -506,7 +506,7 @@
     },
     {
       "relFile": "ws2_after_pooled_rls_tenant_isolated.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png",
+      "absPath": "screenshots/verified-cloud-console/ws2_after_pooled_rls_tenant_isolated.png",
       "capturedAt": "2026-11-20T17:57:23.285Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -540,7 +540,7 @@
     },
     {
       "relFile": "ws2_before_pooled_rls_cross_tenant_bleed.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws2_before_pooled_rls_cross_tenant_bleed.png",
+      "absPath": "screenshots/verified-cloud-console/ws2_before_pooled_rls_cross_tenant_bleed.png",
       "capturedAt": "2026-11-20T17:50:32.565Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -574,7 +574,7 @@
     },
     {
       "relFile": "ws3_after_cmek_revoked_killswitch_denied.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png",
+      "absPath": "screenshots/verified-cloud-console/ws3_after_cmek_revoked_killswitch_denied.png",
       "capturedAt": "2026-11-20T17:58:17.587Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -608,7 +608,7 @@
     },
     {
       "relFile": "ws3_after_kms_cmek_keyring_state.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws3_after_kms_cmek_keyring_state.png",
+      "absPath": "screenshots/verified-cloud-console/ws3_after_kms_cmek_keyring_state.png",
       "capturedAt": "2026-11-20T18:04:52.875Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -642,7 +642,7 @@
     },
     {
       "relFile": "ws3_before_cmek_enabled_vault_access.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws3_before_cmek_enabled_vault_access.png",
+      "absPath": "screenshots/verified-cloud-console/ws3_before_cmek_enabled_vault_access.png",
       "capturedAt": "2026-11-20T18:04:32.604Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -676,7 +676,7 @@
     },
     {
       "relFile": "ws4_after_dedicated_finvault_spoke_vpc.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws4_after_dedicated_finvault_spoke_vpc.png",
+      "absPath": "screenshots/verified-cloud-console/ws4_after_dedicated_finvault_spoke_vpc.png",
       "capturedAt": "2026-11-20T18:05:26.747Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -710,7 +710,7 @@
     },
     {
       "relFile": "ws4_after_jira_3lo_scoped_issue.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png",
+      "absPath": "screenshots/verified-cloud-console/ws4_after_jira_3lo_scoped_issue.png",
       "capturedAt": "2026-11-20T15:57:04.184Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -741,7 +741,7 @@
     },
     {
       "relFile": "ws4_before_shared_hub_vpc.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws4_before_shared_hub_vpc.png",
+      "absPath": "screenshots/verified-cloud-console/ws4_before_shared_hub_vpc.png",
       "capturedAt": "2026-11-20T18:05:09.493Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -775,7 +775,7 @@
     },
     {
       "relFile": "ws5_after_a2a_gateway_federation.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws5_after_a2a_gateway_federation.png",
+      "absPath": "screenshots/verified-cloud-console/ws5_after_a2a_gateway_federation.png",
       "capturedAt": "2026-11-20T18:05:54.732Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -809,7 +809,7 @@
     },
     {
       "relFile": "ws5_before_connectors_baseline.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-cloud-console/ws5_before_connectors_baseline.png",
+      "absPath": "screenshots/verified-cloud-console/ws5_before_connectors_baseline.png",
       "capturedAt": "2026-11-20T18:10:03.418Z",
       "captureMethod": "cdp_live",
       "audience": "external",

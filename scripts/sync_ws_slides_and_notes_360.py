@@ -111,7 +111,7 @@ WS1_EXEC_TEXT_REPLACEMENTS: list[tuple[str, str]] = [
 _V020_JSON_PATH = ROOT_DIR / "data" / "v020_slide_replacements.json"
 V020_SLIDE_REPLACEMENTS: list[tuple[str, str]] = [
     (str(pair[0]), str(pair[1]))
-    for pair in json.loads(_V020_JSON_PATH.read_text(encoding="utf-8"))
+    for pair in (json.loads(_V020_JSON_PATH.read_text(encoding="utf-8")) if _V020_JSON_PATH.is_file() else [])
 ]
 
 LIVE_GSLIDES_PAIRS: list[tuple[str, str, list[tuple[str, str]]]] = [
@@ -121,7 +121,6 @@ LIVE_GSLIDES_PAIRS: list[tuple[str, str, list[tuple[str, str]]]] = [
     ("ws4-12slide-visual-deck.pptx", "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
     ("ws5-12slide-visual-deck.pptx", "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
     ("ws1-executive-architecture-11slide-deck.pptx", "1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg", WS1_EXEC_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
-    ("ws2-executive-architecture-10slide-deck.pptx", "1OjWG78L8T8JGTxsJid6vzU5wcacJNIYxO2qVGlNPMNI", V020_SLIDE_REPLACEMENTS),
     ("ws3-executive-architecture-10slide-deck.pptx", "1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A", V020_SLIDE_REPLACEMENTS),
     ("ws4-executive-architecture-10slide-deck.pptx", "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s", V020_SLIDE_REPLACEMENTS),
     ("ws5-executive-architecture-10slide-deck.pptx", "19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA", V020_SLIDE_REPLACEMENTS),
@@ -685,14 +684,13 @@ def main() -> None:
     now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     slide_title_overrides = {
         "WS1": "Part 1 · Reference Architecture, Taxonomy & Disaggregated Brain (12-Slide Lean Visual Deck)",
-        "WS2": "Part 2 · Pattern A: The Pooled Architecture (10-Slide Lean Visual Deck)",
+        "WS2": "Part 2 · Pattern A: High-Density Pooled Architecture (12-Slide Unified Master Deck)",
         "WS3": "Part 3 · Pattern B: The Dedicated Silo Architecture (9-Slide Lean Visual Deck)",
         "WS4": "Part 4 · Pattern C: The Hybrid Bridge Architecture (11-Slide Lean Visual Deck)",
         "WS5": "Part 5 · Topology Decision Guide & Multi-Agent Catalog (11-Slide Lean Visual Deck)",
-        "ALL": "Parts 1–5 Master Deck (25 Slides • 12 Approved Architecture Diagrams)",
-        "BARE_MIN_12": "[12-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1–5)",
+        "ALL": "Parts 1–5 Master Deck (26 Slides • 13 Approved Architecture Diagrams)",
+        "BARE_MIN_12": "[13-Slide Architecture Deck] Enterprise Multi-Tenancy, Governance & Isolation (Parts 1–5)",
         "WS1_EXEC": "Part 1 Executive Architecture (13-Slide Narrative Deck)",
-        "WS2_EXEC": "Part 2 Executive Architecture (12-Slide Narrative Deck)",
         "WS3_EXEC": "Part 3 Executive Architecture (12-Slide Narrative Deck)",
         "WS4_EXEC": "Part 4 Executive Architecture (12-Slide Narrative Deck)",
         "WS5_EXEC": "Part 5 Executive Architecture (12-Slide Narrative Deck)",

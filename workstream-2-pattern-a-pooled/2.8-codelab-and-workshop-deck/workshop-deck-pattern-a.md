@@ -6,12 +6,12 @@
 ---
 
 ## Slide 1: Title Slide
-* **Title**: High-Density Pooled Multi-Tenant Agentic AI on Gemini Enterprise Agent Platform
-* **Subtitle**: Serving Competing Enterprise Customers from a Shared Runtime with Zero Cross-Tenant Bleed & 90% compute overhead Savings
+* **Title**: High-Density Pooled Multi-Tenant Agentic AI on Gemini Enterprise
+* **Subtitle**: Serving Competing Enterprise Customers from a Shared Runtime with Zero Cross-Tenant Bleed & Up to 90% Prefix Savings
 * **Speaker Notes**: Welcome to the Pattern A (Pooled Architecture) technical workshop. Today we'll examine how B2B SaaS providers can run shared and private autonomous AI agents at high tenant density without sacrificing security or gross margins.
 
 ## Slide 2: The B2B SaaS Agent Economics Problem
-* **Key Visual**: Unit compute overhead vs. Tenant Isolation Trade-off Curve
+* **Key Visual**: Unit Compute Cost vs. Tenant Isolation Trade-off Curve
 * **Bullets**:
   * Provisioning 1 GCP Project per $500/mo SaaS customer breaks cloud quotas and engineering velocity.
   * Yet sharing a naive agent runtime risks cross-tenant tool discovery, prompt cache bleed, and noisy-neighbor outages.
@@ -19,8 +19,8 @@
 
 ## Slide 3: Anchor Case Study — The "Cymbal" SaaS Scenario
 * **Columns**:
-  * **Platform Operator (Cymbal)**: Publishes Shared Incident Diagnostic Agent (Gemini 2.5 Flash + `ContextCacheConfig` 90% compute overhead savings) + 2LO Core Telemetry API.
-  * **Tenant Alpha (FinVault Bank • Enterprise)**: Google Workspace + Jira stack, `HIGH` thinkingLevel (`8,000` maxOutputTokens), builds private `Agent Alpha` (Gemini 2.5 Flash (Dedicated PT) on Model Garden), CMEK memory.
+  * **Platform Operator (Cymbal)**: Publishes Shared Incident Diagnostic Agent (Gemini Models + `ContextCacheConfig` up to 90% prefix savings on supported Gemini models) + 2LO Core Telemetry API.
+  * **Tenant Alpha (FinVault Bank • Enterprise)**: Google Workspace + Jira stack, `HIGH` thinkingLevel (`8,000` maxOutputTokens), builds private `Regulatory Compliance Agent` (Gemini Models (Dedicated GSU) on Model Garden), CMEK memory.
   * **Tenant Beta (RetailStream Corp • Standard)**: 100% Microsoft Entra ID + SharePoint/ServiceNow stack, `MEDIUM` (`4,000 maxOutputTokens`) cap, Redis bulkhead, inline 3LO OAuth consent.
 
 ## Slide 4: Why Legacy Multi-Tenancy Breaks in Agentic AI
@@ -39,14 +39,14 @@
   * Validate Google OIDC (`finvault.com`) & Microsoft Entra ID (`retailstream`) JWTs.
   * Mint sender-constrained RFC 8693 OBO tokens bound to RFC 9449 DPoP thumbprints (`jkt`).
 
-## Slide 7: Deep Dive — Hop 2 (GEAP Registry PDP & ADK `before_agent_callback`)
+## Slide 7: Deep Dive — Hop 2 (Gemini Enterprise Registry PDP & ADK `before_agent_callback`)
 * **Key Controls**:
-  * Catalog visibility labels hide FinVault's `Agent Alpha` from RetailStream (`403 Forbidden` on direct URI call).
+  * Catalog visibility labels hide FinVault's `Regulatory Compliance Agent` from RetailStream (`403 Forbidden` on direct URI call).
   * ADK `before_agent_callback` deterministically prunes unauthorized MCP connectors before model invocation.
 
 ## Slide 8: Deep Dive — Hop 3 (Compute Sandbox, Memory Bank & FinOps Bulkheads)
 * **Key Controls**:
-  * gVisor sandbox + immutable `temp:tenant_id`.
+  * Cloud Run Brain (Gen2 microVM) + per-session gVisor Agent Sandboxes + immutable `temp:tenant_id`.
   * `ContextCacheConfig` (`READ_ONLY_IMMUTABLE_PREFIX`) saves 90% on shared system prompt tokens.
   * Memorystore for Redis enforces `4,000` vs `8,000` `thinkingLevel`/`maxOutputTokens` caps and RPM rate bulkheads.
 
