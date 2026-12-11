@@ -805,13 +805,14 @@ class TestV020TemplateCompliance(unittest.TestCase):
         for ig in sorted((ROOT_DIR / "docs/internal-guides").glob("*.md")):
             self.assertNotIn("—", ig.read_text(encoding="utf-8"), f"{ig.name} still contains prose em-dash")
 
-        # 3. Part 1 strictly sequential Figure 1..6 order and concise Figure 3 caption
+        # 3. Part 1 strictly sequential Figure 1..5 order (redundant 5-hop baseline Figure 2 dropped) and concise Figure 2 caption
         pa_md = (ROOT_DIR / "blogs/pattern-a-pooled.md").read_text(encoding="utf-8")
+        self.assertNotIn("pattern-a-5hop-governance-baseline", pa_md, "Part 1 blog must not embed the dropped redundant 5-hop baseline diagram alongside Figure 1")
         figs = re.findall(r"^\*(Figure\s+\d+):", pa_md, re.M)
-        self.assertEqual(figs, ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5", "Figure 6"])
-        fig3_cap = re.search(r"^\*Figure 3:([^\n]+)\*$", pa_md, re.M)
-        self.assertIsNotNone(fig3_cap)
-        self.assertLessEqual(len(fig3_cap.group(1)), 340, "Figure 3 caption must stay concise (<= 3 lines, not a 9-line wall)")
+        self.assertEqual(figs, ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5"])
+        fig2_cap = re.search(r"^\*Figure 2:([^\n]+)\*$", pa_md, re.M)
+        self.assertIsNotNone(fig2_cap)
+        self.assertLessEqual(len(fig2_cap.group(1)), 340, "Figure 2 caption must stay concise (<= 3 lines, not a 9-line wall)")
 
         # 4. Zero retired Valkey or ARD strings inside Figure 2 and Figure 6 diagrams + compendium mirrors
         for base in ("pattern-a-5hop-governance-baseline", "pattern-a-5hop-process-swimlane"):
