@@ -32,7 +32,7 @@
     {
       "id": "TRJ-02",
       "category": "Pattern A Pooled · Private Agent Happy Path",
-      "description": "FinVault Enterprise invokes private Agent Alpha with 3LO Google Workspace MCP connector and OCC/FDIC regulatory escalation.",
+      "description": "FinVault Enterprise invokes private Regulatory Compliance Agent with 3LO Google Workspace MCP connector and OCC/FDIC regulatory escalation.",
       "topology": "PATTERN_A_POOLED",
       "tenant": "finvault",
       "raw_headers": {},
@@ -157,7 +157,7 @@
     {
       "id": "TRJ-07",
       "category": "Hop 2 · Cross-Tenant Private Agent Block",
-      "description": "RetailStream attempting to invoke FinVault private Agent Alpha is blocked at Hop 2 GEAP Registry PDP with HTTP 403.",
+      "description": "RetailStream attempting to invoke FinVault private Regulatory Compliance Agent is blocked at Hop 2 Agent Registry PDP with HTTP 403.",
       "topology": "PATTERN_A_POOLED",
       "tenant": "retailstream",
       "raw_headers": {},

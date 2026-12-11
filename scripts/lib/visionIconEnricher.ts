@@ -168,7 +168,7 @@ const ICON_MATCH_RULES: IconMatchRule[] = [
   { pattern: /gemini\s+enterprise\s+for\s+customer/i, iconKey: 'geminiSparkle', layout: 'inline', size: 18 },
   { pattern: /gemini\s+spark/i, iconKey: 'geminiSparkle', layout: 'inline', size: 18 },
 
-  // Vertical stacked capability cards (Gemini Enterprise Agent Platform)
+  // Vertical stacked capability cards (Gemini Enterprise)
   { pattern: /1p,\s*3p,\s*open\s*models|open\s*models/i, iconKey: 'modelsSparkles', layout: 'stacked', size: 26 },
   { pattern: /model\s*tuning\s*and\s*training|tuning\s*&\s*training/i, iconKey: 'slidersTuning', layout: 'stacked', size: 26 },
   { pattern: /agent\s*frameworks\s*and\s*apis|frameworks\s*&\s*apis/i, iconKey: 'terminalApis', layout: 'stacked', size: 26 },

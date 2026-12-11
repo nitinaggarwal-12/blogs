@@ -1,4 +1,4 @@
-# Part 3 (Pattern C — Hybrid Hub-and-Spoke & Live Tiering): Internal Architecture & Implementation Guide (`v0.2.0`)
+# Part 3 (Pattern C: Hybrid Hub-and-Spoke & Live Tiering): Internal Architecture & Implementation Guide (`v0.2.0`)
 
 *What we built in the Pattern C governed hub-and-spoke implementation, how unidirectional `/28` Private Service Connect spokes and atomic Firestore CAS live tier upgrades execute end-to-end, and how all 10 multi-cloud SaaS targets verify live.*
 
@@ -49,12 +49,12 @@ Part 3 (**Pattern C: Hybrid Bridge / Governed Hub-and-Spoke**) on **Cymbal Cloud
 | **3. Atomic Firestore CAS Cutover & Drain** | [`pattern_c_hybrid_router_and_migrator.py`](../../pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py), [`examples/pattern-c-hybrid-psc/`](../../examples/pattern-c-hybrid-psc/README.md) | Increments `route_epoch: N -> N+1` in one Firestore CAS transaction (atomic cutover), drains `epoch N` turns over `30s`, and purges old pool rows. |
 
 ### Tracing a Zero-Downtime Promotion Across Six Steps
-1. **Step 1 — Provision `/28` PSC Spoke:** Terraform stamps the spoke VPC, CMEK key, AlloyDB/BigQuery store, and `ServiceAttachment`.
-2. **Step 2 — Enable `SHADOW_SYNC` (`epoch N`):** Reads stay on Shared Pool; writes dual-commit to Pool and Spoke.
-3. **Step 3 — Backfill & CMEK Re-Encrypt:** Historical tenant records and embeddings stream over PSC into the spoke CMEK store.
-4. **Step 4 — Verify `100%` `SHA-256` Parity:** Row counts, primary keys, and vector checksums match deterministically.
-5. **Step 5 — Execute Atomic CAS Flip (`epoch N+1`):** Firestore routing pointer flips to `psc://...` with zero dropped turns and automatic Enterprise policy promotion (`8,000` token cap).
-6. **Step 6 — `30s` Epoch Drain & Pool Cleanup:** In-flight `epoch N` turns complete cleanly before pooled historical rows are tombstoned and unlinked.
+1. **Step 1: Provision `/28` PSC Spoke:** Terraform stamps the spoke VPC, CMEK key, AlloyDB/BigQuery store, and `ServiceAttachment`.
+2. **Step 2: Enable `SHADOW_SYNC` (`epoch N`):** Reads stay on Shared Pool; writes dual-commit to Pool and Spoke.
+3. **Step 3: Backfill & CMEK Re-Encrypt:** Historical tenant records and embeddings stream over PSC into the spoke CMEK store.
+4. **Step 4: Verify `100%` `SHA-256` Parity:** Row counts, primary keys, and vector checksums match deterministically.
+5. **Step 5: Execute Atomic CAS Flip (`epoch N+1`):** Firestore routing pointer flips to `psc://...` with zero dropped turns and automatic Enterprise policy promotion (`8,000` token cap).
+6. **Step 6: `30s` Epoch Drain & Pool Cleanup:** In-flight `epoch N` turns complete cleanly before pooled historical rows are tombstoned and unlinked.
 
 ---
 

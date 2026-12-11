@@ -11,11 +11,11 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
-const require = createRequire("/usr/local/google/home/nitinagga/Documents/blogs/package.json");
-const puppeteer = require("puppeteer");
-
-const REPO_ROOT = "/usr/local/google/home/nitinagga/Documents/blogs";
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(path.join(REPO_ROOT, "package.json"));
+const puppeteer = require("puppeteer-core");
 const CHROME_BIN = fs.existsSync("/opt/google/chrome/chrome") ? "/opt/google/chrome/chrome" : "/usr/bin/google-chrome";
 
 function escHtml(s) {
@@ -371,7 +371,7 @@ async function buildPatternA(browser) {
   );
 
   // Single pre-composited 1600x900 Before->After proof PNG (Wagtail-compliant, address bar cleanly trimmed)
-  const PROOFS_DIR = "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_master_deck/proofs";
+  const PROOFS_DIR = process.env.PROOFS_DIR || path.join(REPO_ROOT, "screenshots/verified-cloud-console");
   await renderBeforeAfterProofPng(browser, {
     beforeImg: path.join(PROOFS_DIR, "dbx_before_zoom.png"),
     afterImg: path.join(PROOFS_DIR, "dbx_after_zoom.png"),

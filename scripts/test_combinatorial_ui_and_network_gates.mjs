@@ -250,7 +250,7 @@ async function main() {
     if (firstSlug) {
       ctx = `create-blog:read-mode:${firstSlug}`;
       await page.goto(`${BASE_URL}/create-blog?slug=${encodeURIComponent(firstSlug)}`, { waitUntil: 'networkidle2', timeout: 25000 });
-      await new Promise((r) => setTimeout(r, 400));
+      await page.waitForSelector('#active-blog-view:not(.hidden) #hero-version-menu', { timeout: 10000 });
       const readState = await page.evaluate(() => {
         const shell = document.querySelector('main.shell');
         const active = document.getElementById('active-blog-view');
@@ -275,7 +275,7 @@ async function main() {
 
       ctx = `create-blog:edit-mode:${firstSlug}`;
       await page.goto(`${BASE_URL}/create-blog?slug=${encodeURIComponent(firstSlug)}&edit=1`, { waitUntil: 'networkidle2', timeout: 25000 });
-      await new Promise((r) => setTimeout(r, 400));
+      await page.waitForSelector('#iterate-drawer:not(.hidden) #btn-edit-tab-direct', { timeout: 10000 });
       const editState = await page.evaluate(() => {
         const drawer = document.getElementById('iterate-drawer');
         return {
@@ -330,7 +330,7 @@ async function main() {
       await page.click('#btn-new-blog-planner');
       await new Promise((r) => setTimeout(r, 150));
       await page.goBack();
-      await new Promise((r) => setTimeout(r, 400));
+      await page.waitForSelector('#active-blog-view:not(.hidden)', { timeout: 10000 });
       const backState = await page.evaluate(() => ({
         url: window.location.href,
         brandTitle: document.getElementById('studio-brand-title')?.textContent?.trim() || '',
@@ -342,7 +342,7 @@ async function main() {
       // Missing/deleted ?slug= must show clear notice banner instead of silent drop
       ctx = 'create-blog:missing-slug-notice';
       await page.goto(`${BASE_URL}/create-blog?slug=missing-deleted-slug-999`, { waitUntil: 'networkidle2', timeout: 25000 });
-      await new Promise((r) => setTimeout(r, 250));
+      await page.waitForFunction(() => (document.getElementById('composer-msg')?.textContent || '').includes('missing-deleted-slug-999'), { timeout: 10000 });
       const missingBanner = await page.evaluate(() => document.getElementById('composer-msg')?.textContent?.trim() || '');
       if (!missingBanner.includes('missing-deleted-slug-999') || !missingBanner.toLowerCase().includes('not found')) {
         failures.push(`Missing ?slug= did not display not-found banner: ${JSON.stringify(missingBanner)}`);

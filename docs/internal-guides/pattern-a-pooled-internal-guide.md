@@ -1,4 +1,4 @@
-# Part 1 (Foundations & Pattern A — The Governed Pool): Internal Architecture & Implementation Guide (`v0.2.0`)
+# Part 1 (Foundations & Pattern A: The Governed Pool): Internal Architecture & Implementation Guide (`v0.2.0`)
 
 *What we built in the Pattern A pooled reference implementation, how the Disaggregated Brain and 5-Hop governance pipeline execute end-to-end, how the Terraform modules pass through to Pattern B (Silo) and Pattern C (Hybrid PSC), and how all 10 multi-cloud SaaS targets verify live.*
 
@@ -9,7 +9,7 @@
 
 ## 1. What We Built
 
-Part 1 (`PATTERN_A`) merges the foundational 3-pattern taxonomy, the reusable 5-Hop governance core (`core-cymbal-agent/runtime_pipeline.py`), and **Pattern A (The Governed Pool)** through the **Cymbal CloudOps** multi-tenant B2B SaaS reference platform. Cymbal serves competing enterprise tenants—**FinVault Bank** (`finvault`, Enterprise tier) and **RetailStream** (`retailstream`, Standard tier)—inside a shared Google Cloud stack while enforcing cryptographic isolation across `Tenant ∩ User ∩ Agent`.
+Part 1 (`PATTERN_A`) merges the foundational 3-pattern taxonomy, the reusable 5-Hop governance core (`core-cymbal-agent/runtime_pipeline.py`), and **Pattern A (The Governed Pool)** through the **Cymbal CloudOps** multi-tenant B2B SaaS reference platform. Cymbal serves competing enterprise tenants (**FinVault Bank**, `finvault` Enterprise tier, and **RetailStream**, `retailstream` Standard tier) inside a shared Google Cloud stack while enforcing cryptographic isolation across `Tenant ∩ User ∩ Agent`.
 
 The Pattern A implementation delivers five core engineering components:
 
@@ -65,12 +65,12 @@ The Pattern A implementation delivers five core engineering components:
 
 ### Tracing a Pooled Request Across Six Steps
 
-1. **Step 1 — Customer BYO IdP SSO + DPoP Exchange:** Caller authenticates through their corporate IdP (Okta, Entra ID, Ping via Cloud Identity Platform or issuer-bound OIDC/SAML JWKS, `1:1` issuer lock to `finvault` or `retailstream`) and binds `cnf.jkt`. (Workload Identity Federation / Cloud STS stays strictly downstream in **The Vault** for 2LO workload access.)
-2. **Step 2 — API Ingress Header Strip, Optional CTA & KMS `ctx+jwt` Sign:** Cloud Armor + API Ingress Gateway strip untrusted headers, check Agent Registry entitlement, and sign `ctx+jwt` (optionally fronted by CTA Agent Gateway for edge Model Armor input screening).
-3. **Step 3 — Stateless Turn Hydration & Sandbox Dispatch:** Cloud Run orchestrator (**The Brain**) verifies `ctx+jwt` with public JWKS, hydrates CMEK Firestore session + `memoryScope` CEL-locked Memory Bank + GCS Runtime Skills, and dispatches untrusted code to out-of-process `gVisor` **Agent Sandboxes** (**The Hands**).
-4. **Step 4 — Brokered `2LO` & `3LO` Checkout:** Auth Manager & Credential Broker (**The Vault**) verify `ctx+jwt` + workload SPIFFE identity before minting `2LO` STS tokens or checking out Priya's `3LO` Jira handle.
-5. **Step 5 — Egress Agent Gateway Screening & Bulkheads:** Memorystore for Redis enforces per-tenant RPM/TPM and tier-clamped thinking caps (`HTTP 429`), Agent Registry enforces CEL/tool rules, Model Armor blocks injection (`HTTP 400`), and Cloud DLP masks `IBAN`/`SSN`.
-6. **Step 6 — Forced RLS Query, Prefix Cache & Scoped Consolidation:** AlloyDB/BigQuery returns strictly authorized `finvault` rows (`0` foreign rows), Gemini serves over the shared `>= 4k` immutable prefix cache (up to 90% off cached input), and Memory Bank consolidates within `finvault`'s scope.
+1. **Step 1: Customer BYO IdP SSO + DPoP Exchange:** Caller authenticates through their corporate IdP (Okta, Entra ID, Ping via Cloud Identity Platform or issuer-bound OIDC/SAML JWKS, `1:1` issuer lock to `finvault` or `retailstream`) and binds `cnf.jkt`. (Workload Identity Federation / Cloud STS stays strictly downstream in **The Vault** for 2LO workload access.)
+2. **Step 2: API Ingress Header Strip, Optional CTA & KMS `ctx+jwt` Sign:** Cloud Armor + API Ingress Gateway strip untrusted headers, check Agent Registry entitlement, and sign `ctx+jwt` (optionally fronted by CTA Agent Gateway for edge Model Armor input screening).
+3. **Step 3: Stateless Turn Hydration & Sandbox Dispatch:** Cloud Run orchestrator (**The Brain**) verifies `ctx+jwt` with public JWKS, hydrates CMEK Firestore session + `memoryScope` CEL-locked Memory Bank + GCS Runtime Skills, and dispatches untrusted code to out-of-process `gVisor` **Agent Sandboxes** (**The Hands**).
+4. **Step 4: Brokered `2LO` & `3LO` Checkout:** Auth Manager & Credential Broker (**The Vault**) verify `ctx+jwt` + workload SPIFFE identity before minting `2LO` STS tokens or checking out Priya's `3LO` Jira handle.
+5. **Step 5: Egress Agent Gateway Screening & Bulkheads:** Memorystore for Redis enforces per-tenant RPM/TPM and tier-clamped thinking caps (`HTTP 429`), Agent Registry enforces CEL/tool rules, Model Armor blocks injection (`HTTP 400`), and Cloud DLP masks `IBAN`/`SSN`.
+6. **Step 6: Forced RLS Query, Prefix Cache & Scoped Consolidation:** AlloyDB/BigQuery returns strictly authorized `finvault` rows (`0` foreign rows), Gemini serves over the shared `>= 4k` immutable prefix cache (up to 90% off cached input), and Memory Bank consolidates within `finvault`'s scope.
 
 ---
 
@@ -166,12 +166,12 @@ The foundational multi-tenant taxonomy (**Pattern A: Governed Pool**, **Pattern 
 | **4. Data RLS, 3LO & OTel PEP (`Hop 5`)** | [`hop5_data_rls_and_otel.py`](../../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | Verifies `{tenant}:{user}` `3LO` `DPoP` binding, sets `SET LOCAL` RLS (`~1.8 ms`), and streams Zero-PII BigQuery OTel spans (`~2.8 ms`). |
 
 ### Tracing a Baseline Request Across Six Steps
-1. **Step 1 — OIDC + DPoP Proof:** Caller authenticates via Identity Platform + WIF and attaches a single-use `DPoP` proof.
-2. **Step 2 — Header Strip + Cloud KMS `ctx+jwt`:** Cloud Armor + Hop 1 strip forged headers and mint `ctx+jwt`.
-3. **Step 3 — Catalog Prune + Bulkhead & Memory Hydration:** Hop 2 prunes unauthorized tools (`HTTP 403` on private agent mismatch); Hop 3 checks `120/600 RPM` (`HTTP 429`) and hydrates scoped memory.
-4. **Step 4 — Brokered `2LO` / `3LO` Credentials:** Auth Manager & Broker verify `ctx+jwt` + workload SPIFFE identity.
-5. **Step 5 — Model Armor + Cloud DLP Egress Gate:** Hop 4 blocks prompt injection (`HTTP 400`) and redacts `SSN`/`IBAN` before model or SaaS calls.
-6. **Step 6 — Tiered Hop 5 Target Execution & Zero-PII OTel:** Dispatches to Pool (`Pattern A`), `/28` PSC Spoke (`Pattern C`), or Sovereign Silo (`Pattern B`) and logs Zero-PII BigQuery FinOps telemetry.
+1. **Step 1: OIDC + DPoP Proof:** Caller authenticates via Identity Platform + WIF and attaches a single-use `DPoP` proof.
+2. **Step 2: Header Strip + Cloud KMS `ctx+jwt`:** Cloud Armor + Hop 1 strip forged headers and mint `ctx+jwt`.
+3. **Step 3: Catalog Prune + Bulkhead & Memory Hydration:** Hop 2 prunes unauthorized tools (`HTTP 403` on private agent mismatch); Hop 3 checks `120/600 RPM` (`HTTP 429`) and hydrates scoped memory.
+4. **Step 4: Brokered `2LO` / `3LO` Credentials:** Auth Manager & Broker verify `ctx+jwt` + workload SPIFFE identity.
+5. **Step 5: Model Armor + Cloud DLP Egress Gate:** Hop 4 blocks prompt injection (`HTTP 400`) and redacts `SSN`/`IBAN` before model or SaaS calls.
+6. **Step 6: Tiered Hop 5 Target Execution & Zero-PII OTel:** Dispatches to Pool (`Pattern A`), `/28` PSC Spoke (`Pattern C`), or Sovereign Silo (`Pattern B`) and logs Zero-PII BigQuery FinOps telemetry.
 
 ---
 

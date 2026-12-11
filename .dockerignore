@@ -13,12 +13,10 @@ __pycache__/
 evals/
 tests/
 hooks/
-slides/previews/
 scripts/build_*.ts
 scripts/build_*.mjs
 scripts/build_*.js
 scripts/record_*.mjs
 scripts/capture_*.mjs
-vendor/
 AGENTS.md
 README.md

@@ -17,7 +17,7 @@ editable_slides: "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx"
 
 *How SaaS providers isolate regulated banking, healthcare, and public-sector tenants in dedicated Google Cloud projects with VPC Service Controls, Confidential GKE Gemma 3, and a sub-60-second Cloud HSM kill-switch.*
 
-**Series:** Part 2 of 4 — Building Multi-Tenant Agentic AI Systems on Google Cloud
+**Series:** Part 2 of 4: Building Multi-Tenant Agentic AI Systems on Google Cloud
 
 **Contributors:** Google Cloud Forward Deployed Engineering & AI Architecture Team
 
@@ -146,7 +146,7 @@ All four Google Cloud database engines support Pattern B's dedicated Cloud HSM C
 | **Cloud Firestore** | Dedicated regional CMEK database partitioning `{tenant_id}:{user_id}:{session_id}` with AEAD envelope encryption; runtime heartbeat + `<5s` Memorystore `UNLINK` lock turns ahead of native `<= 10 min` Firestore KEK poll. |
 | **BigQuery** | Dedicated CMEK datasets (`pattern_b_silo_finvault_cmek_vault`) + policy tags; uncached queries fail closed with `Cloud KMS Error: DISABLED` while runtime heartbeat blocks cached pathways in `<60s` (`<= 1 hr` full metadata/cache SLA). |
 
-Even inside a single-tenant project, **AlloyDB for PostgreSQL** enforces intra-tenant `Tenant ∩ User ∩ Agent` least privilege under a non-bypass database role (defined in [`silo_intra_tenant_rbac_rls.sql`](../pattern-b-sovereign-silo/solution-implementation/silo_intra_tenant_rbac_rls.sql)) so read-only analysts and the SRE Diagnostic Agent cannot mutate restricted Regulatory Compliance Agent dockets *(always pair a `PERMISSIVE` base policy with any `AS RESTRICTIVE` write-RBAC policy; `RESTRICTIVE`-only tables return 0 rows in PostgreSQL)*:
+Even inside a single-tenant project, **AlloyDB for PostgreSQL** enforces intra-tenant `Tenant ∩ User ∩ Agent` least privilege under a non-bypass database role (defined in [`silo_intra_tenant_rbac_rls.sql`](../pattern-b-sovereign-silo/solution-implementation/silo_intra_tenant_rbac_rls.sql)) so read-only analysts and the SRE Diagnostic Agent cannot mutate restricted Regulatory Compliance Agent dockets (always pair a `PERMISSIVE` base policy with any `AS RESTRICTIVE` write-RBAC policy; `RESTRICTIVE`-only tables return 0 rows in PostgreSQL):
 
 ```sql
 ALTER TABLE regulatory_examination_dockets ENABLE ROW LEVEL SECURITY;
@@ -181,7 +181,7 @@ CREATE POLICY silo_docket_write_rbac_policy ON regulatory_examination_dockets
 
 - **Multi-Region Disaster Recovery & Regional Cloud KMS Non-Replication Rule:** Because regional **Cloud KMS** and **Cloud HSM** keys are never replicated across Google Cloud regions, multi-region disaster recovery (`DR`) silos provision an independent customer-held regional KMS keyring in the standby region (for example, `us-east4` paired with primary `us-central1`) and re-encrypt cross-region **AlloyDB** read pools, **Spanner** multi-region configurations, and **Cloud Storage** backups under the standby regional CMEK key. During a sovereign incident, FinVault's revocation runbook disables both the primary and standby regional CMEK key versions in parallel.
 
-*(Important quota note: Google Cloud organizations enforce perimeter limits on VPC Service Controls policies, so reserve Pattern B strictly for high-regulation Tier 3 contracts and place mid-market CMEK accounts on [Pattern C Private Service Connect spokes](pattern-c-hybrid-psc.md).)*
+(Important quota note: Google Cloud organizations enforce perimeter limits on VPC Service Controls policies, so reserve Pattern B strictly for high-regulation Tier 3 contracts and place mid-market CMEK accounts on [Pattern C Private Service Connect spokes](pattern-c-hybrid-psc.md).)
 
 <!-- GENUINE_3P_BEFORE_AFTER_START -->
 
@@ -249,8 +249,8 @@ Deploy and test the live Cloud KMS CMEK sovereign vault and `HTTP 423` kill-swit
 ```bash
 git clone https://github.com/cloud-ai-fde/ge-blogs.git
 cd ge-blogs/examples/pattern-b-sovereign-silo
-./deploy.sh    # Provisions Cloud KMS CMEK keyring, CMEK BigQuery & Cloud Storage vaults, Sovereign VPC, and Direct-VPC Cloud Run agent
-./verify.sh    # Verifies live HTTP 200 decrypt -> gcloud kms keys versions disable -> HTTP 423 LOCKED -> clean re-enable
+./deploy.sh    # Provisions Cloud KMS CMEK, BQ/GCS vaults, VPC, and Cloud Run
+./verify.sh    # Verifies HTTP 200 -> KMS disable -> HTTP 423 -> re-enable
 ./destroy.sh   # Tears down all billable resources cleanly
 ```
 

@@ -282,7 +282,7 @@
         'core-cymbal-agent/mcp_servers': 'core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py',
         'diagrams': 'diagrams/pattern-a-5hop-governance-baseline.drawio',
         'diagrams/vision_metadata': 'diagrams/diagram_e2e_flows.json',
-        'scripts/blueprints_ext': 'scripts/blueprints_ext/arch_center_blueprints.py',
+        'scripts/blueprints_ext': 'diagrams/pattern-b-terraform-silo-blueprint-resource-graph.drawio',
         'slides': 'slides/slides_manifest.json',
         'pattern-a-pooled/solution-implementation': 'pattern-a-pooled/solution-implementation/pooled_agent_service.py',
         'pattern-a-pooled/terraform-starter': 'pattern-a-pooled/terraform-starter/main.tf',

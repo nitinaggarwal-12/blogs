@@ -6560,7 +6560,16 @@ def get_job_status(job_id: str) -> Dict[str, Any]:
 
 def list_blogs(refresh_gcs: bool = False) -> List[Dict[str, Any]]:
     idx = _load_index(refresh_gcs=refresh_gcs)
-    return list(idx.get("blogs", []))
+    blogs = list(idx.get("blogs", []))
+    if not _is_gcs_sync_enabled():
+        storage_root = get_storage_root()
+        blogs = [
+            b for b in blogs
+            if isinstance(b, dict)
+            and str(b.get("slug") or "").strip()
+            and (storage_root / str(b.get("slug")).strip() / "manifest.json").is_file()
+        ]
+    return blogs
 
 
 def _ensure_blog_fresh_from_index(slug: str) -> None:

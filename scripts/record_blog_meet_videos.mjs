@@ -62,7 +62,10 @@ const CHROME_USER_DATA_DIR =
 const ARGOLIS_PROFILE_DIR = process.env.GCP_CHROME_PROFILE || "Profile 1";
 const GCP_HUB_PROJECT = "cymbal-ge-hub-2026";
 const GCP_SILO_PROJECT = "cymbal-ge-silo-2026";
-const ALLOWED_ACCOUNT_DOMAINS = ["nitinagga.altostrat.com"];
+const ALLOWED_ACCOUNT_DOMAINS = String(process.env.DEMO_ARGOLIS_DOMAINS || "altostrat.com")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 const TOKEN_REFRESH_MS = 32 * 60 * 1000;
 
 const require = createRequire(import.meta.url);
@@ -107,7 +110,7 @@ function stripAuthUserFromUrl(rawUrl) {
 }
 
 function withGcpAuthUser(rawUrl) {
-  // Dedicated Argolis Profile 1 has admin@nitinagga.altostrat.com as its sole account;
+  // Dedicated demo sandbox Profile 1 uses a single non-corp account;
   // keep console URLs 100% free of authuser= query params even in the live address bar.
   return stripAuthUserFromUrl(rawUrl);
 }

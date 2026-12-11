@@ -451,7 +451,9 @@ def _refresh_svg_and_png(diagram_id: str, new_root: ET.Element, cell_diffs: List
             updated_files.append(str(st.relative_to(ROOT_DIR)))
 
     png_target = DIAGRAMS_DIR / f"{diagram_id}.drawio.png"
-    viewer_js = ROOT_DIR / "vendor/drawio/viewer-static.min.js"
+    svg_src = DIAGRAMS_DIR / f"{diagram_id}.svg"
+    if not svg_src.is_file():
+        svg_src = COMP_DRAWIO_DIR / f"{diagram_id}.svg"
     puppet_dir = next(
         (
             cand
@@ -464,33 +466,18 @@ def _refresh_svg_and_png(diagram_id: str, new_root: ET.Element, cell_diffs: List
         Path.home() / "node_modules/puppeteer-core",
     )
     chrome_bin = "/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else "/usr/bin/chromium"
-    if viewer_js.is_file() and puppet_dir.is_dir() and os.path.exists(chrome_bin):
-        drawio_src = DIAGRAMS_DIR / f"{diagram_id}.drawio"
-        if not drawio_src.is_file():
-            drawio_src = COMP_DRAWIO_DIR / f"{diagram_id}.drawio"
+    if svg_src.is_file() and puppet_dir.is_dir() and os.path.exists(chrome_bin):
         js_code = (
-            "const fs = require('fs'); const http = require('http'); "
+            "const fs = require('fs'); "
             f"const puppeteer = require({json.dumps(str(puppet_dir))}); "
-            f"const xml = fs.readFileSync({json.dumps(str(drawio_src))}, 'utf8'); "
-            f"const vjs = fs.readFileSync({json.dumps(str(viewer_js))}, 'utf8'); "
-            "const esc = s => s.replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); "
-            "const cfg = JSON.stringify({highlight:'#1a73e8',nav:false,resize:true,toolbar:null,edit:null,border:4,xml}); "
-            "const htmlDoc = '<!doctype html><html><head><meta charset=\"utf-8\"></head><body style=\"margin:0;background:#fff;width:1600px;height:900px;overflow:hidden;\">' "
-            "+ '<div class=\"mxgraph\" style=\"width:1600px;height:900px;\" data-mxgraph=\"' + esc(cfg) + '\"></div>' "
-            "+ '<script src=\"/viewer-static.min.js\"></script></body></html>'; "
+            f"const svg = fs.readFileSync({json.dumps(str(svg_src))}, 'utf8'); "
+            "const htmlDoc = '<!doctype html><html><head><meta charset=\"utf-8\"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1600px;height:900px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}svg{width:100%;height:100%;max-width:1600px;max-height:900px;display:block}</style></head><body>'+svg+'</body></html>'; "
             "(async () => { "
-            "  const srv = http.createServer((req,res)=>{ "
-            "    if (req.url==='/viewer-static.min.js'){res.writeHead(200,{'Content-Type':'application/javascript; charset=utf-8'});res.end(vjs,'utf8');return;} "
-            "    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(htmlDoc,'utf8'); "
-            "  }); "
-            "  await new Promise(r=>srv.listen(0,'127.0.0.1',r)); "
             f"  const br = await puppeteer.launch({{headless:'new',executablePath:{json.dumps(chrome_bin)},args:['--no-sandbox','--disable-setuid-sandbox']}}); "
             "  const pg = await br.newPage(); await pg.setViewport({width:1600,height:900,deviceScaleFactor:2}); "
-            "  await pg.goto('http://127.0.0.1:'+srv.address().port+'/',{waitUntil:'networkidle2',timeout:15000}); "
-            "  await pg.waitForSelector('.mxgraph svg',{timeout:10000}); await pg.evaluate(()=>document.fonts.ready); "
-            "  const el = await pg.$('.mxgraph'); "
-            f"  await el.screenshot({{path:{json.dumps(str(png_target))}}}); "
-            "  await br.close(); srv.close(); "
+            "  await pg.setContent(htmlDoc,{waitUntil:'load',timeout:15000}); await pg.evaluate(()=>document.fonts.ready); "
+            f"  await pg.screenshot({{path:{json.dumps(str(png_target))}}}); "
+            "  await br.close(); "
             "})().catch(e=>{console.error(e);process.exit(1);});"
         )
         try:

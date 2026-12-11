@@ -3,7 +3,7 @@
 > **Workstream**: Part 4 — Wrap-Up & Capstone Backlog (Slides 2, 3, 5 & 12)  
 > **Synthesizes**:  
 > 1. *Multi-Tenant Agent Architectures for ISVs: Silo, Pooled, and Hybrid Models*  
-> 2. *Building Multi-Tenant Agentic AI Systems Using Gemini Enterprise Agent Platform for B2B SaaS*  
+> 2. *Building Multi-Tenant Agentic AI Systems Using Gemini Enterprise for B2B SaaS*  
 > 3. *Google Cloud Architecture Center: [Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)*
 
 ---

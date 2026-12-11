@@ -17,7 +17,7 @@ editable_slides: "slides/decision-guide-agentic-triad-12slide-master-deck.pptx"
 
 *How SaaS CTOs choose between Pooled, Dedicated Silo, and Hybrid topologies, delegate across shared and private catalog agents, and federate across multi-cloud SaaS tools.*
 
-**Series:** Part 4 of 4 — Building Multi-Tenant Agentic AI Systems on Google Cloud
+**Series:** Part 4 of 4: Building Multi-Tenant Agentic AI Systems on Google Cloud
 
 **Contributors:** Google Cloud Forward Deployed Engineering & AI Architecture Team
 

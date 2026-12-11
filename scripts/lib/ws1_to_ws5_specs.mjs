@@ -160,7 +160,7 @@ export function buildWs1Spec() {
         id: 'cp_reg', x: 868, y: 108, w: 334, h: 80, fill: '#FFFFFF', stroke: '#DADCE0',
         icon: 'agent_registry', iconPos: 'left', iconSize: 22,
         lines: [
-          { text: 'Hop 2 · Agent Registry (ARD)', bold: true, size: 11.5, color: '#202124' },
+          { text: 'Hop 2 · Agent Registry', bold: true, size: 11.5, color: '#202124' },
           { text: 'Tenant-scoped catalog • Approved destinations', size: 10, color: '#5F6368', gapTop: 3 },
           { text: 'Dynamic MCP schema pruning (-94% tokens)', size: 10, color: '#5F6368', gapTop: 2 },
         ],
@@ -248,7 +248,7 @@ export function buildWs1Spec() {
           { text: 'Hop 2 · Client-to-Agent', bold: true, size: 11, color: '#1E3A8A' },
           { text: '• Verifies STS JWT &', size: 10, color: '#334155', gapTop: 7 },
           { text: '  DPoP (<0.15ms JWKS)', size: 10, color: '#334155' },
-          { text: '• ARD Catalog PDP', size: 10, color: '#334155', gapTop: 5 },
+          { text: '• Agent Registry PDP', size: 10, color: '#334155', gapTop: 5 },
           { text: '  (-94% tool tokens)', size: 10, color: '#334155' },
           { text: '• Model Armor Input', size: 10, color: '#334155', gapTop: 5 },
           { text: '  Screen (<8ms)', size: 10, color: '#334155' },
@@ -330,8 +330,8 @@ export function buildWs1Spec() {
         icon: 'memorystore', iconPos: 'top', iconSize: 24,
         lines: [
           { text: 'Sessions', bold: true, size: 12, color: '#202124' },
-          { text: '(Hop 3 Valkey)', bold: true, size: 11.5, color: '#202124' },
-          { text: '• Valkey 0.4ms state', size: 10, color: '#5F6368', gapTop: 6 },
+          { text: '(Hop 3 Redis)', bold: true, size: 11.5, color: '#202124' },
+          { text: '• Redis 0.4ms state', size: 10, color: '#5F6368', gapTop: 6 },
           { text: '• Key: {tenant}:{user}', size: 10, color: '#5F6368', gapTop: 3 },
           { text: '• Singleflight lock', size: 10, color: '#5F6368', gapTop: 3 },
           { text: '• Scoped UNLINK <5s', size: 10, color: '#5F6368', gapTop: 3 },
@@ -376,11 +376,11 @@ export function buildWs1Spec() {
     ],
     planeGuide: {
       id: 'plane_guide', x: 24, y: 548, w: 510, h: 298,
-      title: 'WHO RUNS WHAT IN WS1 (5-HOP CONTROL PLANE)',
+      title: 'WHO RUNS WHAT IN PART 1 (5-HOP CONTROL PLANE)',
       rows: [
-        { plane: 'CONTROL', headline: 'Hops 1, 2 & 4 + Hop 3 rate cap + Hop 5 perimeters & audit', detail: '80% shared across all tiers: Edge PEP, STS DPoP broker, both Gateways, ARD PDP, Model Armor DLP, Valkey cap & OTel.' },
+        { plane: 'CONTROL', headline: 'Hops 1, 2 & 4 + Hop 3 rate cap + Hop 5 perimeters & audit', detail: '80% shared across all tiers: Edge PEP, STS DPoP broker, both Gateways, Registry PDP, Model Armor DLP, Redis cap & OTel.' },
         { plane: 'COMPUTE', headline: 'Front end, Hop 3 ADK runtime (Cloud Run Gen2 gVisor) & 32k prefix', detail: 'Runs identical core ADK Python code across every tier; pooled in Patterns A/C or dedicated per project in Pattern B.' },
-        { plane: 'DATA', headline: 'Hop 3 Valkey sessions + Hop 5 20% per-pattern tenant stores', detail: 'Only the 20% Hop 5 perimeter changes by tier: FORCE ROW LEVEL SECURITY pool (A), /28 PSC spoke (C), or HSM CMEK silo (B).' },
+        { plane: 'DATA', headline: 'Hop 3 Redis sessions + Hop 5 20% per-pattern tenant stores', detail: 'Only the 20% Hop 5 perimeter changes by tier: FORCE ROW LEVEL SECURITY pool (A), /28 PSC spoke (C), or HSM CMEK silo (B).' },
       ],
       footnote: 'Caller tiers (left) are not a plane. The 80% 5-Hop pipeline stays identical while Hop 5 routes each turn to Pool, PSC Spoke, or Silo.',
     },

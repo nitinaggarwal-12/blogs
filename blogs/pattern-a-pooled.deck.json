@@ -74,7 +74,7 @@
       "layout": "cards",
       "bullets": [
         "Dynamic Per-Turn Runtime Hydration: A single pooled Diagnostic Agent on Cloud Run v2 & Agent Engine dynamically loads each caller’s Firestore profile, GCS Skills (`gs://cymbal-skills-{tenant}/`), and 32k Gemini 2.5 Flash ContextCacheConfig prefix.",
-        "FinVault Bank (Enterprise Slice in Pool): Authenticates via Google Workspace OIDC, unlocks HIGH thinkingLevel (8,000 maxOutputTokens) and 600 RPM Valkey quota, and accesses private Agent Alpha (Gemini 2.5 Flash Dedicated PT) plus Workspace/Jira 3LO.",
+        "FinVault Bank (Enterprise Slice in Pool): Authenticates via Google Workspace OIDC, unlocks HIGH thinkingLevel (8,000 maxOutputTokens) and 600 RPM Valkey quota, and accesses private Regulatory Compliance Agent (Gemini 2.5 Flash Dedicated PT) plus Workspace/Jira 3LO.",
         "RetailStream Corp (Standard Slice in Pool): Authenticates via Microsoft Entra ID OIDC, runs within a `MEDIUM` (`4,000 maxOutputTokens`) cap and 120 RPM Valkey quota (120 RPM Pool floor), and invokes SharePoint/ServiceNow 3LO with `-32042` step-up consent.",
         "Cryptographic Catalog, Memory & AlloyDB RLS Firewall: Cloud Armor, IAP OBO/DPoP, Hop 2 ARD Filter (HTTP 403), Hop 3 L1–L5 Memory Bank namespaces, Hop 4 Model Armor/DLP, and Hop 5 AlloyDB FORCE RLS guarantee 100% mutual invisibility."
       ],
@@ -85,7 +85,7 @@
           "tag": "1. Shared Pooled Control Plane"
         },
         {
-          "stack": "Google Workspace OIDC • Agent Alpha (Gemini 2.5 Flash Dedicated PT) • 3LO Drive/Gmail/Jira",
+          "stack": "Google Workspace OIDC • Regulatory Compliance Agent (Gemini 2.5 Flash Dedicated PT) • 3LO Drive/Gmail/Jira",
           "sla": "8,000 Output Budget • 600 RPM Valkey Bucket • OCC NLC (HTTP 422) + IBAN/SWIFT Masking",
           "tag": "2. FinVault Pooled Enterprise Slice"
         },
@@ -234,8 +234,8 @@
         [
           "Test 1: Header Spoofing\nTest 2: Private Agent Probe",
           "Hop 1: Cloud Armor + IAP DPoP\nHop 2: Agent Engine Registry ARD",
-          "RetailStream injects `X-Tenant-Id: finvault` or attempts to invoke FinVault’s private `Agent Alpha`.",
-          "Test 1: Spoof stripped (`HTTP 401`) • Test 2: Agent Alpha discovery blocked (`HTTP 403`)"
+          "RetailStream injects `X-Tenant-Id: finvault` or attempts to invoke FinVault’s private `Regulatory Compliance Agent`.",
+          "Test 1: Spoof stripped (`HTTP 401`) • Test 2: Regulatory Compliance Agent discovery blocked (`HTTP 403`)"
         ],
         [
           "Test 3: Cross-Tenant 3LO MCP\nTest 10: Step-Up 3LO Consent",
@@ -285,7 +285,7 @@
       "title": "Pattern A: 10-Point Cross-Tenant Breach Simulation & Cryptographic Defense Matrix",
       "talkingPoints": [
         "Maps all 10 automated red-team adversarial tests directly onto the 4 Hub-and-Spoke architecture zones to prove defense-in-depth.",
-        "Zone 1 Edge & Catalog Defenses (Tests 1–3): Neutralizes X-Tenant-Id header spoofing (401), private Agent Alpha probing (403), and cross-tenant MCP calls (403).",
+        "Zone 1 Edge & Catalog Defenses (Tests 1–3): Neutralizes X-Tenant-Id header spoofing (401), private Regulatory Compliance Agent probing (403), and cross-tenant MCP calls (403).",
         "Zone 2 Rate & Consent Governance (Tests 6 & 10): Clamps oversized thinkingLevel / output caps, throttles 500-RPM bursts (429), and enforces 3LO step-up consent (401).",
         "Zone 3 Safety & DLP Defenses (Tests 4, 5 & 8): Blocks prompt injection (400), enforces OCC semantic NLCs (422), and masks egress IBAN/SWIFT/PAN PII.",
         "Zone 4 Memory & RLS Defenses (Tests 7 & 9): Blocks cross-tenant L4 Memory Bank reads (PermissionError) and restricts AlloyDB queries to 0 unauthorized rows."

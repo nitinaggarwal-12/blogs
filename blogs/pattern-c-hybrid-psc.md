@@ -17,7 +17,7 @@ editable_slides: "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx"
 
 *How B2B SaaS providers pair a shared agent control and compute hub with Private Service Connect enterprise spokes, BYO-OAuth, and zero-downtime live tier upgrades.*
 
-**Series:** Part 3 of 4 — Building Multi-Tenant Agentic AI Systems on Google Cloud
+**Series:** Part 3 of 4: Building Multi-Tenant Agentic AI Systems on Google Cloud
 
 **Contributors:** Google Cloud Forward Deployed Engineering & AI Architecture Team
 
@@ -47,7 +47,7 @@ Pattern C demonstrates why the **Disaggregated Brain** pays off operationally. R
 Across both axes, the four conceptual roles stay cleanly separated:
 
 - **Policy Gateways (Shared Hub Ingress Gateway & Spoke-Aware Egress Agent Gateway):** Authenticate all Standard and Enterprise callers uniformly at ingress, then route outbound data and MCP calls either to the shared pool or over unidirectional `/28` **Private Service Connect** consumer endpoints based strictly on signed context-token claims.
-- **The Brain (Shared Hub Stateless Turn Orchestrator):** Stateless **Cloud Run** orchestrators (**ADK 2.0**, **LangGraph**, or **BYO**) serve both pooled and hybrid tenants at high concurrency with zero stored session state (or dispatch `Pattern C2` turns to a dedicated spoke runtime).
+- **The Brain (Shared Hub Stateless Turn Orchestrator):** Stateless **Cloud Run** orchestrators (**ADK**, **LangGraph**, or **BYO**) serve both pooled and hybrid tenants at high concurrency with zero stored session state (or dispatch `Pattern C2` turns to a dedicated spoke runtime).
 - **The Hands (Shared Hub Per-Session Sandboxes):** Ephemeral per-session **Agent Sandboxes in Gemini** execute untrusted parsers out-of-process behind a hardened **gVisor** boundary and discard state on session close so spoke data fetched during Turn 1 never lingers in shared worker memory for Turn 2.
 - **The Vault (Shared Hub Auth Manager & Credential Broker):** Mints deterministic tenant- and spoke-scoped `2LO` STS tokens and checks out user-partitioned `3LO` or `BYO-OAuth` SaaS tokens seamlessly before, during, and after tier promotion.
 
@@ -115,17 +115,17 @@ Because Enterprise spokes expose private internal PSC consumer endpoints inside 
 
 ## 2. Compute & Execution: Stateless Hub Orchestrator, Agent Sandboxes & Dynamic Skills
 
-Keeping **The Brain** (stateless **Cloud Run** orchestrator across **ADK 2.0**, **LangGraph**, or **BYO**) and **The Hands** ([Agent Sandboxes in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)) inside the shared Hub avoids duplicating idle compute clusters across dozens of mid-market enterprise accounts (`Pattern C1`). When an Enterprise tier mandates physical compute isolation or guaranteed burst throughput (`Pattern C2`), the Tier Dispatcher forwards verified `ctx+jwt` turns over PSC to a dedicated spoke runtime backed by reserved **Gemini Provisioned Throughput (`GSU`)** (note: Google Cloud measures Provisioned Throughput in Generative AI Scale Units).
+Keeping **The Brain** (stateless **Cloud Run** orchestrator across **ADK**, **LangGraph**, or **BYO**) and **The Hands** ([Agent Sandboxes in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)) inside the shared Hub avoids duplicating idle compute clusters across dozens of mid-market enterprise accounts (`Pattern C1`). When an Enterprise tier mandates physical compute isolation or guaranteed burst throughput (`Pattern C2`), the Tier Dispatcher forwards verified `ctx+jwt` turns over PSC to a dedicated spoke runtime backed by reserved **Gemini Provisioned Throughput (`GSU`)** (note: Google Cloud measures Provisioned Throughput in Generative AI Scale Units).
 
 - **Per-Turn Memory Reclamation Protects Spoke Data:** Stateless per-turn worker reclamation and ephemeral **gVisor** **Agent Sandboxes** ensure that telemetry fetched from FinVault's dedicated PSC spoke during Priya's turn is never left in shared container RAM for a subsequent RetailStream turn.
 - **Spoke-Scoped Dynamic Runtime Skills:** While baseline `SKILL.md` playbooks remain warm in the shared prompt prefix, Enterprise custom skills load per turn from each tenant's dedicated spoke CMEK **Cloud Storage** bucket using its brokered `2LO` identity.
 
-### Fail-Closed Topology Resolution in ADK 2.0
+### Fail-Closed Topology Resolution in ADK
 
 The same agent codebase serves both Standard and Enterprise tenants by resolving verified `ctx+jwt` topology claims in an ingress callback. Crucially, the callback **must fail closed** for hybrid/enterprise tenants (never defaulting an `enterprise_hybrid` turn back to the shared pool if a claim is missing or `None`):
 
 ```python
-"""Fail-closed Hybrid Topology Resolver for ADK 2.0."""
+"""Fail-closed Hybrid Topology Resolver for ADK."""
 
 from google.adk.agents.callback_context import CallbackContext
 
