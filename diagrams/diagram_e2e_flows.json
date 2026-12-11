@@ -6451,7 +6451,7 @@
       "workstreamLabel": "Part 5 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 5 \u2022 SLIDE 12 (WS5 DYNAMIC SKILLS)",
       "patternBadge": "GCS SKILL BUNDLES \u2022 ZERO REDEPLOY",
-      "title": "WS5 - PART 5 - Shared+Private Agents, Dynamic GCS Skills & FinOps OTel",
+      "title": "WS5 - PART 5 - Shared+Private Agents, Agent Registry Skills & FinOps OTel",
       "subtitle": "5-Actor temporal sequence demonstrating zero-redeploy runtime customization via Firestore config, GCS SKILL.md bundles, and Gemini 2.5 Flash",
       "questionAnswered": "How do 1,000+ tenants customize prompts, private agents, and GCS Skills on one shared ADK codebase without per-tenant container builds?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888)",
@@ -7264,7 +7264,7 @@
       "gcpProject": "cymbal-ge-hub-2026 (Multi-Cloud Federation Hub)",
       "runtimeTarget": "Cloud Run Gen2 A2A Root + Shared/Private Agents",
       "codeModules": "blogs/decision-guide-agentic-triad.md \u2022 decision-guide-agentic-triad/",
-      "execCloudServices": "2-Question Binary Selector (Q1 Sovereignty -> Q2 Residency) \u2022 Root Orchestrator (ADK, KMS pubkey verify) \u2022 Shared Catalog A2A Agents + Private Tenant A2A Agents \u2022 Multi-Agent Firestore + Memory Bank \u2022 Agent Registry \u2022 Auth Manager A2A Token Broker (RFC 8693 STS + 3LO OAuth) \u2022 Egress Agent Gateway \u2022 BI MCP + SaaS 3LO MCP + Cross-Cloud Workload Id. Spokes",
+      "execCloudServices": "3-Axis Topology Decision Model (A1 Silo, A2 Data/PSC, A3 Compute/GSU) \u2022 Root Orchestrator (ADK, KMS pubkey verify) \u2022 Shared Catalog A2A Agents + Private Tenant A2A Agents \u2022 Multi-Agent Firestore + Memory Bank \u2022 Agent Registry \u2022 Auth Manager A2A Token Broker (RFC 8693 STS + 3LO OAuth) \u2022 Egress Agent Gateway \u2022 BI MCP + SaaS 3LO MCP + Cross-Cloud Workload Id. Spokes",
       "execTechSummary": "Pairs a complete 4-state binary topology selector (Pattern B vs. C1/C2 vs. A) with an A2A multi-agent delegation architecture that preserves the Tenant \u2229 User \u2229 Agent lock across shared catalog agents, private tenant agents, and multi-cloud/3P SaaS MCP targets.",
       "outcomeTitle": "Zero-Rewrite Architecture Progression & Governed Multi-Agent Federation",
       "outcomeBody": "Every tenant contract maps deterministically to Pattern A, C1/C2, or B using one 80% shared orchestrator core, monotonic A2A privilege downscoping, and keyless 3LO/Workload Identity federation.",
@@ -7350,7 +7350,7 @@
           "badgeNum": "04",
           "zone": "A2A Delegation Plane",
           "title": "Shared + Private A2A Dispatch",
-          "logicalNarrative": "Dispatches A2A tasks to Shared Catalog Agents or customer-private /.well-known/agent-card.json specialists with zero cross-tenant visibility.",
+          "logicalNarrative": "Dispatches A2A tasks to Shared Catalog Agents or customer-spec /.well-known/agent-card.json + GetExtendedAgentCard specialists with zero cross-tenant visibility.",
           "components": "Shared Catalog \u2022 Private Tenant Agents"
         },
         {
@@ -7407,7 +7407,7 @@
           "step": "Step \u2462",
           "hopName": "Root A2A Verify",
           "route": "Ingress -> Root Orchestrator",
-          "protocolAndMechanism": "Verifies ES256 KMS ctx+jwt via public key; loads SKILL.md + GCS skill.yaml.",
+          "protocolAndMechanism": "Verifies ES256 KMS ctx+jwt via public key; loads SKILL.md + Agent Registry SKILL.md.",
           "codeAndResource": "core-cymbal-agent/runtime_pipeline.py",
           "verifiedOutcome": "0 downstream token minting"
         },
@@ -7415,7 +7415,7 @@
           "step": "Step \u2463",
           "hopName": "A2A Specialists",
           "route": "Root -> Shared / Private A2A Agents",
-          "protocolAndMechanism": "Shared catalog tool pruning + isolated static /.well-known/agent-card.json.",
+          "protocolAndMechanism": "Shared catalog tool pruning + isolated spec /.well-known/agent-card.json + GetExtendedAgentCard.",
           "codeAndResource": "hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "0 cross-tenant agent discovery"
         },
@@ -7626,7 +7626,7 @@
           "step": "Step \u2464",
           "hopName": "A2A Catalog",
           "route": "Root -> Shared/Private A2A",
-          "protocolAndMechanism": "KMS pubkey verification, static /.well-known/agent-card.json, composite state keys.",
+          "protocolAndMechanism": "KMS pubkey verification, spec /.well-known/agent-card.json + GetExtendedAgentCard, composite state keys.",
           "codeAndResource": "core-cymbal-agent/runtime_pipeline.py",
           "verifiedOutcome": "0 cross-tenant leaks"
         },

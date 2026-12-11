@@ -1,9 +1,9 @@
 {
   "workstream": "WS5",
   "deckTitle": "Pooled, Siloed, or Hybrid? Executive Decision Guide & Multi-Tenant Agentic Triad (Part 5)",
-  "deckSubtitle": "Part 5 capstone: 2-question topology decision tree, side-by-side Well-Architected comparison matrix, 1,000-tenant FinOps TCO model, and 3-stage elastic tenant tier lifecycle",
+  "deckSubtitle": "Part 4 capstone: 3-axis topology decision model (A/C1/C2/B), spec-valid A2A delegation, Agent Registry SkillRevisions (SKILL.md), and Zero-PII BigQuery OTel",
   "tldr": [
-    "2-Question Pattern Selector: Q1 checks if 100% of tenants require dedicated projects (Pattern B); Q2 separates single-tier (A) from multi-tier (C).",
+    "3-Axis Topology Selector: Axis 1 checks project/control-plane sovereignty (Pattern B); Axis 2 checks dedicated CMEK/PSC data spokes (C1); Axis 3 checks dedicated compute/GSU SLA (C2); default is Pattern A.",
     "80% Reusable 5-Hop Codebase: Engineering writes the 5-hop ADK security pipeline once; Patterns A, B, and C parameterize the cloud boundary.",
     "Multi-Tenant Agentic Triad: Balances Zero-Trust 5-Hop Security, Predictable FinOps Unit Economics, and Zero-PII BigQuery OTel Chargeback.",
     "1,000-Tenant Portfolio TCO: Across 950 Standard and 50 Enterprise tenants, Pattern C cuts cached input token spend up to 90% while avoiding per-tenant project sprawl.",
@@ -13,7 +13,7 @@
     {
       "stack": "Q1: Regulatory Silo Mandate? (Yes -> B) • Q2: Multi-Tier Packaging? (No -> A, Yes -> C)",
       "sla": "Deterministic Mapping from Legal/Product Requirements to Cloud Topology",
-      "tag": "2-Question Decision Tree"
+      "tag": "3-Axis Topology Selector"
     },
     {
       "stack": "core-cymbal-agent/ (Python ADK) • 5-Hop Security Pipeline • Terraform (2.6, 3.6, 4.6)",
@@ -38,7 +38,7 @@
   ],
   "sections": [
     {
-      "heading": "Use cases · 2-Question Topology Selector, Competing Tenant Profiles & Unified Google Cloud Stack",
+      "heading": "Use cases · 3-Axis Topology Selector, Competing Tenant Profiles & Unified Google Cloud Stack",
       "layout": "cards",
       "bullets": [
         "Decision Gate 1 (Universal Regulatory Sovereignty Mandate): Do 100% of your customers legally require dedicated GCP projects, VPC Service Controls, IAM PAB, and customer-revocable CMEK kill-switches? If YES, standardize on Pattern B (600 RPM Silo).",
@@ -151,7 +151,7 @@
           "Hop 3: Runtime & Memory\n`Hop3RuntimeAndMemory`",
           "Cloud Run Gen2 + Redis RPM (tier RPM/TPM, `429`) + 4-key Memory Bank namespaces (`Tests 6–7 PASS`)",
           "Live Cloud KMS CMEK heartbeat (`<60s HTTP 423`) + private GKE Gemma 3 27B (`Tests 4A–5 PASS`)",
-          "Tiered dispatch: `pool://` (`4k` cap) vs. unidirectional `psc://10.10.0.50` (`8k` cap, `Test 3 PASS`)"
+          "Tiered dispatch: Hub Pool HTTPS (`4k` cap) vs. unidirectional PSC IP `10.10.0.50` (`8k` cap, `Test 3 PASS`)"
         ],
         [
           "Hop 4: Safety & DLP\n`Hop4ModelArmorAndDlp`",
@@ -298,7 +298,7 @@
       "figure": "Figure 1",
       "title": "Part 5 Capstone: Executive Topology Decision Guide & The Multi-Tenant Agentic Triad",
       "talkingPoints": [
-        "Zone 1 (1. The 2-Question Executive Topology Selector): Evaluates `Decision inputs` (`Step 1`), `Q1 · Compliance gate` (`100% mandate VPC-SC or air-gap?` at `Step 2`), and `Q2 · Tier gate` (`Multi-tier Standard + Enterprise?` at `Step 3`).",
+        "Zone 1 (1. The 3-Axis Executive Topology Selector): Evaluates `Decision inputs` (`Step 1`), `Axis 1 · Project & Control Sovereignty` (Pattern B at `Step 2`), and `Axes 2 & 3 · Data/PSC Spoke (C1) or Compute/GSU SLA (C2)` (`Step 3`).",
         "Zone 2 (2. The Agentic Triad · 80% Reusable Core): Unifies `Pillar 1 • Zero-Trust 5-Hop`, `Pillar 2 • Predictable FinOps`, and `Pillar 3 • Zero-PII OTel Chargeback` (`Step 7`) above the `AGENTIC TRIAD CORE` banner.",
         "Pattern B Outcome Column (`Q1 = YES` -> `Step 4`): Provisions `Per-Tenant Project & VPC-SC` (`IAM PAB + KMS CMEK 423`) and `Dedicated Agent & Gemma 3` (`600 RPM • HIGH/8k maxOut • 6/6 tests`).",
         "Pattern A Outcome Column (`Q2 = NO` -> `Step 5`): Provisions `Shared ADK Agent Runtime Pool` (`120 RPM • MEDIUM/4k maxOut • 90% cache`) and `Shared AlloyDB & BigQuery RLS` (`FORCE RLS • 10/10 breach tests`).",
@@ -340,7 +340,7 @@
       "tag": "Takeaway 5: Continuous Governance"
     }
   ],
-  "callToAction": "Walk through the 2-question topology decision tree with your architecture and security review boards, execute the 20-assertion verification suite, and deploy the 3-stage elastic multi-tenant architecture.",
+  "callToAction": "Walk through the 3-axis topology decision model with your architecture and security review boards, execute the 20-assertion verification suite, and deploy the 3-stage elastic multi-tenant architecture.",
   "slideSpeakerNotes": [
     {
       "slide": 1,
@@ -383,9 +383,9 @@
       "totalSlides": 12,
       "title": "Act II (Level 2 Zoom) · Figure 1 Official Google Cloud Physical Blueprint",
       "whyHere": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.",
-      "whatIsHappening": "Zooming into Figure 1, our capstone Google Cloud physical blueprint unites two core innovations in one view. On the left and center, you see our two-question topology decision router and five-hop governance hub. On the right, inside the execution spokes, you see what we call the Multi-Tenant Agentic Triad: combining Shared Platform Agents built by your core team, Private Tenant-Only Agents provisioned by enterprise customers like FinVault, and Dynamic Cloud Storage Skills that inject custom domain runbooks at runtime without redeploying containers.",
+      "whatIsHappening": "Zooming into Figure 1, our capstone Google Cloud physical blueprint unites two core innovations in one view. On the left and center, you see our three-axis topology decision model and five-hop governance hub. On the right, inside the execution spokes, you see what we call the Multi-Tenant Agentic Triad: combining Shared Platform Agents built by your core team, Private Tenant-Only Agents provisioned by enterprise customers like FinVault, and Agent Registry Standalone Skills (SKILL.md) that inject custom domain runbooks at runtime without redeploying containers.",
       "whatComesNext": "While this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time.",
-      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into Figure 1, our capstone Google Cloud physical blueprint unites two core innovations in one view. On the left and center, you see our two-question topology decision router and five-hop governance hub. On the right, inside the execution spokes, you see what we call the Multi-Tenant Agentic Triad: combining Shared Platform Agents built by your core team, Private Tenant-Only Agents provisioned by enterprise customers like FinVault, and Dynamic Cloud Storage Skills that inject custom domain runbooks at runtime without redeploying containers.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
+      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into Figure 1, our capstone Google Cloud physical blueprint unites two core innovations in one view. On the left and center, you see our three-axis topology decision model and five-hop governance hub. On the right, inside the execution spokes, you see what we call the Multi-Tenant Agentic Triad: combining Shared Platform Agents built by your core team, Private Tenant-Only Agents provisioned by enterprise customers like FinVault, and Agent Registry Standalone Skills (SKILL.md) that inject custom domain runbooks at runtime without redeploying containers.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
     },
     {
       "slide": 6,

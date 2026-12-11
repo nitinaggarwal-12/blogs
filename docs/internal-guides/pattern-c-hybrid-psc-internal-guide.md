@@ -12,7 +12,7 @@
 Part 3 (**Pattern C: Hybrid Bridge / Governed Hub-and-Spoke**) on **Cymbal CloudOps** keeps Hops 1–4 inside the shared Pattern A Hub while routing Enterprise tenants over unidirectional **`/28` Private Service Connect (`PSC`)** spokes to dedicated CMEK databases and private MCP servers, graduating live tenants (`retailstream` -> Enterprise PSC Spoke) with **zero downtime and `0` dropped sessions**.
 
 1. **Dynamic Hub Tier Router (`pattern_c_hybrid_router_and_migrator.py`):**
-   - Resolves signed `ctx+jwt` `tenant_id` against an atomic Firestore routing table (`pool://` vs. `psc://`), blocking any Standard-tier attempt to dial an Enterprise spoke (`HTTP 403 HYBRID_ROUTER_SPOKE_IMPERSONATION_BLOCKED`).
+   - Resolves signed `ctx+jwt` `tenant_id` against an atomic Firestore routing table (shared Hub pool vs. dedicated PSC consumer endpoint), blocking any Standard-tier attempt to dial an Enterprise spoke (`HTTP 403 HYBRID_ROUTER_SPOKE_IMPERSONATION_BLOCKED`).
 2. **Unidirectional `/28` Private Service Connect Spokes (`terraform-hybrid-psc-blueprint/main.tf` & `examples/pattern-c-hybrid-psc/`):**
    - Connects Hub Cloud Run Direct VPC Egress (`cymbal-pattern-c-hub-vpc`, `10.240.0.0/24`; production `/28` PSC NAT resides in the Producer Spoke VPC alongside `ServiceAttachment`) into isolated producer `ServiceAttachment` endpoints (`cymbal-pattern-c-finvault-spoke-vpc`, `10.140.0.0/24` in `cymbal-ge-silo-2026`), allowing `100+` enterprise spokes to reuse overlapping RFC 1918 CIDRs (`10.40.0.0/20`) with zero VPC peering sprawl.
 3. **3-Phase Zero-Downtime Tier Upgrade Coordinator (`execute_zero_downtime_tier_upgrade`):**
@@ -53,7 +53,7 @@ Part 3 (**Pattern C: Hybrid Bridge / Governed Hub-and-Spoke**) on **Cymbal Cloud
 2. **Step 2: Enable `SHADOW_SYNC` (`epoch N`):** Reads stay on Shared Pool; writes dual-commit to Pool and Spoke.
 3. **Step 3: Backfill & CMEK Re-Encrypt:** Historical tenant records and embeddings stream over PSC into the spoke CMEK store.
 4. **Step 4: Verify `100%` `SHA-256` Parity:** Row counts, primary keys, and vector checksums match deterministically.
-5. **Step 5: Execute Atomic CAS Flip (`epoch N+1`):** Firestore routing pointer flips to `psc://...` with zero dropped turns and automatic Enterprise policy promotion (`8,000` token cap).
+5. **Step 5: Execute Atomic CAS Flip (`epoch N+1`):** Firestore routing pointer flips to the dedicated PSC consumer endpoint with zero dropped turns and automatic Enterprise policy promotion (`8,000` token cap).
 6. **Step 6: `30s` Epoch Drain & Pool Cleanup:** In-flight `epoch N` turns complete cleanly before pooled historical rows are tombstoned and unlinked.
 
 ---

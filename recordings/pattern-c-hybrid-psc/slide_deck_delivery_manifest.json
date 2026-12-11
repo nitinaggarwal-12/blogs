@@ -29,15 +29,15 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 8739148,
+  "fileSizeBytes": 8743788,
   "durationSec": 109.13,
   "slidesCount": 12,
-  "videoSha256": "99fc012c8b78944271049b3d4a74b24b7348463a1d32186979f678a3608c00aa",
+  "videoSha256": "df923d4df4c5614908cf49a00139dd375d90135bcf5a87c467cfdd2afb5ade76",
   "posterSha256": "3fd488b3d4e29a6abc18aa1dc5f8c7f14bcc80694bc8d3f552dee3a509d8bd90",
   "containerChapterCount": 12,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-12-10T19:29:00.588Z",
+  "generatedAt": "2026-12-11T22:32:33.997Z",
   "chapters": [
     {
       "chapterNum": 1,

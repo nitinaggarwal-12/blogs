@@ -1,10 +1,10 @@
 1
 00:00:00,000 --> 00:00:06,000
-Two binary questions route each account to Pattern A, B, or C while sharing one A2A delegation plane and Egress Agent Gateway.
+Three governance axes (Silo, Data/PSC, Compute/GSU) route each account to Pattern A, C1, C2, or B while sharing one A2A plane.
 
 2
 00:00:06,000 --> 00:00:12,000
-Private specialist agents publish a fail-closed A2A Agent Card enforcing tenant entitlements and Cloud KMS public-key verification.
+Specialist agents publish spec-valid A2A securitySchemes (zero tenant names leaked pre-auth) while Agent Registry + Egress PEP enforce HTTP 403.
 
 3
 00:00:12,000 --> 00:00:19,000

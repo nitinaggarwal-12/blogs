@@ -17,7 +17,7 @@
     },
     {
       "stack": "Firestore Tenant Routing Table • Cross-Project Agent Registry",
-      "sla": "Routes Standard -> pool://shared-runtime & Enterprise -> psc://tenant-spoke",
+      "sla": "Routes Standard -> Hub Pool HTTPS & Enterprise -> PSC Consumer IP:443",
       "tag": "Dynamic Tier Dispatch"
     },
     {
@@ -81,16 +81,16 @@
       "specs": [
         {
           "stack": "Global ALB • Cloud Armor • IAP STS • Cloud Run Hybrid Router • Firestore Route Table",
-          "sla": "Single SaaS Codebase & URL • Sub-2ms Cryptographic Tier Lookup (pool:// vs. psc://)",
+          "sla": "Single SaaS Codebase & URL • Sub-2ms Cryptographic Tier Lookup (Hub Pool HTTPS vs. PSC IP:443)",
           "tag": "1. Unified Hybrid Control Plane"
         },
         {
-          "stack": "Route: pool://shared-runtime -> Live 3-Phase Promotion -> psc://10.10.0.51 (RetailStream)",
+          "stack": "Route: Hub Pool HTTPS -> Live 3-Phase Promotion -> PSC IP 10.10.0.51 (RetailStream)",
           "sla": "Starts at 120 RPM Pool (4k Cap / 120 RPM) • Upgrades Live to Enterprise Spoke with 0 Dropped Chats",
           "tag": "2. Land-and-Expand Tenant (RetailStream)"
         },
         {
-          "stack": "Route: psc://10.10.0.50 -> finvault-agent-spoke-psc (ACCEPT_MANUAL) • VPC-SC & CMEK",
+          "stack": "Route: PSC IP 10.10.0.50 -> finvault-agent-spoke-psc (ACCEPT_MANUAL) • VPC-SC & CMEK",
           "sla": "Tier: ENTERPRISE (600 RPM Silo) • 600 RPM • HIGH / 8k Token Cap • Reuses 10.40.0.0/20 CIDR",
           "tag": "3. Sovereign Spoke Tenant (FinVault)"
         },
@@ -167,7 +167,7 @@
           "title": "Edge WAF, DPoP + ctx+jwt Minting & Firestore Tier Lookup",
           "service": "Cloud Armor • IAP • Firestore Router",
           "mechanism": "Strips spoofed headers at the Hub ALB, verifies Workspace or Entra ID OIDC tokens, and resolves the tenant’s live routing descriptor (`POOLED` vs. `PSC_SPOKE`) from Firestore.",
-          "invariant": "Signed JWT tenant_id -> Firestore Route (pool:// vs. psc://)",
+          "invariant": "Signed JWT tenant_id -> Firestore Route (Hub Pool HTTPS vs. PSC IP:443)",
           "gate": "HTTP 401 on Spoofed Header • Zero Client-Controlled Route Override"
         },
         {
@@ -208,7 +208,7 @@
         }
       ],
       "bullets": [
-        "Hop 1 · Central Hub Authentication & Tier Resolution: Verifies OIDC identity at the Hub edge and looks up the authoritative pool:// or psc:// route in Firestore.",
+        "Hop 1 · Central Hub Authentication & Tier Resolution: Verifies OIDC identity at the Hub edge and looks up the authoritative pooled HTTPS or PSC consumer IP route in Firestore.",
         "Hop 2 · Cross-Project Federated Agent Catalog: Resolves shared tools and private spoke agents while enforcing strict tenant visibility.",
         "Hop 3 · Tiered Compute & PSC Dispatch: Routes Standard tenants to the shared 4k-cap pool and tunnels Enterprise tenants over Private Service Connect to their 8k-cap spoke.",
         "Hop 4 · Tiered Model Armor & DLP: Enforces shared safety floors in the pool and custom regulatory NLC/DLP policies inside each Enterprise spoke.",
@@ -234,7 +234,7 @@
         [
           "Baseline (Pre-Upgrade)\nTest 1: Dual-Tier Routing",
           "RetailStream (`STANDAgent Registry`) and FinVault (`ENTERPRISE`) send concurrent turns through the Hub Router.",
-          "RetailStream routes to `pool://shared-runtime` (4,000 token cap); FinVault routes via `psc://finvault-spoke` (8,000 cap).",
+          "RetailStream routes to Hub Pool HTTPS (4,000 token cap); FinVault routes via PSC IP `10.10.0.50` (8,000 cap).",
           "Test 1 PASS: Verified deterministic tier routing & quota clamping prior to migration"
         ],
         [
@@ -246,7 +246,7 @@
         [
           "Phase 2: ATOMIC_CUTOVER\nTest 3: Firestore Route Flip",
           "Single atomic transaction in Firestore updates RetailStream’s profile from `POOLED` to `HYBRID_PSC_SPOKE`.",
-          "Atomically binds `psc://retailstream-agent-spoke-psc`, `agent-memory-cmek`, 600 RPM, and HIGH thinkingLevel (8,000 token cap).",
+          "Atomically binds PSC IP `10.10.0.51` + ServiceAttachment, `agent-memory-cmek`, 600 RPM, and HIGH thinkingLevel (8,000 token cap).",
           "Test 3 PASS: Sub-10ms atomic route flip with instance-scoped isolation (0 global state bleed)"
         ],
         [
@@ -279,7 +279,7 @@
       "title": "Pattern C Demo Environment: Central Ingress Hub, Shared Pool & PSC ServiceAttachment Spokes",
       "talkingPoints": [
         "One central Hub project (`cymbal-hybrid-hub-prod`, `10.10.0.0/20`) fronts both tiers behind a single Global External Application Load Balancer.",
-        "Zone 1 (Hub Tier Router): Reads verified DPoP + ctx+jwt claims and dispatches Standard to `pool://shared-runtime` and Enterprise to `psc://10.10.0.50`.",
+        "Zone 1 (Hub Tier Router): Reads verified DPoP + ctx+jwt claims and dispatches Standard to Hub Pool HTTPS and Enterprise to PSC IP `10.10.0.50`.",
         "Zone 2 (PSC Consumer & Migration Control): Binds internal IP `10.10.0.50` to the spoke’s `ServiceAttachment` URI and tracks Firestore cutover state.",
         "Zone 3 (Pooled Runtime Environment): Hosts high-density commercial tenants with Memorystore for Redis rate bulkheads and AlloyDB Row-Level Security.",
         "Zone 4 (Producer PSC Spoke Project): Dedicated `/24` PSC NAT subnet (`10.40.240.0/24`) + `finvault-agent-spoke-psc` (`ACCEPT_MANUAL`, hub limit = 10)."

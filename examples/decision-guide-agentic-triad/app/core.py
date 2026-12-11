@@ -1,20 +1,52 @@
-"""Pure-Python Agentic Triad (A2A Agent Card + MCP OBO Audience Guard + Zero-PII FinOps) logic."""
+"""Pure-Python Part 4 Multi-Agent A2A + MCP + Zero-PII Telemetry core logic.
+
+Implements:
+  - Spec-valid A2A v0.3/v1.0 AgentCard (`securitySchemes` + `security` + `capabilities.extendedAgentCard`)
+    with zero tenant names exposed on unauthenticated discovery cards.
+  - Authenticated extended AgentCard filtered strictly by verified `tenant_id`.
+  - Signed `ctx+jwt` context envelope (`HS256` for this self-contained starter; production swaps to
+    Cloud KMS asymmetric `ES256` where downstream services verify with public keys only).
+  - Tenant-scoped MCP tool authorization & Zero-PII SHA-256 BigQuery telemetry (zero hardcoded
+    token counts or fabricated USD pricing).
+"""
 from __future__ import annotations
 
+import base64
 import datetime
 import hashlib
+import hmac
+import json
 import re
+import time
 import uuid
 from dataclasses import dataclass
 from typing import Any
 
 TENANT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,39}$")
 
-# MCP Tool Ownership & OAuth 2.1 OBO Scope Registry
+# MCP Tool Entitlement Registry (in production, evaluated via Agent Registry + Egress Agent Gateway)
 MCP_TOOL_ACL: dict[str, dict[str, Any]] = {
-    "cymbal-shared-telemetry": {"allowed_tenants": {"finvault", "retailstream", "globex"}, "scope": "telemetry:read"},
-    "finvault-wire-ledger": {"allowed_tenants": {"finvault"}, "scope": "finvault:wire:read"},
-    "retailstream-pos-inventory": {"allowed_tenants": {"retailstream"}, "scope": "retailstream:pos:read"},
+    "cymbal-shared-telemetry": {
+        "allowed_tenants": {"finvault", "retailstream", "globex"},
+        "scope": "telemetry:read",
+        "skill_id": "shared-telemetry",
+        "skill_name": "Shared Platform Telemetry",
+        "skill_description": "Inspect shared service health and latency metrics for the authenticated tenant.",
+    },
+    "finvault-wire-ledger": {
+        "allowed_tenants": {"finvault"},
+        "scope": "compliance:wire:read",
+        "skill_id": "regulatory-compliance-check",
+        "skill_name": "Regulatory Settlement Compliance Check",
+        "skill_description": "Evaluate settlement anomaly impact under tenant-entitled compliance rules.",
+    },
+    "retailstream-pos-inventory": {
+        "allowed_tenants": {"retailstream"},
+        "scope": "retail:pos:read",
+        "skill_id": "retail-pos-diagnostics",
+        "skill_name": "POS Inventory Diagnostics",
+        "skill_description": "Diagnose point-of-sale checkout latency and inventory sync status.",
+    },
 }
 
 
@@ -26,6 +58,15 @@ class McpAuthDecision:
     detail: str
 
 
+def _b64url_encode(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+
+def _b64url_decode(val: str) -> bytes:
+    pad = "=" * ((4 - len(val) % 4) % 4)
+    return base64.urlsafe_b64decode(val + pad)
+
+
 def validate_tenant_id(tenant_id: str) -> str:
     cleaned = str(tenant_id or "").strip().lower()
     if not TENANT_ID_RE.fullmatch(cleaned):
@@ -33,9 +74,76 @@ def validate_tenant_id(tenant_id: str) -> str:
     return cleaned
 
 
-def authorize_mcp_obo_call(tenant_id: str, tool_name: str) -> McpAuthDecision:
-    """Enforce OAuth 2.1 OBO per-tenant audience scoping at the MCP tool gateway."""
+def mint_signed_context_token(
+    *,
+    tenant_id: str,
+    user_principal: str,
+    agent_id: str,
+    audience: str,
+    signing_secret: str,
+    ttl_seconds: int = 300,
+) -> str:
+    """Mint a short-lived signed `ctx+jwt` envelope binding Tenant ∩ User ∩ Agent.
+
+    Note: This zero-KMS-fee starter signs with HMAC-SHA256 using a Terraform-generated
+    secret; production deployments sign with Cloud KMS asymmetric `ES256` (`EC_SIGN_P256_SHA256`)
+    so downstream A2A/MCP services verify with public keys only.
+    """
+    if not signing_secret or len(signing_secret) < 16:
+        raise ValueError("CTX_SIGNING_SECRET must be >= 16 characters")
     vt = validate_tenant_id(tenant_id)
+    now = int(time.time())
+    header = {"alg": "HS256", "typ": "ctx+jwt"}
+    payload = {
+        "tenant_id": vt,
+        "sub": str(user_principal).strip() or "unknown",
+        "agent_id": str(agent_id).strip(),
+        "aud": str(audience).strip(),
+        "jti": f"ctx-{uuid.uuid4().hex[:16]}",
+        "iat": now,
+        "exp": now + int(ttl_seconds),
+    }
+    signing_input = f"{_b64url_encode(json.dumps(header, separators=(',', ':')).encode())}.{_b64url_encode(json.dumps(payload, separators=(',', ':')).encode())}"
+    sig = hmac.new(signing_secret.encode("utf-8"), signing_input.encode("ascii"), hashlib.sha256).digest()
+    return f"{signing_input}.{_b64url_encode(sig)}"
+
+
+def verify_signed_context_token(
+    token: str,
+    *,
+    signing_secret: str,
+    expected_audience: str = "",
+) -> dict[str, Any]:
+    """Fail-closed verification of `ctx+jwt` signature, expiry, tenant format, and audience."""
+    if not token or not signing_secret:
+        raise PermissionError("Missing signed ctx+jwt or verifier secret")
+    parts = token.strip().split(".")
+    if len(parts) != 3:
+        raise PermissionError("Malformed ctx+jwt structure")
+    signing_input = f"{parts[0]}.{parts[1]}".encode("ascii")
+    expected_sig = hmac.new(signing_secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
+    try:
+        actual_sig = _b64url_decode(parts[2])
+        header = json.loads(_b64url_decode(parts[0]).decode("utf-8"))
+        payload = json.loads(_b64url_decode(parts[1]).decode("utf-8"))
+    except Exception as exc:
+        raise PermissionError(f"Unparseable ctx+jwt: {exc}") from exc
+    if not hmac.compare_digest(actual_sig, expected_sig):
+        raise PermissionError("Invalid ctx+jwt cryptographic signature")
+    if header.get("typ") != "ctx+jwt":
+        raise PermissionError("Unexpected JWT typ (expected ctx+jwt)")
+    now = int(time.time())
+    if int(payload.get("exp", 0)) < now:
+        raise PermissionError("Expired ctx+jwt token")
+    if expected_audience and payload.get("aud") != expected_audience:
+        raise PermissionError("ctx+jwt audience mismatch")
+    payload["tenant_id"] = validate_tenant_id(str(payload.get("tenant_id", "")))
+    return payload
+
+
+def authorize_mcp_tool_call(verified_tenant_id: str, tool_name: str) -> McpAuthDecision:
+    """Enforce per-tenant tool entitlement using ONLY the verified tenant claim."""
+    vt = validate_tenant_id(verified_tenant_id)
     meta = MCP_TOOL_ACL.get(tool_name)
     if meta is None:
         return McpAuthDecision(False, 404, "MCP_TOOL_NOT_FOUND", "Requested MCP tool is not registered.")
@@ -43,47 +151,98 @@ def authorize_mcp_obo_call(tenant_id: str, tool_name: str) -> McpAuthDecision:
         return McpAuthDecision(
             allowed=False,
             http_status=403,
-            code="MCP_OBO_TENANT_SCOPE_DENIED",
-            detail="Caller tenant lacks OAuth 2.1 OBO scope for this downstream MCP tool.",
+            code="MCP_TENANT_SCOPE_DENIED",
+            detail="Verified caller tenant is not entitled to invoke this downstream MCP tool.",
         )
-    return McpAuthDecision(True, 200, "MCP_OBO_ALLOW", f"Authorized scope {meta['scope']}.")
+    return McpAuthDecision(True, 200, "MCP_ALLOW", f"Authorized scope {meta['scope']}.")
 
 
 def build_a2a_agent_card(service_url: str) -> dict[str, Any]:
-    """Build standard A2A /.well-known/agent-card.json discovery card."""
+    """Build spec-valid A2A v0.3/v1.0 /.well-known/agent-card.json discovery card.
+
+    Intentionally exposes ONLY generic public metadata and OpenAPI-style `securitySchemes`
+    plus `capabilities.extendedAgentCard = true`. Zero tenant names or private allowlists
+    appear in the discovery card; tenant-entitled skills are returned strictly after
+    authenticated `GetExtendedAgentCard` (`GET /v1/a2a/extended-card`).
+    """
     return {
+        "protocolVersion": "0.3.0",
         "name": "cymbal-enterprise-specialist",
-        "description": "Multi-tenant specialist agent enforcing OAuth 2.1 OBO delegation to MCP tools.",
+        "description": "Multi-tenant specialist agent enforcing verified OIDC + ctx+jwt delegation to MCP tools.",
         "url": service_url,
         "version": "1.0.0",
-        "authentication": {"schemes": ["Bearer-OIDC"]},
+        "capabilities": {
+            "streaming": False,
+            "pushNotifications": False,
+            "extendedAgentCard": True,
+        },
+        "securitySchemes": {
+            "googleOidc": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "description": "Google Cloud Run OIDC workload identity token.",
+            },
+            "tenantContextJwt": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-Tenant-Context",
+                "description": "Signed short-lived ctx+jwt binding verified Tenant, User, and Agent claims.",
+            },
+        },
+        "security": [
+            {"googleOidc": [], "tenantContextJwt": []},
+        ],
+        "defaultInputModes": ["application/json", "text/plain"],
+        "defaultOutputModes": ["application/json", "text/plain"],
         "skills": [
-            {"id": "wire-diagnostics", "name": "FinVault Wire Diagnostics", "mcp_tool": "finvault-wire-ledger"},
-            {"id": "pos-diagnostics", "name": "RetailStream POS Diagnostics", "mcp_tool": "retailstream-pos-inventory"},
-            {"id": "shared-telemetry", "name": "Shared Platform Telemetry", "mcp_tool": "cymbal-shared-telemetry"},
+            {
+                "id": "shared-telemetry",
+                "name": "Shared Platform Telemetry",
+                "description": "Inspect shared service health and latency metrics for the authenticated tenant.",
+                "tags": ["sre", "telemetry", "shared"],
+            }
         ],
     }
 
 
-def build_zero_pii_chargeback_row(
+def build_extended_agent_card(service_url: str, verified_tenant_id: str) -> dict[str, Any]:
+    """Build authenticated extended A2A AgentCard listing ONLY skills entitled to verified_tenant_id."""
+    vt = validate_tenant_id(verified_tenant_id)
+    card = build_a2a_agent_card(service_url)
+    entitled_skills = []
+    for tool_name, meta in MCP_TOOL_ACL.items():
+        if vt in meta["allowed_tenants"]:
+            entitled_skills.append(
+                {
+                    "id": meta["skill_id"],
+                    "name": meta["skill_name"],
+                    "description": meta["skill_description"],
+                    "tags": [meta["scope"].split(":")[0], "entitled"],
+                }
+            )
+    card["skills"] = entitled_skills
+    return card
+
+
+def build_zero_pii_telemetry_row(
     tenant_id: str,
     prompt: str,
     mcp_tool: str,
     http_status: int,
-    cached_tokens: int = 32768,
-    dynamic_tokens: int = 420,
+    agent_id: str = "cymbal-enterprise-specialist",
+    cached_tokens: int = 0,
 ) -> dict[str, Any]:
-    """Construct zero-PII BigQuery FinOps chargeback record (hashes prompt via SHA-256, never stores raw text)."""
+    """Construct zero-PII BigQuery OpenTelemetry record (SHA-256 prompt hash, deterministic token estimate, zero raw PII or fabricated USD)."""
     vt = validate_tenant_id(tenant_id)
-    # Illustrative Gemini 2.5 Flash cached (0.1x) vs dynamic input token pricing for FinOps attribution
-    est_usd = round((cached_tokens * 0.00000003) + (dynamic_tokens * 0.0000003), 8)
+    estimated_input_tokens = max(1, (len((prompt or "").strip()) + 3) // 4)
     return {
         "trace_id": f"tr-{uuid.uuid4().hex[:12]}",
         "tenant_id": vt,
+        "agent_id": str(agent_id)[:80],
         "prompt_sha256": hashlib.sha256((prompt or "").encode("utf-8")).hexdigest(),
-        "cached_tokens": int(cached_tokens),
-        "dynamic_tokens": int(dynamic_tokens),
-        "estimated_usd": est_usd,
+        "input_tokens": int(estimated_input_tokens),
+        "cached_tokens": int(max(0, cached_tokens)),
         "mcp_tool": str(mcp_tool)[:80],
         "http_status": int(http_status),
         "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),

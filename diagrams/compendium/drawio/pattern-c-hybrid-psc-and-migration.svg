@@ -143,7 +143,7 @@
       
       <text x="876" y="429" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202124">Firestore Route Table</text>
       <text x="876" y="447" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#202124">(atomic tier pointer)</text>
-      <text x="876" y="465" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="10.3" font-weight="400" fill="#3c4043">tenant → pool | psc://10.10.0.5x</text>
+      <text x="876" y="465" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="10.3" font-weight="400" fill="#3c4043">tenant → pooled | PSC 10.10.0.5x</text>
     
     </g>
   
@@ -346,10 +346,10 @@
   <text x="84" y="381" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#aecbfa" stroke-width="8" stroke-linejoin="round">Firestore live routing table + pattern_c_psc_endpoints_registry</text>
   <text x="86" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Standard Tier: Shared Pooled Plane (Initial RetailStream Route)</text>
   <text x="104" y="834" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="15" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">Shared Pooled Runtime</text>
-  <text x="104" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">pool://cymbal-shared-pooled-v2 (90% Cache Savings)</text>
+  <text x="104" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#feefc3" stroke-width="8" stroke-linejoin="round">https://pooled-mcp.cymbal.internal (90% Cache Savings)</text>
   <text x="630" y="795" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" textLength="342" lengthAdjust="spacingAndGlyphs">Enterprise PSC Spokes: cymbal-pattern-c-finvault-spoke-vpc (10.140.0.0/24)</text>
   <text x="648" y="834" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="15" font-weight="700" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">Dedicated Enterprise PSC Spokes</text>
-  <text x="648" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">cymbal-psc-nat-us-west1 (/28) -&gt; psc://10.10.0.50 &amp; .51</text>
+  <text x="648" y="852" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13" font-weight="400" fill="#202124" paint-order="stroke fill" stroke="#fad2cf" stroke-width="8" stroke-linejoin="round">cymbal-psc-nat-us-west1 (/28) -&gt; PSC IP 10.10.0.50 &amp; .51</text>
 
   
     <g>

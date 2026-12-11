@@ -72,7 +72,7 @@ Figure 1 maps the **six core subsystems** across the shared Hub Control and Comp
 | **1. Ingress & Tier Dispatcher** | Shared ALB, Cloud Armor, Customer BYO IdP Federation (Cloud Identity Platform `1:1` issuer lock), Cloud KMS `ctx+jwt` | Same unified front door; enriches `ctx+jwt` with verified `subscription_tier` and spoke URIs (Section 1) |
 | **2. Agent Registry & Governance** | Shared entitlement catalog & Egress PEP policies | Same centralized Agent Registry; adds per-tenant Natural Language Constraints (`NLCs`) and PSC route allowlists (Sections 1 and 4) |
 | **3. Compute & Sandboxes** | Shared stateless Brain (`Cloud Run`) + ephemeral `gVisor` Agent Sandboxes | Shared stateless Brain (`Pattern C1`) or optional dedicated spoke runtime + reserved `GSU` (`Pattern C2`, Section 2) |
-| **4. Session & Memory** | Shared **Cloud Firestore** + pooled **Memory Bank in Gemini** (`memoryScope` IAM CEL) | Dedicated spoke **Cloud Firestore** & regional CMEK **Memory Bank** (`Control 3B`, Section 3) |
+| **4. Session & Memory** | Shared **Cloud Firestore** + pooled **Memory Bank in Gemini** (server-side Control 1 proxy + IAM key-presence guard) | Dedicated spoke **Cloud Firestore** & regional CMEK **Memory Bank** (`Control 3B`, Section 3) |
 | **5. Model Inference & Quotas** | Shared Gemini immutable prefix cache + **Memorystore** token-bucket bulkheads | Regional CMEK Gemini routing (`C1`) or reserved **Provisioned Throughput (`GSU`)** (`C2`, Section 4) |
 | **6. Data & MCP Tool Fabric** | Shared MCP servers + **AlloyDB** forced row-level security (`RLS`) | Unidirectional `/28` **PSC** bridge to Spoke MCP servers + single-tenant CMEK databases with intra-tenant RBAC (Section 4) |
 
@@ -98,7 +98,9 @@ Because Enterprise spokes expose private internal PSC consumer endpoints inside 
   "topology": {
     "compute_mode": "shared_hub_c1",
     "memory_resource": "projects/cymbal-finvault-spoke-prod/locations/us-central1/memoryBanks/mb-finvault",
-    "egress_psc_target": "psc://10.10.0.50/projects/cymbal-finvault-spoke-prod/serviceAttachments/finvault-agent-spoke-psc"
+    "egress_psc_host": "https://finvault-spoke.internal.cymbal.example",
+    "psc_consumer_ip": "10.10.0.50",
+    "psc_service_attachment": "projects/cymbal-finvault-spoke-prod/regions/us-central1/serviceAttachments/finvault-agent-spoke-psc"
   },
   "scope": ["2lo:finvault.spoke.telemetry.read", "3lo:finvault.jira.write"],
   "exp": 1801440000
@@ -109,7 +111,7 @@ Because Enterprise spokes expose private internal PSC consumer endpoints inside 
 
 **The Vault (Auth Manager & Out-of-Process Credential Broker)** and the Hub Tier Router enforce three linked protections outside the model:
 
-- **Signed Route Binding (`Tenant ∩ User ∩ Agent`):** The router resolves the target endpoint (`pool://` vs. `psc://10.10.0.50/projects/cymbal-finvault-spoke-prod/serviceAttachments/finvault-agent-spoke-psc`) strictly from the verified `tenant_id` inside `ctx+jwt` alongside the calling runtime's SPIFFE X.509 mTLS identity, rejecting any mismatched spoke request fail-closed (`HTTP 403 HYBRID_ROUTER_SPOKE_IMPERSONATION_BLOCKED`).
+- **Signed Route Binding (`Tenant ∩ User ∩ Agent`):** The router resolves the target internal HTTPS endpoint (shared Hub pool vs. the tenant's PSC consumer IP `10.10.0.50` / Private Cloud DNS hostname `https://finvault-spoke.internal.cymbal.example` backed by `ServiceAttachment` `projects/cymbal-finvault-spoke-prod/regions/us-central1/serviceAttachments/finvault-agent-spoke-psc`) strictly from the verified `tenant_id` inside `ctx+jwt` alongside the calling runtime's SPIFFE X.509 mTLS identity, rejecting any mismatched spoke request fail-closed (`HTTP 403 HYBRID_ROUTER_SPOKE_IMPERSONATION_BLOCKED`).
 - **Bring-Your-Own-OAuth (`BYO-OAuth` / BYO-Credentials):** Standard pooled deployments typically register a single shared multi-tenant OAuth client inside Auth Manager for Jira or ServiceNow. Regulated enterprise customers often reject shared vendor OAuth apps during security audits. In Pattern C, FinVault supplies its own enterprise-managed OAuth Client ID and Client Secret, registered as a dedicated Auth Provider bound exclusively to `finvault` and encrypted under FinVault's **Cloud KMS** key.
 - **Continuity of `2LO` & `3LO` Grants Across Promotion:** Because user `3LO` OAuth handles (`Jira`, `ServiceNow`) are partitioned in **The Vault** by `(tenant_id, user_id, required_scope)` rather than database IP, promoting a tenant from Pool to PSC Spoke requires zero user re-authentication or OAuth re-consent.
 
@@ -130,7 +132,7 @@ The same agent codebase serves both Standard and Enterprise tenants by resolving
 from google.adk.agents.callback_context import CallbackContext
 
 POOLED_MEMORY_URI = "projects/cymbal-pool-prod/locations/us-central1/memoryBanks/mb-shared"
-POOLED_EGRESS_TARGET = "pool://cymbal-shared-pooled-runtime-v2"
+POOLED_EGRESS_HOST = "https://shared-pool.internal.cymbal.example"
 
 
 async def resolve_hybrid_topology_callback(
@@ -146,24 +148,24 @@ async def resolve_hybrid_topology_callback(
 
     if tier == "enterprise_hybrid":
         mem_uri = topology.get("memory_resource")
-        psc_target = topology.get("egress_psc_target")
-        if not mem_uri or not psc_target:
+        psc_host = topology.get("egress_psc_host")
+        if not mem_uri or not psc_host:
             raise PermissionError(
                 "E_MISSING_SPOKE_TOPOLOGY: Enterprise hybrid token missing spoke URI; "
                 "refusing fail-open fallback to shared pool."
             )
         callback_context.state["temp:memory_bank_uri"] = mem_uri
-        callback_context.state["temp:egress_psc_target"] = psc_target
+        callback_context.state["temp:egress_psc_host"] = psc_host
     elif tier == "standard_pooled":
         callback_context.state["temp:memory_bank_uri"] = POOLED_MEMORY_URI
-        callback_context.state["temp:egress_psc_target"] = POOLED_EGRESS_TARGET
+        callback_context.state["temp:egress_psc_host"] = POOLED_EGRESS_HOST
     else:
         raise PermissionError(f"E_UNKNOWN_TIER: Unrecognized subscription_tier={tier!r}.")
 ```
 
 ## 3. Session & Memory Layer: Firestore Checkpoints, Memory Bank Graduation & Live State Sync
 
-Active sessions persist in **Cloud Firestore** (`{tenant_id}:{user_id}:{session_id}`), while **Memory Bank in Gemini** enforces **Control 1** (exact-match `tenant_id`, `lob`, `user_id`, `agent_id` scopes and isolated consolidation) and **Control 2** (`roles/aiplatform.memoryUser` + `aiplatform.googleapis.com/memoryScope` IAM CEL, provisioned in [wif_and_memory_cel.tf](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf)).
+Active sessions persist in **Cloud Firestore** (`{tenant_id}:{user_id}:{session_id}`), while **Memory Bank in Gemini** enforces **Control 1** (exact-match `tenant_id`, `lob`, `user_id`, `agent_id` scopes via the server-side proxy in 1,000-tenant pools) and **Control 2** (`roles/aiplatform.memoryUser` + `aiplatform.googleapis.com/memoryScope` IAM CEL on dedicated per-agent spoke service accounts, provisioned in [wif_and_memory_cel.tf](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf)).
 
 ### Control 3A & 3B: Shared Pool vs. Dedicated CMEK Spoke Custody
 
@@ -174,9 +176,9 @@ Because **Cloud KMS CMEK** attaches at the project and regional resource boundar
 | **Active Session Checkpoints** | Shared **Cloud Firestore** partitioned by `{tenant_id}:{user_id}:{session_id}` | Dedicated **Cloud Firestore** database inside `cymbal-finvault-spoke-prod` |
 | **Long-Term Memory Bank** | Shared **Memory Bank in Gemini** (server-side Control 1 proxy + IAM key-presence guard; optional per-cell IAM CEL) | Dedicated regional **Memory Bank** inside the spoke's `VPC-SC` perimeter with per-agent SA IAM `memoryScope` CEL (`Control 3B`) |
 | **Encryption Custody** | Shared platform KMS key + per-tenant AEAD envelope encryption | Customer-owned regional **Cloud KMS CMEK** key |
-| **Residency & Revocation** | Logical tenant deletion in shared region | Hard regional pinning (`Control 3A`); disabling CMEK blocks uncached reads immediately while native storage KEK caches propagate asynchronously (minutes to hours by engine, per [Part 2](pattern-b-sovereign-silo.md)) |
+| **Residency & Revocation** | Logical tenant deletion in shared region | Hard regional pinning (`Control 3A`); revoke IAM key-user bindings (seconds) + disable CMEK (eventually consistent `~1 min` to hours across KMS endpoints), paired with the `<= 30s` KMS heartbeat for `<60s` runtime lockout ahead of async native storage KEK caches (per [Part 2](pattern-b-sovereign-silo.md)) |
 
-When **RetailStream** upgrades from Standard Pool to Enterprise Hybrid, **Control 3A** pins extraction and storage endpoints to its contracted region (`us-central1` or `europe-west1`), and **Control 3B** graduates RetailStream to a dedicated regional CMEK **Memory Bank** instance by updating its routing metadata in **Agent Registry** with zero changes to agent application code. Note that disabling a Cloud KMS key version is reversible and does not instantly evict warm database Key Encryption Key (`KEK`) caches; workloads requiring a sub-60-second halt pair spoke CMEK with the active `<= 30s` KMS heartbeat and `<5s` **Memorystore** cache-unlink pattern detailed in [Part 2](pattern-b-sovereign-silo.md).
+When **RetailStream** upgrades from Standard Pool to Enterprise Hybrid, **Control 3A** pins extraction and storage endpoints to its contracted region (`us-central1` or `europe-west1`), and **Control 3B** graduates RetailStream to a dedicated regional CMEK **Memory Bank** instance by updating its tenant topology routing metadata in **Cloud Firestore** (`route_epoch`) with zero changes to agent application code. Note that disabling a Cloud KMS key version is reversible, eventually consistent across KMS endpoints, and does not immediately evict warm database Key Encryption Key (`KEK`) caches; workloads requiring a sub-60-second halt pair IAM key revocation + spoke CMEK disablement with the active `<= 30s` KMS heartbeat and `<5s` **Memorystore** cache-unlink pattern detailed in [Part 2](pattern-b-sovereign-silo.md).
 
 ## 4. Governed Egress, Private Service Connect, Data Layer & Zero-Downtime Promotion
 
@@ -189,7 +191,7 @@ Traditional VPC Network Peering hits operational walls quickly in multi-tenant B
 - **Scale, Quota & NAT Port Planning:** For large fleets (thousands of concurrent agent sessions across dozens of spokes), size producer PSC NAT subnets for peak concurrent TCP flows (expanding beyond `/28` or attaching additional NAT subnets to avoid SNAT port exhaustion), enforce HTTP/2 or gRPC connection pooling at the Egress Agent Gateway, set explicit `consumer_accept_lists` connection limits, shard Hub consumer VPCs per region when approaching consumer endpoint quotas, and monitor per-tenant **Agent Sandbox** and gateway concurrency limits.
 - **Independent Spoke MCP Re-Verification (Never Implicit Network Trust):** Private PSC transport does not grant implicit authorization. Each Spoke MCP Server independently verifies the `ctx+jwt` signature against the Hub's **Cloud KMS** public key, checks the caller's DPoP thumbprint and downscoped `2LO`/`3LO` (`BYO-OAuth`) token, and enforces intra-tenant RBAC before touching data.
 
-Whether a tenant currently routes to `pool://` or `psc://`, the exact same 4-engine data-lock contract applies:
+Whether a tenant currently routes to the shared Hub pool or a dedicated PSC spoke consumer endpoint, the exact same 4-engine data-lock contract applies:
 
 | **Database Engine** | **How Pooled RLS & Dedicated PSC Spoke Isolation Are Enforced** |
 | --- | --- |
@@ -266,17 +268,17 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 
 | **Migration Phase** | **Platform Action** | **Live Traffic Impact** |
 | --- | --- | --- |
-| **1. Provision Spoke & Wire PSC** | Apply Terraform ([terraform-hybrid-psc-blueprint](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/README.md)) to stamp `cymbal-retailstream-spoke-prod`, Cloud KMS CMEK, `/28` PSC `ServiceAttachment`, and optional `BYO-OAuth` provider | Zero impact; tenant continues running on `pool://` (`route_epoch = N`) |
+| **1. Provision Spoke & Wire PSC** | Apply Terraform ([terraform-hybrid-psc-blueprint](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/README.md)) to stamp `cymbal-retailstream-spoke-prod`, Cloud KMS CMEK, `/28` PSC `ServiceAttachment`, and optional `BYO-OAuth` provider | Zero impact; tenant continues running on shared pool (`route_epoch = N`) |
 | **2. Enable `SHADOW_SYNC` Dual-Writes** | Switch routing state to `SHADOW_SYNC`; active reads stay on Shared Pool while new session and memory writes dual-commit to both Pool and Spoke | Zero read pause; active sessions stay connected |
 | **3. CMEK Backfill & `SHA-256` Parity Gate** | Stream historical rows and embeddings over PSC under the spoke CMEK key, then compare canonical `SHA-256` digests (`pool_sha256 == spoke_sha256`), aborting fail-closed on any drift | Zero cutover until `100%` checksum parity passes |
-| **4. Atomic Firestore CAS Flip** | Run a single **Cloud Firestore** CAS transaction flipping the tenant pointer from `pool://` to `psc://` (`route_epoch = N + 1`) and raising tier limits (`8,000` output token cap, regional CMEK Gemini) | Next turn's `ctx+jwt` routes immediately to the Spoke |
+| **4. Atomic Firestore CAS Flip** | Run a single **Cloud Firestore** CAS transaction flipping the tenant routing pointer from the shared Hub pool to the dedicated PSC consumer endpoint (`route_epoch = N + 1`) and raising tier limits (`8,000` output token cap, regional CMEK Gemini) | Next turn's `ctx+jwt` routes immediately to the Spoke |
 | **5. Drain `epoch N` (`30s`) & Purge Pool** | Wait for in-flight `epoch N` turns to complete (`0` dropped sessions), then asynchronously tombstone and unlink residual pooled rows | Zero lost in-flight writes; tenant is 100% isolated in its Spoke |
 
-1. **Trigger Tier Upgrade & Serve Baseline Pool (`Step 1`):** RetailStream SREs sign in via Microsoft Entra ID (**Customer BYO IdP Federation** via Cloud Identity Platform), verify `ctx+jwt`, and continue running turns against `pool://` while Terraform stamps `cymbal-retailstream-spoke-prod` and its `/28` PSC `ServiceAttachment`.
+1. **Trigger Tier Upgrade & Serve Baseline Pool (`Step 1`):** RetailStream SREs sign in via Microsoft Entra ID (**Customer BYO IdP Federation** via Cloud Identity Platform), verify `ctx+jwt`, and continue running turns against the shared pool while Terraform stamps `cymbal-retailstream-spoke-prod` and its `/28` PSC `ServiceAttachment`.
 2. **Start `SHADOW_SYNC` Dual-Writes (`Step 2`, `route_epoch = N`):** Calling `execute_zero_downtime_tier_upgrade` switches RetailStream's routing state to `SHADOW_SYNC`: active reads stay on Shared Pool while new session and memory writes dual-commit to both Pool and Spoke.
 3. **Backfill & Verify `100%` `SHA-256` Parity Gate (`Step 3`):** Historical rows and embeddings backfill over PSC under RetailStream's dedicated **Cloud KMS CMEK** key; canonical `SHA-256` digests are verified across Pool and Spoke, aborting fail-closed on any mismatch.
 4. **Keep In-Flight Turns Unpaused (`Step 4`):** Concurrent `epoch N` sessions keep executing cleanly while preflight PSC health and `HTTP 403` cross-spoke canary checks pass.
-5. **Execute Atomic Firestore CAS Flip (`Step 5`, `route_epoch = N + 1`):** A single **Cloud Firestore** CAS transaction flips RetailStream's target pointer from `pool://` to `psc://.../retailstream-agent-spoke-psc` with zero cutover downtime.
+5. **Execute Atomic Firestore CAS Flip (`Step 5`, `route_epoch = N + 1`):** A single **Cloud Firestore** CAS transaction flips RetailStream's target pointer from the shared pool to its PSC consumer endpoint (`https://retailstream-spoke.internal.cymbal.example` -> `ServiceAttachment` `retailstream-agent-spoke-psc`) with zero cutover downtime.
 6. **Serve via `/28` PSC, Drain `epoch N` (`30s`) & Purge Pool (`Step 6`):** New turns route over RetailStream's PSC consumer IP while in-flight `epoch N` turns finish (`0` dropped sessions), then residual pooled rows are asynchronously tombstoned and unlinked.
 
 <!-- GENUINE_3P_BEFORE_AFTER_START -->
@@ -307,8 +309,8 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 #### After: Dedicated FinVault PSC Spoke VPC (`PC-BA-02`, `<SPOKE_PROJECT_ID>`)
 **Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-finvault-spoke-vpc`)
 
-![Pattern C AFTER: Live Google Cloud VPC Subnets tab for cymbal-pattern-c-finvault-spoke-vpc in sovereign project cymbal-ge-silo-2026 showing isolated subnet cymbal-finvault-spoke-us-west1 10.140.0.0/24.](../screenshots/verified-cloud-console/pattern_c_after_dedicated_finvault_spoke_vpc.png)
-*PC-BA-02 AFTER: Enterprise accounts route over unidirectional `/28` Private Service Connect into their isolated Spoke VPC (`10.140.0.0/24` in separate sandbox project `cymbal-ge-silo-2026`) with zero VPC peering.*
+![Pattern C AFTER: Live Google Cloud VPC Subnets tab for cymbal-pattern-c-finvault-spoke-vpc in the dedicated enterprise spoke project showing isolated subnet cymbal-finvault-spoke-us-west1 10.140.0.0/24.](../screenshots/verified-cloud-console/pattern_c_after_dedicated_finvault_spoke_vpc.png)
+*PC-BA-02 AFTER: Enterprise accounts route over unidirectional `/28` Private Service Connect into their isolated Spoke VPC (`10.140.0.0/24` in separate `<SPOKE_PROJECT_ID>`) with zero VPC peering.*
 
 <!-- GENUINE_3P_BEFORE_AFTER_END -->
 
@@ -324,7 +326,7 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 
 ### What Comes Next in This Series
 
-- **[Part 4: Topology Decision Guide & Multi-Agent Catalog](decision-guide-agentic-triad.md):** Bringing **Patterns A, B, and C** together into a 2-question compliance decision tree, orchestrating shared and private catalog agents (`A2A`) with **Dynamic Runtime Skills**, and federating cleanly across multi-cloud SaaS estates.
+- **[Part 4: Topology Decision Guide & Multi-Agent Catalog](decision-guide-agentic-triad.md):** Bringing **Patterns A, B, and C** together into a 3-axis topology decision model, orchestrating shared and private catalog agents (`A2A`) with **Agent Registry Standalone Skills (`SKILL.md`)**, and federating cleanly across multi-cloud SaaS estates.
 
 ### Conclusion: Deploy and Test the Hybrid Bridge Architecture
 
