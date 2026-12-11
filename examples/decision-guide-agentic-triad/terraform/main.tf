@@ -123,7 +123,7 @@ resource "google_cloud_run_v2_service" "mcp_gateway" {
   }
 }
 
-# 4. Tier 2: A2A Specialist Agent (Publishes /.well-known/agent.json & invokes MCP Gateway via OIDC)
+# 4. Tier 2: A2A Specialist Agent (Publishes /.well-known/agent-card.json & invokes MCP Gateway via OIDC)
 resource "google_cloud_run_v2_service" "a2a_specialist" {
   name                = "cymbal-ws5-a2a-spec-${local.suffix}"
   location            = var.region

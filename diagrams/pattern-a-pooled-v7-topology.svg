@@ -137,7 +137,7 @@
   <text x="930.0" y="220.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">+ Per-tenant KMS dir</text>
   <rect data-node-id="rt" x="632" y="322" width="354" height="152" rx="15" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="809" y="343" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="700" fill="#0E4998">Pooled Agent Runtime · Disaggregated Brain &amp; Hands</text>
-  <text x="809" y="358" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#1B62B8">Framework-Agnostic (ADK 2.0 / LangGraph / BYO) · SPIFFE Agent Identity</text>
+  <text x="809" y="358" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#1B62B8">Framework-Agnostic (ADK / LangGraph / BYO) · SPIFFE Agent Identity</text>
   <rect data-node-id="rt_brain" x="646" y="368" width="158" height="92" rx="11" fill="#FFFFFF" stroke="#B8D2F2" stroke-width="1.05"/>
   <text x="725.0" y="396.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.6" font-weight="700" fill="#0E4998">The Brain · Cloud Run</text>
   <text x="725.0" y="411.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.1" font-weight="700" fill="#1B62B8">Stateless Orchestrator</text>
@@ -164,14 +164,14 @@
   <text x="902.0" y="574.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="700" fill="#8B6200">Auth Manager</text>
   <text x="902.0" y="588.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="700" fill="#8B6200">(The Vault)</text>
   <text x="902.0" y="604.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.1" font-weight="700" fill="#9C6E00">Out-of-Process Broker</text>
-  <text x="902.0" y="619.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="400" fill="#4A4128">2LO STS / CAB (ABAC)</text>
+  <text x="902.0" y="619.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="400" fill="#4A4128">2LO STS (GCS CAB)</text>
   <text x="902.0" y="632.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="400" fill="#4A4128">User 3LO OAuth + SPIFFE</text>
   <rect data-node-id="db" x="1246" y="140" width="292" height="114" rx="16" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="1392.0" y="172.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="700" fill="#1B632E">Data Layer · AlloyDB &amp; Portable DBs</text>
   <text x="1392.0" y="188.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.1" font-weight="700" fill="#247038">AlloyDB / Cloud SQL · Shared Role + RLS</text>
   <text x="1392.0" y="203.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="400" fill="#2E4234">PG: PERMISSIVE + RESTRICTIVE · KMS DEKs</text>
   <text x="1392.0" y="216.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" fill="#1B632E">set_config('app.current_tenant', ..., true)</text>
-  <text x="1392.0" y="229.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="400" fill="#2E4234">Spanner FGAC views · BQ lookup RAP</text>
+  <text x="1392.0" y="229.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="400" fill="#2E4234">Spanner FGAC views · BQ views/RAP</text>
   <rect data-node-id="mcp" x="1246" y="274" width="292" height="114" rx="16" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="1392.0" y="313.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.6" font-weight="700" fill="#1B632E">Pooled MCP Servers &amp; Tools</text>
   <text x="1392.0" y="328.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.1" font-weight="700" fill="#247038">Tenant-Scoped Tools (JSON-RPC)</text>

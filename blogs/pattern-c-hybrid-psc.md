@@ -69,7 +69,7 @@ Figure 1 maps the **six core subsystems** across the shared Hub Control and Comp
 
 | **Core Subsystem** | **Standard Tier (Pooled Path)** | **Enterprise Tier (Hybrid Bridge Path)** |
 | --- | --- | --- |
-| **1. Ingress & Tier Dispatcher** | Shared ALB, Cloud Armor, Identity Platform / WIF (`1:1` issuer lock), Cloud KMS `ctx+jwt` | Same unified front door; enriches `ctx+jwt` with verified `subscription_tier` and spoke URIs (Section 1) |
+| **1. Ingress & Tier Dispatcher** | Shared ALB, Cloud Armor, Customer BYO IdP Federation (Cloud Identity Platform `1:1` issuer lock), Cloud KMS `ctx+jwt` | Same unified front door; enriches `ctx+jwt` with verified `subscription_tier` and spoke URIs (Section 1) |
 | **2. Agent Registry & Governance** | Shared entitlement catalog & Egress PEP policies | Same centralized Agent Registry; adds per-tenant Natural Language Constraints (`NLCs`) and PSC route allowlists (Sections 1 and 4) |
 | **3. Compute & Sandboxes** | Shared stateless Brain (`Cloud Run`) + ephemeral `gVisor` Agent Sandboxes | Shared stateless Brain (`Pattern C1`) or optional dedicated spoke runtime + reserved `GSU` (`Pattern C2`, Section 2) |
 | **4. Session & Memory** | Shared **Cloud Firestore** + pooled **Memory Bank in Gemini** (`memoryScope` IAM CEL) | Dedicated spoke **Cloud Firestore** & regional CMEK **Memory Bank** (`Control 3B`, Section 3) |
@@ -78,7 +78,7 @@ Figure 1 maps the **six core subsystems** across the shared Hub Control and Comp
 
 ## 1. Identity, Authorization & Credential Brokerage (Ingress Gateway & The Vault)
 
-In Pattern C, every tenant enters through the same **Identity Platform + WIF** (`1:1` issuer lock, provisioned with deterministic `sha256()` provider and `2LO` service-account identifiers in [wif_and_memory_cel.tf](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf)) and **Application / API Ingress Gateway** as Pattern A, receiving a **short-lived, configurable** DPoP token and a Cloud KMS-signed `ctx+jwt` token.
+In Pattern C, every tenant enters through the same **Customer BYO IdP Federation** (**Cloud Identity Platform** `1:1` issuer lock, with dedicated per-agent spoke `2LO` service accounts and workload federation provisioned with deterministic `sha256()` identifiers in [wif_and_memory_cel.tf](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf)) and **Application / API Ingress Gateway** as Pattern A, receiving a **short-lived, configurable** DPoP token and a Cloud KMS-signed `ctx+jwt` token.
 
 ### Fail-Closed Topology Registry & Signed `ctx+jwt` Claims
 
@@ -93,7 +93,7 @@ Because Enterprise spokes expose private internal PSC consumer endpoints inside 
   "tenant_id": "finvault",
   "subscription_tier": "enterprise_hybrid",
   "user_role": "sre_admin",
-  "agent_id": "finvault_regulatory_compliance_agent",
+  "agent_id": "cymbal_regulatory_compliance_agent",
   "route_epoch": 2,
   "topology": {
     "compute_mode": "shared_hub_c1",
@@ -172,7 +172,7 @@ Because **Cloud KMS CMEK** attaches at the project and regional resource boundar
 | **State & Memory Dimension** | **Standard Tier (RetailStream - Pooled)** | **Enterprise Tier (FinVault - Hybrid Spoke)** |
 | --- | --- | --- |
 | **Active Session Checkpoints** | Shared **Cloud Firestore** partitioned by `{tenant_id}:{user_id}:{session_id}` | Dedicated **Cloud Firestore** database inside `cymbal-finvault-spoke-prod` |
-| **Long-Term Memory Bank** | Shared **Memory Bank in Gemini** locked by IAM `memoryScope` CEL (`Control 2`) | Dedicated regional **Memory Bank** inside the spoke's `VPC-SC` perimeter (`Control 3B`) |
+| **Long-Term Memory Bank** | Shared **Memory Bank in Gemini** (server-side Control 1 proxy + IAM key-presence guard; optional per-cell IAM CEL) | Dedicated regional **Memory Bank** inside the spoke's `VPC-SC` perimeter with per-agent SA IAM `memoryScope` CEL (`Control 3B`) |
 | **Encryption Custody** | Shared platform KMS key + per-tenant AEAD envelope encryption | Customer-owned regional **Cloud KMS CMEK** key |
 | **Residency & Revocation** | Logical tenant deletion in shared region | Hard regional pinning (`Control 3A`); disabling CMEK blocks uncached reads immediately while native storage KEK caches propagate asynchronously (minutes to hours by engine, per [Part 2](pattern-b-sovereign-silo.md)) |
 
@@ -182,7 +182,7 @@ When **RetailStream** upgrades from Standard Pool to Enterprise Hybrid, **Contro
 
 ### Why Unidirectional `/28` Private Service Connect Beats VPC Peering
 
-Traditional VPC Network Peering hits operational walls quickly in multi-tenant B2B SaaS: it exposes broad subnet routing, hits per-VPC peering quota ceilings well before reaching hundreds of enterprise tenants, and fails whenever two enterprise customers use overlapping internal RFC 1918 address spaces (such as `10.40.0.0/20`). Pattern C replaces VPC Peering with **Private Service Connect (`PSC`)** paired with **Agent-to-Anywhere Egress Agent Gateway** screening (**Model Armor**, **Cloud DLP**, and **Memorystore** token-bucket bulkheads) and **context caching in Gemini** (as of November 2026, above the **4,096-token minimum** floor for immutable prefixes, delivering **up to a 90% discount on cached input tokens** per Google Cloud documentation):
+Traditional VPC Network Peering hits operational walls quickly in multi-tenant B2B SaaS: it exposes broad subnet routing, hits per-VPC peering quota ceilings well before reaching hundreds of enterprise tenants, and fails whenever two enterprise customers use overlapping internal RFC 1918 address spaces (such as `10.40.0.0/20`). Pattern C replaces VPC Peering with **Private Service Connect (`PSC`)** paired with **Agent-to-Anywhere Egress Agent Gateway** screening (**Model Armor**, **Cloud DLP**, and **Memorystore** token-bucket bulkheads) and **context caching in Gemini** (minimum immutable prefix thresholds vary by model generation, `2,048` / `4,096` / `6,144` tokens, delivering **up to 90%–95% discounts on cached input tokens** on supported Gemini models per Google Cloud documentation):
 
 - **Zero CIDR Collisions Across Enterprise Spokes:** Every spoke VPC can reuse the exact same internal subnet range (`10.40.0.0/20`) behind a producer `ServiceAttachment` (`connection_preference = "ACCEPT_MANUAL"`) backed by a `/28` PSC NAT subnet.
 - **Strictly Unidirectional Zero-Trust Initiation:** Connections initiate solely outbound from the Hub's PSC consumer endpoint into the target `ServiceAttachment`; a spoke network can never initiate reverse connections into the Hub or laterally into another customer's spoke.
@@ -196,11 +196,14 @@ Whether a tenant currently routes to `pool://` or `psc://`, the exact same 4-eng
 | **AlloyDB for PostgreSQL & Cloud SQL** | Pooled Standard tier uses transaction-scoped session claims under forced row-level security; graduated Enterprise spokes run dedicated CMEK clusters behind PSC `ServiceAttachment` endpoints with intra-tenant role/agent RBAC. |
 | **Spanner** | Pooled multi-tenant tables use **FGAC** and definer-rights views; Enterprise spokes route to dedicated regional CMEK instances or isolated databases without SQL rewrites. |
 | **Cloud Firestore** | Atomic Compare-And-Swap (`CAS`) transactions govern `route_epoch` cutover pointers alongside CMEK-encrypted per-tenant session collections. |
-| **BigQuery** | Pooled datasets enforce **Row-Level Access Policies** and policy tags; Enterprise spokes bind dedicated regional CMEK datasets for sovereign analytics and Zero-PII OpenTelemetry attribution. |
+| **BigQuery** | Pooled single-SA datasets use per-tenant datasets or gateway-enforced parameterized queries (since BigQuery RAPs filter by `SESSION_USER()`); Enterprise spokes bind dedicated regional CMEK datasets with `SESSION_USER()` RAPs and policy tags for sovereign analytics and Zero-PII OpenTelemetry attribution. |
 
-Even inside a single-tenant Enterprise PSC Spoke, keep **intra-tenant** `Tenant ∩ User ∩ Agent` row-level security enabled on **AlloyDB for PostgreSQL** under a non-bypass database role (defined in [hybrid_spoke_rbac_rls.sql](../pattern-c-hybrid-psc/solution-implementation/hybrid_spoke_rbac_rls.sql)) so a `read_only_analyst` can neither `UPDATE` nor `INSERT` episodic memories (*always pair a `PERMISSIVE` base policy with `AS RESTRICTIVE` policies for every granted write command; `RESTRICTIVE`-only tables return `0` rows in PostgreSQL*):
+Even inside a single-tenant Enterprise PSC Spoke, keep **intra-tenant** `Tenant ∩ User ∩ Agent` row-level security enabled on **AlloyDB for PostgreSQL** under a non-bypass LOGIN / IAM database role (defined in [hybrid_spoke_rbac_rls.sql](../pattern-c-hybrid-psc/solution-implementation/hybrid_spoke_rbac_rls.sql)) so a `read_only_analyst` can neither `INSERT`, `UPDATE`, nor `DELETE` episodic memories (*always pair a `PERMISSIVE` base policy with `AS RESTRICTIVE` policies covering `INSERT`, `UPDATE`, and `DELETE` alongside `REVOKE`/`GRANT`; `RESTRICTIVE`-only tables return `0` rows in PostgreSQL*):
 
 ```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+REVOKE ALL ON TABLE hybrid_spoke_episodic_memory FROM PUBLIC;
+GRANT SELECT, INSERT, UPDATE ON TABLE hybrid_spoke_episodic_memory TO cymbal_hybrid_mcp_app;
 ALTER TABLE hybrid_spoke_episodic_memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE hybrid_spoke_episodic_memory FORCE ROW LEVEL SECURITY;
 
@@ -219,7 +222,7 @@ CREATE POLICY spoke_memory_base_rls_policy ON hybrid_spoke_episodic_memory
     AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
   );
 
--- 2. RESTRICTIVE INSERT & UPDATE RBAC policies: block read_only_analyst mutations
+-- 2. RESTRICTIVE INSERT, UPDATE & DELETE RBAC policies: block read_only_analyst mutations
 CREATE POLICY spoke_memory_insert_rbac_policy ON hybrid_spoke_episodic_memory
   AS RESTRICTIVE
   FOR INSERT
@@ -242,6 +245,15 @@ CREATE POLICY spoke_memory_update_rbac_policy ON hybrid_spoke_episodic_memory
     AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
     AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
   );
+
+CREATE POLICY spoke_memory_delete_rbac_policy ON hybrid_spoke_episodic_memory
+  AS RESTRICTIVE
+  FOR DELETE
+  USING (
+    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
+    AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
+  );
 ```
 
 ### Putting It All Together: Zero-Downtime Live Tier Promotion Trace (`execute_zero_downtime_tier_upgrade`)
@@ -260,7 +272,7 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 | **4. Atomic Firestore CAS Flip** | Run a single **Cloud Firestore** CAS transaction flipping the tenant pointer from `pool://` to `psc://` (`route_epoch = N + 1`) and raising tier limits (`8,000` output token cap, regional CMEK Gemini) | Next turn's `ctx+jwt` routes immediately to the Spoke |
 | **5. Drain `epoch N` (`30s`) & Purge Pool** | Wait for in-flight `epoch N` turns to complete (`0` dropped sessions), then asynchronously tombstone and unlink residual pooled rows | Zero lost in-flight writes; tenant is 100% isolated in its Spoke |
 
-1. **Trigger Tier Upgrade & Serve Baseline Pool (`Step 1`):** RetailStream SREs sign in via Microsoft Entra ID (`Identity Platform + WIF`), verify `ctx+jwt`, and continue running turns against `pool://` while Terraform stamps `cymbal-retailstream-spoke-prod` and its `/28` PSC `ServiceAttachment`.
+1. **Trigger Tier Upgrade & Serve Baseline Pool (`Step 1`):** RetailStream SREs sign in via Microsoft Entra ID (**Customer BYO IdP Federation** via Cloud Identity Platform), verify `ctx+jwt`, and continue running turns against `pool://` while Terraform stamps `cymbal-retailstream-spoke-prod` and its `/28` PSC `ServiceAttachment`.
 2. **Start `SHADOW_SYNC` Dual-Writes (`Step 2`, `route_epoch = N`):** Calling `execute_zero_downtime_tier_upgrade` switches RetailStream's routing state to `SHADOW_SYNC`: active reads stay on Shared Pool while new session and memory writes dual-commit to both Pool and Spoke.
 3. **Backfill & Verify `100%` `SHA-256` Parity Gate (`Step 3`):** Historical rows and embeddings backfill over PSC under RetailStream's dedicated **Cloud KMS CMEK** key; canonical `SHA-256` digests are verified across Pool and Spoke, aborting fail-closed on any mismatch.
 4. **Keep In-Flight Turns Unpaused (`Step 4`):** Concurrent `epoch N` sessions keep executing cleanly while preflight PSC health and `HTTP 403` cross-spoke canary checks pass.
@@ -275,25 +287,25 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 > **Two Live Before-to-After Proof Pairs (`PC-BA-01` Atlassian Jira Cloud `3LO` Scoping & `PC-BA-02` Shared Hub VPC to Dedicated FinVault PSC Spoke VPC):** All `4` live `2880x1620` Retina captures below verify the scoping and network boundary behavior traced in Figure 2 (see the [Verification Atlas](saas-10-visual-verification-and-redteam-atlas.md) and [Part 3 Internal Implementation Guide](../docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md) for the complete cross-pattern proof ledger).
 
 #### Before: Unfiltered Atlassian Jira Cloud Board (`PC-BA-01`)
-**Provider:** Atlassian Jira Cloud (`gcp-team-sbiarllr.atlassian.net`) · **[Open Live Jira Board ↗](https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1)**
+**Provider:** Atlassian Jira Cloud (enterprise sandbox board)
 
 ![Pattern C BEFORE: Unfiltered live Atlassian Jira Cloud Scrum board on gcp-team-sbiarllr.atlassian.net exposing all 6 mixed tickets SCRUM-5 through SCRUM-10 across 4 columns.](../screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png)
 *PC-BA-01 BEFORE: Without per-user `3LO` OAuth and scope filtering, all 6 mixed issues (`SCRUM-5` through `SCRUM-10`) appear simultaneously across all 4 board columns.*
 
 #### After: Scoped `3LO` Jira Board View Isolating Authorized OAuth Issues (`PC-BA-01`)
-**Provider:** Atlassian Jira Cloud (`gcp-team-sbiarllr.atlassian.net`) · **Filter:** `textfields ~ "3LO*"` (`SCRUM-5` and `SCRUM-6`) · **[Open Live Jira Board ↗](https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1)**
+**Provider:** Atlassian Jira Cloud (enterprise sandbox board) · **Filter:** `textfields ~ "3LO*"` (`SCRUM-5` and `SCRUM-6`)
 
 ![Pattern C AFTER: Live Atlassian Jira Cloud board on gcp-team-sbiarllr.atlassian.net after applying 3LO scope filtering, showing strictly SCRUM-5 and SCRUM-6 while To Do, In Review, and Done show 0 issues.](../screenshots/verified-cloud-console/pattern_c_after_jira_3lo_scoped_issue.png)
 *PC-BA-01 AFTER: Scoped `3LO` filtering isolates `SCRUM-5` and `SCRUM-6` (`In Progress 2`, `0` issues in other columns), paired with server-side `3LO` (`BYO-OAuth`) and cross-spoke `HTTP 403` enforcement at the egress gateway.*
 
-#### Before: Shared Commercial Hub VPC & `/28` PSC NAT Subnet (`PC-BA-02`, `cymbal-ge-hub-2026`)
-**Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-hub-vpc`) · **[Open Live Hub VPC Subnets ↗](https://console.cloud.google.com/networking/networks/details/cymbal-pattern-c-hub-vpc?project=cymbal-ge-hub-2026)**
+#### Before: Shared Commercial Hub VPC & `/28` PSC NAT Subnet (`PC-BA-02`, `<HUB_PROJECT_ID>`)
+**Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-hub-vpc`)
 
 ![Pattern C BEFORE: Live Google Cloud VPC Subnets tab for cymbal-pattern-c-hub-vpc in cymbal-ge-hub-2026 showing cymbal-hub-app-us-west1 10.240.0.0/24 and cymbal-psc-nat-us-west1 10.240.10.0/28.](../screenshots/verified-cloud-console/pattern_c_before_shared_hub_vpc.png)
 *PC-BA-02 BEFORE: Standard accounts start in the shared Hub VPC (`cymbal-hub-app-us-west1` `10.240.0.0/24`; sandbox screenshot also displays `10.240.10.0/28`; in production PSC, the `/28` NAT subnet resides strictly in the Producer Spoke VPC alongside the `ServiceAttachment`).*
 
-#### After: Dedicated FinVault PSC Spoke VPC (`PC-BA-02`, `cymbal-ge-silo-2026`)
-**Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-finvault-spoke-vpc`) · **[Open Live Spoke VPC Subnets ↗](https://console.cloud.google.com/networking/networks/details/cymbal-pattern-c-finvault-spoke-vpc?project=cymbal-ge-silo-2026)**
+#### After: Dedicated FinVault PSC Spoke VPC (`PC-BA-02`, `<SPOKE_PROJECT_ID>`)
+**Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-finvault-spoke-vpc`)
 
 ![Pattern C AFTER: Live Google Cloud VPC Subnets tab for cymbal-pattern-c-finvault-spoke-vpc in sovereign project cymbal-ge-silo-2026 showing isolated subnet cymbal-finvault-spoke-us-west1 10.140.0.0/24.](../screenshots/verified-cloud-console/pattern_c_after_dedicated_finvault_spoke_vpc.png)
 *PC-BA-02 AFTER: Enterprise accounts route over unidirectional `/28` Private Service Connect into their isolated Spoke VPC (`10.140.0.0/24` in separate sandbox project `cymbal-ge-silo-2026`) with zero VPC peering.*
@@ -318,11 +330,10 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 
 By encoding tenant topology inside Cloud KMS-signed `ctx+jwt` claims and bridging over unidirectional **Private Service Connect**, SaaS providers graduate accounts from shared pooling to sovereign data spokes under a **shared responsibility model** (where Google Cloud secures the underlying managed services and PSC transport, while the SaaS provider and enterprise customers govern corporate IdPs, `BYO-OAuth` app credentials, spoke CMEK key lifecycles, `ACCEPT_MANUAL` producer approvals, IAM/RLS policies, and compliance sign-offs). For the companion runnable Pattern A pooled starter (`examples/pattern-a-pooled`) that extends cleanly across the Hybrid Bridge with zero application forks, see [Part 1](pattern-a-pooled.md).
 
-Deploy two isolated VPCs, a real Regional Internal Application Load Balancer + `/28` **Private Service Connect** `ServiceAttachment`, and live atomic **Cloud Firestore** CAS tier promotion in your own Google Cloud project with zero code edits ([examples/pattern-c-hybrid-psc/README.md](../examples/pattern-c-hybrid-psc/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/pattern-c-hybrid-psc)):
+Explore Google Cloud's public reference samples at [GoogleCloudPlatform/generative-ai](https://github.com/GoogleCloudPlatform/generative-ai), or deploy two isolated VPCs, a Regional Internal Application Load Balancer + `/28` **Private Service Connect** `ServiceAttachment`, and live atomic **Cloud Firestore** CAS tier promotion from this repository's companion starter ([examples/pattern-c-hybrid-psc/README.md](../examples/pattern-c-hybrid-psc/README.md)):
 
 ```bash
-git clone https://github.com/cloud-ai-fde/ge-blogs.git
-cd ge-blogs/examples/pattern-c-hybrid-psc
+cd examples/pattern-c-hybrid-psc
 ./deploy.sh    # Provisions Hub + Spoke VPCs, /28 PSC ServiceAttachment, Firestore router, and 3 Cloud Run services
 ./verify.sh    # Verifies live BEFORE (shared_pool) -> atomic Firestore CAS promotion -> AFTER (enterprise_spoke, 0 drops)
 ./destroy.sh   # Tears down all billable resources cleanly
@@ -339,7 +350,7 @@ cd ge-blogs/examples/pattern-c-hybrid-psc
 - [AlloyDB Customer-Managed Encryption Keys (CMEK)](https://cloud.google.com/alloydb/docs/cmek)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
-- [Context Caching in Gemini Overview](https://ai.google.dev/gemini-api/docs/caching)
+- [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching)
 
 ## What's next
 

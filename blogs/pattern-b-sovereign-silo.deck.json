@@ -6,7 +6,7 @@
     "Regulatory Sovereignty Mandates: Banking (OCC/FFIEC), healthcare (HIPAA), and public-sector auditors require zero shared compute or storage.",
     "80% Reusable Core, 20% Perimeter: Pattern B deploys the exact same 5-hop Python ADK runtime inside a dedicated per-tenant GCP project.",
     "Three Hardware Perimeter Walls: Every tenant silo is locked by mTLS + IAM PAB, a VPC Service Controls perimeter, and dedicated Cloud KMS CMEK.",
-    "Sub-60s Customer CMEK Kill-Switch: Disabling the tenant Cloud KMS key halts Agent Engine memory, AlloyDB reads, and GKE inference (`HTTP 423`).",
+    "Sub-60s Customer CMEK Kill-Switch: Disabling the tenant Cloud KMS key halts ADK Agent Runtime memory, AlloyDB reads, and GKE inference (`HTTP 423`).",
     "Verified 6/6 Sovereign Compliance Suite & Terraform Blueprint: Ships with automated dual-silo security tests (`FinVault` + `RetailStream`), a 4-stage onboarding provisioner, and a 1-click Terraform silo blueprint (`3.6`)."
   ],
   "tldrSpecs": [
@@ -27,7 +27,7 @@
     },
     {
       "stack": "Cloud KMS CMEK (finvault-silo-cmek / medcore-revoked-cmek) • Silo Enforcer",
-      "sla": "Deterministic HTTP 423 Locked Across Memory, AlloyDB & GKE Within 60 Seconds at Runtime (<=30s KMS Heartbeat + <5s Valkey UNLINK = 41.2s)",
+      "sla": "Deterministic HTTP 423 Locked Across Memory, AlloyDB & GKE Within 60 Seconds at Runtime (<=30s KMS Heartbeat + <5s Redis UNLINK = 41.2s)",
       "tag": "Customer CMEK Kill-Switch"
     },
     {
@@ -125,7 +125,7 @@
         ],
         [
           "Identity & perimeter walls",
-          "Cloud Armor WAF + IAP OIDC + RFC 8693 OBO & RFC 9449 DPoP tokens",
+          "Cloud Armor WAF + IAP OIDC + Cloud STS & RFC 9449 DPoP tokens",
           "Chrome Enterprise Premium mTLS cert pinning + IAM PAB + VPC Service Controls (`Restricted VIP`)",
           "Chrome Enterprise Premium mTLS + IAM PAB + VPC-SC + private GKE control plane (`172.16.0.2/28`)"
         ],
@@ -166,7 +166,7 @@
           "stage": "mTLS & IAM PAB",
           "title": "Client Certificate Pinning & Principal Access Boundary",
           "service": "Chrome Enterprise Premium mTLS • IAM PAB",
-          "mechanism": "Verifies the caller’s X.509 client certificate SHA-256 fingerprint and evaluates IAM Principal Access Boundary policies before minting a silo-scoped OBO/DPoP token.",
+          "mechanism": "Verifies the caller’s X.509 client certificate SHA-256 fingerprint and evaluates IAM Principal Access Boundary policies before minting a silo-scoped DPoP + 3LO token.",
           "invariant": "mTLS cert_sha256 Match + PAB Project == cymbal-{tenant}-silo-prod",
           "gate": "HTTP 401 on Unpinned Cert • HTTP 403 on Cross-Silo Principal"
         },
@@ -174,7 +174,7 @@
           "hop": "HOP 02",
           "stage": "Silo Catalog & VPC-SC",
           "title": "Project-Scoped Agent Registry & VPC-SC Ingress Check",
-          "service": "Agent Engine Registry • VPC-SC",
+          "service": "Agent Registry • VPC-SC",
           "mechanism": "Combines VPC Service Controls perimeter validation with Hop 2 Agent Registry filtering so only connectors and agents provisioned inside the tenant silo can resolve.",
           "invariant": "VPC-SC Perimeter Match + Silo-Local MCP & Agent Endpoints",
           "gate": "HTTP 403 VPC_SC_VIOLATION on External Project Resource Call"
@@ -390,9 +390,9 @@
       "totalSlides": 12,
       "title": "Act II (Level 3 Zoom) · 5-Actor Chronological Request Lifeline",
       "whyHere": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.",
-      "whatIsHappening": "This timeline walks through the single most important compliance test for any regulated customer: what happens chronologically across our five system actors the moment a customer security officer revokes or disables their Cloud KMS encryption key. Watch Steps 1 through 6: within seconds of the customer flipping their key switch, our background health probe detects the revocation, immediately flushes the customer’s active L1 memory cache in Valkey, terminates in-flight agent reasoning, and returns a deterministic HTTP 423 Locked status on every subsequent call.",
+      "whatIsHappening": "This timeline walks through the single most important compliance test for any regulated customer: what happens chronologically across our five system actors the moment a customer security officer revokes or disables their Cloud KMS encryption key. Watch Steps 1 through 6: within seconds of the customer flipping their key switch, our background health probe detects the revocation, immediately flushes the customer’s active L1 memory cache in Redis, terminates in-flight agent reasoning, and returns a deterministic HTTP 423 Locked status on every subsequent call.",
       "whatComesNext": "Having watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7.",
-      "fullText": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.\n\nThis timeline walks through the single most important compliance test for any regulated customer: what happens chronologically across our five system actors the moment a customer security officer revokes or disables their Cloud KMS encryption key. Watch Steps 1 through 6: within seconds of the customer flipping their key switch, our background health probe detects the revocation, immediately flushes the customer’s active L1 memory cache in Valkey, terminates in-flight agent reasoning, and returns a deterministic HTTP 423 Locked status on every subsequent call.\n\nHaving watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7."
+      "fullText": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.\n\nThis timeline walks through the single most important compliance test for any regulated customer: what happens chronologically across our five system actors the moment a customer security officer revokes or disables their Cloud KMS encryption key. Watch Steps 1 through 6: within seconds of the customer flipping their key switch, our background health probe detects the revocation, immediately flushes the customer’s active L1 memory cache in Redis, terminates in-flight agent reasoning, and returns a deterministic HTTP 423 Locked status on every subsequent call.\n\nHaving watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7."
     },
     {
       "slide": 7,
@@ -408,9 +408,9 @@
       "totalSlides": 12,
       "title": "Act III · Deterministic Fail-Closed Circuit Breakers & Recovery Loop",
       "whyHere": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?",
-      "whatIsHappening": "Here is the complete closed-loop circuit breaker and Day-2 recovery flow for Pattern B. When a customer triggers their Cloud KMS kill-switch, or when VPC Service Controls detects an anomalous egress attempt, the circuit breaker trips closed in under sixty seconds, purging volatile Valkey caches and locking AlloyDB and BigQuery reads. Just as importantly for operations teams, look at the green recovery path at the bottom: once the customer’s security team re-enables their KMS key, our SRE health probe verifies key availability and lazily re-hydrates the cache from encrypted storage with zero manual intervention.",
+      "whatIsHappening": "Here is the complete closed-loop circuit breaker and Day-2 recovery flow for Pattern B. When a customer triggers their Cloud KMS kill-switch, or when VPC Service Controls detects an anomalous egress attempt, the circuit breaker trips closed in under sixty seconds, purging volatile Redis caches and locking AlloyDB and BigQuery reads. Just as importantly for operations teams, look at the green recovery path at the bottom: once the customer’s security team re-enables their KMS key, our SRE health probe verifies key availability and lazily re-hydrates the cache from encrypted storage with zero manual intervention.",
       "whatComesNext": "Now that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them.",
-      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nHere is the complete closed-loop circuit breaker and Day-2 recovery flow for Pattern B. When a customer triggers their Cloud KMS kill-switch, or when VPC Service Controls detects an anomalous egress attempt, the circuit breaker trips closed in under sixty seconds, purging volatile Valkey caches and locking AlloyDB and BigQuery reads. Just as importantly for operations teams, look at the green recovery path at the bottom: once the customer’s security team re-enables their KMS key, our SRE health probe verifies key availability and lazily re-hydrates the cache from encrypted storage with zero manual intervention.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
+      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nHere is the complete closed-loop circuit breaker and Day-2 recovery flow for Pattern B. When a customer triggers their Cloud KMS kill-switch, or when VPC Service Controls detects an anomalous egress attempt, the circuit breaker trips closed in under sixty seconds, purging volatile Redis caches and locking AlloyDB and BigQuery reads. Just as importantly for operations teams, look at the green recovery path at the bottom: once the customer’s security team re-enables their KMS key, our SRE health probe verifies key availability and lazily re-hydrates the cache from encrypted storage with zero manual intervention.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
     },
     {
       "slide": 9,

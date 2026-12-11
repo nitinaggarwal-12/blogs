@@ -104,8 +104,8 @@
   <text x="441" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">API Ingress (opt. CTA) + Egress GW, AI GW (Apigee/LiteLLM) -&gt; Model Garden,</text>
   <text x="441" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Brain &amp; Hands, Firestore (opt. Managed), MCP &amp; DBs</text>
   <line x1="434" y1="156" x2="434" y2="202" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="797" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Shared-role PG RLS (PERMISSIVE + RESTRICTIVE), Spanner DEFINER views, BQ lookup RAP,</text>
-  <text x="797" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">ABAC/CAB, app-layer AEAD + shared KMS DEKs</text>
+  <text x="797" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Shared-role PG RLS (PERMISSIVE + RESTRICTIVE), Spanner DEFINER views, BQ views/RAP,</text>
+  <text x="797" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">GCS CAB, app-layer AEAD + shared KMS DEKs</text>
   <line x1="790" y1="156" x2="790" y2="202" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="1195" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Standard &amp; commercial SaaS tiers optimizing density, unit economics, and</text>
   <text x="1195" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">single-fleet CI/CD; no regulatory ban on shared compute or DB</text>
@@ -175,7 +175,7 @@
   <line x1="56" y1="427" x2="882" y2="427" stroke="#E2E8F0" stroke-width="0.8"/>
   <rect x="57" y="428" width="166" height="43" fill="#E8F0FD"/>
   <text x="63" y="446.1" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">Root Orchestrator</text>
-  <text x="63" y="456.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">(ADK 2.0)</text>
+  <text x="63" y="456.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">(ADK)</text>
   <text x="231" y="446.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Plans turns, loads SKILL.md + GCS skill.yaml,</text>
   <text x="231" y="456.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">forwards A2A tasks to specialists</text>
   <line x1="224" y1="427" x2="224" y2="472" stroke="#E2E8F0" stroke-width="0.8"/>
@@ -205,7 +205,7 @@
   <text x="63" y="536.1" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#8B6200">Private Tenant</text>
   <text x="63" y="546.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#8B6200">Agents (A2A)</text>
   <text x="231" y="536.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Customer-authored specialist agents published via</text>
-  <text x="231" y="546.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">static /.well-known/agent.json</text>
+  <text x="231" y="546.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">static /.well-known/agent-card.json</text>
   <line x1="224" y1="517" x2="224" y2="562" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="481" y="536.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Private GCS skill.yaml manifest; 0</text>
   <text x="481" y="546.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">cross-tenant discovery or invocation</text>
@@ -246,7 +246,7 @@
   <rect x="57" y="653" width="166" height="43" fill="#FCE8E7"/>
   <text x="63" y="671.1" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#942020">Auth Manager (↔)</text>
   <text x="63" y="681.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#942020">+ Egress Gateway</text>
-  <text x="231" y="671.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A2A Token Broker (Cloud STS + 3LO OBO) paired with</text>
+  <text x="231" y="671.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A2A Token Broker (Cloud STS + 3LO OAuth) paired with</text>
   <text x="231" y="681.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">outbound Egress Agent Gateway PEP</text>
   <line x1="224" y1="652" x2="224" y2="697" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="481" y="671.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Monotonic privilege drop + SPIFFE mTLS; Model</text>
@@ -303,7 +303,7 @@
   <rect data-node-id="rot_note" x="926" y="634" width="618" height="64" rx="6" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="936.0" y="656.0" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#1B632E">Rule of Thumb · Start Small, Graduate Live (Zero Code Rewrites):</text>
   <text x="936.0" y="670.9" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">Default new commercial tenants to Pattern A (Pool). Promote to C1 or C2 via atomic Firestore CAS route_epoch when contracts require CMEK/PSC,</text>
-  <text x="936.0" y="683.7" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">or stamp Pattern B when regulators forbid shared compute · reusing the exact same ADK 2.0 agents, A2A JSON cards &amp; MCP schemas.</text>
+  <text x="936.0" y="683.7" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">or stamp Pattern B when regulators forbid shared compute · reusing the exact same ADK agents, A2A JSON cards &amp; MCP schemas.</text>
   <rect data-node-id="legend_box" x="42" y="740" width="1516" height="72" rx="8" fill="#F8F9FB" stroke="#D8DEE6" stroke-width="1"/>
   <text x="56" y="758" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Google Cloud Architecture &amp; Tenancy Legend:</text>
   <rect x="56" y="768" width="12" height="12" rx="3" fill="#E7F4EA" stroke="#529361" stroke-width="1.2"/>

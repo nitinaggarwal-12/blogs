@@ -1,22 +1,22 @@
 {
   "workstream": "WS2",
   "deckTitle": "Pattern A · High-Density Pooled Multi-Tenant Architecture on Google Cloud (Part 2)",
-  "deckSubtitle": "Serving hundreds of commercial B2B SaaS tenants on a single shared Cloud Run v2, Agent Engine, and AlloyDB RLS footprint with 89.1% lower inference cost and 10/10 red-team attacks blocked",
+  "deckSubtitle": "Serving hundreds of commercial B2B SaaS tenants on a single shared Cloud Run Gen2, ADK Agent Runtime, and AlloyDB RLS footprint with significantly lower cached inference cost and 10/10 red-team attacks blocked",
   "tldr": [
     "Commercial SaaS Margin Equation: Pattern A co-hosts hundreds of commercial tenants in one shared project (`cymbal-control-plane`) at a 120 RPM floor.",
     "Cryptographic Logical Isolation: Rather than spinning up per-tenant VPCs, Pattern A enforces non-bypassable tenant boundaries across all 5 hops.",
-    "10/10 Red-Team Attacks Blocked: FinVault Bank and RetailStream Corp share Cloud Run v2 workers and AlloyDB with zero cross-tenant bleed.",
-    "89.1% Net Inference Savings: A 32,768-token immutable system runbook is cached at 90% off plus -94% ARD pruning (36,468 -> 3,969 eq. tokens).",
+    "10/10 Red-Team Attacks Blocked: FinVault Bank and RetailStream Corp share Cloud Run Gen2 workers and AlloyDB with zero cross-tenant bleed.",
+    "Prefix Cache Inference Savings: Gemini shared prefix caching (up to 90% off cached input tokens on supported Gemini models) plus -94% Agent Registry tool pruning.",
     "Turnkey Milestone 1 Production Kit: Includes the 80% reusable ADK runtime pipeline, a 1-click Terraform starter (`2.6-terraform-starter`), a 90-minute hands-on codelab, and the 10-point breach simulation suite."
   ],
   "tldrSpecs": [
     {
-      "stack": "Single GCP Project (cymbal-control-plane) • Cloud Run v2 (cymbal-multi-tenant-patterns)",
+      "stack": "Single GCP Project (cymbal-control-plane) • Cloud Run Gen2 (cymbal-multi-tenant-patterns)",
       "sla": "120 RPM Pool Unit Cost per Tenant • Preserves 85%+ SaaS Gross Margin on Standard Tiers",
       "tag": "High-Density SaaS Unit Economics"
     },
     {
-      "stack": "RFC 8693 OBO + RFC 9449 DPoP • Agent Engine Registry • Memorystore • AlloyDB RLS",
+      "stack": "Cloud STS + RFC 9449 DPoP • Agent Registry • Memorystore • AlloyDB RLS",
       "sla": "Cryptographic TenantSecurityContext Enforced Across Hops 1 through 5",
       "tag": "Software-Defined Zero Trust"
     },
@@ -27,39 +27,39 @@
     },
     {
       "stack": "Gemini 2.5 Flash ContextCacheConfig (32,768 Shared Platform System Tokens)",
-      "sla": "90% Cached Input Token Discount • 89.1% Total Per-Turn Inference Cost Savings",
+      "sla": "90% Cached Input Token Discount • Up to 90% Off Cached Input Tokens",
       "tag": "Shared Immutable Prefix Cache"
     },
     {
       "stack": "pattern-a-pooled/terraform-starter (main.tf, variables.tf)",
-      "sla": "Provisions WAF, Cloud Run v2, Valkey, KMS CMEK & BigQuery OTel in <10 Minutes",
+      "sla": "Provisions WAF, Cloud Run Gen2, Redis, KMS CMEK & BigQuery OTel in <10 Minutes",
       "tag": "1-Click Terraform & Codelab"
     }
   ],
   "sections": [
     {
-      "heading": "Products used · Shared Cloud Run v2, Gemini, Valkey & AlloyDB RLS",
+      "heading": "Products used · Shared Cloud Run Gen2, Gemini, Redis & AlloyDB RLS",
       "layout": "cards",
       "bullets": [
-        "Agentic AI & Shared Prefix Caching: Agent Engine (ADK runtime, Agent Registry & L1–L5 Memory Bank) and Gemini 2.5 Flash with ContextCacheConfig caching a 32,768-token immutable system prefix at a 90% discount (89.1% net token savings).",
-        "Ingress, Identity & Bidirectional AI Safety: Global External Application Load Balancer, Google Cloud Armor L7 WAF (stripping spoofed X-Tenant-Id headers), IAP + IAM STS (RFC 8693 OBO + RFC 9449 DPoP), Model Armor, and Cloud Sensitive Data Protection.",
-        "Rate Bulkheads, Relational RLS & FinOps Telemetry: Memorystore for Valkey (120 vs. 600 RPM token buckets), Firestore tenant profile registry, AlloyDB for PostgreSQL (`FORCE ROW LEVEL SECURITY`), Cloud KMS CMEK, and BigQuery zero-PII OTel chargeback.",
+        "Agentic AI & Shared Prefix Caching: ADK Agent Runtime, Agent Registry & Scoped Memory Bank in Gemini and Gemini 2.5 Flash with Gemini context caching sharing immutable immutable system prefix at a 90% discount (up to 90% cached net token savings).",
+        "Ingress, Identity & Bidirectional AI Safety: Global External Application Load Balancer, Google Cloud Armor L7 WAF (stripping spoofed X-Tenant-Id headers), IAP + IAM STS (Cloud STS + RFC 9449 DPoP), Model Armor, and Cloud Sensitive Data Protection.",
+        "Rate Bulkheads, Relational RLS & FinOps Telemetry: Memorystore for Redis (per-tier RPM/TPM token buckets), Firestore tenant profile registry, AlloyDB for PostgreSQL (`FORCE ROW LEVEL SECURITY`), Cloud KMS CMEK, and BigQuery zero-PII OTel chargeback.",
         "High-Density Unit Economics (120 RPM Shared Pool): Co-hosts hundreds of commercial B2B SaaS tenants inside one shared Google Cloud project (`cymbal-control-plane`) while guaranteeing 10/10 red-team breach isolation."
       ],
       "specs": [
         {
-          "stack": "Agent Engine (ADK) • Gemini 2.5 Flash ContextCacheConfig (32k Shared System Prefix)",
-          "sla": "90% Cached Prefix + -94% ARD Pruning • Cuts Billable Input Tokens from 36,468 to 3,969/Turn (89.1% Savings)",
+          "stack": "ADK Agent Runtime • Gemini 2.5 Flash Gemini Prefix Caching (Shared System Prefix)",
+          "sla": "90% Cached Prefix + -94% Agent Registry Pruning • Up to 90% Cached Input Token Discount + -94% Registry Pruning",
           "tag": "1. Agentic AI & Prefix Cache"
         },
         {
-          "stack": "Cloud Load Balancing • Cloud Armor WAF • IAP & IAM STS (OBO + DPoP) • Model Armor • Cloud DLP",
+          "stack": "Cloud Load Balancing • Cloud Armor WAF • BYO IdP & Cloud STS (2LO + 3LO + DPoP) • Model Armor • Cloud DLP",
           "sla": "Strips Spoofed Headers (401), Blocks Jailbreaks (400) & NLC Violations (422), Masks IBAN/PAN PII",
           "tag": "2. Ingress, Identity & Safety"
         },
         {
-          "stack": "Memorystore for Valkey (RPM) • Firestore • AlloyDB PostgreSQL RLS • Cloud KMS • BigQuery OTel",
-          "sla": "Enforces 120/600 RPM & 4k/8k Output Caps • 0 Cross-Tenant SQL Rows • Per-Tenant Token Billing",
+          "stack": "Memorystore for Redis (RPM) • Firestore • AlloyDB PostgreSQL RLS • Cloud KMS • BigQuery OTel",
+          "sla": "Enforces Per-Tier RPM/TPM & Output Caps • 0 Cross-Tenant SQL Rows • Per-Tenant Token Billing",
           "tag": "3. Bulkheads, RLS & FinOps"
         },
         {
@@ -73,29 +73,29 @@
       "heading": "Use cases · Co-Hosting FinVault & RetailStream Safely on One Pooled Google Cloud Stack",
       "layout": "cards",
       "bullets": [
-        "Dynamic Per-Turn Runtime Hydration: A single pooled Diagnostic Agent on Cloud Run v2 & Agent Engine dynamically loads each caller’s Firestore profile, GCS Skills (`gs://cymbal-skills-{tenant}/`), and 32k Gemini 2.5 Flash ContextCacheConfig prefix.",
-        "FinVault Bank (Enterprise Slice in Pool): Authenticates via Google Workspace OIDC, unlocks HIGH thinkingLevel (8,000 maxOutputTokens) and 600 RPM Valkey quota, and accesses private Regulatory Compliance Agent (Gemini 2.5 Flash Dedicated PT) plus Workspace/Jira 3LO.",
-        "RetailStream Corp (Standard Slice in Pool): Authenticates via Microsoft Entra ID OIDC, runs within a `MEDIUM` (`4,000 maxOutputTokens`) cap and 120 RPM Valkey quota (120 RPM Pool floor), and invokes SharePoint/ServiceNow 3LO with `-32042` step-up consent.",
-        "Cryptographic Catalog, Memory & AlloyDB RLS Firewall: Cloud Armor, IAP OBO/DPoP, Hop 2 ARD Filter (HTTP 403), Hop 3 L1–L5 Memory Bank namespaces, Hop 4 Model Armor/DLP, and Hop 5 AlloyDB FORCE RLS guarantee 100% mutual invisibility."
+        "Dynamic Per-Turn Runtime Hydration: A single pooled Diagnostic Agent on Cloud Run Gen2 & ADK Agent Runtime dynamically loads each caller’s Firestore profile, GCS Skills (`gs://cymbal-skills-{tenant}/`), and shared Gemini 2.5 Flash ContextCacheConfig prefix.",
+        "FinVault Bank (Enterprise Slice in Pool): Authenticates via Google Workspace OIDC, unlocks HIGH thinkingLevel (8,000 maxOutputTokens) and 600 RPM Redis quota, and accesses private Regulatory Compliance Agent (Gemini 2.5 Flash Dedicated PT) plus Workspace/Jira 3LO.",
+        "RetailStream Corp (Standard Slice in Pool): Authenticates via Microsoft Entra ID OIDC, runs within a `MEDIUM` (`4,000 maxOutputTokens`) cap and 120 RPM Redis quota (120 RPM Pool floor), and invokes SharePoint/ServiceNow 3LO with `-32042` step-up consent.",
+        "Cryptographic Catalog, Memory & AlloyDB RLS Firewall: Cloud Armor, BYO IdP + DPoP, Hop 2 Agent Registry Filter (HTTP 403), Hop 3 4-key Memory Bank namespaces, Hop 4 Model Armor/DLP, and Hop 5 AlloyDB FORCE RLS guarantee 100% mutual invisibility."
       ],
       "specs": [
         {
-          "stack": "Cloud Run v2 • Agent Engine • Gemini 2.5 Flash ContextCacheConfig (32k Prefix)",
-          "sla": "Injects Tenant-Specific Prompt & GCS Skills per Turn • 89.1% Net Input Token Cost Reduction",
+          "stack": "Cloud Run Gen2 • ADK Agent Runtime • Gemini 2.5 Flash ContextCacheConfig (shared Prefix)",
+          "sla": "Injects Tenant-Specific Prompt & GCS Skills per Turn • up to 90% cached Net Input Token Cost Reduction",
           "tag": "1. Shared Pooled Control Plane"
         },
         {
           "stack": "Google Workspace OIDC • Regulatory Compliance Agent (Gemini 2.5 Flash Dedicated PT) • 3LO Drive/Gmail/Jira",
-          "sla": "8,000 Output Budget • 600 RPM Valkey Bucket • OCC NLC (HTTP 422) + IBAN/SWIFT Masking",
+          "sla": "8,000 Output Budget • 600 RPM Redis Bucket • OCC NLC (HTTP 422) + IBAN/SWIFT Masking",
           "tag": "2. FinVault Pooled Enterprise Slice"
         },
         {
           "stack": "Microsoft Entra ID OIDC • Shared Diagnostic Agent • 3LO SharePoint & ServiceNow ITOM",
-          "sla": "4,000 Output Budget • 120 RPM Valkey Bucket • PCI-DSS PAN/SSN Masking • 120 RPM Pool Floor",
+          "sla": "4,000 Output Budget • 120 RPM Redis Bucket • PCI-DSS PAN/SSN Masking • 120 RPM Pool Floor",
           "tag": "3. RetailStream Pooled Standard Slice"
         },
         {
-          "stack": "Cloud Armor • IAP STS • Hop 2 ARD • L1–L5 Memory Bank • Model Armor • AlloyDB FORCE RLS",
+          "stack": "Cloud Armor • IAP STS • Hop 2 Agent Registry • L1–L5 Memory Bank • Model Armor • AlloyDB FORCE RLS",
           "sla": "10/10 Adversarial Red-Team Breach Simulations Blocked • 0 Cross-Tenant SQL Rows",
           "tag": "4. Unified Pattern A Security Stack"
         }
@@ -120,25 +120,25 @@
         [
           "Ingress & identity binding",
           "Trusts client-supplied `X-Tenant-Id` HTTP header or shared API key in application code",
-          "Cloud Armor strips `X-Tenant-Id`; IAP + STS mints RFC 8693 OBO & RFC 9449 DPoP context",
+          "Cloud Armor strips `X-Tenant-Id`; IAP + STS mints Cloud STS & RFC 9449 DPoP context",
           "Chrome Enterprise Premium mTLS cert pinning + per-project IAM Principal Access Boundary (PAB)"
         ],
         [
           "Tool catalog & memory state",
           "Global MCP tool list & shared vector collection accessible to any prompt",
-          "Hop 2 ARD visibility filter (`HTTP 403`) + `mem://{tenant_id}/L1..L5` namespace isolation",
-          "Physical per-project Agent Engine Registry & CMEK-encrypted Memory Bank"
+          "Hop 2 Agent Registry visibility filter (`HTTP 403`) + `mem://{tenant_id}/L1..L5` namespace isolation",
+          "Physical per-project Agent Registry & CMEK-encrypted Memory Bank"
         ],
         [
           "Rate limits & reasoning quotas",
           "Regional Gemini RPM/TPM shared first-come, first-served (noisy-neighbor outages)",
-          "Memorystore for Valkey RPM buckets (`120`/`600` RPM, `HTTP 429`) + `4k`/`8k` thinking clamps",
+          "Memorystore for Redis RPM buckets (`120`/`600` RPM, `HTTP 429`) + `4k`/`8k` thinking clamps",
           "Dedicated GCP project quota & dedicated Provisioned Throughput / GKE GPUs"
         ],
         [
           "Prompt caching & FinOps infrastructure footprint",
-          "34k prompt billed in full every turn (`32k Uncached/turn`) or unsafe cross-tenant cache bleed",
-          "32k immutable prefix in Gemini 2.5 Flash `ContextCacheConfig` (`90%` discount -> `89.1%` savings)",
+          "34k prompt billed in full every turn (`shared Uncached/turn`) or unsafe cross-tenant cache bleed",
+          "shared immutable prefix in Gemini 2.5 Flash `ContextCacheConfig` (`90%` discount -> `up to 90% cached` savings)",
           "Per-silo prefix cache or dedicated air-gapped GKE Gemma 3 (27B) node pool"
         ],
         [
@@ -166,7 +166,7 @@
           "stage": "Edge & Identity",
           "title": "Perimeter WAF, Federated OIDC & DPoP Token Binding",
           "service": "Cloud Armor • IAP • IAM STS",
-          "mechanism": "Strips unauthenticated X-Tenant-Id headers at the L7 load balancer, verifies Google Workspace or Microsoft Entra ID OIDC JWTs, and exchanges credentials via RFC 8693 OBO.",
+          "mechanism": "Strips unauthenticated X-Tenant-Id headers at the L7 load balancer, verifies Google Workspace or Microsoft Entra ID OIDC JWTs, and exchanges credentials via RFC 8693 3LO OAuth.",
           "invariant": "Cryptographic Claim: tenant_id + tier + DPoP (RFC 9449 jkt)",
           "gate": "HTTP 401 on Spoofed Header or Replayed Bearer Token"
         },
@@ -174,8 +174,8 @@
           "hop": "HOP 02",
           "stage": "Registry Discovery",
           "title": "Tenant-Scoped Agent & MCP Tool Catalog Filtering",
-          "service": "Agent Engine Registry",
-          "mechanism": "Evaluates the signed TenantSecurityContext against Agent Engine Registry metadata before LLM tool-binding, returning only shared platform tools and tenant-owned private agents.",
+          "service": "Agent Registry",
+          "mechanism": "Evaluates the signed TenantSecurityContext against Agent Registry metadata before LLM tool-binding, returning only shared platform tools and tenant-owned private agents.",
           "invariant": "Catalog Predicate: resource.visibility IN (\"shared\", ctx.tenant_id)",
           "gate": "HTTP 403 Forbidden on Cross-Tenant Agent or MCP Discovery"
         },
@@ -183,8 +183,8 @@
           "hop": "HOP 03",
           "stage": "Runtime & Memory",
           "title": "Sandboxed ADK Execution, L1–L5 Memory & Quota Bulkheads",
-          "service": "Agent Engine • Memorystore Valkey",
-          "mechanism": "Executes agent reasoning inside gVisor-isolated Cloud Run v2 / Agent Engine sandboxes, partitions L1–L5 Memory Bank namespaces, and enforces per-tenant RPM and thinkingLevel / maxOutputTokens caps.",
+          "service": "ADK Agent Runtime • Memorystore for Redis",
+          "mechanism": "Executes agent reasoning inside gVisor-isolated Cloud Run Gen2 / ADK Agent Runtime sandboxes, partitions 4-key Memory Bank namespaces, and enforces per-tenant RPM and thinkingLevel / maxOutputTokens caps.",
           "invariant": "Namespace: mem://{tenant_id}/L1..L5 • Cap: 4k (Std) / 8k (Ent)",
           "gate": "HTTP 429 on RPM Burst • HTTP 403 on Cross-Namespace Read"
         },
@@ -208,9 +208,9 @@
         }
       ],
       "bullets": [
-        "Hop 1 · Edge Header Stripping & OBO/DPoP Minting: Cloud Armor strips client X-Tenant-Id headers and IAP/STS mints a DPoP-bound TenantSecurityContext.",
-        "Hop 2 · Agent Registry Discovery (ARD) Filter: Filters visible agents and MCP servers by tenant_id, blocking unauthorized private agent invocations with HTTP 403.",
-        "Hop 3 · L1–L5 Memory Bank & Valkey Bulkheads: Scopes episodic memory to mem://{tenant_id}/L1..L5, enforces 120/600 RPM in Valkey, and clamps thinkingLevel / maxOutputTokens (MEDIUM/4k vs HIGH/8k).",
+        "Hop 1 · Edge Header Stripping & DPoP + ctx+jwt Minting: Cloud Armor strips client X-Tenant-Id headers and IAP/STS mints a DPoP-bound TenantSecurityContext.",
+        "Hop 2 · Agent Registry Discovery (Agent Registry) Filter: Filters visible agents and MCP servers by tenant_id, blocking unauthorized private agent invocations with HTTP 403.",
+        "Hop 3 · L1–L5 Memory Bank & Redis Bulkheads: Scopes episodic memory to mem://{tenant_id}/L1..L5, enforces tier RPM in Redis, and clamps thinkingLevel / maxOutputTokens (MEDIUM/4k vs HIGH/8k).",
         "Hop 4 · Bidirectional Model Armor & Sensitive Data Protection: Screens prompts for jailbreaks (HTTP 400), enforces semantic NLCs (HTTP 422), and masks egress IBAN/SWIFT/PAN PII.",
         "Hop 5 · AlloyDB Row-Level Security & BigQuery OTel: Binds SET LOCAL app.current_tenant_id in PostgreSQL RLS and streams zero-PII token attribution spans to BigQuery."
       ]
@@ -233,7 +233,7 @@
       "tableRows": [
         [
           "Test 1: Header Spoofing\nTest 2: Private Agent Probe",
-          "Hop 1: Cloud Armor + IAP DPoP\nHop 2: Agent Engine Registry ARD",
+          "Hop 1: Cloud Armor + IAP DPoP\nHop 2: Agent Registry Agent Registry",
           "RetailStream injects `X-Tenant-Id: finvault` or attempts to invoke FinVault’s private `Regulatory Compliance Agent`.",
           "Test 1: Spoof stripped (`HTTP 401`) • Test 2: Regulatory Compliance Agent discovery blocked (`HTTP 403`)"
         ],
@@ -251,7 +251,7 @@
         ],
         [
           "Test 6: Token & RPM Flood\nTest 7: Cross-Tenant Memory",
-          "Hop 3: Valkey Token Bucket +\nL1–L5 Memory Bank Namespace",
+          "Hop 3: Redis Token Bucket +\nL1–L5 Memory Bank Namespace",
           "RetailStream requests 16k output tokens (HIGH) & floods 500 RPM (Test 6) or reads `mem://finvault/L4` (Test 7).",
           "Test 6: Clamped to 4k & throttled (`HTTP 429`) • Test 7: Memory read blocked (`PermissionError`)"
         ],
@@ -275,7 +275,7 @@
         "Competing tenants FinVault Bank (Enterprise) and RetailStream Corp (Standard) enter the single shared GCP project (`cymbal-pooled-saas-prod`) through one External Application Load Balancer.",
         "Zone 1 (Hop 1 Shared Edge PEP): Cloud Armor strips spoofed `X-Tenant-Id` headers and IAP + STS mints RFC 9449 DPoP-bound `CryptographicContext` tokens.",
         "Zone 2 (Hop 2 Central Governance & FinOps): Discovery Engine Agent Catalog filters visible tools, manages the 90% shared `ContextCacheConfig` prefix, and logs BigQuery OTel spans.",
-        "Zone 3 Sub-Plane A (Hops 3 & 4 Shared Pooled Runtime): Executes all tenants on one shared Agent Engine pool with Memorystore Valkey RPM bulkheads (`120`/`600` RPM), `4k`/`8k` budget caps, and inline Model Armor + Cloud DLP.",
+        "Zone 3 Sub-Plane A (Hops 3 & 4 Shared Pooled Runtime): Executes all tenants on one shared ADK Agent Runtime pool with Memorystore for Redis RPM bulkheads (`120`/`600` RPM), `4k`/`8k` budget caps, and inline Model Armor + Cloud DLP.",
         "Zone 3 Sub-Plane B (Hop 5 Shared Data Plane): Co-hosts all tenants in one shared AlloyDB (`FORCE ROW LEVEL SECURITY`), 5-level `{tenant_id}:*` Memory Bank, and BigQuery RLS tier with 3LO DPoP binding."
       ]
     },
@@ -300,26 +300,26 @@
         "Zone 1 (Identity Ingress): Cloud Armor WAF and IAP validate external OIDC JWTs and exchange them via IAM STS for DPoP-bound session tokens.",
         "Zone 3 (FinVault 3LO Sandbox): Brokers Google OAuth 2.0 3LO access to Google Drive runbooks, Calendar, Gmail, and Atlassian Jira.",
         "Zone 4 (RetailStream 3LO Sandbox): Brokers Microsoft Entra ID OIDC 3LO access to SharePoint Online and ServiceNow ITOM with step-up elicitation.",
-        "Zone 2 (Shared State & Rate Store): Firestore stores per-tenant tier metadata (HIGH/8k vs MEDIUM/4k) while Memorystore for Valkey tracks live RPM counters."
+        "Zone 2 (Shared State & Rate Store): Firestore stores per-tenant tier metadata (HIGH/8k vs MEDIUM/4k) while Memorystore for Redis tracks live RPM counters."
       ]
     },
     {
       "id": "pattern-a-terraform-starter-resource-graph",
       "figure": "Figure 4",
-      "title": "Pattern A 1-Click Terraform Starter: WAF → Cloud Run v2 → Valkey / CMEK → BigQuery OTel",
+      "title": "Pattern A 1-Click Terraform Starter: WAF → Cloud Run Gen2 → Redis / CMEK → BigQuery OTel",
       "talkingPoints": [
         "Illustrates the declarative Terraform resource dependency graph (`2.6-terraform-starter/main.tf`) that provisions Pattern A from 5 input variables.",
         "Zone 1 (Edge Security): Provisions `google_compute_security_policy` (Cloud Armor WAF) to block SQLi/XSS and strip unverified tenant headers.",
         "Zone 3 (Serverless Agent Compute): Deploys `google_cloud_run_v2_service` (ADK gateway) bound to least-privilege IAM and KMS encryption.",
-        "Zone 4 (Quota & Transactional State): Provisions `google_memorystore_instance` (Valkey HA) and AlloyDB with PostgreSQL Row-Level Security.",
+        "Zone 4 (Quota & Transactional State): Provisions `google_memorystore_instance` (Redis HA) and AlloyDB with PostgreSQL Row-Level Security.",
         "Zone 2 (CMEK & FinOps Ledger): Creates `google_kms_crypto_key` (90-day rotation) and `google_bigquery_table` (time-partitioned OTel chargeback sink)."
       ]
     }
   ],
   "takeaways": [
     "High-Density Multi-Tenancy Without Compromising Security: Hundreds of commercial tenants can safely share one Cloud Run and AlloyDB footprint when cryptographic tenant context is verified across all 5 hops.",
-    "Capture 89.1% Net Inference Savings via Immutable Prefix Caching: Cache shared platform instructions once in Gemini 2.5 Flash ContextCacheConfig (90% discount) while isolating tenant memory in L1–L5 namespaces.",
-    "Eliminate Noisy Neighbors with Dual Quota Bulkheads: Pair Memorystore for Valkey token-bucket rate limiters (120 vs. 600 RPM) with per-tier Gemini thinkingLevel / maxOutputTokens clamps (MEDIUM/4k vs. HIGH/8k).",
+    "Capture Prefix Cache Savings via Shared System Instructions: Cache shared platform instructions once in Gemini 2.5 Flash Gemini context caching (up to 90% off cached input) while isolating tenant memory in L1–L5 namespaces.",
+    "Eliminate Noisy Neighbors with Dual Quota Bulkheads: Pair Memorystore for Redis token-bucket rate limiters (per-tier RPM/TPM) with per-tier Gemini thinkingLevel / maxOutputTokens clamps (MEDIUM/4k vs. HIGH/8k).",
     "Prove Isolation Continuously with the 10-Point Breach Suite: Run `run_breach_simulations.py` in CI/CD to verify deterministic HTTP 400/401/403/422/429 enforcement and zero cross-tenant SQL rows.",
     "Graduate Regulated Tenants to Pattern B/C Without Code Rewrites: Keep commercial tenants on Pattern A for maximum gross margin and promote regulated enterprises to dedicated silos via configuration."
   ],
@@ -331,11 +331,11 @@
     },
     {
       "stack": "Gemini 2.5 Flash ContextCacheConfig (32,768 Shared Platform Tokens)",
-      "sla": "Reduces Billable Input Tokens from 36,468 to 3,969 per Agent Turn (89.1% Savings)",
+      "sla": "Up to 90% Cached Input Token Discount on Supported Gemini Models",
       "tag": "Takeaway 2: Prefix Cache FinOps"
     },
     {
-      "stack": "Memorystore for Valkey (RPM) + Gemini thinkingLevel / maxOutputTokens Clamp",
+      "stack": "Memorystore for Redis (RPM) + Gemini thinkingLevel / maxOutputTokens Clamp",
       "sla": "Guarantees Predictable p99 Latency Across Standard & Enterprise Tenants",
       "tag": "Takeaway 3: Dual Quota Bulkheads"
     },
@@ -384,27 +384,27 @@
       "totalSlides": 12,
       "title": "Act II (Level 1 Zoom) · 3-Zone Logical Security & Trust Boundary",
       "whyHere": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.",
-      "whatIsHappening": "To keep the shared pool simple to reason about, this diagram divides the architecture into three logical trust zones from left to right. Zone 1 on the left handles federated login across Google OIDC and Microsoft Entra ID. Zone 2 in the center runs our Five-Hop Pooled Guardrail Engine, which scopes agent catalogs, enforces per-tenant rate limits in Memorystore Valkey, and applies shared prompt caching. Zone 3 on the right enforces Row-Level Security inside AlloyDB and BigQuery so the database engine itself refuses to return rows belonging to another company.",
+      "whatIsHappening": "To keep the shared pool simple to reason about, this diagram divides the architecture into three logical trust zones from left to right. Zone 1 on the left handles federated login across Google OIDC and Microsoft Entra ID. Zone 2 in the center runs our Five-Hop Pooled Guardrail Engine, which scopes agent catalogs, enforces per-tenant rate limits in Memorystore for Redis, and applies shared prompt caching. Zone 3 on the right enforces Row-Level Security inside AlloyDB and BigQuery so the database engine itself refuses to return rows belonging to another company.",
       "whatComesNext": "Now that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone.",
-      "fullText": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.\n\nTo keep the shared pool simple to reason about, this diagram divides the architecture into three logical trust zones from left to right. Zone 1 on the left handles federated login across Google OIDC and Microsoft Entra ID. Zone 2 in the center runs our Five-Hop Pooled Guardrail Engine, which scopes agent catalogs, enforces per-tenant rate limits in Memorystore Valkey, and applies shared prompt caching. Zone 3 on the right enforces Row-Level Security inside AlloyDB and BigQuery so the database engine itself refuses to return rows belonging to another company.\n\nNow that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone."
+      "fullText": "Now that we have chosen our architectural approach on Slide 3, Slide 4 opens Act II at Level 1 of our top-down zoom, giving everyone a simple three-zone mental map before we look at the full physical schematic.\n\nTo keep the shared pool simple to reason about, this diagram divides the architecture into three logical trust zones from left to right. Zone 1 on the left handles federated login across Google OIDC and Microsoft Entra ID. Zone 2 in the center runs our Five-Hop Pooled Guardrail Engine, which scopes agent catalogs, enforces per-tenant rate limits in Memorystore for Redis, and applies shared prompt caching. Zone 3 on the right enforces Row-Level Security inside AlloyDB and BigQuery so the database engine itself refuses to return rows belonging to another company.\n\nNow that we have these three logical zones in mind, let's zoom one level deeper on Slide 5 to see the exact Google Cloud services that live inside each zone."
     },
     {
       "slide": 5,
       "totalSlides": 12,
       "title": "Act II (Level 2 Zoom) · Figure 1 Official Google Cloud Physical Blueprint",
       "whyHere": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.",
-      "whatIsHappening": "Zooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Valkey token buckets, and reuses the Gemini shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.",
+      "whatIsHappening": "Zooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Redis token buckets, and reuses the Gemini shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.",
       "whatComesNext": "While this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time.",
-      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Valkey token buckets, and reuses the Gemini shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
+      "fullText": "Because we just established the three high-level trust zones on Slide 4, this full fifty-six-component Google Cloud blueprint on Slide 5 becomes intuitive to read for both business and technical stakeholders.\n\nZooming into the physical Google Cloud services inside those three zones, Figure 1 maps out the complete Pattern A blueprint. In the blue Routing Hub at the top, Cloud Armor and Identity-Aware Proxy route federated traffic into our shared Cloud Run gateway. In the green Governance Hub in the center, our five-hop pipeline binds the verified tenant ID, checks Redis token buckets, and reuses the Gemini shared prefix cache. At the bottom, the yellow Shared Pool Spoke executes tool calls against tenant-scoped MCP connectors and queries AlloyDB under strict Row-Level Security policies.\n\nWhile this physical blueprint shows where every service lives, it is a static map. Next, let's turn to Slide 6 to watch how a live customer request actually travels across these components step by step over time."
     },
     {
       "slide": 6,
       "totalSlides": 12,
       "title": "Act II (Level 3 Zoom) · 5-Actor Chronological Request Lifeline",
       "whyHere": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.",
-      "whatIsHappening": "Tracing a single pooled request chronologically from left to right, watch how fast and disciplined the handoffs are across our five system actors. When a user sends a prompt, Hop 1 exchanges their login token for a DPoP-bound tenant context; Hop 2 filters the agent registry so private agents belonging to other customers remain invisible; Hop 3 checks the customer’s Valkey rate bucket and attaches their private memory namespace; Hop 4 screens the prompt through Model Armor while reusing the shared system prefix cache; and Hop 5 opens an AlloyDB transaction locked to that specific tenant ID.",
+      "whatIsHappening": "Tracing a single pooled request chronologically from left to right, watch how fast and disciplined the handoffs are across our five system actors. When a user sends a prompt, Hop 1 exchanges their login token for a DPoP-bound tenant context; Hop 2 filters the agent registry so private agents belonging to other customers remain invisible; Hop 3 checks the customer’s Redis rate bucket and attaches their private memory namespace; Hop 4 screens the prompt through Model Armor while reusing the shared system prefix cache; and Hop 5 opens an AlloyDB transaction locked to that specific tenant ID.",
       "whatComesNext": "Having watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7.",
-      "fullText": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.\n\nTracing a single pooled request chronologically from left to right, watch how fast and disciplined the handoffs are across our five system actors. When a user sends a prompt, Hop 1 exchanges their login token for a DPoP-bound tenant context; Hop 2 filters the agent registry so private agents belonging to other customers remain invisible; Hop 3 checks the customer’s Valkey rate bucket and attaches their private memory namespace; Hop 4 screens the prompt through Model Armor while reusing the shared system prefix cache; and Hop 5 opens an AlloyDB transaction locked to that specific tenant ID.\n\nHaving watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7."
+      "fullText": "Taking the physical components we just saw on Slide 5, this slide brings the architecture to life by tracing a single customer turn in chronological order.\n\nTracing a single pooled request chronologically from left to right, watch how fast and disciplined the handoffs are across our five system actors. When a user sends a prompt, Hop 1 exchanges their login token for a DPoP-bound tenant context; Hop 2 filters the agent registry so private agents belonging to other customers remain invisible; Hop 3 checks the customer’s Redis rate bucket and attaches their private memory namespace; Hop 4 screens the prompt through Model Armor while reusing the shared system prefix cache; and Hop 5 opens an AlloyDB transaction locked to that specific tenant ID.\n\nHaving watched the request move from hop to hop on Slide 6, a technical architect or security officer will naturally ask: what actually changes inside the data packet on the wire so a caller can never fake their company ID? Let's zoom all the way in on Slide 7."
     },
     {
       "slide": 7,
@@ -420,9 +420,9 @@
       "totalSlides": 12,
       "title": "Act III · Deterministic Fail-Closed Circuit Breakers & Recovery Loop",
       "whyHere": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?",
-      "whatIsHappening": "Beyond blocking spoofing, a shared pool must protect customer experience when traffic spikes or when an agent needs third-party permissions. This flow shows our automatic pooled circuit breakers in action. If one tenant launches a burst of requests that exceeds their quota, our Valkey bulkhead immediately returns a polite HTTP 429 retry timer to that tenant alone while every other customer on the shared cluster continues with sub-second response times. And when a user asks the agent to touch a protected ServiceNow or Jira tool for the first time, the pipeline pauses cleanly to trigger inline user consent rather than failing or over-permissioning a shared service account.",
+      "whatIsHappening": "Beyond blocking spoofing, a shared pool must protect customer experience when traffic spikes or when an agent needs third-party permissions. This flow shows our automatic pooled circuit breakers in action. If one tenant launches a burst of requests that exceeds their quota, our Redis bulkhead immediately returns a polite HTTP 429 retry timer to that tenant alone while every other customer on the shared cluster continues with sub-second response times. And when a user asks the agent to touch a protected ServiceNow or Jira tool for the first time, the pipeline pauses cleanly to trigger inline user consent rather than failing or over-permissioning a shared service account.",
       "whatComesNext": "Now that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them.",
-      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nBeyond blocking spoofing, a shared pool must protect customer experience when traffic spikes or when an agent needs third-party permissions. This flow shows our automatic pooled circuit breakers in action. If one tenant launches a burst of requests that exceeds their quota, our Valkey bulkhead immediately returns a polite HTTP 429 retry timer to that tenant alone while every other customer on the shared cluster continues with sub-second response times. And when a user asks the agent to touch a protected ServiceNow or Jira tool for the first time, the pipeline pauses cleanly to trigger inline user consent rather than failing or over-permissioning a shared service account.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
+      "fullText": "On the previous slide, we saw how a normal customer request is verified and sealed at the wire level. As we move into Act III, the natural question from any executive, risk officer, or architect is: what happens during an emergency, whether that is a sudden traffic spike from a noisy neighbor, a policy violation, or a customer revoking their encryption key?\n\nBeyond blocking spoofing, a shared pool must protect customer experience when traffic spikes or when an agent needs third-party permissions. This flow shows our automatic pooled circuit breakers in action. If one tenant launches a burst of requests that exceeds their quota, our Redis bulkhead immediately returns a polite HTTP 429 retry timer to that tenant alone while every other customer on the shared cluster continues with sub-second response times. And when a user asks the agent to touch a protected ServiceNow or Jira tool for the first time, the pipeline pauses cleanly to trigger inline user consent rather than failing or over-permissioning a shared service account.\n\nNow that we have seen how these automatic circuit breakers protect availability and tenant isolation in real time, let's turn to Slide 9 to see the complete scorecard of attack vectors and edge cases we tested against them."
     },
     {
       "slide": 9,
@@ -447,9 +447,9 @@
       "totalSlides": 12,
       "title": "Act III · 3-Pillar Well-Architected Solution Summary",
       "whyHere": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.",
-      "whatIsHappening": "Bringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense, ending at database kernel Row-Level Security, prevent cross-tenant leaks. Under Reliability, per-tenant Valkey bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.",
+      "whatIsHappening": "Bringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense, ending at database kernel Row-Level Security, prevent cross-tenant leaks. Under Reliability, per-tenant Redis bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.",
       "whatComesNext": "With those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next.",
-      "fullText": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.\n\nBringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense, ending at database kernel Row-Level Security, prevent cross-tenant leaks. Under Reliability, per-tenant Valkey bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.\n\nWith those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next."
+      "fullText": "After reviewing the deep technical and console proof on Slides 8 through 10, we step back here on Slide 11 to connect our design directly back to the business outcomes we started with in Act I.\n\nBringing Pattern A together for business and technical leaders, this shared-pool design delivers three core outcomes. Under Security, five layers of defense, ending at database kernel Row-Level Security, prevent cross-tenant leaks. Under Reliability, per-tenant Redis bulkheads guarantee that a noisy neighbor never impacts another customer’s SLA. And under Financial Efficiency, shared prompt prefix caching and pooled compute maximize SaaS gross margins for our commercial customer base.\n\nWith those three business and architectural guarantees clear, let's move to our final slide, Slide 12, to look at the concrete engineering deliverables and what comes next."
     },
     {
       "slide": 12,

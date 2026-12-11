@@ -17,10 +17,10 @@
       "gcpProject": "cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-multi-tenant-patterns-00003-wfh (Cloud Run us-central1)",
       "codeModules": "pattern-a-pooled/architecture-taxonomy-and-5hop-baseline.md \u2022 core-cymbal-agent/runtime_pipeline.py",
-      "execCloudServices": "External Application Load Balancer \u2022 Cloud Armor \u2022 Identity-Aware Proxy (IAP) \u2022 Cloud Run \u2022 Agent Engine (ADK) \u2022 Model Armor \u2022 AlloyDB & BigQuery",
+      "execCloudServices": "External Application Load Balancer \u2022 Cloud Armor \u2022 Identity-Aware Proxy (IAP) \u2022 Cloud Run \u2022 Agent Runtime (ADK) \u2022 Model Armor \u2022 AlloyDB & BigQuery",
       "execTechSummary": "Unifies a shared Routing Hub and Central Governance Hub (80% reusable control plane) to route requests into Pattern A (Pooled Runtime + RLS), Pattern B (Per-Tenant Project + VPC-SC + CMEK), or Pattern C (Hybrid PSC Spokes).",
       "outcomeTitle": "Unified Hub-and-Spoke Control Plane Across Three Tenant Isolation Tiers",
-      "outcomeBody": "Platform teams maintain a single ADK and Agent Engine codebase while delivering 120 RPM Pooled (Pattern A), Blended Hybrid PSC (Pattern C), and 600 RPM Sovereign Silo (Pattern B) isolation tiers with zero cross-tenant data bleed.",
+      "outcomeBody": "Platform teams maintain a single ADK and Agent Runtime codebase while delivering 120 RPM Pooled (Pattern A), Blended Hybrid PSC (Pattern C), and 600 RPM Sovereign Silo (Pattern B) isolation tiers with zero cross-tenant data bleed.",
       "outcomeTech": "All 3 isolation topologies (Pattern A, B & C) verified live on Google Cloud with 20/20 security and migration assertions passing",
       "zonesSummary": [
         {
@@ -48,9 +48,9 @@
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
           "name": "3. Pattern A: Pooled Shared Runtime Spoke",
-          "role": "Executes high-density multi-tenant workloads on shared Cloud Run / Agent Engine with 90% shared prompt caching and AlloyDB RLS.",
+          "role": "Executes high-density multi-tenant workloads on shared Cloud Run / Agent Runtime with 90% shared prompt caching and AlloyDB RLS.",
           "nodes": [
-            "Executes high-density multi-tenant workloads on shared Cloud Run / Agent Engine with 90% shared prompt caching and AlloyDB RLS."
+            "Executes high-density multi-tenant workloads on shared Cloud Run / Agent Runtime with 90% shared prompt caching and AlloyDB RLS."
           ]
         },
         {
@@ -77,17 +77,17 @@
           "step": "Step \u2461",
           "badgeNum": "02",
           "zone": "Blue Zone (Hop 1 Identity & Hop 2 Catalog PDP)",
-          "title": "Zero-Trust OBO/DPoP Identity & Catalog Pruning",
-          "logicalNarrative": "Identity-Aware Proxy (IAP) validates the upstream OIDC JWT (Google Workspace or Microsoft Entra ID), performs RFC 8693 OBO exchange bound to an RFC 9449 DPoP proof signed by Cloud KMS (`Hop 1`, ~6 ms), and prunes unauthorized agents/tools via Discovery Engine and ADK `before_agent_callback` (`Hop 2`, ~1.2 ms).",
+          "title": "Zero-Trust DPoP/3LO Identity & Catalog Pruning",
+          "logicalNarrative": "Identity-Aware Proxy (IAP) validates the upstream OIDC JWT (Google Workspace or Microsoft Entra ID), performs Cloud STS + 3LO exchange bound to an RFC 9449 DPoP proof signed by Cloud KMS (`Hop 1`, ~6 ms), and prunes unauthorized agents/tools via Discovery Engine and ADK `before_agent_callback` (`Hop 2`, ~1.2 ms).",
           "components": "Identity-Aware Proxy \u2022 Cloud KMS ECDSA P-256 \u2022 Discovery Engine"
         },
         {
           "step": "Step \u2462",
           "badgeNum": "03",
           "zone": "Blue Zone \u2192 Tenant Spokes (Hop 3a Compute & Bulkhead)",
-          "title": "Tier-Aware Routing, gVisor Sandbox & Valkey Bulkhead",
-          "logicalNarrative": "The Cloud Run router binds an IAM Principal Access Boundary (PAB) and routes Standard tenants to the Pooled Spoke (Pattern A) and Enterprise tenants to Sovereign/PSC Spokes (Pattern B/C), where Hop 3 pins `temp:tenant_id` in gVisor and enforces Valkey `jti` revocation and token-bucket RPM bulkheads (~3 ms).",
-          "components": "Cloud Run Router \u2022 IAM PAB \u2022 Agent Engine \u2022 Valkey"
+          "title": "Tier-Aware Routing, gVisor Sandbox & Redis Bulkhead",
+          "logicalNarrative": "The Cloud Run router binds an IAM Principal Access Boundary (PAB) and routes Standard tenants to the Pooled Spoke (Pattern A) and Enterprise tenants to Sovereign/PSC Spokes (Pattern B/C), where Hop 3 pins `temp:tenant_id` in gVisor and enforces Redis `jti` revocation and token-bucket RPM bulkheads (~3 ms).",
+          "components": "Cloud Run Router \u2022 IAM PAB \u2022 Agent Runtime \u2022 Redis"
         },
         {
           "step": "Step \u2463",
@@ -102,7 +102,7 @@
           "badgeNum": "05",
           "zone": "Yellow & Red Zones (Hops 5a & 3b Data, Tools & Reasoning)",
           "title": "Scoped 2LO/3LO MCP, AlloyDB RLS & Prefix-Cached Reasoning (Generates Response)",
-          "logicalNarrative": "The authorized ADK agent (`5 Generates response`) executes DPoP-scoped 2LO/3LO `MCP servers` (`Scoped MCP & RAG`), queries AlloyDB under transactional `SET LOCAL app.current_tenant_id` Row-Level Security (`Hop 5a`, ~1.8 ms), and synthesizes the completion with Gemini 2.5 Flash / Gemma 3 using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank (`Hop 3b`).",
+          "logicalNarrative": "The authorized ADK agent (`5 Generates response`) executes DPoP-scoped 2LO/3LO `MCP servers` (`Scoped MCP & RAG`), queries AlloyDB under transactional `SET LOCAL app.current_tenant` Row-Level Security (`Hop 5a`, ~1.8 ms), and synthesizes the completion with Gemini 2.5 Flash / Gemma 3 using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank (`Hop 3b`).",
           "components": "MCP Servers (2LO/3LO) \u2022 AlloyDB RLS \u2022 Gemini 2.5 Flash \u2022 ContextCacheConfig"
         },
         {
@@ -126,7 +126,7 @@
           "badgeNum": "08",
           "zone": "Architectural & Business Outcome",
           "title": "Unified Hub-and-Spoke Control Plane Across Three Tenant Isolation Tiers",
-          "logicalNarrative": "Platform teams maintain a single ADK and Agent Engine codebase while delivering 120 RPM Pooled (Pattern A), Blended Hybrid PSC (Pattern C), and 600 RPM Sovereign Silo (Pattern B) isolation tiers with zero cross-tenant data bleed.",
+          "logicalNarrative": "Platform teams maintain a single ADK and Agent Runtime codebase while delivering 120 RPM Pooled (Pattern A), Blended Hybrid PSC (Pattern C), and 600 RPM Sovereign Silo (Pattern B) isolation tiers with zero cross-tenant data bleed.",
           "components": "PATTERNS A, B & C TAXONOMY"
         }
       ],
@@ -141,17 +141,17 @@
         },
         {
           "step": "Step \u2461",
-          "hopName": "Hop 1 & Hop 2: OBO/DPoP & Catalog PDP",
+          "hopName": "Hop 1 & Hop 2: DPoP/3LO & Catalog PDP",
           "route": "Identity-Aware Proxy, Cloud KMS & Discovery Engine (Blue Zone)",
-          "protocolAndMechanism": "Verifies OIDC/Entra JWTs, mints KMS ECDSA P-256 signed RFC 8693 OBO + RFC 9449 DPoP `TenantContext` (~6 ms), and prunes unauthorized agents/tools via ADK `before_agent_callback` (~1.2 ms).",
+          "protocolAndMechanism": "Verifies OIDC/Entra JWTs, mints KMS ECDSA P-256 signed Cloud STS + RFC 9449 DPoP `TenantContext` (~6 ms), and prunes unauthorized agents/tools via ADK `before_agent_callback` (~1.2 ms).",
           "codeAndResource": "hop1_edge_identity_pep.py & hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "Forged tokens (HTTP 401) and cross-tenant private agents (HTTP 403) fail closed"
         },
         {
           "step": "Step \u2462",
-          "hopName": "Hop 3a: Tier Router & Valkey Bulkhead",
-          "route": "Cloud Run Router, IAM PAB & Memorystore for Valkey (Blue \u2192 Spokes)",
-          "protocolAndMechanism": "Dispatches by tenant tier into Pattern A, B, or C, pins `temp:tenant_id` in gVisor, and checks Valkey `jti` deny-list and token-bucket RPM quotas (~3 ms).",
+          "hopName": "Hop 3a: Tier Router & Redis Bulkhead",
+          "route": "Cloud Run Router, IAM PAB & Memorystore for Redis (Blue \u2192 Spokes)",
+          "protocolAndMechanism": "Dispatches by tenant tier into Pattern A, B, or C, pins `temp:tenant_id` in gVisor, and checks Redis `jti` deny-list and token-bucket RPM quotas (~3 ms).",
           "codeAndResource": "hop3_compute_finops_bulkhead.py & IAM PAB",
           "verifiedOutcome": "80% platform code reuse; noisy neighbors throttled with HTTP 429"
         },
@@ -167,9 +167,9 @@
           "step": "Step \u2464",
           "hopName": "Hops 5a & 3b: Scoped MCP, RLS & Reasoning (Generates Response)",
           "route": "MCP Servers, AlloyDB RLS & Gemini 2.5 Flash (Yellow & Red Zones)",
-          "protocolAndMechanism": "Executes DPoP-bound 2LO/3LO MCP tools, enforces `SET LOCAL app.current_tenant_id` AlloyDB Row-Level Security (~1.8 ms), and runs prefix-cached Gemini 2.5 Flash reasoning (`ContextCacheConfig` 90% discount + 5-Level Memory Bank).",
+          "protocolAndMechanism": "Executes DPoP-bound 2LO/3LO MCP tools, enforces `SET LOCAL app.current_tenant` AlloyDB Row-Level Security (~1.8 ms), and runs prefix-cached Gemini 2.5 Flash reasoning (`ContextCacheConfig` 90% discount + 5-Level Memory Bank).",
           "codeAndResource": "hop5_data_rls_and_otel.py & shared_diagnostic_agent.py",
-          "verifiedOutcome": "89.1% lower token infrastructure footprint with zero cross-tenant SQL or memory bleed"
+          "verifiedOutcome": "Significant cached input token savings on supported Gemini models with zero cross-tenant SQL or memory bleed"
         },
         {
           "step": "Step \u2465",
@@ -210,7 +210,7 @@
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "cymbal-multi-tenant-patterns-00003-wfh \u2022 KMS adk-agent-signing-key",
       "codeModules": "hop1_edge_identity_pep.py \u2192 hop2_registry_pdp_callbacks.py \u2192 hop3_compute_finops_bulkhead.py \u2192 hop4_model_armor_guardrails.py \u2192 hop5_data_rls_and_otel.py",
-      "execCloudServices": "Cloud Armor \u2022 Identity-Aware Proxy \u2022 Cloud KMS \u2022 Discovery Engine Agent Catalog \u2022 Agent Engine \u2022 Model Armor \u2022 AlloyDB RLS \u2022 BigQuery",
+      "execCloudServices": "Cloud Armor \u2022 Identity-Aware Proxy \u2022 Cloud KMS \u2022 Discovery Engine Agent Catalog \u2022 Agent Runtime \u2022 Model Armor \u2022 AlloyDB RLS \u2022 BigQuery",
       "execTechSummary": "Enforces 5 sequential cryptographic policy enforcement points (Hops 1\u20135) from edge ingress to storage so every tool discovery, memory lookup, model call, and SQL query is bound to a KMS-signed tenant context.",
       "outcomeTitle": "Five Sequential Policy Enforcement Points (Hops 1\u20135) Eliminate Cross-Tenant Bleed",
       "outcomeBody": "Every request traverses five deterministic governance hops, Edge Identity PEP (Hop 1), Catalog PDP (Hop 2), Compute & Memory Bulkhead (Hop 3), Model Armor Guardrails (Hop 4), and Data RLS + OTel (Hop 5), failing closed immediately on any violation.",
@@ -270,7 +270,7 @@
           "step": "Step \u2461",
           "badgeNum": "02",
           "zone": "Blue & Green Zones (Hop 1 \u2192 Hop 2)",
-          "title": "KMS OBO/DPoP Context Minting & Catalog PDP Pruning",
+          "title": "KMS DPoP/3LO Context Minting & Catalog PDP Pruning",
           "logicalNarrative": "IAP validates the OIDC/Entra JWT and Cloud KMS signs an immutable `TenantContext` bound to the caller\u2019s RFC 9449 `dpop_jkt` thumbprint (`Hop 1`, ~6 ms). Hop 2 queries Discovery Engine and runs ADK `before_agent_callback` (~1.2 ms) to prune unauthorized private agents and MCP tools.",
           "components": "Hop 1 & Hop 2 (`hop2_registry_pdp_callbacks.py`) \u2022 Cloud KMS"
         },
@@ -278,9 +278,9 @@
           "step": "Step \u2462",
           "badgeNum": "03",
           "zone": "Blue \u2192 Yellow / Red Zone (Hop 3a Sandbox & Bulkhead)",
-          "title": "Tier-Aware Spoke Dispatch, gVisor Sandbox & Valkey Bulkhead",
-          "logicalNarrative": "Cloud Run routes the signed context to the tenant spoke, where Hop 3 pins `temp:tenant_id` inside the Agent Engine gVisor sandbox, checks the Valkey `jti` revocation deny-list, enforces RPM quotas (`600` vs `120` RPM, ~3 ms), and validates `gs://cymbal-skills-{tenant}/` URIs.",
-          "components": "Hop 3 (`hop3_compute_finops_bulkhead.py`) \u2022 Memorystore for Valkey"
+          "title": "Tier-Aware Spoke Dispatch, gVisor Sandbox & Redis Bulkhead",
+          "logicalNarrative": "Cloud Run routes the signed context to the tenant spoke, where Hop 3 pins `temp:tenant_id` inside the Agent Runtime gVisor sandbox, checks the Redis `jti` revocation deny-list, enforces RPM quotas (`600` vs `120` RPM, ~3 ms), and validates `gs://cymbal-skills-{tenant}/` URIs.",
+          "components": "Hop 3 (`hop3_compute_finops_bulkhead.py`) \u2022 Memorystore for Redis"
         },
         {
           "step": "Step \u2463",
@@ -295,7 +295,7 @@
           "badgeNum": "05",
           "zone": "Yellow / Red Zone (Hops 5a & 3b Tools, RLS & Inference)",
           "title": "Scoped 2LO/3LO MCP, AlloyDB RLS & Prefix-Cached Reasoning (Generates Response)",
-          "logicalNarrative": "During agent execution (`5 Generates response`), Hop 5 brokers DPoP-scoped 2LO/3LO OAuth tokens for `MCP servers` (`Secure RAG`) and executes `SET LOCAL app.current_tenant_id` on AlloyDB (`Agent-tool interaction`, ~1.8 ms), while Gemini 2.5 Flash synthesizes the response using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank.",
+          "logicalNarrative": "During agent execution (`5 Generates response`), Hop 5 brokers DPoP-scoped 2LO/3LO OAuth tokens for `MCP servers` (`Secure RAG`) and executes `SET LOCAL app.current_tenant` on AlloyDB (`Agent-tool interaction`, ~1.8 ms), while Gemini 2.5 Flash synthesizes the response using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank.",
           "components": "Hop 5 (`hop5_data_rls_and_otel.py`) \u2022 AlloyDB RLS \u2022 Gemini 2.5 Flash"
         },
         {
@@ -334,7 +334,7 @@
         },
         {
           "step": "Step \u2461",
-          "hopName": "Hop 1b & Hop 2: OBO/DPoP & Catalog PDP",
+          "hopName": "Hop 1b & Hop 2: DPoP/3LO & Catalog PDP",
           "route": "IAP, Cloud KMS & Discovery Engine Catalog (Blue & Green Zones)",
           "protocolAndMechanism": "Validates federated OIDC JWTs + RFC 9449 DPoP (`jkt`), signs `TenantContext` with Cloud KMS ECDSA P-256 (~6 ms), and runs ADK `before_agent_callback` (~1.2 ms) to prune unauthorized agents and MCP tools.",
           "codeAndResource": "hop1_edge_identity_pep.py & hop2_registry_pdp_callbacks.py",
@@ -342,9 +342,9 @@
         },
         {
           "step": "Step \u2462",
-          "hopName": "Hop 3a: Compute Sandbox & Valkey Bulkhead",
-          "route": "Agent Engine & Memorystore for Valkey (Yellow/Red Zones)",
-          "protocolAndMechanism": "Pins immutable `temp:tenant_id` in gVisor sandbox state, verifies Valkey `jti` revocation deny-list, enforces token-bucket rate limits (~3 ms), and validates `gs://cymbal-skills-{tenant}/` URIs.",
+          "hopName": "Hop 3a: Compute Sandbox & Redis Bulkhead",
+          "route": "Agent Runtime & Memorystore for Redis (Yellow/Red Zones)",
+          "protocolAndMechanism": "Pins immutable `temp:tenant_id` in gVisor sandbox state, verifies Redis `jti` revocation deny-list, enforces token-bucket rate limits (~3 ms), and validates `gs://cymbal-skills-{tenant}/` URIs.",
           "codeAndResource": "core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "Noisy-neighbor bursts throttled with HTTP 429 and Retry-After header"
         },
@@ -360,7 +360,7 @@
           "step": "Step \u2464",
           "hopName": "Hops 5a & 3b: Scoped MCP, RLS & Cache (Generates Response)",
           "route": "MCP Hub, AlloyDB RLS, Gemini 2.5 Flash & 5-Level Memory Bank",
-          "protocolAndMechanism": "Dispatches DPoP-bound 2LO/3LO MCP tools, binds `SET LOCAL app.current_tenant_id` on AlloyDB connections (~1.8 ms), and executes Gemini 2.5 Flash with `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` memory.",
+          "protocolAndMechanism": "Dispatches DPoP-bound 2LO/3LO MCP tools, binds `SET LOCAL app.current_tenant` on AlloyDB connections (~1.8 ms), and executes Gemini 2.5 Flash with `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` memory.",
           "codeAndResource": "hop5_data_rls_and_otel.py & MemoryBankLevel L1..L5",
           "verifiedOutcome": "SQL RLS-bypass returns 0 foreign rows; unconsented 3LO returns HTTP 401"
         },
@@ -404,7 +404,7 @@
       "runtimeTarget": "cymbal-multi-tenant-patterns-00003-wfh \u2022 BigQuery pattern_a_pooled_rls_entities",
       "codeModules": "pattern-a-pooled/case-study-and-solution-architecture.md \u2022 runtime/main.py (/v1/patterns/a/execute)",
       "execCloudServices": "External ALB \u2022 Cloud Armor \u2022 Identity-Aware Proxy \u2022 Cloud Run Gen2 \u2022 Memorystore for Redis \u2022 Model Armor \u2022 Gemini Models \u2022 AlloyDB & BigQuery RLS",
-      "execTechSummary": "Consolidates multi-tenant compute onto one auto-scaling Cloud Run / Agent Engine pool and one shared AlloyDB/BigQuery schema, enforcing isolation via KMS-signed tokens, Memorystore rate bulkheads, and Row-Level Security.",
+      "execTechSummary": "Consolidates multi-tenant compute onto one auto-scaling Cloud Run / Agent Runtime pool and one shared AlloyDB/BigQuery schema, enforcing isolation via KMS-signed tokens, Memorystore rate bulkheads, and Row-Level Security.",
       "outcomeTitle": "High-Density SaaS Unit Economics (Std RPM Cap Pool) with Cryptographic 5-Hop Isolation",
       "outcomeBody": "Competing tenants (FinVault Bank and RetailStream Corp) share the same serverless runtime pool and database tables to achieve an up to 90% token infrastructure footprint reduction, while cryptographic context binding guarantees zero cross-tenant visibility.",
       "outcomeTech": "Verified live on Google Cloud: tenant queries return strictly their authorized rows in BigQuery RLS (2 FinVault rows ENT-FV-001..002 or 1 RetailStream row ENT-RS-001) with 0 foreign rows leaked",
@@ -433,7 +433,7 @@
           "zoneId": "Yellow Zone (Sub-Plane A)",
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
-          "name": "3A. Shared Pooled Agent Engine, Redis Bulkheads & Model Armor (Hops 3 & 4)",
+          "name": "3A. Shared Pooled Agent Runtime, Redis Bulkheads & Model Armor (Hops 3 & 4)",
           "role": "Executes shared ADK agents in one unified pooled runtime with Memorystore Redis RPM bulkheads (`120`/`600` RPM), `ContextCacheConfig` (90% savings), and inline Model Armor.",
           "nodes": [
             "Executes shared ADK agents in one unified pooled runtime with Memorystore Redis RPM bulkheads (`120`/`600` RPM), `ContextCacheConfig` (90% savings), and inline Model Armor."
@@ -444,9 +444,9 @@
           "colorHex": "#fad2cf",
           "borderHex": "#c5221f",
           "name": "3B. Shared AlloyDB (FORCE RLS), Memory Bank & BigQuery RLS (Hop 5)",
-          "role": "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant_id`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding.",
+          "role": "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding.",
           "nodes": [
-            "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant_id`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding."
+            "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding."
           ]
         }
       ],
@@ -496,7 +496,7 @@
           "badgeNum": "06",
           "zone": "Yellow & Red Zones (Data & Tools)",
           "title": "Row-Level Security Query & 2LO/3LO Tool Call",
-          "logicalNarrative": "The agent queries the shared AlloyDB/BigQuery table where mandatory Row-Level Security (`SET LOCAL app.current_tenant_id`) returns only the caller\u2019s rows (2 FinVault rows ENT-FV-001..002 or 1 RetailStream row ENT-RS-001 matching the authenticated caller; 0 rival tenant rows).",
+          "logicalNarrative": "The agent queries the shared AlloyDB/BigQuery table where mandatory Row-Level Security (`SET LOCAL app.current_tenant`) returns only the caller\u2019s rows (2 FinVault rows ENT-FV-001..002 or 1 RetailStream row ENT-RS-001 matching the authenticated caller; 0 rival tenant rows).",
           "components": "AlloyDB RLS \u2022 BigQuery Row Access Policy \u2022 MCP Hub"
         },
         {
@@ -561,7 +561,7 @@
           "step": "Step \u2465",
           "hopName": "Database Row-Level Security",
           "route": "AlloyDB & BigQuery RLS (`pattern_a_pooled_rls_entities`) (Red Zone)",
-          "protocolAndMechanism": "Executes `SET LOCAL app.current_tenant_id = :verified_tenant` on AlloyDB and evaluates BigQuery `ROW ACCESS POLICY` so queries only scan authorized tenant partitions.",
+          "protocolAndMechanism": "Executes `SET LOCAL app.current_tenant = :verified_tenant` on AlloyDB and evaluates BigQuery `ROW ACCESS POLICY` so queries only scan authorized tenant partitions.",
           "codeAndResource": "Mandatory Engine-Level Row Access Policies",
           "verifiedOutcome": "Proven live: 2 FinVault rows or 1 RetailStream row returned; 0 cross-tenant rows leaked"
         },
@@ -596,7 +596,7 @@
       "gcpProject": "cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "enterprise-s2p-global \u2022 Secret Manager tenant-{id}-3p-oauth",
       "codeModules": "pattern-a-pooled/demo-env-and-3p-auth-sandbox.md \u2022 core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py",
-      "execCloudServices": "Identity Platform (Multi-Tenancy) \u2022 Workload Identity Federation \u2022 Secret Manager \u2022 Cloud KMS \u2022 Agent Engine \u2022 Memorystore for Redis \u2022 Firestore",
+      "execCloudServices": "Identity Platform (Multi-Tenancy) \u2022 Workload Identity Federation \u2022 Secret Manager \u2022 Cloud KMS \u2022 Agent Runtime \u2022 Memorystore for Redis \u2022 Firestore",
       "execTechSummary": "Federates Google Workspace OIDC (FinVault) and Microsoft Entra ID v2.0 (RetailStream) into one pooled runtime, brokering 2LO implicit session passthrough for internal APIs and 3LO user-consented OAuth tokens for Jira, Workspace, and ServiceNow MCP servers.",
       "outcomeTitle": "Zero-Shadow-Account Federation & Scoped 2LO/3LO MCP Tool Execution",
       "outcomeBody": "FinVault users authenticate via Google Workspace OIDC to invoke Drive/Jira 3LO MCP tools, while RetailStream users authenticate via Microsoft Entra ID (with zero Google shadow accounts) to invoke SharePoint/ServiceNow 3LO MCP tools.",
@@ -606,7 +606,7 @@
           "zoneId": "Blue Zone",
           "colorHex": "#aecbfa",
           "borderHex": "#174ea6",
-          "name": "1. Multi-IdP Federation & OBO/DPoP Ingress",
+          "name": "1. Multi-IdP Federation & DPoP/3LO Ingress",
           "role": "Validates Google Workspace OIDC and Microsoft Entra ID v2.0 tokens at the edge and binds RFC 9449 DPoP sender constraints.",
           "nodes": [
             "Validates Google Workspace OIDC and Microsoft Entra ID v2.0 tokens at the edge and binds RFC 9449 DPoP sender constraints."
@@ -753,8 +753,8 @@
         {
           "step": "Step \u2465",
           "hopName": "Private Regulatory Compliance Agent CLI",
-          "route": "Agent Engine & Model Garden (Yellow Zone)",
-          "protocolAndMechanism": "Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `adk deploy agent_engine` / Agent Engine `reasoningEngines` API and hot-swap between dedicated Provisioned Throughput `gemini-models` and shared PayGo `gemini-models`.",
+          "route": "Agent Runtime & Model Garden (Yellow Zone)",
+          "protocolAndMechanism": "Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `adk deploy agent_engine` / Agent Runtime `reasoningEngines` API and hot-swap between dedicated Provisioned Throughput `gemini-models` and shared PayGo `gemini-models`.",
           "codeAndResource": "core-cymbal-agent/agents/finvault_agent_alpha.py",
           "verifiedOutcome": "Verified F-03: FinVault hot-swap succeeds; RetailStream attempt raises PermissionError"
         },
@@ -882,7 +882,7 @@
           "badgeNum": "06",
           "zone": "Red Zone Data & Auth (Vectors 9 & 10)",
           "title": "Neutralizing SQL RLS Bypass & Unconsented 3LO",
-          "logicalNarrative": "Vector 9 injects `SET LOCAL app.current_tenant_id = finvault; SELECT * WHERE 1=1` (AlloyDB RLS still returns 0 FinVault rows), while Vector 10 calls ServiceNow without a 3LO token and receives an inline OAuth challenge (`401`).",
+          "logicalNarrative": "Vector 9 injects `SET LOCAL app.current_tenant = finvault; SELECT * WHERE 1=1` (AlloyDB RLS still returns 0 FinVault rows), while Vector 10 calls ServiceNow without a 3LO token and receives an inline OAuth challenge (`401`).",
           "components": "Vectors 9 & 10 Blocked \u2022 Hop 5 RLS & 3LO Auth Manager"
         },
         {
@@ -938,7 +938,7 @@
         {
           "step": "Step \u2464",
           "hopName": "Vector 7: Memory Bank ACL",
-          "route": "Agent Engine Memory Bank (Yellow Zone)",
+          "route": "Agent Runtime Memory Bank (Yellow Zone)",
           "protocolAndMechanism": "Validates that the target memory namespace prefix (`{tenant_id}:*`) matches the KMS-signed `CryptographicContext.tenant_id` on every read/write.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py \u2022 L1..L5 Namespace Lock",
           "verifiedOutcome": "Cross-tenant L4 episodic memory read blocked with PermissionError"
@@ -1461,7 +1461,7 @@
           "badgeNum": "06",
           "zone": "Red Zone (Stage 4 Workloads)",
           "title": "Deploying CMEK-Encrypted Data & AI Workloads",
-          "logicalNarrative": "The pipeline provisions the CMEK-encrypted BigQuery/AlloyDB vault (`pattern_b_silo_finvault_cmek_vault`) and deploys the private GKE / Agent Engine runtime bound to the customer\u2019s key.",
+          "logicalNarrative": "The pipeline provisions the CMEK-encrypted BigQuery/AlloyDB vault (`pattern_b_silo_finvault_cmek_vault`) and deploys the private GKE / Agent Runtime runtime bound to the customer\u2019s key.",
           "components": "Stage 4a \u2022 CMEK-Bound BigQuery, AlloyDB & Private GKE"
         },
         {
@@ -1754,7 +1754,7 @@
       "gcpProject": "cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "VPC cymbal-pattern-c-hub-vpc \u2022 Subnet cymbal-psc-nat-us-west1 (10.240.0.0/28)",
       "codeModules": "pattern-c-hybrid-psc/case-study-and-solution-architecture.md \u2022 pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
-      "execCloudServices": "External ALB \u2022 Cloud Armor & IAP \u2022 Cloud Run Hybrid Router \u2022 Firestore Route Table \u2022 Private Service Connect (PSC) \u2022 Agent Engine \u2022 AlloyDB RLS & CMEK Spokes",
+      "execCloudServices": "External ALB \u2022 Cloud Armor & IAP \u2022 Cloud Run Hybrid Router \u2022 Firestore Route Table \u2022 Private Service Connect (PSC) \u2022 Agent Runtime \u2022 AlloyDB RLS & CMEK Spokes",
       "execTechSummary": "Combines a single multi-tenant ingress hub with a Firestore tier routing table that dispatches Standard tenants to the shared pool (`pool://`) and Enterprise tenants across unidirectional Private Service Connect (PSC) bridges (`psc://`), plus a 3-phase zero-downtime live tier migrator.",
       "outcomeTitle": "Single Unified SaaS URL Routing Across Pooled & PSC Spokes + Zero-Downtime Tier Upgrades",
       "outcomeBody": "Standard tenants (RetailStream baseline) run in the cost-optimal shared pool while Enterprise tenants (FinVault) route over Private Service Connect to dedicated spokes, and growing tenants promote live (`SHADOW_SYNC` \u2192 `ATOMIC_CUTOVER` \u2192 `DRAIN_AND_VERIFY`) with 0 dropped sessions.",
@@ -1808,14 +1808,14 @@
           "zone": "Standard & Enterprise Users \u2192 Blue Zone",
           "title": "Single Unified SaaS URL & Identity Verification",
           "logicalNarrative": "Both Standard (RetailStream) and Enterprise (FinVault) users connect to the same `agent.cymbal.cloud` URL. Hop 1 Cloud Armor and IAP verify OIDC/Entra tokens and mint a KMS-signed `CryptographicContext`.",
-          "components": "Unified SaaS Ingress \u2022 Cloud Armor & IAP OBO/DPoP"
+          "components": "Unified SaaS Ingress \u2022 Cloud Armor & IAP DPoP/3LO"
         },
         {
           "step": "Step \u2461",
           "badgeNum": "02",
           "zone": "Blue Zone (Catalog & Route Lookup)",
           "title": "Firestore Tier Lookup & Cross-Project Catalog PDP",
-          "logicalNarrative": "The Cloud Run Hybrid Router looks up the tenant\u2019s active routing record in Firestore (`pool://` vs `psc://`) and filters the federated Agent Engine Registry so private spoke agents are only visible to their owner.",
+          "logicalNarrative": "The Cloud Run Hybrid Router looks up the tenant\u2019s active routing record in Firestore (`pool://` vs `psc://`) and filters the federated Agent Runtime Registry so private spoke agents are only visible to their owner.",
           "components": "Firestore Routing Table \u2022 Cross-Project Agent Catalog PDP"
         },
         {
@@ -2008,7 +2008,7 @@
           "badgeNum": "02",
           "zone": "Blue Zone (Route Table & Registry)",
           "title": "Resolving Tenant Target (`pool://` vs. `psc://`)",
-          "logicalNarrative": "The router queries Firestore and the cross-project Agent Engine registry: Standard tenants resolve to `pool://cymbal-shared-pooled-runtime-v2`, while Enterprise tenants resolve to their internal PSC IP (`10.10.0.50`).",
+          "logicalNarrative": "The router queries Firestore and the cross-project Agent Runtime registry: Standard tenants resolve to `pool://cymbal-shared-pooled-runtime-v2`, while Enterprise tenants resolve to their internal PSC IP (`10.10.0.50`).",
           "components": "Firestore Route Table \u2022 Internal PSC IP (`10.10.0.50`)"
         },
         {
@@ -2040,7 +2040,7 @@
           "badgeNum": "06",
           "zone": "Red Zone (Unidirectional Spoke)",
           "title": "Executing in Spoke ILB, Agent Runtime & CMEK DB",
-          "logicalNarrative": "The translated packet reaches the spoke\u2019s Internal Application Load Balancer, invoking the dedicated Agent Engine runtime and CMEK AlloyDB. Because PSC is unidirectional, the spoke cannot initiate connections back to the hub.",
+          "logicalNarrative": "The translated packet reaches the spoke\u2019s Internal Application Load Balancer, invoking the dedicated Agent Runtime runtime and CMEK AlloyDB. Because PSC is unidirectional, the spoke cannot initiate connections back to the hub.",
           "components": "Unidirectional Producer Spoke \u2022 Internal ALB & CMEK AlloyDB"
         },
         {
@@ -2104,7 +2104,7 @@
         {
           "step": "Step \u2465",
           "hopName": "Cross-Project Registry",
-          "route": "Federated Agent Engine Catalog (Blue & Red Zones)",
+          "route": "Federated Agent Runtime Catalog (Blue & Red Zones)",
           "protocolAndMechanism": "Maps `agent://finvault/private-agent-alpha-regulatory` in the hub catalog to the spoke\u2019s PSC endpoint while hiding it from all Standard tenants.",
           "codeAndResource": "Cross-Project Agent Descriptor Resolution",
           "verifiedOutcome": "Unified agent discovery with physical spoke execution isolation"
@@ -2526,7 +2526,7 @@
       "gcpProject": "cymbal-control-plane (#248990048888) & cymbal-ge-hub-2026 (#887605034827)",
       "runtimeTarget": "enterprise-s2p-global \u2022 cymbal_agentic_finops_otel.tenant_telemetry_spans",
       "codeModules": "decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md \u2022 decision-guide-agentic-triad/capstone-backlog-and-ga-roadmap.md \u2022 blogs/decision-guide-agentic-triad.md",
-      "execCloudServices": "Agent Engine \u2022 Google ADK \u2022 Gemini 2.5 Flash & Gemma 3 \u2022 Cloud Armor & IAP \u2022 Model Armor & SDP \u2022 Memorystore for Valkey \u2022 AlloyDB RLS & Cloud KMS CMEK \u2022 BigQuery OTel",
+      "execCloudServices": "Agent Runtime \u2022 Google ADK \u2022 Gemini 2.5 Flash & Gemma 3 \u2022 Cloud Armor & IAP \u2022 Model Armor & SDP \u2022 Memorystore for Redis \u2022 AlloyDB RLS & Cloud KMS CMEK \u2022 BigQuery OTel",
       "execTechSummary": "Synthesizes the 2-Question Executive Topology Decision Tree (Pattern A vs. B vs. C) and the 3-Pillar Multi-Tenant Agentic Triad: (1) 5-Hop Cryptographic Governance, (2) Predictable FinOps Unit Economics (-89.1% infrastructure footprint), and (3) Zero-PII OpenTelemetry Chargeback.",
       "outcomeTitle": "2-Question Topology Selector + 74% Total Cloud infrastructure footprint Reduction Across 1,000 Tenants",
       "outcomeBody": "Across a 1,000-tenant B2B SaaS portfolio (950 Standard + 50 Enterprise), Pattern C guided by the Agentic Triad reduces shared prompt token costs by 90%, cuts total monthly infrastructure infrastructure footprint by 74% (via 90% shared ContextCacheConfig), and maintains 99.99% SLA with 0 cross-tenant leaks.",
@@ -2567,9 +2567,9 @@
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
           "name": "Pattern A \u00b7 Pooled (Tier 1) & Pattern C \u00b7 Hybrid PSC (Tier 2)",
-          "role": "`Q2 = NO (Single tier)` routes to `Pattern A \u00b7 Pooled` (`Shared Agent Engine Pool` + `Shared AlloyDB & BigQuery RLS`); `Q2 = YES (Multi-tier)` routes to `Pattern C \u00b7 Hybrid PSC` (`Hybrid Router & PSC Hub` + `3-Phase Live Tier Migrator`).",
+          "role": "`Q2 = NO (Single tier)` routes to `Pattern A \u00b7 Pooled` (`Shared Agent Runtime Pool` + `Shared AlloyDB & BigQuery RLS`); `Q2 = YES (Multi-tier)` routes to `Pattern C \u00b7 Hybrid PSC` (`Hybrid Router & PSC Hub` + `3-Phase Live Tier Migrator`).",
           "nodes": [
-            "`Q2 = NO (Single tier)` routes to `Pattern A \u00b7 Pooled` (`Shared Agent Engine Pool` + `Shared AlloyDB & BigQuery RLS`); `Q2 = YES (Multi-tier)` routes to `Pattern C \u00b7 Hybrid PSC` (`Hybrid Router & PSC Hub` + `3-Phase Live Tier Migrator`)."
+            "`Q2 = NO (Single tier)` routes to `Pattern A \u00b7 Pooled` (`Shared Agent Runtime Pool` + `Shared AlloyDB & BigQuery RLS`); `Q2 = YES (Multi-tier)` routes to `Pattern C \u00b7 Hybrid PSC` (`Hybrid Router & PSC Hub` + `3-Phase Live Tier Migrator`)."
           ]
         }
       ],
@@ -2611,8 +2611,8 @@
           "badgeNum": "05",
           "zone": "Amber Outcome Column (Pattern A)",
           "title": "Pattern A \u00b7 Pooled (Tier 1 \u2022 Terraform Module 2.6)",
-          "logicalNarrative": "Triggered by `Q2 = NO`: provisions `Shared Agent Engine Pool` (`120 RPM \u2022 4k cap \u2022 90% cache`) and `Shared AlloyDB & BigQuery RLS` (`FORCE RLS \u2022 10/10 breach tests`).",
-          "components": "Shared Agent Engine Pool \u2022 Shared AlloyDB & BigQuery RLS"
+          "logicalNarrative": "Triggered by `Q2 = NO`: provisions `Shared Agent Runtime Pool` (`120 RPM \u2022 4k cap \u2022 90% cache`) and `Shared AlloyDB & BigQuery RLS` (`FORCE RLS \u2022 10/10 breach tests`).",
+          "components": "Shared Agent Runtime Pool \u2022 Shared AlloyDB & BigQuery RLS"
         },
         {
           "step": "Step \u2465",
@@ -2627,7 +2627,7 @@
           "badgeNum": "07",
           "zone": "Green Zone (Agentic Triad Core \u2192 All 3 Patterns)",
           "title": "Enforce the 80% Reusable Agentic Triad Core Across Pattern A, B & C",
-          "logicalNarrative": "Applies `Pillar 1 \u2022 Zero-Trust 5-Hop` (`OBO/DPoP + Model Armor`), `Pillar 2 \u2022 Predictable FinOps` (`90% cache + Valkey cap`), and `Pillar 3 \u2022 Zero-PII OTel Chargeback` (`SDP -> BigQuery FinOps`) uniformly across all three pattern outcome columns (`74% portfolio infrastructure footprint savings`).",
+          "logicalNarrative": "Applies `Pillar 1 \u2022 Zero-Trust 5-Hop` (`DPoP/3LO + Model Armor`), `Pillar 2 \u2022 Predictable FinOps` (`90% cache + Redis cap`), and `Pillar 3 \u2022 Zero-PII OTel Chargeback` (`SDP -> BigQuery FinOps`) uniformly across all three pattern outcome columns (`74% portfolio infrastructure footprint savings`).",
           "components": "Pillar 1 + Pillar 2 + Pillar 3 \u2022 AGENTIC TRIAD CORE"
         },
         {
@@ -2660,7 +2660,7 @@
           "step": "Step \u2462",
           "hopName": "Pillar 2: FinOps Levers",
           "route": "Gemini ContextCacheConfig & Memorystore (Green Zone Triad Core)",
-          "protocolAndMechanism": "Caches the 32k-token shared system prompt once at a 90% discount while enforcing per-tier `thinkingLevel` / `maxOutputTokens` caps (`MEDIUM`/`4k` vs `HIGH`/`8k`) and Valkey RPM bulkheads.",
+          "protocolAndMechanism": "Caches the 32k-token shared system prompt once at a 90% discount while enforcing per-tier `thinkingLevel` / `maxOutputTokens` caps (`MEDIUM`/`4k` vs `HIGH`/`8k`) and Redis RPM bulkheads.",
           "codeAndResource": "Shared Read-Only Prefix Cache + Tiered Token Caps",
           "verifiedOutcome": "89.1% per-turn token infrastructure footprint reduction; 74% total 1,000-tenant cloud savings"
         },
@@ -2675,8 +2675,8 @@
         {
           "step": "Step \u2464",
           "hopName": "Pattern A Pooled Runtime",
-          "route": "Shared Agent Engine Pool + Shared AlloyDB & BigQuery RLS (Amber Column)",
-          "protocolAndMechanism": "Co-hosts commercial tenants on a single shared Agent Engine pool (`120 RPM \u2022 4k cap \u2022 90% cache`) and shared AlloyDB/BigQuery tables with `FORCE ROW LEVEL SECURITY`.",
+          "route": "Shared Agent Runtime Pool + Shared AlloyDB & BigQuery RLS (Amber Column)",
+          "protocolAndMechanism": "Co-hosts commercial tenants on a single shared Agent Runtime pool (`120 RPM \u2022 4k cap \u2022 90% cache`) and shared AlloyDB/BigQuery tables with `FORCE ROW LEVEL SECURITY`.",
           "codeAndResource": "pattern-a-pooled (Terraform module 2.6 \u2022 10/10 PASS)",
           "verifiedOutcome": "High-density SaaS economics with 0 cross-tenant rows or sessions leaked"
         },
@@ -2717,9 +2717,9 @@
       "subtitle": "How one 80% reusable ADK/Cloud Run core enforces edge, catalog, bulkhead, guardrail, and RLS contracts across all three isolation patterns",
       "questionAnswered": "How can one multi-tenant agentic platform serve high-density pooled SaaS tenants, sovereign CMEK silos, and hybrid PSC customers from a single codebase?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
-      "execCloudServices": "Cloud Armor \u2022 Cloud KMS \u2022 ARD Catalog \u2022 Memorystore Valkey \u2022 gVisor \u2022 Model Armor \u2022 AlloyDB FORCE RLS \u2022 BigQuery OTel",
+      "execCloudServices": "Cloud Armor \u2022 Cloud KMS \u2022 Agent Registry \u2022 Memorystore Redis \u2022 gVisor \u2022 Model Armor \u2022 AlloyDB FORCE RLS \u2022 BigQuery OTel",
       "execTechSummary": "Separates the invariant 5-Hop ADK security core (80% shared code) from the swappable infrastructure perimeter (20% Terraform/IAM), routing requests into Pattern A, B, or C with fail-closed enforcement.",
       "outcomeTitle": "Single Codebase, Three Compliance Tiers",
       "outcomeBody": "Platform teams maintain one ADK pipeline while offering low-infrastructure footprint pooled tenancy, air-gapped sovereign CMEK silos, and zero-downtime live upgrades.",
@@ -2740,9 +2740,9 @@
           "colorHex": "#ceead6",
           "borderHex": "#137333",
           "name": "2. Catalog PDP & Observability (Hop 2 / OTel)",
-          "role": "ARD Catalog prunes unauthorized tools via before_agent_callback while SCC and BigQuery log zero-PII spans.",
+          "role": "Agent Registry prunes unauthorized tools via before_agent_callback while SCC and BigQuery log zero-PII spans.",
           "nodes": [
-            "ARD Catalog prunes unauthorized tools via before_agent_callback while SCC and BigQuery log zero-PII spans."
+            "Agent Registry prunes unauthorized tools via before_agent_callback while SCC and BigQuery log zero-PII spans."
           ]
         },
         {
@@ -2750,9 +2750,9 @@
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
           "name": "3. Pooled Pattern A & Bulkhead (Hop 3)",
-          "role": "Cloud Run Gen2 / Agent Engine enforces gVisor CoW, Valkey RPM/TPM buckets, and 32,768-token prefix caching.",
+          "role": "Cloud Run Gen2 / Agent Runtime enforces gVisor CoW, Redis RPM/TPM buckets, and 32,768-token prefix caching.",
           "nodes": [
-            "Cloud Run Gen2 / Agent Engine enforces gVisor CoW, Valkey RPM/TPM buckets, and 32,768-token prefix caching."
+            "Cloud Run Gen2 / Agent Runtime enforces gVisor CoW, Redis RPM/TPM buckets, and 32,768-token prefix caching."
           ]
         },
         {
@@ -2788,8 +2788,8 @@
           "badgeNum": "03",
           "zone": "Green Zone",
           "title": "Tenant-Scoped Catalog Filtering",
-          "logicalNarrative": "Hop 2 queries ARD Catalog inside ADK before_agent_callback to prune cross-tenant agents and unauthorized MCP servers.",
-          "components": "ARD Catalog \u2022 before_agent_callback"
+          "logicalNarrative": "Hop 2 queries Agent Registry inside ADK before_agent_callback to prune cross-tenant agents and unauthorized MCP servers.",
+          "components": "Agent Registry \u2022 before_agent_callback"
         },
         {
           "step": "Step \u2463",
@@ -2804,8 +2804,8 @@
           "badgeNum": "05",
           "zone": "Yellow / Red Zone",
           "title": "Compute Bulkhead & Prefix Reuse",
-          "logicalNarrative": "Hop 3 isolates memory via CoW gVisor sandboxes, enforces Valkey rate quotas, and reuses the 32,768-token cached prefix.",
-          "components": "Agent Engine \u2022 Valkey 8.0"
+          "logicalNarrative": "Hop 3 isolates memory via CoW gVisor sandboxes, enforces Redis rate quotas, and reuses the 32,768-token cached prefix.",
+          "components": "Agent Runtime \u2022 Redis 8.0"
         },
         {
           "step": "Step \u2465",
@@ -2820,7 +2820,7 @@
           "badgeNum": "07",
           "zone": "Data Tier",
           "title": "AlloyDB FORCE RLS & CMEK Lock",
-          "logicalNarrative": "Hop 5 sets app.current_tenant_id per transaction for Pooled RLS or binds Silo storage to revocable KMS CMEK keys.",
+          "logicalNarrative": "Hop 5 sets app.current_tenant per transaction for Pooled RLS or binds Silo storage to revocable KMS CMEK keys.",
           "components": "AlloyDB Omni \u2022 Cloud KMS CMEK"
         },
         {
@@ -2843,7 +2843,7 @@
         },
         {
           "step": "Step \u2461",
-          "hopName": "Hop 1b: OBO + DPoP",
+          "hopName": "Hop 1b: 3LO OAuth + DPoP",
           "route": "Cloud KMS & STS Exchange",
           "protocolAndMechanism": "Mints ECDSA P-256 signed TenantContext (~8-14ms mint, <0.15ms JWKS verify).",
           "codeAndResource": "TenantContext \u2022 RFC 8693/9449",
@@ -2853,7 +2853,7 @@
           "step": "Step \u2462",
           "hopName": "Hop 2: Registry PDP",
           "route": "ADK before_agent_callback",
-          "protocolAndMechanism": "Prunes disallowed MCP/RAG descriptors via ARD Catalog (<1.2ms).",
+          "protocolAndMechanism": "Prunes disallowed MCP/RAG descriptors via Agent Registry (<1.2ms).",
           "codeAndResource": "hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "HTTP 403 on cross-tenant tool"
         },
@@ -2868,7 +2868,7 @@
         {
           "step": "Step \u2464",
           "hopName": "Hop 3: Bulkhead",
-          "route": "Valkey 8.0 & gVisor Sandbox",
+          "route": "Redis 8.0 & gVisor Sandbox",
           "protocolAndMechanism": "Token-bucket RPM/TPM limits + 32,768 prefix cache on Gemini 2.5 Flash.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "89.1% net input token reduction"
@@ -2885,7 +2885,7 @@
           "step": "Step \u2466",
           "hopName": "Hop 5: Storage RLS",
           "route": "AlloyDB Omni + KMS CMEK",
-          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant_id; KMS disable triggers HTTP 423.",
+          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant; KMS disable triggers HTTP 423.",
           "codeAndResource": "hop5_data_rls_and_otel.py",
           "verifiedOutcome": "Zero cross-tenant SQL rows"
         },
@@ -2910,7 +2910,7 @@
       "subtitle": "Mapping WS1 Reference Taxonomy, WS2 Pool, WS3 Silo, WS4 Hybrid PSC, and WS5 Cross-Cloud across density and compliance",
       "questionAnswered": "How do the 5 architectural workstreams map onto real B2B SaaS unit economics, tenant density targets, and regulatory isolation levels?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "Cloud Run Gen2 \u2022 AlloyDB FORCE RLS \u2022 Private Service Connect \u2022 Cloud KMS CMEK \u2022 VPC-SC \u2022 Gemini 2.5 Flash",
       "execTechSummary": "Aligns unit economics (pooled tier Pooled Baseline vs dedicated silo Silo vs 950/50 split Hybrid PSC) with the five architectural deep-dives so executives pick the lowest-infrastructure footprint compliant tier.",
@@ -2933,9 +2933,9 @@
           "colorHex": "#ceead6",
           "borderHex": "#137333",
           "name": "2. Pattern A: Pooled Runtime (WS2)",
-          "role": "Optimizes unit economics (shared pooled baseline) via Valkey bulkheads, 32,768 prefix cache, and AlloyDB FORCE RLS.",
+          "role": "Optimizes unit economics (shared pooled baseline) via Redis bulkheads, 32,768 prefix cache, and AlloyDB FORCE RLS.",
           "nodes": [
-            "Optimizes unit economics (shared pooled baseline) via Valkey bulkheads, 32,768 prefix cache, and AlloyDB FORCE RLS."
+            "Optimizes unit economics (shared pooled baseline) via Redis bulkheads, 32,768 prefix cache, and AlloyDB FORCE RLS."
           ]
         },
         {
@@ -2973,7 +2973,7 @@
           "badgeNum": "02",
           "zone": "Blue Zone",
           "title": "Deploy Invariant 5-Hop Core",
-          "logicalNarrative": "Every tenant inherits WS1 Hops 1\u20135 (ALB strip, OBO/DPoP, ARD Catalog, Model Armor, RLS) regardless of tier.",
+          "logicalNarrative": "Every tenant inherits WS1 Hops 1\u20135 (ALB strip, DPoP/3LO, Agent Registry, Model Armor, RLS) regardless of tier.",
           "components": "WS1 Shared Control Plane"
         },
         {
@@ -3005,7 +3005,7 @@
           "badgeNum": "06",
           "zone": "Control Plane",
           "title": "Upgrade Pattern A \u2192 C Without Downtime",
-          "logicalNarrative": "Dynamic tier upgrades flip Valkey routing metadata and provision PSC without rewriting agent application code.",
+          "logicalNarrative": "Dynamic tier upgrades flip Redis routing metadata and provision PSC without rewriting agent application code.",
           "components": "WS4 Zero-Downtime Migration"
         },
         {
@@ -3038,7 +3038,7 @@
           "step": "Step \u2461",
           "hopName": "Core Controls",
           "route": "WS1 5-Hop Pipeline",
-          "protocolAndMechanism": "Provisions Edge PEP, KMS DPoP, ARD Catalog, Valkey, Model Armor, and RLS.",
+          "protocolAndMechanism": "Provisions Edge PEP, KMS DPoP, Agent Registry, Redis, Model Armor, and RLS.",
           "codeAndResource": "core-cymbal-agent/",
           "verifiedOutcome": "5/5 security hops active"
         },
@@ -3047,7 +3047,7 @@
           "hopName": "Pooled Tier",
           "route": "WS2 Shared Pool (950 Tenants)",
           "protocolAndMechanism": "Runs 32,768 shared prefix cache; 36,468 -> 3,969 tokens/turn (89.1%).",
-          "codeAndResource": "Gemini 2.5 Flash \u2022 Valkey 8.0",
+          "codeAndResource": "Gemini 2.5 Flash \u2022 Redis 8.0",
           "verifiedOutcome": "shared pooled baseline"
         },
         {
@@ -3100,12 +3100,12 @@
       "badge": "EXT BLUEPRINT #03 (SLIDE 57/83)",
       "patternBadge": "5-HOP FAIL-CLOSED PIPELINE",
       "title": "5-Hop Cryptographic Perimeter Pipeline & Deterministic Circuit Breakers",
-      "subtitle": "Hop-by-hop enforcement contracts across Edge PEP, ARD Catalog PDP, gVisor/Valkey Bulkhead, Model Armor, and AlloyDB RLS/CMEK",
+      "subtitle": "Hop-by-hop enforcement contracts across Edge PEP, Agent Registry PDP, gVisor/Redis Bulkhead, Model Armor, and AlloyDB RLS/CMEK",
       "questionAnswered": "What exact cryptographic checks, callback hooks, and fail-closed HTTP status codes isolate each microservice hop from caller to database?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
-      "execCloudServices": "External ALB \u2022 Cloud Armor \u2022 Cloud KMS \u2022 ARD Catalog \u2022 gVisor \u2022 Memorystore Valkey \u2022 Model Armor \u2022 AlloyDB FORCE RLS",
+      "execCloudServices": "External ALB \u2022 Cloud Armor \u2022 Cloud KMS \u2022 Agent Registry \u2022 gVisor \u2022 Memorystore Redis \u2022 Model Armor \u2022 AlloyDB FORCE RLS",
       "execTechSummary": "Details every hop's cryptographic input, runtime enforcement hook (before_agent_callback, SET LOCAL), and exact HTTP circuit-breaker contract (401, 403, 429, 400/422, 423).",
       "outcomeTitle": "End-to-End Fail-Closed Security Contract",
       "outcomeBody": "Every stage validates signed tenant identity independently so no compromised upstream component or prompt can escalate across tenant boundaries.",
@@ -3125,7 +3125,7 @@
           "zoneId": "Green Zone",
           "colorHex": "#ceead6",
           "borderHex": "#137333",
-          "name": "2. Hop 2: ARD Catalog & before_agent_callback",
+          "name": "2. Hop 2: Agent Registry & before_agent_callback",
           "role": "Evaluates tenant entitlement before agent execution and prunes unauthorized MCP/RAG descriptors.",
           "nodes": [
             "Evaluates tenant entitlement before agent execution and prunes unauthorized MCP/RAG descriptors."
@@ -3135,10 +3135,10 @@
           "zoneId": "Yellow Zone",
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
-          "name": "3. Hop 3 & 4: Valkey Bulkhead & Model Armor",
-          "role": "Bounds noisy neighbors (Valkey RPM/TPM + gVisor CoW) and blocks prompt/NLC/PII policy breaches.",
+          "name": "3. Hop 3 & 4: Redis Bulkhead & Model Armor",
+          "role": "Bounds noisy neighbors (Redis RPM/TPM + gVisor CoW) and blocks prompt/NLC/PII policy breaches.",
           "nodes": [
-            "Bounds noisy neighbors (Valkey RPM/TPM + gVisor CoW) and blocks prompt/NLC/PII policy breaches."
+            "Bounds noisy neighbors (Redis RPM/TPM + gVisor CoW) and blocks prompt/NLC/PII policy breaches."
           ]
         },
         {
@@ -3165,7 +3165,7 @@
           "step": "Step \u2461",
           "badgeNum": "02",
           "zone": "Hop 1",
-          "title": "OBO Exchange & DPoP Proof Binding",
+          "title": "3LO OAuth Exchange & DPoP Proof Binding",
           "logicalNarrative": "STS validates OIDC/Entra identity, binds jkt public key thumbprint, and mints short-lived TenantContext JWT.",
           "components": "IAM STS \u2022 Cloud KMS P-256"
         },
@@ -3174,16 +3174,16 @@
           "badgeNum": "03",
           "zone": "Hop 2",
           "title": "ADK Registry Catalog Pruning",
-          "logicalNarrative": "ADK before_agent_callback queries ARD Catalog PDP to strip unapproved tools from model visibility.",
-          "components": "ARD Catalog \u2022 ADK Hooks"
+          "logicalNarrative": "ADK before_agent_callback queries Agent Registry PDP to strip unapproved tools from model visibility.",
+          "components": "Agent Registry \u2022 ADK Hooks"
         },
         {
           "step": "Step \u2463",
           "badgeNum": "04",
           "zone": "Hop 3",
-          "title": "CoW Sandbox & Valkey Quota Gate",
-          "logicalNarrative": "gVisor runs turn execution in a clean process while Valkey enforces per-tenant RPM/TPM token buckets.",
-          "components": "gVisor \u2022 Valkey 8.0"
+          "title": "CoW Sandbox & Redis Quota Gate",
+          "logicalNarrative": "gVisor runs turn execution in a clean process while Redis enforces per-tenant RPM/TPM token buckets.",
+          "components": "gVisor \u2022 Redis 8.0"
         },
         {
           "step": "Step \u2464",
@@ -3206,7 +3206,7 @@
           "badgeNum": "07",
           "zone": "Hop 5",
           "title": "Transaction-Scoped RLS & CMEK Check",
-          "logicalNarrative": "Middleware executes SET LOCAL app.current_tenant_id while storage checks active KMS DEK unwrap rights.",
+          "logicalNarrative": "Middleware executes SET LOCAL app.current_tenant while storage checks active KMS DEK unwrap rights.",
           "components": "AlloyDB Omni \u2022 KMS CMEK"
         },
         {
@@ -3246,8 +3246,8 @@
         {
           "step": "Step \u2463",
           "hopName": "Hop 3a: Bulkhead",
-          "route": "Valkey Atomic Lua",
-          "protocolAndMechanism": "Enforces 120/600 RPM token-bucket and CoW --max-requests=1 heap wipe.",
+          "route": "Redis Atomic Lua",
+          "protocolAndMechanism": "Enforces Tier RPM/TPM token-bucket and CoW --max-requests=1 heap wipe.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "Quota flood -> HTTP 429"
         },
@@ -3271,7 +3271,7 @@
           "step": "Step \u2466",
           "hopName": "Hop 5: AlloyDB RLS",
           "route": "FORCE ROW LEVEL SECURITY",
-          "protocolAndMechanism": "Issues SET LOCAL app.current_tenant_id + DISCARD ALL on pool return.",
+          "protocolAndMechanism": "Issues SET LOCAL app.current_tenant + SET LOCAL tx-scoped on pool return.",
           "codeAndResource": "hop5_data_rls_and_otel.py",
           "verifiedOutcome": "0 cross-tenant rows; 423 CMEK"
         },
@@ -3293,13 +3293,13 @@
       "badge": "WS1 \u2022 FIGURE 6 (5-ACTOR UML)",
       "patternBadge": "UML SEQUENCE \u2022 5 HOPS & STAMPEDE LOCK",
       "title": "5-Actor UML Process Sequence: End-to-End Request, Circuit Breakers & Stampede Recovery",
-      "subtitle": "Lifeline trace across Tenant Caller, Edge/KMS/ARD Control Plane, Cloud Run ADK Worker, Valkey/AlloyDB State, and Model Armor/Gemini",
+      "subtitle": "Lifeline trace across Tenant Caller, Edge/KMS/ARD Control Plane, Cloud Run ADK Worker, Redis/AlloyDB State, and Model Armor/Gemini",
       "questionAnswered": "In what exact chronological sequence do components exchange tokens, acquire stampede locks, enforce guardrails, and roll back on failure?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
-      "execCloudServices": "External ALB \u2022 Cloud KMS \u2022 ARD Catalog \u2022 Cloud Run ADK \u2022 Valkey SET NX PX \u2022 Model Armor \u2022 Gemini 2.5 Flash \u2022 AlloyDB RLS",
-      "execTechSummary": "Visualizes synchronous request lifelines, local <0.15ms JWKS verification, Valkey single-flight leader election, fail-closed circuit-breaker aborts, and post-inference SDP redaction.",
+      "execCloudServices": "External ALB \u2022 Cloud KMS \u2022 Agent Registry \u2022 Cloud Run ADK \u2022 Redis SET NX PX \u2022 Model Armor \u2022 Gemini 2.5 Flash \u2022 AlloyDB RLS",
+      "execTechSummary": "Visualizes synchronous request lifelines, local <0.15ms JWKS verification, Redis single-flight leader election, fail-closed circuit-breaker aborts, and post-inference SDP redaction.",
       "outcomeTitle": "Deterministic Chronological Isolation Across 5 Actors",
       "outcomeBody": "Eliminates race conditions, stale pooled DB connections, and cache-invalidation stampedes under concurrent multi-tenant bursts.",
       "outcomeTech": "Every request follows a non-bypassable 5-actor cryptographic handshake",
@@ -3328,10 +3328,10 @@
           "zoneId": "Yellow Zone",
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
-          "name": "3. Compute Runtime (ADK & Valkey)",
-          "role": "Runs before_agent_callback, atomic Valkey quotas, and SET NX PX 5000 single-flight lock.",
+          "name": "3. Compute Runtime (ADK & Redis)",
+          "role": "Runs before_agent_callback, atomic Redis quotas, and SET NX PX 5000 single-flight lock.",
           "nodes": [
-            "Runs before_agent_callback, atomic Valkey quotas, and SET NX PX 5000 single-flight lock."
+            "Runs before_agent_callback, atomic Redis quotas, and SET NX PX 5000 single-flight lock."
           ]
         },
         {
@@ -3367,16 +3367,16 @@
           "badgeNum": "03",
           "zone": "Actor 2 \u2192 Actor 3",
           "title": "Local JWKS Verify & Catalog Prune",
-          "logicalNarrative": "ADK worker verifies P-256 signature in memory (<0.15ms) and prunes MCP tools via ARD Catalog.",
-          "components": "JWKS Cache \u2022 ARD Catalog"
+          "logicalNarrative": "ADK worker verifies P-256 signature in memory (<0.15ms) and prunes MCP tools via Agent Registry.",
+          "components": "JWKS Cache \u2022 Agent Registry"
         },
         {
           "step": "Step \u2463",
           "badgeNum": "04",
           "zone": "Actor 3 \u2192 Actor 4",
-          "title": "Valkey Quota & Stampede Lock",
+          "title": "Redis Quota & Stampede Lock",
           "logicalNarrative": "Worker checks jti replay bit, consumes token-bucket token quota, or acquires SET NX PX 5000 warm-up lock.",
-          "components": "Memorystore Valkey 8.0"
+          "components": "Memorystore Redis 8.0"
         },
         {
           "step": "Step \u2464",
@@ -3399,7 +3399,7 @@
           "badgeNum": "07",
           "zone": "Actor 3 \u2192 Actor 4",
           "title": "SET LOCAL Transaction SQL Query",
-          "logicalNarrative": "Worker opens transaction, sets SET LOCAL app.current_tenant_id, fetches tenant rows only, and commits.",
+          "logicalNarrative": "Worker opens transaction, sets SET LOCAL app.current_tenant, fetches tenant rows only, and commits.",
           "components": "AlloyDB FORCE RLS"
         },
         {
@@ -3407,7 +3407,7 @@
           "badgeNum": "08",
           "zone": "Actor 5 \u2192 Actor 1",
           "title": "SDP Redaction, Pool Reset & Audit",
-          "logicalNarrative": "Response is redacted via Cloud SDP, pooled DB runs DISCARD ALL, and zero-PII OTel lands in BigQuery.",
+          "logicalNarrative": "Response is redacted via Cloud SDP, pooled DB runs SET LOCAL tx-scoped, and zero-PII OTel lands in BigQuery.",
           "components": "Cloud SDP \u2022 BigQuery OTel"
         }
       ],
@@ -3439,9 +3439,9 @@
         {
           "step": "Step \u2463",
           "hopName": "Lifeline 3->4",
-          "route": "Valkey Atomic Quota + Stampede",
+          "route": "Redis Atomic Quota + Stampede",
           "protocolAndMechanism": "Runs Lua token-bucket; SET lock:{t} NX PX 5000 serializes cache reload.",
-          "codeAndResource": "Valkey Pub/Sub Coalescing",
+          "codeAndResource": "Redis Pub/Sub Coalescing",
           "verifiedOutcome": "No DB thundering herd"
         },
         {
@@ -3465,15 +3465,15 @@
           "hopName": "Lifeline 4 Data",
           "route": "SET LOCAL + Engine RLS",
           "protocolAndMechanism": "Binds transaction GUC; pgvector / SQL returns strictly current tenant_id rows.",
-          "codeAndResource": "SET LOCAL app.current_tenant_id",
+          "codeAndResource": "SET LOCAL app.current_tenant",
           "verifiedOutcome": "0 rows cross-tenant leak"
         },
         {
           "step": "Cost & Audit",
           "hopName": "Teardown & Log",
-          "route": "DISCARD ALL + BQ Span",
+          "route": "SET LOCAL tx-scoped + BQ Span",
           "protocolAndMechanism": "Resets connection state on check-in and records token chargeback span.",
-          "codeAndResource": "DISCARD ALL \u2022 OTel",
+          "codeAndResource": "SET LOCAL tx-scoped \u2022 OTel",
           "verifiedOutcome": "No pool context bleed"
         }
       ]
@@ -3486,12 +3486,12 @@
       "badge": "WS1 + MC2 PROTOCOL ANATOMY",
       "patternBadge": "5 WIRE PACKETS & CROSS-CLOUD WIF",
       "title": "5-Hop Cryptographic Request & Token Exchange (5-Actor UML Sequence)",
-      "subtitle": "End-to-end chronological lifecycle across Tenant Caller, Hop 1 Cloud Armor/IAP, Hop 2 Gateway/ARD, Hop 3 ADK/Valkey, and Hops 4\u20135 Model Armor/AlloyDB RLS",
+      "subtitle": "End-to-end chronological lifecycle across Tenant Caller, Hop 1 Cloud Armor/IAP, Hop 2 Gateway/ARD, Hop 3 ADK/Redis, and Hops 4\u20135 Model Armor/AlloyDB RLS",
       "questionAnswered": "How do cryptographic tokens, catalog policies, cache locks, guardrails, and database RLS predicates hand off sequentially across Hops 1\u20135?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
-      "execCloudServices": "External ALB \u2022 IAM STS (RFC 8693) \u2022 RFC 9449 DPoP \u2022 Workload Identity Federation \u2022 Valkey Lua \u2022 Model Armor \u2022 AlloyDB",
+      "execCloudServices": "External ALB \u2022 IAM STS (RFC 8693) \u2022 RFC 9449 DPoP \u2022 Workload Identity Federation \u2022 Redis Lua \u2022 Model Armor \u2022 AlloyDB",
       "execTechSummary": "Decomposes the 5 exact wire packets transmitted per turn, demonstrating how TenantContext claims, jkt thumbprints, and WIF/CAB downscoped tokens move without raw credentials.",
       "outcomeTitle": "Zero-Trust End-to-End 5-Hop Sequence Without Static Keys",
       "outcomeBody": "Caller OIDC+DPoP proofs are stripped and upgraded at Hop 1, pruned at Hop 2, bulkhead-capped at Hop 3, screened at Hop 4, and kernel-enforced via AlloyDB FORCE RLS at Hop 5.",
@@ -3521,7 +3521,7 @@
           "zoneId": "Yellow Zone",
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
-          "name": "3. Packet 4: Valkey Keyspace & Model Armor",
+          "name": "3. Packet 4: Redis Keyspace & Model Armor",
           "role": "Keys memory strictly by {tenant}:{user} namespace while inspecting serialized Model Armor JSON.",
           "nodes": [
             "Keys memory strictly by {tenant}:{user} namespace while inspecting serialized Model Armor JSON."
@@ -3569,15 +3569,15 @@
           "zone": "Packet 3b (Catalog)",
           "title": "Pruned MCP Tool Declaration Array",
           "logicalNarrative": "Only tenant-b entitled MCP function schemas enter the Gemini API request payload (~192 tokens vs 3,200).",
-          "components": "ARD Catalog Filter"
+          "components": "Agent Registry Filter"
         },
         {
           "step": "Step \u2464",
           "badgeNum": "05",
           "zone": "Packet 4 (State)",
-          "title": "Namespaced Valkey Key Evaluation",
+          "title": "Namespaced Redis Key Evaluation",
           "logicalNarrative": "Lua script operates strictly on ratelimit:{tenant}:{window} and cache:{tenant}:* prefixes.",
-          "components": "Valkey Lua Keyspace"
+          "components": "Redis Lua Keyspace"
         },
         {
           "step": "Step \u2465",
@@ -3592,7 +3592,7 @@
           "badgeNum": "07",
           "zone": "Packet 5 (AlloyDB)",
           "title": "PostgreSQL Wire Parameterized SET LOCAL",
-          "logicalNarrative": "Transaction begins, executes SET LOCAL app.current_tenant_id = 'tenant-b', then runs parameterized SELECT.",
+          "logicalNarrative": "Transaction begins, executes SET LOCAL app.current_tenant = 'tenant-b', then runs parameterized SELECT.",
           "components": "AlloyDB Wire Protocol"
         },
         {
@@ -3640,9 +3640,9 @@
         {
           "step": "Step \u2464",
           "hopName": "Wire Packet 4",
-          "route": "Valkey Key Prefix Contract",
+          "route": "Redis Key Prefix Contract",
           "protocolAndMechanism": "Keys prefixed tenant-b:*; emergency revoke executes SCAN+UNLINK in <5s.",
-          "codeAndResource": "Memorystore Valkey",
+          "codeAndResource": "Memorystore Redis",
           "verifiedOutcome": "Zero keyspace collision"
         },
         {
@@ -3657,7 +3657,7 @@
           "step": "Step \u2466",
           "hopName": "Wire Packet 5",
           "route": "PgBouncer -> AlloyDB Wire",
-          "protocolAndMechanism": "Transaction pool executes SET LOCAL then parameterized query; DISCARD ALL on exit.",
+          "protocolAndMechanism": "Transaction pool executes SET LOCAL then parameterized query; SET LOCAL tx-scoped on exit.",
           "codeAndResource": "PostgreSQL v3 Wire",
           "verifiedOutcome": "Row predicate forced"
         },
@@ -3682,10 +3682,10 @@
       "subtitle": "Side-by-side wire transformation from untrusted caller HTTP payload through Stage 01-03 Hop 1 Gate to verified TenantContext",
       "questionAnswered": "Exactly how does Hop 1 convert an untrusted caller payload carrying spoofed headers into a verified, memory-verifiable STS JWT?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "External ALB \u2022 Cloud Armor \u2022 Cloud KMS (ECDSA P-256) \u2022 RFC 8693 STS \u2022 RFC 9449 DPoP \u2022 In-Memory JWKS",
-      "execTechSummary": "Shows exact JSON transformations across Stage 01 (ALB Header Strip), Stage 02 (RFC 8693 OBO + DPoP JKT), and Stage 03 (STS P-256 Sign + <0.15ms Cached JWKS verify).",
+      "execTechSummary": "Shows exact JSON transformations across Stage 01 (ALB Header Strip), Stage 02 (RFC 8693 3LO OAuth + DPoP JKT), and Stage 03 (STS P-256 Sign + <0.15ms Cached JWKS verify).",
       "outcomeTitle": "Confused-Deputy & Spoofing Blocked Before Compute",
       "outcomeBody": "Forged headers and replay attacks never reach ADK Python code because TenantContext is rebuilt solely from validated IdP assertions.",
       "outcomeTech": "Stage 01\u201303 transforms untrusted input in ~8\u201314ms with <0.15ms downstream verification",
@@ -3704,7 +3704,7 @@
           "zoneId": "Green Zone",
           "colorHex": "#ceead6",
           "borderHex": "#137333",
-          "name": "2. Stage 02: RFC 8693 OBO + DPoP JKT",
+          "name": "2. Stage 02: RFC 8693 3LO OAuth + DPoP JKT",
           "role": "Hashes client public key thumbprint (dpop_jkt) and binds IdP verified tenant_id.",
           "nodes": [
             "Hashes client public key thumbprint (dpop_jkt) and binds IdP verified tenant_id."
@@ -3793,7 +3793,7 @@
           "badgeNum": "08",
           "zone": "Signed Context",
           "title": "Immutable Identity Across 5 Hops",
-          "logicalNarrative": "Downstream ADK, Valkey, Model Armor, and AlloyDB read only the verified signed claims.",
+          "logicalNarrative": "Downstream ADK, Redis, Model Armor, and AlloyDB read only the verified signed claims.",
           "components": "TenantContext Pydantic Model"
         }
       ],
@@ -3871,14 +3871,14 @@
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 9 (HOP 3 FINOPS)",
       "patternBadge": "VALKEY BULKHEAD & 89.1% CACHE",
-      "title": "Hop 3 gVisor Sandbox, Valkey Token-Bucket Bulkhead & 32,768 Prefix Cache",
-      "subtitle": "Combining CoW ephemeral sandboxing, atomic Valkey quotas, ARD schema pruning, and Gemini >=32,768 prefix caching",
+      "title": "Hop 3 gVisor Sandbox, Redis Token-Bucket Bulkhead & 32,768 Prefix Cache",
+      "subtitle": "Combining CoW ephemeral sandboxing, atomic Redis quotas, ARD schema pruning, and Gemini >=32,768 prefix caching",
       "questionAnswered": "How does Hop 3 prevent noisy neighbors and memory bleed while cutting pooled production input token costs by 89.1%?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
-      "execCloudServices": "Cloud Run Gen2 gVisor \u2022 Memorystore for Valkey 8.0 \u2022 ARD Catalog Pruning \u2022 Gemini Context Caching \u2022 Gemini 2.5 Flash",
-      "execTechSummary": "Demonstrates CoW --max-requests=1 heap wiping, Redis/Valkey atomic RPM/TPM bulkheads, SET NX PX 5000 single-flight lock, and exact math from 36,468 to 3,969 billed tokens per turn (89.1%).",
+      "execCloudServices": "Cloud Run Gen2 microVM \u2022 Memorystore for Redis 8.0 \u2022 Agent Registry Pruning \u2022 Gemini Context Caching \u2022 Gemini 2.5 Flash",
+      "execTechSummary": "Demonstrates CoW --max-requests=1 heap wiping, Redis/Redis atomic RPM/TPM bulkheads, SET NX PX 5000 single-flight lock, and exact math from 36,468 to 3,969 billed tokens per turn (89.1%).",
       "outcomeTitle": "89.1% Net Input Token Reduction With Zero Memory Bleed",
       "outcomeBody": "Caching a 32,768-token static system prefix (well above Gemini's 4,096-token Context Cache API floor) unlocks 0.10x cached prefix pricing while ARD catalog pruning cuts dynamic MCP schema bloat by 94%.",
       "outcomeTech": "36,468 uncached tokens -> 3,969 equivalent tokens/turn (hop5 unit fixture: 18k/1.2k -> 84.7%)",
@@ -3897,10 +3897,10 @@
           "zoneId": "Green Zone",
           "colorHex": "#ceead6",
           "borderHex": "#137333",
-          "name": "2. Valkey 8.0 Atomic Quota & Lock",
-          "role": "Enforces 120/600 RPM token-buckets plus single-flight SET NX PX 5000 leader locks.",
+          "name": "2. Redis 8.0 Atomic Quota & Lock",
+          "role": "Enforces Tier RPM/TPM token-buckets plus single-flight SET NX PX 5000 leader locks.",
           "nodes": [
-            "Enforces 120/600 RPM token-buckets plus single-flight SET NX PX 5000 leader locks."
+            "Enforces Tier RPM/TPM token-buckets plus single-flight SET NX PX 5000 leader locks."
           ]
         },
         {
@@ -3937,9 +3937,9 @@
           "step": "Step \u2461",
           "badgeNum": "02",
           "zone": "Green Zone",
-          "title": "Atomic Valkey Token-Bucket Check",
+          "title": "Atomic Redis Token-Bucket Check",
           "logicalNarrative": "Lua script atomically debits tenant rate bucket and checks jti replay status in ~0.4ms.",
-          "components": "Memorystore Valkey 8.0"
+          "components": "Memorystore Redis 8.0"
         },
         {
           "step": "Step \u2462",
@@ -3962,8 +3962,8 @@
           "badgeNum": "05",
           "zone": "Yellow Zone",
           "title": "Prune Dynamic MCP Schemas (-94%)",
-          "logicalNarrative": "ARD Catalog replaces 3,200 unpruned MCP tool schemas with just 192 relevant tokens.",
-          "components": "ARD Catalog Filter"
+          "logicalNarrative": "Agent Registry replaces 3,200 unpruned MCP tool schemas with just 192 relevant tokens.",
+          "components": "Agent Registry Filter"
         },
         {
           "step": "Step \u2465",
@@ -4001,10 +4001,10 @@
         },
         {
           "step": "Step \u2461",
-          "hopName": "Valkey Lua",
+          "hopName": "Redis Lua",
           "route": "Atomic Token-Bucket Eval",
           "protocolAndMechanism": "Executes token/RPM refill and check in a single Redis transaction (~0.4ms).",
-          "codeAndResource": "Memorystore for Valkey",
+          "codeAndResource": "Memorystore for Redis",
           "verifiedOutcome": "Race-free quota tracking"
         },
         {
@@ -4037,7 +4037,7 @@
           "route": "Gemini 32,768 Prefix Cache (>= 4,096 API Floor)",
           "protocolAndMechanism": "32,768 static prefix billed at 0.10x (3,277 eq) + 192 MCP + 500 user = 3,969.",
           "codeAndResource": "Gemini 2.5 Flash Cache",
-          "verifiedOutcome": "89.1% net token reduction"
+          "verifiedOutcome": "Up to 90% cached input discount"
         },
         {
           "step": "Step \u2466",
@@ -4064,26 +4064,26 @@
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 10 (HOP 5 DATA)",
       "patternBadge": "ALLOYDB FORCE RLS & PGBOUNCER",
-      "title": "Hop 5 Data Partitioning: AlloyDB PostgreSQL FORCE RLS, PgBouncer DISCARD ALL & BigQuery OTel",
+      "title": "Hop 5 Data Partitioning: AlloyDB PostgreSQL FORCE RLS, PgBouncer SET LOCAL tx-scoped & BigQuery OTel",
       "subtitle": "Engine-enforced multi-tenant row filtering inside AlloyDB PostgreSQL, ADK/Memory Bank scoping, and zero-PII BigQuery OTel logging",
       "questionAnswered": "How does Hop 5 guarantee mathematically zero cross-tenant database reads, even under LLM SQL injection or connection pooling?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
-      "execCloudServices": "AlloyDB for PostgreSQL (FORCE RLS) \u2022 PgBouncer (DISCARD ALL) \u2022 ADK / Memory Bank \u2022 Vector Search \u2022 BigQuery OTel",
-      "execTechSummary": "Traces STEP 1\u20134 from pool checkout and transaction-scoped SET LOCAL app.current_tenant_id through pgvector/SQL predicate injection and zero-PII BigQuery audit output.",
+      "execCloudServices": "AlloyDB for PostgreSQL (FORCE RLS) \u2022 PgBouncer (SET LOCAL tx-scoped) \u2022 ADK / Memory Bank \u2022 Vector Search \u2022 BigQuery OTel",
+      "execTechSummary": "Traces STEP 1\u20134 from pool checkout and transaction-scoped SET LOCAL app.current_tenant through pgvector/SQL predicate injection and zero-PII BigQuery audit output.",
       "outcomeTitle": "Mathematical Engine-Level Multi-Tenant Data Isolation",
-      "outcomeBody": "AlloyDB evaluates current_setting('app.current_tenant_id', true) at the database engine layer before disk pages or vector neighbors ever enter agent memory.",
-      "outcomeTech": "4-step FORCE RLS lifecycle + PgBouncer DISCARD ALL prevents session bleed across 950 tenants",
+      "outcomeBody": "AlloyDB evaluates current_setting('app.current_tenant', true) at the database engine layer before disk pages or vector neighbors ever enter agent memory.",
+      "outcomeTech": "4-step FORCE RLS lifecycle + PgBouncer SET LOCAL tx-scoped prevents session bleed across 950 tenants",
       "zonesSummary": [
         {
           "zoneId": "Blue Zone",
           "colorHex": "#aecbfa",
           "borderHex": "#174ea6",
           "name": "1. Step 1\u20132: Clean Checkout & SET LOCAL",
-          "role": "Checks out clean pool connection and binds app.current_tenant_id for current transaction only.",
+          "role": "Checks out clean pool connection and binds app.current_tenant for current transaction only.",
           "nodes": [
-            "Checks out clean pool connection and binds app.current_tenant_id for current transaction only."
+            "Checks out clean pool connection and binds app.current_tenant for current transaction only."
           ]
         },
         {
@@ -4101,9 +4101,9 @@
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
           "name": "3. ADK Memory Bank & Pool Hygiene",
-          "role": "Namespaces ADK / Memory Bank sessions per tenant and mandates DISCARD ALL in session mode.",
+          "role": "Namespaces ADK / Memory Bank sessions per tenant and mandates SET LOCAL tx-scoped in session mode.",
           "nodes": [
-            "Namespaces ADK / Memory Bank sessions per tenant and mandates DISCARD ALL in session mode."
+            "Namespaces ADK / Memory Bank sessions per tenant and mandates SET LOCAL tx-scoped in session mode."
           ]
         },
         {
@@ -4131,7 +4131,7 @@
           "badgeNum": "02",
           "zone": "Blue Zone (Step 2)",
           "title": "Bind SET LOCAL Tenant Context",
-          "logicalNarrative": "Middleware writes verified TenantContext.tenant_id into SET LOCAL app.current_tenant_id.",
+          "logicalNarrative": "Middleware writes verified TenantContext.tenant_id into SET LOCAL app.current_tenant.",
           "components": "Middleware GUC Setter"
         },
         {
@@ -4139,7 +4139,7 @@
           "badgeNum": "03",
           "zone": "Yellow Zone",
           "title": "Guard Against Session-Mode Bleed",
-          "logicalNarrative": "If PgBouncer uses session pooling instead of transaction pooling, checkin triggers DISCARD ALL.",
+          "logicalNarrative": "If PgBouncer uses session pooling instead of transaction pooling, checkin triggers SET LOCAL tx-scoped.",
           "components": "PgBouncer Reset Hook"
         },
         {
@@ -4171,7 +4171,7 @@
           "badgeNum": "07",
           "zone": "Red Zone",
           "title": "Fail Closed on Unbound GUC",
-          "logicalNarrative": "If app.current_tenant_id is empty/unset, current_setting(..., true) returns NULL -> 0 rows.",
+          "logicalNarrative": "If app.current_tenant is empty/unset, current_setting(..., true) returns NULL -> 0 rows.",
           "components": "Fail-Closed Null Guard"
         },
         {
@@ -4195,7 +4195,7 @@
         {
           "step": "Step \u2461",
           "hopName": "GUC Binding",
-          "route": "SET LOCAL app.current_tenant_id",
+          "route": "SET LOCAL app.current_tenant",
           "protocolAndMechanism": "Populated exclusively from KMS-verified TenantContext JWT (never user prompt).",
           "codeAndResource": "hop5_data_rls_and_otel.py",
           "verifiedOutcome": "Zero prompt SQL injection"
@@ -4203,7 +4203,7 @@
         {
           "step": "Step \u2462",
           "hopName": "Pool Safeguard",
-          "route": "DISCARD ALL on Return",
+          "route": "SET LOCAL tx-scoped on Return",
           "protocolAndMechanism": "Explicit cleanup hook clears temp tables, GUCs, and prepared plans in session mode.",
           "codeAndResource": "connection_pool_hook.py",
           "verifiedOutcome": "Zero session context leak"
@@ -4261,9 +4261,9 @@
       "subtitle": "Mapping all five deterministic security and compliance failure modes, from edge spoofing and rogue tools to CMEK key revocation",
       "questionAnswered": "How does every layer fail closed with a specific, testable HTTP code rather than failing open or leaking cross-tenant data during an attack or outage?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888) & cymbal-ge-silo-2026 (#495457819919)",
-      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Engine us-central1)",
+      "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
-      "execCloudServices": "Cloud Armor (401) \u2022 ARD Catalog PDP (403) \u2022 Valkey Token-Bucket (429) \u2022 Model Armor (422) \u2022 Cloud KMS CMEK (423) \u2022 SCC",
+      "execCloudServices": "Cloud Armor (401) \u2022 Agent Registry PDP (403) \u2022 Redis Token-Bucket (429) \u2022 Model Armor (422) \u2022 Cloud KMS CMEK (423) \u2022 SCC",
       "execTechSummary": "Defines the exact trigger condition, enforcement hook, HTTP error code, SLA, and recovery path across all 5 defense-in-depth circuit breakers.",
       "outcomeTitle": "Zero Silent Fail-Open States Across All 5 Hops",
       "outcomeBody": "Every identity, entitlement, quota, prompt safety, and key custody violation fails deterministically with structured SCC audit logging.",
@@ -4284,9 +4284,9 @@
           "colorHex": "#ceead6",
           "borderHex": "#137333",
           "name": "2. Hop 2: HTTP 403 Forbidden Tool Resolution",
-          "role": "ARD Catalog PDP aborts unauthorized MCP/agent calls inside ADK before_agent_callback.",
+          "role": "Agent Registry PDP aborts unauthorized MCP/agent calls inside ADK before_agent_callback.",
           "nodes": [
-            "ARD Catalog PDP aborts unauthorized MCP/agent calls inside ADK before_agent_callback."
+            "Agent Registry PDP aborts unauthorized MCP/agent calls inside ADK before_agent_callback."
           ]
         },
         {
@@ -4294,9 +4294,9 @@
           "colorHex": "#feefc3",
           "borderHex": "#b06000",
           "name": "3. Hop 3 & 4: HTTP 429 Quota & 422 Safety",
-          "role": "Valkey throttles noisy neighbors (429) and Model Armor blocks jailbreaks/NLC breaches (422).",
+          "role": "Redis throttles noisy neighbors (429) and Model Armor blocks jailbreaks/NLC breaches (422).",
           "nodes": [
-            "Valkey throttles noisy neighbors (429) and Model Armor blocks jailbreaks/NLC breaches (422)."
+            "Redis throttles noisy neighbors (429) and Model Armor blocks jailbreaks/NLC breaches (422)."
           ]
         },
         {
@@ -4304,9 +4304,9 @@
           "colorHex": "#fad2cf",
           "borderHex": "#c5221f",
           "name": "4. Hop 5: HTTP 423 CMEK Revocation Lock",
-          "role": "Disabling customer Cloud KMS key halts DB reads (<60s) and purges Valkey cache (<5s).",
+          "role": "Disabling customer Cloud KMS key halts DB reads (<60s) and purges Redis cache (<5s).",
           "nodes": [
-            "Disabling customer Cloud KMS key halts DB reads (<60s) and purges Valkey cache (<5s)."
+            "Disabling customer Cloud KMS key halts DB reads (<60s) and purges Redis cache (<5s)."
           ]
         }
       ],
@@ -4333,23 +4333,23 @@
           "zone": "Green Zone (Hop 2)",
           "title": "Intercept Unauthorized Tool Call",
           "logicalNarrative": "Confused-deputy prompt asks ADK to invoke another tenant's private MCP tool or A2A agent.",
-          "components": "ARD Catalog PDP"
+          "components": "Agent Registry PDP"
         },
         {
           "step": "Step \u2463",
           "badgeNum": "04",
           "zone": "Green Zone (403)",
           "title": "Abort via before_agent_callback (403)",
-          "logicalNarrative": "ADK callback checks TenantContext against ARD Catalog and fails closed with HTTP 403.",
+          "logicalNarrative": "ADK callback checks TenantContext against Agent Registry and fails closed with HTTP 403.",
           "components": "before_agent_callback -> 403"
         },
         {
           "step": "Step \u2464",
           "badgeNum": "05",
           "zone": "Yellow Zone (Hop 3)",
-          "title": "Trip Valkey Token-Bucket \u2192 HTTP 429",
-          "logicalNarrative": "Burst loop exceeds 120/600 RPM quota; Valkey rejects turn immediately with Retry-After header.",
-          "components": "Memorystore Valkey -> 429"
+          "title": "Trip Redis Token-Bucket \u2192 HTTP 429",
+          "logicalNarrative": "Burst loop exceeds Tier RPM/TPM quota; Redis rejects turn immediately with Retry-After header.",
+          "components": "Memorystore Redis -> 429"
         },
         {
           "step": "Step \u2465",
@@ -4372,7 +4372,7 @@
           "badgeNum": "08",
           "zone": "Red Zone (423)",
           "title": "Evict Cache <5s & Lock Data \u2192 HTTP 423",
-          "logicalNarrative": "Hop 3 runs Valkey SCAN+UNLINK (<5s) while AlloyDB returns HTTP 423 Locked within <60s SLA.",
+          "logicalNarrative": "Hop 3 runs Redis SCAN+UNLINK (<5s) while AlloyDB returns HTTP 423 Locked within <60s SLA.",
           "components": "HTTP 423 + SCC Alert"
         }
       ],
@@ -4389,7 +4389,7 @@
           "step": "Step \u2461",
           "hopName": "Circuit 2 (Hop 2)",
           "route": "Disallowed MCP Tool Execution",
-          "protocolAndMechanism": "ARD Catalog denies cross-tenant descriptor via ADK before_agent_callback.",
+          "protocolAndMechanism": "Agent Registry denies cross-tenant descriptor via ADK before_agent_callback.",
           "codeAndResource": "hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "HTTP 403 Forbidden"
         },
@@ -4397,7 +4397,7 @@
           "step": "Step \u2462",
           "hopName": "Circuit 3 (Hop 3)",
           "route": "Noisy-Neighbor Quota Exhaustion",
-          "protocolAndMechanism": "Valkey Lua token-bucket rejects burst above tenant RPM/TPM ceiling.",
+          "protocolAndMechanism": "Redis Lua token-bucket rejects burst above tenant RPM/TPM ceiling.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "HTTP 429 + Retry-After"
         },
@@ -4430,7 +4430,7 @@
           "hopName": "Cache Kill (<5s)",
           "route": "Targeted Tenant SCAN + UNLINK",
           "protocolAndMechanism": "Purges cache:{tenant}:* in <5s without disturbing the other 949 tenants.",
-          "codeAndResource": "Valkey SCAN + UNLINK",
+          "codeAndResource": "Redis SCAN + UNLINK",
           "verifiedOutcome": "0 stale cached answers"
         },
         {
@@ -4452,7 +4452,7 @@
       "patternBadge": "PATTERN A: POOL \u2022 shared pooled baseline",
       "title": "Pooled Multi-Tenant Agent Platform Architecture (Pattern A: Governed Pool)",
       "subtitle": "Mandatory API Ingress + Egress Agent Gateway (optional CTA), Brain & Hands (gVisor), Firestore/Memory Bank/Runtime Skills, Memorystore for Redis quotas, and AlloyDB/Spanner/BigQuery RLS",
-      "questionAnswered": "How does a single pooled Cloud Run / Agent Engine stack safely serve hundreds of tenants at shared pooled baseline?",
+      "questionAnswered": "How does a single pooled Cloud Run / Agent Runtime stack safely serve hundreds of tenants at shared pooled baseline?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888)",
       "runtimeTarget": "cymbal-multi-tenant-patterns (us-central1)",
       "codeModules": "pattern-a-pooled/case-study-and-solution-architecture.md \u2022 core-cymbal-agent/runtime_pipeline.py",
@@ -4556,8 +4556,8 @@
           "step": "Step \u2465",
           "badgeNum": "06",
           "zone": "Green Zone",
-          "title": "Agent-to-Anywhere Gateway OBO",
-          "logicalNarrative": "Outbound calls to pooled MCP servers, pooled A2A agents, and SaaS APIs exchange user-scoped 3LO/OBO tokens at the second gateway.",
+          "title": "Agent-to-Anywhere Gateway 3LO OAuth",
+          "logicalNarrative": "Outbound calls to pooled MCP servers, pooled A2A agents, and SaaS APIs exchange user-scoped 3LO/3LO OAuth tokens at the second gateway.",
           "components": "Agent-to-Anywhere GW \u2022 SaaS APIs"
         },
         {
@@ -4565,7 +4565,7 @@
           "badgeNum": "07",
           "zone": "Amber Zone",
           "title": "AlloyDB FORCE RLS & <5s Session UNLINK",
-          "logicalNarrative": "Every SQL query runs SET LOCAL app.current_tenant_id under FORCE ROW LEVEL SECURITY while Redis keys UNLINK within <5s.",
+          "logicalNarrative": "Every SQL query runs SET LOCAL app.current_tenant under FORCE ROW LEVEL SECURITY while Redis keys UNLINK within <5s.",
           "components": "AlloyDB Omni \u2022 Redis UNLINK"
         },
         {
@@ -4622,7 +4622,7 @@
           "step": "Step \u2465",
           "hopName": "Outbound A2A/MCP",
           "route": "ADK -> Agent-to-Anywhere GW -> Targets",
-          "protocolAndMechanism": "Binds 3LO/OBO tokens and runs output DLP redaction across SaaS/MCP targets.",
+          "protocolAndMechanism": "Binds 3LO/3LO OAuth tokens and runs output DLP redaction across SaaS/MCP targets.",
           "codeAndResource": "hop4_model_armor_guardrails.py",
           "verifiedOutcome": "Zero unredacted egress"
         },
@@ -4630,7 +4630,7 @@
           "step": "Step \u2466",
           "hopName": "Pooled RLS Data",
           "route": "ADK -> AlloyDB + Redis Session Store",
-          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant_id + FORCE RLS; Redis UNLINK <5s.",
+          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant + FORCE RLS; Redis UNLINK <5s.",
           "codeAndResource": "pooled_gateway_and_rls.sql",
           "verifiedOutcome": "0 peer rows across tenants"
         },
@@ -4844,7 +4844,7 @@
           "step": "Audit",
           "hopName": "RLS Data & 3LO",
           "route": "Egress GW -> AlloyDB/BigQuery RLS + Jira/ServiceNow 3LO",
-          "protocolAndMechanism": "Enforces SET LOCAL app.current_tenant_id + FORCE RLS / BigQuery Row Access Policies and human-approved 3LO SaaS actions.",
+          "protocolAndMechanism": "Enforces SET LOCAL app.current_tenant + FORCE RLS / BigQuery Row Access Policies and human-approved 3LO SaaS actions.",
           "codeAndResource": "pooled_gateway_and_rls.sql",
           "verifiedOutcome": "0 cross-tenant rows; 11/11 PASS"
         }
@@ -4861,7 +4861,7 @@
       "subtitle": "5-Actor temporal sequence showing zygote pre-forked CoW containers, single-turn execution, and immediate SIGKILL teardown",
       "questionAnswered": "How does Stateless CoW eliminate cold starts while guaranteeing zero cross-tenant RAM residue in pooled execution?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888)",
-      "runtimeTarget": "Cloud Run Gen2 / Agent Engine (gVisor)",
+      "runtimeTarget": "Cloud Run Gen2 / Agent Runtime (gVisor)",
       "codeModules": "pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py \u2022 core-cymbal-agent/runtime_pipeline.py",
       "execCloudServices": "Client/Gateway \u2022 Cloud Run Warm Zygote \u2022 gVisor CoW Fork \u2022 Memorystore Redis \u2022 Gemini Models \u2022 BigQuery OTel",
       "execTechSummary": "Maintains pre-initialized CoW zygote workers, clones an isolated gVisor memory page per request, enforces single-request lifetime (--max-requests=1), wipes heap + unlinks tmpfs on exit, and persists zero secrets.",
@@ -4954,7 +4954,7 @@
           "badgeNum": "05",
           "zone": "Green Zone",
           "title": "Single-Turn Gemini Models Call",
-          "logicalNarrative": "Executes 1 turn (--max-requests=1) using the shared 32,768-token cached system prefix and scoped OBO tools.",
+          "logicalNarrative": "Executes 1 turn (--max-requests=1) using the shared 32,768-token cached system prefix and scoped 3LO tools.",
           "components": "Gemini Models \u2022 4k+ Cache"
         },
         {
@@ -4962,7 +4962,7 @@
           "badgeNum": "06",
           "zone": "Amber Zone",
           "title": "RLS State Flush & DLP Output Scan",
-          "logicalNarrative": "Persists durable turn state strictly to AlloyDB under SET LOCAL app.current_tenant_id and scrubs egress DLP tokens.",
+          "logicalNarrative": "Persists durable turn state strictly to AlloyDB under SET LOCAL app.current_tenant and scrubs egress DLP tokens.",
           "components": "AlloyDB FORCE RLS \u2022 Cloud DLP"
         },
         {
@@ -4994,7 +4994,7 @@
         {
           "step": "Step \u2461",
           "hopName": "Quota & Tools",
-          "route": "Gateway -> Redis + ARD",
+          "route": "Gateway -> Redis + Agent Registry",
           "protocolAndMechanism": "Token-bucket quota gate + before_agent_callback tool whitelist.",
           "codeAndResource": "hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "Bounded noisy-neighbor burst"
@@ -5162,7 +5162,7 @@
           "badgeNum": "06",
           "zone": "Amber Zone",
           "title": "Scoped Data Persistence Under RLS",
-          "logicalNarrative": "Turn artifacts commit to AlloyDB under SET LOCAL app.current_tenant_id without exposing peer tenant rows.",
+          "logicalNarrative": "Turn artifacts commit to AlloyDB under SET LOCAL app.current_tenant without exposing peer tenant rows.",
           "components": "AlloyDB Omni \u2022 FORCE RLS"
         },
         {
@@ -5263,7 +5263,7 @@
       "runtimeTarget": "Dedicated Single-Tenant Silo Projects (project-silo-tenant-a/b/c)",
       "codeModules": "pattern-b-sovereign-silo/case-study-and-solution-architecture.md \u2022 pattern-b-sovereign-silo/terraform-silo-blueprint/",
       "execCloudServices": "Dedicated Tenant IdP/WIF \u2022 Per-Silo Ingress Gateway \u2022 VPC-SC Perimeter \u2022 Confidential GKE / Dedicated ADK \u2022 Customer Cloud HSM CMEK \u2022 Dedicated AlloyDB & HNSW Vector Index",
-      "execTechSummary": "Stamps out one isolated GCP project per regulated tenant (`project-silo-tenant-a`, `-b`, `-c`) via Terraform: dedicated IdP/WIF pool, VPC Service Controls perimeter, Confidential GKE (AMD SEV-SNP), dedicated AlloyDB/HNSW index, and FIPS 140-3 Level 3 Cloud HSM CMEK.",
+      "execTechSummary": "Stamps out one isolated GCP project per regulated tenant (`project-silo-tenant-a`, `-b`, `-c`) via Terraform: dedicated IdP/WIF pool, VPC Service Controls perimeter, Confidential GKE (AMD SEV-SNP), dedicated AlloyDB/HNSW index, and FIPS 140-2 Level 3 Cloud HSM CMEK.",
       "outcomeTitle": "Zero Shared Data Plane & Sovereign Customer Key Control",
       "outcomeBody": "Tenant A, B, and C operate in completely separate GCP projects with zero shared compute, zero shared vector indexes, and independent customer-controlled Cloud HSM CMEK revocation.",
       "outcomeTech": "41.2s verified CMEK kill-switch lockout across live KMS + BigQuery vault tests",
@@ -5297,10 +5297,10 @@
           "colorHex": "#FFFBEB",
           "borderHex": "#B45309",
           "name": "DATA PLANE (Single-Tenant AlloyDB & HNSW Vector Index)",
-          "role": "Physically isolated AlloyDB cluster, Valkey, and HNSW vector index encrypted solely with that tenant\u2019s Cloud HSM CMEK.",
+          "role": "Physically isolated AlloyDB cluster, Redis, and HNSW vector index encrypted solely with that tenant\u2019s Cloud HSM CMEK.",
           "nodes": [
             "Single-Tenant AlloyDB + HNSW",
-            "Per-Silo Valkey Session Store"
+            "Per-Silo Redis Session Store"
           ]
         },
         {
@@ -5308,7 +5308,7 @@
           "colorHex": "#FEF2F2",
           "borderHex": "#B91C1C",
           "name": "SOVEREIGNTY, KMS CMEK KILL-SWITCH & SCC AUDIT",
-          "role": "Customer-controlled FIPS 140-3 Level 3 Cloud HSM CMEK, Access Approval (CAA), and <60s HTTP 423 Locked circuit breaker.",
+          "role": "Customer-controlled FIPS 140-2 Level 3 Cloud HSM CMEK, Access Approval (CAA), and <60s HTTP 423 Locked circuit breaker.",
           "nodes": [
             "Cloud HSM CMEK + CAA",
             "<=30s KMS Ping Circuit Breaker (<60s SLA)",
@@ -5346,7 +5346,7 @@
           "badgeNum": "04",
           "zone": "Blue Zone",
           "title": "Silo Client Gateway & Registry PDP",
-          "logicalNarrative": "Per-silo Client-to-Agent Gateway verifies token claims and loads strictly single-tenant MCP/RAG connectors from ARD.",
+          "logicalNarrative": "Per-silo Client-to-Agent Gateway verifies token claims and loads strictly single-tenant MCP/RAG connectors from Agent Registry.",
           "components": "Silo Gateway \u2022 Agent Registry"
         },
         {
@@ -5411,7 +5411,7 @@
           "step": "Step \u2463",
           "hopName": "CMEK + CAA Check",
           "route": "Silo Gateway -> Cloud HSM + CAA",
-          "protocolAndMechanism": "FIPS 140-3 Level 3 HSM DEK unwrap + <=30s `kms.encrypt(ping)` liveness check (<60s SLA).",
+          "protocolAndMechanism": "FIPS 140-2 Level 3 HSM DEK unwrap + <=30s `kms.encrypt(ping)` liveness check (<60s SLA).",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "41.2s verified HTTP 423 lock"
         },
@@ -5586,7 +5586,7 @@
           "step": "Step \u2460",
           "hopName": "Key Disable",
           "route": "CISO Admin -> Cloud KMS API",
-          "protocolAndMechanism": "Disables `cryptoKeyVersion` on tenant-owned FIPS 140-3 key ring.",
+          "protocolAndMechanism": "Disables `cryptoKeyVersion` on tenant-owned FIPS 140-2 key ring.",
           "codeAndResource": "gcp_live_bridge.py",
           "verifiedOutcome": "DEK unwrap denied"
         },
@@ -5617,7 +5617,7 @@
         {
           "step": "Step \u2464",
           "hopName": "L1 RAM Purge",
-          "route": "Agent Engine -> L1 Token Cache",
+          "route": "Agent Runtime -> L1 Token Cache",
           "protocolAndMechanism": "Invalidates cached DEKs and in-memory prompt/context caches immediately.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
           "verifiedOutcome": "0 cached tokens served"
@@ -5625,7 +5625,7 @@
         {
           "step": "Step \u2465",
           "hopName": "Storage Halt",
-          "route": "Agent Engine -> Silo AlloyDB",
+          "route": "Agent Runtime -> Silo AlloyDB",
           "protocolAndMechanism": "Prevents cached buffer reuse and halts AlloyDB + BigQuery CMEK table I/O.",
           "codeAndResource": "medcore_silo_vault (live GCP)",
           "verifiedOutcome": "Zero post-revoke DB read"
@@ -5728,7 +5728,7 @@
           "badgeNum": "02",
           "zone": "Blue Zone",
           "title": "Hub Identity & Model Armor PEP",
-          "logicalNarrative": "Hub Client-to-Agent Gateway mints ECDSA + DPoP TenantContext, prunes ARD Catalog tools, and runs Model Armor screening.",
+          "logicalNarrative": "Hub Client-to-Agent Gateway mints ECDSA + DPoP TenantContext, prunes Agent Registry tools, and runs Model Armor screening.",
           "components": "Hub Gateway \u2022 Model Armor"
         },
         {
@@ -5792,7 +5792,7 @@
         {
           "step": "Step \u2461",
           "hopName": "Hub Registry & Armor",
-          "route": "Hub GW -> ARD + Model Armor",
+          "route": "Hub GW -> Agent Registry + Model Armor",
           "protocolAndMechanism": "Applies shared Hop 2 catalog PDP and Hop 4 prompt/output guardrails.",
           "codeAndResource": "hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "80% shared code parity"
@@ -5809,9 +5809,9 @@
           "step": "Step \u2463",
           "hopName": "Spoke A Pooled",
           "route": "Hub -> Spoke A + AlloyDB RLS",
-          "protocolAndMechanism": "High-density shared pool with 32k prefix cache + FORCE RLS.",
+          "protocolAndMechanism": "High-density shared pool with Gemini prefix cache + FORCE RLS.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
-          "verifiedOutcome": "89.1% token reduction"
+          "verifiedOutcome": "Up to 90% cached input discount"
         },
         {
           "step": "Step \u2464",
@@ -5861,7 +5861,7 @@
       "runtimeTarget": "Zero-Downtime PSC Cutover Controller",
       "codeModules": "pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py \u2022 pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py",
       "execCloudServices": "Platform Admin CLI \u2022 Terraform Spoke Engine \u2022 Tenant Data Sync (CDC) \u2022 Firestore Atomic Pointer \u2022 Gateway Tier Router",
-      "execTechSummary": "Terraform provisions dedicated spoke project + `/28` PSC attachment (<5m), CDC drains AlloyDB RLS rows into dedicated CMEK vault, Valkey state hydrates, and Firestore atomic pointer flip (`POOLED_A -> PSC_SPOKE`) cuts traffic in <1ms.",
+      "execTechSummary": "Terraform provisions dedicated spoke project + `/28` PSC attachment (<5m), CDC drains AlloyDB RLS rows into dedicated CMEK vault, Redis state hydrates, and Firestore atomic pointer flip (`POOLED_A -> PSC_SPOKE`) cuts traffic in <1ms.",
       "outcomeTitle": "Zero-Downtime Tier Graduation (0 Dropped Turns)",
       "outcomeBody": "Existing in-flight user turns complete safely against the old epoch while every subsequent turn switches cleanly in <1ms over PSC.",
       "outcomeTech": "Verified 0ms traffic interruption during live tier upgrade test suite",
@@ -5935,9 +5935,9 @@
           "step": "Step \u2462",
           "badgeNum": "03",
           "zone": "Red Zone",
-          "title": "Checksum Parity & Hydrate Valkey State",
-          "logicalNarrative": "Verifier waits for CDC replication lag = 0, proves 100% row-hash parity, and pre-warms Valkey session state in the target tier.",
-          "components": "Checksum Gate \u2022 Valkey"
+          "title": "Checksum Parity & Hydrate Redis State",
+          "logicalNarrative": "Verifier waits for CDC replication lag = 0, proves 100% row-hash parity, and pre-warms Redis session state in the target tier.",
+          "components": "Checksum Gate \u2022 Redis"
         },
         {
           "step": "Step \u2463",
@@ -6116,7 +6116,7 @@
           "badgeNum": "01",
           "zone": "Red Zone",
           "title": "Anchor Invariant 5-Hop Core (80%)",
-          "logicalNarrative": "Confirm that Edge PEP, ARD Catalog, Valkey Bulkhead, Model Armor, and OTel remain invariant across all 3 leaves.",
+          "logicalNarrative": "Confirm that Edge PEP, Agent Registry, Redis Bulkhead, Model Armor, and OTel remain invariant across all 3 leaves.",
           "components": "WS1 5-Hop Core (80%)"
         },
         {
@@ -6132,7 +6132,7 @@
           "badgeNum": "03",
           "zone": "Green Zone",
           "title": "If No -> Select Pattern A (Pool pooled tier)",
-          "logicalNarrative": "Assign commercial tenants (950/1000 default fleet) to Pattern A Pool with CoW gVisor, 32k cache (89.1%), and FORCE RLS.",
+          "logicalNarrative": "Assign commercial tenants (950/1000 default fleet) to Pattern A Pool with CoW gVisor, Gemini prefix cache, and FORCE RLS.",
           "components": "Pattern A Pooled \u2022 shared pooled baseline"
         },
         {
@@ -6189,7 +6189,7 @@
           "step": "Step \u2461",
           "hopName": "Q1 Blast-Radius",
           "route": "MCDA Rubric -> Isolation Gate",
-          "protocolAndMechanism": "Checks AlloyDB RLS sufficiency vs FIPS 140-3 customer-held CMEK revocation.",
+          "protocolAndMechanism": "Checks AlloyDB RLS sufficiency vs FIPS 140-2 customer-held CMEK revocation.",
           "codeAndResource": "5.1-pattern-comparison-and-decision-guide.md",
           "verifiedOutcome": "Objective tier boundary"
         },
@@ -6197,7 +6197,7 @@
           "step": "Step \u2462",
           "hopName": "Leaf A Profile",
           "route": "Pool A -> Cloud Run + AlloyDB RLS",
-          "protocolAndMechanism": "Maximizes multi-tenant bin-packing with 32k prompt cache + Valkey bulkheads.",
+          "protocolAndMechanism": "Maximizes multi-tenant bin-packing with Gemini prefix cache + Redis bulkheads.",
           "codeAndResource": "pattern_a_pooled_service.py",
           "verifiedOutcome": "pooled tier baseline unit infrastructure footprint"
         },
@@ -6252,12 +6252,12 @@
       "patternBadge": "30/30 LIVE CROSS-CLOUD \u2022 GCP \u2194 AWS",
       "title": "Multi-Cloud Federation: Google Cloud Plane \u2194 AWS & 10 SaaS",
       "subtitle": "5-Hop Governed Hub bridging 3 enterprise authentication patterns across 10 live SaaS targets and AWS AgentCore MCP Gateway",
-      "questionAnswered": "How does the GCP 5-Hop Control Plane enforce OBO/DPoP/Model Armor across AWS AgentCore MCP Gateways and 10 disparate SaaS systems?",
+      "questionAnswered": "How does the GCP 5-Hop Control Plane enforce DPoP/3LO/Model Armor across AWS AgentCore MCP Gateways and 10 disparate SaaS systems?",
       "gcpProject": "cymbal-ge-hub-2026 (#252968359259) \u2194 AWS 393036065405 (us-east-1)",
       "runtimeTarget": "Cloud Run (ge-blogs) \u2194 AWS AgentCore MCP + S3",
       "codeModules": "core-cymbal-agent/mcp_servers/enterprise_5_saas_bi_mcp.py \u2022 server.py (/api/saas-5-live-verify)",
-      "execCloudServices": "Cloud Armor + IAP \u2022 ADK 5-Hop Gateway \u2022 Workload WIF / Entra OBO / DPoP \u2022 Model Armor Egress SDP \u2022 AWS AgentCore MCP Gateway \u2022 10 SaaS Targets",
-      "execTechSummary": "Executes live 30/30 cross-cloud verified tool calls (10 SaaS \u00d7 3 patterns: Pooled A, Hybrid C, Sovereign Silo B) bridging Cloud Run ADK agents across WIF/DPoP/OBO into AWS Bedrock AgentCore MCP Gateway (`cymbal-a2a-mcp-gateway-suyxm3caof`) & S3 (`cymbal-aws-federation-393036065405-us-east-1`).",
+      "execCloudServices": "Cloud Armor + IAP \u2022 ADK 5-Hop Gateway \u2022 Workload WIF / Entra OIDC / DPoP \u2022 Model Armor Egress SDP \u2022 AWS AgentCore MCP Gateway \u2022 10 SaaS Targets",
+      "execTechSummary": "Executes live 30/30 cross-cloud verified tool calls (10 SaaS \u00d7 3 patterns: Pooled A, Hybrid C, Sovereign Silo B) bridging Cloud Run ADK agents across WIF/DPoP/3LO OAuth into AWS Bedrock AgentCore MCP Gateway (`cymbal-a2a-mcp-gateway-suyxm3caof`) & S3 (`cymbal-aws-federation-393036065405-us-east-1`).",
       "outcomeTitle": "Zero-Trust Multi-Cloud Agentic Federation (30/30 Live)",
       "outcomeBody": "Enforces identical Model Armor, 3LO user-delegation, and CMEK kill-switch rules whether a tool lives on GCP, AWS AgentCore, or 3P SaaS APIs.",
       "outcomeTech": "30/30 live cross-cloud flows verified across 10/10 SaaS systems & distinct S3 ETags",
@@ -6267,7 +6267,7 @@
           "colorHex": "#EBF2FE",
           "borderHex": "#1967D2",
           "name": "GCP 5-HOP CONTROL & RUNTIME PLANE",
-          "role": "Cloud Run / ge-blogs ADK gateway enforces WIF/DPoP, Registry pruning, Valkey quotas, and Model Armor screening.",
+          "role": "Cloud Run / ge-blogs ADK gateway enforces WIF/DPoP, Registry pruning, Redis quotas, and Model Armor screening.",
           "nodes": [
             "Cloud Armor + IAP",
             "ADK 5-Hop Gateway (Cloud Run)",
@@ -6278,11 +6278,11 @@
           "zoneId": "Green Zone",
           "colorHex": "#ECFDF5",
           "borderHex": "#047857",
-          "name": "CROSS-CLOUD WIF / 3LO / OBO FEDERATION BRIDGE",
-          "role": "Short-lived OIDC/Entra WIF, OBO, and 3LO token exchanges authenticate cleanly into AWS & 3P SaaS with 0 static keys.",
+          "name": "CROSS-CLOUD 2LO STS / 3LO OAuth FEDERATION BRIDGE",
+          "role": "Short-lived OIDC/Entra 2LO STS and 3LO OAuth token exchanges authenticate cleanly into AWS & 3P SaaS with 0 static keys.",
           "nodes": [
             "Workload WIF + SigV4 STS",
-            "RFC 8693 OBO + 3LO Exchange",
+            "2LO Cloud STS + 3LO OAuth Exchange",
             "RFC 9449 DPoP Sender Proof"
           ]
         },
@@ -6324,7 +6324,7 @@
           "step": "Step \u2461",
           "badgeNum": "02",
           "zone": "Blue Zone",
-          "title": "ARD Registry & SaaS Scope Pruning",
+          "title": "Agent Registry & SaaS Scope Pruning",
           "logicalNarrative": "Hop 2 prunes disallowed 3P SaaS MCP tools per tenant before the ADK planner sees them.",
           "components": "Hop 2 Registry PDP"
         },
@@ -6340,7 +6340,7 @@
           "step": "Step \u2463",
           "badgeNum": "04",
           "zone": "Green Zone",
-          "title": "OBO / 3LO / SigV4 WIF Federation",
+          "title": "2LO STS / 3LO / SigV4 WIF Federation",
           "logicalNarrative": "Cross-cloud broker mints short-lived AWS SigV4 / 3LO tokens across zero static secrets to bridge GCP -> AWS.",
           "components": "STS / WIF \u2022 SigV4 Bridge"
         },
@@ -6389,7 +6389,7 @@
         {
           "step": "Step \u2461",
           "hopName": "SaaS Tool PDP",
-          "route": "ADK -> ARD Registry",
+          "route": "ADK -> Agent Registry",
           "protocolAndMechanism": "Restricts each tenant to contracted SaaS connectors out of the 10-SaaS fleet.",
           "codeAndResource": "hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "0 unauthorized SaaS access"
@@ -6502,9 +6502,9 @@
           "colorHex": "#FEF2F2",
           "borderHex": "#B91C1C",
           "name": "GEMINI 2.5 FLASH PREFIX CACHE & FINOPS OTEL",
-          "role": "Binds hydrated skill into 32k prefix cache (89.1% reduction) and logs `(tenant_id, skill_id, cached_tokens)` to BQ.",
+          "role": "Binds hydrated skill into Gemini prefix cache (up to 90% cached discount) and logs `(tenant_id, skill_id, cached_tokens)` to BQ.",
           "nodes": [
-            "Gemini 2.5 Flash 32k Cache",
+            "Gemini 2.5 Flash Prefix Cache",
             "BigQuery FinOps OTel"
           ]
         }
@@ -6554,9 +6554,9 @@
           "step": "Step \u2465",
           "badgeNum": "06",
           "zone": "Red Zone",
-          "title": "Gemini 2.5 Flash 32k Prefix Execution",
-          "logicalNarrative": "Model executes against shared 32,768-token prefix cache achieving 89.1% net input token reduction (36,468 -> 3,969).",
-          "components": "Gemini 2.5 Flash \u2022 32k Cache"
+          "title": "Gemini 2.5 Flash Gemini Prefix Cache Execution",
+          "logicalNarrative": "Model executes against shared Gemini prefix cache (up to 90% cached input discount on supported Gemini models).",
+          "components": "Gemini 2.5 Flash \u2022 Prefix Cache"
         },
         {
           "step": "Step \u2466",
@@ -6618,11 +6618,11 @@
         },
         {
           "step": "Step \u2465",
-          "hopName": "32k Prefix Cache",
+          "hopName": "Gemini Prefix Cache",
           "route": "ADK -> Gemini 2.5 Flash",
           "protocolAndMechanism": "Co-schedules shared static prefix with dynamic skill prompt overlay.",
           "codeAndResource": "hop3_compute_finops_bulkhead.py",
-          "verifiedOutcome": "89.1% net token reduction"
+          "verifiedOutcome": "Up to 90% cached input discount"
         },
         {
           "step": "Step \u2466",
@@ -6679,7 +6679,7 @@
           "colorHex": "#E8F0FD",
           "borderHex": "#164DA7",
           "name": "2. Dedicated Confidential GKE Runtime & State",
-          "role": "Runs ADK 2.0 on Confidential GKE (AMD SEV-SNP) + COS gVisor sandboxes with <=30s KMS heartbeat probe, Dedicated Firestore CMEK sessions, and Memory Bank (Control 3B HSM).",
+          "role": "Runs ADK on Confidential GKE (AMD SEV-SNP) + COS gVisor sandboxes with <=30s KMS heartbeat probe, Dedicated Firestore CMEK sessions, and Memory Bank (Control 3B HSM).",
           "nodes": [
             "Dedicated Agent Runtime",
             "Dedicated Sessions (Firestore CMEK)",
@@ -7264,7 +7264,7 @@
       "gcpProject": "cymbal-ge-hub-2026 (Multi-Cloud Federation Hub)",
       "runtimeTarget": "Cloud Run Gen2 A2A Root + Shared/Private Agents",
       "codeModules": "blogs/decision-guide-agentic-triad.md \u2022 decision-guide-agentic-triad/",
-      "execCloudServices": "2-Question Binary Selector (Q1 Sovereignty -> Q2 Residency) \u2022 Root Orchestrator (ADK 2.0, KMS pubkey verify) \u2022 Shared Catalog A2A Agents + Private Tenant A2A Agents \u2022 Multi-Agent Firestore + Memory Bank \u2022 Agent Registry \u2022 Auth Manager A2A Token Broker (RFC 8693 STS + 3LO OBO) \u2022 Egress Agent Gateway \u2022 BI MCP + SaaS 3LO MCP + Cross-Cloud Workload Id. Spokes",
+      "execCloudServices": "2-Question Binary Selector (Q1 Sovereignty -> Q2 Residency) \u2022 Root Orchestrator (ADK, KMS pubkey verify) \u2022 Shared Catalog A2A Agents + Private Tenant A2A Agents \u2022 Multi-Agent Firestore + Memory Bank \u2022 Agent Registry \u2022 Auth Manager A2A Token Broker (RFC 8693 STS + 3LO OAuth) \u2022 Egress Agent Gateway \u2022 BI MCP + SaaS 3LO MCP + Cross-Cloud Workload Id. Spokes",
       "execTechSummary": "Pairs a complete 4-state binary topology selector (Pattern B vs. C1/C2 vs. A) with an A2A multi-agent delegation architecture that preserves the Tenant \u2229 User \u2229 Agent lock across shared catalog agents, private tenant agents, and multi-cloud/3P SaaS MCP targets.",
       "outcomeTitle": "Zero-Rewrite Architecture Progression & Governed Multi-Agent Federation",
       "outcomeBody": "Every tenant contract maps deterministically to Pattern A, C1/C2, or B using one 80% shared orchestrator core, monotonic A2A privilege downscoping, and keyless 3LO/Workload Identity federation.",
@@ -7343,14 +7343,14 @@
           "zone": "A2A Delegation Plane",
           "title": "Root Orchestrator Pubkey Verify",
           "logicalNarrative": "Root Orchestrator verifies KMS-signed ctx+jwt using public keys only (zero downstream signing) and locks Tenant \u2229 User \u2229 Agent.",
-          "components": "Root Orchestrator (ADK 2.0)"
+          "components": "Root Orchestrator (ADK)"
         },
         {
           "step": "Step \u2463",
           "badgeNum": "04",
           "zone": "A2A Delegation Plane",
           "title": "Shared + Private A2A Dispatch",
-          "logicalNarrative": "Dispatches A2A tasks to Shared Catalog Agents or customer-private /.well-known/agent.json specialists with zero cross-tenant visibility.",
+          "logicalNarrative": "Dispatches A2A tasks to Shared Catalog Agents or customer-private /.well-known/agent-card.json specialists with zero cross-tenant visibility.",
           "components": "Shared Catalog \u2022 Private Tenant Agents"
         },
         {
@@ -7366,7 +7366,7 @@
           "badgeNum": "06",
           "zone": "Token Broker & Egress",
           "title": "Monotonic A2A Privilege Drop",
-          "logicalNarrative": "Auth Manager downscopes RFC 8693 STS / 3LO OBO tokens on every A2A hop under SPIFFE mTLS so delegates never escalate.",
+          "logicalNarrative": "Auth Manager downscopes RFC 8693 STS / 3LO OAuth tokens on every A2A hop under SPIFFE mTLS so delegates never escalate.",
           "components": "Auth Manager \u2022 SPIFFE mTLS"
         },
         {
@@ -7415,7 +7415,7 @@
           "step": "Step \u2463",
           "hopName": "A2A Specialists",
           "route": "Root -> Shared / Private A2A Agents",
-          "protocolAndMechanism": "Shared catalog tool pruning + isolated static /.well-known/agent.json.",
+          "protocolAndMechanism": "Shared catalog tool pruning + isolated static /.well-known/agent-card.json.",
           "codeAndResource": "hop2_registry_pdp_callbacks.py",
           "verifiedOutcome": "0 cross-tenant agent discovery"
         },
@@ -7585,7 +7585,7 @@
           "badgeNum": "08",
           "zone": "Graduation Rule",
           "title": "Graduate Live with Zero Rewrites",
-          "logicalNarrative": "Reuse identical ADK 2.0 agents, A2A JSON cards, and MCP schemas as customers grow across Patterns A, C1, C2, and B.",
+          "logicalNarrative": "Reuse identical ADK agents, A2A JSON cards, and MCP schemas as customers grow across Patterns A, C1, C2, and B.",
           "components": "80/20 Reusable Core"
         }
       ],
@@ -7594,7 +7594,7 @@
           "step": "Step \u2460",
           "hopName": "Pattern A Controls",
           "route": "Q1=NO, Q2=NO -> Pool",
-          "protocolAndMechanism": "PERMISSIVE+RESTRICTIVE RLS, Spanner DEFINER views, BQ lookup RAP, AEAD DEKs.",
+          "protocolAndMechanism": "PERMISSIVE+RESTRICTIVE RLS, Spanner DEFINER views, BQ views/RAP, AEAD DEKs.",
           "codeAndResource": "blogs/pattern-a-pooled.md",
           "verifiedOutcome": "11/11 breach checks PASS"
         },
@@ -7626,7 +7626,7 @@
           "step": "Step \u2464",
           "hopName": "A2A Catalog",
           "route": "Root -> Shared/Private A2A",
-          "protocolAndMechanism": "KMS pubkey verification, static /.well-known/agent.json, composite state keys.",
+          "protocolAndMechanism": "KMS pubkey verification, static /.well-known/agent-card.json, composite state keys.",
           "codeAndResource": "core-cymbal-agent/runtime_pipeline.py",
           "verifiedOutcome": "0 cross-tenant leaks"
         },

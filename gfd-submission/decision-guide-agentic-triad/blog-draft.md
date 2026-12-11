@@ -8,7 +8,7 @@ In the first three posts of this series, we built three distinct deployment topo
 
 In production, platform teams quickly run into three operational questions that span all three patterns. First, how do architects assign every incoming customer contract to Pool, Hybrid, or Silo without arguing case by case or forking the codebase. Second, how does a shared catalog agent delegate a specialized sub-task over the Agent-to-Agent (A2A) protocol to a tenant-restricted specialist agent without creating a confused-deputy privilege escalation path. Third, how do delegated agents load customer-specific runbooks and reach SaaS or lakehouse tools across clouds without static IAM keys or container rebuilds.
 
-This closing installment of the four-part series answers all three questions. You will learn how to apply a two-question binary selector across your portfolio, enforce monotonic `Tenant`, `User`, and `Agent` locks across A2A hops using `/.well-known/agent.json`, hydrate SHA-256-pinned skills from Cloud Storage inside ephemeral gVisor sandboxes, and log Zero-PII OpenTelemetry attribution spans to BigQuery.
+This closing installment of the four-part series answers all three questions. You will learn how to apply a two-question binary selector across your portfolio, enforce monotonic `Tenant`, `User`, and `Agent` locks across A2A hops using `/.well-known/agent-card.json`, hydrate SHA-256-pinned skills from Cloud Storage inside ephemeral gVisor sandboxes, and log Zero-PII OpenTelemetry attribution spans to BigQuery.
 
 ## Why ad-hoc tier selection and naive A2A break at scale
 
@@ -39,7 +39,7 @@ When FinVault SRE Priya investigates a payment latency spike that touches settle
 - Audience-scoped context token verification: The shared diagnostic agent forwards Priya's Cloud KMS-signed `ctx+jwt` envelope binding `finvault`, Priya's verified identity, and the target agent audience. The receiving specialist validates the ES256 signature using Cloud KMS public keys only, preventing downstream services from minting forged contexts.
 - SPIFFE mTLS brokerage in Auth Manager: Before releasing compliance-scoped 2LO Cloud STS or 3LO SaaS tokens, the out-of-process Auth Manager checks the specialist's Cloud Run SPIFFE workload identity so privileges can only narrow, never widen, across hops.
 
-Each private specialist service declares its authentication schemes and tenant allowlist in a static `/.well-known/agent.json` Agent Card served directly from Cloud Run:
+Each private specialist service declares its authentication schemes and tenant allowlist in a static `/.well-known/agent-card.json` Agent Card served directly from Cloud Run:
 
 ```json
 {

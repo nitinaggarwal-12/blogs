@@ -24,11 +24,11 @@ variable "hub_wif_pool_id" {
 }
 
 variable "enterprise_entitled_agents" {
-  description = "Catalog agent IDs authorized to access this tenant's dedicated Spoke Memory Bank"
+  description = "Catalog agent IDs authorized to access this tenant's dedicated Spoke Memory Bank (1 dedicated 2LO workload SA per agent prevents IAM OR-union bleed)"
   type        = list(string)
   default = [
     "cymbal_shared_diagnostic_agent",
-    "finvault_regulatory_compliance_agent",
+    "cymbal_regulatory_compliance_agent",
   ]
 }
 
@@ -50,8 +50,8 @@ resource "google_iam_workload_identity_pool_provider" "enterprise_tenant_oidc" {
 
   attribute_mapping = {
     "google.subject"      = "assertion.sub"
+    "google.groups"       = "assertion.groups"
     "attribute.tenant_id" = "'${var.enterprise_tenant_id}'"
-    "attribute.user_role" = "assertion.groups"
   }
 
   attribute_condition = "assertion.iss == '${var.enterprise_oidc_issuer}'"
@@ -62,25 +62,26 @@ resource "google_iam_workload_identity_pool_provider" "enterprise_tenant_oidc" {
   }
 }
 
-# Deterministic SHA-256 2LO Spoke Workload Service Account (zero shared standing creds)
+# Deterministic SHA-256 per-agent 2LO Spoke Workload SAs (1 SA per agent enforces cross-agent isolation)
 resource "google_service_account" "spoke_2lo_workload" {
   provider     = google.spoke
+  for_each     = toset(var.enterprise_entitled_agents)
   project      = var.enterprise_spoke_project_id
-  account_id   = "ct-${substr(sha256(var.enterprise_tenant_id), 0, 12)}"
-  display_name = "Hybrid Spoke 2LO Workload SA for ${var.enterprise_tenant_id}"
+  account_id   = "ct-${substr(sha256("${var.enterprise_tenant_id}:${each.value}"), 0, 12)}"
+  display_name = substr("Hybrid Spoke 2LO SA ${var.enterprise_tenant_id}/${each.value}", 0, 100)
 }
 
-# Control 2 + Control 3B: Spoke Memory Bank IAM memoryScope CEL per entitled agent
+# Control 2 + Control 3B: Spoke Memory Bank IAM memoryScope CEL isolated per agent SA
 resource "google_project_iam_member" "spoke_memory_bank_cel_scope" {
   provider = google.spoke
   for_each = toset(var.enterprise_entitled_agents)
   project  = var.enterprise_spoke_project_id
   role     = "roles/aiplatform.memoryUser"
-  member   = "serviceAccount:${google_service_account.spoke_2lo_workload.email}"
+  member   = "serviceAccount:${google_service_account.spoke_2lo_workload[each.value].email}"
 
   condition {
-    title       = "spoke-memory-scope-${var.enterprise_tenant_id}-${each.value}"
-    description = "Locks tenant_id and agent_id on the tenant's dedicated CMEK Spoke Memory Bank."
+    title       = substr("spoke-mb-${substr(sha256("${var.enterprise_tenant_id}:${each.value}"), 0, 10)}", 0, 64)
+    description = "Locks tenant_id and agent_id on the tenant's dedicated CMEK Spoke Memory Bank (ListMemories/PurgeMemories unsupported by memoryScope conditions)."
     expression  = "api.getAttribute('aiplatform.googleapis.com/memoryScope', {})['tenant_id'] == '${var.enterprise_tenant_id}' && api.getAttribute('aiplatform.googleapis.com/memoryScope', {})['agent_id'] == '${each.value}'"
   }
 }
@@ -90,7 +91,7 @@ output "hub_wif_provider_name" {
   value       = google_iam_workload_identity_pool_provider.enterprise_tenant_oidc.name
 }
 
-output "spoke_2lo_workload_sa_email" {
-  description = "Deterministic SHA-256 hybrid spoke 2LO workload service account email"
-  value       = google_service_account.spoke_2lo_workload.email
+output "spoke_2lo_workload_sa_emails" {
+  description = "Deterministic SHA-256 hybrid spoke 2LO workload service account emails (1 SA per entitled agent)"
+  value       = { for k, sa in google_service_account.spoke_2lo_workload : k => sa.email }
 }

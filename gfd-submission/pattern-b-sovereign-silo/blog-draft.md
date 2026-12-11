@@ -104,7 +104,7 @@ CREATE POLICY silo_docket_base_rls ON regulatory_examination_dockets
     AND current_setting('app.current_user_role', true)
         IN ('compliance_officer', 'sre_admin', 'read_only_analyst')
     AND current_setting('app.current_agent_id', true)
-        = 'finvault_regulatory_escalation_agent'
+        = 'cymbal_regulatory_compliance_agent'
   )
   WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant', true), ''));
 

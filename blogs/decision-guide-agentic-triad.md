@@ -74,10 +74,10 @@ When an orchestrator delegates a sub-task to another catalog agent over **A2A**,
 Cymbal closes that gap by re-evaluating all three locks on every **A2A** and multi-cloud transition:
 
 - **Catalog Entitlement Pruning (`Agent Registry`):** When **RetailStream** signs in, **Agent Registry** filters FinVault's restricted **Regulatory Compliance Agent** out of the visible `A2A` catalog and rejects direct URI calls with `HTTP 403`.
-- **Audience-Scoped `ctx+jwt` Re-Verification:** When Priya's **SRE Diagnostic Agent** delegates to the **Regulatory Compliance Agent** (`/.well-known/agent.json`), it forwards the Cloud KMS-signed context envelope binding `finvault` (`Tenant`), `priya@finvault.example.com` (`User`), and the target `agent_id` (`Agent`). The receiving agent verifies `ctx+jwt` using Cloud KMS public keys only, and **The Vault (Auth Manager & Out-of-Process Credential Broker)** verifies the receiving container's **Cloud Run Agent Identity** SPIFFE mTLS certificate before releasing compliance-scoped `2LO` or `3LO` tokens.
+- **Audience-Scoped `ctx+jwt` Re-Verification:** When Priya's **SRE Diagnostic Agent** delegates to the **Regulatory Compliance Agent** (`/.well-known/agent-card.json`), it forwards the Cloud KMS-signed context envelope binding `finvault` (`Tenant`), `priya@finvault.example.com` (`User`), and the target `agent_id` (`Agent`). The receiving agent verifies `ctx+jwt` using Cloud KMS public keys only, and **The Vault (Auth Manager & Out-of-Process Credential Broker)** verifies the receiving container's **Cloud Run Agent Identity** SPIFFE mTLS certificate before releasing compliance-scoped `2LO` or `3LO` tokens.
 - **Keyless Cross-Cloud Federation (Zero Static AWS Keys):** When an entitled tool resides in an AWS-hosted SaaS or lakehouse environment, **The Vault** exchanges short-lived Google Cloud OIDC workload tokens via AWS STS federation rather than storing long-lived static IAM keys anywhere in the platform.
 
-A restricted specialist agent publishes a tenant-scoped `A2A` Agent Card at `/.well-known/agent.json` declaring the required `ctx+jwt` audience and entitlement lock before accepting any delegated task:
+A restricted specialist agent publishes a tenant-scoped `A2A` Agent Card at `/.well-known/agent-card.json` declaring the required `ctx+jwt` audience and entitlement lock before accepting any delegated task:
 
 ```json
 {
@@ -127,7 +127,7 @@ execution_boundary:
 Multi-agent delegation requires careful memory scoping so a specialist sub-agent never contaminates or leaks another agent's recall:
 
 - **Active Session Checkpoints (`Cloud Firestore`):** Parent and sub-agent turn checkpoints persist in CMEK-encrypted **Cloud Firestore** (or managed **sessions in Gemini** / optional AlloyDB) keyed by `{tenant_id}:{user_id}:{session_id}` with AEAD envelope encryption and native TTL cleanup.
-- **Agent-Scoped Memory Bank (`Controls 1 to 3B`):** Because **Memory Bank in Gemini** includes `agent_id` inside **Control 1**'s exact-match 4-key scope (`tenant_id`, `lob`, `user_id`, `agent_id`) and **Control 2**'s Cloud IAM CEL condition on `roles/aiplatform.memoryUser` (`aiplatform.googleapis.com/memoryScope`), memories consolidated by FinVault's **Regulatory Compliance Agent** stay partitioned from the **SRE Diagnostic Agent** and from **RetailStream**, while **Controls 3A & 3B** enforce regional VPC-SC residency and dedicated instance graduation.
+- **Agent-Scoped Memory Bank (`Controls 1 to 3B`):** Because **Memory Bank in Gemini** includes `agent_id` inside **Control 1**'s exact-match 4-key scope (`tenant_id`, `lob`, `user_id`, `agent_id`) and (for dedicated per-agent SAs in cell or Pattern B/C instances) **Control 2**'s Cloud IAM CEL condition on `roles/aiplatform.memoryUser` (`aiplatform.googleapis.com/memoryScope`), memories consolidated by FinVault's **Regulatory Compliance Agent** stay partitioned from the **SRE Diagnostic Agent** and from **RetailStream**, while **Controls 3A & 3B** enforce regional VPC-SC residency and dedicated instance graduation.
 
 ## 4. Governed Egress, Multi-Cloud Federation, Data Layer & End-to-End Flow
 
@@ -139,22 +139,22 @@ Figure 3 illustrates how the **Agent-to-Anywhere Egress Agent Gateway** (**Model
 
 *Figure 3: Multi-cloud federation architecture linking the Google Cloud control and stateless runtime plane via keyless OIDC STS federation and outbound Cloud DLP / Model Armor guardrails to AWS Bedrock AgentCore MCP targets and immutable S3 audit ledgers.*
 
-Across both parent and delegated **A2A** turns, **AI Gateway (Apigee / LiteLLM) -> Model Garden** and [context caching in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview) (above the **4,096-token minimum** floor for immutable prefixes on supported Gemini models, delivering **up to a 90% discount on cached input tokens** per Google Cloud documentation) keep shared instructions warm, while every parent and child hop emits a linked **Zero-PII OpenTelemetry** span (`tenant_id`, `agent_id`, `skill_sha256`, `cached_input_tokens`, `prompt_sha256`, `raw_pii_logged = FALSE`) to **BigQuery** for accurate per-tenant token attribution.
+Across both parent and delegated **A2A** turns, **AI Gateway (Apigee / LiteLLM) -> Model Garden** and [context caching in Gemini](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching) (minimum immutable prefix thresholds vary by model generation, `2,048` / `4,096` / `6,144` tokens, delivering **up to 90%–95% discounts on cached input tokens** on supported Gemini models per Google Cloud documentation) keep shared instructions warm, while every parent and child hop emits a linked **Zero-PII OpenTelemetry** span (`tenant_id`, `agent_id`, `skill_sha256`, `cached_input_tokens`, `prompt_sha256`, `raw_pii_logged = FALSE`) to **BigQuery** for accurate per-tenant token attribution.
 
 The four-engine Google Cloud data-lock pattern remains identical across single-agent and multi-agent turns:
 
 | **Database Engine** | **How Tenant RLS & Multi-Agent RBAC Are Enforced** |
 | --- | --- |
-| **AlloyDB for PostgreSQL & Cloud SQL** | Transaction-scoped session claims bind `tenant_id`, `user_role`, and `agent_id` under forced row-level security (`PERMISSIVE` base policy paired with `AS RESTRICTIVE` tenant/agent guards) so compliance tables remain inaccessible to diagnostic-only agents. |
-| **Spanner** | **Fine-Grained Access Control (FGAC)** roles and definer-rights views scope table and column visibility to both verified tenant keys and delegated `agent_id` claims. |
+| **AlloyDB for PostgreSQL & Cloud SQL** | Transaction-scoped session claims bind `tenant_id`, `user_role`, and `agent_id` under forced row-level security (`PERMISSIVE` base policy paired with `AS RESTRICTIVE` `INSERT`, `UPDATE`, and `DELETE` guards) so compliance tables remain inaccessible to diagnostic-only agents. |
+| **Spanner** | **Fine-Grained Access Control (FGAC)** roles and `SQL SECURITY DEFINER` views scope table and column visibility to both verified tenant keys and delegated `agent_id` claims. |
 | **Cloud Firestore** | Composite per-tenant and per-agent document paths enforce fine-grained read/write RBAC across active session checkpoints and routing tables. |
-| **BigQuery** | **Row-Level Access Policies** and policy tags isolate analytical queries per tenant and role while storing Zero-PII OpenTelemetry token attribution spans. |
+| **BigQuery** | Per-tenant datasets / gateway-enforced parameterized queries isolate single-SA pools, while `SESSION_USER()` **Row-Level Access Policies** and policy tags isolate per-tenant IAM SA cells/silos alongside Zero-PII OpenTelemetry token attribution spans. |
 
 ### Putting It All Together: End-to-End Multi-Agent & Multi-Cloud Request Trace
 
 1. **Sign In & Verify Catalog Entitlements:** Priya signs in via FinVault's Okta SSO (`Customer BYO IdP Federation` invoked by `API Ingress Gateway`), receives a short-lived, configurable DPoP token, and enters the **API Ingress Gateway**, which signs `ctx+jwt` and verifies FinVault's entitlement to both catalog agents.
 2. **Run Primary Diagnostic Turn & Sandbox Parser:** The **SRE Diagnostic Agent** (**The Brain**) hydrates Priya's **Cloud Firestore** session and **Memory Bank** scope and runs log diagnostics inside a zero-credential **Agent Sandbox** (**The Hands**).
-3. **Delegate Over `A2A` Without Privilege Escalation:** Identifying a settlement compliance impact, the **SRE Diagnostic Agent** invokes FinVault's **Regulatory Compliance Agent** (`/.well-known/agent.json`), forwarding the signed context envelope for independent Cloud KMS public-key verification.
+3. **Delegate Over `A2A` Without Privilege Escalation:** Identifying a settlement compliance impact, the **SRE Diagnostic Agent** invokes FinVault's **Regulatory Compliance Agent** (`/.well-known/agent-card.json`), forwarding the signed context envelope for independent Cloud KMS public-key verification.
 4. **Hydrate Dynamic Cloud Storage Skills & Broker Cross-Cloud Tokens:** The **Regulatory Compliance Agent** loads FinVault's `SHA-256`-pinned regulatory skill from **Cloud Storage** and exchanges its SPIFFE-verified `ctx+jwt` at **The Vault** for FinVault's `2LO` STS token, keyless cross-cloud OIDC credentials, and Priya's `3LO` Jira handle.
 5. **Enforce Outbound Model Armor, Cloud DLP & Quota Bulkheads:** Every **AI Gateway -> Model Garden** call and multi-cloud MCP call crosses the **Agent-to-Anywhere Egress Agent Gateway** (**Memorystore for Redis** bulkheads, **Model Armor** prompt/log injection screening, and **Cloud DLP** PII redaction).
 6. **Commit Scoped Memory & Zero-PII OpenTelemetry Spans:** **AlloyDB** / **BigQuery** enforce tenant and agent RBAC, **Memory Bank** consolidates takeaways strictly inside each agent's IAM CEL-locked scope, and linked Zero-PII OpenTelemetry spans stream to **BigQuery**.
@@ -179,19 +179,19 @@ The four-engine Google Cloud data-lock pattern remains identical across single-a
 *After (`DG-BA-01`): Governed ThoughtSpot Saved Answer bound to a single authorized domain dataset and 3-month time window.*
 
 #### Before: Manual Point-to-Point Connector Credential Setup (`DG-BA-02`)
-**Provider:** Google Cloud Console (`Integration Connectors`, `cymbal-ge-hub-2026`) · **[Open Live Integration Connectors ↗](https://console.cloud.google.com/connectors/connections?project=cymbal-ge-hub-2026)**
+**Provider:** Google Cloud Console (`Integration Connectors`, `<HUB_PROJECT_ID>`)
 
 ![Part 4 BEFORE: Live Google Cloud Integration Connectors Create Connection wizard requiring point-to-point manual connection and static authentication setup in cymbal-ge-hub-2026.](../screenshots/verified-cloud-console/decision_guide_before_connectors_baseline.png)
 *Before (`DG-BA-02`): Point-to-point connector setup requiring static per-endpoint credential management without centralized A2A or OBO token brokerage.*
 
 #### After: Unified Authenticated Cloud Run A2A & MCP OBO Federation Hub (`DG-BA-02`)
-**Provider:** Google Cloud Console (`Cloud Run Services`, `cymbal-ge-hub-2026`) · **[Open Live Cloud Run Services ↗](https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026)**
+**Provider:** Google Cloud Console (`Cloud Run Services`, `<HUB_PROJECT_ID>`)
 
 ![Part 4 AFTER: Live Google Cloud Run Services table in cymbal-ge-hub-2026 showing a2a-gateway, a2a-ge-orchestrator, cymbal-multi-tenant-patterns, and mcp-oauth21-obo-gateway all running with Require authentication.](../screenshots/verified-cloud-console/decision_guide_after_a2a_gateway_federation.png)
 *After (`DG-BA-02`): Authenticated Cloud Run Gen2 services (`a2a-gateway`, `a2a-ge-orchestrator`, `cymbal-multi-tenant-patterns`, `mcp-oauth21-obo-gateway`) enforcing `Require authentication` across multi-agent and multi-cloud hops.*
 
 #### Before & After: Atlassian Jira Cloud Unfiltered Board vs. Scoped `3LO` View (`PC-BA-02`)
-**Provider:** Atlassian Jira Cloud (`gcp-team-sbiarllr.atlassian.net`) · **[Open Live Jira Board ↗](https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1)**
+**Provider:** Atlassian Jira Cloud (enterprise sandbox board)
 
 ![Part 4 Cross-Pattern Proof (PC-BA-02 BEFORE): Unfiltered live Atlassian Jira Cloud Scrum board on gcp-team-sbiarllr.atlassian.net exposing 6 mixed tickets.](../screenshots/verified-cloud-console/saas_06_atlassian_jira_confluence.png)
 *Before (`PC-BA-02`): Unfiltered Jira Cloud Scrum board exposing all 6 mixed cross-domain issues simultaneously.*
@@ -221,13 +221,10 @@ Building on this four-part synchronous architecture foundation, three companion 
 
 ### Conclusion: Deploy and Test the Multi-Agent Catalog Architecture
 
-Explore the public multi-tenant reference repository at [GoogleCloudPlatform/generative-ai](https://github.com/GoogleCloudPlatform/generative-ai), or (for internal reviewers with access to the companion private repository `cloud-ai-fde/ge-blogs`) deploy three least-privilege authenticated **Cloud Run** services (`a2a-orchestrator` -> `a2a-specialist` publishing `/.well-known/agent.json` -> `mcp-tool-gateway`) and a Zero-PII **BigQuery** OpenTelemetry ledger in your own Google Cloud project with zero code edits ([examples/decision-guide-agentic-triad/README.md](../examples/decision-guide-agentic-triad/README.md) · [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/decision-guide-agentic-triad)):
+Explore the public multi-tenant reference repository at [GoogleCloudPlatform/generative-ai](https://github.com/GoogleCloudPlatform/generative-ai), or deploy three least-privilege authenticated **Cloud Run** services (`a2a-orchestrator` -> `a2a-specialist` publishing `/.well-known/agent-card.json` -> `mcp-tool-gateway`) and a Zero-PII **BigQuery** OpenTelemetry ledger from this repository's companion starter ([examples/decision-guide-agentic-triad/README.md](../examples/decision-guide-agentic-triad/README.md)):
 
 ```bash
-# Public reference samples: https://github.com/GoogleCloudPlatform/generative-ai
-# Companion internal FDE starter (requires repo access):
-git clone https://github.com/cloud-ai-fde/ge-blogs.git
-cd ge-blogs/examples/decision-guide-agentic-triad
+cd examples/decision-guide-agentic-triad
 ./deploy.sh    # Provisions 3 authenticated Cloud Run A2A + MCP OBO services and Zero-PII BigQuery OTel table
 ./verify.sh    # Verifies live A2A Agent Card discovery, authorized OBO execution (200), cross-tenant block (403), and Zero-PII ledger
 ./destroy.sh   # Tears down all billable resources cleanly
@@ -241,7 +238,7 @@ cd ge-blogs/examples/decision-guide-agentic-triad
 - [Google Cloud Architecture Center: Multi-tenant agentic AI system](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
 - [Workload Identity Federation with AWS & Other Clouds](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds)
 - [Agent Sandboxes in Gemini Documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox)
-- [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview)
+- [Context Caching in Gemini Overview](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching)
 - [Cloud Data Loss Prevention (Sensitive Data Protection) Overview](https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview)
 - [Google Cloud OpenTelemetry Instrumentation Overview](https://cloud.google.com/stackdriver/docs/instrumentation/overview)
 

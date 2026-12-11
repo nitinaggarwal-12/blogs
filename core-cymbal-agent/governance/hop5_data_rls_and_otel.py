@@ -42,24 +42,25 @@ class DataPlaneRLSAndOTel:
 
     def __init__(self) -> None:
         self.mcp_hub = CymbalMCPHub()
+        # Strictly partitioned by `{tenant_id}:{user_principal}:{mcp_connector_uri}` — never shared across coworkers!
         self._3lo_token_vault: Dict[str, str] = {
-            "finvault:mcp://finvault/google-workspace-3lo": "ya29.finvault-google-3lo-valid",
-            "finvault:mcp://finvault/jira-enterprise-3lo": "jira.finvault-3lo-valid",
-            "finvault:mcp://cymbal/thoughtspot-spotter-bi-3lo": "ts.finvault-3lo-valid",
-            "finvault:mcp://cymbal/sigma-computing-workbooks-3lo": "sigma.finvault-3lo-valid",
-            "finvault:mcp://finvault/veeva-muse-clinical-3lo": "veeva.finvault-3lo-valid",
-            "finvault:mcp://finvault/salesforce-jira-escalation-3lo": "sfdc.finvault-3lo-valid",
-            "finvault:mcp://cymbal/databricks-unity-catalog-genie-3lo": "dbx.finvault-3lo-valid",
-            "finvault:mcp://cymbal/snowflake-cortex-analyst-sql-3lo": "sf.finvault-3lo-valid",
-            "finvault:mcp://finvault/workday-hcm-financials-raas-3lo": "wd.finvault-3lo-valid",
-            "finvault:mcp://cymbal/datadog-observability-sre-3lo": "dd.finvault-3lo-valid",
-            "finvault:mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo": "cs.finvault-3lo-valid",
-            "retailstream:mcp://cymbal/thoughtspot-spotter-bi-3lo": "ts.retailstream-3lo-valid",
-            "retailstream:mcp://cymbal/sigma-computing-workbooks-3lo": "sigma.retailstream-3lo-valid",
-            "retailstream:mcp://cymbal/databricks-unity-catalog-genie-3lo": "dbx.retailstream-3lo-valid",
-            "retailstream:mcp://cymbal/snowflake-cortex-analyst-sql-3lo": "sf.retailstream-3lo-valid",
-            "retailstream:mcp://cymbal/datadog-observability-sre-3lo": "dd.retailstream-3lo-valid",
-            "retailstream:mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo": "cs.retailstream-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://finvault/google-workspace-3lo": "ya29.finvault-google-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://finvault/jira-enterprise-3lo": "jira.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://cymbal/thoughtspot-spotter-bi-3lo": "ts.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://cymbal/sigma-computing-workbooks-3lo": "sigma.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://finvault/veeva-muse-clinical-3lo": "veeva.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://finvault/salesforce-jira-escalation-3lo": "sfdc.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://cymbal/databricks-unity-catalog-genie-3lo": "dbx.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://cymbal/snowflake-cortex-analyst-sql-3lo": "sf.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://finvault/workday-hcm-financials-raas-3lo": "wd.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://cymbal/datadog-observability-sre-3lo": "dd.finvault-3lo-valid",
+            "finvault:sre-lead@finvault.com:mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo": "cs.finvault-3lo-valid",
+            "retailstream:ops-eng@retailstream.com:mcp://cymbal/thoughtspot-spotter-bi-3lo": "ts.retailstream-3lo-valid",
+            "retailstream:ops-eng@retailstream.com:mcp://cymbal/sigma-computing-workbooks-3lo": "sigma.retailstream-3lo-valid",
+            "retailstream:ops-eng@retailstream.com:mcp://cymbal/databricks-unity-catalog-genie-3lo": "dbx.retailstream-3lo-valid",
+            "retailstream:ops-eng@retailstream.com:mcp://cymbal/snowflake-cortex-analyst-sql-3lo": "sf.retailstream-3lo-valid",
+            "retailstream:ops-eng@retailstream.com:mcp://cymbal/datadog-observability-sre-3lo": "dd.retailstream-3lo-valid",
+            "retailstream:ops-eng@retailstream.com:mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo": "cs.retailstream-3lo-valid",
         }
         self.bigquery_otel_ledger: List[Dict[str, object]] = []
         self._3lo_dpop_bindings: Dict[str, str] = {}
@@ -74,16 +75,15 @@ class DataPlaneRLSAndOTel:
     ) -> None:
         """
         Simulates ADK interactive mid-session 3LO OAuth consent completion.
-        Supports both `{tenant_id}:{user_principal}:{mcp_connector_uri}` DPoP-bound Confused-Deputy vaults
-        and tenant-level default keys (`{tenant_id}:{mcp_connector_uri}`).
+        Strictly requires a per-user composite vault key `{tenant_id}:{user_principal}:{mcp_connector_uri}`
+        so 3LO grants can never leak across coworkers inside the same tenant.
         """
-        if user_principal:
-            user_vault_key = f"{tenant_id}:{user_principal}:{mcp_connector_uri}"
-            self._3lo_token_vault[user_vault_key] = token
-            if dpop_jkt:
-                self._3lo_dpop_bindings[user_vault_key] = dpop_jkt
-        else:
-            self._3lo_token_vault[f"{tenant_id}:{mcp_connector_uri}"] = token
+        if not user_principal or not str(user_principal).strip():
+            raise ValueError("3LO OAuth consent requires a non-empty user_principal (never share 3LO tokens tenant-wide).")
+        user_vault_key = f"{tenant_id}:{user_principal}:{mcp_connector_uri}"
+        self._3lo_token_vault[user_vault_key] = token
+        if dpop_jkt:
+            self._3lo_dpop_bindings[user_vault_key] = dpop_jkt
 
     def query_alloydb_with_rls(
         self,
@@ -103,19 +103,19 @@ class DataPlaneRLSAndOTel:
 
         meta: Dict[str, object] = {
             "rls_session_tenant": rls_bound_tenant,
-            "rls_session_guc": f"SET LOCAL app.current_tenant_id = '{rls_bound_tenant}'",
+            "rls_session_guc": f"SET LOCAL app.current_tenant = '{rls_bound_tenant}'",
             "attempted_filter": attempted_tenant_filter or rls_bound_tenant,
             "rows_returned": len(visible_rows),
         }
         if os.environ.get("CYMBAL_LIVE_GCP") == "1":
-            bq_tenant = "tenant-finvault-inc" if rls_bound_tenant == "finvault" else "tenant-retailspark-co"
+            bq_tenant = rls_bound_tenant
             bq_sql = (
                 "SELECT * "
                 f"FROM `{GCP_PROJECT_ID}.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities` "
                 f"WHERE tenant_id = '{bq_tenant}'"
             )
             if attempted_tenant_filter and attempted_tenant_filter != rls_bound_tenant:
-                bq_att = "tenant-finvault-inc" if attempted_tenant_filter == "finvault" else "tenant-retailspark-co"
+                bq_att = attempted_tenant_filter
                 bq_sql += f" AND tenant_id = '{bq_att}'"
             meta["live_bigquery_rls_query"] = bq_execute_live_query(bq_sql)
 
@@ -151,8 +151,9 @@ class DataPlaneRLSAndOTel:
                 ),
             )
 
+        # Strict per-user 3LO lookup — NEVER falls back to a shared tenant-wide 3LO token
         user_vault_key = f"{ctx.tenant_id}:{ctx.user_principal}:{mcp_connector_uri}"
-        tenant_vault_key = f"{ctx.tenant_id}:{mcp_connector_uri}"
+        token = None
         if user_vault_key in self._3lo_token_vault:
             bound_jkt = self._3lo_dpop_bindings.get(user_vault_key)
             if bound_jkt and bound_jkt != ctx.dpop_jkt_thumbprint:
@@ -161,8 +162,6 @@ class DataPlaneRLSAndOTel:
                     f"is bound to jkt='{bound_jkt}', not caller jkt='{ctx.dpop_jkt_thumbprint}'."
                 )
             token = self._3lo_token_vault.get(user_vault_key)
-        else:
-            token = self._3lo_token_vault.get(tenant_vault_key)
         if not token:
             return (
                 {

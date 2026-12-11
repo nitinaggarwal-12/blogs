@@ -1,11 +1,11 @@
 # =============================================================================
-# Workstream 2.6: Reference Terraform Starter — Pattern A (Pooled Core Primitives)
+# Pattern A (Part 1): Reference Terraform Starter — Pooled Core Primitives
 # Deploys Cloud Armor WAF policy (attach to your External HTTPS LB backend service),
 # TLS + AUTH-enabled Memorystore for Redis, shared platform Cloud KMS KEK (wraps per-tenant
 # app-layer AEAD DEKs), least-privilege Cloud Run Gen2 microVM gateway (concurrency=1,
 # Direct VPC Egress to Redis), and BigQuery OTel audit dataset.
 # NOTE: IAP + Identity Platform, External HTTPS LB attachment, and AlloyDB RLS DDL
-# (see ../2.3-solution-implementation/pooled_gateway_and_rls.sql) are deployed separately.
+# (see ../solution-implementation/pooled_gateway_and_rls.sql) are deployed separately.
 # =============================================================================
 
 terraform {
@@ -32,6 +32,17 @@ resource "google_compute_security_policy" "cymbal_pooled_waf" {
   rule {
     action   = "deny(403)"
     priority = 1000
+    match {
+      expr {
+        expression = "has(request.headers['x-tenant-id']) && !has(request.headers['authorization'])"
+      }
+    }
+    description = "Reject unauthenticated X-Tenant-ID header smuggling at Google Cloud edge"
+  }
+
+  rule {
+    action   = "deny(403)"
+    priority = 1100
     match {
       expr {
         expression = "evaluatePreconfiguredWaf('sqli-v33-stable') || evaluatePreconfiguredWaf('xss-v33-stable')"
@@ -129,7 +140,7 @@ resource "google_cloud_run_v2_service" "cymbal_pooled_gateway" {
   }
 }
 
-# 5. BigQuery Dataset for Hop 5 OpenTelemetry Audit & Proportional FinOps Chargeback
+# 6. BigQuery Dataset for Hop 5 OpenTelemetry Audit & Proportional FinOps Chargeback
 resource "google_bigquery_dataset" "cymbal_otel_audit" {
   dataset_id  = "cymbal_agentic_finops_otel"
   location    = var.region

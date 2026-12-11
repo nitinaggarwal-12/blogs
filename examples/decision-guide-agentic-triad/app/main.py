@@ -84,7 +84,7 @@ def health() -> dict[str, Any]:
     return {"status": "ok", "role": TRIAD_ROLE}
 
 
-@app.get("/.well-known/agent.json")
+@app.get("/.well-known/agent-card.json")
 def agent_card(request: Request) -> dict[str, Any]:
     return build_a2a_agent_card(str(request.base_url).rstrip("/"))
 
@@ -140,7 +140,7 @@ def orchestrator_execute(
     id_token = _fetch_oidc_id_token(A2A_SPECIALIST_URL)
     with httpx.Client(timeout=20.0) as http:
         card_res = http.get(
-            f"{A2A_SPECIALIST_URL}/.well-known/agent.json",
+            f"{A2A_SPECIALIST_URL}/.well-known/agent-card.json",
             headers={"X-Serverless-Authorization": f"Bearer {id_token}", "Authorization": f"Bearer {id_token}"},
         )
         task_res = http.post(

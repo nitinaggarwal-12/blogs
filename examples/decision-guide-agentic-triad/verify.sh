@@ -20,8 +20,8 @@ for _url in "${ORCH_URL}" "${SPEC_URL}"; do
   done
 done
 
-echo "==> [TEST 1 — A2A AGENT CARD] Discovering Specialist at ${SPEC_URL}/.well-known/agent.json:"
-curl -sS -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" "${SPEC_URL}/.well-known/agent.json" | jq .
+echo "==> [TEST 1 — A2A AGENT CARD] Discovering Specialist at ${SPEC_URL}/.well-known/agent-card.json:"
+curl -sS -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" "${SPEC_URL}/.well-known/agent-card.json" | jq .
 
 echo ""
 echo "==> [TEST 2 — AUTHORIZED A2A -> MCP OBO] FinVault invoking finvault-wire-ledger (expect HTTP 200):"

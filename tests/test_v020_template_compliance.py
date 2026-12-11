@@ -915,6 +915,143 @@ class TestV020TemplateCompliance(unittest.TestCase):
                 else:
                     os.environ["GEAP_DISABLE_GCS_SYNC"] = prev_gcs
 
+    def test_14_p0_p1_technical_accuracy_audit_ratchet(self) -> None:
+        """Fail-closed regression test locking every P0/P1 technical-accuracy fix across Terraform, SQL RLS, ES256/3LO crypto, A2A Agent Card v0.3, blogs, diagrams, and master slides."""
+        # 1. Pattern A Terraform: valid Memory Bank IAM CEL (zero illegal .exists()), GCS-only CAB, fixed SQL path + WAF X-Tenant-ID rule
+        tf_a_cel = (ROOT_DIR / "pattern-a-pooled/terraform-starter/wif_and_memory_cel.tf").read_text(encoding="utf-8")
+        self.assertNotIn(".exists(", tf_a_cel, "wif_and_memory_cel.tf regressed to invalid IAM CEL .exists() macro")
+        self.assertIn("'tenant_id' in api.getAttribute('aiplatform.googleapis.com/memoryScope'", tf_a_cel)
+        self.assertIn("'agent_id' in api.getAttribute('aiplatform.googleapis.com/memoryScope'", tf_a_cel)
+        self.assertIn("storage.googleapis.com", tf_a_cel)
+        tf_a_main = (ROOT_DIR / "pattern-a-pooled/terraform-starter/main.tf").read_text(encoding="utf-8")
+        self.assertNotIn("2.3-solution-implementation", tf_a_main)
+        self.assertIn("../solution-implementation/pooled_gateway_and_rls.sql", tf_a_main)
+        self.assertIn("x-tenant-id", tf_a_main.lower())
+
+        # 2. Pattern B & C Terraform: per-agent 2LO SAs (no IAM OR-union bypass), array google.groups mapping, standardized agent ID, valid GKE/HSM
+        for rel_cel in (
+            "pattern-b-sovereign-silo/terraform-silo-blueprint/wif_and_memory_cel.tf",
+            "pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf",
+        ):
+            cel_txt = (ROOT_DIR / rel_cel).read_text(encoding="utf-8")
+            self.assertIn("for_each = toset(", cel_txt, f"{rel_cel} must provision 1 dedicated SA per entitled agent")
+            self.assertIn('"google.groups"', cel_txt, f"{rel_cel} missing google.groups array mapping")
+            self.assertNotIn("finvault_regulatory_escalation_agent", cel_txt)
+        tf_b_main = (ROOT_DIR / "pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf").read_text(encoding="utf-8")
+        self.assertNotIn("FIPS 140-3", tf_b_main)
+        self.assertRegex(tf_b_main, r"remove_default_node_pool\s*=\s*true")
+        self.assertRegex(tf_b_main, r"spot\s*=\s*true")
+
+        # 3. All 3 PostgreSQL / AlloyDB RLS DDL files: pgvector extension, LOGIN role, PERMISSIVE + AS RESTRICTIVE INSERT/UPDATE/DELETE
+        for rel_sql in (
+            "pattern-a-pooled/solution-implementation/pooled_gateway_and_rls.sql",
+            "pattern-b-sovereign-silo/solution-implementation/silo_intra_tenant_rbac_rls.sql",
+            "pattern-c-hybrid-psc/solution-implementation/hybrid_spoke_rbac_rls.sql",
+        ):
+            sql_txt = (ROOT_DIR / rel_sql).read_text(encoding="utf-8")
+            self.assertIn("CREATE EXTENSION IF NOT EXISTS vector;", sql_txt, f"{rel_sql} missing pgvector extension")
+            self.assertNotRegex(sql_txt, r"CREATE\s+ROLE\s+\S+\s+NOLOGIN", f"{rel_sql} creates unconnectable NOLOGIN app role")
+            self.assertRegex(sql_txt, r"AS\s+RESTRICTIVE\s+FOR\s+INSERT", f"{rel_sql} missing AS RESTRICTIVE FOR INSERT")
+            self.assertRegex(sql_txt, r"AS\s+RESTRICTIVE\s+FOR\s+UPDATE", f"{rel_sql} missing AS RESTRICTIVE FOR UPDATE")
+            self.assertRegex(sql_txt, r"AS\s+RESTRICTIVE\s+FOR\s+DELETE", f"{rel_sql} missing AS RESTRICTIVE FOR DELETE")
+            self.assertNotIn("finvault_regulatory_escalation_agent", sql_txt)
+
+        # 4. Baseline 5-Hop Starter: RFC 7515 ES256 DER -> 64-byte IEEE P1363 converter + cryptographic OIDC verify_oauth2_token
+        b5_py = (ROOT_DIR / "examples/pattern-a-pooled/baseline-5hop/app/main.py").read_text(encoding="utf-8")
+        self.assertIn("def _der_to_p1363_es256(", b5_py)
+        self.assertIn("verify_oauth2_token", b5_py)
+        # Unit-verify DER -> 64-byte P1363 helper with a canonical 33-byte leading-zero r and 31-byte short s
+        ns_helper: dict = {}
+        m_fn = re.search(r"(def _der_to_p1363_es256\(.*?\n)(?=\ndef |\nclass |\Z)", b5_py, re.S)
+        self.assertIsNotNone(m_fn)
+        exec(m_fn.group(1), ns_helper)
+        r_33 = b"\x00" + b"\x80" + b"\x11" * 31
+        s_31 = b"\x22" * 31
+        seq = b"\x02" + bytes([len(r_33)]) + r_33 + b"\x02" + bytes([len(s_31)]) + s_31
+        der_sig = b"\x30" + bytes([len(seq)]) + seq
+        raw_p1363 = ns_helper["_der_to_p1363_es256"](der_sig)
+        self.assertEqual(len(raw_p1363), 64)
+        self.assertEqual(raw_p1363[:32], r_33[1:])
+        self.assertEqual(raw_p1363[32:], b"\x00" + s_31)
+
+        # 5. Live functional test: Hop 5 3LO Vault MUST reject same-tenant coworker borrowing another user's 3LO token
+        import importlib
+        hop5_mod = importlib.import_module("core-cymbal-agent.governance.hop5_data_rls_and_otel")
+        models_mod = importlib.import_module("core-cymbal-agent.models")
+        vault = hop5_mod.DataPlaneRLSAndOTel()
+        with self.assertRaises(ValueError):
+            vault.grant_inline_3lo_consent("finvault", "mcp://jira.finvault.example.com", "tok_shared_bad", user_principal="")
+        vault.grant_inline_3lo_consent(
+            "finvault", "mcp://jira.finvault.example.com", "tok_priya_only", user_principal="priya@finvault.example.com"
+        )
+        coworker_ctx = models_mod.CryptographicContext(
+            tenant_id="finvault",
+            user_principal="alex@finvault.example.com",
+            tier=models_mod.TenantTier.ENTERPRISE,
+            idp=models_mod.IdentityProvider.GOOGLE_WORKSPACE_OIDC,
+            obo_access_token_hash="hash-alex",
+            dpop_jkt_thumbprint="jkt-alex",
+            session_id="sess-alex-1",
+            active_topology=models_mod.IsolationTopology.PATTERN_A_POOLED,
+        )
+        payload_borrow, audit_borrow = vault.invoke_mcp_connector(coworker_ctx, "mcp://jira.finvault.example.com")
+        self.assertEqual(audit_borrow.status_code, 401, "3LO Vault allowed same-tenant coworker to borrow Priya's personal OAuth token!")
+        self.assertEqual(audit_borrow.decision, "CHALLENGE_3LO_OAUTH")
+        self.assertEqual(payload_borrow.get("status"), "OAUTH_CONSENT_REQUIRED")
+
+        # 6. Blogs, examples, v7 topology SVGs, and master 12-slide PPTX decks: A2A v0.3 agent-card.json + zero retired/inaccurate claims
+        for blog_name in ("pattern-a-pooled.md", "pattern-b-sovereign-silo.md", "pattern-c-hybrid-psc.md", "decision-guide-agentic-triad.md"):
+            btxt = (ROOT_DIR / "blogs" / blog_name).read_text(encoding="utf-8")
+            for bad in (
+                "/.well-known/agent.json",
+                "Managed Agent Gateway",
+                "ai.google.dev/gemini-api/docs/caching",
+                "Identity Platform + WIF",
+                "cloud-ai-fde/ge-blogs.git",
+                "project=cymbal-ge-hub-2026",
+            ):
+                self.assertNotIn(bad, btxt, f"blogs/{blog_name} regressed with inaccurate/private string {bad!r}")
+
+        a2a_app = (ROOT_DIR / "examples/decision-guide-agentic-triad/app/main.py").read_text(encoding="utf-8")
+        self.assertIn("/.well-known/agent-card.json", a2a_app)
+        self.assertNotIn("/.well-known/agent.json", a2a_app)
+
+        for svg_name in (
+            "pattern-a-pooled-v7-topology.svg",
+            "pattern-b-sovereign-silo-v7-topology.svg",
+            "pattern-c1-layer-hybrid-v7-topology.svg",
+            "pattern-c2-tier-hybrid-v7-topology.svg",
+            "decision-guide-a2a-v7-topology.svg",
+            "decision-guide-quick-ref-matrix-v7-topology.svg",
+        ):
+            stxt = (ROOT_DIR / "diagrams" / svg_name).read_text(encoding="utf-8")
+            for bad in ("ADK 2.0", "CAB (ABAC)", "ABAC/CAB", "BQ lookup RAP", "/.well-known/agent.json"):
+                self.assertNotIn(bad, stxt, f"diagrams/{svg_name} regressed with {bad!r}")
+
+        for deck_name in (
+            "pattern-a-pooled-12slide-master-deck.pptx",
+            "pattern-b-sovereign-silo-12slide-master-deck.pptx",
+            "pattern-c-hybrid-psc-12slide-master-deck.pptx",
+            "decision-guide-agentic-triad-12slide-master-deck.pptx",
+        ):
+            with zipfile.ZipFile(ROOT_DIR / "slides" / deck_name) as zf:
+                joined_slides = "\n".join(
+                    zf.read(n).decode("utf-8", errors="ignore")
+                    for n in zf.namelist()
+                    if re.match(r"^ppt/slides/slide\d+\.xml$", n)
+                )
+                for bad in (
+                    "ADK 2.0",
+                    "CAB (ABAC)",
+                    "ABAC/CAB",
+                    "BQ lookup RAP",
+                    "/.well-known/agent.json",
+                    "STEP 1 · ~0.5s",
+                    "blocks all new DEK unwraps instantly",
+                    "<= 10 min native KEK poll",
+                ):
+                    self.assertNotIn(bad, joined_slides, f"slides/{deck_name} regressed with {bad!r}")
+
 
 if __name__ == "__main__":
     unittest.main()

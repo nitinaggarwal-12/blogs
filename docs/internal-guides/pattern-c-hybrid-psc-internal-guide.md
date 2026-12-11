@@ -27,7 +27,7 @@ Part 3 (**Pattern C: Hybrid Bridge / Governed Hub-and-Spoke**) on **Cymbal Cloud
 ![Pattern C Governed Hub-and-Spoke Hybrid Architecture](../../diagrams/pattern-c-hybrid-psc.svg)
 
 ### A. Shared Hub Ingress & Dynamic Tier Router (`pattern_c_hybrid_router_and_migrator.py`)
-- Commercial and Enterprise callers enter the same Identity Platform + WIF and Cloud Armor / IAP ingress gateway; `route_and_invoke` binds the verified `ctx+jwt` tenant claim to its authorized storage/MCP target.
+- Commercial and Enterprise callers enter the same Customer BYO IdP Federation (Cloud Identity Platform) and Cloud Armor / IAP ingress gateway; `route_and_invoke` binds the verified `ctx+jwt` tenant claim to its authorized storage/MCP target.
 
 ### B. Shared Stateless Compute Plane + 1-Turn Heap Hygiene
 - Hub Cloud Run orchestrators and per-session `gVisor` **Agent Sandboxes** serve both tiers over the shared `>= 4,096`-token (`32,768`-token reference) Gemini prefix cache while purging per-turn state after execution.

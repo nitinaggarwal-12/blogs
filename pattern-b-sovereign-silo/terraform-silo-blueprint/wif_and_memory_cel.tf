@@ -18,11 +18,11 @@ variable "tenant_oidc_audience" {
 }
 
 variable "tenant_entitled_agents" {
-  description = "Catalog agent IDs authorized inside this dedicated sovereign silo (enforces intra-tenant isolation)"
+  description = "Catalog agent IDs authorized inside this dedicated sovereign silo (1 dedicated 2LO workload SA per agent enforces strict intra-tenant isolation)"
   type        = list(string)
   default = [
     "cymbal_shared_diagnostic_agent",
-    "finvault_regulatory_escalation_agent",
+    "cymbal_regulatory_compliance_agent",
   ]
 }
 
@@ -43,8 +43,8 @@ resource "google_iam_workload_identity_pool_provider" "silo_tenant_oidc" {
 
   attribute_mapping = {
     "google.subject"      = "assertion.sub"
+    "google.groups"       = "assertion.groups"
     "attribute.tenant_id" = "'${var.tenant_id}'"
-    "attribute.user_role" = "assertion.groups"
   }
 
   attribute_condition = "assertion.iss == '${var.tenant_oidc_issuer}'"
@@ -55,35 +55,37 @@ resource "google_iam_workload_identity_pool_provider" "silo_tenant_oidc" {
   }
 }
 
-# Deterministic SHA-256 single-tenant 2LO workload SA bound to customer-held Cloud HSM CMEK
+# Deterministic SHA-256 per-agent 2LO workload SAs (separate SA per agent prevents IAM OR-union bleed)
 resource "google_service_account" "tenant_silo_2lo_workload" {
+  for_each     = toset(var.tenant_entitled_agents)
   project      = var.tenant_silo_project_id
-  account_id   = "ct-${substr(sha256(var.tenant_id), 0, 12)}"
-  display_name = "Sovereign 2LO Workload SA for ${var.tenant_id}"
+  account_id   = "ct-${substr(sha256("${var.tenant_id}:${each.value}"), 0, 12)}"
+  display_name = substr("Sovereign 2LO SA ${var.tenant_id}/${each.value}", 0, 100)
   depends_on   = [google_project_service.silo_services]
 }
 
 resource "google_kms_crypto_key_iam_member" "silo_2lo_cmek_user" {
+  for_each      = toset(var.tenant_entitled_agents)
   crypto_key_id = google_kms_crypto_key.tenant_agent_cmek.id
   role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member        = "serviceAccount:${google_service_account.tenant_silo_2lo_workload.email}"
+  member        = "serviceAccount:${google_service_account.tenant_silo_2lo_workload[each.value].email}"
 }
 
-# Control 2 + Control 3B: Dedicated Memory Bank IAM memoryScope CEL per entitled agent
+# Control 2 + Control 3B: Dedicated Memory Bank IAM memoryScope CEL isolated per agent SA
 resource "google_project_iam_member" "silo_memory_bank_cel_scope" {
   for_each = toset(var.tenant_entitled_agents)
   project  = var.tenant_silo_project_id
   role     = "roles/aiplatform.memoryUser"
-  member   = "serviceAccount:${google_service_account.tenant_silo_2lo_workload.email}"
+  member   = "serviceAccount:${google_service_account.tenant_silo_2lo_workload[each.value].email}"
 
   condition {
-    title       = "silo-memory-scope-${var.tenant_id}-${each.value}"
-    description = "Enforces intra-tenant agent_id and tenant_id lock on dedicated Memory Bank instance."
+    title       = substr("silo-mb-${substr(sha256("${var.tenant_id}:${each.value}"), 0, 10)}", 0, 64)
+    description = "Enforces strict per-agent_id and tenant_id lock on dedicated Memory Bank instance (ListMemories/PurgeMemories unsupported by memoryScope conditions)."
     expression  = "api.getAttribute('aiplatform.googleapis.com/memoryScope', {})['tenant_id'] == '${var.tenant_id}' && api.getAttribute('aiplatform.googleapis.com/memoryScope', {})['agent_id'] == '${each.value}'"
   }
 }
 
-output "silo_2lo_workload_sa_email" {
-  description = "Deterministic SHA-256 sovereign 2LO workload service account email"
-  value       = google_service_account.tenant_silo_2lo_workload.email
+output "silo_2lo_workload_sa_emails" {
+  description = "Deterministic SHA-256 sovereign 2LO workload service account emails (1 SA per entitled agent)"
+  value       = { for k, sa in google_service_account.tenant_silo_2lo_workload : k => sa.email }
 }

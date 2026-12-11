@@ -6,7 +6,7 @@ Self-contained, **zero-modification** deployment for [Blog 5: Executive Decision
 
 ## What Gets Deployed
 - **3 Authenticated Cloud Run Gen2 Services (Least-Privilege IAM Chain):**
-  1. `a2a-orchestrator` — discovers specialist via `/.well-known/agent.json`, delegates tasks over Google Cloud OIDC, and logs zero-PII token chargeback rows to BigQuery.
+  1. `a2a-orchestrator` — discovers specialist via `/.well-known/agent-card.json`, delegates tasks over Google Cloud OIDC, and logs zero-PII token chargeback rows to BigQuery.
   2. `a2a-specialist` — exposes A2A Agent Card and invokes downstream MCP tools using its own least-privilege Service Account.
   3. `mcp-tool-gateway` — enforces per-tenant OAuth 2.1 OBO audience scoping (`HTTP 200` for authorized tenant, `HTTP 403` for cross-tenant tool calls).
 - **Zero-PII BigQuery Chargeback Table (`otel_finops_chargeback`):** Records `prompt_sha256`, `tenant_id`, cached vs. dynamic token counts, and estimated USD cost with zero raw prompt text.

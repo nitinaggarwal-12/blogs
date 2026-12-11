@@ -50,7 +50,7 @@ def authorize_mcp_obo_call(tenant_id: str, tool_name: str) -> McpAuthDecision:
 
 
 def build_a2a_agent_card(service_url: str) -> dict[str, Any]:
-    """Build standard A2A /.well-known/agent.json discovery card."""
+    """Build standard A2A /.well-known/agent-card.json discovery card."""
     return {
         "name": "cymbal-enterprise-specialist",
         "description": "Multi-tenant specialist agent enforcing OAuth 2.1 OBO delegation to MCP tools.",

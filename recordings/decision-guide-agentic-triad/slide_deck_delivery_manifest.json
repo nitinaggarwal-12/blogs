@@ -211,7 +211,7 @@
       "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_10.png",
       "script": "Each private specialist publishes a fail-closed Agent Card, and our verification suite passes all 30 multi-cloud SaaS flows.",
       "metrics": [
-        "/.well-known/agent.json 403 Deny",
+        "/.well-known/agent-card.json 403 Deny",
         "30 / 30 Multi-Cloud SaaS PASS",
         "60 / 60 Positive & Negative Tests"
       ],

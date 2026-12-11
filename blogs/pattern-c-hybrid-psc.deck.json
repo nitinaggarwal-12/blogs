@@ -4,7 +4,7 @@
   "deckSubtitle": "Unifying high-margin Pooled Standard tenants and sovereign Enterprise spokes behind one SaaS URL using Private Service Connect (PSC) and a 3-phase zero-downtime live tier upgrade engine",
   "tldr": [
     "Unified SaaS Front Door: Pattern C fronts Standard pooled tenants (120 RPM) and Enterprise PSC spokes (600 RPM) behind one Global ALB URL.",
-    "Cryptographic Tier Routing: Cloud Armor, IAP, and the Hybrid Router verify OBO/DPoP tokens and query Firestore to dispatch per tenant tier.",
+    "Cryptographic Tier Routing: Cloud Armor, IAP, and the Hybrid Router verify DPoP + ctx+jwt tokens and query Firestore to dispatch per tenant tier.",
     "Unidirectional PSC Bridges: Enterprise turns traverse NAT PSC endpoints (`10.10.0.50`) into dedicated spoke projects with zero VPC peering.",
     "Zero-Downtime Tier Promotion: `SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY` promotes live tenants to Enterprise spokes with 0 dropped turns.",
     "4/4 Automated Migration & Isolation Assertions Verified: Proves 0ms replication lag at cutover, 0 dropped active sessions, immediate MEDIUM/4k → HIGH/8k thinkingLevel & maxOutputTokens unlock, and zero global state bleed across instances."
@@ -16,7 +16,7 @@
       "tag": "Unified SaaS Control Plane"
     },
     {
-      "stack": "Firestore Tenant Routing Table • Cross-Project Agent Engine Registry",
+      "stack": "Firestore Tenant Routing Table • Cross-Project Agent Registry",
       "sla": "Routes Standard -> pool://shared-runtime & Enterprise -> psc://tenant-spoke",
       "tag": "Dynamic Tier Dispatch"
     },
@@ -49,7 +49,7 @@
       "specs": [
         {
           "stack": "Hub VPC: cymbal-pattern-c-hub-vpc (10.10.0.0/20) • Cloud Run Hybrid Router",
-          "sla": "Sub-2ms Tier Lookup in Firestore • Enforces Hop 1 OBO/DPoP & Hop 2 Catalog Filter",
+          "sla": "Sub-2ms Tier Lookup in Firestore • Enforces Hop 1 DPoP + ctx+jwt & Hop 2 Catalog Filter",
           "tag": "Zone 1: Central Routing Hub"
         },
         {
@@ -76,7 +76,7 @@
         "Unified SaaS Front Door (`cymbal-hybrid-hub-prod`): Standard and Enterprise customers connect to one public ALB hostname (`agents.cymbal.cloud`), where Cloud Armor, IAP, and the Cloud Run Hybrid Router resolve tier routes in Firestore.",
         "Standard Commercial Tier Profile (RetailStream Baseline -> Live Promotion): Starts in the shared Pattern A pool (120 RPM Pool, 4,000-token cap, 120 RPM, AlloyDB RLS) and upgrades live mid-conversation into a dedicated Enterprise PSC spoke (`0` dropped turns).",
         "Regulated Enterprise Spoke Profile (FinVault Spoke `10.10.0.50`): Traverses a unidirectional Private Service Connect endpoint into a dedicated VPC-SC & Cloud KMS CMEK spoke project (600 RPM Silo, 8,000-token budget, 600 RPM, private Regulatory Compliance Agent).",
-        "Unified Hybrid Google Cloud Stack (`4.6` Dual-Provider Terraform): Combines Cloud Armor, IAP OBO/DPoP, Federated Agent Registry, Firestore Route Table, PSC `ServiceAttachment` (`/24` NAT), Datastream CDC, AlloyDB, and BigQuery OTel."
+        "Unified Hybrid Google Cloud Stack (Dual-Provider Terraform): Combines Cloud Armor, BYO IdP + DPoP, Federated Agent Registry, Firestore Route Table, PSC `ServiceAttachment` (`/24` NAT), Datastream CDC, AlloyDB, and BigQuery OTel."
       ],
       "specs": [
         {
@@ -164,7 +164,7 @@
         {
           "hop": "HOP 01",
           "stage": "Hub Ingress & Tier",
-          "title": "Edge WAF, OBO/DPoP Minting & Firestore Tier Lookup",
+          "title": "Edge WAF, DPoP + ctx+jwt Minting & Firestore Tier Lookup",
           "service": "Cloud Armor • IAP • Firestore Router",
           "mechanism": "Strips spoofed headers at the Hub ALB, verifies Workspace or Entra ID OIDC tokens, and resolves the tenant’s live routing descriptor (`POOLED` vs. `PSC_SPOKE`) from Firestore.",
           "invariant": "Signed JWT tenant_id -> Firestore Route (pool:// vs. psc://)",
@@ -173,8 +173,8 @@
         {
           "hop": "HOP 02",
           "stage": "Federated Catalog",
-          "title": "Cross-Project Agent Engine Registry & Tool Filtering",
-          "service": "Federated Agent Engine Registry",
+          "title": "Cross-Project Agent Registry & Tool Filtering",
+          "service": "Federated Agent Registry",
           "mechanism": "Merges shared pooled capabilities and tenant-owned PSC spoke agents into a single discovery view while hiding Enterprise-only agents from Standard callers.",
           "invariant": "Visibility Filter Across Hub & Spoke Agent Descriptors",
           "gate": "HTTP 403 on Cross-Tenant or Unlicensed Tier Tool Discovery"
@@ -233,7 +233,7 @@
       "tableRows": [
         [
           "Baseline (Pre-Upgrade)\nTest 1: Dual-Tier Routing",
-          "RetailStream (`STANDARD`) and FinVault (`ENTERPRISE`) send concurrent turns through the Hub Router.",
+          "RetailStream (`STANDAgent Registry`) and FinVault (`ENTERPRISE`) send concurrent turns through the Hub Router.",
           "RetailStream routes to `pool://shared-runtime` (4,000 token cap); FinVault routes via `psc://finvault-spoke` (8,000 cap).",
           "Test 1 PASS: Verified deterministic tier routing & quota clamping prior to migration"
         ],
@@ -267,7 +267,7 @@
       "title": "Pattern C: Dynamic Hybrid Hub-and-Spoke, Private Service Connect & Live Tier Migration",
       "talkingPoints": [
         "Standard and Enterprise tenants connect to one unified SaaS URL at Step 1 and receive a tier-isolated response at Step 7 (`0` dropped sessions).",
-        "Zone 1 (Central Routing Hub): Cloud Armor, IAP OBO/DPoP, Federated Agent Registry, and Firestore Route Table resolve each tenant’s live tier.",
+        "Zone 1 (Central Routing Hub): Cloud Armor, BYO IdP + DPoP, Federated Agent Registry, and Firestore Route Table resolve each tenant’s live tier.",
         "Zone 2 (Zero-Downtime Migration Engine): Orchestrates Phase 1 `SHADOW_SYNC` (0ms lag), Phase 2 `ATOMIC_CUTOVER`, and Phase 3 `DRAIN_AND_VERIFY` (`4/4 PASS`).",
         "Zone 3 (Pattern A Shared Pooled Spoke): Serves Standard tenants with a 4,000-token cap, 90% shared prefix cache, and AlloyDB RLS while streaming CDC state.",
         "Zone 4 (Pattern B Dedicated PSC Spoke): Serves Enterprise tenants across unidirectional Private Service Connect (`10.10.0.50`) with an 8,000-token budget and CMEK."
@@ -279,9 +279,9 @@
       "title": "Pattern C Demo Environment: Central Ingress Hub, Shared Pool & PSC ServiceAttachment Spokes",
       "talkingPoints": [
         "One central Hub project (`cymbal-hybrid-hub-prod`, `10.10.0.0/20`) fronts both tiers behind a single Global External Application Load Balancer.",
-        "Zone 1 (Hub Tier Router): Reads verified OBO/DPoP claims and dispatches Standard to `pool://shared-runtime` and Enterprise to `psc://10.10.0.50`.",
+        "Zone 1 (Hub Tier Router): Reads verified DPoP + ctx+jwt claims and dispatches Standard to `pool://shared-runtime` and Enterprise to `psc://10.10.0.50`.",
         "Zone 2 (PSC Consumer & Migration Control): Binds internal IP `10.10.0.50` to the spoke’s `ServiceAttachment` URI and tracks Firestore cutover state.",
-        "Zone 3 (Pooled Runtime Environment): Hosts high-density commercial tenants with Memorystore Valkey rate bulkheads and AlloyDB Row-Level Security.",
+        "Zone 3 (Pooled Runtime Environment): Hosts high-density commercial tenants with Memorystore for Redis rate bulkheads and AlloyDB Row-Level Security.",
         "Zone 4 (Producer PSC Spoke Project): Dedicated `/24` PSC NAT subnet (`10.40.240.0/24`) + `finvault-agent-spoke-psc` (`ACCEPT_MANUAL`, hub limit = 10)."
       ]
     },
@@ -312,7 +312,7 @@
   ],
   "takeaways": [
     "Route Isolation Instead of Duplicating Products: Serve every customer tier behind one unified SaaS domain and control plane while dispatching requests dynamically to pooled or sovereign boundaries.",
-    "Bind Tier Routing Strictly to Cryptographic Identity: Derive routing decisions exclusively from the Hop 1 OBO/DPoP token and Firestore routing table so callers can never spoof headers to access Enterprise spokes.",
+    "Bind Tier Routing Strictly to Cryptographic Identity: Derive routing decisions exclusively from the Hop 1 DPoP + ctx+jwt token and Firestore routing table so callers can never spoof headers to access Enterprise spokes.",
     "Scale to 1,000+ Enterprise Spokes with Private Service Connect: NAT-based PSC ServiceAttachments eliminate VPC peering quotas, allow identical spoke CIDRs (`10.40.0.0/20`), and enforce one-way hub-to-spoke calls.",
     "Turn Tier Upgrades into a Zero-Downtime Self-Service Feature: Use the 3-phase migration state machine (`SHADOW_SYNC` → `ATOMIC_CUTOVER` → `DRAIN_AND_VERIFY`) to promote live sessions without dropping a single turn.",
     "Isolate Runtime Profile State per Instance: Deep-copy tenant routing profiles per engine instance (`F-09`) so dynamic tier promotions never cause cross-tenant configuration bleed."
@@ -324,7 +324,7 @@
       "tag": "Takeaway 1: Unified Hybrid Control Plane"
     },
     {
-      "stack": "Hop 1 Cloud Armor + IAP OBO/DPoP + Firestore Authoritative Route Lookup",
+      "stack": "Hop 1 Cloud Armor + BYO IdP + DPoP + Firestore Authoritative Route Lookup",
       "sla": "100% Immune to Client Header Spoofing or Unauthorized Spoke Routing",
       "tag": "Takeaway 2: Cryptographic Tier Routing"
     },
@@ -432,9 +432,9 @@
       "totalSlides": 12,
       "title": "Act III · Live Google Cloud Console & Commercial SaaS BEFORE vs. AFTER Verification Proof",
       "whyHere": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.",
-      "whatIsHappening": "Here are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and Agent Engine endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.",
+      "whatIsHappening": "Here are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and ADK Agent Runtime endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.",
       "whatComesNext": "With the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways.",
-      "fullText": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.\n\nHere are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and Agent Engine endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.\n\nWith the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways."
+      "fullText": "Following the test matrix on Slide 9, this slide turns those architectural claims into live 2880x1620 Retina Google Cloud Console BEFORE-to-AFTER captures and verified multi-cloud telemetry receipts.\n\nHere are the live Dual-Plane receipts from our hybrid environment. On the left, you can see our provisioned Private Service Connect NAT subnet and ADK Agent Runtime endpoints in Google Cloud Console; on the right, the runtime telemetry cards verify 4/4 Intra-Cloud zero-downtime tier upgrades plus 10/10 Inter-Cloud Pattern C Hybrid PSC 10-SaaS MCP cutovers with 100% memory parity and zero dropped requests.\n\nWith the architecture explained in Act II and proven live in Google Cloud here in Act III, let's turn to Slide 11 to distill everything we have covered into three executive takeaways."
     },
     {
       "slide": 11,

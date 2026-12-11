@@ -831,7 +831,7 @@ def run_live_gcp_bridge_self_test() -> Dict[str, object]:
         max_output_tokens=1024,
     )
     vertex_flash = vertex_ai_generate_content(
-        "Return compact JSON with keys hop1_edge, hop3_bulkhead, and hop5_data summarizing the cryptographic primitive enforced at each hop (RFC 9449 DPoP/OBO, Valkey RPM token bucket, and PostgreSQL FORCE ROW LEVEL SECURITY + Cloud KMS CMEK).",
+        "Return compact JSON with keys hop1_edge, hop3_bulkhead, and hop5_data summarizing the cryptographic primitive enforced at each hop (RFC 9449 DPoP/ctx+jwt, Memorystore for Redis RPM token bucket, and PostgreSQL FORCE ROW LEVEL SECURITY + Cloud KMS CMEK).",
         model_id="gemini-4-hydrogen",
         max_output_tokens=2048,
     )

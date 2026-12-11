@@ -1,7 +1,7 @@
 # Part 2: Terraform Blueprint - Pattern B (Dedicated Silos & Air-Gapped GKE)
 
 Provisions a dedicated **Zero-Trust Tenant Silo** on Google Cloud:
-* Separated **Cloud HSM FIPS 140-3 Level 3 CMEK** crypto keys: `${var.tenant_id}-silo-cmek` (tenant data-plane & runtime kill-switch) and `${var.tenant_id}-gke-etcd-cmek` (GKE control-plane etcd encryption, isolated from kill-switch drills).
+* Separated **Cloud HSM FIPS 140-2 Level 3 CMEK** crypto keys: `${var.tenant_id}-silo-cmek` (tenant data-plane & runtime kill-switch) and `${var.tenant_id}-gke-etcd-cmek` (GKE control-plane etcd encryption, isolated from kill-switch drills).
 * **VPC Service Controls (VPC-SC)** service perimeter (`perimeter_<tenant>_sovereign`) locking down 21 Google Cloud APIs (Gemini / AI Platform, Discovery Engine, Model Armor, DLP, AlloyDB, Cloud SQL, Spanner, Firestore, Memorystore, BigQuery, Cloud Storage, Filestore, Artifact Registry, Cloud KMS, GKE, Cloud Run, Secret Manager, Logging, STS, and IAM Credentials) with optional CI/CD access levels and regional Model Armor REP ingress.
 * Isolated Silo VPC with `0.0.0.0/0` internet egress deny, `restricted.googleapis.com` (`199.36.153.4/30`) private Cloud DNS routing, regional PSC endpoint reservation for `modelarmor.<region>.rep.googleapis.com`, and a **Standard Private GKE Cluster** (`n2d` `AMD SEV-SNP` Confidential CPU pool + optional `a3-highgpu-1g` `Intel TDX` / `NVIDIA H100 80GB` Confidential GPU pool for local **Gemma 3 27B IT** serving).
 * Opt-in **IAM Principal Access Boundary (PAB)** allowlist policy and **Cloud Access Approval** enrollment.
