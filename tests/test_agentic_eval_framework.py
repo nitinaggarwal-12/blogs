@@ -281,7 +281,7 @@ class TestAgenticEvalFrameworkMeta(unittest.TestCase):
             ws1 = td / "pattern-a-pooled.md"
             ws1.write_text(
                 ws1.read_text(encoding="utf-8").replace(
-                    "../diagrams/pattern-a-5hop-governance-baseline.svg",
+                    "../diagrams/pattern-a-pooled.svg",
                     "../diagrams/pattern-a-multi-tenant-taxonomy-overview.drawio.png",
                 ) + "\n$$C_{total} = \\text{legacy}$$\nZone 1 — Blue container\n",
                 encoding="utf-8",
@@ -292,7 +292,7 @@ class TestAgenticEvalFrameworkMeta(unittest.TestCase):
             self.assertIn("legacy raw LaTeX", joined)
             self.assertIn("Zone 1 hex container prose", joined)
             self.assertIn("reverted legacy WS1 .drawio.png", joined)
-            self.assertIn("missing approved 12-slide diagram ../diagrams/pattern-a-5hop-governance-baseline.svg", joined)
+            self.assertIn("missing approved 12-slide diagram ../diagrams/pattern-a-pooled.svg", joined)
 
 
     def test_09_pillar5_rejects_legacy_docx_clobber(self) -> None:

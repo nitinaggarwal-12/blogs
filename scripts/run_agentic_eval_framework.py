@@ -849,11 +849,11 @@ def evaluate_pillar_4_diagrams(diagrams_dir: Optional[Path] = None) -> Dict[str,
 
 EXPECTED_REBUILT_BLOG_DIAGRAMS: Dict[str, Tuple[str, ...]] = {
     "pattern-a-pooled.md": (
-        "../diagrams/pattern-a-5hop-governance-baseline.svg",
-        "../diagrams/pattern-a-5hop-process-swimlane.svg",
         "../diagrams/pattern-a-pooled.svg",
+        "../diagrams/pattern-a-pooled-v7-topology.svg",
         "../diagrams/pattern-a-cow-prefork-swimlane.svg",
         "../diagrams/pattern-a-session-sandbox-swimlane.svg",
+        "../diagrams/pattern-a-5hop-process-swimlane.svg",
     ),
     "pattern-b-sovereign-silo.md": (
         "../diagrams/pattern-b-sovereign-silo.svg",
