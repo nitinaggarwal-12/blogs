@@ -18,7 +18,7 @@ Part 4 (`Decision Guide`) unifies **Pattern A (Pool)**, **Pattern C (Hybrid PSC)
 3. **Keyless Google Cloud <-> AWS Bedrock AgentCore MCP Bridge (`gcp_live_bridge.py` & `enterprise_5_saas_bi_mcp.py`):**
    - Federates Google Cloud workload tokens via keyless OIDC STS (`0` static AWS IAM keys) to `cymbal-a2a-mcp-gateway-suyxm3caof` (`us-east-1`, Amazon Cognito RS256 + Lambda MCP Proxy) and writes cryptographic receipts to `s3://cymbal-aws-federation-393036065405-us-east-1/cymbal-10saas-ledger/<target>/finvault.json`.
 4. **Runnable A2A + MCP OBO + Zero-PII FinOps Starter (`examples/decision-guide-agentic-triad/`):**
-   - Deploys 3 authenticated Cloud Run Gen2 services (`a2a-orchestrator` -> `a2a-specialist` `/.well-known/agent.json` -> `mcp-tool-gateway`) and BigQuery `otel_finops_chargeback` (`prompt_sha256`, `raw_pii_logged = FALSE`).
+   - Deploys 3 authenticated Cloud Run Gen2 services (`a2a-orchestrator` -> `a2a-specialist` `/.well-known/agent-card.json` -> `mcp-tool-gateway`) and BigQuery `otel_finops_chargeback` (`prompt_sha256`, `raw_pii_logged = FALSE`).
 
 ---
 
@@ -68,7 +68,7 @@ Part 4 (`Decision Guide`) unifies **Pattern A (Pool)**, **Pattern C (Hybrid PSC)
 | **`SAAS-01` ThoughtSpot (`HXGGFMZBKE`)** | Org-ID RLS (`403` spoof block) | VPC-SC + CMEK (`423` halt) | Atomic Liveboard spoke cutover | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/thoughtspot-spotter?format=json) |
 | **`SAAS-02` Sigma Computing (`IZVODT083Q`)** | `ua_tenant_id` tamper (`403`) | KMS org attestation (`423`) | Workbook PSC spoke cutover (`403` spoof) | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/sigma-computing?format=json) |
 | **`SAAS-03` ServiceNow ITSM (`ZS9VGYHBQL`)** | `3LO` Vault (`401 -32042`) | Siloed change KMS (`423`) | Hub->Spoke 3LO ticket promotion | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/servicenow-itsm?format=json) |
-| **`SAAS-04` Veeva / Muse EDC (`TWQU0KSRVF`)** | Hop 2 ARD ACL (`403` deny) | `21 CFR Part 11` ECDSA (`423`) | `/28` PSC clinical enclave route | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/muse-poc?format=json) |
+| **`SAAS-04` Veeva / Muse EDC (`TWQU0KSRVF`)** | Hop 2 Agent Registry ACL (`403` deny) | `21 CFR Part 11` ECDSA (`423`) | `/28` PSC clinical enclave route | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/muse-poc?format=json) |
 | **`SAAS-05` Salesforce & Jira (`K5JAEFCQ6E`)** | Cloud DLP IBAN/SWIFT mask | VPC-SC + DLP (`423` halt) | Zero-leak spoke escalation cutover | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/salesforce-jira?format=json) |
 | **`SAAS-06` Databricks Unity (`TERCK8SLBP`)** | Schema binding (`403` SQL guard) | Dedicated catalog + CMEK (`423`) | Dynamic Pool->Spoke SQL cutover | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/databricks-unity?format=json) |
 | **`SAAS-07` Snowflake Cortex (`CCMDEVZV2S`)** | `SECONDARY ROLES NONE` (`403`) | Tri-Secret CMEK (`423` halt) | Spoke CMEK warehouse pinning | [S3 Ledger JSON](https://t2zbugodcr2m7aimjudycgm65q0wopps.lambda-url.us-east-1.on.aws/saas-ui/snowflake-cortex?format=json) |

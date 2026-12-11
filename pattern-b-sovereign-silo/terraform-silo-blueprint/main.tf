@@ -99,7 +99,7 @@ resource "google_project_service_identity" "container_sa" {
   depends_on = [google_project_service.silo_services]
 }
 
-# 1. Dedicated Tenant Cloud KMS Key Ring & Separated Cloud HSM FIPS 140-3 Level 3 Keys
+# 1. Dedicated Tenant Cloud KMS Key Ring & Separated Cloud HSM FIPS 140-2 Level 3 Keys
 resource "google_kms_key_ring" "tenant_silo_keyring" {
   name       = "${var.tenant_id}-sovereign-kr"
   location   = var.region
@@ -115,7 +115,7 @@ resource "google_kms_crypto_key" "tenant_agent_cmek" {
 
   version_template {
     algorithm        = "GOOGLE_SYMMETRIC_ENCRYPTION"
-    # Default production tier: protection_level = "HSM" (FIPS 140-3 Level 3)
+    # Default production tier: protection_level = "HSM" (FIPS 140-2 Level 3)
     protection_level = var.kms_protection_level
   }
 }
@@ -129,7 +129,7 @@ resource "google_kms_crypto_key" "tenant_gke_etcd_cmek" {
 
   version_template {
     algorithm        = "GOOGLE_SYMMETRIC_ENCRYPTION"
-    # Default production tier: protection_level = "HSM" (FIPS 140-3 Level 3)
+    # Default production tier: protection_level = "HSM" (FIPS 140-2 Level 3)
     protection_level = var.kms_protection_level
   }
 }
@@ -315,8 +315,9 @@ resource "google_container_cluster" "airgapped_gemma3_cluster" {
   location            = var.region
   network             = google_compute_network.tenant_silo_vpc.id
   subnetwork          = google_compute_subnetwork.tenant_silo_subnet.id
-  initial_node_count  = 0
-  deletion_protection = false
+  remove_default_node_pool = true
+  initial_node_count       = 1
+  deletion_protection      = false
 
   workload_identity_config {
     workload_pool = "${var.tenant_silo_project_id}.svc.id.goog"
@@ -371,6 +372,7 @@ resource "google_container_node_pool" "confidential_gpu_gemma3_pool" {
 
   node_config {
     machine_type      = "a3-highgpu-1g"
+    spot              = true # Confidential GKE GPU nodes require Spot, preemptible, or DWS Flex-start provisioning
     service_account   = google_service_account.gke_node_sa.email
     oauth_scopes      = ["https://www.googleapis.com/auth/cloud-platform"]
     boot_disk_kms_key = google_kms_crypto_key.tenant_agent_cmek.id

@@ -87,6 +87,10 @@ resource "google_kms_crypto_key_iam_member" "gateway_kms_signer" {
 }
 
 # 3. Hop 1 Cloud Armor Policies — BEFORE (Open Edge) vs. AFTER (Header-Spoof + OWASP WAF)
+# NOTE: In production, attach `after_hop1_waf` to your External Application Load Balancer
+# backend_service and set Cloud Run `ingress = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"`.
+# This minimal 3-minute starter omits an ALB to keep teardown fast and enforces Cloud Run IAM
+# authentication (`roles/run.invoker`, zero public unauthenticated invoker) directly on the service.
 resource "google_compute_security_policy" "before_open_edge" {
   name        = "cymbal-ws1-before-open-edge-${local.suffix}"
   description = "BEFORE baseline: default-allow edge with zero X-Tenant-ID header anti-spoofing"

@@ -71,7 +71,7 @@
   </defs>
   <rect width="1600" height="885" fill="#FFFFFF"/>
   <rect data-node-id="hdr_bar" x="42" y="38" width="1516" height="40" rx="10" fill="#164DA7"/>
-  <text x="60" y="63" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Google Cloud Multi-Tenant AI (ISV / SaaS) · Part 5 (WS5): Decision Selector &amp; A2A Catalog</text>
+  <text x="60" y="63" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Google Cloud Multi-Tenant AI (ISV / SaaS) · Part 4: Decision Selector &amp; A2A Catalog</text>
   <text x="1542" y="62" text-anchor="end" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#D9E6FA">Complete 2-Question Binary Selector (All 4 States) · Shared + Private A2A Delegation Preserving Tenant ∩ User ∩ Agent</text>
   <rect data-node-id="z_sel" x="42" y="96" width="1516" height="282" rx="10" fill="#FCFDFF" stroke="#6C9AD3" stroke-width="1.3" stroke-dasharray="6,4"/>
   <text x="53" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#164DA7">BINARY TOPOLOGY SELECTOR · COMPLETE TWO-QUESTION DECISION FLOW (ALL 4 STATES COVERED)</text>
@@ -80,7 +80,7 @@
   <rect data-node-id="z_cat" x="42" y="400" width="924" height="312" rx="10" fill="#FFFFFF" stroke="#A8B2C0" stroke-width="1.3" stroke-dasharray="6,4"/>
   <text x="53" y="418" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#526071">MULTI-AGENT CATALOG &amp; A2A DELEGATION PLANE (PRESERVES TENANT ∩ USER ∩ AGENT LOCK)</text>
   <rect data-node-id="z_fed" x="990" y="400" width="568" height="312" rx="10" fill="#FAFDFB" stroke="#63A574" stroke-width="1.3" stroke-dasharray="6,4"/>
-  <text x="1001" y="418" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#1B632E">GOVERNED MULTI-CLOUD &amp; 3P SAAS FEDERATION (MCP + 3LO OBO)</text>
+  <text x="1001" y="418" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#1B632E">GOVERNED MULTI-CLOUD &amp; 3P SAAS FEDERATION (MCP + 3LO OAuth)</text>
   <rect data-node-id="z_apool" x="320" y="488" width="388" height="140" rx="10" fill="#FCFDFF" stroke="#6C9AD3" stroke-width="1.3" stroke-dasharray="6,4"/>
   <rect data-node-id="in_req" x="64" y="196" width="178" height="104" rx="15" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="1.5" filter="url(#v7Shadow)"/>
   <text x="153.0" y="217.9" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#111827">New Enterprise</text>
@@ -104,20 +104,20 @@
   <text x="757.0" y="320.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4A4128">databases, regional pinning, or</text>
   <text x="757.0" y="333.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4A4128">private MCP servers in customer VPC?</text>
   <rect data-node-id="out_b" x="1006" y="128" width="528" height="68" rx="10" fill="#FCE8E7" stroke="#DD726F" stroke-width="1.4" filter="url(#v7Shadow)"/>
-  <text x="1270.0" y="151.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#942020">Pattern B · Zero-Trust Sovereign Silo (WS3)</text>
+  <text x="1270.0" y="151.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#942020">Pattern B · Zero-Trust Sovereign Silo (Part 2)</text>
   <text x="1270.0" y="165.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#B02A2A">Strict Banking / Healthcare / Defense Isolation Mandates</text>
   <text x="1270.0" y="180.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#4A282B">Dedicated GCP project · VPC-SC + Deny 0.0.0.0/0 · FIPS 140-2 L3 HSM (&lt;=30s heartbeat) · GSU</text>
   <rect data-node-id="out_c" x="1006" y="210" width="528" height="68" rx="10" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
-  <text x="1270.0" y="233.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">Pattern C · Hybrid Bridge (C1 Spoke · C2 Tier · WS4)</text>
+  <text x="1270.0" y="233.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">Pattern C · Hybrid Bridge (C1 Spoke · C2 Tier · Part 3)</text>
   <text x="1270.0" y="247.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">Shared Control Plane + Isolated CMEK Data (C1) or Tier Silo (C2)</text>
   <text x="1270.0" y="262.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Unidirectional /28 PSC ServiceAttachment (ACCEPT_MANUAL) · Atomic CAS flip · 0 CIDR collisions</text>
   <rect data-node-id="out_a" x="1006" y="292" width="528" height="68" rx="10" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
-  <text x="1270.0" y="315.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#1B632E">Pattern A · High-Density Governed Pool (WS2)</text>
+  <text x="1270.0" y="315.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#1B632E">Pattern A · High-Density Governed Pool (Part 1)</text>
   <text x="1270.0" y="329.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#247038">Default for Standard &amp; Commercial SaaS Tiers</text>
-  <text x="1270.0" y="344.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">Shared Cloud Run ADK 2.0 fleet · Forced PG RLS · &gt;=4k Gemini cache (up to 90% off)</text>
+  <text x="1270.0" y="344.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">Shared Cloud Run ADK fleet · Forced PG RLS · &gt;=4k Gemini cache (up to 90% off)</text>
   <rect data-node-id="a_orch" x="64" y="492" width="186" height="128" rx="18" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="157.0" y="519.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#0E4998">Root Orchestrator</text>
-  <text x="157.0" y="533.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#0E4998">Agent (ADK 2.0)</text>
+  <text x="157.0" y="533.5" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#0E4998">Agent (ADK)</text>
   <text x="157.0" y="548.1" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">Shared SaaS Hub</text>
   <text x="157.0" y="562.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Verifies ctx+jwt (KMS pubkey)</text>
   <text x="157.0" y="575.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" fill="#0E4998">Locks Tenant ∩ User ∩ Agent</text>
@@ -137,10 +137,10 @@
   <text x="514.0" y="538.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#3A4452">before_model_callback tool pruning</text>
   <rect data-node-id="a_pr1" x="332" y="570" width="364" height="50" rx="7" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="514.0" y="584.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">Private Tenant Agents (Custom Domain · A2A)</text>
-  <text x="514.0" y="598.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#9C6E00">Static /.well-known/agent.json · Isolated Entitlement</text>
+  <text x="514.0" y="598.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#9C6E00">Static /.well-known/agent-card.json · Isolated Entitlement</text>
   <text x="514.0" y="612.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#4A4128">Private GCS skill.yaml manifest · 0 cross-tenant visibility</text>
   <rect data-node-id="a_sts" x="332" y="644" width="364" height="48" rx="7" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
-  <text x="514.0" y="657.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">Auth Manager · A2A Token Broker (STS + 3LO OBO)</text>
+  <text x="514.0" y="657.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#8B6200">Auth Manager · A2A Token Broker (STS + 3LO OAuth)</text>
   <text x="514.0" y="671.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" font-weight="700" fill="#9C6E00">Monotonic Privilege Drop Per A2A Hop</text>
   <text x="514.0" y="685.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#4A4128">RFC 8693 JIT downscoping · Zero standing credentials</text>
   <rect data-node-id="a_gw" x="780" y="492" width="164" height="128" rx="18" fill="#FCE8E7" stroke="#DD726F" stroke-width="1.4" filter="url(#v7Shadow)"/>
@@ -155,7 +155,7 @@
   <text x="1290.0" y="473.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">3LO User-Bound · e.g., ThoughtSpot Liveboard / Spotter API</text>
   <text x="1290.0" y="488.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Row &amp; domain locked per caller tenant · Zero unfiltered cross-product exposure</text>
   <rect data-node-id="f_jira" x="1044" y="520" width="492" height="76" rx="10" fill="#E7F4EA" stroke="#529361" stroke-width="1.4" filter="url(#v7Shadow)"/>
-  <text x="1290.0" y="547.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#1B632E">Enterprise SaaS MCP · BYO-OAuth 3LO OBO</text>
+  <text x="1290.0" y="547.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#1B632E">Enterprise SaaS MCP · BYO-OAuth 3LO</text>
   <text x="1290.0" y="561.8" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#247038">Caller RBAC Enforced Live · e.g., Jira / ServiceNow / ERP</text>
   <text x="1290.0" y="576.3" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#2E4234">Customer-owned OAuth client · Zero shared service tokens across tenants</text>
   <rect data-node-id="f_mc" x="1044" y="608" width="492" height="80" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.05"/>
@@ -204,7 +204,7 @@
   <rect x="969.0" y="480.5" width="50" height="15" rx="7.5" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.85"/>
   <text x="994" y="490.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#0E4998">MCP · BI</text>
   <rect x="971.0" y="536.5" width="46" height="15" rx="7.5" fill="#E7F4EA" stroke="#529361" stroke-width="0.85"/>
-  <text x="994" y="546.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1B632E">3LO OBO</text>
+  <text x="994" y="546.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1B632E">3LO OAuth</text>
   <rect x="946.5" y="618.5" width="95" height="15" rx="7.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
   <text x="994" y="628.6" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#1F2937">Workload Id. / PSC</text>
   <rect data-node-id="legend_box" x="42" y="740" width="1516" height="72" rx="8" fill="#F8F9FB" stroke="#D8DEE6" stroke-width="1"/>

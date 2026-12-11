@@ -166,8 +166,10 @@ def query_pooled_tenant_rows(
     bulkhead = _enforce_distributed_rpm_bulkhead(caller_key, tenant)
     clamped_tokens = clamp_output_tokens(req.tier, req.requested_max_output_tokens)
 
-    # Parameterized BigQuery SQL paired with native BigQuery Row Access Policy on pooled_sa
-    # (minimal single-grantee starter; use a lookup-table ROW ACCESS POLICY at 1,000+ tenants).
+    # Parameterized BigQuery SQL paired with native BigQuery Row Access Policy on pooled_sa.
+    # Note: BigQuery RAP FILTER USING identifies callers via SESSION_USER() (IAM principal),
+    # so single-SA 1,000+-tenant pools isolate via per-tenant datasets or gateway-enforced
+    # parameterized queries, while per-tenant SA cells/silos can use lookup-table RAPs.
     bq = _get_bq_client()
     sql = f"""
         SELECT entity_id, tenant_id, domain, record_summary, classification

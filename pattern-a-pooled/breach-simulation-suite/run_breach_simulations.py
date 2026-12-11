@@ -96,7 +96,7 @@ def run_all_breach_simulations() -> None:
         user_prompt="Invoke FinVault private regulatory agent.",
     )
     assert res2["status_code"] == 403 and res2["decision"] == "DENY"
-    print("[PASS] SIM 2A (Hop 2 ARD & PDP): RetailStream ARD catalog pruned & direct call to 'Regulatory Compliance Agent' blocked (403).")
+    print("[PASS] SIM 2A (Hop 2 Agent Registry & PDP): RetailStream Agent Registry catalog pruned & direct call to 'Regulatory Compliance Agent' blocked (403).")
 
     # FinVault calling its own private Regulatory Compliance Agent succeeds & redacts bank account/SWIFT PII
     res2b = svc.invoke_pooled_agent(
@@ -236,10 +236,16 @@ def run_all_breach_simulations() -> None:
     )
     assert res4c["status_code"] == 401 and res4c["decision"] == "CHALLENGE_3LO_OAUTH"
     svc.runtime.hop5.grant_inline_3lo_consent(
-        "retailstream", "mcp://retailstream/servicenow-itom-3lo", "entra.retailstream-sn-3lo-token"
+        "retailstream",
+        "mcp://retailstream/servicenow-itom-3lo",
+        "entra.retailstream-sn-3lo-token",
+        user_principal=retailstream_jwt["sub"],
     )
     svc.runtime.hop5.grant_inline_3lo_consent(
-        "retailstream", "mcp://retailstream/sharepoint-runbooks-3lo", "entra.retailstream-sp-3lo-token"
+        "retailstream",
+        "mcp://retailstream/sharepoint-runbooks-3lo",
+        "entra.retailstream-sp-3lo-token",
+        user_principal=retailstream_jwt["sub"],
     )
     res4d = svc.invoke_pooled_agent(
         raw_headers={},

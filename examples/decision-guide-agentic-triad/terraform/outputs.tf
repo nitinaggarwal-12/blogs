@@ -4,7 +4,7 @@ output "orchestrator_url" {
 }
 
 output "specialist_url" {
-  description = "Authenticated Cloud Run URL for the A2A Specialist publishing /.well-known/agent.json."
+  description = "Authenticated Cloud Run URL for the A2A Specialist publishing /.well-known/agent-card.json."
   value       = google_cloud_run_v2_service.a2a_specialist.uri
 }
 

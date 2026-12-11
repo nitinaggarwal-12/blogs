@@ -13,6 +13,8 @@
 -- because a table with ONLY `RESTRICTIVE` policies returns 0 rows for everyone.
 -- =============================================================================
 
+CREATE EXTENSION IF NOT EXISTS vector;
+
 CREATE TABLE IF NOT EXISTS hybrid_spoke_telemetry (
     record_id VARCHAR(64) PRIMARY KEY,
     tenant_id VARCHAR(64) NOT NULL,
@@ -23,11 +25,12 @@ CREATE TABLE IF NOT EXISTS hybrid_spoke_telemetry (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Non-superuser, non-bypass-RLS application role used by Spoke MCP servers
+-- Non-superuser, non-bypass-RLS application LOGIN role used by Spoke MCP servers
+-- (For AlloyDB IAM Auth, create the SA user via `gcloud alloydb users create ... --type=IAM_BASED`.)
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cymbal_hybrid_mcp_app') THEN
-        CREATE ROLE cymbal_hybrid_mcp_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
+        CREATE ROLE cymbal_hybrid_mcp_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
     END IF;
 END
 $$;
@@ -43,6 +46,7 @@ ALTER TABLE hybrid_spoke_telemetry FORCE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS spoke_telemetry_base_rls_policy ON hybrid_spoke_telemetry;
 DROP POLICY IF EXISTS spoke_telemetry_update_rbac_policy ON hybrid_spoke_telemetry;
+DROP POLICY IF EXISTS spoke_telemetry_delete_rbac_policy ON hybrid_spoke_telemetry;
 
 -- 1. PERMISSIVE base policy: locks reads to verified tenant + entitled roles/agents
 CREATE POLICY spoke_telemetry_base_rls_policy ON hybrid_spoke_telemetry
@@ -57,7 +61,7 @@ CREATE POLICY spoke_telemetry_base_rls_policy ON hybrid_spoke_telemetry
         )
         AND current_setting('app.current_agent_id', true) IN (
             'cymbal_shared_diagnostic_agent',
-            'finvault_regulatory_compliance_agent'
+            'cymbal_regulatory_compliance_agent'
         )
     )
     WITH CHECK (
@@ -65,7 +69,7 @@ CREATE POLICY spoke_telemetry_base_rls_policy ON hybrid_spoke_telemetry
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
     );
 
--- 2. RESTRICTIVE UPDATE RBAC policy: blocks read_only_analyst mutations
+-- 2. RESTRICTIVE UPDATE/DELETE RBAC policies: block read_only_analyst mutations
 CREATE POLICY spoke_telemetry_update_rbac_policy ON hybrid_spoke_telemetry
     AS RESTRICTIVE
     FOR UPDATE
@@ -74,6 +78,14 @@ CREATE POLICY spoke_telemetry_update_rbac_policy ON hybrid_spoke_telemetry
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
     )
     WITH CHECK (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
+    );
+
+CREATE POLICY spoke_telemetry_delete_rbac_policy ON hybrid_spoke_telemetry
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
         tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
     );
@@ -102,6 +114,7 @@ ALTER TABLE hybrid_spoke_episodic_memory FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS spoke_memory_base_rls_policy ON hybrid_spoke_episodic_memory;
 DROP POLICY IF EXISTS spoke_memory_insert_rbac_policy ON hybrid_spoke_episodic_memory;
 DROP POLICY IF EXISTS spoke_memory_update_rbac_policy ON hybrid_spoke_episodic_memory;
+DROP POLICY IF EXISTS spoke_memory_delete_rbac_policy ON hybrid_spoke_episodic_memory;
 
 -- 1. PERMISSIVE base policy: prevents cross-agent memory reads inside the spoke
 CREATE POLICY spoke_memory_base_rls_policy ON hybrid_spoke_episodic_memory
@@ -122,11 +135,31 @@ CREATE POLICY spoke_memory_base_rls_policy ON hybrid_spoke_episodic_memory
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
     );
 
+-- 4. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
+CREATE POLICY spoke_memory_delete_rbac_policy ON hybrid_spoke_episodic_memory
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
+        AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
+    );
+
 -- 2. RESTRICTIVE INSERT RBAC policy: blocks read_only_analyst memory inserts
 CREATE POLICY spoke_memory_insert_rbac_policy ON hybrid_spoke_episodic_memory
     AS RESTRICTIVE
     FOR INSERT
     WITH CHECK (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
+        AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
+    );
+
+-- 4. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
+CREATE POLICY spoke_memory_delete_rbac_policy ON hybrid_spoke_episodic_memory
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
         tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
         AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
@@ -142,6 +175,16 @@ CREATE POLICY spoke_memory_update_rbac_policy ON hybrid_spoke_episodic_memory
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
     )
     WITH CHECK (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
+        AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
+    );
+
+-- 4. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
+CREATE POLICY spoke_memory_delete_rbac_policy ON hybrid_spoke_episodic_memory
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
         tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
         AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')

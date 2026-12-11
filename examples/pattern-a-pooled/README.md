@@ -1,8 +1,8 @@
-# Blog 2 (WS2) — Runnable Pattern A High-Density Pooled Architecture on Google Cloud
+# Part 1 — Runnable Pattern A: High-Density Pooled Architecture on Google Cloud
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/pattern-a-pooled)
 
-Self-contained, **zero-modification** deployment for [Blog 2: Pattern A — High-Density Pooled Architecture](../../blogs/pattern-a-pooled.md).
+Self-contained, **zero-modification** deployment for [Part 1: Foundations and Pattern A, The Pooled Architecture](../../blogs/pattern-a-pooled.md).
 
 ## What Gets Deployed
 - **Shared Multi-Tenant BigQuery Table + Native Row-Level Access Policy:** Seeded with 7 rows across 4 competing tenants (`finvault`, `retailstream`, `globex`, `medcore`) and guarded by `google_bigquery_row_access_policy` + parameterized queries.

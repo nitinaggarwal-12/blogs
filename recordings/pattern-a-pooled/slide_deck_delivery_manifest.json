@@ -139,7 +139,7 @@
       "thumbnailUrl": "/slides/previews/pattern-a-pooled-12slide-master-deck/slide_06.png",
       "script": "Stateless turns fork fresh workers and exit right away, while stateful sessions latch one gVisor pod that's never recycled.",
       "metrics": [
-        "~3.2ms CoW Fork + exit(0) Reclaim",
+        "single-digit ms CoW Fork + exit(0) Reclaim",
         "<100ms Claim + ASGI 403 Latch",
         "Reaper SIGKILL (Never Recycled)"
       ],

@@ -1,18 +1,18 @@
 -- =============================================================================
--- Workstream 2.3: AlloyDB for PostgreSQL Row-Level Security (RLS) & RBAC Schema
+-- Pattern A (Part 1): AlloyDB for PostgreSQL Row-Level Security (RLS) & RBAC
 -- Enforces Hop 5 Data Isolation in Pattern A (Pooled Architecture)
 --
 -- IMPORTANT PostgreSQL RLS semantics:
 -- A table with ENABLE ROW LEVEL SECURITY and ONLY an `AS RESTRICTIVE` policy
 -- returns 0 rows for EVERY caller (PostgreSQL requires >= 1 PERMISSIVE policy
 -- AND all RESTRICTIVE policies to pass). Each table below defines:
---   1) A PERMISSIVE tenant/role/agent read-gate policy (`FOR ALL`), AND
---   2) `AS RESTRICTIVE` write-RBAC policies covering EVERY granted write command
---      (`FOR UPDATE`, and `FOR INSERT` where INSERT is granted) so `read_only_analyst`
---      cannot mutate rows.
--- Note: PgBouncer pools connections under the single shared `cymbal_mcp_app` NOBYPASSRLS
--- role (preserving ~50x connection fan-in). For tenant-specific custom agents beyond shared
--- catalog agents, check an entitlement lookup table rather than hardcoding tenant IDs in DDL.
+--   1) A PERMISSIVE tenant/role/agent base policy (`FOR ALL`), AND
+--   2) `AS RESTRICTIVE` write/delete RBAC policies covering INSERT, UPDATE, and
+--      DELETE (defense-in-depth alongside REVOKE/GRANT) so `read_only_analyst`
+--      can never mutate or delete rows.
+-- Note: PgBouncer (`pool_mode = transaction`) pools connections under one shared
+-- non-bypass LOGIN role (`cymbal_mcp_app`, or an AlloyDB IAM DB user created via
+-- `gcloud alloydb users create <sa> --type=IAM_BASED` granted `cymbal_mcp_app`).
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS cymbal_incidents (
@@ -24,11 +24,12 @@ CREATE TABLE IF NOT EXISTS cymbal_incidents (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Non-superuser, non-bypass-RLS application role used by MCP servers
+-- Non-superuser, non-bypass-RLS application LOGIN role used by PgBouncer / MCP servers
+-- (For AlloyDB IAM Auth, create the SA user via `gcloud alloydb users create ... --type=IAM_BASED`.)
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'cymbal_mcp_app') THEN
-        CREATE ROLE cymbal_mcp_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
+        CREATE ROLE cymbal_mcp_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION;
     END IF;
 END
 $$;
@@ -45,6 +46,7 @@ ALTER TABLE cymbal_incidents FORCE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS tenant_isolation_rls_policy ON cymbal_incidents;
 DROP POLICY IF EXISTS tenant_incidents_write_rbac_policy ON cymbal_incidents;
+DROP POLICY IF EXISTS tenant_incidents_delete_rbac_policy ON cymbal_incidents;
 
 -- 1. PERMISSIVE base policy: fail-closed when any transaction-scoped claim is missing
 CREATE POLICY tenant_isolation_rls_policy ON cymbal_incidents
@@ -72,6 +74,17 @@ CREATE POLICY tenant_isolation_rls_policy ON cymbal_incidents
         AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     );
 
+-- 3. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
+CREATE POLICY tenant_incidents_delete_rbac_policy ON cymbal_incidents
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+        AND current_setting('app.current_user_role', true) = 'sre_admin'
+        AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
+    );
+
 -- 2. RESTRICTIVE write RBAC policy: only sre_admin + shared diagnostic agent may UPDATE
 CREATE POLICY tenant_incidents_write_rbac_policy ON cymbal_incidents
     AS RESTRICTIVE
@@ -83,6 +96,17 @@ CREATE POLICY tenant_incidents_write_rbac_policy ON cymbal_incidents
         AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     )
     WITH CHECK (
+        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant', true)
+        AND current_setting('app.current_user_role', true) = 'sre_admin'
+        AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
+    );
+
+-- 3. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
+CREATE POLICY tenant_incidents_delete_rbac_policy ON cymbal_incidents
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
         NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
         AND tenant_id = current_setting('app.current_tenant', true)
         AND current_setting('app.current_user_role', true) = 'sre_admin'
@@ -114,6 +138,7 @@ ALTER TABLE agent_episodic_memory FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation_policy ON agent_episodic_memory;
 DROP POLICY IF EXISTS tenant_memory_insert_rbac_policy ON agent_episodic_memory;
 DROP POLICY IF EXISTS tenant_memory_write_rbac_policy ON agent_episodic_memory;
+DROP POLICY IF EXISTS tenant_memory_delete_rbac_policy ON agent_episodic_memory;
 
 -- 1. PERMISSIVE base policy
 CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
@@ -153,6 +178,15 @@ CREATE POLICY tenant_memory_insert_rbac_policy ON agent_episodic_memory
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     );
 
+-- 3. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
+CREATE POLICY tenant_memory_delete_rbac_policy ON agent_episodic_memory
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+    );
+
 CREATE POLICY tenant_memory_write_rbac_policy ON agent_episodic_memory
     AS RESTRICTIVE
     FOR UPDATE
@@ -161,6 +195,15 @@ CREATE POLICY tenant_memory_write_rbac_policy ON agent_episodic_memory
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     )
     WITH CHECK (
+        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
+    );
+
+-- 3. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
+CREATE POLICY tenant_memory_delete_rbac_policy ON agent_episodic_memory
+    AS RESTRICTIVE
+    FOR DELETE
+    USING (
         tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     );

@@ -8,7 +8,7 @@ Private specialist agents publish a fail-closed A2A Agent Card enforcing tenant 
 
 3
 00:00:12,000 --> 00:00:19,000
-Automated verification validates A2A discovery, authorized OBO execution, cross-tenant HTTP 403 denial, skill hashes, and Zero-PII telemetry.
+Automated verification validates A2A discovery, authorized 3LO execution, cross-tenant HTTP 403 denial, skill hashes, and Zero-PII telemetry.
 
 4
 00:00:19,000 --> 00:00:26,000

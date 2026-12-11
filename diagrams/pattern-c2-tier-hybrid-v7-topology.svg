@@ -134,7 +134,7 @@
   <text x="862.0" y="180.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#2E4234">Per-tenant CMEK key</text>
   <rect data-node-id="s_rt" x="660" y="214" width="266" height="80" rx="12" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="793.0" y="237.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">Dedicated Agent Runtime</text>
-  <text x="793.0" y="251.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">ADK 2.0 · Dedicated Compute Instance</text>
+  <text x="793.0" y="251.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">ADK · Dedicated Compute Instance</text>
   <text x="793.0" y="266.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Zero multi-tenant contention · gVisor</text>
   <text x="793.0" y="278.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Calls dedicated GSU model quota</text>
   <rect data-node-id="s_reg" x="660" y="316" width="126" height="58" rx="9" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
@@ -253,7 +253,7 @@
   <rect data-node-id="legend_box" x="42" y="740" width="1516" height="72" rx="8" fill="#F8F9FB" stroke="#D8DEE6" stroke-width="1"/>
   <text x="56" y="758" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Google Cloud Architecture &amp; Tenancy Legend:</text>
   <rect x="56" y="768" width="12" height="12" rx="3" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.2"/>
-  <text x="75" y="777.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Compute &amp; Models (ADK 2.0, Model Garden, GSU, Prefix Cache)</text>
+  <text x="75" y="777.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">Compute &amp; Models (ADK, Model Garden, GSU, Prefix Cache)</text>
   <rect x="429" y="768" width="12" height="12" rx="3" fill="#E7F4EA" stroke="#529361" stroke-width="1.2"/>
   <text x="448" y="777.2" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.2" fill="#3A4452">State &amp; Data (Firestore CAS, Memory, PG RLS / HSM CMEK)</text>
   <rect x="802" y="768" width="12" height="12" rx="3" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.2"/>

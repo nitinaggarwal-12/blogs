@@ -138,7 +138,7 @@
   <text x="745.0" y="181.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#2E4234">Tenant 301 HSM key</text>
   <rect data-node-id="s1_rt" x="514" y="212" width="304" height="74" rx="11" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="666.0" y="232.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">Dedicated Agent Runtime</text>
-  <text x="666.0" y="246.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">ADK 2.0 · Confidential GKE (SEV-SNP)</text>
+  <text x="666.0" y="246.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">ADK · Confidential GKE (SEV-SNP)</text>
   <text x="666.0" y="261.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Dedicated COS gVisor pool · GSU quota</text>
   <text x="666.0" y="273.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">&lt;=30s KMS heartbeat -&gt; HTTP 423 (&lt;60s target)</text>
   <rect data-node-id="s1_reg" x="514" y="308" width="144" height="58" rx="9" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>
@@ -174,7 +174,7 @@
   <text x="745.0" y="499.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="400" fill="#2E4234">Tenant 302 HSM key</text>
   <rect data-node-id="s2_rt" x="514" y="530" width="304" height="74" rx="11" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.4" filter="url(#v7Shadow)"/>
   <text x="666.0" y="550.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.4" font-weight="700" fill="#0E4998">Dedicated Agent Runtime</text>
-  <text x="666.0" y="564.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">ADK 2.0 · Confidential GKE (SEV-SNP)</text>
+  <text x="666.0" y="564.4" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.9" font-weight="700" fill="#1B62B8">ADK · Confidential GKE (SEV-SNP)</text>
   <text x="666.0" y="579.0" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">Dedicated COS gVisor pool · GSU quota</text>
   <text x="666.0" y="591.7" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="400" fill="#3A4452">&lt;=30s KMS heartbeat -&gt; HTTP 423 (&lt;60s target)</text>
   <rect data-node-id="s2_reg" x="514" y="626" width="144" height="58" rx="9" fill="#FDF7DF" stroke="#EABA2E" stroke-width="1.4" filter="url(#v7Shadow)"/>

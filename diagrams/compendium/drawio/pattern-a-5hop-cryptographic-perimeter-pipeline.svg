@@ -69,18 +69,18 @@
 <rect x="1196" y="220" width="332" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1208" y="246" font-size="12.5" font-weight="bold" font-family="Arial,sans-serif" fill="#0F172A">AlloyDB FORCE RLS (Pool)</text>
 <text x="1208" y="268" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">Middleware sets SET LOCAL</text>
 <text x="1208" y="286" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">app.current_tenant; PgBouncer issues</text>
-<text x="1208" y="304" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">DISCARD ALL.</text>
+<text x="1208" y="304" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">SET LOCAL tx-scoped.</text>
 <rect x="1196" y="358" width="332" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1208" y="384" font-size="12.5" font-weight="bold" font-family="Arial,sans-serif" fill="#0F172A">Pre-Filtered HNSW RAG</text>
 <text x="1208" y="406" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">Inline SQL RLS predicates prune foreign</text>
 <text x="1208" y="424" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">vectors before distance scoring.</text>
 <rect x="1196" y="496" width="332" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1208" y="522" font-size="12.5" font-weight="bold" font-family="Arial,sans-serif" fill="#0F172A">Per-Tenant HSM CMEK</text>
-<text x="1208" y="544" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">Dedicated Cloud KMS FIPS 140-3 Level 3 rings</text>
+<text x="1208" y="544" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">Dedicated Cloud KMS FIPS 140-2 Level 3 rings</text>
 <text x="1208" y="562" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">isolate sovereign tenant storage.</text>
 <rect x="1196" y="634" width="332" height="122" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="1208" y="660" font-size="12.5" font-weight="bold" font-family="Arial,sans-serif" fill="#0F172A">Sub-60s HTTP 423 Halt</text>
 <text x="1208" y="682" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">Disabling tenant CMEK triggers &lt;60s (41.2s</text>
 <text x="1208" y="700" font-size="11.2" font-family="Arial,sans-serif" fill="#334155">measured) lock &amp; &lt;5s Valkey purge.</text>
 <rect x="44" y="818" width="492" height="32" rx="6" fill="#E8F0FE" stroke="#93C5FD" stroke-width="1.1"/><text x="54" y="838" font-size="10.5" font-family="Arial,sans-serif"><tspan font-weight="bold" fill="#1D4ED8">CONTROL</tspan> <tspan fill="#334155">Hops 1, 2, 4 + Valkey &amp; CMEK enforce 401/403/429/422/423 fail-closed</tspan></text>
 <rect x="554" y="818" width="492" height="32" rx="6" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1.1"/><text x="564" y="838" font-size="10.5" font-family="Arial,sans-serif"><tspan font-weight="bold" fill="#047857">COMPUTE</tspan> <tspan fill="#334155">Cloud Run gVisor 1-turn + 32k Vertex prefix cache (0.10x rate)</tspan></text>
-<rect x="1064" y="818" width="492" height="32" rx="6" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.1"/><text x="1074" y="838" font-size="10.5" font-family="Arial,sans-serif"><tspan font-weight="bold" fill="#C2410C">DATA</tspan> <tspan fill="#334155">AlloyDB FORCE RLS + PgBouncer DISCARD ALL (Pool) &amp; HSM CMEK (Silo)</tspan></text>
+<rect x="1064" y="818" width="492" height="32" rx="6" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.1"/><text x="1074" y="838" font-size="10.5" font-family="Arial,sans-serif"><tspan font-weight="bold" fill="#C2410C">DATA</tspan> <tspan fill="#334155">AlloyDB FORCE RLS + PgBouncer SET LOCAL tx-scoped (Pool) &amp; HSM CMEK (Silo)</tspan></text>
 <text x="44" y="874" font-size="11" font-family="Arial,sans-serif" fill="#475569">[PART 1 • PATTERN A • Ext Blueprint #03 (5-Hop Cryptographic Perimeter)] • ▸ 2-Way Draw.io ↗</text>
 </svg>

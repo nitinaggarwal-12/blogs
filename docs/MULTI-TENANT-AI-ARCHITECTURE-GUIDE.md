@@ -86,8 +86,8 @@ Every turn across Patterns A, B, and C separates execution into four operational
 | Stage / Hop | Module | Control Enforced | Fail-Closed Signal |
 | :--- | :--- | :--- | :--- |
 | **1. Identity (`Policy Gateways` & `The Vault`)** | [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Cloud Armor / External ALB strips caller-forged `X-Tenant-Id`; RFC 8693 OBO + RFC 9449 DPoP (cached public JWKS) enforces Three-Layer Lock (`Tenant ∩ User ∩ Agent`) | `HTTP 401` / `403` |
-| **2A. Catalog Pruning (`Policy Gateways`)** | [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) | Agent Registry (ARD) tenant labels + ADK `before_agent_callback` dynamic tool pruning (`-94%` tool schema tokens) | Hidden agent / `HTTP 403` |
-| **2B & 3. Compute & Session (`The Brain`, `The Hands` & `Memory Bank`)** | [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | `Agent Sandboxes in Gemini`, Firestore checkpoints, `Memory Bank` exact scopes + Cloud IAM `memoryScope` CEL, Memorystore for Redis 120/600 RPM caps, 32k prefix cache | Clamped budget / `HTTP 429` |
+| **2A. Catalog Pruning (`Policy Gateways`)** | [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) | Agent Registry tenant labels + ADK `before_agent_callback` dynamic tool pruning (`-94%` tool schema tokens) | Hidden agent / `HTTP 403` |
+| **2B & 3. Compute & Session (`The Brain`, `The Hands` & `Memory Bank`)** | [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | `Agent Sandboxes in Gemini`, Firestore checkpoints, `Memory Bank` exact scopes + Cloud IAM `memoryScope` CEL, Memorystore for Redis Tier RPM/TPM caps, Gemini prefix cache | Clamped budget / `HTTP 429` |
 | **4A. AI Guardrails (`Model Armor`)** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline `Model Armor` prompt & egress screening (inline), tenant semantic NLC enforcement, SDP PII/PHI redaction | `HTTP 422` / Redacted |
 | **4B. Governed Data (`4-Engine Portability`)** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB / Cloud SQL `set_config('app.current_tenant', ..., true)` (`FORCE RLS`), Spanner FGAC, BigQuery `SESSION_USER()` RLS, 2LO/3LO MCP broker, zero-PII BigQuery OTel | `0` foreign rows / `HTTP 423` (CMEK) |
 
@@ -143,7 +143,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram ID** | `pattern-a-5hop-governance-baseline` |
 | **Workstream & Deliverable** | `WS1` • Deliverable `1.1 / 1.3` |
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
-| **Plane Demarcation** | CONTROL (Hops 1, 2, 4 + Memorystore for Redis caps + OTel) • COMPUTE (Front End + Hop 3 ADK gVisor + 32k prefix cache) • DATA (Memorystore for Redis sessions + Hop 5 Pool / PSC / Silo stores) |
+| **Plane Demarcation** | CONTROL (Hops 1, 2, 4 + Memorystore for Redis caps + OTel) • COMPUTE (Front End + Hop 3 ADK gVisor + Gemini prefix cache) • DATA (Memorystore for Redis sessions + Hop 5 Pool / PSC / Silo stores) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-a-5hop-governance-baseline.svg) • [`.drawio`](../diagrams/pattern-a-5hop-governance-baseline.drawio) (`94` vertices • `23` edges) |
 | **Companion Slide Deck** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
 | **Grounded Implementation** | [`runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) • [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) • [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) • [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) • [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) • [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) |
@@ -153,12 +153,12 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 *Figure 01. Shared 5-Hop Multi-Tenant Agent Platform Architecture (`diagrams/pattern-a-5hop-governance-baseline.svg`).*
 
 - **Architectural question answered:** *How does one 80% reusable 5-Hop agentic core serve Pooled, Hybrid, and Sovereign tenants without duplicating application code?*
-- **Executive & technical summary:** Maps Caller Tiers into the shared 80% 5-Hop Control & Compute Plane (Edge PEP/STS, Agent Gateway, ARD Registry PDP, ADK Runtime gVisor, Model Armor DLP, Memorystore for Redis bulkheads) while isolating only the 20% Hop 5 target perimeter (AlloyDB FORCE RLS pool, /28 PSC spokes, or dedicated HSM CMEK silo project).
+- **Executive & technical summary:** Maps Caller Tiers into the shared 80% 5-Hop Control & Compute Plane (Edge PEP/STS, Agent Gateway, Agent Registry PDP, ADK Runtime gVisor, Model Armor DLP, Memorystore for Redis bulkheads) while isolating only the 20% Hop 5 target perimeter (AlloyDB FORCE RLS pool, /28 PSC spokes, or dedicated HSM CMEK silo project).
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
 | **1. Edge PEP & STS** | Cloud Armor + External ALB strip forged X-Tenant-Id; IAM STS validates OIDC/DPoP (cached public JWKS) and mints ECDSA P-256 STS JWT. |
-| **2. Registry PDP & Bulkhead** | Client-to-Agent Gateway filters ARD catalog (-94% tool tokens), locks Memorystore for Redis namespace {tenant}:{user}, and enforces 120/600 RPM caps. |
+| **2. Registry PDP & Bulkhead** | Client-to-Agent Gateway filters Agent Registry catalog (-94% tool tokens), locks Memorystore for Redis namespace {tenant}:{user}, and enforces Tier RPM/TPM caps. |
 | **3. Inference & DLP** | ADK Runtime reuses immutable 32k shared prompt prefix (89.1% net savings) under inline Model Armor DLP (inline). |
 | **4. Hop 5 Routing & Audit** | Agent-to-Target Gateway routes to Pool RLS, /28 PSC Spoke, or Sovereign Silo with zero-PII BigQuery OTel chargeback. |
 
@@ -169,7 +169,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram ID** | `pattern-a-5hop-process-swimlane` |
 | **Workstream & Deliverable** | `WS1` • Deliverable `1.3` |
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
-| **Plane Demarcation** | CONTROL (Hop 1 STS, Hop 2 ARD, Hop 3 RPM cap, Hop 4 Model Armor) • COMPUTE (LLM 32k prefix cache + MCP dispatch) • DATA (Memorystore for Redis cache:{tenant}:* + AlloyDB FORCE RLS) |
+| **Plane Demarcation** | CONTROL (Hop 1 STS, Hop 2 Agent Registry, Hop 3 RPM cap, Hop 4 Model Armor) • COMPUTE (LLM Gemini prefix cache + MCP dispatch) • DATA (Memorystore for Redis cache:{tenant}:* + AlloyDB FORCE RLS) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-a-5hop-process-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-5hop-process-swimlane.drawio) (`79` vertices • `12` edges) |
 | **Companion Slide Deck** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
 | **Grounded Implementation** | [`runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) • [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) |
@@ -179,14 +179,14 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 *Figure 02. 5-Hop Cryptographic Request & Token Exchange Swimlane (`diagrams/pattern-a-5hop-process-swimlane.svg`).*
 
 - **Architectural question answered:** *What exact wire-level handshakes and fail-closed circuit breakers occur on every single agent turn?*
-- **Executive & technical summary:** Chronological 6-step turn trace across Caller, Hop 1 Edge/STS, Hops 2-3 ARD/Memorystore for Redis, Hop 4 Model Armor/LLM, and Hop 5 MCP/AlloyDB, highlighting deterministic HTTP 401/403/422/423/429 circuit breakers.
+- **Executive & technical summary:** Chronological 6-step turn trace across Caller, Hop 1 Edge/STS, Hops 2-3 Agent Registry/Memorystore for Redis, Hop 4 Model Armor/LLM, and Hop 5 MCP/AlloyDB, highlighting deterministic HTTP 401/403/422/423/429 circuit breakers.
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
 | **1. OIDC + DPoP Proof** | Tenant caller submits signed HTTPS + DPoP JWT; untrusted tenant headers are stripped unconditionally. |
 | **2. 5-Min ECDSA P-256 STS** | Hop 1 validates OBO + 0.4ms JTI replay cache and mints immutable signed TenantContext. |
 | **3. ARD Filter + Memorystore for Redis Cap** | Hop 2 prunes unauthorized tools; Hop 3 enforces tenant RPM/token caps and single-flight cache lock. |
-| **4. Model Armor + 32k Cache** | Hop 4 screens prompt (inline) and hits shared 32k prefix cache (0.10x cached token rate). |
+| **4. Model Armor + 32k Cache** | Hop 4 screens prompt (inline) and hits shared Gemini prefix cache (0.10x cached token rate). |
 | **5. SET LOCAL RLS + 3LO** | Hop 5 binds set_config('app.current_tenant', ..., true) inside AlloyDB and attaches user-scoped 3LO MCP token. |
 | **6. Zero Foreign Rows + OTel** | Parameterized SQL returns tenant-scoped rows only and emits zero-PII SHA-256 OTel telemetry. |
 

@@ -8,8 +8,8 @@
  *   - WS2: `Gemini 2.5 & 3P LLMs` (0 Gemini 3.8); 0 GKE on Front End (Gemini, ADK, Cloud Run, API);
  *          Pooled Agent Runtime explicitly shows Mode A (Cloud Run gVisor CoW) + Mode B (GKE WarmPool 403 Latch) per WS2 blog L24/35/79.
  *   - WS3: Confidential GKE (AMD SEV-SNP) + Gemma 3 (27B) on Dedicated Silo Runtime per WS3 blog L35/54/69/83;
- *          41.2s CMEK Halt, HTTP 423 Locked (CMEK), FIPS 140-3 Level 3 Cloud HSM.
- *   - WS4: `Gemini 2.5 & 3P LLMs` (0 Gemini 3.8); 0 GKE anywhere in WS4 (Cloud Run Gen2 gVisor hub only);
+ *          41.2s CMEK Halt, HTTP 423 Locked (CMEK), FIPS 140-2 Level 3 Cloud HSM.
+ *   - WS4: `Gemini 2.5 & 3P LLMs` (0 Gemini 3.8); 0 GKE anywhere in WS4 (Cloud Run Gen2 microVM hub only);
  *          950 Standard / 50 Enterprise, 1.8x–2.8x blended COGS, 0ms Atomic CAS Cutover.
  *   - WS5: Exact verbatim WS5 blog L38–40 3-Gate Selector (`~85% Prefix Cache`, `1.8x–2.8x COGS · 0ms Cutover`, `~15x COGS · 41.2s CMEK Halt`).
  */
@@ -152,7 +152,7 @@ export function buildWs1Spec() {
         icon: 'cloud_iam', iconPos: 'left', iconSize: 22,
         lines: [
           { text: 'Hop 1–2 · Auth Manager & STS', bold: true, size: 11.5, color: '#202124' },
-          { text: 'RFC 8693 OBO + RFC 9449 DPoP (<0.15ms JWKS)', size: 10, color: '#5F6368', gapTop: 3 },
+          { text: 'Cloud STS + RFC 9449 DPoP (cached JWKS)', size: 10, color: '#5F6368', gapTop: 3 },
           { text: 'Mints ECDSA P-256 STS JWT & 2LO/3LO CAB', size: 10, color: '#5F6368', gapTop: 2 },
         ],
       },
@@ -260,7 +260,7 @@ export function buildWs1Spec() {
         icon: 'cloud_run', iconPos: 'top-left', iconSize: 22, padL: 42, padT: 12,
         lines: [
           { text: 'Hop 3 · ADK Runtime', bold: true, size: 12, color: '#202124' },
-          { text: 'Cloud Run Gen2 gVisor', size: 10, color: '#5F6368', gapTop: 1 },
+          { text: 'Cloud Run Gen2 microVM', size: 10, color: '#5F6368', gapTop: 1 },
         ],
       },
       {
@@ -270,8 +270,8 @@ export function buildWs1Spec() {
           { text: '• Warm gVisor (concurrency=1)', size: 9.8, color: '#5F6368', gapTop: 6 },
           { text: '• CoW --max-requests=1', size: 9.8, color: '#5F6368', gapTop: 4 },
           { text: '  (1-Turn Heap Wipe)', size: 9.8, color: '#5F6368' },
-          { text: '• Immutable 32k prefix', size: 9.8, color: '#5F6368', gapTop: 4 },
-          { text: '  (89.1% net input savings)', size: 9.8, color: '#5F6368' },
+          { text: '• Gemini Prefix Cache', size: 9.8, color: '#5F6368', gapTop: 4 },
+          { text: '  (up to 90% off cached)', size: 9.8, color: '#5F6368' },
           { text: '• Locks (tenant_id, sub)', size: 9.8, color: '#5F6368', gapTop: 4 },
         ],
       },
@@ -289,7 +289,7 @@ export function buildWs1Spec() {
           { text: '• Outbound Agent', size: 10, color: '#334155', gapTop: 7 },
           { text: '  Gateway & DLP', size: 10, color: '#334155' },
           { text: '• User-Scoped 2LO/3LO', size: 10, color: '#334155', gapTop: 5 },
-          { text: '  OBO Token Binding', size: 10, color: '#334155' },
+          { text: '  3LO OAuth Vault', size: 10, color: '#334155' },
           { text: '• Tier Router: Pool /', size: 10, color: '#334155', gapTop: 5 },
           { text: '  /28 PSC / Silo', size: 10, color: '#334155' },
         ],
@@ -359,10 +359,10 @@ export function buildWs1Spec() {
         lines: [
           { text: 'Hop 3 FinOps &', bold: true, size: 11.8, color: '#137333' },
           { text: 'Rate Bulkhead', bold: true, size: 11.8, color: '#137333' },
-          { text: '• 120/600 RPM Cap', size: 10, color: '#3C4043', gapTop: 6 },
-          { text: '• 32k Prefix Cache', size: 10, color: '#3C4043', gapTop: 3 },
-          { text: '• 0.10x Cached Rate', size: 10, color: '#3C4043', gapTop: 3 },
-          { text: '• 89.1% Input Savings', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• Tier RPM/TPM Cap', size: 10, color: '#3C4043', gapTop: 6 },
+          { text: '• Gemini Prefix Cache', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• Cached Token Disc.', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• Up to 90% Cache Off', size: 10, color: '#3C4043', gapTop: 3 },
         ],
       },
       {
@@ -379,7 +379,7 @@ export function buildWs1Spec() {
       title: 'WHO RUNS WHAT IN PART 1 (5-HOP CONTROL PLANE)',
       rows: [
         { plane: 'CONTROL', headline: 'Hops 1, 2 & 4 + Hop 3 rate cap + Hop 5 perimeters & audit', detail: '80% shared across all tiers: Edge PEP, STS DPoP broker, both Gateways, Registry PDP, Model Armor DLP, Redis cap & OTel.' },
-        { plane: 'COMPUTE', headline: 'Front end, Hop 3 ADK runtime (Cloud Run Gen2 gVisor) & 32k prefix', detail: 'Runs identical core ADK Python code across every tier; pooled in Patterns A/C or dedicated per project in Pattern B.' },
+        { plane: 'COMPUTE', headline: 'Front end, Hop 3 ADK runtime (Cloud Run Gen2 microVM) & prefix cache', detail: 'Runs identical core ADK Python code across every tier; pooled in Patterns A/C or dedicated per project in Pattern B.' },
         { plane: 'DATA', headline: 'Hop 3 Redis sessions + Hop 5 20% per-pattern tenant stores', detail: 'Only the 20% Hop 5 perimeter changes by tier: FORCE ROW LEVEL SECURITY pool (A), /28 PSC spoke (C), or HSM CMEK silo (B).' },
       ],
       footnote: 'Caller tiers (left) are not a plane. The 80% 5-Hop pipeline stays identical while Hop 5 routes each turn to Pool, PSC Spoke, or Silo.',
@@ -456,7 +456,7 @@ export function buildWs2Spec() {
         lines: [
           { text: 'Auth Manager & Identity', bold: true, size: 11.5, color: '#202124' },
           { text: 'Access authorization • IAM default-deny & IAP', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: 'Delegated OBO & 3LO exchange + RFC 9449 DPoP', size: 10, color: '#5F6368', gapTop: 2 },
+          { text: '2LO Cloud STS & 3LO OAuth + RFC 9449 DPoP', size: 10, color: '#5F6368', gapTop: 2 },
         ],
       },
       {
@@ -474,7 +474,7 @@ export function buildWs2Spec() {
         lines: [
           { text: 'AI Security & Semantic Governance', bold: true, size: 11.5, color: '#202124' },
           { text: 'Inline Model Armor & Cloud DLP inspection', size: 10, color: '#5F6368', gapTop: 3 },
-          { text: 'Shared 32k prefix cache & Valkey token budgets', size: 10, color: '#5F6368', gapTop: 2 },
+          { text: 'Gemini prefix cache & Redis token budgets', size: 10, color: '#5F6368', gapTop: 2 },
         ],
       },
       {
@@ -519,7 +519,7 @@ export function buildWs2Spec() {
           { text: '• Tenant Onboarding', size: 10, color: '#5F6368', gapTop: 6 },
           { text: '  & Routing', size: 10, color: '#5F6368' },
           { text: '• Per-Tenant Rate', size: 10, color: '#5F6368', gapTop: 4 },
-          { text: '  Limiting (120/600)', size: 10, color: '#5F6368' },
+          { text: '  Limiting (Tier Cap)', size: 10, color: '#5F6368' },
           { text: '• Metering & Cost', size: 10, color: '#5F6368', gapTop: 4 },
         ],
       },
@@ -572,7 +572,7 @@ export function buildWs2Spec() {
           { text: '  CoW --max-requests=1', size: 9.7, color: '#5F6368' },
           { text: '• Mode B: GKE WarmPool', size: 9.7, color: '#5F6368', gapTop: 4 },
           { text: '  (403 Sticky Latch)', size: 9.7, color: '#5F6368' },
-          { text: '• 32k Shared Prefix Cache', size: 9.7, color: '#5F6368', gapTop: 4 },
+          { text: '• Gemini Prefix Cache', size: 9.7, color: '#5F6368', gapTop: 4 },
           { text: '• Dynamic Tool Routing', size: 9.7, color: '#5F6368', gapTop: 4 },
         ],
       },
@@ -588,7 +588,7 @@ export function buildWs2Spec() {
           { text: 'Agent-to-Anywhere', bold: true, size: 11.2, color: '#1E3A8A' },
           { text: '• Tenant-Scoped Tool', size: 10, color: '#334155', gapTop: 7 },
           { text: '  & MCP Access', size: 10, color: '#334155' },
-          { text: '• User-Scoped OBO', size: 10, color: '#334155', gapTop: 5 },
+          { text: '• User-Scoped 3LO', size: 10, color: '#334155', gapTop: 5 },
           { text: '  Token Binding', size: 10, color: '#334155' },
           { text: '• Output DLP & Token', size: 10, color: '#334155', gapTop: 5 },
           { text: '  Metering', size: 10, color: '#334155' },
@@ -631,7 +631,7 @@ export function buildWs2Spec() {
         lines: [
           { text: 'Sessions', bold: true, size: 12, color: '#202124' },
           { text: '(Agent Runtime)', bold: true, size: 11.5, color: '#202124' },
-          { text: '• Valkey 0.4ms state', size: 10, color: '#5F6368', gapTop: 6 },
+          { text: '• Redis bulkhead state', size: 10, color: '#5F6368', gapTop: 6 },
           { text: '• Key: {tenant}:{user}', size: 10, color: '#5F6368', gapTop: 3 },
           { text: '• Auto-TTL eviction', size: 10, color: '#5F6368', gapTop: 3 },
           { text: '• Scoped UNLINK <5s', size: 10, color: '#5F6368', gapTop: 3 },
@@ -659,10 +659,10 @@ export function buildWs2Spec() {
         lines: [
           { text: 'FinOps & Rate', bold: true, size: 11.8, color: '#137333' },
           { text: 'Bulkhead', bold: true, size: 11.8, color: '#137333' },
-          { text: '• Valkey 120/600 RPM', size: 10, color: '#3C4043', gapTop: 6 },
-          { text: '• 32k Prefix Cache', size: 10, color: '#3C4043', gapTop: 3 },
-          { text: '• 0.10x Cached Rate', size: 10, color: '#3C4043', gapTop: 3 },
-          { text: '• 89.1% Token Savings', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• Redis Tier RPM/TPM', size: 10, color: '#3C4043', gapTop: 6 },
+          { text: '• Gemini Prefix Cache', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• Cached Token Disc.', size: 10, color: '#3C4043', gapTop: 3 },
+          { text: '• Up to 90% Cache Off', size: 10, color: '#3C4043', gapTop: 3 },
         ],
       },
       {
@@ -678,9 +678,9 @@ export function buildWs2Spec() {
       id: 'plane_guide', x: 24, y: 548, w: 510, h: 298,
       title: 'WHO RUNS WHAT IN PATTERN A (POOL • 1.0x BASELINE COGS)',
       rows: [
-        { plane: 'CONTROL', headline: 'Identity, ingress, 2 gateways, registry, rate limits & audit', detail: 'ISV-operated: one shared stack for every tenant. Both gateways, ARD PDP, and Valkey rate limiter sit on the shared path.' },
+        { plane: 'CONTROL', headline: 'Identity, ingress, 2 gateways, registry, rate limits & audit', detail: 'ISV-operated: one shared stack for every tenant. Both gateways, ARD PDP, and Redis rate limiter sit on the shared path.' },
         { plane: 'COMPUTE', headline: 'Front end, pooled ADK runtime (Cloud Run / GKE WarmPool), MCP & models', detail: 'Mode A wipes worker RAM after 1 turn (CoW); Mode B latches GKE WarmPool pods (403); models consumed via 32k prefix cache.' },
-        { plane: 'DATA', headline: 'Sessions (Valkey) + Memory Bank & Data (AlloyDB FORCE RLS)', detail: 'Two shared stores: Valkey {tenant}:{user} keys (<5s UNLINK) and AlloyDB kernel FORCE ROW LEVEL SECURITY (0 foreign rows).' },
+        { plane: 'DATA', headline: 'Sessions (Firestore) + Memory Bank & Data (AlloyDB FORCE RLS)', detail: 'Two shared stores: Redis {tenant}:{user} keys (UNLINK) and AlloyDB kernel FORCE ROW LEVEL SECURITY (0 foreign rows).' },
       ],
       footnote: 'Tenant users and IdPs (left) are not a plane. Enterprise APIs (right) lead to systems outside the platform; the ISV does not run them.',
     },
@@ -875,7 +875,7 @@ export function buildWs3Spec() {
           { text: 'Agent-to-Anywhere PEP', bold: true, size: 10.4, color: '#1E3A8A' },
           { text: '• VPC Service Controls', size: 9.6, color: '#334155', gapTop: 6 },
           { text: '  Perimeter Check', size: 9.6, color: '#334155' },
-          { text: '• 2LO STS / 3LO OBO', size: 9.6, color: '#334155', gapTop: 4 },
+          { text: '• 2LO STS / 3LO OAuth', size: 9.6, color: '#334155', gapTop: 4 },
           { text: '  Token Binding', size: 9.6, color: '#334155' },
           { text: '• Model Armor & DLP', size: 9.6, color: '#334155', gapTop: 4 },
         ],
@@ -1221,7 +1221,7 @@ export function buildWs4Spec() {
           { text: 'Agent-to-Spoke / PSC', bold: true, size: 11, color: '#1E3A8A' },
           { text: '• Approved /28 PSC', size: 10, color: '#334155', gapTop: 7 },
           { text: '  Spoke Routing', size: 10, color: '#334155' },
-          { text: '• 2LO STS / 3LO OBO', size: 10, color: '#334155', gapTop: 5 },
+          { text: '• 2LO STS / 3LO OAuth', size: 10, color: '#334155', gapTop: 5 },
           { text: '  Token Binding', size: 10, color: '#334155' },
           { text: '• Model Armor, DLP &', size: 10, color: '#334155', gapTop: 5 },
           { text: '  Redis Metering', size: 10, color: '#334155' },
@@ -1504,7 +1504,7 @@ export function buildWs5Spec() {
         lines: [
           { text: 'Invariant 1 · API Ingress, BYO IdP & Egress PEP', bold: true, size: 11.8, color: '#174EA6' },
           { text: '• API Ingress invokes BYO IdP (JWKS) + DPoP & KMS ctx+jwt (opt. CTA)', size: 9.4, color: '#3C4043', gapTop: 8 },
-          { text: '• Mandatory Egress Agent Gateway (2LO Cloud STS / 3LO OBO + DLP)', size: 9.4, color: '#3C4043', gapTop: 5 },
+          { text: '• Mandatory Egress Agent Gateway (2LO Cloud STS / 3LO OAuth + DLP)', size: 9.4, color: '#3C4043', gapTop: 5 },
           { text: '• AI Gateway (Apigee / LiteLLM) -> Model Garden (Gemini, Claude, Open)', size: 9.4, color: '#3C4043', gapTop: 5 },
         ],
       },
@@ -1525,7 +1525,7 @@ export function buildWs5Spec() {
           { text: 'Invariant 3 · Deterministic Security & FinOps', bold: true, size: 11.8, color: '#174EA6' },
           { text: '• Zero-PII SHA-256 OpenTelemetry spans to BigQuery FinOps ledger', size: 9.5, color: '#3C4043', gapTop: 8 },
           { text: '• Fail-closed HTTP 401 / 403 / 429 / 422 circuit breakers', size: 9.5, color: '#3C4043', gapTop: 5 },
-          { text: '• Agent Registry dynamic tool pruning & Memorystore 120/600 RPM', size: 9.5, color: '#3C4043', gapTop: 5 },
+          { text: '• Agent Registry dynamic tool pruning & Memorystore Tier RPM/TPM', size: 9.5, color: '#3C4043', gapTop: 5 },
         ],
       },
     ],

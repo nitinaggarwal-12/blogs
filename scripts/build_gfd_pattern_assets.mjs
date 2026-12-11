@@ -151,6 +151,10 @@ async function renderSanitizedSvgToPng(browser, svgPath, outPath, replacements =
 }
 
 async function renderBeforeAfterProofPng(browser, { beforeImg, afterImg, title, badgeText = "STORAGE-ENGINE ROW FILTER PROOF", beforePill, afterPill, beforeCaption, afterCaption, footer, outPath, cropFilter = "crop=iw:ih-56:0:56", cropFilterBefore = null, cropFilterAfter = null, beforeClass = "red", afterClass = "green" }) {
+  if ((!fs.existsSync(beforeImg) || !fs.existsSync(afterImg)) && fs.existsSync(outPath)) {
+    console.log(`  ℹ preserving verified ${path.relative(REPO_ROOT, outPath)} (cropped zoom source already archived)`);
+    return;
+  }
   // Crop browser chrome cleanly via ffmpeg so sandbox URL never leaks AND full width fits with zero clipping!
   const cropBefore = `/tmp/gfd_crop_before_${process.pid}.png`;
   const cropAfter = `/tmp/gfd_crop_after_${process.pid}.png`;
@@ -380,7 +384,7 @@ async function buildPatternA(browser) {
     afterPill: "AFTER  ·  Engine Row Filter Returns 2 FinVault Rows (No WHERE Clause)",
     beforeCaption: "Without row-level policies, one unscoped query exposes all competing tenants.",
     afterCaption: "With an engine-enforced row filter, the same SELECT returns strictly the caller tenant.",
-    footer: "Portable pattern across AlloyDB FORCE RLS, BigQuery lookup-table Row Access Policies, Spanner FGAC views, and Unity Catalog",
+    footer: "Portable pattern across AlloyDB FORCE RLS, BigQuery per-tenant datasets/views & Row Access Policies, Spanner FGAC views, and Unity Catalog",
     outPath: path.join(outDir, "pattern-a-rls-before-after-1600x900.png"),
   });
 
@@ -747,8 +751,8 @@ async function buildDecisionGuide(browser) {
     beforePill: "BEFORE  ·  Manual Point-to-Point Connector Setup",
     afterPill: "AFTER  ·  4 Authenticated Cloud Run A2A & MCP OBO Services",
     beforeCaption: "Point-to-point connections fragment credentials without centralized A2A identity checks.",
-    afterCaption: "All four Cloud Run Gen2 services enforce Require authentication with scoped OBO tokens.",
-    footer: "Unified A2A orchestrator, private specialist Agent Cards, and MCP OBO gateway on Google Cloud",
+    afterCaption: "All four Cloud Run Gen2 services enforce Require authentication with scoped 3LO OAuth tokens.",
+    footer: "Unified A2A orchestrator, private specialist Agent Cards, and MCP 3LO gateway on Google Cloud",
     outPath: path.join(outDir, "decision-guide-a2a-before-after-1600x900.png"),
     cropFilterBefore: "crop=1700:956:490:165",
     cropFilterAfter: "crop=2240:1260:540:135",
@@ -770,14 +774,14 @@ async function buildDecisionGuide(browser) {
         caption: "Two binary questions route each account to Pattern A, B, or C while sharing one A2A delegation plane and Egress Agent Gateway.",
       },
       {
-        header: "Step 2 · Tenant-Scoped /.well-known/agent.json Enforcement",
+        header: "Step 2 · Tenant-Scoped /.well-known/agent-card.json Enforcement",
         badge: "STEP 2 · A2A CARD",
         durationSec: 6,
-        termTitle: "curl — /.well-known/agent.json",
+        termTitle: "curl — /.well-known/agent-card.json",
         terminalLines: [
           { text: "# Copyright 2026 Google LLC | SPDX-License-Identifier: Apache-2.0", color: "#94A3B8" },
           { text: "$ curl -s -H \"Authorization: Bearer $(gcloud auth print-identity-token)\" \\", color: "#60A5FA", bold: true },
-          { text: "    https://a2a-specialist-finvault.run.app/.well-known/agent.json", color: "#60A5FA" },
+          { text: "    https://a2a-specialist-finvault.run.app/.well-known/agent-card.json", color: "#60A5FA" },
           { text: "{", color: "#E2E8F0" },
           { text: "  \"name\": \"regulatory-compliance-agent\",", color: "#34D399" },
           { text: "  \"authentication\": { \"schemes\": [\"CloudRunOIDC\", \"CtxJwtES256\"] },", color: "#E2E8F0" },
@@ -794,14 +798,14 @@ async function buildDecisionGuide(browser) {
         termTitle: "cloudshell — examples/decision-guide-agentic-triad/verify.sh",
         terminalLines: [
           { text: "$ ./verify.sh", color: "#60A5FA", bold: true },
-          { text: "[PASS] 1. A2A Agent Card discovery (/.well-known/agent.json) verified on Cloud Run.", color: "#34D399" },
-          { text: "[PASS] 2. Authorized FinVault A2A -> MCP OBO delegation returned HTTP 200.", color: "#34D399" },
+          { text: "[PASS] 1. A2A Agent Card discovery (/.well-known/agent-card.json) verified on Cloud Run.", color: "#34D399" },
+          { text: "[PASS] 2. Authorized FinVault A2A -> MCP 3LO delegation returned HTTP 200.", color: "#34D399" },
           { text: "[PASS] 3. Cross-tenant RetailStream delegation blocked fail-closed with HTTP 403.", color: "#34D399" },
           { text: "[PASS] 4. Dynamic Cloud Storage skill verified against pinned SHA-256 digest.", color: "#34D399" },
           { text: "[PASS] 5. BigQuery otel_finops_chargeback recorded prompt_sha256 (raw_pii_logged=FALSE).", color: "#34D399" },
           { text: "ALL PART 4 DECISION GUIDE & A2A TRIAD PROOFS PASSED.", color: "#FBBF24", bold: true },
         ],
-        caption: "Automated verification validates A2A discovery, authorized OBO execution, cross-tenant HTTP 403 denial, skill hashes, and Zero-PII telemetry.",
+        caption: "Automated verification validates A2A discovery, authorized 3LO execution, cross-tenant HTTP 403 denial, skill hashes, and Zero-PII telemetry.",
       },
       {
         header: "Step 4 · Live Cloud Console Federation Hub Before and After Proof",

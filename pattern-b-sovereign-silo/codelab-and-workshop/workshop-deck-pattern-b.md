@@ -26,7 +26,7 @@
 * **Exfiltration Block**: Blocks compromised MCP tools from writing tenant context to external Cloud Storage buckets or BigQuery datasets.
 
 ## Slide 6: Layer 3 - Cloud KMS / EKM CMEK Cryptographic Kill-Switch
-* **Mechanism**: FinVault controls `finvault-sovereign-kr/finvault-silo-cmek` (`HSM` FIPS 140-3 Level 3).
+* **Mechanism**: FinVault controls `finvault-sovereign-kr/finvault-silo-cmek` (`HSM` FIPS 140-2 Level 3).
 * **Runtime vs. Storage SLA**: A `<= 30s` KMS liveness heartbeat + `< 5s` targeted Memorystore `UNLINK` halts runtime turns in `< 60s` (`41.2s` measured -> `HTTP 423 KMS_KEY_DISABLED`), while native GCP storage KEK caches shut down asynchronously (`<= 5m` AlloyDB, `<= 1h` BigQuery, `<= 3h` Spanner).
 
 ## Slide 7: Layer 4 - Air-Gapped Gemma 3 (27B IT) on Standard Private GKE
