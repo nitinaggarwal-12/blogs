@@ -166,10 +166,11 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
         if not node_bin or not chrome_bin:
             self.skipTest("Node.js or Chrome binary not available")
         pptr_candidates = [
+            ROOT_DIR / "node_modules/puppeteer-core",
             ROOT_DIR / "node_modules/puppeteer",
-            Path("/usr/local/google/home/nitinagga/Documents/blogs/node_modules/puppeteer-core"),
-            Path("/usr/local/google/home/nitinagga/Documents/PromptCanvas/node_modules/puppeteer"),
         ]
+        if os.environ.get("PUPPETEER_DIR"):
+            pptr_candidates.insert(0, Path(os.environ["PUPPETEER_DIR"]))
         pptr_dir = next((p for p in pptr_candidates if p.is_dir()), None)
         if not pptr_dir:
             self.skipTest("Puppeteer package not available")

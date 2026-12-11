@@ -10,7 +10,7 @@
 
 ## 1. Progressive 10-Week Delivery & Operational Maturity Roadmap
 
-Enterprise B2B SaaS engineering organizations adopting **Gemini Enterprise Agent Platform (Gemini Enterprise)** and **Google ADK** execute the multi-tenant rollout in three bounded engineering milestones, preserving **80% code reuse** (`core-cymbal-agent/`) across every stage:
+Enterprise B2B SaaS engineering organizations adopting **Gemini Enterprise** and **Google ADK** execute the multi-tenant rollout in three bounded engineering milestones, preserving **80% code reuse** (`core-cymbal-agent/`) across every stage:
 
 | Milestone Window | Workstream & Topology | Core Engineering Deliverables | Exit Gate & Automated Verification Proof |
 | :--- | :--- | :--- | :--- |

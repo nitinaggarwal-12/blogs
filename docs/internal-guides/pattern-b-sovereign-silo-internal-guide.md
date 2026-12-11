@@ -1,4 +1,4 @@
-# Part 2 (Pattern B — Dedicated Sovereign Silo): Internal Architecture & Implementation Guide (`v0.2.0`)
+# Part 2 (Pattern B: Dedicated Sovereign Silo): Internal Architecture & Implementation Guide (`v0.2.0`)
 
 *What we built in the Pattern B dedicated sovereign silo implementation, how VPC Service Controls, IAM Principal Access Boundaries, Confidential GKE Gemma 3 (27B), and the 41.2s Cloud HSM CMEK kill-switch execute end-to-end, and how all 10 multi-cloud SaaS targets verify live.*
 
@@ -53,11 +53,11 @@ Part 2 (**Pattern B: Dedicated Sovereign Silo**) implements physical-grade isola
 | **4. Air-Gapped Gemma 3 & CMEK Storage PEP** | [`gke_gemma3_airgapped_manifest.yaml`](../../pattern-b-sovereign-silo/solution-implementation/gke_gemma3_airgapped_manifest.yaml), [`examples/pattern-b-sovereign-silo/`](../../examples/pattern-b-sovereign-silo/README.md) | Serves `gemma-3-27b-it` off `ReadOnlyMany` CMEK PVCs without public internet and verifies live Cloud KMS + BigQuery/GCS lockout. |
 
 ### Tracing CISO CMEK Revocation Across Five Steps
-1. **Step 1 — CISO Disables Key Version:** `gcloud kms keys versions disable` immediately halts new KMS DEK unwraps (`~0.5s`).
-2. **Step 2 — KMS DEK Denial & Cloud Audit Event:** Cloud KMS rejects unwrap/encrypt calls with `FAILED_PRECONDITION` and emits a Cloud Audit Log revocation entry.
-3. **Step 3 — `<= 30s` KMS Heartbeat Trips `CMEK_LOCKED`:** Active sovereign workers detect `FAILED_PRECONDITION` on their `<= 30s` `kms.encrypt(ping)` probe (or immediate per-turn preflight).
-4. **Step 4 — `<5s` L1 Cache Unlink + `41.2s` Enclave Halt:** Dedicated Memorystore keys are unlinked in `<5s` and in-flight turns drain cleanly (`41.2s` total, well inside `<60s`).
-5. **Step 5 — Deterministic `HTTP 423` & SCC Attestation:** All subsequent calls return `HTTP 423 Locked` (`CMEK_LOCKED`) with an immutable SCC compliance finding while backend databases converge to KEK shutdown.
+1. **Step 1: CISO Disables Key Version:** `gcloud kms keys versions disable` immediately halts new KMS DEK unwraps (`~0.5s`).
+2. **Step 2: KMS DEK Denial & Cloud Audit Event:** Cloud KMS rejects unwrap/encrypt calls with `FAILED_PRECONDITION` and emits a Cloud Audit Log revocation entry.
+3. **Step 3: `<= 30s` KMS Heartbeat Trips `CMEK_LOCKED`:** Active sovereign workers detect `FAILED_PRECONDITION` on their `<= 30s` `kms.encrypt(ping)` probe (or immediate per-turn preflight).
+4. **Step 4: `<5s` L1 Cache Unlink + `41.2s` Enclave Halt:** Dedicated Memorystore keys are unlinked in `<5s` and in-flight turns drain cleanly (`41.2s` total, well inside `<60s`).
+5. **Step 5: Deterministic `HTTP 423` & SCC Attestation:** All subsequent calls return `HTTP 423 Locked` (`CMEK_LOCKED`) with an immutable SCC compliance finding while backend databases converge to KEK shutdown.
 
 ---
 

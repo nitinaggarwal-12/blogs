@@ -222,9 +222,9 @@ async function run() {
       };
     });
 
-    const maxAllowedHeight = (item.doc.includes("END-TO-END-WORKSTREAM") || item.doc.includes("MANUAL-TESTING-PLAYBOOK") || item.doc.includes("saas-10-visual-verification")) ? 185000 : (item.doc.startsWith("blogs/") ? 36000 : 25500);
+    const maxAllowedHeight = (item.doc.includes("MULTI-TENANT-AI-ARCHITECTURE-GUIDE") || item.doc.includes("MANUAL-TESTING-PLAYBOOK") || item.doc.includes("saas-10-visual-verification")) ? 185000 : (item.doc.startsWith("blogs/") ? 36000 : 25500);
 
-    const minDiagrams = (item.doc.includes("/3.2-") || item.doc.includes("/4.2-") || item.doc.includes("terminology-bible.md")) ? 0 : 1;
+    const minDiagrams = (item.doc.includes("multi-project-silo-and-cmek-setup.md") || item.doc.includes("hub-and-spoke-demo-env-setup.md") || item.doc.includes("terminology-bible.md")) ? 0 : 1;
 
     assert(
       !audit.error &&
@@ -238,8 +238,9 @@ async function run() {
       `total=${audit.totalImgs}, intra=${audit.intraCount}, sideA=${audit.sideACount}, sideB=${audit.sideBCount}, ec2Leak=${audit.hasEc2Leak}, height=${audit.readerHeightPx}px, broken=${(audit.brokenImgs || []).length}`
     );
 
-    const requiresFormatJson = !item.doc.startsWith("blogs/ws") && !item.doc.includes("terminology-bible.md");
-    const requiresBaToolbar = item.doc.startsWith("blogs/ws");
+    const isOptionABlog = item.doc.startsWith("blogs/pattern-") || item.doc.startsWith("blogs/decision-guide-");
+    const requiresFormatJson = !isOptionABlog && !item.doc.includes("terminology-bible.md") && !item.doc.includes("MULTI-TENANT-AI-ARCHITECTURE-GUIDE");
+    const requiresBaToolbar = isOptionABlog;
 
     assert(
       (audit.overflowingTables || []).length === 0 &&
@@ -254,24 +255,24 @@ async function run() {
     );
   }
 
-  // Test interactive tabs (Tab 2 Simulator execution, Tab 3 GCP Console & 10-SaaS Hub, Cloud Viewer Modal)
-  await page.goto(`${BASE_URL}/`, { waitUntil: "networkidle2", timeout: 30000 });
+  // Test interactive tabs (Executive Hub /?tab=overview, Tab 2 Simulator, Tab 3 GCP Console & 10-SaaS Hub, Cloud Viewer Modal)
+  await page.goto(`${BASE_URL}/?tab=overview`, { waitUntil: "networkidle2", timeout: 30000 });
   await new Promise((r) => setTimeout(r, 1000));
 
   const tabsResult = await page.evaluate(async () => {
-    // Verify `/` defaults to the Executive Landing Page (#tab-overview) with 6 One-Pagers, 6 Matrix Rows & 20 Retina Thumbnails
+    // Verify `/?tab=overview` renders the Executive Hub (#tab-overview) with 5 One-Pagers, 5 Matrix Rows & Retina Thumbnails
     const ovSec = document.getElementById("tab-overview");
     const overviewLandingActive = Boolean(ovSec && ovSec.classList.contains("active"));
     const overviewOnePagerCount = ovSec ? ovSec.querySelectorAll(".ov-onepager-card").length : 0;
     const overviewMatrixRows = ovSec ? ovSec.querySelectorAll("table.ov-master-table tbody tr").length : 0;
-    const overviewDocxLinks = ["WS1", "WS2", "WS3", "WS4", "WS5", "ALL"].filter((ws) =>
+    const overviewDocxLinks = ["PATTERN_A", "PATTERN_B", "PATTERN_C", "DECISION_GUIDE", "ALL"].filter((ws) =>
       Boolean(ovSec && ovSec.querySelector(`[data-testid="ov-docx-link-${ws}"]`))
     ).length;
     const hubDocxHref = document.getElementById("hub-docx-download")?.getAttribute("href") || "";
     const ws1DocLinkHref =
-      ovSec?.querySelector('a[href*="1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA"]')?.getAttribute("href") || "";
-    const ws2DocLinkHref =
       ovSec?.querySelector('a[href*="15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0"]')?.getAttribute("href") || "";
+    const ws2DocLinkHref =
+      ovSec?.querySelector('a[href*="1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0"]')?.getAttribute("href") || "";
     const atlasDocLinkHref =
       ovSec?.querySelector('a[href*="1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY"]')?.getAttribute("href") || "";
     const docxResp = await fetch("/docs/word/pattern-a-pooled.docx");
@@ -508,9 +509,9 @@ async function run() {
   );
   assert(
     tabsResult.overviewLandingActive &&
-      tabsResult.overviewOnePagerCount === 6 &&
-      tabsResult.overviewMatrixRows === 6 &&
-      tabsResult.ovImgsCount >= 10 &&
+      tabsResult.overviewOnePagerCount === 5 &&
+      tabsResult.overviewMatrixRows === 5 &&
+      tabsResult.ovImgsCount >= 8 &&
       tabsResult.brokenOvImgs.length === 0 &&
       !tabsResult.ovTblOverflow &&
       tabsResult.headerHeightPx <= 60 &&
@@ -518,19 +519,19 @@ async function run() {
       tabsResult.railW === 0 &&
       tabsResult.stageW >= 900 &&
       tabsResult.hasConsolidatedFilterLayout,
-    "Default `/` Executive Landing Page (#tab-overview: Consolidated Filter Bar + Full-Width Stage, 6 One-Pagers, 6-Row Master Matrix, Retina Previews & Zero Overflow)",
+    "Executive Hub Page (/?tab=overview: Consolidated Filter Bar + Full-Width Stage, 5 One-Pagers, 5-Row Master Matrix, Retina Previews & Zero Overflow)",
     `active=${tabsResult.overviewLandingActive}, layout=${tabsResult.shellDisplay}, railW=${tabsResult.railW}px, stageW=${tabsResult.stageW}px, filterLayout=${tabsResult.hasConsolidatedFilterLayout}, pages=${tabsResult.overviewOnePagerCount}, rows=${tabsResult.overviewMatrixRows}, imgs=${tabsResult.ovImgsCount}, broken=${tabsResult.brokenOvImgs.length}, hdrH=${tabsResult.headerHeightPx}px`
   );
   assert(
-    tabsResult.overviewDocxLinks === 6 &&
+    tabsResult.overviewDocxLinks === 5 &&
       tabsResult.hubDocxHref.endsWith(".docx") &&
-      tabsResult.ws1DocLinkHref.includes("1eVttI-XXL6_pGx_O0oKY5IxWDobQ_MphXNYkAQObMsA") &&
-      tabsResult.ws2DocLinkHref.includes("resourcekey=0-lLM1d36y60xMkgO678CtSA") &&
+      tabsResult.ws1DocLinkHref.includes("resourcekey=0-lLM1d36y60xMkgO678CtSA") &&
+      tabsResult.ws2DocLinkHref.includes("resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA") &&
       tabsResult.atlasDocLinkHref.includes("resourcekey=0-klzhSI2SvWYPCvpPwwMSUw") &&
       tabsResult.docxStatus === 200 &&
       tabsResult.docxBytes >= 3000000 &&
       tabsResult.docxContentType.includes("officedocument.wordprocessingml.document"),
-    "GCP-Branded Google Docs (`?resourcekey=` Preserved) & Microsoft Word (`.docx`) Exports Served Cleanly (`6/6` Matrix Links + HTTP 200)",
+    "GCP-Branded Google Docs (`?resourcekey=` Preserved) & Microsoft Word (`.docx`) Exports Served Cleanly (`5/5` Matrix Links + HTTP 200)",
     `docxLinks=${tabsResult.overviewDocxLinks}, hubHref=${tabsResult.hubDocxHref}, status=${tabsResult.docxStatus}, bytes=${tabsResult.docxBytes}, ct=${tabsResult.docxContentType}`
   );
   const p0DomAudit = await page.evaluate(async () => {

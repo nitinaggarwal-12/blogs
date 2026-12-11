@@ -784,6 +784,136 @@ class TestV020TemplateCompliance(unittest.TestCase):
         self.assertNotIn("tableHeader", raw_dump, "Pageless tabs disallow tableHeader in updateTableRowStyle")
         self.assertIn("0.1059", raw_dump, "Executive Navy #1B365D RGB missing from generated Google Docs requests")
 
+    def test_11_part1_doc_formatting_figures_and_diagram_terms_ratchet(self) -> None:
+        """Fail-closed ratchet locking Part 1 Google Doc visual audit fixes across blogs, diagrams, and native Google Docs styler."""
+        from scripts import apply_executive_navy_gdocs_style as gdoc_navy
+
+        # 1. Zero raw Google Docs italic-bold collisions *(...**...)* or **: ** double-bold colons across all 4 blog markdowns
+        for blog_slug in ("pattern-a-pooled.md", "pattern-b-sovereign-silo.md", "pattern-c-hybrid-psc.md", "decision-guide-agentic-triad.md"):
+            md_txt = (ROOT_DIR / "blogs" / blog_slug).read_text(encoding="utf-8")
+            self.assertIsNone(
+                re.search(r"\*\([^\n]*(?:\*\*|`)[^\n]*\)\*", md_txt),
+                f"blogs/{blog_slug} contains *(`...`/**...**)* wrapper that renders literal asterisks in Google Docs",
+            )
+            self.assertNotIn("**: **", md_txt, f"blogs/{blog_slug} contains double-bold '**: **' colon spacing bug")
+            self.assertIsNone(
+                re.search(r"^\*\*Series:\*\*[^\n]*—", md_txt, re.M),
+                f"blogs/{blog_slug} Series banner still contains em-dash",
+            )
+
+        # 2. Zero em-dashes in Tab 2 internal guides
+        for ig in sorted((ROOT_DIR / "docs/internal-guides").glob("*.md")):
+            self.assertNotIn("—", ig.read_text(encoding="utf-8"), f"{ig.name} still contains prose em-dash")
+
+        # 3. Part 1 strictly sequential Figure 1..6 order and concise Figure 3 caption
+        pa_md = (ROOT_DIR / "blogs/pattern-a-pooled.md").read_text(encoding="utf-8")
+        figs = re.findall(r"^\*(Figure\s+\d+):", pa_md, re.M)
+        self.assertEqual(figs, ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5", "Figure 6"])
+        fig3_cap = re.search(r"^\*Figure 3:([^\n]+)\*$", pa_md, re.M)
+        self.assertIsNotNone(fig3_cap)
+        self.assertLessEqual(len(fig3_cap.group(1)), 340, "Figure 3 caption must stay concise (<= 3 lines, not a 9-line wall)")
+
+        # 4. Zero retired Valkey or ARD strings inside Figure 2 and Figure 6 diagrams + compendium mirrors
+        for base in ("pattern-a-5hop-governance-baseline", "pattern-a-5hop-process-swimlane"):
+            for ddir in (ROOT_DIR / "diagrams", ROOT_DIR / "diagrams/compendium/drawio"):
+                for ext in (".drawio", ".svg"):
+                    dtxt = (ddir / f"{base}{ext}").read_text(encoding="utf-8")
+                    self.assertNotIn("Valkey", dtxt, f"{ddir / (base + ext)} still contains retired Valkey")
+                    self.assertNotIn("ARD", dtxt, f"{ddir / (base + ext)} still contains retired ARD")
+
+        # 5. Native Google Docs styler: last meta line spacing, keepWithNext on Provider+Image, centered Figure 1C & screenshot captions
+        spec = gdoc_navy.load_spec()
+        body = {
+            "content": [
+                {"startIndex": 1, "endIndex": 20, "paragraph": {"paragraphStyle": {"namedStyleType": "NORMAL_TEXT"}, "elements": [{"startIndex": 1, "endIndex": 20, "textRun": {"content": "Series: Part 1\n", "textStyle": {}}}]}},
+                {"startIndex": 20, "endIndex": 40, "paragraph": {"paragraphStyle": {"namedStyleType": "NORMAL_TEXT"}, "elements": [{"startIndex": 20, "endIndex": 40, "textRun": {"content": "Contributors: Team\n", "textStyle": {}}}]}},
+                {"startIndex": 40, "endIndex": 65, "paragraph": {"paragraphStyle": {"namedStyleType": "NORMAL_TEXT"}, "elements": [{"startIndex": 40, "endIndex": 65, "textRun": {"content": "Provider: Google Cloud\n", "textStyle": {}}}]}},
+                {"startIndex": 65, "endIndex": 67, "paragraph": {"paragraphStyle": {"namedStyleType": "NORMAL_TEXT"}, "elements": [{"startIndex": 65, "endIndex": 66, "inlineObjectElement": {"inlineObjectId": "kix.1"}}, {"startIndex": 66, "endIndex": 67, "textRun": {"content": "\n", "textStyle": {}}}]}},
+                {"startIndex": 67, "endIndex": 100, "paragraph": {"paragraphStyle": {"namedStyleType": "NORMAL_TEXT"}, "elements": [{"startIndex": 67, "endIndex": 100, "textRun": {"content": "PA-BA-01 BEFORE: Scoped proof.\n", "textStyle": {"italic": True}}}]}},
+                {"startIndex": 100, "endIndex": 128, "paragraph": {"paragraphStyle": {"namedStyleType": "NORMAL_TEXT"}, "elements": [{"startIndex": 100, "endIndex": 128, "textRun": {"content": "Figure 1C: Hybrid bridge.\n", "textStyle": {"italic": True}}}]}},
+            ]
+        }
+        reqs, _ = gdoc_navy.build_tab_style_requests(body, "t.0", spec)
+        pstyles = {
+            r["raw_request"]["updateParagraphStyle"]["range"]["startIndex"]: r["raw_request"]["updateParagraphStyle"]["paragraphStyle"]
+            for r in reqs
+            if "updateParagraphStyle" in r.get("raw_request", {})
+        }
+        self.assertEqual(pstyles[1]["spaceBelow"]["magnitude"], 3.0)
+        self.assertEqual(pstyles[20]["spaceBelow"]["magnitude"], 10.0, "Final meta banner line must have 10pt bottom separation")
+        self.assertTrue(pstyles[40].get("keepWithNext"), "Provider: line before screenshot must set keepWithNext=True")
+        self.assertTrue(pstyles[65].get("keepWithNext"), "Screenshot paragraph before caption must set keepWithNext=True")
+        self.assertEqual(pstyles[67].get("alignment"), "CENTER", "Italic screenshot caption after image must be centered")
+        self.assertEqual(pstyles[100].get("alignment"), "CENTER", "Figure 1C caption must be centered")
+
+    def test_12_option1_repo_hygiene_and_cve_pins_ratchet(self) -> None:
+        """Fail-closed ratchet locking Option 1 repo purge: zero personal home paths in scripts/tests, zero dead WS1..WS5 builders or vendor/drawio, slides/previews included in Docker image, and patched Starlette>=0.49.1 pins."""
+        banned_home_prefix = "/usr/local/google/home/" + "nitinagga"
+        for p in list((ROOT_DIR / "scripts").rglob("*")) + list((ROOT_DIR / "tests").rglob("*.py")):
+            if p.is_file() and p.suffix in (".py", ".mjs", ".js", ".ts", ".sh"):
+                txt = p.read_text(encoding="utf-8", errors="ignore")
+                self.assertNotIn(banned_home_prefix, txt, f"{p.relative_to(ROOT_DIR)} leaks personal Cloudtop home path")
+
+        for purged in (
+            "scripts/build_ws1_12slide_visual_deck.ts",
+            "scripts/build_ws2_upgraded_visual_deck.ts",
+            "scripts/build_ws3_upgraded_visual_deck.ts",
+            "scripts/build_ws4_upgraded_visual_deck.ts",
+            "scripts/build_ws5_upgraded_visual_deck.ts",
+            "scripts/assemble_exec_narrative_decks.py",
+            "scripts/sync_before_after_into_all_decks.py",
+            "scripts/run_promptcanvas_vision_pipeline.ts",
+            "scripts/blueprints_ext",
+            "vendor/drawio/viewer-static.min.js",
+        ):
+            self.assertFalse((ROOT_DIR / purged).exists(), f"Purged legacy artifact regressed on disk: {purged}")
+
+        dockerignore = (ROOT_DIR / ".dockerignore").read_text(encoding="utf-8")
+        self.assertNotIn("slides/previews/", dockerignore, ".dockerignore must not strip slides/previews/ used by live portal filmstrip & Video 1 thumbnails")
+
+        for req_p in sorted((ROOT_DIR / "examples").rglob("requirements.txt")):
+            req_txt = req_p.read_text(encoding="utf-8")
+            self.assertIn("starlette>=0.49.1", req_txt, f"{req_p.relative_to(ROOT_DIR)} must pin Starlette >=0.49.1 (CVE-2025-62727 / CVE-2025-54121)")
+            self.assertNotIn("fastapi==0.115.12", req_txt, f"{req_p.relative_to(ROOT_DIR)} still pins legacy fastapi==0.115.12")
+
+    def test_13_list_blogs_filters_unhydrated_slugs_when_gcs_disabled(self) -> None:
+        """Fail-closed regression test: when GEAP_DISABLE_GCS_SYNC=1, list_blogs() must never advertise phantom GCS-only index entries whose local manifest.json is missing (prevents 404 BLOG_NOT_FOUND in offline/CI runs)."""
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            hydrated_dir = root / "hydrated-local-blog"
+            hydrated_dir.mkdir(parents=True, exist_ok=True)
+            (hydrated_dir / "manifest.json").write_text('{"slug":"hydrated-local-blog","title":"Hydrated"}', encoding="utf-8")
+            (root / "index.json").write_text(
+                json.dumps({
+                    "schemaVersion": "1.0",
+                    "updatedAt": "2026-12-11T00:00:00Z",
+                    "blogs": [
+                        {"slug": "phantom-gcs-only-blog", "title": "Not Downloaded Locally"},
+                        {"slug": "hydrated-local-blog", "title": "Hydrated Local Blog"},
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            prev_dir = os.environ.get("GEAP_CREATE_BLOG1_DIR")
+            prev_gcs = os.environ.get("GEAP_DISABLE_GCS_SYNC")
+            try:
+                os.environ["GEAP_CREATE_BLOG1_DIR"] = tmpdir
+                os.environ["GEAP_DISABLE_GCS_SYNC"] = "1"
+                blogs = cb1.list_blogs(refresh_gcs=False)
+                slugs = [b["slug"] for b in blogs]
+                self.assertEqual(slugs, ["hydrated-local-blog"])
+            finally:
+                if prev_dir is None:
+                    os.environ.pop("GEAP_CREATE_BLOG1_DIR", None)
+                else:
+                    os.environ["GEAP_CREATE_BLOG1_DIR"] = prev_dir
+                if prev_gcs is None:
+                    os.environ.pop("GEAP_DISABLE_GCS_SYNC", None)
+                else:
+                    os.environ["GEAP_DISABLE_GCS_SYNC"] = prev_gcs
+
 
 if __name__ == "__main__":
     unittest.main()

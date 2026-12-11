@@ -528,7 +528,7 @@ export function getMaster25SlideNotes() {
       totalSlides: total,
       slideTitle: 'Program Executive Cover — Multi-Tenant Agentic AI on Google Cloud (Workstreams 1–5)',
       whyHere:
-        `Welcome everyone to our complete executive and technical briefing on the Gemini Enterprise Agent Platform Multi-Tenancy Program.`,
+        `Welcome everyone to our complete executive and technical briefing on the Gemini Enterprise Multi-Tenancy Program.`,
       whatIsHappening:
         `Over the next twenty-five slides, we will show how software providers and enterprise platform teams build, secure, and scale multi-tenant AI agents on Google Cloud—protecting SaaS gross margins for commercial accounts while delivering uncompromising sovereignty for regulated enterprises.`,
       whatComesNext:

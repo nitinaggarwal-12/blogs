@@ -137,6 +137,36 @@ def is_blockquote_para(p: Dict[str, Any]) -> bool:
     return bool(ps.get("borderLeft") and not ps.get("borderRight"))
 
 
+def is_italic_caption_para(p: Dict[str, Any]) -> bool:
+    """Returns True when every non-whitespace, non-inline-code run in the paragraph is italic."""
+    has_text = False
+    for el in p.get("elements", []):
+        tr = el.get("textRun")
+        if not tr:
+            continue
+        t = tr.get("content", "")
+        if not t.strip():
+            continue
+        has_text = True
+        ts = tr.get("textStyle", {})
+        if is_mono_font(ts):
+            continue
+        if not ts.get("italic"):
+            return False
+    return has_text
+
+
+def next_nonempty_element(content: List[Dict[str, Any]], idx: int) -> Optional[Dict[str, Any]]:
+    for nxt in content[idx + 1 :]:
+        if "table" in nxt:
+            return nxt
+        if "paragraph" in nxt:
+            np = nxt["paragraph"]
+            if is_image_only_para(np) or is_code_block_para(np) or para_text(np).strip():
+                return nxt
+    return None
+
+
 def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     colors = spec["colors"]
     typo = spec["typography"]
@@ -272,6 +302,7 @@ def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, 
     content = body.get("content", [])
     seen_h1 = False
     after_h1_idx = -1
+    prev_was_image = False
 
     for idx, el in enumerate(content):
         if "paragraph" in el:
@@ -285,17 +316,37 @@ def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, 
             raw_txt = para_text(p)
             txt = raw_txt.strip()
             txt_low = txt.lower()
+            nxt_el = next_nonempty_element(content, idx)
+            nxt_p = nxt_el.get("paragraph") if (nxt_el and "paragraph" in nxt_el) else None
+            nxt_is_image = bool(nxt_p and is_image_only_para(nxt_p))
+            nxt_is_table_or_code = bool(nxt_el and ("table" in nxt_el or (nxt_p and is_code_block_para(nxt_p))))
 
             if is_image_only_para(p):
-                add_pstyle(s_idx, e_idx, {
+                nxt_is_caption = bool(
+                    nxt_p
+                    and not is_image_only_para(nxt_p)
+                    and not is_code_block_para(nxt_p)
+                    and (
+                        re.match(r"^figure\s+\d+[a-z]?[\.:]", para_text(nxt_p).strip().lower())
+                        or is_italic_caption_para(nxt_p)
+                    )
+                )
+                img_ps: Dict[str, Any] = {
                     "spaceAbove": {"magnitude": 6.0, "unit": "PT"},
                     "spaceBelow": {"magnitude": 4.0, "unit": "PT"},
                     "alignment": "CENTER",
-                }, ["spaceAbove", "spaceBelow", "alignment"])
+                }
+                img_fields = ["spaceAbove", "spaceBelow", "alignment"]
+                if nxt_is_caption:
+                    img_ps["keepWithNext"] = True
+                    img_fields.append("keepWithNext")
+                add_pstyle(s_idx, e_idx, img_ps, img_fields)
+                prev_was_image = True
                 continue
 
             # Code block paragraph FIRST (including empty blank lines so the Navy left bar stays 100% continuous!)
             if is_code_block_para(p):
+                prev_was_image = False
                 stats["codeLines"] += 1
                 pstyle_upd: Dict[str, Any] = {
                     "shading": {"backgroundColor": opt_color(colors["codeCardBg"])},
@@ -323,6 +374,9 @@ def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, 
 
             if not txt:
                 continue
+
+            was_after_image = prev_was_image
+            prev_was_image = False
 
             if nst in ("TITLE", "HEADING_1"):
                 stats["headings"] += 1
@@ -428,11 +482,17 @@ def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, 
                 stats["callouts"] += 1
                 is_imp = any(txt_low.startswith(ip) for ip in IMPORTANT_PREFIXES)
                 c_cfg = callouts["important"] if is_imp else callouts["metaBanner"]
+                nxt_is_top_meta = bool(
+                    is_top_meta
+                    and nxt_p
+                    and any(para_text(nxt_p).strip().lower().startswith(mp) for mp in META_PREFIXES)
+                )
+                meta_space_below = 3.0 if nxt_is_top_meta else 10.0
                 add_pstyle(s_idx, e_idx, {
                     "shading": {"backgroundColor": opt_color(c_cfg["bg"])},
                     "borderLeft": border_spec(c_cfg["leftBorderColor"], c_cfg["leftBorderPt"], padding_pt=8.0),
                     "spaceAbove": {"magnitude": 3.0 if is_top_meta else 6.0, "unit": "PT"},
-                    "spaceBelow": {"magnitude": 3.0 if is_top_meta else 6.0, "unit": "PT"},
+                    "spaceBelow": {"magnitude": meta_space_below if is_top_meta else 6.0, "unit": "PT"},
                     "lineSpacing": 118.0,
                 }, ["shading", "borderLeft", "spaceAbove", "spaceBelow", "lineSpacing"])
                 style_runs_in_paragraph(
@@ -443,15 +503,16 @@ def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, 
                 )
                 continue
 
-            # Figure caption (*Figure N...*)
-            if re.match(r"^figure\s+\d+[\.:]", txt_low):
+            # Figure & live screenshot captions (*Figure 1/1B/1C/2...* or italic caption immediately after image)
+            if re.match(r"^figure\s+\d+[a-z]?[\.:]", txt_low) or (was_after_image and is_italic_caption_para(p)):
                 stats["paragraphs"] += 1
                 add_pstyle(s_idx, e_idx, {
                     "spaceAbove": {"magnitude": 2.0, "unit": "PT"},
                     "spaceBelow": {"magnitude": 10.0, "unit": "PT"},
                     "lineSpacing": 115.0,
                     "alignment": "CENTER",
-                }, ["spaceAbove", "spaceBelow", "lineSpacing", "alignment"])
+                    "keepLinesTogether": True,
+                }, ["spaceAbove", "spaceBelow", "lineSpacing", "alignment", "keepLinesTogether"])
                 style_runs_in_paragraph(
                     p,
                     base_font=typo["normal"]["font"],
@@ -462,13 +523,29 @@ def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, 
                 )
                 continue
 
-            # Standard body / list item paragraph
+            # Standard body / list item paragraph (glue Provider: lines & short intro lines to following visual/table)
             stats["paragraphs"] += 1
             is_bullet = bool(p.get("bullet"))
-            add_pstyle(s_idx, e_idx, {
-                "spaceBelow": {"magnitude": 3.5 if is_bullet else float(typo["normal"]["spaceAfterPt"]), "unit": "PT"},
+            is_provider_meta = (not is_bullet) and txt_low.startswith("provider:") and nxt_is_image
+            is_visual_intro = (
+                (not is_bullet)
+                and len(txt) <= 260
+                and txt.endswith(":")
+                and (nxt_is_image or nxt_is_table_or_code)
+            )
+            body_ps: Dict[str, Any] = {
+                "spaceBelow": {
+                    "magnitude": 3.0 if is_provider_meta else (3.5 if is_bullet else float(typo["normal"]["spaceAfterPt"])),
+                    "unit": "PT",
+                },
                 "lineSpacing": float(typo["normal"]["lineSpacingPct"]),
-            }, ["spaceBelow", "lineSpacing"])
+            }
+            body_fields = ["spaceBelow", "lineSpacing"]
+            if is_provider_meta or is_visual_intro:
+                body_ps["keepWithNext"] = True
+                body_ps["keepLinesTogether"] = True
+                body_fields.extend(["keepWithNext", "keepLinesTogether"])
+            add_pstyle(s_idx, e_idx, body_ps, body_fields)
             style_runs_in_paragraph(
                 p,
                 base_font=typo["normal"]["font"],
@@ -478,6 +555,7 @@ def build_tab_style_requests(body: Dict[str, Any], tab_id: str, spec: Dict[str, 
             )
 
         elif "table" in el:
+            prev_was_image = False
             stats["tables"] += 1
             t = el["table"]
             t_start = int(el["startIndex"])

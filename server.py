@@ -185,7 +185,7 @@ def execute_preset_scenario(scenario_id: str) -> Dict[str, Any]:
         )
         return {
             "scenario_id": "sim2",
-            "title": "Sim 2: Cross-Tenant Agent Alpha Call Blocked (Hop 2 ARD & Registry PDP -> 403)",
+            "title": "Sim 2: Cross-Tenant Regulatory Agent Call Blocked (Hop 2 Agent Registry PDP -> 403)",
             "execution_ms": round((time.perf_counter() - t0) * 1000, 2),
         **get_runtime_execution_posture(),
             "ard_catalog_for_retailstream": ard_view,
@@ -1686,22 +1686,28 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
     def _send_json(self, status_code: int, payload: Dict[str, Any]) -> None:
         raw = json.dumps(payload, indent=2).encode("utf-8")
-        self.send_response(status_code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(raw)))
-        self.send_header("Cache-Control", "no-store")
-        self._send_security_headers()
-        self.end_headers()
-        self.wfile.write(raw)
+        try:
+            self.send_response(status_code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self._send_security_headers()
+            self.end_headers()
+            self.wfile.write(raw)
+        except (BrokenPipeError, ConnectionResetError):
+            return
 
     def _send_html(self, status_code: int, html_bytes: bytes) -> None:
-        self.send_response(status_code)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(html_bytes)))
-        self.send_header("Cache-Control", "no-store")
-        self._send_security_headers()
-        self.end_headers()
-        self.wfile.write(html_bytes)
+        try:
+            self.send_response(status_code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(html_bytes)))
+            self.send_header("Cache-Control", "no-store")
+            self._send_security_headers()
+            self.end_headers()
+            self.wfile.write(html_bytes)
+        except (BrokenPipeError, ConnectionResetError):
+            return
 
     def _extract_verified_iap_email(self) -> str:
         raw_hdr = str(self.headers.get("X-Goog-Authenticated-User-Email") or "").strip()
@@ -1929,9 +1935,10 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         path = parsed.path
         qs = parse_qs(parsed.query)
 
-        if path.rstrip("/") == "/screenshots/verified-cloud-console/screenshot_provenance.json":
-            prov_file = ROOT_DIR / "screenshots" / "verified-cloud-console" / "screenshot_provenance.json"
-            if prov_file.is_file():
+        if path.rstrip("/").startswith("/screenshots/") and path.rstrip("/").endswith("/screenshot_provenance.json"):
+            rel_prov = path.lstrip("/")
+            prov_file = (ROOT_DIR / rel_prov).resolve()
+            if prov_file.is_file() and str(prov_file).startswith(str((ROOT_DIR / "screenshots").resolve())):
                 try:
                     data = self._sanitize_provenance_bytes(prov_file)
                     self.send_response(200)
@@ -3113,7 +3120,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             "core-cymbal-agent/mcp_servers": "core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py",
             "diagrams": "diagrams/pattern-a-5hop-governance-baseline.drawio",
             "diagrams/vision_metadata": "diagrams/diagram_e2e_flows.json",
-            "scripts/blueprints_ext": "scripts/blueprints_ext/11-ws3-terraform-silo-blueprint-resource-graph.mjs",
+            "scripts/blueprints_ext": "diagrams/pattern-b-terraform-silo-blueprint-resource-graph.drawio",
             "slides": "slides/cloud_viewer_manifest.json",
             "pattern-a-pooled/solution-implementation": "pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py",
             "pattern-a-pooled/terraform-starter": "pattern-a-pooled/terraform-starter/main.tf",

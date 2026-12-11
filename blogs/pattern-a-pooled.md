@@ -17,7 +17,7 @@ editable_slides: "slides/pattern-a-pooled-12slide-master-deck.pptx"
 
 *How SaaS providers structure multi-tenant deployment patterns and isolate tenant data, credentials, code execution, and memory on shared AI agent infrastructure.*
 
-**Series:** Part 1 of 4 — Building Multi-Tenant Agentic AI Systems on Google Cloud
+**Series:** Part 1 of 4: Building Multi-Tenant Agentic AI Systems on Google Cloud
 
 **Contributors:** Google Cloud Forward Deployed Engineering & AI Architecture Team
 
@@ -65,11 +65,11 @@ End to end, running this pooled SRE platform in production combines **six core s
 - **6. Data & SaaS Integration Subsystem:** **AlloyDB for PostgreSQL** (with row-level security, portable across Google Cloud databases) and delegated **Jira/ServiceNow** MCP tools ground diagnostics and remediation (Section 4).
 
 > [!NOTE]
-> **Shared 5-Hop Governance Baseline & When to Graduate Beyond Pattern A:** Figure 3 below illustrates the reusable **5-Hop cryptographic governance baseline** (`<42 ms` p95 control-plane overhead, `-94%` unentitled MCP tool-schema pruning via Agent Registry) shared unchanged across all three deployment patterns. Route regulated customers to [Part 3: Pattern C (Hybrid Bridge)](pattern-c-hybrid-psc.md) when their contract mandates dedicated customer-hosted or spoke databases over Private Service Connect, or to [Part 2: Pattern B (Dedicated Silo)](pattern-b-sovereign-silo.md) when banking, defense, or healthcare rules require a dedicated Google Cloud project, VPC Service Controls perimeter, and a customer-held Cloud HSM kill-switch.
+> **Shared 5-Hop Governance Baseline & When to Graduate Beyond Pattern A:** Figure 2 below illustrates the reusable **5-Hop cryptographic governance baseline** (`<42 ms` p95 control-plane overhead, `-94%` unentitled MCP tool-schema pruning via Agent Registry) shared unchanged across all three deployment patterns. Route regulated customers to [Part 3: Pattern C (Hybrid Bridge)](pattern-c-hybrid-psc.md) when their contract mandates dedicated customer-hosted or spoke databases over Private Service Connect, or to [Part 2: Pattern B (Dedicated Silo)](pattern-b-sovereign-silo.md) when banking, defense, or healthcare rules require a dedicated Google Cloud project, VPC Service Controls perimeter, and a customer-held Cloud HSM kill-switch.
 
-![Figure 3: Shared 5-Hop Multi-Tenant Governance Baseline and Deployment Taxonomy across Control, Compute, and Data Planes](../diagrams/pattern-a-5hop-governance-baseline.svg)
+![Figure 2: Shared 5-Hop Multi-Tenant Governance Baseline and Deployment Taxonomy across Control, Compute, and Data Planes](../diagrams/pattern-a-5hop-governance-baseline.svg)
 
-*Figure 3: Reusable 5-Hop governance baseline separating the shared control and stateless compute planes from the declarative per-tier data and perimeter boundary (Pattern A Pool, Pattern C Private Service Connect Spoke, and Pattern B Dedicated Silo).*
+*Figure 2: Reusable 5-Hop governance baseline separating the shared control and stateless compute planes from the declarative per-tier data and perimeter boundary (Pattern A Pool, Pattern C Private Service Connect Spoke, and Pattern B Dedicated Silo).*
 
 To see how a platform architect builds, secures, and scales this stack without gaps, the next four sections follow Priya's incident in request-flow order, from identity and authorization through stateless compute, session memory, and governed egress.
 
@@ -134,9 +134,9 @@ Most multi-tenant breaches happen when an application validates tenant identity 
 
 To reduce repeated STS exchange latency on multi-step tool chains without bypassing per-tenant scoping, **The Vault** caches brokered tokens strictly by `(tenant, agent, scope)` with automatic pre-expiry refresh. Agent suspension or tenant offboarding immediately revokes cached credentials and disables **Cloud KMS** decryption access across replicas. Downstream gates also check tenant active status against a shared revocation store (**Cloud Firestore** or **Memorystore for Redis**), failing closed immediately even before a short-lived context token expires.
 
-![Figure 2: End-to-End Pattern A Pooled Request, Control Plane & 4-Target Egress Topology (v7)](../diagrams/pattern-a-pooled-v7-topology.svg)
+![Figure 3: End-to-End Pattern A Pooled Request, Control Plane & 4-Target Egress Topology (v7)](../diagrams/pattern-a-pooled-v7-topology.svg)
 
-*Figure 2: End-to-end Pattern A request and trust topology tracing `<JWT+DPoP>` runtime requests directly into the mandatory API Ingress Gateway (Cloud Run / Apigee; optional IAP + Identity Platform; DPoP verified in middleware), which invokes Customer BYO IdP Federation (Okta / Entra ID / Ping via Cloud Identity Platform or issuer-bound JWKS) as a verification sidecar, routes to the inline SaaS Service Endpoint (Authz PDP) reading cached config written out-of-band by the Admin Control Plane (plus KMS `ctx+jwt` minting and optional Client-to-Agent [CTA] Model Armor input screening), runs Disaggregated Brain & Hands (gVisor Sandboxes) with co-located Hub data-plane stores (Firestore active sessions (opt. Managed Sessions / AlloyDB) Memory Bank, and GCS Runtime Skills), brokers 2LO STS / CAB (ABAC) + 3LO OAuth + SPIFFE mTLS via Auth Manager (The Vault), enforces Agent Registry CEL policy at the mandatory Egress Agent Gateway, and governs all four target classes (AlloyDB/Cloud SQL shared-role FORCE RLS, Spanner FGAC + `DEFINER` views & BigQuery lookup-table RAP; Pooled MCP Servers; AI Gateway [Apigee / LiteLLM] → Model Garden across Gemini, Claude, Llama & open/3P; and Enterprise SaaS & Pooled A2A).*
+*Figure 3: End-to-end Pattern A request and trust topology tracing API Ingress, BYO IdP sidecar, SaaS Service Endpoint (Authz PDP) + out-of-band Admin Control Plane, Disaggregated Brain & Hands, Auth Manager Vault, and governed Egress / AI Gateway across all four target classes.*
 
 ## 2. Compute & Execution: Stateless Turn Orchestrator, Agent Sandboxes & Dynamic Skills
 
@@ -186,7 +186,7 @@ When Priya asks her follow-up question (*"Is this like last month's payment-gate
 
 ### Active Session State: Cloud Firestore & Managed Sessions in Gemini
 
-To keep multi-turn investigations consistent across any stateless orchestrator replica without sticky routing, Cymbal persists active session history in a **data-plane store co-located in the shared Hub alongside compute**: **Cloud Firestore** partitioned by `{tenant_id}:{user_id}:{session_id}` (with **managed sessions in Gemini** or **AlloyDB / Spanner** as drop-in alternatives behind a pluggable session-store interface). Why **Cloud Firestore** as the framework-agnostic default? Active turns are bursty, schema-evolving JSON/document payloads fetched by direct composite key rather than relational joins; serverless scaling and native document-level TTL fit well, chatty per-turn checkpoints stay off **AlloyDB/PostgreSQL** connection pools, and it reuses Firestore already provisioned for `Tenant Config & Quotas`. Because Cloud Firestore natively encrypts at rest with one CMEK key per database (not one KMS key per document), the orchestrator applies **application-layer Authenticated Encryption with Associated Data (AEAD) envelope encryption** (e.g., AES-256-GCM / Tink) under FinVault's per-tenant DEK; wrapped by the shared platform **Cloud KMS** key in Pattern A, or dedicated CMEK when promoted; bound cryptographically to `(tenant, user, scope, key)` and screened on read for indirect prompt injection. *(Teams standardizing purely on managed Gemini primitives can swap directly to **managed sessions in Gemini** beside Memory Bank to eliminate app-layer AEAD plumbing; note that `examples/pattern-a-pooled` uses Firestore specifically for the atomic RPM bulkhead.)*
+To keep multi-turn investigations consistent across any stateless orchestrator replica without sticky routing, Cymbal persists active session history in a **data-plane store co-located in the shared Hub alongside compute**, using **Cloud Firestore** partitioned by `{tenant_id}:{user_id}:{session_id}` (with **managed sessions in Gemini** or **AlloyDB / Spanner** as drop-in alternatives behind a pluggable session-store interface). Why **Cloud Firestore** as the framework-agnostic default? Active turns are bursty, schema-evolving JSON/document payloads fetched by direct composite key rather than relational joins; serverless scaling and native document-level TTL fit well, chatty per-turn checkpoints stay off **AlloyDB/PostgreSQL** connection pools, and it reuses Firestore already provisioned for `Tenant Config & Quotas`. Because Cloud Firestore natively encrypts at rest with one CMEK key per database (not one KMS key per document), the orchestrator applies **application-layer Authenticated Encryption with Associated Data (AEAD) envelope encryption** (e.g., AES-256-GCM / Tink) under FinVault's per-tenant DEK; wrapped by the shared platform **Cloud KMS** key in Pattern A, or dedicated CMEK when promoted; bound cryptographically to `(tenant, user, scope, key)` and screened on read for indirect prompt injection. (Teams standardizing purely on managed Gemini primitives can swap directly to **managed sessions in Gemini** beside Memory Bank to eliminate app-layer AEAD plumbing; note that `examples/pattern-a-pooled` uses Firestore specifically for the atomic RPM bulkhead.)
 
 ### Long-Term Memory: Memory Bank Isolation
 
@@ -211,7 +211,7 @@ Lookups perform exact matching with zero wildcards, so a prompt-injected turn ca
 
 #### Control 2: Cloud IAM `memoryScope` CEL Enforcement
 
-Because application code could contain a bug that constructs the wrong scope label, **Memory Bank** exposes each request's scope attributes directly to **Google Cloud IAM**. Attaching a **Common Expression Language (CEL)** condition to `roles/aiplatform.memoryUser` binds workload access to the tenant and agent scope at the cloud perimeter (`Tenant ∩ Agent`; while `user_id` and `lob` are enforced by **Control 1**, since end users hold zero per-human GCP IAM principals), returning `403 PERMISSION_DENIED` on any cross-tenant read or write. *(At 1,000+ tenants per shared project, enforce this via **single-binding dynamic ABAC / IAM Credential Access Boundaries** rather than one static conditional role binding per `(tenant, agent)` pair to stay within Google Cloud IAM's 1,500-principal hard limit and <=100 recommended conditional bindings.)*
+Because application code could contain a bug that constructs the wrong scope label, **Memory Bank** exposes each request's scope attributes directly to **Google Cloud IAM**. Attaching a **Common Expression Language (CEL)** condition to `roles/aiplatform.memoryUser` binds workload access to the tenant and agent scope at the cloud perimeter (`Tenant ∩ Agent`; while `user_id` and `lob` are enforced by **Control 1**, since end users hold zero per-human GCP IAM principals), returning `403 PERMISSION_DENIED` on any cross-tenant read or write. (At 1,000+ tenants per shared project, enforce this via **single-binding dynamic ABAC / IAM Credential Access Boundaries** rather than one static conditional role binding per `(tenant, agent)` pair to stay within Google Cloud IAM's 1,500-principal hard limit and <=100 recommended conditional bindings.)
 
 ```cel
 api.getAttribute('aiplatform.googleapis.com/memoryScope', {})['tenant_id'] == 'finvault' &&
@@ -241,7 +241,7 @@ While the **Egress Agent Gateway** is the *agent-level* Policy Enforcement Point
 
 At the bottom of the call path sit enterprise telemetry stores and customer SaaS workflows, both verified independently against the signed context envelope.
 
-**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, borrows a pooled transaction connection via **PgBouncer** authenticating under **one shared, non-bypass IAM service role** (`cymbal_mcp_app`, defined in [`pooled_gateway_and_rls.sql`](../pattern-a-pooled/solution-implementation/pooled_gateway_and_rls.sql)); rather than separate per-tenant IAM DB users, because PgBouncer keys backend pools by `(database, user)` and separate users would defeat ~50× connection fan-in; and sets transaction-scoped session claims under forced row-level security. *(PostgreSQL requires at least one `PERMISSIVE` base policy alongside any `AS RESTRICTIVE` write-RBAC policies, and `AS RESTRICTIVE` policies must cover **every** granted write command; both `INSERT` and `UPDATE`; so a `read_only_analyst` cannot insert rows. Keep custom per-tenant agent entitlements in a metadata lookup table or signed claim scope rather than hardcoding tenant-specific agent names inside pooled DDL.)*
+**Database Portability (AlloyDB for PostgreSQL & Google Cloud):** **AlloyDB for PostgreSQL** serves as Cymbal's reference relational store. Before executing any SQL query, the MCP server re-verifies the signed context token using Cloud KMS public keys, checks workload SPIFFE binding, borrows a pooled transaction connection via **PgBouncer** authenticating under **one shared, non-bypass IAM service role** (`cymbal_mcp_app`, defined in [`pooled_gateway_and_rls.sql`](../pattern-a-pooled/solution-implementation/pooled_gateway_and_rls.sql)); rather than separate per-tenant IAM DB users, because PgBouncer keys backend pools by `(database, user)` and separate users would defeat ~50× connection fan-in; and sets transaction-scoped session claims under forced row-level security. (PostgreSQL requires at least one `PERMISSIVE` base policy alongside any `AS RESTRICTIVE` write-RBAC policies, and `AS RESTRICTIVE` policies must cover **every** granted write command, both `INSERT` and `UPDATE`, so a `read_only_analyst` cannot insert rows. Keep custom per-tenant agent entitlements in a metadata lookup table or signed claim scope rather than hardcoding tenant-specific agent names inside pooled DDL.)
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
@@ -254,13 +254,23 @@ CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
   FOR ALL
   USING (
     tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
-    AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer', 'read_only_analyst')
-    AND current_setting('app.current_agent_id', true) IN ('cymbal_shared_diagnostic_agent', 'cymbal_regulatory_compliance_agent')
+    AND current_setting('app.current_user_role', true) IN (
+      'sre_admin', 'compliance_officer', 'read_only_analyst'
+    )
+    AND current_setting('app.current_agent_id', true) IN (
+      'cymbal_shared_diagnostic_agent',
+      'cymbal_regulatory_compliance_agent'
+    )
   )
   WITH CHECK (
     tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
-    AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
-    AND current_setting('app.current_agent_id', true) IN ('cymbal_shared_diagnostic_agent', 'cymbal_regulatory_compliance_agent')
+    AND current_setting('app.current_user_role', true) IN (
+      'sre_admin', 'compliance_officer'
+    )
+    AND current_setting('app.current_agent_id', true) IN (
+      'cymbal_shared_diagnostic_agent',
+      'cymbal_regulatory_compliance_agent'
+    )
   );
 
 -- 2. RESTRICTIVE write RBAC policies: block read_only_analyst INSERT and UPDATE mutations
@@ -413,8 +423,8 @@ Deploy and verify the minimal runnable Pattern A starter stacks ([examples/patte
 
 ```bash
 cd examples/pattern-a-pooled
-./deploy.sh    # Provisions pooled BigQuery RLS table, Firestore RPM bulkhead, and Cloud Run Gen2 microVM service
-./verify.sh    # Verifies live BEFORE -> AFTER row isolation (0 foreign rows) and HTTP 429 noisy-neighbor bulkhead
+./deploy.sh    # Provisions BigQuery RLS, Firestore bulkhead, and Cloud Run
+./verify.sh    # Verifies BEFORE -> AFTER isolation (0 leaks) and HTTP 429
 ./destroy.sh   # Tears down all billable resources cleanly
 ```
 
@@ -440,7 +450,7 @@ cd examples/pattern-a-pooled
 
 - **Companion Presentations & Editable Diagrams:**
   - [Part 1 · Pattern A Unified 12-Slide Master Deck (`.pptx`)](../slides/pattern-a-pooled-12slide-master-deck.pptx)
-  - [Figure 1 Pattern A Platform (`.drawio`)](../diagrams/pattern-a-pooled.drawio) · [Figure 2 Pattern A E2E Topology v7 (`.drawio`)](../diagrams/pattern-a-pooled-v7-topology.drawio) · [Figure 3 Shared 5-Hop Baseline (`.drawio`)](../diagrams/pattern-a-5hop-governance-baseline.drawio) · [Figure 4 Stateless CoW Pre-Fork (`.drawio`)](../diagrams/pattern-a-cow-prefork-swimlane.drawio) · [Figure 5 Per-Session gVisor Sandbox (`.drawio`)](../diagrams/pattern-a-session-sandbox-swimlane.drawio) · [Figure 6 5-Hop Request Sequence (`.drawio`)](../diagrams/pattern-a-5hop-process-swimlane.drawio)
+  - [Figure 1 Pattern A Platform (`.drawio`)](../diagrams/pattern-a-pooled.drawio) · [Figure 2 Shared 5-Hop Baseline (`.drawio`)](../diagrams/pattern-a-5hop-governance-baseline.drawio) · [Figure 3 Pattern A E2E Topology v7 (`.drawio`)](../diagrams/pattern-a-pooled-v7-topology.drawio) · [Figure 4 Stateless CoW Pre-Fork (`.drawio`)](../diagrams/pattern-a-cow-prefork-swimlane.drawio) · [Figure 5 Per-Session gVisor Sandbox (`.drawio`)](../diagrams/pattern-a-session-sandbox-swimlane.drawio) · [Figure 6 5-Hop Request Sequence (`.drawio`)](../diagrams/pattern-a-5hop-process-swimlane.drawio)
 - **Implementation Guide, Breach Suite & Offline Document:**
   - [Part 1 Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-a-pooled-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
   - [Shared 5-Hop Pipeline (`runtime_pipeline.py`)](../core-cymbal-agent/runtime_pipeline.py) · [Pattern A Runtime (`pattern_a_pooled_service.py`)](../pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py) · [AlloyDB RLS DDL (`pooled_gateway_and_rls.sql`)](../pattern-a-pooled/solution-implementation/pooled_gateway_and_rls.sql) · [10-Point Breach Suite (`run_breach_simulations.py`)](../pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py) · [Terraform Starter](../pattern-a-pooled/terraform-starter/README.md) · [WIF & Memory Bank CEL (`wif_and_memory_cel.tf`)](../pattern-a-pooled/terraform-starter/wif_and_memory_cel.tf)
