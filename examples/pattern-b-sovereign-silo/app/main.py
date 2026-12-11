@@ -5,6 +5,8 @@ import logging
 import os
 from typing import Any
 
+import google.auth.transport.requests
+import google.oauth2.id_token
 from fastapi import FastAPI, HTTPException, Request, Response
 from google.api_core import exceptions as gcp_exceptions
 from google.cloud import bigquery, kms, storage
@@ -55,17 +57,34 @@ def _live_cmek_state() -> tuple[str, str]:
     return kms.CryptoKeyVersion.CryptoKeyVersionState(ver.state).name, ver.name
 
 
-def _verify_authenticated_request(request: Request) -> None:
-    """Require an explicit Bearer OIDC token (X-App-Authorization, Authorization, or X-Serverless-Authorization); never trust spoofable trace headers."""
+_AUTH_REQ = google.auth.transport.requests.Request()
+EXPECTED_OIDC_AUDIENCE = os.environ.get("EXPECTED_OIDC_AUDIENCE", "")
+
+
+def _verify_authenticated_request(request: Request) -> dict[str, Any]:
+    """Cryptographically verify incoming Google Cloud OIDC Bearer token via verify_oauth2_token."""
     auth = (
         request.headers.get("x-app-authorization")
         or request.headers.get("authorization")
         or request.headers.get("x-serverless-authorization")
         or ""
     )
-    if auth.startswith("Bearer ") and len(auth) > 16:
-        return
-    raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
+    if not auth.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Authenticated Bearer OIDC token required.")
+    raw_token = auth[len("Bearer ") :].strip()
+    if not raw_token:
+        raise HTTPException(status_code=401, detail="Empty Bearer OIDC token.")
+    try:
+        claims = google.oauth2.id_token.verify_oauth2_token(
+            raw_token,
+            _AUTH_REQ,
+            audience=EXPECTED_OIDC_AUDIENCE or None,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=401, detail=f"Invalid OIDC token signature or expiry: {exc}") from exc
+    if not claims.get("sub"):
+        raise HTTPException(status_code=401, detail="OIDC token missing subject claim.")
+    return dict(claims)
 
 
 @app.get("/health")

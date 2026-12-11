@@ -1015,6 +1015,33 @@ class TestV020TemplateCompliance(unittest.TestCase):
         a2a_app = (ROOT_DIR / "examples/decision-guide-agentic-triad/app/main.py").read_text(encoding="utf-8")
         self.assertIn("/.well-known/agent-card.json", a2a_app)
         self.assertNotIn("/.well-known/agent.json", a2a_app)
+        self.assertIn("/v1/a2a/extended-card", a2a_app)
+        self.assertIn("verify_oauth2_token", a2a_app)
+
+        # 7. Part 3 & Part 4 technical accuracy ratchets (3-Axis Decision Model, A2A spec, Agent Registry SkillRevision, PSC URIs, CMEK consistency)
+        p3_md = (ROOT_DIR / "blogs/pattern-c-hybrid-psc.md").read_text(encoding="utf-8")
+        for bad_p3 in (
+            "blocks uncached reads immediately",
+            "routing metadata in Agent Registry",
+            "psc://",
+            "cymbal-ge-silo-2026",
+            "egress_psc_target",
+        ):
+            self.assertNotIn(bad_p3, p3_md, f"blogs/pattern-c-hybrid-psc.md regressed with {bad_p3!r}")
+
+        p4_md = (ROOT_DIR / "blogs/decision-guide-agentic-triad.md").read_text(encoding="utf-8")
+        for bad_p4 in (
+            "entitlement_policy",
+            "execution_boundary: agent-sandbox-gvisor",
+            "Question 1 (Full Silo",
+            "Question 2 (Data & Network",
+            '"allowed_tenants"',
+            "CloudRunOIDC",
+        ):
+            self.assertNotIn(bad_p4, p4_md, f"blogs/decision-guide-agentic-triad.md regressed with {bad_p4!r}")
+        self.assertIn("securitySchemes", p4_md)
+        self.assertIn("extendedAgentCard", p4_md)
+        self.assertIn("SkillRevision", p4_md)
 
         for svg_name in (
             "pattern-a-pooled-v7-topology.svg",
@@ -1025,7 +1052,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
             "decision-guide-quick-ref-matrix-v7-topology.svg",
         ):
             stxt = (ROOT_DIR / "diagrams" / svg_name).read_text(encoding="utf-8")
-            for bad in ("ADK 2.0", "CAB (ABAC)", "ABAC/CAB", "BQ lookup RAP", "/.well-known/agent.json"):
+            for bad in ("ADK 2.0", "CAB (ABAC)", "ABAC/CAB", "BQ lookup RAP", "/.well-known/agent.json", "skill.yaml", "Question 1", "Q1 = NO"):
                 self.assertNotIn(bad, stxt, f"diagrams/{svg_name} regressed with {bad!r}")
 
         for deck_name in (
@@ -1049,6 +1076,11 @@ class TestV020TemplateCompliance(unittest.TestCase):
                     "STEP 1 · ~0.5s",
                     "blocks all new DEK unwraps instantly",
                     "<= 10 min native KEK poll",
+                    "entitlement_policy",
+                    "skill.yaml",
+                    "psc://",
+                    "egress_psc_target",
+                    "q_silo",
                 ):
                     self.assertNotIn(bad, joined_slides, f"slides/{deck_name} regressed with {bad!r}")
 

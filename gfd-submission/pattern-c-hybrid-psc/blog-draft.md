@@ -121,7 +121,7 @@ When a Standard-tier account upgrades to an Enterprise PSC Spoke, five determini
 - **Phase 1, provision the spoke:** Terraform creates the spoke VPC, regional Cloud KMS CMEK key, dedicated database, and PSC `ServiceAttachment` while live traffic continues running on `pool://` at `route_epoch = N`.
 - **Phase 2, enable shadow sync:** The Hub flips tenant state to `SHADOW_SYNC`. Active reads stay on the shared pool while new session and memory writes dual-commit to both Pool and Spoke.
 - **Phase 3, backfill and verify parity:** Historical rows and vector embeddings stream over PSC under the spoke CMEK key. Cutover stays blocked until canonical `SHA-256` digests match across Pool and Spoke (`pool_sha256 == spoke_sha256`).
-- **Phase 4, atomic Firestore CAS flip:** A single [Cloud Firestore transaction](https://cloud.google.com/firestore/docs/manage-data/transactions) increments `route_epoch` to `N + 1`, flips the routing pointer from `pool://` to `psc://`, and elevates tier reasoning caps. The very next turn routes cleanly to the spoke.
+- **Phase 4, atomic Firestore CAS flip:** A single [Cloud Firestore transaction](https://cloud.google.com/firestore/docs/manage-data/transactions) increments `route_epoch` to `N + 1`, flips the routing pointer from the shared Hub pool to the dedicated PSC consumer endpoint, and elevates tier reasoning caps. The very next turn routes cleanly to the spoke.
 - **Phase 5, drain and purge:** In-flight `epoch N` turns finish over a 30-second drain window with zero drops, then background workers tombstone and unlink legacy pooled records.
 
 ## Scaling quotas, NAT sizing, and when to graduate to Pattern B

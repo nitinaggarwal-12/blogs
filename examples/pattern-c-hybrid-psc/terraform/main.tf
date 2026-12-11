@@ -31,6 +31,10 @@ resource "random_id" "suffix" {
   byte_length = 3
 }
 
+resource "random_id" "ctx_signing_secret" {
+  byte_length = 32
+}
+
 locals {
   suffix = random_id.suffix.hex
   apis = toset([
@@ -54,13 +58,13 @@ resource "google_project_service" "hub_apis" {
 # 1. Least-Privilege Service Accounts (Hub Router, Shared Pool, Enterprise Spoke)
 resource "google_service_account" "hub_router_sa" {
   account_id   = "cymbal-hub-rtr-${local.suffix}"
-  display_name = "Cymbal Blog 4 Pattern C Hub Router SA"
+  display_name = "Cymbal Part 3 Pattern C Hub Router SA"
   depends_on   = [google_project_service.hub_apis]
 }
 
 resource "google_service_account" "backend_sa" {
   account_id   = "cymbal-hyb-bkn-${local.suffix}"
-  display_name = "Cymbal Blog 4 Pattern C Pool/Spoke Backend SA"
+  display_name = "Cymbal Part 3 Pattern C Pool/Spoke Backend SA"
   depends_on   = [google_project_service.hub_apis]
 }
 
@@ -141,6 +145,10 @@ resource "google_cloud_run_v2_service" "shared_pool" {
         name  = "GCP_PROJECT_ID"
         value = var.project_id
       }
+      env {
+        name  = "CTX_SIGNING_SECRET"
+        value = random_id.ctx_signing_secret.hex
+      }
     }
   }
 }
@@ -166,6 +174,10 @@ resource "google_cloud_run_v2_service" "enterprise_spoke" {
       env {
         name  = "GCP_PROJECT_ID"
         value = local.spoke_project
+      }
+      env {
+        name  = "CTX_SIGNING_SECRET"
+        value = random_id.ctx_signing_secret.hex
       }
     }
   }
@@ -273,7 +285,7 @@ resource "google_compute_forwarding_rule" "hub_psc_endpoint" {
   target                = google_compute_service_attachment.spoke_psc_attachment.id
 }
 
-# 5. Named Firestore Dynamic Tenant Routing Table (Atomic 0ms Pool -> Spoke Cutover)
+# 5. Named Firestore Dynamic Tenant Routing Table (Atomic Pool -> Spoke Cutover)
 resource "google_firestore_database" "routing_db" {
   project                 = var.project_id
   name                    = "cymbal-hybrid-router-${local.suffix}"
@@ -356,6 +368,10 @@ resource "google_cloud_run_v2_service" "hub_router" {
       env {
         name  = "PSC_ATTACHMENT_URI"
         value = google_compute_service_attachment.spoke_psc_attachment.id
+      }
+      env {
+        name  = "CTX_SIGNING_SECRET"
+        value = random_id.ctx_signing_secret.hex
       }
     }
   }

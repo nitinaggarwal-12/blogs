@@ -465,9 +465,14 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 f"[Gate U-05] Spoofable `x-cloud-trace-context` auth bypass found in {rel}",
             )
             self.assertIn(
-                "len(auth) > 16",
+                "verify_oauth2_token",
                 src,
-                f"[Gate U-05] Missing strict Bearer token length guard in {rel}",
+                f"[Gate U-05] Missing cryptographic OIDC verification (verify_oauth2_token) in {rel}",
+            )
+            self.assertNotIn(
+                "len(auth) > 16:\n        return",
+                src,
+                f"[Gate U-05] Fake Bearer token length stub found in {rel}",
             )
 
     # -------------------------------------------------------------------------
@@ -1254,19 +1259,23 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
                 self.assertNotRegex(plain, rx, f"[Gate U-16] {rel}: {reason}")
             self.assertNotIn("app.current_tenant_id", plain, f"[Gate U-16] {rel}: SQL GUC mismatch (use app.current_tenant)")
             self.assertNotRegex(plain, r"(?i)C2\s+customer-hosted\s+spoke", f"[Gate U-16] {rel}: legacy C2 definition contradicts ws4")
-            if dp.name.startswith("ws5-"):
-                dq1 = plain.find("Full Silo")
-                dq2 = plain.find("Data & Network Residency")
-                self.assertGreater(dq1, 0, f"[Gate U-16] {rel}: missing Q1 Full Silo selector")
-                self.assertGreater(dq2, dq1, f"[Gate U-16] {rel}: Q1 Sovereignty must precede Q2 Data & Network Residency")
+            if dp.name.startswith("decision-guide-"):
+                da1 = plain.find("Axis 1 (Full Silo & Project Sovereignty)")
+                da2 = plain.find("Axis 2 (Data, CMEK & Private Network Residency")
+                da3 = plain.find("Axis 3 (Dedicated Compute, GSU & Noisy-Neighbor SLA")
+                self.assertGreater(da1, 0, f"[Gate U-16] {rel}: missing Axis 1 Full Silo selector")
+                self.assertGreater(da2, da1, f"[Gate U-16] {rel}: Axis 1 Sovereignty must precede Axis 2 Data/PSC Residency")
+                self.assertGreater(da3, da2, f"[Gate U-16] {rel}: Axis 2 Data/PSC Residency must precede Axis 3 Dedicated Compute/GSU")
 
         ws5 = (root / "blogs" / "decision-guide-agentic-triad.md").read_text(encoding="utf-8")
-        q1_pos = ws5.find("Question 1 (Full Silo & Project Sovereignty)")
-        q2_pos = ws5.find("Question 2 (Data & Network Residency")
-        self.assertGreater(q1_pos, 0, "[Gate U-16] ws5 missing Q1 Full Silo & Project Sovereignty")
-        self.assertGreater(q2_pos, q1_pos, "[Gate U-16] ws5 must evaluate Q1 Sovereignty BEFORE Q2 Data Residency (2^2 truth-table completeness)")
-        self.assertIn("layer-decoupled hub compute + data/MCP spokes", ws5, "[Gate U-16] ws5 Pattern C C1/C2 summary must match ws4 taxonomy")
-        self.assertNotIn("`C2` customer-hosted spoke", ws5, "[Gate U-16] ws5 legacy C2 definition contradicts ws4")
+        a1_pos = ws5.find("Axis 1 (Full Silo & Project Sovereignty)")
+        a2_pos = ws5.find("Axis 2 (Data, CMEK & Private Network Residency")
+        a3_pos = ws5.find("Axis 3 (Dedicated Compute, GSU & Noisy-Neighbor SLA")
+        self.assertGreater(a1_pos, 0, "[Gate U-16] Part 4 missing Axis 1 Full Silo & Project Sovereignty")
+        self.assertGreater(a2_pos, a1_pos, "[Gate U-16] Part 4 must evaluate Axis 1 Sovereignty BEFORE Axis 2 Data/PSC Residency")
+        self.assertGreater(a3_pos, a2_pos, "[Gate U-16] Part 4 must evaluate Axis 2 Data/PSC Residency BEFORE Axis 3 Dedicated Compute/GSU")
+        self.assertIn("layer-decoupled hub compute + data/MCP spokes", ws5, "[Gate U-16] Part 4 Pattern C C1/C2 summary must match Part 3 taxonomy")
+        self.assertNotIn("`C2` customer-hosted spoke", ws5, "[Gate U-16] Part 4 legacy C2 definition contradicts Part 3")
 
         # Retired regional us-central1/gemini-2.5-flash (HTTP 404) must not be hardcoded in active preflight/grounding/OCR paths
         cb1_src = (root / "scripts" / "create_blog1_engine.py").read_text(encoding="utf-8")

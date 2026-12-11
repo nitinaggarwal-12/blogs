@@ -9,7 +9,7 @@
 
 ## 1. What We Built
 
-Part 4 (`Decision Guide`) unifies **Pattern A (Pool)**, **Pattern C (Hybrid PSC)**, and **Pattern B (Sovereign Silo)** behind a deterministic **3-Gate Pattern Selector**, implements the **Multi-Tenant Agentic Triad** (`Shared SRE Diagnostic Agent` -> `A2A` -> `Private Regulatory Compliance Agent` + **Dynamic Runtime Skills** + **2LO/3LO MCP Hub**), and verifies keyless **Multi-Cloud Federation** from Google Cloud to **AWS Bedrock AgentCore MCP Gateway** across 10 enterprise SaaS platforms (`30/30` flows, `60/60` assertions).
+Part 4 (`Decision Guide`) unifies **Pattern A (Pool)**, **Pattern C1/C2 (Hybrid PSC)**, and **Pattern B (Sovereign Silo)** behind a deterministic **3-Axis Topology Decision Model** (Axis 1 Project Sovereignty -> Pattern B; Axis 2 Data/CMEK Spoke -> Pattern C1; Axis 3 Dedicated Compute/GSU SLA -> Pattern C2; otherwise Pattern A), implements the **Multi-Tenant Agentic Triad** (`Shared SRE Diagnostic Agent` -> `A2A` -> `Private Regulatory Compliance Agent` + **Agent Registry `Skill`/`SkillRevision` (`SKILL.md`)** + **2LO/3LO MCP Hub**), and verifies keyless **Multi-Cloud Federation** from Google Cloud to **AWS Bedrock AgentCore MCP Gateway** across 10 enterprise SaaS platforms (`30/30` flows, `60/60` assertions).
 
 1. **Shared + Private Agent A2A Catalog (`shared_diagnostic_agent.py` & `finvault_agent_alpha.py`):**
    - Hop 2 Agent Registry exposes `agent://cymbal/shared-incident-diagnostic-v2` to both `finvault` and `retailstream` while locking `agent://finvault/private-agent-alpha-regulatory` strictly to `finvault` (`HTTP 403` on `retailstream` discovery or invocation), propagating the signed `ctx+jwt` across `A2A` sub-agent hops without privilege escalation.
@@ -17,8 +17,8 @@ Part 4 (`Decision Guide`) unifies **Pattern A (Pool)**, **Pattern C (Hybrid PSC)
    - `load_dynamic_runtime_config` (`F-02`) keeps baseline instructions warm in the immutable Gemini prefix cache while loading SHA-256-pinned tenant playbooks per turn from Cloud KMS-isolated Cloud Storage buckets (`0` container image rebuilds).
 3. **Keyless Google Cloud <-> AWS Bedrock AgentCore MCP Bridge (`gcp_live_bridge.py` & `enterprise_5_saas_bi_mcp.py`):**
    - Federates Google Cloud workload tokens via keyless OIDC STS (`0` static AWS IAM keys) to `cymbal-a2a-mcp-gateway-suyxm3caof` (`us-east-1`, Amazon Cognito RS256 + Lambda MCP Proxy) and writes cryptographic receipts to `s3://cymbal-aws-federation-393036065405-us-east-1/cymbal-10saas-ledger/<target>/finvault.json`.
-4. **Runnable A2A + MCP OBO + Zero-PII FinOps Starter (`examples/decision-guide-agentic-triad/`):**
-   - Deploys 3 authenticated Cloud Run Gen2 services (`a2a-orchestrator` -> `a2a-specialist` `/.well-known/agent-card.json` -> `mcp-tool-gateway`) and BigQuery `otel_finops_chargeback` (`prompt_sha256`, `raw_pii_logged = FALSE`).
+4. **Runnable A2A + Signed `ctx+jwt` + MCP + Zero-PII Telemetry Starter (`examples/decision-guide-agentic-triad/`):**
+   - Deploys 3 authenticated Cloud Run Gen2 services (`a2a-orchestrator` -> `a2a-specialist` serving spec-valid `/.well-known/agent-card.json` + authenticated `/v1/a2a/extended-card` -> `mcp-tool-gateway` verifying OIDC + `X-Tenant-Context`) and BigQuery `otel_finops_chargeback` (`prompt_sha256`, `input_tokens`, `cached_tokens`, zero raw PII).
 
 ---
 
@@ -26,11 +26,11 @@ Part 4 (`Decision Guide`) unifies **Pattern A (Pool)**, **Pattern C (Hybrid PSC)
 
 ![Architecture Pattern Selector & Agentic Triad](../../diagrams/decision-guide-pattern-selector.svg)
 
-### A. 3-Gate Binary Pattern Selector (`pattern-comparison-and-decision-guide.md`)
-- Evaluates `(q_spoke, q_silo)`: `(0, 0)` -> **Pattern A (Pool)**; `(1, 0)` -> **Pattern C (Hybrid `/28` PSC)**; `(*, 1)` -> **Pattern B (Dedicated Sovereign Silo)** while holding the 80% 5-Hop governance core constant.
+### A. 3-Axis Topology Decision Model (`pattern-comparison-and-decision-guide.md`)
+- Evaluates three independent axes: **Axis 1 (Project & Control-Plane Sovereignty)** -> **Pattern B (Dedicated Sovereign Silo)**; **Axis 2 (Dedicated CMEK Data / Private PSC Spoke)** -> **Pattern C1 (Layer-Decoupled Hybrid)**; **Axis 3 (Dedicated Compute / GSU / Noisy-Neighbor SLA under Shared Control Plane)** -> **Pattern C2 (Tier-Based Hybrid)**; otherwise -> **Pattern A (Governed Pool)** in the contracted region, holding the 80% 5-Hop governance core constant.
 
-### B. A2A Sub-Agent Delegation & Dynamic Cloud Storage Skills (`decision-guide-dynamic-skill-delegation-swimlane.svg`)
-- Shared Diagnostic Agent delegates specialized compliance steps over `A2A` carrying the caller's signed `ctx+jwt`; Private Agent hydrates tenant `SKILL.md` / YAML packs post-prefix and executes scripts inside **Agent Sandboxes**.
+### B. A2A Sub-Agent Delegation & Agent Registry Skills (`decision-guide-dynamic-skill-delegation-swimlane.svg`)
+- Shared Diagnostic Agent delegates specialized compliance steps over `A2A` (`securitySchemes` + `GetExtendedAgentCard`, zero `allowed_tenants` in discovery cards) carrying the caller's signed `ctx+jwt`; Private Agent resolves scanned `SkillRevision` (`SKILL.md`) packages from **Agent Registry** (or SHA-256-pinned app runbooks from GCS) and executes scripts inside **Agent Sandboxes**.
 
 ### C. Keyless Multi-Cloud Credential Brokerage (`saas10-multicloud-a2a-mcp-bridge.svg`)
 - Auth Manager & Broker exchange verified workload tokens for short-lived federated credentials without storing static AWS keys or cross-tenant OAuth tokens in container memory.

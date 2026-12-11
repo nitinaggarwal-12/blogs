@@ -21,6 +21,10 @@ resource "random_id" "suffix" {
   byte_length = 3
 }
 
+resource "random_id" "ctx_signing_secret" {
+  byte_length = 32
+}
+
 locals {
   suffix = random_id.suffix.hex
   apis = toset([
@@ -43,19 +47,19 @@ resource "google_project_service" "required" {
 # 1. Three Distinct Least-Privilege Service Accounts (Orchestrator -> Specialist -> MCP Gateway)
 resource "google_service_account" "orchestrator_sa" {
   account_id   = "cymbal-a2a-orc-${local.suffix}"
-  display_name = "Cymbal Blog 5 A2A Orchestrator SA"
+  display_name = "Cymbal Part 4 A2A Orchestrator SA"
   depends_on   = [google_project_service.required]
 }
 
 resource "google_service_account" "specialist_sa" {
   account_id   = "cymbal-a2a-spc-${local.suffix}"
-  display_name = "Cymbal Blog 5 A2A Specialist SA"
+  display_name = "Cymbal Part 4 A2A Specialist SA"
   depends_on   = [google_project_service.required]
 }
 
 resource "google_service_account" "mcp_sa" {
   account_id   = "cymbal-mcp-gw-${local.suffix}"
-  display_name = "Cymbal Blog 5 MCP OBO Tool Gateway SA"
+  display_name = "Cymbal Part 4 MCP Tool Gateway SA"
   depends_on   = [google_project_service.required]
 }
 
@@ -88,19 +92,19 @@ resource "google_bigquery_table" "finops_chargeback" {
   schema = jsonencode([
     { name = "trace_id", type = "STRING", mode = "REQUIRED" },
     { name = "tenant_id", type = "STRING", mode = "REQUIRED" },
+    { name = "agent_id", type = "STRING", mode = "REQUIRED" },
     { name = "prompt_sha256", type = "STRING", mode = "REQUIRED" },
+    { name = "input_tokens", type = "INTEGER", mode = "REQUIRED" },
     { name = "cached_tokens", type = "INTEGER", mode = "REQUIRED" },
-    { name = "dynamic_tokens", type = "INTEGER", mode = "REQUIRED" },
-    { name = "estimated_usd", type = "FLOAT", mode = "REQUIRED" },
     { name = "mcp_tool", type = "STRING", mode = "REQUIRED" },
     { name = "http_status", type = "INTEGER", mode = "REQUIRED" },
     { name = "recorded_at", type = "TIMESTAMP", mode = "REQUIRED" },
   ])
 }
 
-# 3. Tier 3: MCP OAuth 2.1 OBO Tool Gateway
+# 3. Tier 3: Tenant-Scoped MCP Tool Gateway (verifies OIDC + signed ctx+jwt; never trusts raw body tenant_id)
 resource "google_cloud_run_v2_service" "mcp_gateway" {
-  name                = "cymbal-ws5-mcp-gw-${local.suffix}"
+  name                = "cymbal-p4-mcp-gw-${local.suffix}"
   location            = var.region
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
@@ -119,13 +123,17 @@ resource "google_cloud_run_v2_service" "mcp_gateway" {
         name  = "GCP_PROJECT_ID"
         value = var.project_id
       }
+      env {
+        name  = "CTX_SIGNING_SECRET"
+        value = random_id.ctx_signing_secret.hex
+      }
     }
   }
 }
 
-# 4. Tier 2: A2A Specialist Agent (Publishes /.well-known/agent-card.json & invokes MCP Gateway via OIDC)
+# 4. Tier 2: A2A Specialist Agent (Publishes spec-valid /.well-known/agent-card.json + authenticated /v1/a2a/extended-card)
 resource "google_cloud_run_v2_service" "a2a_specialist" {
-  name                = "cymbal-ws5-a2a-spec-${local.suffix}"
+  name                = "cymbal-p4-a2a-spec-${local.suffix}"
   location            = var.region
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
@@ -148,6 +156,10 @@ resource "google_cloud_run_v2_service" "a2a_specialist" {
         name  = "MCP_GATEWAY_URL"
         value = google_cloud_run_v2_service.mcp_gateway.uri
       }
+      env {
+        name  = "CTX_SIGNING_SECRET"
+        value = random_id.ctx_signing_secret.hex
+      }
     }
   }
 }
@@ -160,9 +172,9 @@ resource "google_cloud_run_v2_service_iam_member" "specialist_invoke_mcp" {
   member   = "serviceAccount:${google_service_account.specialist_sa.email}"
 }
 
-# 5. Tier 1: A2A Root Orchestrator (Discovers Specialist Agent Card, Delegates A2A, Writes Zero-PII BQ Chargeback)
+# 5. Tier 1: A2A Root Orchestrator (Discovers Specialist Agent Card, Mints Signed ctx+jwt, Writes Zero-PII BQ Telemetry)
 resource "google_cloud_run_v2_service" "a2a_orchestrator" {
-  name                = "cymbal-ws5-a2a-orch-${local.suffix}"
+  name                = "cymbal-p4-a2a-orch-${local.suffix}"
   location            = var.region
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
@@ -192,6 +204,10 @@ resource "google_cloud_run_v2_service" "a2a_orchestrator" {
       env {
         name  = "BQ_TABLE"
         value = google_bigquery_table.finops_chargeback.table_id
+      }
+      env {
+        name  = "CTX_SIGNING_SECRET"
+        value = random_id.ctx_signing_secret.hex
       }
     }
   }

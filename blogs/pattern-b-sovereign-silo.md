@@ -263,7 +263,7 @@ Figure 2 traces the sovereign execution and CISO revocation lifecycle across all
 ### What Comes Next in This Series
 
 - **[Part 3: Pattern C (Hybrid Bridge)](pattern-c-hybrid-psc.md):** Combining the shared Pattern A control and stateless compute hub with unidirectional `/28` **Private Service Connect** spokes and zero-downtime live tier promotion from Pool to dedicated CMEK storage.
-- **[Part 4: Topology Decision Guide & Multi-Agent Catalog](decision-guide-agentic-triad.md):** Applying a 2-question compliance selector across Patterns A, B, and C, delegating across shared and private catalog agents (`A2A`) with **Dynamic Runtime Skills**, and federating across multi-cloud SaaS tools.
+- **[Part 4: Topology Decision Guide & Multi-Agent Catalog](decision-guide-agentic-triad.md):** Applying a 3-axis topology decision model across Patterns A, C1, C2, and B, delegating across shared and private catalog agents (`A2A`) with **Agent Registry Standalone Skills (`SKILL.md`)**, and federating across multi-cloud SaaS tools.
 
 ### Conclusion: Deploy and Test the Dedicated Silo Architecture
 

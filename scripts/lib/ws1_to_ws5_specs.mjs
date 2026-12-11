@@ -1393,7 +1393,7 @@ export function buildWs5Spec() {
     ],
     labels: [
       { id: 'lbl_col1', x: 52, y: 88, w: 268, h: 22, text: '1. Tenant Tiers & Compliance', size: 13.5, align: 'left' },
-      { id: 'lbl_col2', x: 400, y: 88, w: 360, h: 22, text: '2. Binary Governance Gate (q_spoke, q_silo)', size: 13.5, align: 'left' },
+      { id: 'lbl_col2', x: 400, y: 88, w: 360, h: 22, text: '2. 3-Axis Gate (A1 Silo, A2 Data, A3 Comp)', size: 13.5, align: 'left' },
       { id: 'lbl_col3', x: 850, y: 88, w: 360, h: 22, text: '3. Target Architecture Pattern', size: 13.5, align: 'left' },
       { id: 'lbl_col4', x: 1280, y: 88, w: 268, h: 22, text: '4. Grounded Outcome KPIs', size: 13.5, align: 'center' },
     ],
@@ -1411,8 +1411,8 @@ export function buildWs5Spec() {
         id: 'gate_pool', x: 400, y: 122, w: 360, h: 112, fill: '#FFFFFF', stroke: '#CBD5E1', strokeWidth: 1.4, shadow: true,
         lines: [
           { text: 'Gate 1 · Shared Pool Baseline', bold: true, size: 12.5, color: '#202124' },
-          { text: '• q_spoke = 0, q_silo = 0 (no silo mandate)', size: 10.5, color: '#5F6368', gapTop: 6 },
-          { text: '• AlloyDB FORCE RLS + Memorystore 120 RPM', size: 10.5, color: '#5F6368', gapTop: 3 },
+          { text: '• A1=0, A2=0, A3=0 (regional pool)', size: 10.5, color: '#5F6368', gapTop: 6 },
+          { text: '• AlloyDB FORCE RLS + Redis Tier RPM', size: 10.5, color: '#5F6368', gapTop: 3 },
         ],
       },
       {
@@ -1444,7 +1444,7 @@ export function buildWs5Spec() {
         id: 'gate_hyb', x: 400, y: 264, w: 360, h: 112, fill: '#FFFFFF', stroke: '#CBD5E1', strokeWidth: 1.4, shadow: true,
         lines: [
           { text: 'Gate 2 · Shared Hub + Private Spoke?', bold: true, size: 12.5, color: '#202124' },
-          { text: '• q_spoke = 1, q_silo = 0 (CMEK spoke VPC)', size: 10.5, color: '#5F6368', gapTop: 6 },
+          { text: '• A1=0, A2/A3=1 (C1 data / C2 compute)', size: 10.5, color: '#5F6368', gapTop: 6 },
           { text: '• Atomic CAS live promotion from Pattern A', size: 10.5, color: '#5F6368', gapTop: 3 },
         ],
       },
@@ -1477,7 +1477,7 @@ export function buildWs5Spec() {
         id: 'gate_silo', x: 400, y: 406, w: 360, h: 112, fill: '#FFFFFF', stroke: '#CBD5E1', strokeWidth: 1.4, shadow: true,
         lines: [
           { text: 'Gate 3 · Dedicated GCP Project Silo?', bold: true, size: 12.5, color: '#202124' },
-          { text: '• q_silo = 1 (physical project & VPC-SC)', size: 10.5, color: '#5F6368', gapTop: 6 },
+          { text: '• A1=1 (full project & control silo)', size: 10.5, color: '#5F6368', gapTop: 6 },
           { text: '• Customer HSM CMEK (<60s kill-switch)', size: 10.5, color: '#5F6368', gapTop: 3 },
         ],
       },

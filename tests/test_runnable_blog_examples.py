@@ -186,22 +186,78 @@ class TestRunnableBlogExamples(unittest.TestCase):
         self.assertEqual(plan.next_route["topology"], "PATTERN_C_HYBRID_PSC_SPOKE")
         self.assertEqual(plan.next_route["psc_endpoint"], "10.10.0.50")
 
-    def test_06_blog05_agentic_triad_a2a_mcp_obo_and_zero_pii_finops(self) -> None:
+    def test_06_blog05_agentic_triad_a2a_mcp_and_zero_pii_finops(self) -> None:
         m = _load_module("ex_blog05_core", EXAMPLES_DIR / "decision-guide-agentic-triad/app/core.py")
         card = m.build_a2a_agent_card("https://spec.example.run.app")
+        self.assertEqual(card["protocolVersion"], "0.3.0")
         self.assertEqual(card["name"], "cymbal-enterprise-specialist")
-        self.assertEqual(len(card["skills"]), 3)
+        self.assertTrue(card["capabilities"]["extendedAgentCard"])
+        self.assertIn("googleOidc", card["securitySchemes"])
+        self.assertIn("tenantContextJwt", card["securitySchemes"])
+        self.assertNotIn("authentication", card)
+        self.assertNotIn("entitlement_policy", card)
+        self.assertNotIn("finvault", str(card).lower(), "Public Agent Card must not leak customer tenant names")
+        self.assertEqual(len(card["skills"]), 1)
+        self.assertEqual(card["skills"][0]["id"], "shared-telemetry")
 
-        self.assertTrue(m.authorize_mcp_obo_call("finvault", "finvault-wire-ledger").allowed)
-        deny = m.authorize_mcp_obo_call("retailstream", "finvault-wire-ledger")
+        ext = m.build_extended_agent_card("https://spec.example.run.app", "finvault")
+        ext_ids = {s["id"] for s in ext["skills"]}
+        self.assertIn("regulatory-compliance-check", ext_ids)
+        ext_rs = m.build_extended_agent_card("https://spec.example.run.app", "retailstream")
+        ext_rs_ids = {s["id"] for s in ext_rs["skills"]}
+        self.assertNotIn("regulatory-compliance-check", ext_rs_ids)
+        self.assertGreaterEqual(len(ext_rs_ids), 1)
+
+        # Signed ctx+jwt mint + verify + tamper + audience mismatch rejection
+        tok = m.mint_signed_context_token(
+            tenant_id="finvault",
+            user_principal="priya@finvault.example.com",
+            agent_id="cymbal-enterprise-specialist",
+            audience="https://spec.example.run.app",
+            signing_secret="test-signing-secret-0123456789",
+        )
+        claims = m.verify_signed_context_token(
+            tok,
+            signing_secret="test-signing-secret-0123456789",
+            expected_audience="https://spec.example.run.app",
+        )
+        self.assertEqual(claims["tenant_id"], "finvault")
+        with self.assertRaises(PermissionError):
+            m.verify_signed_context_token(tok + "x", signing_secret="test-signing-secret-0123456789")
+        with self.assertRaises(PermissionError):
+            m.verify_signed_context_token(
+                tok,
+                signing_secret="test-signing-secret-0123456789",
+                expected_audience="https://wrong-aud.example.run.app",
+            )
+
+        self.assertTrue(m.authorize_mcp_tool_call("finvault", "finvault-wire-ledger").allowed)
+        deny = m.authorize_mcp_tool_call("retailstream", "finvault-wire-ledger")
         self.assertFalse(deny.allowed)
         self.assertEqual(deny.http_status, 403)
 
         secret_prompt = "Check wire for SSN 123-45-6789"
-        row = m.build_zero_pii_chargeback_row("finvault", secret_prompt, "finvault-wire-ledger", 200)
+        row = m.build_zero_pii_telemetry_row(
+            "finvault", secret_prompt, "finvault-wire-ledger", 200, agent_id="cymbal-enterprise-specialist"
+        )
         self.assertNotIn("123-45-6789", str(row))
         self.assertEqual(len(row["prompt_sha256"]), 64)
-        self.assertGreater(row["estimated_usd"], 0.0)
+        self.assertGreater(row["input_tokens"], 0)
+        self.assertEqual(row["cached_tokens"], 0)
+        self.assertNotIn("estimated_usd", row)
+
+    def test_07_all_five_starters_verify_oidc_cryptographically(self) -> None:
+        starter_mains = [
+            "pattern-a-pooled/baseline-5hop/app/main.py",
+            "pattern-a-pooled/app/main.py",
+            "pattern-b-sovereign-silo/app/main.py",
+            "pattern-c-hybrid-psc/app/main.py",
+            "decision-guide-agentic-triad/app/main.py",
+        ]
+        for rel in starter_mains:
+            src = (EXAMPLES_DIR / rel).read_text(encoding="utf-8")
+            self.assertIn("verify_oauth2_token", src, f"{rel} must cryptographically verify Google OIDC ID tokens")
+            self.assertNotIn("len(auth) > 16:\n        return", src, f"{rel} still contains fake OIDC length check stub")
 
 
 if __name__ == "__main__":

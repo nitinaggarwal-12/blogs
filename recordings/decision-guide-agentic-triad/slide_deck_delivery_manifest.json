@@ -5,7 +5,7 @@
   "videoType": "slide_deck_delivery",
   "chromeVersion": "v2-clean-exec",
   "title": "Part 4 · Topology Decision Guide & Multi-Agent Catalog · Digital Twin Slide Presentation",
-  "subtitle": "12-Slide Unified Master Deck · 2-Question Selector, Monotonic A2A Delegation, Dynamic Skills & Keyless Federation",
+  "subtitle": "12-Slide Unified Master Deck · 3-Axis Selector, Monotonic A2A Delegation, Agent Registry Skills & Keyless Federation",
   "audience": "external",
   "externalReady": true,
   "ready": true,
@@ -29,15 +29,15 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 8426980,
-  "durationSec": 105.79,
+  "fileSizeBytes": 8454975,
+  "durationSec": 105.67,
   "slidesCount": 12,
-  "videoSha256": "ebc5d32964df0305b72a960bf84a6ac78eac09060d42d5cad1f6e2055bdd0a30",
-  "posterSha256": "47b49f6740002edfce251d658d3160ed6ac21eb95fbef90876ca703dc979d0ac",
+  "videoSha256": "9fb850af1dbef602b0087fac3a1a6a5f275339757120cd2b1fc12d243e376758",
+  "posterSha256": "5fcb1cefbae3d246bc15061799754f277abc00d064c43e5302415efe83ab30cc",
   "containerChapterCount": 12,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-12-10T06:28:34.476Z",
+  "generatedAt": "2026-12-11T22:31:49.749Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -47,15 +47,15 @@
       "phaseBadge": "SLIDE 1/12",
       "displayUrl": "Part 4 Architecture Deck · Slide 1 of 12",
       "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_01.png",
-      "script": "Hi everyone! Let's bring the series together with our 2-question selector, multi-agent A2A catalog, and keyless cloud federation.",
+      "script": "Hi everyone! Let's bring the series together with our 3-axis selector, multi-agent A2A catalog, and keyless cloud federation.",
       "metrics": [
-        "2-Question Binary Selector",
+        "3-Axis Topology Selector",
         "80% Shared Governance Core",
         "30 / 30 Multi-Cloud Flows PASS"
       ],
       "startSec": 0,
-      "endSec": 9,
-      "durationSec": 9
+      "endSec": 9.542,
+      "durationSec": 9.542
     },
     {
       "chapterNum": 2,
@@ -71,8 +71,8 @@
         "Close Confused-Deputy A2A",
         "Eliminate Static Cloud Keys"
       ],
-      "startSec": 9,
-      "endSec": 17.708,
+      "startSec": 9.542,
+      "endSec": 18.25,
       "durationSec": 8.708
     },
     {
@@ -89,27 +89,27 @@
         "AFTER: 4 Auth Cloud Run Services",
         "Require Authentication Enforced"
       ],
-      "startSec": 17.708,
-      "endSec": 25.333,
+      "startSec": 18.25,
+      "endSec": 25.875,
       "durationSec": 7.625
     },
     {
       "chapterNum": 4,
       "shortTitle": "Selector & A2A Map",
-      "title": "Part 4A: Two-Question Selector & Multi-Agent A2A Topology",
+      "title": "Part 4A: Three-Axis Selector & Multi-Agent A2A Topology",
       "surface": "Slide 4 of 12 · Unified Topology",
       "phaseBadge": "SLIDE 4/12",
       "displayUrl": "Part 4 Architecture Deck · Slide 4 of 12",
       "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_04.png",
-      "script": "2 binary questions route every contract to Pool, Hybrid, or Silo while sharing one A2A catalog and federation gateway.",
+      "script": "3 isolation axes route every contract to Pool, Hybrid, or Silo while sharing one A2A catalog and federation gateway.",
       "metrics": [
-        "Q1 Sovereignty -> Pattern B",
-        "Q2 Data Residency -> Pattern C",
+        "A1 Silo Sovereignty -> Pattern B",
+        "A2 Data (C1) · A3 Compute (C2)",
         "Default Commercial -> Pattern A"
       ],
-      "startSec": 25.333,
-      "endSec": 33.042,
-      "durationSec": 7.708
+      "startSec": 25.875,
+      "endSec": 34.75,
+      "durationSec": 8.875
     },
     {
       "chapterNum": 5,
@@ -125,27 +125,27 @@
         "Start Small -> Graduate Live",
         "Complete A2A & Federation Table"
       ],
-      "startSec": 33.042,
-      "endSec": 40.5,
+      "startSec": 34.75,
+      "endSec": 42.208,
       "durationSec": 7.458
     },
     {
       "chapterNum": 6,
-      "shortTitle": "A2A & Cloud Skills",
-      "title": "Monotonic A2A Delegation & Zero-Rebuild Cloud Storage Skills",
+      "shortTitle": "A2A & Registry Skills",
+      "title": "Monotonic A2A Delegation & Agent Registry SkillRevisions",
       "surface": "Slide 6 of 12 · Multi-Agent Security",
       "phaseBadge": "SLIDE 6/12",
       "displayUrl": "Part 4 Architecture Deck · Slide 6 of 12",
       "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_06.png",
-      "script": "We're re-verifying context tokens and SPIFFE certificates on every A2A hop while loading SHA-256 pinned skills with zero rebuilds.",
+      "script": "We're re-verifying context tokens and SPIFFE certificates on every A2A hop while loading versioned Agent Registry skills with zero rebuilds.",
       "metrics": [
         "HTTP 403 Catalog Pruning",
-        "SHA-256 Pinned Cloud Skills",
+        "Agent Registry SkillRevisions",
         "Zero-Credential gVisor Hands"
       ],
-      "startSec": 40.5,
-      "endSec": 49.875,
-      "durationSec": 9.375
+      "startSec": 42.208,
+      "endSec": 51.375,
+      "durationSec": 9.167
     },
     {
       "chapterNum": 7,
@@ -161,8 +161,8 @@
         "Keyless OIDC -> AWS STS",
         "4-Engine Tenant + Agent RBAC"
       ],
-      "startSec": 49.875,
-      "endSec": 59.667,
+      "startSec": 51.375,
+      "endSec": 61.167,
       "durationSec": 9.792
     },
     {
@@ -179,8 +179,8 @@
         "Invariant 2: 80% Shared Core",
         "Invariant 3: Zero-PII FinOps"
       ],
-      "startSec": 59.667,
-      "endSec": 69.042,
+      "startSec": 61.167,
+      "endSec": 70.542,
       "durationSec": 9.375
     },
     {
@@ -197,27 +197,27 @@
         "BigQuery otel_finops_chargeback",
         "raw_pii_logged = FALSE"
       ],
-      "startSec": 69.042,
-      "endSec": 78.458,
+      "startSec": 70.542,
+      "endSec": 79.958,
       "durationSec": 9.417
     },
     {
       "chapterNum": 10,
       "shortTitle": "Agent Card & 30/30",
-      "title": "Tenant-Scoped A2A Agent Card & 30/30 Multi-Cloud Verification",
+      "title": "Spec-Valid A2A Agent Card & 30/30 Multi-Cloud Verification",
       "surface": "Slide 10 of 12 · Code & Verification",
       "phaseBadge": "SLIDE 10/12",
       "displayUrl": "Part 4 Architecture Deck · Slide 10 of 12",
       "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_10.png",
-      "script": "Each private specialist publishes a fail-closed Agent Card, and our verification suite passes all 30 multi-cloud SaaS flows.",
+      "script": "Each specialist publishes a spec-valid A2A Agent Card with securitySchemes, and our suite passes all 30 multi-cloud SaaS flows.",
       "metrics": [
-        "/.well-known/agent-card.json 403 Deny",
+        "Spec /.well-known/agent-card.json",
         "30 / 30 Multi-Cloud SaaS PASS",
         "60 / 60 Positive & Negative Tests"
       ],
-      "startSec": 78.458,
-      "endSec": 87.208,
-      "durationSec": 8.75
+      "startSec": 79.958,
+      "endSec": 87.083,
+      "durationSec": 7.125
     },
     {
       "chapterNum": 11,
@@ -233,8 +233,8 @@
         "Always Pin Skill SHA-256 Digests",
         "1 Agent Beats Unneeded Graphs"
       ],
-      "startSec": 87.208,
-      "endSec": 96.75,
+      "startSec": 87.083,
+      "endSec": 96.625,
       "durationSec": 9.542
     },
     {
@@ -247,12 +247,12 @@
       "thumbnailUrl": "/slides/previews/decision-guide-agentic-triad-12slide-master-deck/slide_12.png",
       "script": "Within 2 weeks, you'll classify your customer portfolio and ship a governed multi-agent Triad live. Thanks for watching.",
       "metrics": [
-        "Days 1-4: Q1/Q2 Portfolio Map",
+        "Days 1-4: 3-Axis Portfolio Map",
         "Days 5-9: 3-Service A2A Triad",
         "Days 10-14: Skills + BigQuery OTel"
       ],
-      "startSec": 96.75,
-      "endSec": 105.792,
+      "startSec": 96.625,
+      "endSec": 105.667,
       "durationSec": 9.042
     }
   ]

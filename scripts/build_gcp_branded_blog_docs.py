@@ -1089,9 +1089,38 @@ def _import_markdown_into_tab(
         return expected_images
 
 
-def sync_single_doc(spec: Dict[str, Any], export_pdf_dir: Optional[Path] = None) -> Dict[str, Any]:
+def _assert_no_open_comments(doc_id: str, key: str, allow_overwrite: bool = False) -> None:
+    """Fail-closed guard: never run full-tab import-md --update over a Google Doc with open user comments."""
+    proc = subprocess.run(
+        [GDRIVE_BIN, "readonly", "list-comments", doc_id, "--json", "--ignore-sharing-checks"],
+        capture_output=True,
+        text=True,
+        timeout=90,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"[{key}] Failed to check Drive comments on {doc_id} before update (fail-closed): {proc.stderr.strip()}"
+        )
+    data = json.loads(proc.stdout) if proc.stdout.strip() else []
+    comments = data if isinstance(data, list) else data.get("comments", [])
+    open_comments = [c for c in comments if not c.get("resolved")]
+    if open_comments and not allow_overwrite:
+        raise RuntimeError(
+            f"[{key}] REFUSING full-tab import-md --update on {doc_id}: found {len(open_comments)} open user "
+            f"comment(s). Use granular in-place edits (`gdocs mutate batch`/`patch`/`sync`) to preserve comment "
+            f"anchors, or pass --allow-overwrite-comments only with explicit user approval."
+        )
+    print(f"[{key}] Comment-preservation check passed ({len(open_comments)} open comments on {doc_id}).")
+
+
+def sync_single_doc(
+    spec: Dict[str, Any],
+    export_pdf_dir: Optional[Path] = None,
+    allow_overwrite_comments: bool = False,
+) -> Dict[str, Any]:
     key = spec["key"]
     doc_id = spec["doc_id"]
+    _assert_no_open_comments(doc_id, key, allow_overwrite=allow_overwrite_comments)
     md_path = ROOT_DIR / spec["md_rel"]
     md_dir = md_path.parent
     raw_md = md_path.read_text(encoding="utf-8")
@@ -1352,6 +1381,7 @@ def main() -> None:
     parser.add_argument("--pdf-dir", type=str, default="", help="Optional scratch directory to export verified PDFs.")
     parser.add_argument("--refresh-manifest", action="store_true", help="Refresh cloud_viewer_manifest.json after sync.")
     parser.add_argument("--manifest-only", action="store_true", help="Only refresh cloud_viewer_manifest.json without re-importing docs.")
+    parser.add_argument("--allow-overwrite-comments", action="store_true", help="Explicitly override fail-closed open-comment guard (not recommended).")
     args = parser.parse_args()
 
     if args.manifest_only:
@@ -1368,7 +1398,7 @@ def main() -> None:
 
     synced_keys: set[str] = set()
     for spec in selected:
-        sync_single_doc(spec, export_pdf_dir=pdf_dir)
+        sync_single_doc(spec, export_pdf_dir=pdf_dir, allow_overwrite_comments=args.allow_overwrite_comments)
         synced_keys.add(spec["key"])
 
     if args.refresh_manifest or not args.only:

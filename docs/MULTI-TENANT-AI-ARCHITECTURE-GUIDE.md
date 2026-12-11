@@ -426,7 +426,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 ## Part 4 — Topology Decision Guide, Multi-Agent Catalog & Multi-Cloud Federation (Capstone)
 
 - **Canonical v0.2.0 Customer Blog & Internal Guide:** [`decision-guide-agentic-triad.md`](../blogs/decision-guide-agentic-triad.md) • [`decision-guide-agentic-triad-internal-guide.md`](internal-guides/decision-guide-agentic-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md)
-- **Objective & Outcome:** Synthesize all three isolation topologies into a 2-Question Executive Decision Tree, the Multi-Agent Catalog (`Shared + Private A2A`), dynamic private-agent & GCS skill delegation, multi-cloud AWS Bedrock AgentCore MCP federation across 10 enterprise SaaS systems, and the 10-Week GA Capstone Backlog.
+- **Objective & Outcome:** Synthesize all three isolation topologies into a 3-Axis Topology Decision Model (Project Silo, Data/PSC Spoke, Compute/GSU SLA), the Multi-Agent Catalog (`Shared + Private A2A` with spec-valid `AgentCard` + `GetExtendedAgentCard`), versioned Agent Registry `Skill`/`SkillRevision` (`SKILL.md`) delegation, multi-cloud AWS Bedrock AgentCore MCP federation across 10 enterprise SaaS systems, and the 10-Week GA Capstone Backlog.
 - **Deliverables Map:**
   - [`5.1-pattern-comparison-and-decision-guide.md`](../decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md) — 12-dimension Pattern A/B/C decision guide
   - [`5.2-capstone-backlog-and-ga-roadmap.md`](../decision-guide-agentic-triad/capstone-backlog-and-ga-roadmap.md) — Consolidated EAP-to-GA capstone backlog
@@ -449,7 +449,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 *Figure 10. Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad (`diagrams/decision-guide-pattern-selector.svg`).*
 
 - **Architectural question answered:** *Which isolation pattern should an executive or principal architect choose given regulatory, tiering, and margin constraints?*
-- **Executive & technical summary:** Combines a deterministic 2-Question Executive Decision Tree (Q1 Sovereign/Regulatory Mandate -> Q2 Bimodal Tier Expansion) with the Multi-Tenant Agentic Triad (Cryptographic Identity x Tiered Bulkheads x Zero-PII FinOps Telemetry).
+- **Executive & technical summary:** Combines a deterministic 3-Axis Topology Decision Model (Axis 1 Project Sovereignty → Axis 2 CMEK/PSC Data Spoke → Axis 3 Dedicated Compute/GSU SLA) with the Multi-Tenant Agentic Triad (Cryptographic Identity x Tiered Bulkheads x Zero-PII FinOps Telemetry).
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |

@@ -74,7 +74,7 @@
   <text x="60" y="63" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Google Cloud Multi-Tenant AI (ISV / SaaS) · Part 4B: Quick-Reference Matrix (What &amp; When to Use)</text>
   <text x="1542" y="62" text-anchor="end" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#D9E6FA">Executive Decision &amp; Component Guide · Companion Summary Table to Part 4A (Topology, A2A Catalog &amp; Federation)</text>
   <rect data-node-id="z_t1" x="42" y="96" width="1516" height="256" rx="10" fill="#FCFDFF" stroke="#6C9AD3" stroke-width="1.3" stroke-dasharray="6,4"/>
-  <text x="53" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#164DA7">1. DEPLOYMENT TOPOLOGY PATTERNS (BINARY SELECTOR OUTCOMES · Q1 SOVEREIGNTY → Q2 DATA RESIDENCY)</text>
+  <text x="53" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#164DA7">1. DEPLOYMENT TOPOLOGY PATTERNS (3-AXIS SELECTOR · A1 SILO · A2 DATA/PSC · A3 COMPUTE/GSU)</text>
   <rect x="1326" y="102" width="206" height="18" rx="9" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.9"/>
   <text x="1429" y="114.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" fill="#0E4998">Zero Code Rewrites Across A / B / C</text>
   <rect data-node-id="z_t2" x="42" y="368" width="854" height="344" rx="10" fill="#FFFFFF" stroke="#A8B2C0" stroke-width="1.3" stroke-dasharray="6,4"/>
@@ -86,7 +86,7 @@
   <rect x="56" y="150" width="1488" height="6" fill="#164DA7"/>
   <text x="64" y="144.5" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">Pattern &amp; Part</text>
   <line x1="268" y1="126" x2="268" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="276" y="144.5" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">Selector (Q1 / Q2)</text>
+  <text x="276" y="144.5" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">3-Axis Selector</text>
   <line x1="434" y1="126" x2="434" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="442" y="144.5" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">What It Is (Architecture)</text>
   <line x1="790" y1="126" x2="790" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
@@ -98,8 +98,8 @@
   <rect x="57" y="157" width="210" height="44" fill="#E7F4EA"/>
   <text x="63" y="175.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">Pattern A · Governed Pool</text>
   <text x="63" y="186.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">(Part 1)</text>
-  <text x="275" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Q1 = NO</text>
-  <text x="275" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Q2 = NO</text>
+  <text x="275" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = NO · A2 = NO</text>
+  <text x="275" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A3 = NO (Regional Pool)</text>
   <line x1="268" y1="156" x2="268" y2="202" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="441" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">API Ingress (opt. CTA) + Egress GW, AI GW (Apigee/LiteLLM) -&gt; Model Garden,</text>
   <text x="441" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Brain &amp; Hands, Firestore (opt. Managed), MCP &amp; DBs</text>
@@ -115,8 +115,8 @@
   <rect x="57" y="203" width="210" height="44" fill="#E8F0FD"/>
   <text x="63" y="221.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">Pattern C1 · Layer Hybrid</text>
   <text x="63" y="232.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">(Part 3A)</text>
-  <text x="275" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Q1 = NO · Q2 = YES</text>
-  <text x="275" y="231.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(shared compute ok)</text>
+  <text x="275" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = NO · A2 = YES</text>
+  <text x="275" y="231.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A3 = NO (Data Spoke)</text>
   <line x1="268" y1="202" x2="268" y2="248" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="441" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Shared Hub compute, Sessions &amp; Memory bridging over unidirectional /28 PSC to</text>
   <text x="441" y="231.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">dedicated customer data spokes</text>
@@ -132,8 +132,8 @@
   <rect x="57" y="249" width="210" height="44" fill="#E8F0FD"/>
   <text x="63" y="267.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">Pattern C2 · Tier Hybrid</text>
   <text x="63" y="278.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">(Part 3B)</text>
-  <text x="275" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Q1 = NO · Q2 = YES</text>
-  <text x="275" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(tier compute split)</text>
+  <text x="275" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = NO · A3 = YES</text>
+  <text x="275" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(Compute / GSU)</text>
   <line x1="268" y1="248" x2="268" y2="294" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="441" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Unified shared Control Plane routing Enterprise tenants to dedicated</text>
   <text x="441" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">single-tenant Silo projects (1/tenant) &amp; Standard to Pool</text>
@@ -149,8 +149,8 @@
   <rect x="57" y="295" width="210" height="44" fill="#FCE8E7"/>
   <text x="63" y="313.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#942020">Pattern B · Sovereign Silo</text>
   <text x="63" y="324.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#942020">(Part 2)</text>
-  <text x="275" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Q1 = YES</text>
-  <text x="275" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(regardless of Q2)</text>
+  <text x="275" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = YES</text>
+  <text x="275" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(Full Project Silo)</text>
   <line x1="268" y1="294" x2="268" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="441" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Full single-tenant GCP project cloning Control / Brain / Vault / Data inside a</text>
   <text x="441" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">VPC-SC enclave (opt. Zero-Shared ALB)</text>
@@ -176,7 +176,7 @@
   <rect x="57" y="428" width="166" height="43" fill="#E8F0FD"/>
   <text x="63" y="446.1" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">Root Orchestrator</text>
   <text x="63" y="456.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">(ADK)</text>
-  <text x="231" y="446.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Plans turns, loads SKILL.md + GCS skill.yaml,</text>
+  <text x="231" y="446.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Plans turns, resolves Registry SKILL.md,</text>
   <text x="231" y="456.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">forwards A2A tasks to specialists</text>
   <line x1="224" y1="427" x2="224" y2="472" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="481" y="446.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Verifies ctx+jwt via KMS public keys only</text>
@@ -205,9 +205,9 @@
   <text x="63" y="536.1" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#8B6200">Private Tenant</text>
   <text x="63" y="546.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#8B6200">Agents (A2A)</text>
   <text x="231" y="536.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Customer-authored specialist agents published via</text>
-  <text x="231" y="546.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">static /.well-known/agent-card.json</text>
+  <text x="231" y="546.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">spec /.well-known/agent-card.json</text>
   <line x1="224" y1="517" x2="224" y2="562" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="481" y="536.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Private GCS skill.yaml manifest; 0</text>
+  <text x="481" y="536.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Registry SkillRevision (SKILL.md); 0</text>
   <text x="481" y="546.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">cross-tenant discovery or invocation</text>
   <line x1="474" y1="517" x2="474" y2="562" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="693" y="536.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Proprietary customer workflows (e.g.,</text>
@@ -281,7 +281,7 @@
   <text x="933" y="519.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">Enterprise SaaS MCP</text>
   <text x="933" y="530.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">(BYO-OAuth 3LO)</text>
   <text x="1081" y="519.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Customer-owned OAuth client · 3LO</text>
-  <text x="1081" y="529.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">OBO (0 shared tokens)</text>
+  <text x="1081" y="529.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">OAuth (0 shared tokens)</text>
   <line x1="1074" y1="491" x2="1074" y2="555" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="1247" y="514.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Read/write SaaS actions where the external app must enforce live</text>
   <text x="1247" y="524.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">calling-user RBAC &amp; immutable audit trail (e.g., Jira tickets,</text>
