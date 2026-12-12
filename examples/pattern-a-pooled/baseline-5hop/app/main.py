@@ -42,7 +42,7 @@ REGION = os.environ.get("GCP_REGION", "us-central1")
 KMS_KEY_VERSION = os.environ.get("KMS_SIGNING_KEY_VERSION", "")
 BEFORE_TEMPLATE = os.environ.get("MODEL_ARMOR_BEFORE_TEMPLATE", "")
 AFTER_TEMPLATE = os.environ.get("MODEL_ARMOR_AFTER_TEMPLATE", "")
-VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-2.5-flash")
+VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-3.5-flash")
 VERIFY_OIDC_IN_APP = os.environ.get("VERIFY_OIDC_IN_APP", "1").strip().lower() not in ("0", "false", "no")
 OIDC_AUDIENCE = os.environ.get("OIDC_AUDIENCE", "").strip() or None
 _AUTH_REQUEST = google.auth.transport.requests.Request()
@@ -155,11 +155,12 @@ def _call_vertex_gemini(prompt: str) -> tuple[str, str]:
     auth_req = google.auth.transport.requests.Request()
     creds.refresh(auth_req)
 
+    residency_loc = "us" if REGION.startswith("us-") else ("eu" if REGION.startswith("europe-") else REGION)
     candidates = [
-        (REGION, VERTEX_MODEL),
+        (residency_loc, VERTEX_MODEL),
         ("global", VERTEX_MODEL),
-        (REGION, "gemini-2.5-flash"),
-        (REGION, "gemini-2.5-pro"),
+        (REGION, VERTEX_MODEL),
+        ("global", "gemini-3.1-pro-preview"),
     ]
     seen: set[tuple[str, str]] = set()
     last_err = "unknown"
@@ -173,7 +174,8 @@ def _call_vertex_gemini(prompt: str) -> tuple[str, str]:
                     }
                 ],
             }
-        ]
+        ],
+        "generationConfig": {"maxOutputTokens": 512, "thinkingConfig": {"thinkingBudget": 0}},
     }
     headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
 
@@ -182,7 +184,7 @@ def _call_vertex_gemini(prompt: str) -> tuple[str, str]:
             if not model or (loc, model) in seen:
                 continue
             seen.add((loc, model))
-            host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
+            host = "aiplatform.googleapis.com" if loc in ("global", "us", "eu") else f"{loc}-aiplatform.googleapis.com"
             url = f"https://{host}/v1/projects/{PROJECT_ID}/locations/{loc}/publishers/google/models/{model}:generateContent"
             res = http.post(url, headers=headers, json=payload)
             if res.status_code == 200:

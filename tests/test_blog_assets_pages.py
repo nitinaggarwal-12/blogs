@@ -571,6 +571,38 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         self.assertTrue(badge_ts[0]["style"]["bold"])
         self.assertFalse(badge_ts[1]["style"]["bold"])
 
+    def test_11_verified_runbook_screenshots_exposed_per_blog(self) -> None:
+        """Every pattern blog's /api/blog-assets/<slug> must expose all verified step-by-step runbook screenshots."""
+        pattern_slugs = (
+            "pattern-a-pooled",
+            "pattern-b-sovereign-silo",
+            "pattern-c-hybrid-psc",
+            "decision-guide-agentic-triad",
+        )
+        total_expected = 0
+        for slug in pattern_slugs:
+            st, _, raw = self._get(f"/api/blog-assets/{slug}")
+            self.assertEqual(st, 200)
+            data = json.loads(raw.decode("utf-8"))
+            rb_shots = data.get("runbookScreenshots") or []
+            self.assertGreaterEqual(len(rb_shots), 19, f"{slug} must expose >=19 step-by-step runbook screenshots")
+            self.assertTrue(
+                str(data.get("runbookSlidesEditUrl", "")).startswith("https://docs.google.com/presentation/d/"),
+                f"{slug} missing canonical runbookSlidesEditUrl",
+            )
+            total_expected += len(rb_shots)
+            for sh in rb_shots:
+                self.assertTrue(sh.get("verifiedProvenance"), f"Unverified runbook shot: {sh.get('relPath')}")
+                self.assertTrue(str(sh.get("liveConsoleUrl", "")).startswith("https://"))
+                st_img, _, img_bytes = self._get(sh["imageUrl"])
+                self.assertEqual(st_img, 200, f"Runbook shot HTTP error: {sh['imageUrl']}")
+                self.assertTrue(img_bytes.startswith(b"\x89PNG\r\n\x1a\n"))
+
+        st_all, _, raw_all = self._get("/api/blog-assets/all")
+        self.assertEqual(st_all, 200)
+        all_data = json.loads(raw_all.decode("utf-8"))
+        self.assertEqual(len(all_data.get("runbookScreenshots") or []), total_expected)
+
 
 if __name__ == "__main__":
     unittest.main()

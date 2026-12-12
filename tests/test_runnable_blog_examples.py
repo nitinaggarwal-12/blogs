@@ -309,6 +309,26 @@ class TestRunnableBlogExamples(unittest.TestCase):
         with self.assertRaises(PermissionError):
             p4_core.verify_es256_context_token(tok4, public_key_pem=pub_pem, expected_audience="mcp://wrong/aud")
 
+        # 3. Lock live Vertex AI Gemini 3.5 Flash default (zero retired gemini-2.5-flash) & fail-closed Pattern A verify.sh
+        for rel in (
+            "pattern-a-pooled/app/main.py",
+            "pattern-a-pooled/terraform/variables.tf",
+            "pattern-a-pooled/baseline-5hop/app/main.py",
+            "pattern-b-sovereign-silo/app/main.py",
+            "pattern-b-sovereign-silo/terraform/variables.tf",
+            "pattern-c-hybrid-psc/app/main.py",
+            "pattern-c-hybrid-psc/terraform/variables.tf",
+            "decision-guide-agentic-triad/app/main.py",
+            "decision-guide-agentic-triad/terraform/variables.tf",
+        ):
+            txt = (EXAMPLES_DIR / rel).read_text(encoding="utf-8")
+            self.assertNotIn("gemini-2.5-flash", txt, f"{rel} must not default to retired gemini-2.5-flash")
+            self.assertIn("gemini-3.5-flash", txt, f"{rel} must default to live gemini-3.5-flash")
+        pa_verify = (EXAMPLES_DIR / "pattern-a-pooled/verify.sh").read_text(encoding="utf-8")
+        self.assertIn('.row_count == 2', pa_verify, "Pattern A verify.sh TEST 2 must assert row_count == 2 fail-closed")
+        eval_cli = (ROOT_DIR / "scripts/eval_live_deployment.py").read_text(encoding="utf-8")
+        self.assertIn("gemini-3.1-pro-preview", eval_cli, "eval_live_deployment.py must use orthogonal Pro LLM judge")
+
         # 3. Prod overlays, monitoring SLOs, plugin cache, and live eval script
         for stack in ("pattern-a-pooled", "pattern-b-sovereign-silo", "pattern-c-hybrid-psc", "decision-guide-agentic-triad"):
             sdir = EXAMPLES_DIR / stack

@@ -17,5 +17,5 @@ variable "image_uri" {
 variable "model_name" {
   description = "Vertex AI Gemini model ID invoked at Hop 3."
   type        = string
-  default     = "gemini-2.5-flash"
+  default     = "gemini-3.5-flash"
 }

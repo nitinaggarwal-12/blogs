@@ -41,7 +41,7 @@ VPC_SC_ENABLED = os.environ.get("VPC_SC_ENABLED", "0").strip().lower() in ("1", 
 CLOUD_RUN_INGRESS = os.environ.get("CLOUD_RUN_INGRESS", "INGRESS_TRAFFIC_ALL")
 STRICT_JWT_TENANT_BINDING = os.environ.get("STRICT_JWT_TENANT_BINDING", "0").strip().lower() in ("1", "true", "yes")
 ENABLE_LIVE_GEMINI = os.environ.get("ENABLE_LIVE_GEMINI", "0").strip().lower() in ("1", "true", "yes")
-VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-2.5-flash")
+VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-3.5-flash")
 EXPECTED_OIDC_AUDIENCE = os.environ.get("EXPECTED_OIDC_AUDIENCE", "")
 
 try:
@@ -137,7 +137,7 @@ def _enforce_sovereign_tenant_claim(claims: dict[str, Any]) -> str:
 
 
 def _call_regional_vertex_gemini(prompt: str, rows: list[dict[str, Any]], gcs_text: str) -> dict[str, Any]:
-    """Call Vertex AI Gemini strictly in the sovereign REGION (never global fallback to protect data residency)."""
+    """Call Vertex AI Gemini strictly inside the sovereign jurisdiction (regional or us/eu residency — never global)."""
     creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
     creds.refresh(_AUTH_REQ)
     lines = [f"- {r.get('record_id')}: {r.get('regulatory_scope')} | {r.get('payload_summary')}" for r in rows[:10]]
@@ -148,28 +148,40 @@ def _call_regional_vertex_gemini(prompt: str, rows: list[dict[str, Any]], gcs_te
     )
     payload = {
         "contents": [{"role": "user", "parts": [{"text": full_prompt}]}],
-        "generationConfig": {"maxOutputTokens": 256, "temperature": 0.1},
+        "generationConfig": {
+            "maxOutputTokens": 512,
+            "temperature": 0.1,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }
-    url = f"https://{REGION}-aiplatform.googleapis.com/v1/projects/{PROJECT_ID}/locations/{REGION}/publishers/google/models/{VERTEX_MODEL}:generateContent"
+    residency_loc = "us" if REGION.startswith("us-") else ("eu" if REGION.startswith("europe-") else REGION)
+    # Sovereign residency rule: try single region first, then jurisdiction multi-region (us/eu) — NEVER global
+    candidates = [REGION] + ([residency_loc] if residency_loc != REGION else [])
+    headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
+    last_code = 0
     with httpx.Client(timeout=20.0) as http:
-        res = http.post(url, headers={"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}, json=payload)
-    if res.status_code != 200:
-        raise HTTPException(status_code=502, detail={"code": "SOVEREIGN_VERTEX_AI_UNAVAILABLE", "http_status": res.status_code})
-    body = res.json()
-    cands = body.get("candidates") or []
-    parts = (cands[0].get("content") or {}).get("parts") or [] if cands else []
-    text = " ".join(str(p.get("text", "")) for p in parts if isinstance(p, dict)).strip()
-    text = _IBAN_RE.sub("[REDACTED_IBAN]", _SSN_RE.sub("[REDACTED_SSN]", text))
-    usage = body.get("usageMetadata") or {}
-    return {
-        "mode": "live_regional_vertex_gemini",
-        "model_used": f"{REGION}/{VERTEX_MODEL}",
-        "residency_pinned_region": REGION,
-        "answer": text or "[Empty candidate]",
-        "input_tokens": int(usage.get("promptTokenCount", 0)),
-        "cached_tokens": int(usage.get("cachedContentTokenCount", 0)),
-        "output_tokens": int(usage.get("candidatesTokenCount", 0)),
-    }
+        for loc in candidates:
+            host = "aiplatform.googleapis.com" if loc in ("us", "eu") else f"{loc}-aiplatform.googleapis.com"
+            url = f"https://{host}/v1/projects/{PROJECT_ID}/locations/{loc}/publishers/google/models/{VERTEX_MODEL}:generateContent"
+            res = http.post(url, headers=headers, json=payload)
+            if res.status_code == 200:
+                body = res.json()
+                cands = body.get("candidates") or []
+                parts = (cands[0].get("content") or {}).get("parts") or [] if cands else []
+                text = " ".join(str(p.get("text", "")) for p in parts if isinstance(p, dict)).strip()
+                text = _IBAN_RE.sub("[REDACTED_IBAN]", _SSN_RE.sub("[REDACTED_SSN]", text))
+                usage = body.get("usageMetadata") or {}
+                return {
+                    "mode": "live_regional_vertex_gemini",
+                    "model_used": f"{loc}/{VERTEX_MODEL}",
+                    "residency_pinned_region": loc,
+                    "answer": text or "[Empty candidate]",
+                    "input_tokens": int(usage.get("promptTokenCount", 0)),
+                    "cached_tokens": int(usage.get("cachedContentTokenCount", 0)),
+                    "output_tokens": int(usage.get("candidatesTokenCount", 0)),
+                }
+            last_code = res.status_code
+    raise HTTPException(status_code=502, detail={"code": "SOVEREIGN_VERTEX_AI_UNAVAILABLE", "http_status": last_code})
 
 
 @app.get("/health")

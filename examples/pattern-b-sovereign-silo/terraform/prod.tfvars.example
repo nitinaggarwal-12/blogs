@@ -12,5 +12,5 @@ sovereign_tenant_id        = "finvault"
 strict_jwt_tenant_binding  = true
 idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\"}"
 enable_live_gemini         = true
-vertex_model               = "gemini-2.5-flash"
+vertex_model               = "gemini-3.5-flash"
 enable_monitoring_alerts   = true

@@ -10,5 +10,5 @@ route_spoke_via_psc        = true
 strict_jwt_tenant_binding  = true
 idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\",\"https://login.microsoftonline.com/retailstream-tenant-guid/v2.0\":\"retailstream\"}"
 enable_live_gemini         = true
-vertex_model               = "gemini-2.5-flash"
+vertex_model               = "gemini-3.5-flash"
 enable_monitoring_alerts   = true

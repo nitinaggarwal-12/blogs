@@ -4,22 +4,27 @@
 **Public Mirror (Zero-Auth 1-Click):** [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/nitinaggarwal-12/blogs&cloudshell_working_dir=examples/pattern-c-hybrid-psc)  
 **Internal Org (`cloud-ai-fde`, run `gh auth login` once if prompted):** [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/pattern-c-hybrid-psc)
 
-Self-contained, **zero-modification** deployment for [Blog 4: Pattern C — Dynamic Hybrid Hub-and-Spoke](../../blogs/pattern-c-hybrid-psc.md).
+Self-contained, **zero-modification** deployment for [Part 3: Pattern C — Dynamic Hybrid Hub-and-Spoke](../../blogs/pattern-c-hybrid-psc.md).
 
 ## What Gets Deployed
 - **Two Isolated VPCs (Zero VPC Peering):** Central Hub VPC (`10.10.0.0/20`) and Enterprise Spoke VPC (`10.140.0.0/24`) — runs in a **single** GCP project by default (or pass `SPOKE_PROJECT_ID=<other-project>` for cross-project spokes).
-- **Real Unidirectional Private Service Connect (PSC):** Spoke Serverless NEG → Regional Internal Application Load Balancer → `/28` PSC NAT Subnet & Producer Service Attachment (`ACCEPT_MANUAL`) → Hub PSC Consumer Endpoint.
-- **Zero-Downtime Firestore Routing Table:** Named Firestore DB (`cymbal-hybrid-router-<id>`) + 3 authenticated Cloud Run Gen2 services (`hub-router`, `shared-pool`, `enterprise-spoke`).
+- **Real Unidirectional Private Service Connect (PSC) Data Plane:** `hub-router` attaches Direct VPC Egress (`PRIVATE_RANGES_ONLY`) onto `hub-vpc` and routes promoted Enterprise Spoke turns directly through the Hub PSC consumer IP (`10.10.0.2`) → Spoke `/28` PSC NAT & Producer Service Attachment (`ACCEPT_MANUAL`) → Regional Internal Application Load Balancer → Serverless NEG → private `enterprise-spoke` (`INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER`).
+- **Asymmetric Cloud KMS `ES256` (`EC_SIGN_P256_SHA256`) Context Signing:** Zero plaintext shared signing secrets — `hub-router` signs `X-Tenant-Context` via Cloud KMS (`roles/cloudkms.signerVerifier`), while `shared-pool` and `enterprise-spoke` verify signatures with public keys only (`roles/cloudkms.publicKeyViewer`).
+- **Zero-Downtime Firestore Routing Table & Live Gemini / Monitoring Opt-In:** Named Firestore DB (`cymbal-hybrid-router-<id>`), idempotent `/v1/admin/reset`, opt-in `ENABLE_LIVE_GEMINI=1`, and opt-in Cloud Monitoring 5xx SLO alerts (`ENABLE_MONITORING_ALERTS=1`).
 
 ## Quickstart (Zero Code Edits)
 
 ```bash
-./deploy.sh    # Auto-detects active gcloud project, builds image, provisions VPC/PSC + Cloud Run (~4 min)
-./verify.sh    # Proves BEFORE (shared_pool) -> atomic Firestore CAS promotion -> AFTER (enterprise_spoke)
-./destroy.sh   # Cleanly removes all billable resources
+./deploy.sh                                                          # Auto-detects active gcloud project, builds image, provisions VPC/PSC + KMS ES256 + Cloud Run (~4 min)
+ENABLE_LIVE_GEMINI=1 ENABLE_MONITORING_ALERTS=1 ./deploy.sh          # Production opt-in: live Vertex AI Gemini + 5xx SLO alerting
+./verify.sh                                                          # Idempotently proves BEFORE (shared_pool) -> atomic Firestore CAS promotion -> AFTER (enterprise_spoke over PSC + KMS ES256)
+python3 -B ../../scripts/eval_live_deployment.py --stack pattern-c-hybrid-psc --with-llm-judge  # Live E1-E5 prod evals
+./destroy.sh                                                         # Cleanly removes all billable resources
 ```
+
+> **Production Hardening:** Copy `terraform/prod.tfvars.example` and `terraform/backend.tf.gcs.example` (or export `TF_STATE_BUCKET=<bucket>`).
 
 ## Live Google Cloud Console Execution Proof
 
-![Live Google Cloud Private Service Connect published service overview provisioned by Blog 4 Terraform deployment](../../screenshots/verified-cloud-console/exec_pattern_c_psc_service_attachment.png)
+![Live Google Cloud Private Service Connect published service overview provisioned by Part 3 Terraform deployment](../../screenshots/verified-cloud-console/exec_pattern_c_psc_service_attachment.png)
 *Live Google Cloud Network Services Console verification after running `./deploy.sh && ./verify.sh`, showing the Private Service Connect service attachment (`Connected forwarding rules: 1`, `NAT IP addresses in use: 1`, `Accept manually`, `/28` NAT subnet).*

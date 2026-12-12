@@ -57,7 +57,7 @@ variable "enable_live_gemini" {
 variable "vertex_model" {
   description = "Vertex AI Gemini model ID used when enable_live_gemini = true."
   type        = string
-  default     = "gemini-2.5-flash"
+  default     = "gemini-3.5-flash"
 }
 
 variable "enable_monitoring_alerts" {

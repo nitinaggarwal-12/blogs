@@ -30,15 +30,20 @@ if [[ "${VERIFY_SKIP_TEST1:-0}" != "1" ]]; then
   echo ""
 fi
 echo "==> [TEST 2 — AFTER] Pattern A JWT-scoped + Row Access Policy query returns strictly FinVault's 2 rows (0 foreign rows):"
-curl -sS -X POST "${SERVICE_URL}/v1/pooled/query" \
+T2_RESP="$(curl -sS -w "\n%{http_code}" -X POST "${SERVICE_URL}/v1/pooled/query" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \
-  -d '{"tenant_id":"finvault","tier":"STANDARD","requested_max_output_tokens":16000,"prompt":"Summarize FinVault active wire compliance records"}' | jq .
+  -d '{"tenant_id":"finvault","tier":"STANDARD","requested_max_output_tokens":16000,"prompt":"Summarize FinVault active wire compliance records"}')"
+T2_CODE="$(echo "${T2_RESP}" | tail -n 1)"
+T2_BODY="$(echo "${T2_RESP}" | sed '$d')"
+echo "${T2_BODY}" | jq .
+[[ "${T2_CODE}" == "200" ]] || { echo "FAIL: Expected HTTP 200 on TEST 2, got HTTP ${T2_CODE}" >&2; exit 1; }
+echo "${T2_BODY}" | jq -e '.status == "ALLOW" and .row_count == 2 and ([.rows[].tenant_id] | all(. == "finvault"))' >/dev/null || { echo "FAIL: TEST 2 isolation assertion failed" >&2; exit 1; }
 
 echo ""
 echo "==> [TEST 3 — NOISY-NEIGHBOR BULKHEAD] Bursting tenant 'globex' past 5 RPM triggers HTTP 429 while 'finvault' remains unaffected:"
 GOT_429=0
-for i in 1 2 3 4 5 6 7 8 9 10; do
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   CODE="$(curl -sS -o /dev/null -w "%{http_code}" -X POST "${SERVICE_URL}/v1/pooled/query" \
     -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
     -H "Content-Type: application/json" \

@@ -552,12 +552,15 @@
           <div class="page-meta-inline">
             <span id="stat-shots">0 Screenshots</span>
             <span aria-hidden="true">&middot;</span>
+            <span id="stat-runbook">0 Step-by-Step Shots</span>
+            <span aria-hidden="true">&middot;</span>
             <span id="stat-verified">0 Before &rarr; After Pairs</span>
             <span aria-hidden="true">&middot;</span>
             <span id="stat-diags">0 Diagrams</span>
           </div>
         </div>
         <div class="control-group">
+          <a id="btn-open-runbook-slides" class="btn btn-xs btn-green hidden" href="#" target="_blank" rel="noopener noreferrer">&#128216; Live Runbook Slides &#8599;</a>
           <button type="button" id="mode-side" class="btn btn-xs active">2-Column Grid</button>
           <button type="button" id="mode-slider" class="btn btn-xs hidden">Interactive Split Slider</button>
           <button type="button" id="mode-single" class="btn btn-xs">Full-Width Stack</button>
@@ -573,6 +576,8 @@
     </section>
 
     <section id="blog-meet-recording-slot" data-blog-meet-slot="1" data-blog-slug="__BLOG_SLUG__" aria-label="Live Technical Implementation Meet Recording"></section>
+
+    <section id="runbook-section" class="pairs-container hidden" aria-label="Zero-to-Hero Step-by-Step Live Execution Screenshots"></section>
 
     <section id="pairs-container" class="pairs-container" aria-label="Blog Screenshots Gallery"></section>
   </main>
@@ -609,6 +614,7 @@
       let payloadData = null;
       let displayMode = 'side';
       let activeProvider = 'all';
+      let activeRunbookPhase = 'all';
       let flatShots = [];
       let lightboxIndex = 0;
 
@@ -620,12 +626,15 @@
       const elSwitcher = document.getElementById('blog-switcher');
       const elFilter = document.getElementById('shot-filter-input');
       const elStatShots = document.getElementById('stat-shots');
+      const elStatRunbook = document.getElementById('stat-runbook');
       const elStatVerified = document.getElementById('stat-verified');
       const elStatDiags = document.getElementById('stat-diags');
+      const elBtnRunbookSlides = document.getElementById('btn-open-runbook-slides');
       const elProviderRow = document.getElementById('provider-filter-row');
       const elModeSide = document.getElementById('mode-side');
       const elModeSlider = document.getElementById('mode-slider');
       const elModeSingle = document.getElementById('mode-single');
+      const elRunbookSection = document.getElementById('runbook-section');
       const elContainer = document.getElementById('pairs-container');
       const elToast = document.getElementById('toast-stack');
 
@@ -1038,17 +1047,175 @@
         });
       }
 
+      function buildRunbookStepCard(shot, showBlogPill) {
+        const card = makeEl('article', 'console-card');
+        card.setAttribute('data-testid', 'runbook-shot-' + shot.blogSlug + '-' + shot.fileName);
+
+        const hdr = makeEl('div', 'console-card-hdr');
+        const badgeRow = makeEl('div', 'console-meta-row');
+        badgeRow.appendChild(makeEl('span', 'pill pill-blue', shot.stepLabel || 'Step'));
+        badgeRow.appendChild(makeEl('span', 'pill pill-purple', shot.phase || 'Live Step'));
+        if (showBlogPill && shot.blogLabel) {
+          badgeRow.appendChild(makeEl('span', 'pill pill-green', shot.blogLabel));
+        }
+        if (shot.verifiedProvenance) {
+          badgeRow.appendChild(makeEl('span', 'pill pill-green', '✅ Verified · ' + (shot.resolution || '2880×1620')));
+        }
+        hdr.appendChild(badgeRow);
+
+        const h3 = makeEl('h3', 'console-card-title', shot.title || shot.product || shot.fileName);
+        h3.style.marginTop = '4px';
+        hdr.appendChild(h3);
+
+        const metaRow = makeEl('div', 'console-meta-row');
+        if (shot.provider) metaRow.appendChild(makeEl('span', 'pill', '☁ ' + shot.provider));
+        if (shot.sha256Short) metaRow.appendChild(makeEl('span', 'pill', 'SHA-256: ' + shot.sha256Short));
+        hdr.appendChild(metaRow);
+        card.appendChild(hdr);
+
+        const actBar = makeEl('div', 'console-actions-bar');
+        const leftActs = makeEl('div', 'control-group');
+        if (shot.liveConsoleUrl) {
+          const aLive = makeEl('a', 'btn btn-xs btn-primary', '🌐 Open Origin ↗');
+          aLive.setAttribute('href', safeHref(shot.liveConsoleUrl));
+          aLive.setAttribute('target', '_blank');
+          aLive.setAttribute('rel', 'noopener noreferrer');
+          leftActs.appendChild(aLive);
+        }
+
+        const rightActs = makeEl('div', 'control-group');
+        const btnZoom = makeEl('button', 'btn btn-xs', '🔍 Zoom');
+        btnZoom.setAttribute('type', 'button');
+        btnZoom.addEventListener('click', function () {
+          const i = flatShots.findIndex(function (x) { return x.imageUrl === shot.imageUrl; });
+          openLightboxAt(i >= 0 ? i : 0);
+        });
+        const aOpen = makeEl('a', 'btn btn-xs', '↗ Full Size');
+        aOpen.setAttribute('href', safeHref(shot.imageUrl));
+        aOpen.setAttribute('target', '_blank');
+        aOpen.setAttribute('rel', 'noopener noreferrer');
+        const btnCopy = makeEl('button', 'btn btn-xs', '📋 Copy');
+        btnCopy.setAttribute('type', 'button');
+        btnCopy.addEventListener('click', function () { copyUrl(shot.imageUrl, shot.fileName); });
+        const aDl = makeEl('a', 'btn btn-xs', '⬇ Download');
+        aDl.setAttribute('href', safeHref(shot.imageUrl));
+        aDl.setAttribute('download', shot.fileName);
+        rightActs.appendChild(btnZoom);
+        rightActs.appendChild(aOpen);
+        rightActs.appendChild(btnCopy);
+        rightActs.appendChild(aDl);
+
+        actBar.appendChild(leftActs);
+        actBar.appendChild(rightActs);
+        card.appendChild(actBar);
+
+        const wrap = makeEl('div', 'console-img-wrap');
+        const img = document.createElement('img');
+        img.className = 'console-img';
+        img.setAttribute('src', safeHref(shot.imageUrl));
+        img.setAttribute('alt', shot.alt || shot.fileName);
+        img.setAttribute('loading', 'eager');
+        img.addEventListener('click', function () {
+          const i = flatShots.findIndex(function (x) { return x.imageUrl === shot.imageUrl; });
+          openLightboxAt(i >= 0 ? i : 0);
+        });
+        wrap.appendChild(img);
+        card.appendChild(wrap);
+
+        card.appendChild(makeEl('div', 'console-caption', shot.caption || shot.title || shot.fileName));
+        return card;
+      }
+
+      function renderRunbookSection(runbookShots, blog, q) {
+        elRunbookSection.replaceChildren();
+        if (!runbookShots || !runbookShots.length) {
+          elRunbookSection.classList.add('hidden');
+          return false;
+        }
+        elRunbookSection.classList.remove('hidden');
+
+        const panel = makeEl('div', 'pair-card');
+        panel.setAttribute('data-testid', 'verified-runbook-screenshots-section');
+
+        const hdr = makeEl('div', 'pair-header');
+        const left = makeEl('div', 'control-group');
+        left.appendChild(makeEl('span', 'pill pill-green', 'ZERO-TO-HERO LIVE RUNBOOK CAPTURES'));
+        left.appendChild(makeEl('h2', 'pair-title', 'End-to-End Step-by-Step Live Execution Screenshots (' + runbookShots.length + ' Verified Retina Screenshots)'));
+        const right = makeEl('div', 'control-group');
+        if (payloadData.runbookSlidesEditUrl) {
+          const aRb = makeEl('a', 'btn btn-xs btn-green', '📘 Open Live Runbook Slides' + (payloadData.runbookSlideCount ? (' (' + payloadData.runbookSlideCount + ')') : '') + ' ↗');
+          aRb.setAttribute('href', safeHref(payloadData.runbookSlidesEditUrl));
+          aRb.setAttribute('target', '_blank');
+          aRb.setAttribute('rel', 'noopener noreferrer');
+          right.appendChild(aRb);
+        }
+        hdr.appendChild(left);
+        hdr.appendChild(right);
+        panel.appendChild(hdr);
+
+        // Phase filter pills inside the runbook section
+        const phaseBar = makeEl('div', 'console-actions-bar');
+        const phaseGroup = makeEl('div', 'control-group');
+        const phaseCounts = new Map();
+        runbookShots.forEach(function (s) {
+          const ph = s.phase || 'Live Step';
+          phaseCounts.set(ph, (phaseCounts.get(ph) || 0) + 1);
+        });
+        const allPhBtn = makeEl('button', 'btn btn-xs' + (activeRunbookPhase === 'all' ? ' active' : ''), 'All Steps (' + runbookShots.length + ')');
+        allPhBtn.setAttribute('type', 'button');
+        allPhBtn.addEventListener('click', function () { activeRunbookPhase = 'all'; renderPage(); });
+        phaseGroup.appendChild(allPhBtn);
+        phaseCounts.forEach(function (cnt, ph) {
+          const b = makeEl('button', 'btn btn-xs' + (activeRunbookPhase === ph ? ' active' : ''), ph + ' (' + cnt + ')');
+          b.setAttribute('type', 'button');
+          b.addEventListener('click', function () { activeRunbookPhase = ph; renderPage(); });
+          phaseGroup.appendChild(b);
+        });
+        phaseBar.appendChild(phaseGroup);
+        panel.appendChild(phaseBar);
+
+        const filtered = runbookShots.filter(function (s) {
+          if (activeRunbookPhase !== 'all' && (s.phase || '') !== activeRunbookPhase) return false;
+          if (activeProvider !== 'all' && (s.provider || '') !== activeProvider) return false;
+          if (!q) return true;
+          const hay = [
+            s.stepLabel, s.phase, s.blogLabel, s.title, s.caption, s.provider, s.fileName, s.sha256, s.resourceLabel
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const bodyWrap = makeEl('div', '');
+        bodyWrap.style.padding = '16px 18px';
+        bodyWrap.style.background = '#f8fafc';
+        if (filtered.length > 0) {
+          const grid = makeEl('div', displayMode === 'single' ? 'console-grid single-col' : 'console-grid');
+          grid.setAttribute('data-testid', 'verified-runbook-screenshots-grid');
+          const showBlogPill = blog.slug === 'all';
+          filtered.forEach(function (shot) {
+            grid.appendChild(buildRunbookStepCard(shot, showBlogPill));
+          });
+          bodyWrap.appendChild(grid);
+        } else {
+          bodyWrap.appendChild(makeEl('div', 'console-caption', 'No step-by-step runbook screenshots match the current filter.'));
+        }
+        panel.appendChild(bodyWrap);
+        elRunbookSection.appendChild(panel);
+        return filtered.length > 0;
+      }
+
       function renderPage() {
         if (!payloadData) return;
         const blog = payloadData.blog;
         const stats = payloadData.stats || {};
         const q = (elFilter.value || '').trim().toLowerCase();
         const allShots = payloadData.screenshots || [];
+        const runbookShots = payloadData.runbookScreenshots || [];
         const beforeAfterPairs = payloadData.beforeAfterPairs || [];
         const standaloneShots = allShots.filter(function (s) { return !s.isPairMember; });
         const hasCapturedPair = beforeAfterPairs.some(function (p) { return p.before && p.after; });
+        const totalShotCount = (stats.totalScreenshotCount !== undefined) ? stats.totalScreenshotCount : (allShots.length + runbookShots.length);
 
-        document.title = blog.wsKey + ' Before/After Screenshots — ' + blog.title;
+        document.title = blog.wsKey + ' Live Screenshots & Runbook Proofs — ' + blog.title;
         elBack.setAttribute('href', safeHref(blog.blogPortalUrl));
         const partLabelMap = { PATTERN_A: 'Part 1 · Pattern A', PATTERN_B: 'Part 2 · Pattern B', PATTERN_C: 'Part 3 · Pattern C', DECISION_GUIDE: 'Part 4 · Decision Guide', ATLAS: 'Proofs Atlas', ALL: 'Blog Series' };
         const friendlyBack = partLabelMap[blog.wsKey] || blog.wsKey;
@@ -1061,14 +1228,22 @@
         const elShotActive = document.getElementById('link-screenshots-active');
         if (elShotActive) {
           elShotActive.setAttribute('href', safeHref(blog.screenshotsPageUrl || window.location.pathname));
-          elShotActive.textContent = 'Screenshots (' + (stats.screenshotCount || 0) + ')';
+          elShotActive.textContent = 'Screenshots (' + totalShotCount + ')';
         }
 
-        elStatShots.textContent = (stats.screenshotCount || 0) + ' Live Screenshots';
+        elStatShots.textContent = totalShotCount + ' Verified Screenshots';
+        elStatRunbook.textContent = runbookShots.length + ' Step-by-Step Runbook Captures';
         const capPairs = stats.capturedBeforeAfterPairCount || 0;
         const totPairs = stats.beforeAfterPairCount || beforeAfterPairs.length;
         elStatVerified.textContent = '✅ ' + capPairs + '/' + totPairs + ' Before → After Pairs';
-        elModeSide.textContent = 'Side-by-Side (Before vs. After)';
+        if (payloadData.runbookSlidesEditUrl) {
+          elBtnRunbookSlides.setAttribute('href', safeHref(payloadData.runbookSlidesEditUrl));
+          elBtnRunbookSlides.textContent = '📘 Live Runbook Slides' + (payloadData.runbookSlideCount ? (' (' + payloadData.runbookSlideCount + ')') : '') + ' ↗';
+          elBtnRunbookSlides.classList.remove('hidden');
+        } else {
+          elBtnRunbookSlides.classList.add('hidden');
+        }
+        elModeSide.textContent = '2-Column / Side-by-Side';
         if (hasCapturedPair) {
           elModeSlider.classList.remove('hidden');
         } else {
@@ -1087,16 +1262,17 @@
           elSwitcher.appendChild(a);
         });
 
-        renderProviderPills(allShots);
+        renderProviderPills(allShots.concat(runbookShots));
 
         elModeSide.classList.toggle('active', displayMode === 'side');
         elModeSlider.classList.toggle('active', displayMode === 'slider');
         elModeSingle.classList.toggle('active', displayMode === 'single');
 
-        flatShots = allShots;
+        flatShots = runbookShots.concat(allShots);
+        const renderedRunbook = renderRunbookSection(runbookShots, blog, q);
         elContainer.replaceChildren();
 
-        let renderedAny = false;
+        let renderedAny = renderedRunbook;
 
         // 1. Primary Side-by-Side BEFORE -> AFTER Issue-Resolution Pairs (Captured + Live CLI-Verified GCP Console)
         if (beforeAfterPairs.length > 0) {

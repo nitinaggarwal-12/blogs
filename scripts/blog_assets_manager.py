@@ -967,6 +967,158 @@ def _load_verified_provenance_map() -> Dict[str, Dict[str, Any]]:
     return out
 
 
+_RUNBOOK_SLUGS_ORDER: Tuple[str, ...] = (
+    "pattern-a-pooled",
+    "pattern-b-sovereign-silo",
+    "pattern-c-hybrid-psc",
+    "decision-guide-agentic-triad",
+)
+
+
+def _load_runbook_slide_meta(slug: str) -> Tuple[str, int]:
+    """Reads canonical runbookSlidesEditUrl and runbookSlideCount from slides/cloud_viewer_manifest.json."""
+    manifest_path = ROOT_DIR / "slides" / "cloud_viewer_manifest.json"
+    if not manifest_path.is_file():
+        return "", 0
+    ws_key = (BLOG_BY_SLUG.get(slug) or {}).get("wsKey", "")
+    if not ws_key:
+        return "", 0
+    try:
+        doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+        entry = (doc.get("slides") or {}).get(ws_key) or {}
+        url = str(entry.get("runbookSlidesEditUrl") or "").strip()
+        cnt = int(entry.get("runbookSlideCount") or 0)
+        return url, cnt
+    except Exception:
+        return "", 0
+
+
+def _runbook_phase_for_step(step_num: int) -> str:
+    if step_num <= 4:
+        return "Sign In & Setup"
+    if step_num <= 8:
+        return "IaC & Live Deploy"
+    if step_num <= 14:
+        return "Isolation & Before/After Proofs"
+    if step_num <= 19:
+        return "Audit, Evals & Teardown"
+    return "Live Prod Evals & Hardening"
+
+
+def _load_runbook_screenshots(clean_slug: str, host_origin: str = "") -> List[Dict[str, Any]]:
+    """Loads every verified step-by-step live runbook Retina screenshot for a blog (or all blogs)."""
+    if clean_slug == "all":
+        target_slugs = list(_RUNBOOK_SLUGS_ORDER)
+    elif clean_slug in _RUNBOOK_SLUGS_ORDER:
+        target_slugs = [clean_slug]
+    else:
+        return []
+
+    out: List[Dict[str, Any]] = []
+    for blog_ord, tslug in enumerate(target_slugs):
+        rb_dir = ROOT_DIR / "screenshots" / "verified-runbooks" / tslug
+        prov_path = rb_dir / "screenshot_provenance.json"
+        if not prov_path.is_file():
+            continue
+        try:
+            doc = json.loads(prov_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        blog_label = (BLOG_BY_SLUG.get(tslug) or {}).get("shortLabel") or tslug
+        blog_items: List[Tuple[int, str, Dict[str, Any]]] = []
+        for entry in doc.get("entries", []):
+            rel_file = str(entry.get("relFile") or "").strip().lstrip("/")
+            if not rel_file:
+                continue
+            full_file = rb_dir / rel_file
+            if not full_file.is_file() or full_file.is_symlink():
+                continue
+            try:
+                _assert_within_dir(rb_dir, full_file)
+            except ValueError:
+                continue
+            raw_bytes = full_file.read_bytes()
+            actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+            w, h = _read_png_dimensions(full_file)
+            res_label = f"{w}×{h}" if (w > 0 and h > 0) else "2880×1620"
+            fname = full_file.name
+            rel_path = f"screenshots/verified-runbooks/{tslug}/{rel_file}"
+            url_path = "/" + rel_path
+            full_url = f"{host_origin}{url_path}" if host_origin else url_path
+            note = str(entry.get("note") or "").strip().replace("`", "")
+            m_note = re.search(r"\bStep\s+(\d+)\b", note, flags=re.IGNORECASE)
+            m_fname = re.search(r"step_(\d+)_", fname, flags=re.IGNORECASE)
+            if m_note:
+                step_num = int(m_note.group(1))
+            elif m_fname:
+                step_num = int(m_fname.group(1))
+            else:
+                step_num = 99
+            prov_sha = str(entry.get("sha256") or "")
+            verified_prov = bool(
+                prov_sha
+                and actual_sha == prov_sha
+                and entry.get("captureMethod") in ("cdp_live", "user_uploaded")
+                and entry.get("isSecureContext") is True
+            )
+            origin_url = _strip_authuser_from_url(str(entry.get("canonicalOriginUrl") or ""))
+            hostname = str(entry.get("hostname") or "")
+            if "shell.cloud.google.com" in hostname:
+                provider = "Google Cloud Shell"
+                provider_tag = "gcp"
+            elif "console.cloud.google.com" in hostname:
+                provider = "Google Cloud Console"
+                provider_tag = "gcp"
+            elif "databricks" in hostname:
+                provider = "Databricks Cloud SaaS"
+                provider_tag = "saas"
+            else:
+                provider = hostname or "Live Cloud UI"
+                provider_tag = "gcp"
+
+            title_clean = re.sub(r"^Step\s+\d+\s*:\s*", "", note, flags=re.IGNORECASE).strip() or fname
+            step_label = f"Step {step_num:02d}" if step_num < 99 else "Step"
+            phase_label = _runbook_phase_for_step(step_num)
+            rec = {
+                "blogSlug": tslug,
+                "blogLabel": blog_label,
+                "blogOrder": blog_ord,
+                "stepNumber": step_num,
+                "stepLabel": step_label,
+                "saasId": f"{step_label}",
+                "phase": phase_label,
+                "fileName": fname,
+                "relPath": rel_path,
+                "imageUrl": url_path,
+                "fullImageUrl": full_url,
+                "product": f"{step_label}: {title_clean}",
+                "title": title_clean,
+                "caption": note or title_clean,
+                "alt": note or title_clean,
+                "provider": provider,
+                "providerTag": provider_tag,
+                "resourceLabel": str(entry.get("pageTitle") or hostname).replace("`", ""),
+                "projectOrAccount": hostname,
+                "liveConsoleUrl": origin_url,
+                "hostname": hostname,
+                "category": phase_label,
+                "verifiedProvenance": verified_prov,
+                "captureMethod": str(entry.get("captureMethod") or "cdp_live"),
+                "capturedAt": str(entry.get("capturedAt") or ""),
+                "sha256": actual_sha,
+                "sha256Short": actual_sha[:12],
+                "sizeBytes": len(raw_bytes),
+                "width": w,
+                "height": h,
+                "resolution": res_label,
+            }
+            blog_items.append((step_num, fname, rec))
+        blog_items.sort(key=lambda t: (t[0], t[1]))
+        for _, _, rec in blog_items:
+            out.append(rec)
+    return out
+
+
 def _enrich_screenshots(raw_shots: List[Dict[str, str]], host_origin: str = "") -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     items: List[Dict[str, Any]] = []
     pair_map: Dict[str, Dict[str, Any]] = {}
@@ -1181,6 +1333,8 @@ def get_blog_assets(slug: str, host_origin: str = "", runtime_dir: Optional[Path
 
     shots_items, shot_pairs = _enrich_screenshots(raw_shots, host_origin=host_origin)
     shots_by_name = {s.get("fileName", ""): s for s in shots_items}
+    runbook_shots = _load_runbook_screenshots(clean_slug, host_origin=host_origin)
+    runbook_slides_url, runbook_slide_count = _load_runbook_slide_meta(clean_slug)
 
     # Build structured BEFORE -> AFTER resolution pairs for this blog/workstream
     before_after_pairs: List[Dict[str, Any]] = []
@@ -1297,6 +1451,9 @@ def get_blog_assets(slug: str, host_origin: str = "", runtime_dir: Optional[Path
         "diagrams": active_diagrams,
         "deletedDiagrams": deleted_diagrams,
         "screenshots": shots_items,
+        "runbookScreenshots": runbook_shots,
+        "runbookSlidesEditUrl": runbook_slides_url,
+        "runbookSlideCount": runbook_slide_count,
         "screenshotPairs": shot_pairs,
         "beforeAfterPairs": before_after_pairs,
         "pendingConsoleProofs": pending_console_proofs,
@@ -1306,6 +1463,9 @@ def get_blog_assets(slug: str, host_origin: str = "", runtime_dir: Optional[Path
             "customDiagramCount": sum(1 for d in active_diagrams if d["isCustom"]),
             "screenshotCount": len(shots_items),
             "verifiedScreenshotCount": sum(1 for s in shots_items if s.get("verifiedProvenance")),
+            "runbookScreenshotCount": len(runbook_shots),
+            "verifiedRunbookScreenshotCount": sum(1 for s in runbook_shots if s.get("verifiedProvenance")),
+            "totalScreenshotCount": len(shots_items) + len(runbook_shots),
             "pendingConsoleProofCount": len(pending_console_proofs),
             "screenshotPairCount": len(shot_pairs),
             "beforeAfterPairCount": len(before_after_pairs),

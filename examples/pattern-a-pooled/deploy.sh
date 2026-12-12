@@ -158,7 +158,7 @@ for svc in $(gcloud run services list --project="${PROJECT_ID}" --region="${REGI
     --member="${CALLER_MEMBER}" --role="roles/run.invoker" --quiet >/dev/null 2>&1 || true
 done
 
-echo "==> Waiting for Cloud Run IAM propagation on ${SERVICE_URL}/health..."
+echo "==> Waiting for Cloud Run & Firestore SA IAM propagation on ${SERVICE_URL}/health..."
 ID_TOKEN="$(gcloud auth print-identity-token 2>/dev/null || true)"
 if [[ -n "${ID_TOKEN}" ]]; then
   for _i in $(seq 1 12); do
@@ -166,6 +166,7 @@ if [[ -n "${ID_TOKEN}" ]]; then
     [[ "${HC}" == "200" ]] && break
     sleep 3
   done
+  sleep 12
 fi
 
 echo ""

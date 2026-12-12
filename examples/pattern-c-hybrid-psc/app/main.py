@@ -52,7 +52,7 @@ KMS_PROTECTION_LEVEL = os.environ.get("KMS_PROTECTION_LEVEL", "SOFTWARE")
 CLOUD_RUN_INGRESS = os.environ.get("CLOUD_RUN_INGRESS", "INGRESS_TRAFFIC_ALL")
 STRICT_JWT_TENANT_BINDING = os.environ.get("STRICT_JWT_TENANT_BINDING", "0").strip().lower() in ("1", "true", "yes")
 ENABLE_LIVE_GEMINI = os.environ.get("ENABLE_LIVE_GEMINI", "0").strip().lower() in ("1", "true", "yes")
-VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-2.5-flash")
+VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-3.5-flash")
 EXPECTED_OIDC_AUDIENCE = os.environ.get("EXPECTED_OIDC_AUDIENCE", "")
 
 try:
@@ -204,14 +204,19 @@ def _call_vertex_gemini_backend(tenant: str, role: str, prompt: str) -> dict[str
     )
     payload = {
         "contents": [{"role": "user", "parts": [{"text": full_prompt}]}],
-        "generationConfig": {"maxOutputTokens": 256, "temperature": 0.1},
+        "generationConfig": {
+            "maxOutputTokens": 512,
+            "temperature": 0.1,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }
     headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
-    candidates = [(REGION, VERTEX_MODEL), ("global", VERTEX_MODEL)]
+    residency_loc = "us" if REGION.startswith("us-") else ("eu" if REGION.startswith("europe-") else REGION)
+    candidates = [(residency_loc, VERTEX_MODEL), ("global", VERTEX_MODEL), (REGION, VERTEX_MODEL)]
     last_err = "unknown"
     with httpx.Client(timeout=20.0) as http:
         for loc, model in candidates:
-            host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
+            host = "aiplatform.googleapis.com" if loc in ("global", "us", "eu") else f"{loc}-aiplatform.googleapis.com"
             url = f"https://{host}/v1/projects/{PROJECT_ID}/locations/{loc}/publishers/google/models/{model}:generateContent"
             res = http.post(url, headers=headers, json=payload)
             if res.status_code == 200:

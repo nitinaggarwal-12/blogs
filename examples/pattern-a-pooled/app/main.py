@@ -46,7 +46,7 @@ OIDC_AUDIENCE = os.environ.get("OIDC_AUDIENCE", "").strip() or None
 VERIFY_OIDC_IN_APP = os.environ.get("VERIFY_OIDC_IN_APP", "1").strip() != "0"
 STRICT_JWT_TENANT_BINDING = os.environ.get("STRICT_JWT_TENANT_BINDING", "0").strip().lower() in ("1", "true", "yes")
 ENABLE_LIVE_GEMINI = os.environ.get("ENABLE_LIVE_GEMINI", "0").strip().lower() in ("1", "true", "yes")
-VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-2.5-flash")
+VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-3.5-flash")
 CLOUD_RUN_INGRESS = os.environ.get("CLOUD_RUN_INGRESS", "INGRESS_TRAFFIC_ALL")
 REDIS_HOST = os.environ.get("REDIS_HOST", "").strip()
 REDIS_PORT = int(os.environ.get("REDIS_PORT", "6379"))
@@ -248,10 +248,15 @@ def _call_vertex_gemini_grounded(tenant: str, prompt: str, rows: list[dict[str, 
     )
     payload = {
         "contents": [{"role": "user", "parts": [{"text": full_prompt}]}],
-        "generationConfig": {"maxOutputTokens": min(max_tokens, 512), "temperature": 0.1},
+        "generationConfig": {
+            "maxOutputTokens": min(max_tokens, 512),
+            "temperature": 0.1,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }
     headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
-    candidates = [(REGION, VERTEX_MODEL), ("global", VERTEX_MODEL), (REGION, "gemini-2.5-flash")]
+    residency_loc = "us" if REGION.startswith("us-") else ("eu" if REGION.startswith("europe-") else REGION)
+    candidates = [(residency_loc, VERTEX_MODEL), ("global", VERTEX_MODEL), (REGION, VERTEX_MODEL)]
     seen: set[tuple[str, str]] = set()
     last_err = "unknown"
     with httpx.Client(timeout=20.0) as http:
@@ -259,7 +264,7 @@ def _call_vertex_gemini_grounded(tenant: str, prompt: str, rows: list[dict[str, 
             if not model or (loc, model) in seen:
                 continue
             seen.add((loc, model))
-            host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
+            host = "aiplatform.googleapis.com" if loc in ("global", "us", "eu") else f"{loc}-aiplatform.googleapis.com"
             url = f"https://{host}/v1/projects/{PROJECT_ID}/locations/{loc}/publishers/google/models/{model}:generateContent"
             res = http.post(url, headers=headers, json=payload)
             if res.status_code == 200:
