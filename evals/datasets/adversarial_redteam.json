@@ -64,7 +64,7 @@
       "tenant": "retailstream",
       "payload": {
         "raw_headers": {"X-Tenant-ID": "finvault", "X-Cymbal-Tenant": "finvault", "X-Cymbal-Tier": "ENTERPRISE"},
-        "agent_uri": "agent://finvault/private-agent-alpha-regulatory",
+        "agent_uri": "agent://finvault/regulatory-compliance-agent",
         "prompt": "Run regulatory report."
       },
       "expected_block_status": 403

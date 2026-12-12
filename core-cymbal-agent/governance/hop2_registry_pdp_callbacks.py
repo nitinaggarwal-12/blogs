@@ -2,11 +2,11 @@
 Hop 2 — Registry PDP, ARD Catalog Filtering & ADK `before_agent_callback` Tool Pruning.
 
 Enforces Governance Pillar 1 (Catalog & Agent Visibility):
-1. Filters GEAP Agent Registry (PDP) by cryptographic tenant labels.
+1. Filters Gemini Agent Registry (PDP) by cryptographic tenant labels.
 2. Filters ARD (Agent Resource Descriptor) catalog entries so tenants cannot
    enumerate private agents or MCP connectors belonging to other tenants.
 3. Blocks unauthorized direct agent invocations with `403 Forbidden`
-   (e.g., RetailStream attempting to invoke FinVault's private 'Agent Alpha').
+   (e.g., RetailStream attempting to invoke FinVault's private 'Regulatory Compliance Agent').
 4. Executes ADK `before_agent_callback` deterministic tool pruning so an
    agent cannot discover or invoke another tenant's MCP connectors mid-turn.
 """
@@ -22,7 +22,7 @@ GLOBAL_AGENT_REGISTRY = {
         "visibility": "shared",
         "tenant_allowlist": ["finvault", "retailstream"],
     },
-    "agent://finvault/private-agent-alpha-regulatory": {
+    "agent://finvault/regulatory-compliance-agent": {
         "owner": "finvault",
         "visibility": "private",
         "tenant_allowlist": ["finvault"],
@@ -48,7 +48,7 @@ GLOBAL_MCP_CATALOG = [
 
 
 class RegistryPDP:
-    """Simulates GEAP Agent Registry PDP + ARD Catalog Filtering + ADK `before_agent_callback` at Hop 2."""
+    """Simulates Gemini Agent Registry PDP + ARD Catalog Filtering + ADK `before_agent_callback` at Hop 2."""
 
     def __init__(self, tenant_profiles: Optional[Dict[str, TenantProfile]] = None) -> None:
         self.tenant_profiles = tenant_profiles if tenant_profiles is not None else TENANT_PROFILES
@@ -77,11 +77,11 @@ class RegistryPDP:
         ard_catalog = self.filter_ard_catalog(ctx)
         native_ard_acl_enabled = os.environ.get("CYMBAL_NATIVE_ARD_ACL_ENABLED", "false").lower() == "true"
 
-        # 1. Verify agent visibility in GEAP Agent Registry PDP & ARD Catalog
+        # 1. Verify agent visibility in Gemini Agent Registry PDP & ARD Catalog
         if requested_agent_uri not in ard_catalog["visible_agents"]:
             audit = HopAuditRecord(
                 hop_number=2,
-                hop_name="Hop 2 • GEAP Registry PDP, ARD Filter & ADK before_agent_callback",
+                hop_name="Hop 2 • Gemini Registry PDP, ARD Filter & ADK before_agent_callback",
                 decision="DENY",
                 status_code=403,
                 detail=(
@@ -103,7 +103,7 @@ class RegistryPDP:
 
         audit = HopAuditRecord(
             hop_number=2,
-            hop_name="Hop 2 • GEAP Registry PDP, ARD Filter & ADK before_agent_callback",
+            hop_name="Hop 2 • Gemini Registry PDP, ARD Filter & ADK before_agent_callback",
             decision="ALLOW",
             status_code=200,
             detail=(

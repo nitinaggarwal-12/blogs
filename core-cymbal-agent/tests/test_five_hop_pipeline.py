@@ -72,7 +72,7 @@ class TestFiveHopPipeline(unittest.TestCase):
             },
             dpop_proof_jkt="dpop_rs_unit_02",
             session_id="unit-sess-02",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Query FinVault OCC regulatory examination docket",
         )
         self.assertEqual(res["status_code"], 403)
@@ -170,7 +170,7 @@ class TestFiveHopPipeline(unittest.TestCase):
             jwt_claims={"iss": "https://accounts.google.com/finvault.com", "sub": "sre-lead@finvault.com"},
             dpop_proof_jkt="dpop_fv_unit_07",
             session_id="unit-sess-07",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Inspect wire settlement latency",
             requested_output_tokens=16000,
             requested_mcp_connector="mcp://cymbal/core-telemetry-2lo",
@@ -188,7 +188,7 @@ class TestFiveHopPipeline(unittest.TestCase):
             jwt_claims={"iss": "https://accounts.google.com/finvault.com", "sub": "sre-lead@finvault.com"},
             dpop_proof_jkt="dpop_fv_silo_08",
             session_id="unit-sess-08",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Run sovereign regulatory check",
             attempted_egress_project="cymbal-finvault-silo-prod",
         )
@@ -250,7 +250,7 @@ class TestFiveHopPipeline(unittest.TestCase):
         # 5. Verify Hop 5 BigQuery OTel 0.1x cached_prefix_tokens billable equivalent math
         otel_span = self.runtime.hop5.record_bigquery_otel_span(
             ctx=fv_ctx,
-            agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            agent_uri="agent://finvault/regulatory-compliance-agent",
             thinking_tokens_used=4000,
             cache_hit=True,
             hops=[h1_audit],

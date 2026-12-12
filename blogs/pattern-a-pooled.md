@@ -437,8 +437,8 @@ cd examples/pattern-a-pooled
 ![Pattern A Runnable Deployment Proof: Live BigQuery Studio INFORMATION_SCHEMA.ROW_ACCESS_POLICIES results showing finvault_tenant_rls_policy on cymbal_pattern_a_pooled_ab385c.pooled_rls_entities.](../screenshots/verified-cloud-console/exec_pattern_a_bigquery_rls_pooled.png)
 *Pattern A Runnable Deployment Proof: Live BigQuery Studio `INFORMATION_SCHEMA.ROW_ACCESS_POLICIES` check after running `examples/pattern-a-pooled`, confirming active `finvault_tenant_rls_policy` (`tenant_id = 'finvault'`).*
 
-![Pattern A 5-Hop Baseline Proof: Live Google Cloud Model Armor templates provisioned via Terraform in cymbal-ge-hub-2026.](../screenshots/verified-cloud-console/exec_pattern_a_model_armor_templates.png)
-*Pattern A 5-Hop Baseline Proof: Terraform-provisioned Model Armor templates from `examples/pattern-a-pooled/baseline-5hop` active in `cymbal-ge-hub-2026`.*
+![Pattern A 5-Hop Baseline Proof: Live Google Cloud Model Armor templates provisioned via Terraform in cymbal-hub-prod.](../screenshots/verified-cloud-console/exec_pattern_a_model_armor_templates.png)
+*Pattern A 5-Hop Baseline Proof: Terraform-provisioned Model Armor templates from `examples/pattern-a-pooled/baseline-5hop` active in `cymbal-hub-prod`.*
 
 ## References
 

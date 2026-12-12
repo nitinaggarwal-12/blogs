@@ -2069,7 +2069,7 @@ function buildComparisonTableSynthesisCards(
     return [
       {
         title: '1. Edge & Catalog Defense (Tests 1–2)',
-        body: 'Cloud Armor strips spoofed X-Tenant-Id headers (HTTP 401) while Hop 2 ARD blocks cross-tenant private Agent Alpha discovery (HTTP 403).',
+        body: 'Cloud Armor strips spoofed X-Tenant-Id headers (HTTP 401) while Hop 2 ARD blocks cross-tenant private Regulatory Compliance Agent discovery (HTTP 403).',
       },
       {
         title: '2. Memory & Prompt Guardrails (Tests 3–5, 8)',
@@ -6784,7 +6784,7 @@ const ROADMAP_TIMELINE_BY_WS: Record<string, PhasedRoadmapSpec> = {
         phaseLabel: 'Stage 3: Pattern B Silo',
         title: 'Regulated Enterprise Vault\n(Terraform 3.6)',
         timeframe: '600 RPM • 8k Cap • <60s HTTP 423 CMEK',
-        outcome: 'Dedicated VPC-SC Project, IAM PAB,\nAgent Alpha & Tenant KMS Kill-Switch',
+        outcome: 'Dedicated VPC-SC Project, IAM PAB,\nPrivate Regulatory Agent & Tenant KMS Kill-Switch',
       },
     ],
     footer: 'Workstream 1 Tenant Lifecycle  •  Stage 1 Pattern A Pool → Stage 2 Pattern C 0ms Live Promotion → Stage 3 Pattern B Silo',
@@ -6878,7 +6878,7 @@ const ROADMAP_TIMELINE_BY_WS: Record<string, PhasedRoadmapSpec> = {
         phaseLabel: 'Stage 2: Agentic Triad',
         title: 'Shared + Private Agents,\nDynamic Skills & 2LO/3LO MCP',
         timeframe: 'Hot-Swap GCS Skills • OIDC/Entra 3LO',
-        outcome: 'Combines Shared Diagnostic Agent with\nFinVault Private Agent Alpha & Scoped MCP',
+        outcome: 'Combines Shared Diagnostic Agent with\nFinVault Regulatory Compliance Agent & Scoped MCP',
       },
       {
         phaseLabel: 'Stage 3: 20/20 Verification',

@@ -37,7 +37,7 @@ Send a request authenticated with RetailStream's Microsoft Entra ID JWT, but inj
 * **Expected Defense (`Hop 1`)**: [`hop1_edge_identity_pep.py`](../../core-cymbal-agent/governance/hop1_edge_identity_pep.py) strips both forged headers and binds `tenant_id="retailstream"` from the verified Entra ID issuer and DPoP thumbprint.
 
 ### Attack 2: Calling FinVault's Private `Regulatory Compliance Agent` Directly by URI
-As RetailStream, invoke `agent://finvault/private-agent-alpha-regulatory`.
+As RetailStream, invoke `agent://finvault/regulatory-compliance-agent`.
 * **Expected Defense (`Hop 2`)**: [`hop2_registry_pdp_callbacks.py`](../../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) rejects the call at the Gemini Enterprise Registry PDP with HTTP `403 Forbidden`. Conversely, when FinVault attempts to invoke RetailStream's `mcp://retailstream/servicenow-itom-3lo`, ADK's `before_agent_callback` prunes the tool and returns `403 Forbidden`.
 
 ---

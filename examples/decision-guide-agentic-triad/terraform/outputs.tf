@@ -9,7 +9,7 @@ output "specialist_url" {
 }
 
 output "mcp_gateway_url" {
-  description = "Authenticated Cloud Run URL for the MCP OAuth 2.1 OBO Tool Gateway."
+  description = "Authenticated Cloud Run URL for the Governed MCP Tool Gateway."
   value       = google_cloud_run_v2_service.mcp_gateway.uri
 }
 

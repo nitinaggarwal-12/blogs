@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Deep Forensic Audit & Verification Suite for Multi-Tenant Agentic AI System (GEAP & ADK).
+Deep Forensic Audit & Verification Suite for Multi-Tenant Agentic AI System (Gemini & ADK).
 
 Audits all 5 Workstreams, the 80% Reusable Core Cymbal Engine, Terraform blueprints,
 markdown cross-references, and all 20 security/migration simulation assertions across:
 - F-01: Zero broken file:// or relative Markdown links & complete modular agent/MCP files
 - F-02: Slide 7 Dynamic Runtime Configuration (system prompt + GCS Skills gs://... injection)
-- F-03: Slide 7 Private Agent Alpha CLI/REST provisioning & dynamic model hot-swapping
+- F-03: Slide 7 Private Regulatory Compliance Agent CLI/REST provisioning & dynamic model hot-swapping
 - F-04: Slide 7 Concrete 2LO (Cymbal Telemetry) & 3LO (Google Workspace/Jira & Entra/ServiceNow) MCP servers
 - F-05: Slide 8 Hop 2 Agent Registry Discovery (ARD) catalog filtering by tenant visibility
-- F-06: Slide 8 Hop 3 5-Level Memory Bank (L1..L5) tenant namespace isolation
+- F-06: Slide 8 Hop 3 Memory Bank Controls 1–3 (L1..L5) tenant namespace isolation
 - F-07: Slide 8 Hop 4 Active Semantic Natural Language Constraints (NLCs) blocking HTTP 422
 - F-08: Slide 11 Pattern B Dual-Tenant Sovereign Silo coverage (FinVault + RetailStream)
 - F-09: Slide 12 Pattern C Instance-Scoped Profile Mutation (zero global state bleed)
@@ -79,7 +79,7 @@ def check_f01_links_and_modular_files() -> Dict[str, object]:
     required_modular_files = [
         ROOT_DIR / "core-cymbal-agent/gcp_live_bridge.py",
         ROOT_DIR / "core-cymbal-agent/agents/shared_diagnostic_agent.py",
-        ROOT_DIR / "core-cymbal-agent/agents/finvault_agent_alpha.py",
+        ROOT_DIR / "core-cymbal-agent/agents/finvault_compliance_agent.py",
         ROOT_DIR / "core-cymbal-agent/agents/cymbal_agents.py",
         ROOT_DIR / "core-cymbal-agent/mcp_servers/cymbal_telemetry_2lo_mcp.py",
         ROOT_DIR / "core-cymbal-agent/mcp_servers/google_workspace_jira_3lo_mcp.py",
@@ -113,7 +113,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
     # Load core modules and all 3 workstream simulation suites
     core_models = importlib.import_module("core-cymbal-agent.models")
     core_pipeline = importlib.import_module("core-cymbal-agent.runtime_pipeline")
-    finvault_alpha_mod = importlib.import_module("core-cymbal-agent.agents.finvault_agent_alpha")
+    finvault_alpha_mod = importlib.import_module("core-cymbal-agent.agents.finvault_compliance_agent")
     mcp_hub_mod = importlib.import_module("core-cymbal-agent.mcp_servers.cymbal_mcp_hub")
 
     sim_a_mod = load_module_from_path(
@@ -166,7 +166,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         "details": f"Loaded FinVault system_prompt_template and {len(dyn_cfg.get('gcs_skills_uris', []))} GCS Skills URIs ({dyn_cfg.get('gcs_skills_uris')}).",
     })
 
-    # F-03: Slide 7 Private Agent Alpha CLI/REST Provisioning & Model Hot-Swapping
+    # F-03: Slide 7 Private Regulatory Compliance Agent CLI/REST Provisioning & Model Hot-Swapping
     alpha = finvault_alpha_mod.FinVaultPrivateAgentAlpha()
     prov = alpha.provision_via_agents_cli(
         caller_ctx=finvault_ctx,
@@ -188,7 +188,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
     )
     results.append({
         "id": "F-03",
-        "title": "Slide 7 FinVault Private Agent Alpha CLI Provisioning & Model Hot-Swapping",
+        "title": "Slide 7 FinVault Private Regulatory Compliance Agent CLI Provisioning & Model Hot-Swapping",
         "status": "PASS" if f03_ok else "FAIL",
         "details": f"Provisioned via '{prov['provisioned_via']}'; hot-swap to '{swapped_model}' succeeded for FinVault and threw PermissionError for RetailStream.",
     })
@@ -224,17 +224,17 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
     fv_catalog = runtime.hop2.filter_ard_catalog(finvault_ctx)
     rs_catalog = runtime.hop2.filter_ard_catalog(retailstream_ctx)
     f05_ok = (
-        "agent://finvault/private-agent-alpha-regulatory" in fv_catalog["visible_agents"]
-        and "agent://finvault/private-agent-alpha-regulatory" not in rs_catalog["visible_agents"]
+        "agent://finvault/regulatory-compliance-agent" in fv_catalog["visible_agents"]
+        and "agent://finvault/regulatory-compliance-agent" not in rs_catalog["visible_agents"]
     )
     results.append({
         "id": "F-05",
         "title": "Slide 8 Hop 2 Agent Registry Discovery (ARD) Catalog Visibility Filter",
         "status": "PASS" if f05_ok else "FAIL",
-        "details": f"FinVault visible_agents={fv_catalog['visible_agents']}; RetailStream visible_agents={rs_catalog['visible_agents']} (Agent Alpha hidden).",
+        "details": f"FinVault visible_agents={fv_catalog['visible_agents']}; RetailStream visible_agents={rs_catalog['visible_agents']} (Regulatory Compliance Agent hidden).",
     })
 
-    # F-06: Slide 8 Hop 3 5-Level Memory Bank Isolation
+    # F-06: Slide 8 Hop 3 Memory Bank Controls 1–3 Isolation
     runtime.hop3.write_memory_bank(
         ctx=finvault_ctx,
         level=core_models.MemoryBankLevel.L4_TENANT_EPISODIC,
@@ -255,7 +255,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         f06_err = str(exc)
     results.append({
         "id": "F-06",
-        "title": "Slide 8 Hop 3 5-Level Memory Bank (L1..L5) Cross-Tenant Namespace Isolation",
+        "title": "Slide 8 Hop 3 Memory Bank Controls 1–3 (L1..L5) Cross-Tenant Namespace Isolation",
         "status": "PASS" if f06_ok else "FAIL",
         "details": f"Cross-tenant L4_TENANT_EPISODIC read blocked with PermissionError: {f06_err}",
     })

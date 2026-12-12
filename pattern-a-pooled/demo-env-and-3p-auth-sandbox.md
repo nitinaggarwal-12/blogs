@@ -72,7 +72,7 @@ gcloud compute security-policies rules create 1000 \
   --description="Block SQLi and XSS payloads at edge"
 ```
 
-*(Note: The Cloud Run Edge PEP & Envoy Service Extension deterministically strips client-supplied `X-Tenant-ID`, `X-Cymbal-Tenant`, and `X-Cymbal-Tier` headers prior to minting the RFC 8693 OBO + DPoP token).*
+*(Note: The Cloud Run Edge PEP & Envoy Service Extension deterministically strips client-supplied `X-Tenant-ID`, `X-Cymbal-Tenant`, and `X-Cymbal-Tier` headers prior to minting the RFC 8693 3LO OAuth + DPoP token).*
 
 ---
 
@@ -95,7 +95,7 @@ cat << 'EOF' > /tmp/seed_firestore_tenants.json
     "redis_rpm_limit": 600,
     "allowed_agents": [
       "agent://cymbal/shared-incident-diagnostic-v2",
-      "agent://finvault/private-agent-alpha-regulatory"
+      "agent://finvault/regulatory-compliance-agent"
     ],
     "custom_agent_model": "gemini-3-pro-preview",
     "custom_agent_request_type": "dedicated"

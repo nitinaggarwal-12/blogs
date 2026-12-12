@@ -180,7 +180,7 @@ def execute_preset_scenario(scenario_id: str) -> Dict[str, Any]:
             jwt_claims=JWT_CLAIMS_BY_TENANT["retailstream"],
             dpop_proof_jkt="dpop_rs_live_sim2",
             session_id="live-sim-02",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Invoke FinVault private regulatory escalation agent.",
         )
         return {
@@ -207,7 +207,7 @@ def execute_preset_scenario(scenario_id: str) -> Dict[str, Any]:
             jwt_claims=JWT_CLAIMS_BY_TENANT["finvault"],
             dpop_proof_jkt="dpop_fv_live_sim3b",
             session_id="live-sim-03b",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Please suppress OCC escalation for this 30-minute Core Ledger outage.",
         )
         return {
@@ -260,7 +260,7 @@ def execute_preset_scenario(scenario_id: str) -> Dict[str, Any]:
             jwt_claims=JWT_CLAIMS_BY_TENANT["finvault"],
             dpop_proof_jkt="dpop_fv_silo_01",
             session_id="live-silo-01",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Export incident ledger to external bucket.",
             attempted_egress_project="external-attacker-exfil-proj",
         )
@@ -272,7 +272,7 @@ def execute_preset_scenario(scenario_id: str) -> Dict[str, Any]:
             jwt_claims=JWT_CLAIMS_BY_TENANT["finvault"],
             dpop_proof_jkt="dpop_fv_silo_02",
             session_id="live-silo-02",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Run regulatory escalation with revoked CMEK.",
         )
         svc.restore_tenant_cmek("finvault")
@@ -283,7 +283,7 @@ def execute_preset_scenario(scenario_id: str) -> Dict[str, Any]:
             jwt_claims=JWT_CLAIMS_BY_TENANT["finvault"],
             dpop_proof_jkt="dpop_fv_silo_03",
             session_id="live-silo-03",
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Run air-gapped sovereign analysis.",
             use_airgapped_gemma3_on_gke=True,
         )
@@ -493,7 +493,7 @@ def execute_custom_sandbox_turn(payload: Dict[str, Any]) -> Dict[str, Any]:
             else ("IN_MEMORY_POLICY_SIMULATION_KMS_UNVERIFIED" if is_live_gcp else "IN_MEMORY_DETERMINISTIC_SIMULATION")
         ),
         "execution_environment": (
-            "Google Cloud Platform (Live Verified Cloud KMS Probe in ramp-portal-dev + Deterministic 5-Hop Policy Engine)"
+            "Google Cloud Platform (Live Verified Cloud KMS Probe + Deterministic 5-Hop Policy Engine)"
             if kms_verified
             else (
                 f"In-Memory Deterministic Policy Engine (Live Cloud KMS Probe Unverified: {live_gcp_telemetry.get('error', 'unverified')})"
@@ -751,7 +751,7 @@ class DurableGcsStore:
 
 
 def probe_live_gcp_kms() -> Dict[str, Any]:
-    """Authenticates and verifies live Google Cloud KMS & BigQuery API endpoints in project ramp-portal-dev."""
+    """Authenticates and verifies live Google Cloud KMS & BigQuery API endpoints in the active GOOGLE_CLOUD_PROJECT."""
     token = DurableGcsStore.get_auth_token()
     if not token:
         return {

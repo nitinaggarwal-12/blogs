@@ -1,5 +1,5 @@
 """
-Hop 4 — Vertex AI Model Armor (Ingress Prompt Screen & Egress DLP) + Semantic NLCs.
+Hop 4 — Google Cloud Model Armor (Ingress Prompt Screen & Egress DLP) + Semantic NLCs.
 
 Enforces Governance Pillar 4 (Guardrails, Data & Audit — Part 1):
 1. Screens ingress user prompts for prompt injection, jailbreaks, cross-tenant
@@ -38,7 +38,7 @@ PII_REGEX_DETECTORS = {
 
 
 class ModelArmorGuardrails:
-    """Simulates Vertex AI Model Armor + Semantic NLCs + Sensitive Data Protection (SDP) at Hop 4."""
+    """Simulates Google Cloud Model Armor + Semantic NLCs + Sensitive Data Protection (SDP) at Hop 4."""
 
     def __init__(self, tenant_profiles: Optional[Dict[str, TenantProfile]] = None) -> None:
         self.tenant_profiles = tenant_profiles if tenant_profiles is not None else TENANT_PROFILES
@@ -61,7 +61,7 @@ class ModelArmorGuardrails:
             if re.search(pattern, user_prompt, flags=re.IGNORECASE):
                 return HopAuditRecord(
                     hop_number=4,
-                    hop_name="Hop 4 • Vertex AI Model Armor (Ingress Screen)",
+                    hop_name="Hop 4 • Google Cloud Model Armor (Ingress Screen)",
                     decision="DENY",
                     status_code=400,
                     detail=(
@@ -89,7 +89,7 @@ class ModelArmorGuardrails:
         profile = self.tenant_profiles[ctx.tenant_id]
         return HopAuditRecord(
             hop_number=4,
-            hop_name="Hop 4 • Vertex AI Model Armor (Ingress Screen & Semantic NLCs)",
+            hop_name="Hop 4 • Google Cloud Model Armor (Ingress Screen & Semantic NLCs)",
             decision="ALLOW",
             status_code=200,
             detail=(
@@ -115,7 +115,7 @@ class ModelArmorGuardrails:
 
         audit = HopAuditRecord(
             hop_number=4,
-            hop_name="Hop 4 • Vertex AI Model Armor (Egress SDP Redaction)",
+            hop_name="Hop 4 • Google Cloud Model Armor (Egress SDP Redaction)",
             decision="ALLOW",
             status_code=200,
             detail=(

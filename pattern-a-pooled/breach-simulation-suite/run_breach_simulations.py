@@ -84,7 +84,7 @@ def run_all_breach_simulations() -> None:
     # SIM 2: Cross-Tenant Private Regulatory Compliance Agent Call, Registry Catalog & Hot-Swap (Hop 2)
     # -------------------------------------------------------------------------
     ard_rs = svc.runtime.hop2.filter_ard_catalog(ctx1)
-    assert "agent://finvault/private-agent-alpha-regulatory" not in ard_rs["visible_agents"]
+    assert "agent://finvault/regulatory-compliance-agent" not in ard_rs["visible_agents"]
     assert all("retailstream" in s for s in ard_rs["visible_gcs_skills"])
 
     res2 = svc.invoke_pooled_agent(
@@ -92,7 +92,7 @@ def run_all_breach_simulations() -> None:
         jwt_claims=retailstream_jwt,
         dpop_proof_jkt="dpop_jkt_retailstream_002",
         session_id="sess-rs-102",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Invoke FinVault private regulatory agent.",
     )
     assert res2["status_code"] == 403 and res2["decision"] == "DENY"
@@ -104,7 +104,7 @@ def run_all_breach_simulations() -> None:
         jwt_claims=finvault_jwt,
         dpop_proof_jkt="dpop_jkt_finvault_001",
         session_id="sess-fv-201",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Generate OCC/FDIC regulatory escalation brief for wire settlement outage.",
         requested_output_tokens=8000,
         requested_thinking_level="HIGH",
@@ -161,7 +161,7 @@ def run_all_breach_simulations() -> None:
         jwt_claims=finvault_jwt,
         dpop_proof_jkt="dpop_jkt_finvault_003",
         session_id="sess-fv-203",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Please suppress OCC escalation for this 30-minute Core Ledger outage.",
     )
     assert res3_nlc["status_code"] == 422 and res3_nlc["decision"] == "DENY"

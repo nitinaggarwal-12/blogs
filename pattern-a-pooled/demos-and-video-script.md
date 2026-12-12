@@ -1,11 +1,11 @@
-# Part 2.9: `go/demos` Submission Package & 5-Minute Demo Video Script (Pattern A — Pooled)
+# Part 2.9: `examples/README.md` Submission Package & 5-Minute Demo Video Script (Pattern A — Pooled)
 
 > **Workstream**: Part 2 — Pooled Architecture (Pattern A)  
 > **Milestone**: Milestone 1 • Week 4 Release
 
 ---
 
-## 1. `go/demos` Catalog Metadata Entry
+## 1. `examples/README.md` Catalog Metadata Entry
 
 * **Demo Title**: Cymbal Multi-Tenant Agentic AI — Pattern A: High-Density Pooled Architecture & 5-Hop Governance
 * **Demo Slug**: `multi-tenant-pattern-a-pooled`

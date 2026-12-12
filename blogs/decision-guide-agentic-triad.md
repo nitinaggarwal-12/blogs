@@ -216,13 +216,13 @@ The four-engine Google Cloud data-lock pattern remains identical across single-a
 #### Before: Manual Point-to-Point Connector Credential Setup (`DG-BA-02`)
 **Provider:** Google Cloud Console (`Integration Connectors`, `<HUB_PROJECT_ID>`)
 
-![Part 4 BEFORE: Live Google Cloud Integration Connectors Create Connection wizard requiring point-to-point manual connection and static authentication setup in cymbal-ge-hub-2026.](../screenshots/verified-cloud-console/decision_guide_before_connectors_baseline.png)
+![Part 4 BEFORE: Live Google Cloud Integration Connectors Create Connection wizard requiring point-to-point manual connection and static authentication setup in cymbal-hub-prod.](../screenshots/verified-cloud-console/decision_guide_before_connectors_baseline.png)
 *Before (`DG-BA-02`): Point-to-point connector setup requiring static per-endpoint credential management without centralized A2A or 2LO/3LO token brokerage.*
 
 #### After: Unified Authenticated Cloud Run A2A & MCP Federation Hub (`DG-BA-02`)
 **Provider:** Google Cloud Console (`Cloud Run Services`, `<HUB_PROJECT_ID>`)
 
-![Part 4 AFTER: Live Google Cloud Run Services table in cymbal-ge-hub-2026 showing a2a-gateway, a2a-ge-orchestrator, cymbal-multi-tenant-patterns, and mcp-oauth21-obo-gateway all running with Require authentication.](../screenshots/verified-cloud-console/decision_guide_after_a2a_gateway_federation.png)
+![Part 4 AFTER: Live Google Cloud Run Services table in cymbal-hub-prod showing a2a-gateway, a2a-ge-orchestrator, cymbal-multi-tenant-patterns, and mcp-oauth21-obo-gateway all running with Require authentication.](../screenshots/verified-cloud-console/decision_guide_after_a2a_gateway_federation.png)
 *After (`DG-BA-02`): Authenticated Cloud Run Gen2 services (`a2a-gateway`, `a2a-ge-orchestrator`, `cymbal-multi-tenant-patterns`, and the deployed MCP OAuth gateway `mcp-oauth21-obo-gateway`) enforcing `Require authentication` across multi-agent and multi-cloud hops.*
 
 #### Before & After: Atlassian Jira Cloud Unfiltered Board vs. Scoped `3LO` View (`PC-BA-02`)
@@ -280,12 +280,12 @@ cd examples/decision-guide-agentic-triad
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 4 (12-Slide Unified Master Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit) · [Download `.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx)
+  - [Download `.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx)
   - [Figure 1 Pattern Selector (`.drawio`)](../diagrams/decision-guide-pattern-selector.drawio) · [Figure 1B A2A Topology (`.drawio`)](../diagrams/decision-guide-a2a-v7-topology.drawio) · [Figure 1C Quick-Reference Matrix (`.drawio`)](../diagrams/decision-guide-quick-ref-matrix-v7-topology.drawio) · [Figure 2 A2A & Dynamic Skills Swimlane (`.drawio`)](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.drawio) · [Figure 3 Multi-Cloud Federation Bridge (`.drawio`)](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio)
-- **Implementation Guide, Multi-Agent Codebase & Multi-Tab Google Doc:**
+- **Implementation Guide, Multi-Agent Codebase & Downloadable Word Guide:**
   - [Part 4 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/decision-guide-agentic-triad-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
-  - [Shared Diagnostic Agent (`shared_diagnostic_agent.py`)](../core-cymbal-agent/agents/shared_diagnostic_agent.py) · [FinVault Private Compliance Agent (`finvault_agent_alpha.py`)](../core-cymbal-agent/agents/finvault_agent_alpha.py) · [2LO/3LO MCP Hub (`cymbal_mcp_hub.py`)](../core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py)
-  - [Open Part 4 Multi-Tab Google Doc ↗](https://docs.google.com/document/d/1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU/edit?resourcekey=0-XWkODR5elYC9-fuGO6aBaQ) · [Download Clean Customer `.docx`](../docs/word/decision-guide-agentic-triad.docx)
+  - [Shared Diagnostic Agent (`shared_diagnostic_agent.py`)](../core-cymbal-agent/agents/shared_diagnostic_agent.py) · [FinVault Private Compliance Agent (`finvault_compliance_agent.py`)](../core-cymbal-agent/agents/finvault_compliance_agent.py) · [2LO/3LO MCP Hub (`cymbal_mcp_hub.py`)](../core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py)
+  - [Download Clean Customer `.docx`](../docs/word/decision-guide-agentic-triad.docx)
 - **Complete 4-Part Series Navigation:**
   - [Part 1: Pattern A Pooled Architecture](pattern-a-pooled.md) · [Part 2: Pattern B Dedicated Silo](pattern-b-sovereign-silo.md) · [Part 3: Pattern C Hybrid Bridge](pattern-c-hybrid-psc.md) · [Part 4: Topology Decision Guide & Multi-Agent Catalog](decision-guide-agentic-triad.md) · [Multi-Cloud Visual Verification Atlas](saas-10-visual-verification-and-redteam-atlas.md)
 

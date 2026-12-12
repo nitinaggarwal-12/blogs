@@ -9,7 +9,7 @@
 
 ## 1. What We Built
 
-Part 2 (**Pattern B: Dedicated Sovereign Silo**) implements physical-grade isolation for regulated banking (OCC/FDIC, EU DORA), life sciences (HIPAA, FDA `21 CFR Part 11`), and public-sector tenants on **Cymbal CloudOps**. Pattern B reuses the identical 80% ADK Python governance core inside a dedicated single-tenant Google Cloud project (`cymbal-finvault-silo-prod` / live sandbox `cymbal-ge-silo-2026`).
+Part 2 (**Pattern B: Dedicated Sovereign Silo**) implements physical-grade isolation for regulated banking (OCC/FDIC, EU DORA), life sciences (HIPAA, FDA `21 CFR Part 11`), and public-sector tenants on **Cymbal CloudOps**. Pattern B reuses the identical 80% ADK Python governance core inside a dedicated single-tenant Google Cloud project (`cymbal-finvault-silo-prod` / live sandbox `cymbal-silo-prod`).
 
 1. **Zero-Shared-Infrastructure Perimeter (`pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf`):**
    - Dedicated Google Cloud project enclosed by **VPC Service Controls (`VPC-SC`)**, VPC firewall rules denying `0.0.0.0/0` internet egress while routing standard APIs via `restricted.googleapis.com` (`199.36.153.4/30`) and regional `*.rep.googleapis.com` APIs (`Model Armor`, `Gemini / Model Garden`) via a **regional Private Service Connect (`PSC`) endpoint**, organization-level **IAM Principal Access Boundaries (`PAB`)**, and **Cloud Access Approval (`CAA`)**.
@@ -35,7 +35,7 @@ Part 2 (**Pattern B: Dedicated Sovereign Silo**) implements physical-grade isola
 - `n2d` `AMD SEV-SNP` encrypts orchestrator CPU DRAM while `a3-highgpu-1g` (`Intel TDX` + `NVIDIA H100 80GB`) encrypts Gemma 3 (27B) CPU and GPU memory; sovereign **AI Gateway (Apigee / LiteLLM)** routes to **Model Garden** (Gemini GSU, Claude, Llama, Gemma 3); `<= 30s` KMS liveness heartbeats prevent warm workers from serving stale DEKs after key revocation.
 
 ### C. Dedicated Auth Manager & CMEK Vault (`terraform-silo-blueprint/main.tf` HSM vs. `cymbal-multi-tenant-kr` Sandbox)
-- Production Terraform (`terraform-silo-blueprint/main.tf`) provisions dedicated single-tenant **FIPS 140-2 Level 3 Cloud HSM** keys (`protection_level = "HSM"`, separating the GKE `etcd` cluster KEK from the tenant kill-switch CMEK), while the shared continuous verification sandbox (`cymbal-ge-silo-2026`) uses symmetric `Software` CMEK keys (`finvault-silo-cmek` active + companion `medcore-revoked-cmek` disabled).
+- Production Terraform (`terraform-silo-blueprint/main.tf`) provisions dedicated single-tenant **FIPS 140-2 Level 3 Cloud HSM** keys (`protection_level = "HSM"`, separating the GKE `etcd` cluster KEK from the tenant kill-switch CMEK), while the shared continuous verification sandbox (`cymbal-silo-prod`) uses symmetric `Software` CMEK keys (`finvault-silo-cmek` active + companion `medcore-revoked-cmek` disabled).
 - **Multi-Region DR & Regional KMS Non-Replication Rule:** Regional Cloud KMS / HSM keys are never replicated across regions; standby DR regions provision an independent regional KMS keyring and re-encrypt cross-region AlloyDB read pools, WAL streams, and backups under the standby regional CMEK key (with emergency revocation disabling both primary and standby keys together).
 
 ### D. Dedicated CMEK Data Plane (`BigQuery` / `AlloyDB` / `Cloud SQL` / `Spanner` / `Firestore` / `Memorystore`)

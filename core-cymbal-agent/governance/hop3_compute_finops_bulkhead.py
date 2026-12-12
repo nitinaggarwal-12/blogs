@@ -1,5 +1,5 @@
 """
-Hop 3 — Compute Plane, Dynamic Firestore/Memorystore Config, 5-Level Memory Bank & FinOps Bulkheads.
+Hop 3 — Compute Plane, Dynamic Firestore/Memorystore Config, Memory Bank Controls 1–3 & FinOps Bulkheads.
 
 Enforces Governance Pillar 3 (Model, Memory & FinOps):
 1. Binds immutable `temp:tenant_id` inside the ADK Agent Runtime gVisor sandbox.
@@ -7,7 +7,7 @@ Enforces Governance Pillar 3 (Model, Memory & FinOps):
    via Firestore + Memorystore (Slide 7 Cymbal Platform Operator spec).
 3. Enforces per-tenant thinkingLevel ("HIGH"/"MEDIUM") & maxOutputTokens (8,000 for FinVault Enterprise vs.
    4,000 for RetailStream Standard) and Memorystore for Redis RPM/token bulkheads.
-4. Implements the 5-Level Memory Bank (`L1_TURN_EPHEMERAL` .. `L5_PLATFORM_SHARED_SKILLS`)
+4. Implements the Memory Bank Controls 1–3 (`L1_TURN_EPHEMERAL` .. `L5_PLATFORM_SHARED_SKILLS`)
    keyed by `{tenant}:{user}:{session}` and verifies Cloud KMS CMEK key state.
 5. Attaches shared Prompt Prefix Caching (`ContextCacheConfig`) for shared
    system instructions (yielding up to a 90% discount on cached input tokens without cross-tenant bleed).
@@ -30,12 +30,12 @@ from ..gcp_live_bridge import (
 
 
 class ComputeFinOpsBulkhead:
-    """Enforces ADK Runtime + Firestore/Memorystore for Valkey Config + 5-Level Memory Bank + Live Cloud KMS CMEK at Hop 3."""
+    """Enforces ADK Runtime + Firestore/Memorystore for Valkey Config + Memory Bank Controls 1–3 + Live Cloud KMS CMEK at Hop 3."""
 
     def __init__(self, tenant_profiles: Optional[Dict[str, TenantProfile]] = None) -> None:
         self.tenant_profiles = tenant_profiles if tenant_profiles is not None else TENANT_PROFILES
         self._redis_rpm_counters: Dict[str, int] = {}
-        # 5-Level Memory Bank storage keyed by `{tenant_id}:{level.value}:{namespace_key}`
+        # Memory Bank Controls 1–3 storage keyed by `{tenant_id}:{level.value}:{namespace_key}`
         self._memory_bank_store: Dict[str, Dict[str, str]] = {}
         # Memorystore for Valkey warm cache keys (`cache:{tenant_id}:{key}`) and single-flight locks (`lock:cache_rebuild:{tenant_id}:{key}`)
         self._valkey_cache_store: Dict[str, str] = {
@@ -173,13 +173,13 @@ class ComputeFinOpsBulkhead:
         key: str,
     ) -> str:
         """
-        Reads from the 5-Level Memory Bank.
+        Reads from the Memory Bank Controls 1–3.
         Strictly blocks cross-tenant reads if `target_namespace` does not start with `{caller_ctx.tenant_id}:`
         and rejects reads if the caller's Cloud KMS CMEK key is disabled.
         """
         if not target_namespace.startswith(f"{caller_ctx.tenant_id}:"):
             raise PermissionError(
-                f"Hop 3 5-Level Memory Bank Access Denied: Tenant '{caller_ctx.tenant_id}' "
+                f"Hop 3 Memory Bank Controls 1–3 Access Denied: Tenant '{caller_ctx.tenant_id}' "
                 f"cannot read memory namespace '{target_namespace}'."
             )
         disabled_cmek = self._is_tenant_cmek_disabled(caller_ctx.tenant_id)
@@ -335,7 +335,7 @@ class ComputeFinOpsBulkhead:
             decision="ALLOW",
             status_code=200,
             detail=(
-                f"Bound '{ctx.temp_tenant_id}', 5-Level Memory '{ctx.memory_bank_namespace}', "
+                f"Bound '{ctx.temp_tenant_id}', Memory Bank Controls 1–3 '{ctx.memory_bank_namespace}', "
                 f"& {len(dynamic_cfg['gcs_skills_uris'])} GCS Skill(s). "
                 f"thinkingLevel={effective_thinking_level}, maxOutputTokens={effective_output_token_cap} (clamped={clamped})."
             ),

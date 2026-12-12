@@ -2,13 +2,13 @@
 Live Multi-Cloud (Google Cloud + AWS) & Third-Party API Bridge for `core-cymbal-agent`.
 =======================================================================================
 Provides real, authenticated REST/CLI calls across:
-1. Google Cloud (`ramp-portal-dev` #248990048888 + `bbar-138hf0` #48439189383):
+1. Google Cloud (`cymbal-hub-prod` #248990048888 + `bbar-138hf0` #48439189383):
    - BigQuery SQL (`bigquery.googleapis.com/bigquery/v2/projects/{billing_project}/queries`) querying live
      multi-tenant tables in `bbar-138hf0.cymbal_agentic_finops_otel` (`pattern_a_pooled_rls_entities`,
      `pattern_c_psc_endpoints_registry`, `tenant_promotion_migrations`, `tenant_telemetry_spans`,
      `security_breach_audit_log`) and live CMEK lockout verification on
      `bbar-138hf0.cymbal_silo_finvault_usw1.pattern_b_silo_finvault_cmek_vault`.
-   - Vertex AI (`us-central1-aiplatform.googleapis.com` in `ramp-portal-dev`): live `gemini-2.5-pro`
+   - Vertex AI (`us-central1-aiplatform.googleapis.com` in `cymbal-hub-prod`): live `gemini-2.5-pro`
      and `gemini-2.5-flash` execution and LLM-as-a-Judge evaluation across Patterns A, B, and C.
    - Cloud KMS (`cloudkms.googleapis.com` in `us-west1`, KeyRing `cymbal-multi-tenant-kr`).
 2. AWS (`Account 393036065405`, `us-east-1`):
@@ -19,7 +19,7 @@ Provides real, authenticated REST/CLI calls across:
      Schema Sanitizer, Parallel Tool Isolation, HMAC Anti-Spoofing (`403`), and S3 audit persistence.
 3. Third-Party Products:
    - ServiceNow ITSM (`CHG0049218` / `INC0948211`) & Muse Clinical EDC (`FV-GXP-2026-04`) via AWS AgentCore MCP.
-   - Microsoft Entra ID OBO (`urn:ietf:params:oauth:grant-type:jwt-bearer`) token exchange flow.
+   - Microsoft Entra ID 3LO OAuth (`urn:ietf:params:oauth:grant-type:jwt-bearer`) token exchange flow.
    - Google Workspace (`Google Drive API v3`, `Google Slides`, `Google Docs`) live deck & doc verification.
 """
 
@@ -41,7 +41,7 @@ import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
 GCP_PROJECT_ID = os.environ.get("CYMBAL_GCP_PROJECT", "bbar-138hf0")
-GCP_QUOTA_PROJECT_ID = os.environ.get("CYMBAL_GCP_QUOTA_PROJECT", "ramp-portal-dev")
+GCP_QUOTA_PROJECT_ID = os.environ.get("CYMBAL_GCP_QUOTA_PROJECT", "cymbal-hub-prod")
 GCP_REGION = os.environ.get("CYMBAL_GCP_REGION", "us-west1")
 VERTEX_REGION = os.environ.get("CYMBAL_VERTEX_REGION", "us-central1")
 KMS_KEYRING_PATH = f"projects/{GCP_PROJECT_ID}/locations/{GCP_REGION}/keyRings/cymbal-multi-tenant-kr"
@@ -165,7 +165,7 @@ def _gcp_json_request(
 
 def read_gcp_secret_json(secret_id: str = "aws-cognito-agentcore-config") -> Optional[Dict[str, Any]]:
     """
-    Reads a JSON secret payload from Google Cloud Secret Manager (`ramp-portal-dev` or `bbar-138hf0`)
+    Reads a JSON secret payload from Google Cloud Secret Manager (`cymbal-hub-prod` or `bbar-138hf0`)
     using the active Cloud Run / gcloud OAuth2 access token so Cloud Run workloads never rely on local files.
     """
     if secret_id in _CACHED_SECRETS:
@@ -188,7 +188,7 @@ def read_gcp_secret_json(secret_id: str = "aws-cognito-agentcore-config") -> Opt
 
 def bq_execute_live_query(sql: str, billing_project: str = GCP_QUOTA_PROJECT_ID) -> Dict[str, Any]:
     """
-    Executes a live BigQuery Standard SQL query billed to `ramp-portal-dev` (#248990048888) or
+    Executes a live BigQuery Standard SQL query billed to `cymbal-hub-prod` (#248990048888) or
     `bbar-138hf0` (#48439189383), reading directly from live tables in `bbar-138hf0.cymbal_agentic_finops_otel`
     and `bbar-138hf0.cymbal_silo_finvault_usw1` with zero synthetic CTE fallbacks.
     """
@@ -373,7 +373,7 @@ def kms_set_key_version_state(tenant_id: str, enabled: bool) -> Dict[str, object
 def bq_stream_insert(table_name: str, row: Dict[str, object]) -> Dict[str, object]:
     """
     Streams an audit/telemetry row into `bbar-138hf0:cymbal_agentic_finops_otel`,
-    or verifies the live table via a BigQuery SQL query billed to `ramp-portal-dev` if streaming buffer is disabled.
+    or verifies the live table via a BigQuery SQL query billed to `cymbal-hub-prod` if streaming buffer is disabled.
     """
     url = (
         f"https://bigquery.googleapis.com/bigquery/v2/projects/{GCP_PROJECT_ID}"
@@ -432,7 +432,7 @@ def vertex_ai_generate_content(
     max_output_tokens: int = 512,
 ) -> Dict[str, Any]:
     """
-    Invokes live Vertex AI (`gemini-2.5-pro` or `gemini-2.5-flash`) in `ramp-portal-dev` (`us-central1`).
+    Invokes live Vertex AI (`gemini-2.5-pro` or `gemini-2.5-flash`) in `cymbal-hub-prod` (`us-central1`).
     """
     url = (
         f"https://{VERTEX_REGION}-aiplatform.googleapis.com/v1/projects/{GCP_QUOTA_PROJECT_ID}"
@@ -514,7 +514,7 @@ def aws_verify_cross_cloud_pattern_execution() -> Dict[str, Any]:
        and `tools/call` for ServiceNow ITSM (`CHG0049218` / `INC0948211`) & Muse Clinical (`FV-GXP-2026-04`).
     4. Live AWS Lambda Remote A2A/MCP Peer (`cymbal-a2a-mcp-remote-peer`) verifying Hop 5 MCP `-32042`
        elicitation, JSON Schema 2020-12 Sanitizer, Parallel Tool Isolation, HMAC Anti-Spoofing (`403`),
-       and Microsoft Entra ID OBO + Amazon S3 audit persistence (`s3://cymbal-aws-federation-393036065405-us-east-1`).
+       and Microsoft Entra ID 3LO OAuth + Amazon S3 audit persistence (`s3://cymbal-aws-federation-393036065405-us-east-1`).
     """
     results: Dict[str, Any] = {
         "aws_account_id": "393036065405",
@@ -805,7 +805,7 @@ def workspace_verify_live_slides_and_docs() -> Dict[str, Any]:
 
 def run_live_gcp_bridge_self_test() -> Dict[str, object]:
     """Executes the full live Multi-Cloud (GCP + AWS) & Third-Party verification suite across Patterns A, B, and C."""
-    # 1. Pattern A: Live BigQuery RLS Query (`pattern_a_pooled_rls_entities`) billed to `ramp-portal-dev`
+    # 1. Pattern A: Live BigQuery RLS Query (`pattern_a_pooled_rls_entities`) billed to `cymbal-hub-prod`
     pattern_a_bq_rls = bq_execute_live_query(
         "SELECT * "
         f"FROM `{GCP_PROJECT_ID}.cymbal_agentic_finops_otel.pattern_a_pooled_rls_entities` "
@@ -824,7 +824,7 @@ def run_live_gcp_bridge_self_test() -> Dict[str, object]:
         f"FROM `{GCP_PROJECT_ID}.cymbal_agentic_finops_otel.tenant_promotion_migrations` "
         "ORDER BY migration_id"
     )
-    # 4. Live Vertex AI Gemini 2.5 Pro & Gemini 2.5 Flash model execution in `ramp-portal-dev`
+    # 4. Live Vertex AI Gemini 2.5 Pro & Gemini 2.5 Flash model execution in `cymbal-hub-prod`
     vertex_pro = vertex_ai_generate_content(
         "In one sentence, confirm Pattern A (Pooled RLS), Pattern B (Sovereign Silos CMEK), and Pattern C (Dynamic Hybrid PSC) isolation invariants.",
         model_id="gemini-4-neon",

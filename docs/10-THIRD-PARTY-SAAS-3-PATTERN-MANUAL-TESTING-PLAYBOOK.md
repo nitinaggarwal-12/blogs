@@ -50,10 +50,10 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 
 ---
 
-## 2A. Step-by-Step Cross-Cloud Validation Instructions (Google Cloud `ramp-portal-dev` / `bbar-138hf0` <-> AWS Bedrock AgentCore `393036065405`)
+## 2A. Step-by-Step Cross-Cloud Validation Instructions (Google Cloud `<YOUR_GCP_PROJECT_ID>` / `bbar-138hf0` <-> AWS Bedrock AgentCore `393036065405`)
 
 ### Side 1: Authenticate to AWS Bedrock AgentCore MCP Gateway & Google Cloud 5-Hop Runtime
-1. **Verify AWS Account (`393036065405`, `us-east-1`) & GCP Projects (`ramp-portal-dev` `#248990048888`, `bbar-138hf0` `#48439189383`)**:
+1. **Verify AWS Account (`393036065405`, `us-east-1`) & GCP Projects (`<YOUR_GCP_PROJECT_ID>` `#248990048888`, `bbar-138hf0` `#48439189383`)**:
  ```bash
  aws sts get-caller-identity --region us-east-1
  gcloud config get-value account
@@ -94,7 +94,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 - **Canonical MCP Connector URI**: `mcp://cymbal/thoughtspot-spotter-bi-3lo`
 - **Live AWS AgentCore Target ID**: `HXGGFMZBKE`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`thoughtspot-spotter`, target `HXGGFMZBKE`) + ThoughtSpot REST v2.0 (`org_identifier` + `runtime_filter`)
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`thoughtspot-spotter`, target `HXGGFMZBKE`) + ThoughtSpot REST v2.0 (`org_identifier` + `runtime_filter`)
 - **Live Probed Cloud Endpoint**: `https://team2.thoughtspot.cloud/api/rest/2.0/auth/token/custom`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `HXGGFMZBKE` -> Lambda `cymbal-a2a-mcp-remote-peer` + BigQuery RLS (`bbar-138hf0`)
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (`org_identifier=finvault-org-01`; Cross-tenant `ops-eng@retailstream.com` -> HTTP 403)
@@ -186,7 +186,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-01-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_UoaTN4FPB-RWnm1V1AygaEbKI8HH",
  "row_count": 2,
  "rows": [
@@ -196,7 +196,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -310,7 +310,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-01-pattern_b_sovereign_silo",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_UoaTN4FPB-RWnm1V1AygaEbKI8HH",
  "row_count": 2,
  "rows": [
@@ -320,7 +320,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -396,8 +396,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://cymbal/thoughtspot-spotter-bi-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/thoughtspot-spotter-bi-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://cymbal/thoughtspot-spotter-bi-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/thoughtspot-spotter-bi-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -420,7 +420,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -432,7 +432,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-01",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -452,7 +452,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-01-pattern_c_hybrid_psc_spoke",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_UoaTN4FPB-RWnm1V1AygaEbKI8HH",
  "row_count": 2,
  "rows": [
@@ -462,7 +462,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -534,7 +534,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pa
 - **Canonical MCP Connector URI**: `mcp://cymbal/sigma-computing-workbooks-3lo`
 - **Live AWS AgentCore Target ID**: `IZVODT083Q`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`sigma-computing`, target `IZVODT083Q`) + Signed Workbook User-Attributes (`ua_tenant_id`)
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`sigma-computing`, target `IZVODT083Q`) + Signed Workbook User-Attributes (`ua_tenant_id`)
 - **Live Probed Cloud Endpoint**: `https://api.sigmacomputing.com/v2/auth/token`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `IZVODT083Q` -> Lambda `cymbal-a2a-mcp-remote-peer` + BigQuery RLS & KMS CMEK (`bbar-138hf0`)
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (`ua_tenant_id=finvault`; Tampered `ua_tenant_id` -> HTTP 403; Revoked `medcore-revoked-cmek` -> HTTP 423)
@@ -625,7 +625,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-02-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_m9ZKpKGzw0rCNJm7OdqWz-BW_rsy",
  "row_count": 2,
  "rows": [
@@ -635,7 +635,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -750,7 +750,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-02-pattern_b_sovereign_silo",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_m9ZKpKGzw0rCNJm7OdqWz-BW_rsy",
  "row_count": 2,
  "rows": [
@@ -760,7 +760,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -836,8 +836,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://cymbal/sigma-computing-workbooks-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/sigma-computing-workbooks-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://cymbal/sigma-computing-workbooks-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/sigma-computing-workbooks-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -860,7 +860,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -872,7 +872,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-02",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -892,7 +892,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-02-pattern_c_hybrid_psc_spoke",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_m9ZKpKGzw0rCNJm7OdqWz-BW_rsy",
  "row_count": 2,
  "rows": [
@@ -902,7 +902,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -974,7 +974,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern 
 - **Canonical MCP Connector URI**: `mcp://retailstream/servicenow-itom-3lo`
 - **Live AWS AgentCore Target ID**: `ZS9VGYHBQL`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_BEDROCK_AGENTCORE_MCP_EXECUTION`
-- **Authentication & Zero-Trust Protocol**: Hop 5 Interactive 3LO OAuth2 Consent + AWS Cognito RS256 OBO -> Bedrock AgentCore MCP (`servicenow-itsm`, target `ZS9VGYHBQL`)
+- **Authentication & Zero-Trust Protocol**: Hop 5 Interactive 3LO OAuth2 Consent + AWS Cognito RS256 3LO OAuth -> Bedrock AgentCore MCP (`servicenow-itsm`, target `ZS9VGYHBQL`)
 - **Live Probed Cloud Endpoint**: `https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `ZS9VGYHBQL` -> Lambda `cymbal-a2a-mcp-remote-peer` (`CHG0049218` / `INC0948211`)
 - **Principal & Isolation Policy Summary**: Principal `ops-eng@retailstream.com` (Consented 3LO -> HTTP 200; Unconsented -> HTTP 401 MCP `-32042`)
@@ -1056,7 +1056,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pat
  "hop3_memory_namespace": "retailstream:ops-eng@retailstream.com:sess-saas-03-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_syBKjkwc7hYLzybSAIXWX7lRGw1M",
  "row_count": 1,
  "rows": [
@@ -1231,8 +1231,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pat
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://retailstream/servicenow-itom-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://retailstream/servicenow-itom-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://retailstream/servicenow-itom-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://retailstream/servicenow-itom-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -1255,7 +1255,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pat
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -1267,7 +1267,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pat
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-03",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -1343,7 +1343,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pat
 - **Canonical MCP Connector URI**: `mcp://finvault/veeva-muse-clinical-3lo`
 - **Live AWS AgentCore Target ID**: `TWQU0KSRVF`
 - **Verification Tier**: `TIER_1_LIVE_AWS_BEDROCK_AGENTCORE_MCP_PLUS_LIVE_CLOUD_KMS_21CFR11_SIGNATURE`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`muse-poc`, target `TWQU0KSRVF`) + FDA 21 CFR Part 11 Cloud KMS Signature
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`muse-poc`, target `TWQU0KSRVF`) + FDA 21 CFR Part 11 Cloud KMS Signature
 - **Live Probed Cloud Endpoint**: `https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `TWQU0KSRVF` -> Lambda `cymbal-a2a-mcp-remote-peer` + Cloud KMS `adk-agent-signing-key` (`EC_SIGN_P256_SHA256`)
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (Study `FV-GXP-2026-04` Cohort-B; Unauthorized `retailstream` -> HTTP 403)
@@ -1425,7 +1425,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-04-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_e7Z_ywIwzlDPcZswPORvyF8zczZl",
  "row_count": 2,
  "rows": [
@@ -1435,7 +1435,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -1630,8 +1630,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://finvault/veeva-muse-clinical-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/veeva-muse-clinical-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://finvault/veeva-muse-clinical-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/veeva-muse-clinical-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -1654,7 +1654,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -1666,7 +1666,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-04",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -1753,7 +1753,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern 
 - **Canonical MCP Connector URI**: `mcp://finvault/salesforce-jira-escalation-3lo`
 - **Live AWS AgentCore Target ID**: `K5JAEFCQ6E`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_CANONICAL_HOP4_SDP_REDACTION`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`salesforce-jira`, target `K5JAEFCQ6E`) + Hop 4 Egress SDP IBAN/SWIFT Masking
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`salesforce-jira`, target `K5JAEFCQ6E`) + Hop 4 Egress SDP IBAN/SWIFT Masking
 - **Live Probed Cloud Endpoint**: `https://api.status.salesforce.com/v1/instances/NA224/status/preview`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `K5JAEFCQ6E` -> Lambda `cymbal-a2a-mcp-remote-peer` + Hop 4 SDP Egress IBAN/SWIFT Masking
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (`SFDC-CASE-00984120` <-> `FINVAULT-SRE-1402`; Raw IBAN/SWIFT masked before write)
@@ -1840,7 +1840,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-05-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_e7Z_ywIwzlDPcZswPORvyF8zczZl",
  "row_count": 2,
  "rows": [
@@ -1850,7 +1850,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -2023,8 +2023,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://finvault/salesforce-jira-escalation-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/salesforce-jira-escalation-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://finvault/salesforce-jira-escalation-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/salesforce-jira-escalation-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -2047,7 +2047,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -2059,7 +2059,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-05",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -2135,7 +2135,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pat
 - **Canonical MCP Connector URI**: `mcp://cymbal/databricks-unity-catalog-genie-3lo`
 - **Live AWS AgentCore Target ID**: `TERCK8SLBP`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`databricks-unity`, target `TERCK8SLBP`) + Unity Catalog 3-Level Namespace (`cymbal_uc_prod.<tenant>_gold`)
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`databricks-unity`, target `TERCK8SLBP`) + Unity Catalog 3-Level Namespace (`cymbal_uc_prod.<tenant>_gold`)
 - **Live Probed Cloud Endpoint**: `https://community.cloud.databricks.com/api/2.0/clusters/list`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `TERCK8SLBP` -> Lambda `cymbal-a2a-mcp-remote-peer` + Federated BigQuery RLS (`bbar-138hf0`)
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (`cymbal_uc_prod.finvault_gold`; Cross-schema / `EXECUTE IMMEDIATE` -> HTTP 403)
@@ -2225,7 +2225,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-06-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_DsJ-WfuJJyuObMOfVTBkrR6xMtXi",
  "row_count": 2,
  "rows": [
@@ -2235,7 +2235,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -2349,7 +2349,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-06-pattern_b_sovereign_silo",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_DsJ-WfuJJyuObMOfVTBkrR6xMtXi",
  "row_count": 2,
  "rows": [
@@ -2359,7 +2359,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -2435,8 +2435,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://cymbal/databricks-unity-catalog-genie-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/databricks-unity-catalog-genie-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://cymbal/databricks-unity-catalog-genie-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/databricks-unity-catalog-genie-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -2459,7 +2459,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -2471,7 +2471,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-06",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -2491,7 +2491,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-06-pattern_c_hybrid_psc_spoke",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_DsJ-WfuJJyuObMOfVTBkrR6xMtXi",
  "row_count": 2,
  "rows": [
@@ -2501,7 +2501,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -2573,7 +2573,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pat
 - **Canonical MCP Connector URI**: `mcp://cymbal/snowflake-cortex-analyst-sql-3lo`
 - **Live AWS AgentCore Target ID**: `CCMDEVZV2S`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`snowflake-cortex`, target `CCMDEVZV2S`) + `USE SECONDARY ROLES NONE` + Primary Role `ROLE_CYMBAL_{TENANT}`
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`snowflake-cortex`, target `CCMDEVZV2S`) + `USE SECONDARY ROLES NONE` + Primary Role `ROLE_CYMBAL_{TENANT}`
 - **Live Probed Cloud Endpoint**: `https://os37291.us-east-1.snowflakecomputing.com/api/v2/statements`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `CCMDEVZV2S` -> Lambda `cymbal-a2a-mcp-remote-peer` + Federated BigQuery RLS (`SECONDARY_ROLES=NONE`)
 - **Principal & Isolation Policy Summary**: Principal `ops-eng@retailstream.com` (`ROLE_CYMBAL_RETAILSTREAM`; `USE SECONDARY ROLES ALL` escalation -> HTTP 403)
@@ -2657,7 +2657,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
  "hop3_memory_namespace": "retailstream:ops-eng@retailstream.com:sess-saas-07-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_OuR8_ZpcVTIxxJO_3bhLY4QevMuu",
  "row_count": 1,
  "rows": [
@@ -2772,7 +2772,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
  "hop3_memory_namespace": "retailstream:ops-eng@retailstream.com:sess-saas-07-pattern_b_sovereign_silo",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_OuR8_ZpcVTIxxJO_3bhLY4QevMuu",
  "row_count": 1,
  "rows": [
@@ -2849,8 +2849,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/snowflake-cortex-analyst-sql-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -2873,7 +2873,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -2885,7 +2885,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-07",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -2905,7 +2905,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
  "hop3_memory_namespace": "retailstream:ops-eng@retailstream.com:sess-saas-07-pattern_c_hybrid_psc_spoke",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_OuR8_ZpcVTIxxJO_3bhLY4QevMuu",
  "row_count": 1,
  "rows": [
@@ -2978,7 +2978,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --patt
 - **Canonical MCP Connector URI**: `mcp://finvault/workday-hcm-financials-raas-3lo`
 - **Live AWS AgentCore Target ID**: `RAOTMUMJTZ`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_CANONICAL_HOP4_SDP_REDACTION`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`workday-raas`, target `RAOTMUMJTZ`) + Composite Principal Vault + Hop 4 SSN/IBAN Redaction
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`workday-raas`, target `RAOTMUMJTZ`) + Composite Principal Vault + Hop 4 SSN/IBAN Redaction
 - **Live Probed Cloud Endpoint**: `https://wd5-services1.myworkday.com/ccx/oauth2/cymbal/token`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `RAOTMUMJTZ` -> Lambda `cymbal-a2a-mcp-remote-peer` + Composite 3LO Principal Scope & Hop 4 SSN Masking
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (`WD-RAAS-FV-COMP-2026`; Intra-tenant `cfo-exec@finvault.com` token reuse -> HTTP 401 MCP `-32042`)
@@ -3064,7 +3064,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-08-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_e7Z_ywIwzlDPcZswPORvyF8zczZl",
  "row_count": 2,
  "rows": [
@@ -3074,7 +3074,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -3248,8 +3248,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://finvault/workday-hcm-financials-raas-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/workday-hcm-financials-raas-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://finvault/workday-hcm-financials-raas-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://finvault/workday-hcm-financials-raas-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -3272,7 +3272,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -3284,7 +3284,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-08",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -3360,7 +3360,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --patter
 - **Canonical MCP Connector URI**: `mcp://cymbal/datadog-observability-sre-3lo`
 - **Live AWS AgentCore Target ID**: `G767QR3TQZ`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_CANONICAL_HOP4_MODEL_ARMOR_SCREEN`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`datadog-sre`, target `G767QR3TQZ`) + `@tenant_id` Log Index Partitioning + Hop 4 Model Armor Log Screen
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`datadog-sre`, target `G767QR3TQZ`) + `@tenant_id` Log Index Partitioning + Hop 4 Model Armor Log Screen
 - **Live Probed Cloud Endpoint**: `https://api.datadoghq.com/api/v1/validate`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `G767QR3TQZ` -> Lambda `cymbal-a2a-mcp-remote-peer` + Hop 4 Model Armor Indirect Log-Injection Screen
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (`index:cymbal-prod @tenant_id:finvault`; Poisoned User-Agent stack trace -> HTTP 400)
@@ -3444,7 +3444,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-09-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_e7Z_ywIwzlDPcZswPORvyF8zczZl",
  "row_count": 2,
  "rows": [
@@ -3454,7 +3454,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -3627,8 +3627,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://cymbal/datadog-observability-sre-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/datadog-observability-sre-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://cymbal/datadog-observability-sre-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/datadog-observability-sre-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -3651,7 +3651,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -3663,7 +3663,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-09",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -3739,7 +3739,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --patter
 - **Canonical MCP Connector URI**: `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo`
 - **Live AWS AgentCore Target ID**: `C7EYM614F2`
 - **Verification Tier**: `TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_HOP1_DPOP_AND_CMEK_GUARD`
-- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`crowdstrike-okta`, target `C7EYM614F2`) + Hop 1 RFC 9449 DPoP (`jkt` thumbprint)
+- **Authentication & Zero-Trust Protocol**: AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`crowdstrike-okta`, target `C7EYM614F2`) + Hop 1 RFC 9449 DPoP (`jkt` thumbprint)
 - **Live Probed Cloud Endpoint**: `https://api.crowdstrike.com/oauth2/token`
 - **Cross-Cloud Execution Surface**: AWS Bedrock AgentCore Target `C7EYM614F2` -> Lambda `cymbal-a2a-mcp-remote-peer` + Hop 1 RFC 9449 DPoP & KMS CMEK Kill-Switch
 - **Principal & Isolation Policy Summary**: Principal `sre-lead@finvault.com` (`dpop_jkt_fv_001`; Stolen token replay -> HTTP 401; Disabled `medcore-revoked-cmek` -> HTTP 423)
@@ -3823,7 +3823,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
  "hop3_memory_namespace": "finvault:sre-lead@finvault.com:sess-saas-10-pattern_a_pooled",
  "hop4_ingress_decision": "ALLOW",
  "live_bigquery_rls": {
- "billing_project": "ramp-portal-dev",
+ "billing_project": "<YOUR_GCP_PROJECT_ID>",
  "job_id": "job_e7Z_ywIwzlDPcZswPORvyF8zczZl",
  "row_count": 2,
  "rows": [
@@ -3833,7 +3833,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
  "tier": "ENTERPRISE",
  "rls_tag": "rls:tenant=finvault",
  "agent_session_namespace": "tenant:finvault:session:sre-01",
- "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + OBO Verified)",
+ "payload_summary": "FinVault Core Wire Settlement Diagnostic Context (DPoP + 3LO OAuth Verified)",
  "created_at": "1.793199723260118E9"
  },
  {
@@ -4007,8 +4007,8 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 
 **Setup Steps:**
 - 1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).
-- 2. Register `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).
-- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.
+- 2. Register `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `Hub Pool HTTPS shared-agent-engine`).
+- 3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo` traffic to `PSC IP 10.10.0.50:8443` with 0 dropped turns.
 
 **Manual CLI Test Command:**
 ```bash
@@ -4031,7 +4031,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
  "migration_phases_executed": [
  "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
  "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
- "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
+ "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> PSC IP 10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)"
  ]
 }
 ```
@@ -4043,7 +4043,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
  "decision": "ALLOW_HYBRID_PSC_SPOKE",
  "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
  "saas_id": "SAAS-10",
- "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+ "active_route_target": "PSC IP 10.10.0.50:8443/v1/agent:invoke",
  "psc_nat_subnet": "10.240.0.0/28",
  "route_epoch": 2,
  "shadow_sync_checksum_verified": true,
@@ -4115,7 +4115,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 
 ## 11. Multi-Cloud Federation Architecture Diagram (`Slide 11/12`)
 
-> Every `BEFORE -> AFTER` execution trace below traverses the **Google Cloud 5-Hop ADK Control Plane** (`ramp-portal-dev` / `bbar-138hf0`) via keyless OIDC federation to **AWS Bedrock AgentCore MCP Gateway** (`cymbal-a2a-mcp-gateway-suyxm3caof`) and immutable Amazon S3 audit ledgers (`?format=json`).
+> Every `BEFORE -> AFTER` execution trace below traverses the **Google Cloud 5-Hop ADK Control Plane** (`<YOUR_GCP_PROJECT_ID>` / `bbar-138hf0`) via keyless OIDC federation to **AWS Bedrock AgentCore MCP Gateway** (`cymbal-a2a-mcp-gateway-suyxm3caof`) and immutable Amazon S3 audit ledgers (`?format=json`).
 
 ![Figure 1 (Approved Slide 11/12) — WS5 - PART 5 - Multi-Cloud Federation: Google Cloud Plane ↔ AWS & 10 SaaS](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg)
 
@@ -4128,7 +4128,7 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 ## 12. Verified Live Google Cloud Console & Commercial SaaS Proofs (19/19 Retina Captures • 9/9 BEFORE → AFTER Pairs)
 
 > [!IMPORTANT]
-> **Verified Live Multi-Cloud & Commercial SaaS Proofs (`19/19` Verified `2880×1620` Retina Captures):** All **19/19** cryptographically attested Retina captures (**13** live Google Cloud Console captures across `cymbal-ge-hub-2026` & `cymbal-ge-silo-2026` + **6** live Commercial SaaS captures across ThoughtSpot Cloud Spotter/Liveboard & Atlassian Jira Cloud, covering **9/9** complete `BEFORE → AFTER` isolation pairs with zero open-source stand-ins or legacy images) are verified via `verify_slide_screenshots.mjs --audience external`. Open the dedicated gallery at `/blogs/atlas/screenshots` or inspect the full [Multi-Cloud Console & Live SaaS Verification Atlas](../blogs/saas-10-visual-verification-and-redteam-atlas.md).
+> **Verified Live Multi-Cloud & Commercial SaaS Proofs (`19/19` Verified `2880×1620` Retina Captures):** All **19/19** cryptographically attested Retina captures (**13** live Google Cloud Console captures across `cymbal-hub-prod` & `cymbal-silo-prod` + **6** live Commercial SaaS captures across ThoughtSpot Cloud Spotter/Liveboard & Atlassian Jira Cloud, covering **9/9** complete `BEFORE → AFTER` isolation pairs with zero open-source stand-ins or legacy images) are verified via `verify_slide_screenshots.mjs --audience external`. Open the dedicated gallery at `/blogs/atlas/screenshots` or inspect the full [Multi-Cloud Console & Live SaaS Verification Atlas](../blogs/saas-10-visual-verification-and-redteam-atlas.md).
 
 ### SAAS-01C & SAAS-01D (`WS1-BA-03`): ThoughtSpot Cloud Spotter — Unfiltered 6-Product-Line Query → Locked Clinical Analytics Scope
 **Provider:** ThoughtSpot Cloud Spotter (Live Commercial SaaS) • **Scope:** `team2.thoughtspot.cloud` • **[Open Live Spotter Console ↗](https://team2.thoughtspot.cloud/)**
@@ -4160,11 +4160,11 @@ python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pa
 ### GCP Console WS1–WS5 Live BEFORE → AFTER Proofs (13 Verified `full-screen` Console Captures)
 | Workstream | Pair / Control Plane | BEFORE Capture (`SHA-256`) | AFTER Capture (`SHA-256`) | Live GCP Project |
 | :--- | :--- | :--- | :--- | :--- |
-| **WS1** | Hop 4 Model Armor AI Firewall | `pattern_a_before_model_armor_unprotected.png` | `pattern_a_after_model_armor_blocked.png` | `cymbal-ge-hub-2026` |
-| **WS1** | Hop 1 Cloud Armor Edge WAF | `pattern_a_before_open_edge_baseline.png` | `pattern_a_after_cloud_armor_hop1_waf.png` | `cymbal-ge-hub-2026` |
-| **WS2** | Pattern A BigQuery Kernel RLS | `pattern_a_before_pooled_rls_cross_tenant_bleed.png` | `pattern_a_after_pooled_rls_tenant_isolated.png` | `cymbal-ge-hub-2026` |
-| **WS3** | Pattern B CMEK Kill-Switch & KMS | `pattern_b_before_cmek_enabled_vault_access.png` | `pattern_b_after_cmek_revoked_killswitch_denied.png` + `pattern_b_after_kms_cmek_keyring_state.png` | `cymbal-ge-silo-2026` |
-| **WS4** | Pattern C Hub → Sovereign Spoke VPC | `pattern_c_before_shared_hub_vpc.png` | `pattern_c_after_dedicated_finvault_spoke_vpc.png` | `cymbal-ge-hub-2026` → `cymbal-ge-silo-2026` |
-| **WS5** | Connectors → Cloud Run A2A/MCP Hub | `decision_guide_before_connectors_baseline.png` | `decision_guide_after_a2a_gateway_federation.png` | `cymbal-ge-hub-2026` |
+| **WS1** | Hop 4 Model Armor AI Firewall | `pattern_a_before_model_armor_unprotected.png` | `pattern_a_after_model_armor_blocked.png` | `cymbal-hub-prod` |
+| **WS1** | Hop 1 Cloud Armor Edge WAF | `pattern_a_before_open_edge_baseline.png` | `pattern_a_after_cloud_armor_hop1_waf.png` | `cymbal-hub-prod` |
+| **WS2** | Pattern A BigQuery Kernel RLS | `pattern_a_before_pooled_rls_cross_tenant_bleed.png` | `pattern_a_after_pooled_rls_tenant_isolated.png` | `cymbal-hub-prod` |
+| **WS3** | Pattern B CMEK Kill-Switch & KMS | `pattern_b_before_cmek_enabled_vault_access.png` | `pattern_b_after_cmek_revoked_killswitch_denied.png` + `pattern_b_after_kms_cmek_keyring_state.png` | `cymbal-silo-prod` |
+| **WS4** | Pattern C Hub → Sovereign Spoke VPC | `pattern_c_before_shared_hub_vpc.png` | `pattern_c_after_dedicated_finvault_spoke_vpc.png` | `cymbal-hub-prod` → `cymbal-silo-prod` |
+| **WS5** | Connectors → Cloud Run A2A/MCP Hub | `decision_guide_before_connectors_baseline.png` | `decision_guide_after_a2a_gateway_federation.png` | `cymbal-hub-prod` |
 
 <!-- GENUINE_3P_BEFORE_AFTER_END -->
