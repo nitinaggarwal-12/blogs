@@ -225,6 +225,105 @@ def build_extended_agent_card(service_url: str, verified_tenant_id: str) -> dict
     return card
 
 
+def der_to_p1363_es256(der_sig: bytes) -> bytes:
+    """Convert Cloud KMS EC_SIGN_P256_SHA256 ASN.1 DER (r, s) signature to 64-byte IEEE P1363 r||s."""
+    if len(der_sig) < 8 or der_sig[0] != 0x30:
+        raise ValueError("Invalid ASN.1 DER ECDSA signature: missing SEQUENCE tag")
+    idx = 2 + (der_sig[1] & 0x7F) if (der_sig[1] & 0x80) else 2
+
+    def _read_int(pos: int) -> tuple[bytes, int]:
+        if pos >= len(der_sig) or der_sig[pos] != 0x02:
+            raise ValueError("Invalid ASN.1 DER ECDSA signature: missing INTEGER tag")
+        length = der_sig[pos + 1]
+        start = pos + 2
+        end = start + length
+        val = der_sig[start:end].lstrip(b"\x00")
+        if len(val) > 32:
+            raise ValueError("ECDSA P-256 integer exceeds 32 bytes")
+        return val.rjust(32, b"\x00"), end
+
+    r_bytes, next_pos = _read_int(idx)
+    s_bytes, _ = _read_int(next_pos)
+    return r_bytes + s_bytes
+
+
+def p1363_to_der_es256(raw_sig: bytes) -> bytes:
+    """Convert 64-byte IEEE P1363 r||s signature to ASN.1 DER for standard ECDSA P-256 verification."""
+    if len(raw_sig) != 64:
+        raise ValueError("ES256 raw signature must be exactly 64 bytes")
+
+    def _enc_int(b: bytes) -> bytes:
+        trimmed = b.lstrip(b"\x00") or b"\x00"
+        if trimmed[0] & 0x80:
+            trimmed = b"\x00" + trimmed
+        return bytes([0x02, len(trimmed)]) + trimmed
+
+    body = _enc_int(raw_sig[:32]) + _enc_int(raw_sig[32:])
+    return bytes([0x30, len(body)]) + body
+
+
+def build_es256_context_signing_input(
+    *,
+    tenant_id: str,
+    user_principal: str,
+    agent_id: str,
+    audience: str,
+    kid: str,
+    ttl_seconds: int = 300,
+) -> tuple[str, dict[str, Any]]:
+    vt = validate_tenant_id(tenant_id)
+    now = int(time.time())
+    header = {"alg": "ES256", "typ": "ctx+jwt", "kid": kid}
+    payload = {
+        "tenant_id": vt,
+        "sub": str(user_principal).strip() or "unknown",
+        "agent_id": str(agent_id).strip(),
+        "aud": str(audience).strip(),
+        "jti": f"ctx-{uuid.uuid4().hex[:16]}",
+        "iat": now,
+        "exp": now + int(ttl_seconds),
+    }
+    signing_input = f"{_b64url_encode(json.dumps(header, separators=(',', ':')).encode())}.{_b64url_encode(json.dumps(payload, separators=(',', ':')).encode())}"
+    return signing_input, payload
+
+
+def verify_es256_context_token(
+    token: str,
+    *,
+    public_key_pem: bytes | str,
+    expected_audience: str = "",
+) -> dict[str, Any]:
+    """Fail-closed asymmetric ES256 verification using ONLY the Cloud KMS public key PEM."""
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+
+    if not token or token.count(".") != 2:
+        raise PermissionError("Malformed ES256 ctx+jwt")
+    hdr_b, pay_b, sig_b = token.strip().split(".")
+    try:
+        header = json.loads(_b64url_decode(hdr_b).decode("utf-8"))
+        payload = json.loads(_b64url_decode(pay_b).decode("utf-8"))
+        der_sig = p1363_to_der_es256(_b64url_decode(sig_b))
+    except Exception as exc:
+        raise PermissionError(f"Unparseable ES256 ctx+jwt: {exc}") from exc
+
+    if header.get("alg") != "ES256" or header.get("typ") != "ctx+jwt":
+        raise PermissionError("Unexpected JWT alg/typ (expected ES256 + ctx+jwt)")
+    pem_bytes = public_key_pem.encode("utf-8") if isinstance(public_key_pem, str) else public_key_pem
+    pub_key = serialization.load_pem_public_key(pem_bytes)
+    try:
+        pub_key.verify(der_sig, f"{hdr_b}.{pay_b}".encode("ascii"), ec.ECDSA(hashes.SHA256()))
+    except Exception as exc:
+        raise PermissionError("Invalid ES256 ctx+jwt cryptographic signature") from exc
+
+    if int(payload.get("exp", 0)) < int(time.time()):
+        raise PermissionError("Expired ES256 ctx+jwt token")
+    if expected_audience and payload.get("aud") != expected_audience:
+        raise PermissionError("ES256 ctx+jwt audience mismatch")
+    payload["tenant_id"] = validate_tenant_id(str(payload.get("tenant_id", "")))
+    return payload
+
+
 def build_zero_pii_telemetry_row(
     tenant_id: str,
     prompt: str,
@@ -232,16 +331,17 @@ def build_zero_pii_telemetry_row(
     http_status: int,
     agent_id: str = "cymbal-enterprise-specialist",
     cached_tokens: int = 0,
+    actual_input_tokens: int | None = None,
 ) -> dict[str, Any]:
-    """Construct zero-PII BigQuery OpenTelemetry record (SHA-256 prompt hash, deterministic token estimate, zero raw PII or fabricated USD)."""
+    """Construct zero-PII BigQuery OpenTelemetry record (SHA-256 prompt hash, actual or estimated tokens, zero raw PII)."""
     vt = validate_tenant_id(tenant_id)
-    estimated_input_tokens = max(1, (len((prompt or "").strip()) + 3) // 4)
+    input_tokens = int(actual_input_tokens) if (actual_input_tokens is not None and actual_input_tokens > 0) else max(1, (len((prompt or "").strip()) + 3) // 4)
     return {
         "trace_id": f"tr-{uuid.uuid4().hex[:12]}",
         "tenant_id": vt,
         "agent_id": str(agent_id)[:80],
         "prompt_sha256": hashlib.sha256((prompt or "").encode("utf-8")).hexdigest(),
-        "input_tokens": int(estimated_input_tokens),
+        "input_tokens": int(input_tokens),
         "cached_tokens": int(max(0, cached_tokens)),
         "mcp_tool": str(mcp_tool)[:80],
         "http_status": int(http_status),

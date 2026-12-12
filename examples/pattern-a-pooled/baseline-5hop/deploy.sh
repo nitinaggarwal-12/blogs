@@ -58,6 +58,8 @@ if ! gcloud builds submit "${SCRIPT_DIR}/app" --tag="${IMAGE_URI}" --project="${
 fi
 
 export PATH="${HOME}/.local/bin:${PATH}"
+export TF_PLUGIN_CACHE_DIR="${TF_PLUGIN_CACHE_DIR:-/tmp/tf-plugin-cache}"
+mkdir -p "${TF_PLUGIN_CACHE_DIR}"
 if ! terraform version 2>/dev/null | grep -q '^Terraform v'; then
   echo "==> Installing official Terraform 1.9.8 into ${HOME}/.local/bin (Cloud Shell ships a stub)..."
   mkdir -p "${HOME}/.local/bin"

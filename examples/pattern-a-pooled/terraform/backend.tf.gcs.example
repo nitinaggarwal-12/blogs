@@ -1,0 +1,7 @@
+# Copy to backend_gcs.tf (or pass TF_STATE_BUCKET=<bucket> ./deploy.sh) for remote state + locking.
+# terraform {
+#   backend "gcs" {
+#     bucket = "<YOUR_TF_STATE_BUCKET>"
+#     prefix = "ge-blogs/pattern-a-pooled"
+#   }
+# }

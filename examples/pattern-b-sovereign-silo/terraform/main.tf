@@ -32,7 +32,7 @@ resource "random_id" "suffix" {
 locals {
   suffix = random_id.suffix.hex
   bq_sa  = "serviceAccount:bq-${data.google_project.current.number}@bigquery-encryption.iam.gserviceaccount.com"
-  apis = toset([
+  base_apis = toset([
     "artifactregistry.googleapis.com",
     "bigquery.googleapis.com",
     "cloudbuild.googleapis.com",
@@ -43,6 +43,11 @@ locals {
     "run.googleapis.com",
     "storage.googleapis.com",
   ])
+  optional_apis = toset(compact([
+    var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
+    var.enable_monitoring_alerts ? "monitoring.googleapis.com" : "",
+  ]))
+  apis = setunion(local.base_apis, local.optional_apis)
 }
 
 resource "google_project_service" "required" {
@@ -67,6 +72,13 @@ resource "google_service_account" "silo_sa" {
 resource "google_project_iam_member" "silo_bq_job_user" {
   project = var.project_id
   role    = "roles/bigquery.jobUser"
+  member  = "serviceAccount:${google_service_account.silo_sa.email}"
+}
+
+resource "google_project_iam_member" "silo_vertex_user" {
+  count   = var.enable_live_gemini ? 1 : 0
+  project = var.project_id
+  role    = "roles/aiplatform.user"
   member  = "serviceAccount:${google_service_account.silo_sa.email}"
 }
 
@@ -97,6 +109,11 @@ resource "google_kms_crypto_key" "tenant_cmek" {
   key_ring        = google_kms_key_ring.silo_kr.id
   purpose         = "ENCRYPT_DECRYPT"
   rotation_period = "7776000s"
+
+  version_template {
+    algorithm        = "GOOGLE_SYMMETRIC_ENCRYPTION"
+    protection_level = var.kms_protection_level
+  }
 }
 
 resource "google_kms_crypto_key_iam_member" "bq_cmek_user" {
@@ -210,7 +227,7 @@ resource "google_access_context_manager_service_perimeter" "sovereign_perimeter"
 resource "google_cloud_run_v2_service" "silo_service" {
   name                = "cymbal-ws3-silo-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.cloud_run_ingress
   deletion_protection = false
   depends_on          = [google_bigquery_table.vault_records, google_storage_bucket.sovereign_gcs]
 
@@ -258,12 +275,67 @@ resource "google_cloud_run_v2_service" "silo_service" {
         name  = "CMEK_KEY_VERSION"
         value = "${google_kms_crypto_key.tenant_cmek.id}/cryptoKeyVersions/1"
       }
+      env {
+        name  = "KMS_PROTECTION_LEVEL"
+        value = var.kms_protection_level
+      }
+      env {
+        name  = "VPC_SC_ENABLED"
+        value = var.enable_vpc_sc ? "1" : "0"
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.cloud_run_ingress
+      }
+      env {
+        name  = "SOVEREIGN_TENANT_ID"
+        value = var.sovereign_tenant_id
+      }
+      env {
+        name  = "STRICT_JWT_TENANT_BINDING"
+        value = var.strict_jwt_tenant_binding ? "1" : "0"
+      }
+      env {
+        name  = "IDP_ISSUER_TENANT_MAP_JSON"
+        value = var.idp_issuer_tenant_map_json
+      }
+      env {
+        name  = "ENABLE_LIVE_GEMINI"
+        value = var.enable_live_gemini ? "1" : "0"
+      }
+      env {
+        name  = "VERTEX_MODEL"
+        value = var.vertex_model
+      }
 
       resources {
         limits = {
           cpu    = "1"
           memory = "512Mi"
         }
+      }
+    }
+  }
+}
+
+# 8. Optional Production Cloud Monitoring Alert Policy (Sovereign Silo 5xx SLO)
+resource "google_monitoring_alert_policy" "silo_5xx_alert" {
+  count        = var.enable_monitoring_alerts ? 1 : 0
+  project      = var.project_id
+  display_name = "Cymbal Pattern B Sovereign Silo 5xx Alert (${local.suffix})"
+  combiner     = "OR"
+  depends_on   = [google_cloud_run_v2_service.silo_service]
+
+  conditions {
+    display_name = "Sovereign Silo 5xx responses > 1/min"
+    condition_threshold {
+      filter          = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${google_cloud_run_v2_service.silo_service.name}\" AND metric.type = \"run.googleapis.com/request_count\" AND metric.labels.response_code_class = \"5xx\""
+      duration        = "60s"
+      comparison      = "COMPARISON_GT"
+      threshold_value = 1
+      aggregations {
+        alignment_period   = "60s"
+        per_series_aligner = "ALIGN_RATE"
       }
     }
   }

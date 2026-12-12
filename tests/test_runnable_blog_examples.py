@@ -262,6 +262,68 @@ class TestRunnableBlogExamples(unittest.TestCase):
             self.assertIn("verify_oauth2_token", src, f"{rel} must cryptographically verify Google OIDC ID tokens")
             self.assertNotIn("len(auth) > 16:\n        return", src, f"{rel} still contains fake OIDC length check stub")
 
+    def test_08_kms_es256_zero_plaintext_secrets_prod_overlay_and_live_eval(self) -> None:
+        """Lock asymmetric Cloud KMS ES256 signing, zero plaintext CTX_SIGNING_SECRET, prod overlays, and live eval CLI."""
+        import base64
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import ec
+
+        # 1. Zero plaintext CTX_SIGNING_SECRET in Part 3 & Part 4 Terraform
+        for stack in ("pattern-c-hybrid-psc", "decision-guide-agentic-triad"):
+            tf_txt = (EXAMPLES_DIR / stack / "terraform/main.tf").read_text(encoding="utf-8")
+            self.assertNotIn("CTX_SIGNING_SECRET", tf_txt, f"{stack} Terraform must not pass plaintext CTX_SIGNING_SECRET")
+            self.assertIn("EC_SIGN_P256_SHA256", tf_txt, f"{stack} Terraform must provision Cloud KMS ES256 key")
+            self.assertIn("roles/cloudkms.publicKeyViewer", tf_txt, f"{stack} downstream verifier must use publicKeyViewer only")
+
+        # 2. Real cryptographic ES256 sign/verify/tamper/audience checks on Part 3 & Part 4 core modules
+        priv = ec.generate_private_key(ec.SECP256R1())
+        pub_pem = priv.public_key().public_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+
+        p3_core = _load_module("ex_patc_es256_core", EXAMPLES_DIR / "pattern-c-hybrid-psc/app/core.py")
+        s_in, _ = p3_core.build_es256_ctx_signing_input(tenant_id="finvault", sub="sre@finvault.example", kid="1")
+        der_sig = priv.sign(s_in.encode("ascii"), ec.ECDSA(hashes.SHA256()))
+        raw_sig = p3_core.der_to_p1363_es256(der_sig)
+        self.assertEqual(len(raw_sig), 64)
+        tok3 = f"{s_in}.{base64.urlsafe_b64encode(raw_sig).rstrip(b'=').decode('ascii')}"
+        claims3 = p3_core.verify_es256_ctx_jwt_with_pem(tok3, pub_pem, expected_audience="pattern-c://cymbal/backend")
+        self.assertEqual(claims3["tenant_id"], "finvault")
+        with self.assertRaises(PermissionError):
+            p3_core.verify_es256_ctx_jwt_with_pem(tok3 + "A", pub_pem)
+
+        p4_core = _load_module("ex_pat4_es256_core", EXAMPLES_DIR / "decision-guide-agentic-triad/app/core.py")
+        s_in4, _ = p4_core.build_es256_context_signing_input(
+            tenant_id="finvault",
+            user_principal="sre@finvault.example",
+            agent_id="cymbal-root-orchestrator",
+            audience="mcp://cymbal/tool-gateway",
+            kid="1",
+        )
+        der_sig4 = priv.sign(s_in4.encode("ascii"), ec.ECDSA(hashes.SHA256()))
+        raw_sig4 = p4_core.der_to_p1363_es256(der_sig4)
+        tok4 = f"{s_in4}.{base64.urlsafe_b64encode(raw_sig4).rstrip(b'=').decode('ascii')}"
+        claims4 = p4_core.verify_es256_context_token(tok4, public_key_pem=pub_pem, expected_audience="mcp://cymbal/tool-gateway")
+        self.assertEqual(claims4["tenant_id"], "finvault")
+        with self.assertRaises(PermissionError):
+            p4_core.verify_es256_context_token(tok4, public_key_pem=pub_pem, expected_audience="mcp://wrong/aud")
+
+        # 3. Prod overlays, monitoring SLOs, plugin cache, and live eval script
+        for stack in ("pattern-a-pooled", "pattern-b-sovereign-silo", "pattern-c-hybrid-psc", "decision-guide-agentic-triad"):
+            sdir = EXAMPLES_DIR / stack
+            self.assertTrue((sdir / "terraform/prod.tfvars.example").is_file(), f"Missing prod.tfvars.example in {stack}")
+            self.assertTrue((sdir / "terraform/backend.tf.gcs.example").is_file(), f"Missing backend.tf.gcs.example in {stack}")
+            self.assertIn("TF_PLUGIN_CACHE_DIR", (sdir / "deploy.sh").read_text(encoding="utf-8"))
+            self.assertIn("STRICT_JWT_TENANT_BINDING", (sdir / "app/main.py").read_text(encoding="utf-8"))
+            self.assertIn("ENABLE_LIVE_GEMINI", (sdir / "app/main.py").read_text(encoding="utf-8"))
+            self.assertIn("google_monitoring_alert_policy", (sdir / "terraform/main.tf").read_text(encoding="utf-8"))
+
+        self.assertTrue((EXAMPLES_DIR / "cloudbuild-canary-eval.yaml").is_file())
+        eval_p = ROOT_DIR / "scripts/eval_live_deployment.py"
+        self.assertTrue(eval_p.is_file())
+        ast.parse(eval_p.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

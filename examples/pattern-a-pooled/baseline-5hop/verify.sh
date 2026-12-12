@@ -2,6 +2,9 @@
 # Live BEFORE -> AFTER verification against your newly deployed Blog 1 (WS1) GCP resources
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
+if [[ "${VERIFY_USE_ENV:-0}" != "1" ]]; then
+  unset SERVICE_URL
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"

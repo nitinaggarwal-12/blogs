@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Live BEFORE -> AFTER verification for Blog 2 (WS2 — Pattern A Pooled RLS + RPM Bulkhead)
+# Live BEFORE -> AFTER verification for Part 1 (Pattern A Pooled RLS + RPM Bulkhead + Opt-In Live Gemini)
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
+
+if [[ "${VERIFY_USE_ENV:-0}" != "1" ]]; then
+  unset SERVICE_URL BQ_DATASET BQ_TABLE
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
@@ -11,7 +15,7 @@ BQ_DATASET="${BQ_DATASET:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -r
 BQ_TABLE="${BQ_TABLE:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_table)}"
 ID_TOKEN="${ID_TOKEN:-$(gcloud auth print-identity-token)}"
 
-echo "==> [WS2] Verifying live Pattern A service: ${SERVICE_URL}"
+echo "==> [Part 1] Verifying live Pattern A service: ${SERVICE_URL}"
 
 for _attempt in $(seq 1 12); do
   HC="$(curl -sS -o /dev/null -w "%{http_code}" -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" "${SERVICE_URL}/health" || echo 000)"
@@ -29,7 +33,7 @@ echo "==> [TEST 2 — AFTER] Pattern A JWT-scoped + Row Access Policy query retu
 curl -sS -X POST "${SERVICE_URL}/v1/pooled/query" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \
-  -d '{"tenant_id":"finvault","tier":"STANDARD","requested_max_output_tokens":16000}' | jq .
+  -d '{"tenant_id":"finvault","tier":"STANDARD","requested_max_output_tokens":16000,"prompt":"Summarize FinVault active wire compliance records"}' | jq .
 
 echo ""
 echo "==> [TEST 3 — NOISY-NEIGHBOR BULKHEAD] Bursting tenant 'globex' past 5 RPM triggers HTTP 429 while 'finvault' remains unaffected:"
@@ -45,7 +49,7 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
     break
   fi
 done
-[[ "${GOT_429}" == "1" ]] || { echo "FAIL: Expected HTTP 429 bulkhead on 6th burst turn" >&2; exit 1; }
+[[ "${GOT_429}" == "1" ]] || { echo "FAIL: Expected HTTP 429 bulkhead on burst turn" >&2; exit 1; }
 
 FV_CODE="$(curl -sS -o /dev/null -w "%{http_code}" -X POST "${SERVICE_URL}/v1/pooled/query" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
@@ -54,4 +58,4 @@ FV_CODE="$(curl -sS -o /dev/null -w "%{http_code}" -X POST "${SERVICE_URL}/v1/po
 echo "    finvault unaffected turn -> HTTP ${FV_CODE}"
 [[ "${FV_CODE}" == "200" ]] || { echo "FAIL: Expected finvault HTTP 200 while globex throttled, got ${FV_CODE}" >&2; exit 1; }
 
-echo "✅ ALL BLOG 2 (WS2 — PATTERN A POOLED) LIVE BEFORE -> AFTER PROOFS PASSED!"
+echo "✅ ALL PART 1 (PATTERN A POOLED) LIVE BEFORE -> AFTER PROOFS PASSED!"

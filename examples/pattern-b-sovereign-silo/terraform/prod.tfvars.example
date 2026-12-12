@@ -1,0 +1,16 @@
+# Production Hardening Profile for Part 2 (Pattern B — Dedicated Sovereign Silo)
+# Usage:
+#   cp terraform/prod.tfvars.example terraform/prod.tfvars
+#   # Fill in your Org access_context_policy_id & BYO IdP issuer map, then run:
+#   TF_STATE_BUCKET=<your-tf-state-bucket> TF_VARS_FILE=terraform/prod.tfvars ./deploy.sh
+
+kms_protection_level       = "HSM"
+enable_vpc_sc              = true
+access_context_policy_id   = "<YOUR_ORG_ACCESS_POLICY_ID>"
+cloud_run_ingress          = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+sovereign_tenant_id        = "finvault"
+strict_jwt_tenant_binding  = true
+idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\"}"
+enable_live_gemini         = true
+vertex_model               = "gemini-2.5-flash"
+enable_monitoring_alerts   = true

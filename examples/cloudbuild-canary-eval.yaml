@@ -1,0 +1,82 @@
+# Production Canary Rollout + Live Evaluation Gate (Cloud Build)
+# Deploys a new Cloud Run revision with 0% traffic (--no-traffic --tag=canary),
+# runs `scripts/eval_live_deployment.py` directly against the live canary URL,
+# and promotes 100% traffic ONLY if all live security, isolation, SLO & LLM-Judge gates PASS.
+#
+# Usage:
+#   gcloud builds submit --config=examples/cloudbuild-canary-eval.yaml \
+#     --substitutions=_STACK=decision-guide-agentic-triad,_SERVICE=cymbal-p4-a2a-orch-aa3a4d,_REGION=us-central1,_AR_REPO=cymbal-ge-examples
+
+substitutions:
+  _STACK: decision-guide-agentic-triad
+  _SERVICE: cymbal-p4-a2a-orch
+  _REGION: us-central1
+  _AR_REPO: cymbal-ge-examples
+  _SAMPLES: "8"
+
+steps:
+  - id: build-container
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --platform=linux/amd64
+      - -t
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_STACK}:${BUILD_ID}"
+      - "examples/${_STACK}/app"
+
+  - id: push-container
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_STACK}:${BUILD_ID}"
+
+  - id: deploy-canary-zero-traffic
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        gcloud run deploy "${_SERVICE}" \
+          --project="${PROJECT_ID}" \
+          --region="${_REGION}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_STACK}:${BUILD_ID}" \
+          --no-traffic \
+          --tag=canary \
+          --quiet
+        CANARY_URL="$(gcloud run services describe "${_SERVICE}" \
+          --project="${PROJECT_ID}" --region="${_REGION}" \
+          --format='value(status.traffic[tag=canary].url)' | head -n1)"
+        echo "${CANARY_URL}" > /workspace/canary_url.txt
+        echo "==> Canary URL ready: ${CANARY_URL}"
+
+  - id: live-eval-gate
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        CANARY_URL="$(cat /workspace/canary_url.txt)"
+        python3 -B scripts/eval_live_deployment.py \
+          --stack "${_STACK}" \
+          --url "${CANARY_URL}" \
+          --project "${PROJECT_ID}" \
+          --region "${_REGION}" \
+          --samples "${_SAMPLES}" \
+          --with-llm-judge \
+          --out /workspace/canary_eval_scorecard.json
+
+  - id: promote-100-percent
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        echo "==> All live evaluation gates PASSED — promoting canary to 100% traffic!"
+        gcloud run services update-traffic "${_SERVICE}" \
+          --project="${PROJECT_ID}" \
+          --region="${_REGION}" \
+          --to-tags="canary=100" \
+          --quiet
+
+options:
+  logging: CLOUD_LOGGING_ONLY

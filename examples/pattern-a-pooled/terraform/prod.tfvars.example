@@ -1,0 +1,16 @@
+# Production Hardening Profile for Part 1 (Pattern A — High-Density Pooled)
+# Usage:
+#   cp terraform/prod.tfvars.example terraform/prod.tfvars
+#   # Fill in your Redis IP & BYO IdP issuer map, then run:
+#   TF_STATE_BUCKET=<your-tf-state-bucket> TF_VARS_FILE=terraform/prod.tfvars ./deploy.sh
+
+cloud_run_ingress         = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+strict_jwt_tenant_binding = true
+enable_live_gemini        = true
+vertex_model              = "gemini-2.5-flash"
+enable_monitoring_alerts  = true
+rpm_limit_per_tenant      = 120
+idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\",\"https://login.microsoftonline.com/retailstream-tenant-guid/v2.0\":\"retailstream\"}"
+# Set to your Memorystore for Redis private IP (requires VPC Serverless Connector / Direct VPC Egress):
+redis_host = ""
+redis_port = 6379

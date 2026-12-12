@@ -9,6 +9,10 @@ terraform {
       source  = "hashicorp/random"
       version = ">= 3.6.0"
     }
+    time = {
+      source  = "hashicorp/time"
+      version = ">= 0.11.0"
+    }
   }
 }
 
@@ -21,20 +25,22 @@ resource "random_id" "suffix" {
   byte_length = 3
 }
 
-resource "random_id" "ctx_signing_secret" {
-  byte_length = 32
-}
-
 locals {
   suffix = random_id.suffix.hex
-  apis = toset([
+  base_apis = toset([
     "artifactregistry.googleapis.com",
     "bigquery.googleapis.com",
     "cloudbuild.googleapis.com",
+    "cloudkms.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     "iam.googleapis.com",
     "run.googleapis.com",
   ])
+  optional_apis = toset(compact([
+    var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
+    var.enable_monitoring_alerts ? "monitoring.googleapis.com" : "",
+  ]))
+  apis = setunion(local.base_apis, local.optional_apis)
 }
 
 resource "google_project_service" "required" {
@@ -61,6 +67,58 @@ resource "google_service_account" "mcp_sa" {
   account_id   = "cymbal-mcp-gw-${local.suffix}"
   display_name = "Cymbal Part 4 MCP Tool Gateway SA"
   depends_on   = [google_project_service.required]
+}
+
+resource "google_project_iam_member" "specialist_vertex_user" {
+  count   = var.enable_live_gemini ? 1 : 0
+  project = var.project_id
+  role    = "roles/aiplatform.user"
+  member  = "serviceAccount:${google_service_account.specialist_sa.email}"
+}
+
+# 1b. Asymmetric Cloud KMS ES256 Signing Key (Zero Shared Secrets; MCP Gateway gets publicKeyViewer ONLY)
+resource "google_kms_key_ring" "triad_ctx_kr" {
+  name       = "cymbal-p4-ctx-kr-${local.suffix}"
+  location   = var.region
+  depends_on = [google_project_service.required]
+}
+
+resource "google_kms_crypto_key" "triad_ctx_signer" {
+  name     = "triad-ctx-es256-signer"
+  key_ring = google_kms_key_ring.triad_ctx_kr.id
+  purpose  = "ASYMMETRIC_SIGN"
+
+  version_template {
+    algorithm        = "EC_SIGN_P256_SHA256"
+    protection_level = var.kms_protection_level
+  }
+}
+
+resource "google_kms_crypto_key_iam_member" "orc_kms_signer" {
+  crypto_key_id = google_kms_crypto_key.triad_ctx_signer.id
+  role          = "roles/cloudkms.signerVerifier"
+  member        = "serviceAccount:${google_service_account.orchestrator_sa.email}"
+}
+
+resource "google_kms_crypto_key_iam_member" "spec_kms_signer" {
+  crypto_key_id = google_kms_crypto_key.triad_ctx_signer.id
+  role          = "roles/cloudkms.signerVerifier"
+  member        = "serviceAccount:${google_service_account.specialist_sa.email}"
+}
+
+resource "google_kms_crypto_key_iam_member" "mcp_kms_public_viewer" {
+  crypto_key_id = google_kms_crypto_key.triad_ctx_signer.id
+  role          = "roles/cloudkms.publicKeyViewer"
+  member        = "serviceAccount:${google_service_account.mcp_sa.email}"
+}
+
+resource "time_sleep" "wait_for_kms_iam" {
+  create_duration = "20s"
+  depends_on = [
+    google_kms_crypto_key_iam_member.orc_kms_signer,
+    google_kms_crypto_key_iam_member.spec_kms_signer,
+    google_kms_crypto_key_iam_member.mcp_kms_public_viewer,
+  ]
 }
 
 # 2. Zero-PII BigQuery FinOps & OTel Chargeback Dataset + Table
@@ -102,13 +160,13 @@ resource "google_bigquery_table" "finops_chargeback" {
   ])
 }
 
-# 3. Tier 3: Tenant-Scoped MCP Tool Gateway (verifies OIDC + signed ctx+jwt; never trusts raw body tenant_id)
+# 3. Tier 3: Tenant-Scoped MCP Tool Gateway (verifies OIDC + KMS ES256 public key ONLY)
 resource "google_cloud_run_v2_service" "mcp_gateway" {
   name                = "cymbal-p4-mcp-gw-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.cloud_run_ingress
   deletion_protection = false
-  depends_on          = [google_project_service.required]
+  depends_on          = [time_sleep.wait_for_kms_iam]
 
   template {
     service_account       = google_service_account.mcp_sa.email
@@ -124,18 +182,30 @@ resource "google_cloud_run_v2_service" "mcp_gateway" {
         value = var.project_id
       }
       env {
-        name  = "CTX_SIGNING_SECRET"
-        value = random_id.ctx_signing_secret.hex
+        name  = "GCP_REGION"
+        value = var.region
+      }
+      env {
+        name  = "KMS_SIGNING_KEY_VERSION"
+        value = "${google_kms_crypto_key.triad_ctx_signer.id}/cryptoKeyVersions/1"
+      }
+      env {
+        name  = "KMS_PROTECTION_LEVEL"
+        value = var.kms_protection_level
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.cloud_run_ingress
       }
     }
   }
 }
 
-# 4. Tier 2: A2A Specialist Agent (Publishes spec-valid /.well-known/agent-card.json + authenticated /v1/a2a/extended-card)
+# 4. Tier 2: A2A Specialist Agent (Spec-valid /.well-known/agent-card.json + authenticated /v1/a2a/extended-card)
 resource "google_cloud_run_v2_service" "a2a_specialist" {
   name                = "cymbal-p4-a2a-spec-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.cloud_run_ingress
   deletion_protection = false
   depends_on          = [google_cloud_run_v2_service.mcp_gateway]
 
@@ -153,12 +223,32 @@ resource "google_cloud_run_v2_service" "a2a_specialist" {
         value = var.project_id
       }
       env {
+        name  = "GCP_REGION"
+        value = var.region
+      }
+      env {
         name  = "MCP_GATEWAY_URL"
         value = google_cloud_run_v2_service.mcp_gateway.uri
       }
       env {
-        name  = "CTX_SIGNING_SECRET"
-        value = random_id.ctx_signing_secret.hex
+        name  = "KMS_SIGNING_KEY_VERSION"
+        value = "${google_kms_crypto_key.triad_ctx_signer.id}/cryptoKeyVersions/1"
+      }
+      env {
+        name  = "KMS_PROTECTION_LEVEL"
+        value = var.kms_protection_level
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.cloud_run_ingress
+      }
+      env {
+        name  = "ENABLE_LIVE_GEMINI"
+        value = var.enable_live_gemini ? "1" : "0"
+      }
+      env {
+        name  = "VERTEX_MODEL"
+        value = var.vertex_model
       }
     }
   }
@@ -172,11 +262,11 @@ resource "google_cloud_run_v2_service_iam_member" "specialist_invoke_mcp" {
   member   = "serviceAccount:${google_service_account.specialist_sa.email}"
 }
 
-# 5. Tier 1: A2A Root Orchestrator (Discovers Specialist Agent Card, Mints Signed ctx+jwt, Writes Zero-PII BQ Telemetry)
+# 5. Tier 1: A2A Root Orchestrator (Discovers Specialist Card, Mints KMS ES256 ctx+jwt, Writes Zero-PII BQ Telemetry)
 resource "google_cloud_run_v2_service" "a2a_orchestrator" {
   name                = "cymbal-p4-a2a-orch-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.cloud_run_ingress
   deletion_protection = false
   depends_on          = [google_cloud_run_v2_service.a2a_specialist, google_bigquery_table.finops_chargeback]
 
@@ -194,6 +284,10 @@ resource "google_cloud_run_v2_service" "a2a_orchestrator" {
         value = var.project_id
       }
       env {
+        name  = "GCP_REGION"
+        value = var.region
+      }
+      env {
         name  = "A2A_SPECIALIST_URL"
         value = google_cloud_run_v2_service.a2a_specialist.uri
       }
@@ -206,8 +300,32 @@ resource "google_cloud_run_v2_service" "a2a_orchestrator" {
         value = google_bigquery_table.finops_chargeback.table_id
       }
       env {
-        name  = "CTX_SIGNING_SECRET"
-        value = random_id.ctx_signing_secret.hex
+        name  = "KMS_SIGNING_KEY_VERSION"
+        value = "${google_kms_crypto_key.triad_ctx_signer.id}/cryptoKeyVersions/1"
+      }
+      env {
+        name  = "KMS_PROTECTION_LEVEL"
+        value = var.kms_protection_level
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.cloud_run_ingress
+      }
+      env {
+        name  = "STRICT_JWT_TENANT_BINDING"
+        value = var.strict_jwt_tenant_binding ? "1" : "0"
+      }
+      env {
+        name  = "IDP_ISSUER_TENANT_MAP_JSON"
+        value = var.idp_issuer_tenant_map_json
+      }
+      env {
+        name  = "ENABLE_LIVE_GEMINI"
+        value = var.enable_live_gemini ? "1" : "0"
+      }
+      env {
+        name  = "VERTEX_MODEL"
+        value = var.vertex_model
       }
     }
   }
@@ -219,4 +337,27 @@ resource "google_cloud_run_v2_service_iam_member" "orchestrator_invoke_specialis
   name     = google_cloud_run_v2_service.a2a_specialist.name
   role     = "roles/run.invoker"
   member   = "serviceAccount:${google_service_account.orchestrator_sa.email}"
+}
+
+# 6. Optional Production Cloud Monitoring Alert Policy (A2A Orchestrator 5xx SLO)
+resource "google_monitoring_alert_policy" "triad_5xx_alert" {
+  count        = var.enable_monitoring_alerts ? 1 : 0
+  project      = var.project_id
+  display_name = "Cymbal Part 4 Agentic Triad 5xx Alert (${local.suffix})"
+  combiner     = "OR"
+  depends_on   = [google_cloud_run_v2_service.a2a_orchestrator]
+
+  conditions {
+    display_name = "A2A Orchestrator 5xx responses > 1/min"
+    condition_threshold {
+      filter          = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${google_cloud_run_v2_service.a2a_orchestrator.name}\" AND metric.type = \"run.googleapis.com/request_count\" AND metric.labels.response_code_class = \"5xx\""
+      duration        = "60s"
+      comparison      = "COMPARISON_GT"
+      threshold_value = 1
+      aggregations {
+        alignment_period   = "60s"
+        per_series_aligner = "ALIGN_RATE"
+      }
+    }
+  }
 }

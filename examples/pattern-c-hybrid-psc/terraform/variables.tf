@@ -10,7 +10,7 @@ variable "spoke_project_id" {
 }
 
 variable "region" {
-  description = "GCP region for Hub VPC, Spoke VPC, PSC, Firestore, and Cloud Run."
+  description = "GCP region for Hub VPC, Spoke VPC, PSC, Cloud KMS, Firestore, and Cloud Run."
   type        = string
   default     = "us-central1"
 }
@@ -18,4 +18,73 @@ variable "region" {
 variable "image_uri" {
   description = "Container image URI built in the customer's Artifact Registry."
   type        = string
+}
+
+variable "kms_protection_level" {
+  description = "Cloud KMS asymmetric ES256 signing key protection level (SOFTWARE for sandbox; HSM for production)."
+  type        = string
+  default     = "SOFTWARE"
+
+  validation {
+    condition     = contains(["SOFTWARE", "HSM"], var.kms_protection_level)
+    error_message = "kms_protection_level must be SOFTWARE or HSM."
+  }
+}
+
+variable "cloud_run_ingress" {
+  description = "Hub Router & Shared Pool ingress policy (INGRESS_TRAFFIC_ALL for Cloud Shell sandbox; INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER in production)."
+  type        = string
+  default     = "INGRESS_TRAFFIC_ALL"
+
+  validation {
+    condition     = contains(["INGRESS_TRAFFIC_ALL", "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER", "INGRESS_TRAFFIC_INTERNAL_ONLY"], var.cloud_run_ingress)
+    error_message = "cloud_run_ingress must be INGRESS_TRAFFIC_ALL, INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER, or INGRESS_TRAFFIC_INTERNAL_ONLY."
+  }
+}
+
+variable "spoke_ingress" {
+  description = "Dedicated Enterprise Spoke ingress policy (defaults to INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER so traffic arrives strictly through PSC Regional ILB)."
+  type        = string
+  default     = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+
+  validation {
+    condition     = contains(["INGRESS_TRAFFIC_ALL", "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER", "INGRESS_TRAFFIC_INTERNAL_ONLY"], var.spoke_ingress)
+    error_message = "spoke_ingress must be INGRESS_TRAFFIC_ALL, INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER, or INGRESS_TRAFFIC_INTERNAL_ONLY."
+  }
+}
+
+variable "route_spoke_via_psc" {
+  description = "When true, Hub Router sends Enterprise Spoke traffic directly over Direct VPC Egress -> Hub PSC consumer IP -> Spoke Regional ILB."
+  type        = bool
+  default     = true
+}
+
+variable "strict_jwt_tenant_binding" {
+  description = "When true (production), derive tenant_id strictly from verified OIDC/BYO IdP claims."
+  type        = bool
+  default     = false
+}
+
+variable "idp_issuer_tenant_map_json" {
+  description = "Optional JSON map of verified IdP issuer or hd domain -> tenant_id."
+  type        = string
+  default     = "{}"
+}
+
+variable "enable_live_gemini" {
+  description = "When true, grants roles/aiplatform.user and enables grounded live Vertex AI Gemini inference on Pool & Spoke backends."
+  type        = bool
+  default     = false
+}
+
+variable "vertex_model" {
+  description = "Vertex AI Gemini model ID used when enable_live_gemini = true."
+  type        = string
+  default     = "gemini-2.5-flash"
+}
+
+variable "enable_monitoring_alerts" {
+  description = "When true, provisions a Cloud Monitoring Alert Policy tracking Hub Router 5xx error rates."
+  type        = bool
+  default     = false
 }

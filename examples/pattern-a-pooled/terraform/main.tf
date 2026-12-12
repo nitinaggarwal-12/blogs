@@ -23,7 +23,7 @@ resource "random_id" "suffix" {
 
 locals {
   suffix = random_id.suffix.hex
-  apis = toset([
+  base_apis = toset([
     "artifactregistry.googleapis.com",
     "bigquery.googleapis.com",
     "cloudbuild.googleapis.com",
@@ -32,6 +32,11 @@ locals {
     "iam.googleapis.com",
     "run.googleapis.com",
   ])
+  optional_apis = toset(compact([
+    var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
+    var.enable_monitoring_alerts ? "monitoring.googleapis.com" : "",
+  ]))
+  apis = setunion(local.base_apis, local.optional_apis)
 }
 
 resource "google_project_service" "required" {
@@ -44,13 +49,20 @@ resource "google_project_service" "required" {
 # 1. Least-Privilege Service Account for Pattern A Pooled Cloud Run Service
 resource "google_service_account" "pooled_sa" {
   account_id   = "cymbal-pool-sa-${local.suffix}"
-  display_name = "Cymbal Blog 2 Pattern A Pooled Runtime SA"
+  display_name = "Cymbal Part 1 Pattern A Pooled Runtime SA"
   depends_on   = [google_project_service.required]
 }
 
 resource "google_project_iam_member" "pooled_bq_job_user" {
   project = var.project_id
   role    = "roles/bigquery.jobUser"
+  member  = "serviceAccount:${google_service_account.pooled_sa.email}"
+}
+
+resource "google_project_iam_member" "pooled_vertex_user" {
+  count   = var.enable_live_gemini ? 1 : 0
+  project = var.project_id
+  role    = "roles/aiplatform.user"
   member  = "serviceAccount:${google_service_account.pooled_sa.email}"
 }
 
@@ -127,12 +139,11 @@ resource "google_firestore_database" "ratelimit_db" {
   depends_on              = [google_project_service.required]
 }
 
-# 4. Authenticated Cloud Run Gen2 Pooled Runtime (concurrency=1 full-Linux microVM;
-#    distinct from gVisor Agent Sandboxes / Cloud Run Gen1)
+# 4. Authenticated Cloud Run Gen2 Pooled Runtime (concurrency=1 full-Linux microVM)
 resource "google_cloud_run_v2_service" "pooled_service" {
   name                = "cymbal-ws2-pooled-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.cloud_run_ingress
   deletion_protection = false
   depends_on          = [google_project_service.required, google_bigquery_row_access_policy.finvault_rls]
 
@@ -147,6 +158,10 @@ resource "google_cloud_run_v2_service" "pooled_service" {
       env {
         name  = "GCP_PROJECT_ID"
         value = var.project_id
+      }
+      env {
+        name  = "GCP_REGION"
+        value = var.region
       }
       env {
         name  = "BQ_DATASET"
@@ -164,12 +179,63 @@ resource "google_cloud_run_v2_service" "pooled_service" {
         name  = "RPM_LIMIT_PER_TENANT"
         value = tostring(var.rpm_limit_per_tenant)
       }
+      env {
+        name  = "STRICT_JWT_TENANT_BINDING"
+        value = var.strict_jwt_tenant_binding ? "1" : "0"
+      }
+      env {
+        name  = "IDP_ISSUER_TENANT_MAP_JSON"
+        value = var.idp_issuer_tenant_map_json
+      }
+      env {
+        name  = "ENABLE_LIVE_GEMINI"
+        value = var.enable_live_gemini ? "1" : "0"
+      }
+      env {
+        name  = "VERTEX_MODEL"
+        value = var.vertex_model
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.cloud_run_ingress
+      }
+      env {
+        name  = "REDIS_HOST"
+        value = var.redis_host
+      }
+      env {
+        name  = "REDIS_PORT"
+        value = tostring(var.redis_port)
+      }
 
       resources {
         limits = {
           cpu    = "1"
           memory = "512Mi"
         }
+      }
+    }
+  }
+}
+
+# 5. Optional Production Cloud Monitoring Alert Policy (5xx Error Rate SLO)
+resource "google_monitoring_alert_policy" "pooled_5xx_alert" {
+  count        = var.enable_monitoring_alerts ? 1 : 0
+  project      = var.project_id
+  display_name = "Cymbal Pattern A Pooled 5xx Alert (${local.suffix})"
+  combiner     = "OR"
+  depends_on   = [google_cloud_run_v2_service.pooled_service]
+
+  conditions {
+    display_name = "Cloud Run 5xx responses > 1/min"
+    condition_threshold {
+      filter          = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${google_cloud_run_v2_service.pooled_service.name}\" AND metric.type = \"run.googleapis.com/request_count\" AND metric.labels.response_code_class = \"5xx\""
+      duration        = "60s"
+      comparison      = "COMPARISON_GT"
+      threshold_value = 1
+      aggregations {
+        alignment_period   = "60s"
+        per_series_aligner = "ALIGN_RATE"
       }
     }
   }

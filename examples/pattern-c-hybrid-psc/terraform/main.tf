@@ -9,6 +9,10 @@ terraform {
       source  = "hashicorp/random"
       version = ">= 3.6.0"
     }
+    time = {
+      source  = "hashicorp/time"
+      version = ">= 0.11.0"
+    }
   }
 }
 
@@ -31,21 +35,23 @@ resource "random_id" "suffix" {
   byte_length = 3
 }
 
-resource "random_id" "ctx_signing_secret" {
-  byte_length = 32
-}
-
 locals {
   suffix = random_id.suffix.hex
-  apis = toset([
+  base_apis = toset([
     "artifactregistry.googleapis.com",
     "cloudbuild.googleapis.com",
+    "cloudkms.googleapis.com",
     "compute.googleapis.com",
     "firestore.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     "iam.googleapis.com",
     "run.googleapis.com",
   ])
+  optional_apis = toset(compact([
+    var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
+    var.enable_monitoring_alerts ? "monitoring.googleapis.com" : "",
+  ]))
+  apis = setunion(local.base_apis, local.optional_apis)
 }
 
 resource "google_project_service" "hub_apis" {
@@ -72,6 +78,51 @@ resource "google_project_iam_member" "hub_firestore_user" {
   project = var.project_id
   role    = "roles/datastore.user"
   member  = "serviceAccount:${google_service_account.hub_router_sa.email}"
+}
+
+resource "google_project_iam_member" "backend_vertex_user" {
+  count   = var.enable_live_gemini ? 1 : 0
+  project = var.project_id
+  role    = "roles/aiplatform.user"
+  member  = "serviceAccount:${google_service_account.backend_sa.email}"
+}
+
+# 1b. Asymmetric Cloud KMS ES256 Signing Key (Zero Shared Secrets on Downstream Backends)
+resource "google_kms_key_ring" "ctx_kr" {
+  name       = "cymbal-patc-ctx-kr-${local.suffix}"
+  location   = var.region
+  depends_on = [google_project_service.hub_apis]
+}
+
+resource "google_kms_crypto_key" "ctx_signer" {
+  name     = "ctx-jwt-es256-signer"
+  key_ring = google_kms_key_ring.ctx_kr.id
+  purpose  = "ASYMMETRIC_SIGN"
+
+  version_template {
+    algorithm        = "EC_SIGN_P256_SHA256"
+    protection_level = var.kms_protection_level
+  }
+}
+
+resource "google_kms_crypto_key_iam_member" "hub_kms_signer" {
+  crypto_key_id = google_kms_crypto_key.ctx_signer.id
+  role          = "roles/cloudkms.signerVerifier"
+  member        = "serviceAccount:${google_service_account.hub_router_sa.email}"
+}
+
+resource "google_kms_crypto_key_iam_member" "backend_kms_public_viewer" {
+  crypto_key_id = google_kms_crypto_key.ctx_signer.id
+  role          = "roles/cloudkms.publicKeyViewer"
+  member        = "serviceAccount:${google_service_account.backend_sa.email}"
+}
+
+resource "time_sleep" "wait_for_kms_iam" {
+  create_duration = "20s"
+  depends_on = [
+    google_kms_crypto_key_iam_member.hub_kms_signer,
+    google_kms_crypto_key_iam_member.backend_kms_public_viewer,
+  ]
 }
 
 # 2. Isolated Hub VPC (10.10.0.0/20) & Enterprise Spoke VPC (10.140.0.0/24) — Zero VPC Peering
@@ -124,13 +175,13 @@ resource "google_compute_subnetwork" "spoke_psc_nat" {
   purpose       = "PRIVATE_SERVICE_CONNECT"
 }
 
-# 3. Shared Pool & Dedicated Enterprise Spoke Cloud Run Gen2 Backends
+# 3. Shared Pool & Private Enterprise Spoke Cloud Run Gen2 Backends
 resource "google_cloud_run_v2_service" "shared_pool" {
   name                = "cymbal-ws4-pool-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.cloud_run_ingress
   deletion_protection = false
-  depends_on          = [google_project_service.hub_apis]
+  depends_on          = [time_sleep.wait_for_kms_iam]
 
   template {
     service_account       = google_service_account.backend_sa.email
@@ -146,8 +197,28 @@ resource "google_cloud_run_v2_service" "shared_pool" {
         value = var.project_id
       }
       env {
-        name  = "CTX_SIGNING_SECRET"
-        value = random_id.ctx_signing_secret.hex
+        name  = "GCP_REGION"
+        value = var.region
+      }
+      env {
+        name  = "KMS_SIGNING_KEY_VERSION"
+        value = "${google_kms_crypto_key.ctx_signer.id}/cryptoKeyVersions/1"
+      }
+      env {
+        name  = "KMS_PROTECTION_LEVEL"
+        value = var.kms_protection_level
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.cloud_run_ingress
+      }
+      env {
+        name  = "ENABLE_LIVE_GEMINI"
+        value = var.enable_live_gemini ? "1" : "0"
+      }
+      env {
+        name  = "VERTEX_MODEL"
+        value = var.vertex_model
       }
     }
   }
@@ -157,9 +228,9 @@ resource "google_cloud_run_v2_service" "enterprise_spoke" {
   provider            = google.spoke
   name                = "cymbal-ws4-spoke-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.spoke_ingress
   deletion_protection = false
-  depends_on          = [google_project_service.hub_apis]
+  depends_on          = [time_sleep.wait_for_kms_iam]
 
   template {
     service_account                  = google_service_account.backend_sa.email
@@ -176,8 +247,28 @@ resource "google_cloud_run_v2_service" "enterprise_spoke" {
         value = local.spoke_project
       }
       env {
-        name  = "CTX_SIGNING_SECRET"
-        value = random_id.ctx_signing_secret.hex
+        name  = "GCP_REGION"
+        value = var.region
+      }
+      env {
+        name  = "KMS_SIGNING_KEY_VERSION"
+        value = "${google_kms_crypto_key.ctx_signer.id}/cryptoKeyVersions/1"
+      }
+      env {
+        name  = "KMS_PROTECTION_LEVEL"
+        value = var.kms_protection_level
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.spoke_ingress
+      }
+      env {
+        name  = "ENABLE_LIVE_GEMINI"
+        value = var.enable_live_gemini ? "1" : "0"
+      }
+      env {
+        name  = "VERTEX_MODEL"
+        value = var.vertex_model
       }
     }
   }
@@ -328,17 +419,26 @@ resource "google_firestore_document" "finvault_enterprise_spoke" {
   })
 }
 
-# 6. Central Hub Dynamic Router Cloud Run Gen2 Service
+# 6. Central Hub Dynamic Router Cloud Run Gen2 Service (Direct VPC Egress -> Hub PSC Consumer IP)
 resource "google_cloud_run_v2_service" "hub_router" {
   name                = "cymbal-ws4-hub-router-${local.suffix}"
   location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  ingress             = var.cloud_run_ingress
   deletion_protection = false
-  depends_on          = [google_firestore_document.retailstream_initial_pool, google_compute_forwarding_rule.hub_psc_endpoint]
+  depends_on          = [google_firestore_document.retailstream_initial_pool, google_compute_forwarding_rule.hub_psc_endpoint, time_sleep.wait_for_kms_iam]
 
   template {
     service_account       = google_service_account.hub_router_sa.email
     execution_environment = "EXECUTION_ENVIRONMENT_GEN2"
+
+    vpc_access {
+      egress = "PRIVATE_RANGES_ONLY"
+      network_interfaces {
+        network    = google_compute_network.hub_vpc.name
+        subnetwork = google_compute_subnetwork.hub_subnet.name
+      }
+    }
+
     containers {
       image = var.image_uri
       env {
@@ -348,6 +448,10 @@ resource "google_cloud_run_v2_service" "hub_router" {
       env {
         name  = "GCP_PROJECT_ID"
         value = var.project_id
+      }
+      env {
+        name  = "GCP_REGION"
+        value = var.region
       }
       env {
         name  = "FIRESTORE_DB"
@@ -370,8 +474,59 @@ resource "google_cloud_run_v2_service" "hub_router" {
         value = google_compute_service_attachment.spoke_psc_attachment.id
       }
       env {
-        name  = "CTX_SIGNING_SECRET"
-        value = random_id.ctx_signing_secret.hex
+        name  = "ROUTE_SPOKE_VIA_PSC"
+        value = var.route_spoke_via_psc ? "1" : "0"
+      }
+      env {
+        name  = "KMS_SIGNING_KEY_VERSION"
+        value = "${google_kms_crypto_key.ctx_signer.id}/cryptoKeyVersions/1"
+      }
+      env {
+        name  = "KMS_PROTECTION_LEVEL"
+        value = var.kms_protection_level
+      }
+      env {
+        name  = "CLOUD_RUN_INGRESS"
+        value = var.cloud_run_ingress
+      }
+      env {
+        name  = "STRICT_JWT_TENANT_BINDING"
+        value = var.strict_jwt_tenant_binding ? "1" : "0"
+      }
+      env {
+        name  = "IDP_ISSUER_TENANT_MAP_JSON"
+        value = var.idp_issuer_tenant_map_json
+      }
+      env {
+        name  = "ENABLE_LIVE_GEMINI"
+        value = var.enable_live_gemini ? "1" : "0"
+      }
+      env {
+        name  = "VERTEX_MODEL"
+        value = var.vertex_model
+      }
+    }
+  }
+}
+
+# 7. Optional Production Cloud Monitoring Alert Policy (Hub Router 5xx SLO)
+resource "google_monitoring_alert_policy" "hybrid_5xx_alert" {
+  count        = var.enable_monitoring_alerts ? 1 : 0
+  project      = var.project_id
+  display_name = "Cymbal Pattern C Hub Router 5xx Alert (${local.suffix})"
+  combiner     = "OR"
+  depends_on   = [google_cloud_run_v2_service.hub_router]
+
+  conditions {
+    display_name = "Hub Router 5xx responses > 1/min"
+    condition_threshold {
+      filter          = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${google_cloud_run_v2_service.hub_router.name}\" AND metric.type = \"run.googleapis.com/request_count\" AND metric.labels.response_code_class = \"5xx\""
+      duration        = "60s"
+      comparison      = "COMPARISON_GT"
+      threshold_value = 1
+      aggregations {
+        alignment_period   = "60s"
+        per_series_aligner = "ALIGN_RATE"
       }
     }
   }

@@ -27,3 +27,13 @@ output "gcs_bucket" {
   description = "CMEK-encrypted sovereign GCS bucket name."
   value       = google_storage_bucket.sovereign_gcs.name
 }
+
+output "service_name" {
+  description = "Cloud Run sovereign silo service name."
+  value       = google_cloud_run_v2_service.silo_service.name
+}
+
+output "monitoring_alert_policy" {
+  description = "Cloud Monitoring alert policy resource name when enable_monitoring_alerts = true."
+  value       = var.enable_monitoring_alerts ? google_monitoring_alert_policy.silo_5xx_alert[0].name : ""
+}

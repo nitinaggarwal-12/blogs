@@ -42,7 +42,7 @@
           <div>
             <span class="badge badge-blue">ZERO-MODIFICATION GCP DEPLOYMENT &bull; CLOUD SHELL + TERRAFORM + FASTAPI</span>
             <h3 style="margin:6px 0 4px 0; color:#0f172a;">&#9729;&#65039; Deploy Any Blog Directly in Your Own GCP Project (3 Commands, Zero Edits)</h3>
-            <p class="muted" style="margin:0; font-size:12.5px; color:#475569;">Each stack auto-detects your active <code>gcloud</code> project &amp; region, enables APIs, builds locally via Cloud Build, deploys with least-privilege IAM, proves live Before &rarr; After isolation via <code>./verify.sh</code>, and tears down cleanly via <code>./destroy.sh</code>.</p>
+            <p class="muted" style="margin:0; font-size:12.5px; color:#475569;">Each stack auto-detects your active <code>gcloud</code> project &amp; region, enables APIs, builds locally via Cloud Build, deploys with least-privilege IAM &amp; Cloud KMS ES256, proves live Before &rarr; After isolation via <code>./verify.sh</code>, runs live production evals via <code>scripts/eval_live_deployment.py</code>, and tears down cleanly via <code>./destroy.sh</code>. <em>(If Cloud Shell prompts for GitHub auth on the internal org repo, run <code>gh auth login</code> once or open the zero-auth public mirror from the stack README.)</em></p>
           </div>
           <a class="sim-btn primary" style="font-size:11.5px; padding:6px 10px; text-decoration:none;" href="https://github.com/cloud-ai-fde/ge-blogs/tree/main/examples" target="_blank" rel="noopener noreferrer">Browse All 5 Stacks on GitHub &nearr;</a>
         </div>
@@ -51,7 +51,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:12.5px; color:#0f172a;">Part 1a &bull; 5-Hop Baseline</strong><span class="badge badge-blue text-2xs">Pattern A</span></div>
             <p class="text-xs-plus text-muted m-0">2 Cloud Armor WAFs, 2 Model Armor templates, Cloud KMS EC-P256 JWT signer &amp; Cloud Run + Gemini 2.5 Flash.</p>
             <code class="text-2xs" style="background:#f8fafc; padding:4px 6px; border-radius:6px; border:1px solid #e2e8f0;">cd examples/pattern-a-pooled/baseline-5hop &amp;&amp; ./deploy.sh</code>
-            <div style="display:flex; gap:6px; margin-top:auto; padding-top:4px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:4px;">
               <a class="sim-btn primary" style="font-size:11px; padding:4px 8px; text-decoration:none;" href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&amp;cloudshell_working_dir=examples/pattern-a-pooled/baseline-5hop" target="_blank" rel="noopener noreferrer">Open in Cloud Shell &nearr;</a>
               <a class="sim-btn" style="font-size:11px; padding:4px 8px; text-decoration:none;" href="https://github.com/cloud-ai-fde/ge-blogs/tree/main/examples/pattern-a-pooled/baseline-5hop" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
             </div>

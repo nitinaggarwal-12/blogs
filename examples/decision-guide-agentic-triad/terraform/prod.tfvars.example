@@ -1,0 +1,12 @@
+# Production Hardening Profile for Part 4 (Decision Guide — Agentic Triad A2A + MCP + FinOps)
+# Usage:
+#   cp terraform/prod.tfvars.example terraform/prod.tfvars
+#   TF_STATE_BUCKET=<your-tf-state-bucket> TF_VARS_FILE=terraform/prod.tfvars ./deploy.sh
+
+kms_protection_level       = "HSM"
+cloud_run_ingress          = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+strict_jwt_tenant_binding  = true
+idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\",\"https://login.microsoftonline.com/retailstream-tenant-guid/v2.0\":\"retailstream\"}"
+enable_live_gemini         = true
+vertex_model               = "gemini-2.5-flash"
+enable_monitoring_alerts   = true
