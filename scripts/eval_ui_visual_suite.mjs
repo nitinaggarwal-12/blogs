@@ -130,8 +130,14 @@ async function run() {
   fs.mkdirSync(args.artifactsDir, { recursive: true });
   const puppeteer = loadPuppeteer();
 
+  const executablePath =
+    process.env.CHROME_BIN ||
+    ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/opt/google/chrome/chrome'].find((p) =>
+      fs.existsSync(p)
+    );
   const browser = await puppeteer.launch({
     headless: 'new',
+    ...(executablePath ? { executablePath } : {}),
     pipe: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
   });

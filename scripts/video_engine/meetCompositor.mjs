@@ -904,6 +904,7 @@ export async function concatSegmentsWithContainerChapters({
   workDir,
   smoothXfadeFrames = 0,
   crf = 22,
+  audioBitrate = "192k",
   threads = 4
 }) {
   fs.mkdirSync(workDir, { recursive: true });
@@ -1013,7 +1014,7 @@ export async function concatSegmentsWithContainerChapters({
         "-c:a",
         "aac",
         "-b:a",
-        "192k",
+        String(audioBitrate),
         "-ar",
         "48000",
         "-ac",

@@ -1874,7 +1874,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
     def log_message(self, format: str, *args: Any) -> None:
         # Clean concise single-line access log
-        sys.stdout.write(f"[GEAP-Portal] {self.address_string()} - {format % args}\n")
+        sys.stdout.write(f"[Cymbal-Portal] {self.address_string()} - {format % args}\n")
 
     def do_HEAD(self) -> None:
         orig_wfile = self.wfile

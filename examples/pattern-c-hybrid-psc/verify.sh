@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Live BEFORE -> ATOMIC CUTOVER -> AFTER verification for Blog 4 (Part 3 — Pattern C Dynamic Hybrid)
+# Live BEFORE -> ATOMIC CUTOVER -> AFTER verification for Part 3 (Pattern C Dynamic Hybrid)
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HUB_URL="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_router_url)"
-PSC_ATTACHMENT="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw psc_service_attachment)"
-PSC_IP="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_psc_consumer_ip)"
-ID_TOKEN="$(gcloud auth print-identity-token)"
+HUB_URL="${HUB_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_router_url)}"
+PSC_ATTACHMENT="${PSC_ATTACHMENT:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw psc_service_attachment)}"
+PSC_IP="${PSC_IP:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_psc_consumer_ip)}"
+ID_TOKEN="${ID_TOKEN:-$(gcloud auth print-identity-token)}"
 
 echo "==> Hub Router URL     : ${HUB_URL}"
 echo "==> PSC Attachment     : ${PSC_ATTACHMENT}"
@@ -44,4 +44,4 @@ AFTER_JSON="$(curl -sS -X POST "${HUB_URL}/v1/hybrid/turn" \
 echo "${AFTER_JSON}" | jq .
 echo "${AFTER_JSON}" | jq -e '.backend_response.executed_by_role == "enterprise_spoke" and .hub_route.topology == "PATTERN_C_HYBRID_PSC_SPOKE"' >/dev/null
 
-echo "✅ ALL BLOG 4 (WS4 — PATTERN C HYBRID PSC CUTOVER) LIVE PROOFS PASSED!"
+echo "✅ ALL PART 3 (PATTERN C HYBRID PSC CUTOVER) LIVE PROOFS PASSED!"

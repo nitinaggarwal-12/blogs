@@ -836,32 +836,46 @@ export async function transcribeMp4WithVertex(mp4Path, { project = "ramp-portal-
       { timeout: 15000 }
     );
     const b64 = fs.readFileSync(audioWav).toString("base64");
-    const url = `https://aiplatform.googleapis.com/v1/projects/${project}/locations/global/publishers/google/models/gemini-3-flash-preview:generateContent`;
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${authToken}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { inlineData: { mimeType: "audio/wav", data: b64 } },
-              {
-                text: "Transcribe the speech in this clip VERBATIM as plain text on one line. Include every stutter or repetition exactly as spoken. Output only the transcript."
-              }
-            ]
-          }
-        ],
-        generationConfig: { temperature: 0, thinkingConfig: { thinkingLevel: "LOW" } }
-      }),
-      signal: AbortSignal.timeout(45000)
+    const payload = JSON.stringify({
+      contents: [
+        {
+          role: "user",
+          parts: [
+            { inlineData: { mimeType: "audio/wav", data: b64 } },
+            {
+              text: "Transcribe the speech in this clip VERBATIM as plain text on one line. Include every stutter or repetition exactly as spoken. Output only the transcript."
+            }
+          ]
+        }
+      ],
+      generationConfig: { temperature: 0, thinkingConfig: { thinkingLevel: "LOW" } }
     });
-    if (!resp.ok) return "";
-    const data = await resp.json();
-    return data?.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || "").join(" ").trim() || "";
+    const endpoints = [
+      `https://aiplatform.googleapis.com/v1/projects/${project}/locations/global/publishers/google/models/gemini-3-flash-preview:generateContent`,
+      `https://us-central1-aiplatform.googleapis.com/v1/projects/${project}/locations/us-central1/publishers/google/models/gemini-2.5-flash:generateContent`
+    ];
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const url = endpoints[attempt < 2 ? 0 : 1];
+      const curTok = attempt === 0 ? authToken : (await getVertexAccessToken().catch(() => authToken));
+      try {
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${curTok}`,
+            "Content-Type": "application/json"
+          },
+          body: payload,
+          signal: AbortSignal.timeout(45000)
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || "").join(" ").trim() || "";
+          if (txt) return txt;
+        }
+      } catch {}
+      await new Promise(r => setTimeout(r, 3000 * (attempt + 1)));
+    }
+    return "";
   } catch {
     return "";
   } finally {
