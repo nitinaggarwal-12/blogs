@@ -18,7 +18,7 @@ TENANT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,39}$")
 # Hop 2: Agent Registry Discovery (ARD) visibility matrix
 AGENT_CATALOG: dict[str, dict[str, Any]] = {
     "agent://cymbal/shared-diagnostic-v2": {"visibility": "PUBLIC", "owner": "cymbal"},
-    "agent://finvault/private-agent-alpha": {"visibility": "PRIVATE", "owner": "finvault"},
+    "agent://finvault/regulatory-compliance-agent": {"visibility": "PRIVATE", "owner": "finvault"},
 }
 
 # Hop 4: Tenant-specific Semantic Natural Language Constraints (NLCs)

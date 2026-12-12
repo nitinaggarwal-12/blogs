@@ -1,11 +1,11 @@
-# Part 2: `go/demos` Submission Package & 5-Minute Video Script (Pattern B - Dedicated Silos)
+# Part 2: `examples/README.md` Submission Package & 5-Minute Video Script (Pattern B - Dedicated Silos)
 
 > **Part**: Part 2 - Dedicated Silo Architecture (Pattern B)  
 > **Milestone**: Milestone 2 • Week 7 Release
 
 ---
 
-## 1. `go/demos` Catalog Metadata Entry
+## 1. `examples/README.md` Catalog Metadata Entry
 
 * **Demo Title**: Cymbal Multi-Tenant Agentic AI - Pattern B: Dedicated Tenant Silos (VPC-SC, PAB, CMEK & Air-Gapped Gemma 3)
 * **Demo Slug**: `gemini-enterprise-multi-tenant-pattern-b-siloed`

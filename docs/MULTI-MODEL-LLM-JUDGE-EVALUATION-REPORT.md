@@ -1,7 +1,7 @@
 # Multi-Model 7-Artifact x 4-Dimension LLM-as-a-Judge Evaluation Report (`WS1`-`WS5`)
 
 - **Timestamp (UTC):** `2026-11-27T00:28:40Z`
-- **GCP Runtime Project:** `ramp-portal-dev`
+- **GCP Runtime Project:** `<YOUR_GCP_PROJECT_ID>`
 - **Total Model x Workstream Evaluations:** `15/15 PASS`
 - **Cross-Model Consensus Mean Score:** **`97.49 / 100`**
 - **Machine-Readable Receipt:** [`multi_model_llm_judge_evaluation_receipt.json`](multi_model_llm_judge_evaluation_receipt.json)

@@ -213,18 +213,18 @@ CREATE POLICY silo_docket_delete_rbac_policy ON regulatory_examination_dockets
 ### Verified Live Before-vs-After Cloud Console & Commercial SaaS Proofs
 
 > [!IMPORTANT]
-> **Live Sandbox CMEK Vault Proof (`PB-BA-01` + `PB-CTRL-02`):** All `3` live `2880x1620` Retina captures below were captured directly from **`https://console.cloud.google.com/`** in sandbox project `cymbal-ge-silo-2026` (`us-west1`). To keep continuous live health probes on `finvault-silo-cmek` (`pattern_b_silo_finvault_cmek_vault`) non-destructive, the sandbox maintains `finvault-silo-cmek` in `Available` state alongside a pre-disabled companion key `medcore-revoked-cmek` (`pattern_b_silo_medcore_revoked_vault`, `Not available`) using symmetric `Software` protection level (production deployments in [`terraform-silo-blueprint/main.tf`](../pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf) enforce `protection_level = "HSM"` inside a single-tenant keyring; `./verify.sh` in [`examples/pattern-b-sovereign-silo/`](../examples/pattern-b-sovereign-silo/README.md) toggles the exact same key live end-to-end).
+> **Live Sandbox CMEK Vault Proof (`PB-BA-01` + `PB-CTRL-02`):** All `3` live `2880x1620` Retina captures below were captured directly from **`https://console.cloud.google.com/`** in a dedicated sovereign sandbox project (`cymbal-silo-prod`) (`us-west1`). To keep continuous live health probes on `finvault-silo-cmek` (`pattern_b_silo_finvault_cmek_vault`) non-destructive, the sandbox maintains `finvault-silo-cmek` in `Available` state alongside a pre-disabled companion key `medcore-revoked-cmek` (`pattern_b_silo_medcore_revoked_vault`, `Not available`) using symmetric `Software` protection level (production deployments in [`terraform-silo-blueprint/main.tf`](../pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf) enforce `protection_level = "HSM"` inside a single-tenant keyring; `./verify.sh` in [`examples/pattern-b-sovereign-silo/`](../examples/pattern-b-sovereign-silo/README.md) toggles the exact same key live end-to-end).
 
 #### PB-BA-01 (BEFORE): Sovereign CMEK Vault Accessible While Key Is `ENABLED`
 **Provider:** Google Cloud Console (`BigQuery Studio`, `<SILO_PROJECT_ID>`) · **Table:** `cymbal_silo_finvault_usw1.pattern_b_silo_finvault_cmek_vault`
 
-![Pattern B BEFORE: Live BigQuery Studio in project cymbal-ge-silo-2026 decrypting VAULT-FV-9001 and VAULT-FV-9002 while Cloud KMS key finvault-silo-cmek is enabled.](../screenshots/verified-cloud-console/pattern_b_before_cmek_enabled_vault_access.png)
+![Pattern B BEFORE: Live BigQuery Studio in sovereign project cymbal-silo-prod decrypting VAULT-FV-9001 and VAULT-FV-9002 while Cloud KMS key finvault-silo-cmek is enabled.](../screenshots/verified-cloud-console/pattern_b_before_cmek_enabled_vault_access.png)
 *PB-BA-01 BEFORE: While `finvault-silo-cmek` is `Available` (`ENABLED`), BigQuery decrypts sovereign records `VAULT-FV-9001` and `VAULT-FV-9002` (`finvault`, `PATTERN_B_SOVEREIGN_SILO`).*
 
 #### PB-BA-01 (AFTER): Fail-Closed Cryptographic Denial When CMEK Key Version Is `DISABLED`
 **Provider:** Google Cloud Console (`BigQuery Studio`, `<SILO_PROJECT_ID>`) · **Table:** `cymbal_silo_finvault_usw1.pattern_b_silo_medcore_revoked_vault` · **Result:** `Cloud KMS Error: .../medcore-revoked-cmek/cryptoKeyVersions/1 is not enabled, current state is: DISABLED.`
 
-![Pattern B AFTER: Live BigQuery Studio failing closed with Cloud KMS Error medcore-revoked-cmek cryptoKeyVersions 1 is not enabled current state is DISABLED in cymbal-ge-silo-2026.](../screenshots/verified-cloud-console/pattern_b_after_cmek_revoked_killswitch_denied.png)
+![Pattern B AFTER: Live BigQuery Studio failing closed with Cloud KMS Error medcore-revoked-cmek cryptoKeyVersions 1 is not enabled current state is DISABLED in cymbal-silo-prod.](../screenshots/verified-cloud-console/pattern_b_after_cmek_revoked_killswitch_denied.png)
 *PB-BA-01 AFTER: Querying a BigQuery vault backed by a `DISABLED` Cloud KMS key version (`medcore-revoked-cmek`) fails closed with `Cloud KMS Error: ... current state is: DISABLED.`*
 
 #### PB-CTRL-02 (Control Plane): Live Cloud KMS Keyring State (`ENABLED` vs. `DISABLED`)
@@ -279,7 +279,7 @@ cd examples/pattern-b-sovereign-silo
 ```
 
 ![Pattern B Runnable Deployment Proof: Live Google Cloud KMS keyring cymbal-silo-cmek-kr-629253 showing sovereign-vault-cmek Available with 90-day automatic rotation.](../screenshots/verified-cloud-console/exec_pattern_b_kms_cmek_silo.png)
-*Pattern B Runnable Deployment Proof: Live Cloud KMS Console capture (`cymbal-silo-cmek-kr-629253`, `Protection level: Software` starter profile in sandbox `cymbal-ge-hub-2026`) after running `examples/pattern-b-sovereign-silo`, showing `sovereign-vault-cmek` (`Available`, 90-day rotation).*
+*Pattern B Runnable Deployment Proof: Live Cloud KMS Console capture (`cymbal-silo-cmek-kr-629253`, `Protection level: Software` starter profile in the reference Hub sandbox (`cymbal-hub-prod`)) after running `examples/pattern-b-sovereign-silo`, showing `sovereign-vault-cmek` (`Available`, 90-day rotation).*
 
 ## References
 
@@ -295,12 +295,12 @@ cd examples/pattern-b-sovereign-silo
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 2 (12-Slide Unified Master Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit) · [Download `.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx)
+  - [Download `.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx)
   - [Figure 1 Pattern B Silo (`.drawio`)](../diagrams/pattern-b-sovereign-silo.drawio) · [Figure 1B Sovereign Silo Multi-Enclave Topology (`.drawio`)](../diagrams/pattern-b-sovereign-silo-v7-topology.drawio) · [Figure 2 CMEK Revocation Swimlane (`.drawio`)](../diagrams/pattern-b-cmek-killswitch-swimlane.drawio)
-- **Implementation Guide, Security Suite & Multi-Tab Google Doc:**
+- **Implementation Guide, Security Suite & Downloadable Word Guide:**
   - [Part 2 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
   - [Pattern B Silo Runtime (`pattern_b_siloed_service.py`)](../pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py) · [Intra-Tenant AlloyDB RLS DDL (`silo_intra_tenant_rbac_rls.sql`)](../pattern-b-sovereign-silo/solution-implementation/silo_intra_tenant_rbac_rls.sql) · [Air-Gapped Gemma 3 Manifest (`gke_gemma3_airgapped_manifest.yaml`)](../pattern-b-sovereign-silo/solution-implementation/gke_gemma3_airgapped_manifest.yaml) · [Revocation Test Suite (`run_silo_security_tests.py`)](../pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py) · [Silo WIF & Memory Bank CEL (`wif_and_memory_cel.tf`)](../pattern-b-sovereign-silo/terraform-silo-blueprint/wif_and_memory_cel.tf)
-  - [Open Part 2 Multi-Tab Google Doc ↗](https://docs.google.com/document/d/1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0/edit?resourcekey=0-sbdt9Z1LSBbEWQRk8JHYOA) · [Download Clean Customer `.docx`](../docs/word/pattern-b-sovereign-silo.docx)
+  - [Download Clean Customer `.docx`](../docs/word/pattern-b-sovereign-silo.docx)
 - **Series Navigation:**
   - **Previous:** [Part 1: Foundations & Pattern A Pooled Architecture](pattern-a-pooled.md) · **Next:** [Part 3: Pattern C Hybrid Bridge](pattern-c-hybrid-psc.md) · [Part 4: Topology Decision Guide & Multi-Agent Catalog](decision-guide-agentic-triad.md) · [Verification Atlas](saas-10-visual-verification-and-redteam-atlas.md)
 

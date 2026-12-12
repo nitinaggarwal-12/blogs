@@ -15,9 +15,9 @@ B2B SaaS providers (such as **Cymbal SaaS Platform**) and large multi-brand ente
 | **Control Plane** | Single shared Gemini Enterprise Control Plane & Agent Registry | Dedicated GCP Project & Gemini Enterprise Control Plane per corporate tenant | Unified Gemini Enterprise Control Plane + Tenant-Aware Ingress Router |
 | **Compute & Runtime** | Shared Gemini Enterprise Agent Runtime (gVisor sandbox) + immutable `temp:tenant_id` | Dedicated Gemini Enterprise Runtime or air-gapped **Gemma 3 on GKE** per tenant project | Shared Pool for Standard tier + **Private Service Connect (PSC)** spokes for Enterprise tier |
 | **Network Perimeter** | Single shared VPC behind Cloud Armor + IAP | Per-tenant **VPC Service Controls (VPC-SC)** perimeter + **mTLS Ingress** | Hub-and-Spoke VPC with **PSC Service Attachments** bridging to isolated tenant perimeters |
-| **Identity & Access** | **RFC 8693 OBO + DPoP** (`<0.15 ms` cached JWKS + `0.4 ms` Memorystore for Redis JTI deny-list) + `{tenant}:{user}` DPoP-vaulted 2LO/3LO | **IAM Principal Access Boundary (PAB)** + per-project Workload Identity Pools | Unified IdP Broker + cross-project PAB + PSC identity propagation |
+| **Identity & Access** | **RFC 8693 3LO OAuth + DPoP** (`<0.15 ms` cached JWKS + `0.4 ms` Memorystore for Redis JTI deny-list) + `{tenant}:{user}` DPoP-vaulted 2LO/3LO | **IAM Principal Access Boundary (PAB)** + per-project Workload Identity Pools | Unified IdP Broker + cross-project PAB + PSC identity propagation |
 | **Data & Memory Isolation** | Shared AlloyDB with **Row-Level Security (RLS)** + `{tenant}:{user}:{session}` Memory Bank | Dedicated AlloyDB / BigQuery per tenant project + **Cloud KMS CMEK** | Shared RLS DB for Standard + dedicated CMEK data spokes via PSC for Enterprise |
-| **Model & FinOps Efficiency** | Shared **Prompt Prefix Caching (`ContextCacheConfig`)** (90% cached-prefix discount / 89.1% net input savings) + Memorystore for Redis token bulkheads | Dedicated Provisioned Throughput (PT) endpoints per project; zero noisy neighbors | Pooled caching for Standard + dedicated PT/Model Garden (Gemini 2.5 Flash / Gemini 2.5 Pro Provisioned Throughput) for Enterprise |
+| **Model & FinOps Efficiency** | Shared **Prompt Prefix Caching (`ContextCacheConfig`)** (90% cached-prefix discount / 89.1% net input savings) + Memorystore for Redis token bulkheads | Dedicated Provisioned Throughput (PT) endpoints per project; zero noisy neighbors | Pooled caching for Standard + Provisioned Throughput (GSU)/Model Garden (Gemini 2.5 Flash / Gemini 2.5 Pro Provisioned Throughput) for Enterprise |
 | **Target Customer Segment** | High-volume Standard B2B SaaS tiers (e.g., *RetailStream Corp*) | Regulated FinTech, Healthcare, Public Sector (e.g., *FinVault Bank*) | Multi-tiered SaaS serving SMB to Fortune 500 with live tier upgrades |
 
 > **Macro-to-Micro (`L1 → L4`) Decomposition (Aligned with the [12-Slide Pattern A Unified Master Deck](../slides/pattern-a-pooled-12slide-master-deck.pptx))**:
@@ -56,7 +56,7 @@ flowchart TB
     subgraph Hop1_Edge["Hop 1: Edge Ingress & Cryptographic PEP"]
         ALB{"Global External ALB + Cloud Armor WAF"}
         IAP{"Identity-Aware Proxy (IAP)<br/>Strips Forged X-Tenant-ID"}
-        OBO["RFC 8693 OBO Token Exchange + DPoP Proof"]
+        OBO["RFC 8693 3LO OAuth Token Exchange + DPoP Proof"]
     end
 
     subgraph Hop2_Registry["Hop 2: Gemini Enterprise Registry PDP & Catalog Filtering"]
@@ -86,7 +86,7 @@ flowchart TB
 
     FV -->|HTTPS + OIDC JWT| ALB
     RS -->|HTTPS + Entra JWT| ALB
-    ALB -->|WAF Verified| IAP -->|Strips X-Tenant-ID| OBO -->|Signed OBO + DPoP| Reg -->|Label Filter| Callback
+    ALB -->|WAF Verified| IAP -->|Strips X-Tenant-ID| 3LO OAuth -->|Signed 3LO OAuth + DPoP| Reg -->|Label Filter| Callback
     Callback -->|Scoped Instruction + Tools| Sandbox
     Sandbox -->|0.4ms RPM + JTI Check| Redis
     Sandbox -->|Pre-Inference Screen (<8ms)| Armor
@@ -178,7 +178,7 @@ flowchart TB
 
 ## Live Multi-Cloud (Google Cloud + AWS Bedrock AgentCore MCP) 10-SaaS Verification Matrix — 5-Hop Baseline & Reference Taxonomy
 
-> **Live Multi-Cloud & AWS Bedrock AgentCore MCP Verification (All 3 Patterns (`A` • `B` • `C`)):** Every architectural invariant in **Pattern A Foundations** is verified across Google Cloud (`cymbal-pooled-saas-prod` / `ramp-portal-dev` `#248990048888` and `bbar-138hf0` `#48439189383`) and **AWS Bedrock AgentCore MCP Gateway** (`cymbal-a2a-mcp-gateway-suyxm3caof`, AWS Account `393036065405`, `us-east-1`, Targets `HXGGFMZBKE`..`C7EYM614F2`) backed by immutable **Amazon S3 Audit Ledgers** (`s3://cymbal-multi-tenant-audit-ledger-393036065405-us-east-1/cymbal-10saas-ledger/<target>/finvault.json`). Run `python3 -B scripts/verify_5_third_party_saas_products.py` to execute all `30/30` pattern-by-SaaS flows (`60/60` positive and negative assertions).
+> **Live Multi-Cloud & AWS Bedrock AgentCore MCP Verification (All 3 Patterns (`A` • `B` • `C`)):** Every architectural invariant in **Pattern A Foundations** is verified across Google Cloud (`cymbal-pooled-saas-prod` / `<YOUR_GCP_PROJECT_ID>` `#248990048888` and `bbar-138hf0` `#48439189383`) and **AWS Bedrock AgentCore MCP Gateway** (`cymbal-a2a-mcp-gateway-suyxm3caof`, AWS Account `393036065405`, `us-east-1`, Targets `HXGGFMZBKE`..`C7EYM614F2`) backed by immutable **Amazon S3 Audit Ledgers** (`s3://cymbal-multi-tenant-audit-ledger-393036065405-us-east-1/cymbal-10saas-ledger/<target>/finvault.json`). Run `python3 -B scripts/verify_5_third_party_saas_products.py` to execute all `30/30` pattern-by-SaaS flows (`60/60` positive and negative assertions).
 
 | SaaS ID & Product (Vendor Control Plane) | AWS AgentCore Target ID & Pattern Config | Positive E2E Input & Verified Output (`200 ALLOW`) | Adversarial / Negative Input & Verified Block (`403 / 401 / 400 / 423`) | Persisted Amazon S3 Audit Ledger JSON (`?format=json`) |
 | :--- | :--- | :--- | :--- | :--- |

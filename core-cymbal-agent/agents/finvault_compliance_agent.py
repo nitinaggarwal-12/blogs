@@ -1,8 +1,8 @@
 """
-FinVault Bank Private 'Agent Alpha' (`agent://finvault/private-agent-alpha-regulatory`).
+FinVault Bank Private 'Regulatory Compliance Agent' (`agent://finvault/regulatory-compliance-agent`).
 
-Built by FinVault Bank (Enterprise Tier) via Vertex AI Agent Engine (`reasoningEngines` REST API):
-- Self-service Regulatory Escalation Agent deployed to Vertex AI Agent Engine.
+Built by FinVault Bank (Enterprise Tier) via Gemini Agent Runtime (`reasoningEngines` REST API):
+- Self-service Regulatory Escalation Agent deployed to Gemini Agent Runtime.
 - Multi-Model Agnosticism: Runs `gemini-2.5-pro` with Provisioned Throughput
   (`X-Vertex-AI-LLM-Request-Type: dedicated`) and supports hot-swapping across real Model Garden IDs.
 - 100% isolated to `finvault`; returns 403 Forbidden to `retailstream`.
@@ -21,7 +21,7 @@ ALLOWED_MODEL_GARDEN_MODELS = {
 
 
 class FinVaultPrivateAgentAlpha:
-    AGENT_URI = "agent://finvault/private-agent-alpha-regulatory"
+    AGENT_URI = "agent://finvault/regulatory-compliance-agent"
 
     def __init__(self, tenant_profiles: Optional[Dict[str, TenantProfile]] = None) -> None:
         self.tenant_profiles = tenant_profiles if tenant_profiles is not None else TENANT_PROFILES
@@ -31,7 +31,7 @@ class FinVaultPrivateAgentAlpha:
             "agent_uri": self.AGENT_URI,
             "owner_tenant": "finvault",
             "provisioned_via": (
-                "Vertex AI Agent Engine REST API "
+                "Gemini Agent Runtime REST API "
                 "(POST /v1beta1/projects/cymbal-pooled-saas-prod/locations/us-central1/reasoningEngines)"
             ),
             "model_garden_endpoint": self.active_model,
@@ -45,10 +45,10 @@ class FinVaultPrivateAgentAlpha:
         model_id: str = "gemini-4-neon",
         request_type: str = "dedicated",
     ) -> Dict[str, object]:
-        """Provisions FinVault Agent Alpha via ADK / Vertex AI Agent Engine (`reasoningEngines`)."""
+        """Provisions FinVault Regulatory Compliance Agent via ADK / Gemini Agent Runtime (`reasoningEngines`)."""
         if caller_ctx.tenant_id != "finvault":
             raise PermissionError(
-                f"403 Forbidden: Tenant '{caller_ctx.tenant_id}' is not authorized to provision or modify Agent Alpha."
+                f"403 Forbidden: Tenant '{caller_ctx.tenant_id}' is not authorized to provision or modify Regulatory Compliance Agent."
             )
         self.hot_swap_model(caller_ctx=caller_ctx, new_model_id=model_id, request_type=request_type)
         return dict(self.provisioned_manifest)
@@ -59,10 +59,10 @@ class FinVaultPrivateAgentAlpha:
         new_model_id: str,
         request_type: Optional[str] = None,
     ) -> str:
-        """Hot-swaps Agent Alpha's backing model on Vertex AI Model Garden without downtime."""
+        """Hot-swaps Regulatory Compliance Agent's backing model on Vertex AI Model Garden without downtime."""
         if caller_ctx.tenant_id != "finvault":
             raise PermissionError(
-                f"403 Forbidden: Tenant '{caller_ctx.tenant_id}' cannot hot-swap FinVault Agent Alpha model."
+                f"403 Forbidden: Tenant '{caller_ctx.tenant_id}' cannot hot-swap FinVault Regulatory Compliance Agent model."
             )
         normalized_model = new_model_id
         effective_req_type = request_type or self.request_type
@@ -86,7 +86,7 @@ class FinVaultPrivateAgentAlpha:
         active_model_override: str = "",
     ) -> str:
         if ctx.tenant_id != "finvault":
-            raise PermissionError("403 Forbidden: Agent Alpha is strictly isolated to FinVault Bank.")
+            raise PermissionError("403 Forbidden: Regulatory Compliance Agent is strictly isolated to FinVault Bank.")
         profile = self.tenant_profiles["finvault"]
         model_used = active_model_override or self.active_model or profile.custom_agent_model
         req_type = profile.custom_agent_request_type or self.request_type

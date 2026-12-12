@@ -1206,7 +1206,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Agentic BI & Natural-Language-to-SQL (NL2SQL)",
                 "connector_uri": "mcp://cymbal/thoughtspot-spotter-bi-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`thoughtspot-spotter`, target `HXGGFMZBKE`) + ThoughtSpot REST v2.0 (`org_identifier` + `runtime_filter`)",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`thoughtspot-spotter`, target `HXGGFMZBKE`) + ThoughtSpot REST v2.0 (`org_identifier` + `runtime_filter`)",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas thoughtspot --pattern pattern-a --verbose"
@@ -1235,7 +1235,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Cloud Warehouse BI & User-Attribute RLS Pushdown",
                 "connector_uri": "mcp://cymbal/sigma-computing-workbooks-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`sigma-computing`, target `IZVODT083Q`) + Signed Workbook User-Attributes (`ua_tenant_id`)",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`sigma-computing`, target `IZVODT083Q`) + Signed Workbook User-Attributes (`ua_tenant_id`)",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas sigma --pattern pattern-b --verbose"
@@ -1264,7 +1264,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Enterprise IT Service & Change Management",
                 "connector_uri": "mcp://retailstream/servicenow-itom-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_BEDROCK_AGENTCORE_MCP_EXECUTION",
-                "auth_protocol": "Hop 5 Interactive 3LO OAuth2 Consent + AWS Cognito RS256 OBO -> Bedrock AgentCore MCP (`servicenow-itsm`, target `ZS9VGYHBQL`)",
+                "auth_protocol": "Hop 5 Interactive 3LO OAuth2 Consent + AWS Cognito RS256 3LO OAuth -> Bedrock AgentCore MCP (`servicenow-itsm`, target `ZS9VGYHBQL`)",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas servicenow --pattern pattern-a --verbose"
@@ -1290,7 +1290,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Regulated Life Sciences Clinical & Regulatory SaaS",
                 "connector_uri": "mcp://finvault/veeva-muse-clinical-3lo",
                 "verification_tier": "TIER_1_LIVE_AWS_BEDROCK_AGENTCORE_MCP_PLUS_LIVE_CLOUD_KMS_21CFR11_SIGNATURE",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`muse-poc`, target `TWQU0KSRVF`) + FDA 21 CFR Part 11 Cloud KMS Signature",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`muse-poc`, target `TWQU0KSRVF`) + FDA 21 CFR Part 11 Cloud KMS Signature",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas veeva --pattern pattern-b --verbose"
@@ -1316,7 +1316,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Enterprise CRM & Engineering Incident Escalation",
                 "connector_uri": "mcp://finvault/salesforce-jira-escalation-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_CANONICAL_HOP4_SDP_REDACTION",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`salesforce-jira`, target `K5JAEFCQ6E`) + Hop 4 Egress SDP IBAN/SWIFT Masking",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`salesforce-jira`, target `K5JAEFCQ6E`) + Hop 4 Egress SDP IBAN/SWIFT Masking",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas salesforce --pattern pattern-c --verbose"
@@ -1343,7 +1343,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Lakehouse AI, Unity Catalog 3-Level Namespace & Conversational BI",
                 "connector_uri": "mcp://cymbal/databricks-unity-catalog-genie-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`databricks-unity`, target `TERCK8SLBP`) + Unity Catalog 3-Level Namespace (`cymbal_uc_prod.<tenant>_gold`)",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`databricks-unity`, target `TERCK8SLBP`) + Unity Catalog 3-Level Namespace (`cymbal_uc_prod.<tenant>_gold`)",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas databricks --pattern pattern-a --verbose"
@@ -1377,7 +1377,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Cross-Cloud Enterprise Data Warehouse & Secondary-Role Isolation",
                 "connector_uri": "mcp://cymbal/snowflake-cortex-analyst-sql-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_LIVE_BIGQUERY_RLS_PUSHDOWN",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`snowflake-cortex`, target `CCMDEVZV2S`) + `USE SECONDARY ROLES NONE` + Primary Role `ROLE_CYMBAL_{TENANT}`",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`snowflake-cortex`, target `CCMDEVZV2S`) + `USE SECONDARY ROLES NONE` + Primary Role `ROLE_CYMBAL_{TENANT}`",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas snowflake --pattern pattern-b --verbose"
@@ -1409,7 +1409,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Enterprise HCM/Payroll ERP, 3LO Principal Scope & Hop 4 SSN Masking",
                 "connector_uri": "mcp://finvault/workday-hcm-financials-raas-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_CANONICAL_HOP4_SDP_REDACTION",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`workday-raas`, target `RAOTMUMJTZ`) + Composite Principal Vault + Hop 4 SSN/IBAN Redaction",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`workday-raas`, target `RAOTMUMJTZ`) + Composite Principal Vault + Hop 4 SSN/IBAN Redaction",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas workday --pattern pattern-c --verbose"
@@ -1440,7 +1440,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Multi-Tenant SRE Observability & Hop 4 Indirect Log Prompt-Injection Defense",
                 "connector_uri": "mcp://cymbal/datadog-observability-sre-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_CANONICAL_HOP4_MODEL_ARMOR_SCREEN",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`datadog-sre`, target `G767QR3TQZ`) + `@tenant_id` Log Index Partitioning + Hop 4 Model Armor Log Screen",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`datadog-sre`, target `G767QR3TQZ`) + `@tenant_id` Log Index Partitioning + Hop 4 Model Armor Log Screen",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas datadog --pattern pattern-a --verbose"
@@ -1471,7 +1471,7 @@ class Enterprise5ThirdPartySaaSMCP:
                 "category": "Autonomous SecOps XDR, RFC 9449 DPoP Sender-Constrained Binding & CMEK Kill-Switch",
                 "connector_uri": "mcp://cymbal/crowdstrike-falcon-okta-xdr-3lo",
                 "verification_tier": "TIER_1_LIVE_AUTHENTICATED_AWS_AGENTCORE_MCP_PLUS_HOP1_DPOP_AND_CMEK_GUARD",
-                "auth_protocol": "AWS Cognito RS256 OBO + Bedrock AgentCore MCP (`crowdstrike-okta`, target `C7EYM614F2`) + Hop 1 RFC 9449 DPoP (`jkt` thumbprint)",
+                "auth_protocol": "AWS Cognito RS256 3LO OAuth + Bedrock AgentCore MCP (`crowdstrike-okta`, target `C7EYM614F2`) + Hop 1 RFC 9449 DPoP (`jkt` thumbprint)",
                 "live_endpoint": "https://cymbal-a2a-mcp-gateway-suyxm3caof.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
                 "manual_curl_cmd": (
                     "python3 -B scripts/verify_5_third_party_saas_products.py --saas crowdstrike --pattern pattern-b --verbose"
@@ -1872,7 +1872,7 @@ class Enterprise5ThirdPartySaaSMCP:
                     "migration_phases_executed": [
                         "PHASE_1_POOL_ONLY (route_epoch=1, 120 RPM, MEDIUM/4k maxOut)",
                         "PHASE_2_DUAL_WRITE_SHADOW (DMS CDC + 3LO Token Vault sync, 0 dropped SSE/3LO turns)",
-                        "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> psc://10.10.0.50:8443, 600 RPM, HIGH/8k maxOut)",
+                        "PHASE_3_ATOMIC_PSC_CUTOVER (route_epoch=2 -> https://finvault-spoke.internal.cymbal.example:8443, 600 RPM, HIGH/8k maxOut)",
                     ],
                 }
                 pos_output = {
@@ -1880,7 +1880,7 @@ class Enterprise5ThirdPartySaaSMCP:
                     "decision": "ALLOW_HYBRID_PSC_SPOKE",
                     "pattern": "PATTERN_C_HYBRID_PSC_SPOKE",
                     "saas_id": saas_id,
-                    "active_route_target": "psc://10.10.0.50:8443/v1/agent:invoke",
+                    "active_route_target": "https://finvault-spoke.internal.cymbal.example:8443/v1/agent:invoke",
                     "psc_nat_subnet": "10.240.0.0/28",
                     "route_epoch": 2,
                     "shadow_sync_checksum_verified": True,
@@ -1914,8 +1914,8 @@ class Enterprise5ThirdPartySaaSMCP:
                 }
                 setup_steps = [
                     f"1. Deploy Hub & PSC Spoke via `pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf` (`/28` PSC NAT `10.240.0.0/28`).",
-                    f"2. Register `{connector_uri}` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `pool://shared-agent-engine`).",
-                    f"3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `{connector_uri}` traffic to `psc://10.10.0.50:8443` with 0 dropped turns.",
+                    f"2. Register `{connector_uri}` in the Hub Firestore `tenant_routing_table` (`route_epoch=1` -> `https://pooled-mcp.internal.cymbal.example/shared-agent-engine`).",
+                    f"3. Execute 3-Phase Live Tier Migration (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`) to promote `{connector_uri}` traffic to `https://finvault-spoke.internal.cymbal.example:8443` with 0 dropped turns.",
                 ]
                 cli_cmd = f"python3 -B scripts/verify_5_third_party_saas_products.py --saas {slug} --pattern pattern-c --verbose"
 

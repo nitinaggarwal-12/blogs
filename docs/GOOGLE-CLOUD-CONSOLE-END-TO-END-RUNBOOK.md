@@ -1,7 +1,7 @@
 # End-to-End Google Cloud Console, Cloud Run `Source` & Docked Cloud Shell SSH Process Runbook
 
 > **100% Cloud-Native Execution & Visual Proof (Zero Local Desktop Dependency & Zero Synthetic Blue Cards)**
-> This runbook documents the exact end-to-end Setup, Execution, Validation, and Deployment workflow inside **Google Cloud Console (`console.cloud.google.com`)** for the **Cymbal Multi-Tenant Agentic AI Platform (`cymbal-multi-tenant-patterns`)** in portal/control-plane host project **`ramp-portal-dev`** (`#248990048888`, region `us-west1`, backing both `cymbal-control-plane` and `cymbal-build-sandbox` logical namespaces alongside dedicated Google Cloud verification projects `cymbal-ge-hub-2026` `#252968359259` and `cymbal-ge-silo-2026` `#495457819919`). Every stage below is paired with a full-resolution **Google Cloud Console Cloud Run (`Source` / `Revision History` / `Networking`) + Docked `CLOUD SHELL Terminal` (`root@localhost:/app#`)** screenshot.
+> This runbook documents the exact end-to-end Setup, Execution, Validation, and Deployment workflow inside **Google Cloud Console (`console.cloud.google.com`)** for the **Cymbal Multi-Tenant Agentic AI Platform (`cymbal-multi-tenant-patterns`)** in portal/control-plane host project **`<YOUR_GCP_PROJECT_ID>`** (`#248990048888`, region `us-west1`, backing both `cymbal-control-plane` and `cymbal-build-sandbox` logical namespaces alongside dedicated Google Cloud verification projects `cymbal-hub-prod` `#252968359259` and `cymbal-silo-prod` `#495457819919`). Every stage below is paired with a full-resolution **Google Cloud Console Cloud Run (`Source` / `Revision History` / `Networking`) + Docked `CLOUD SHELL Terminal` (`root@localhost:/app#`)** screenshot.
 
 ---
 
@@ -9,14 +9,14 @@
 
 | Dimension | Provisioned Google Cloud Value | Direct Google Cloud Console URL |
 | :--- | :--- | :--- |
-| **Host Portal & Runtime Project** | `ramp-portal-dev` (`#248990048888`, logical runtime `cymbal-build-sandbox`) | [Open Project Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=ramp-portal-dev) |
-| **Dedicated Silo Verification Project** | `cymbal-ge-silo-2026` (`#495457819919`, paired with `cymbal-ge-hub-2026` `#252968359259`) | [Open Silo Project Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=cymbal-ge-silo-2026) |
-| **Cloud Run Service** | `cymbal-multi-tenant-patterns` (`us-west1`, Gen2) | [Open Cloud Run Service ↗](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/revisions?project=ramp-portal-dev) |
-| **Active Revision** | `cymbal-multi-tenant-patterns-00003-wfh` (`100%` Traffic) | [Open Source Tab in Console ↗](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/source?project=ramp-portal-dev) |
-| **Cloud Storage Codebase** | `gs://cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase/` | [Open GCS Bucket Browser ↗](https://console.cloud.google.com/storage/browser/cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase?project=ramp-portal-dev) |
-| **BigQuery Datasets** | `cymbal_agentic_finops_otel` (`US`) & `cymbal_silo_finvault_usw1` (`us-west1`) | [Open BigQuery Studio ↗](https://console.cloud.google.com/bigquery?project=ramp-portal-dev) |
-| **Cloud KMS KeyRing** | `cymbal-multi-tenant-kr` (`4` CryptoKeys in `us-west1`) | [Open Cloud KMS Keys ↗](https://console.cloud.google.com/security/kms/keyring/manage/us-west1/cymbal-multi-tenant-kr/key?project=ramp-portal-dev) |
-| **Hybrid PSC VPCs** | `cymbal-pattern-c-hub-vpc` + `cymbal-psc-nat-us-west1` (`/28`) + `cymbal-pattern-c-finvault-spoke-vpc` | [Open VPC Networks ↗](https://console.cloud.google.com/networking/networks/list?project=ramp-portal-dev) |
+| **Host Portal & Runtime Project** | `<YOUR_GCP_PROJECT_ID>` (`#248990048888`, logical runtime `cymbal-build-sandbox`) | [Open Project Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=<YOUR_GCP_PROJECT_ID>) |
+| **Dedicated Silo Verification Project** | `cymbal-silo-prod` (`#495457819919`, paired with `cymbal-hub-prod` `#252968359259`) | [Open Silo Project Dashboard ↗](https://console.cloud.google.com/home/dashboard?project=cymbal-silo-prod) |
+| **Cloud Run Service** | `cymbal-multi-tenant-patterns` (`us-west1`, Gen2) | [Open Cloud Run Service ↗](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/revisions?project=<YOUR_GCP_PROJECT_ID>) |
+| **Active Revision** | `cymbal-multi-tenant-patterns-00003-wfh` (`100%` Traffic) | [Open Source Tab in Console ↗](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/source?project=<YOUR_GCP_PROJECT_ID>) |
+| **Cloud Storage Codebase** | `gs://cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase/` | [Open GCS Bucket Browser ↗](https://console.cloud.google.com/storage/browser/cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase?project=<YOUR_GCP_PROJECT_ID>) |
+| **BigQuery Datasets** | `cymbal_agentic_finops_otel` (`US`) & `cymbal_silo_finvault_usw1` (`us-west1`) | [Open BigQuery Studio ↗](https://console.cloud.google.com/bigquery?project=<YOUR_GCP_PROJECT_ID>) |
+| **Cloud KMS KeyRing** | `cymbal-multi-tenant-kr` (`4` CryptoKeys in `us-west1`) | [Open Cloud KMS Keys ↗](https://console.cloud.google.com/security/kms/keyring/manage/us-west1/cymbal-multi-tenant-kr/key?project=<YOUR_GCP_PROJECT_ID>) |
+| **Hybrid PSC VPCs** | `cymbal-pattern-c-hub-vpc` + `cymbal-psc-nat-us-west1` (`/28`) + `cymbal-pattern-c-finvault-spoke-vpc` | [Open VPC Networks ↗](https://console.cloud.google.com/networking/networks/list?project=<YOUR_GCP_PROJECT_ID>) |
 
 ---
 
@@ -24,12 +24,12 @@
 
 ### Stage 1 — Setup & SSH Connect: Cloud Run `Revision History`, `>_ SSH Preview` & Tunnel into `root@localhost:/app#`
 
-1. Open [Cloud Run Service `cymbal-multi-tenant-patterns` (`Revision History`)](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/revisions?project=ramp-portal-dev&cloudshell=true).
+1. Open [Cloud Run Service `cymbal-multi-tenant-patterns` (`Revision History`)](https://console.cloud.google.com/run/detail/us-west1/cymbal-multi-tenant-patterns/revisions?project=<YOUR_GCP_PROJECT_ID>&cloudshell=true).
 2. Click **`>_ SSH`** on the active revision `cymbal-multi-tenant-patterns-00003-wfh` (or run the command below in the docked **Cloud Shell Terminal**):
 
 ```bash
 gcloud beta run services ssh cymbal-multi-tenant-patterns \
- --project=ramp-portal-dev \
+ --project="${GCP_PROJECT_ID}" \
  --region=us-west1
 ```
 
@@ -123,15 +123,15 @@ gcloud storage cp -r \
  pattern-b-sovereign-silo \
  pattern-c-hybrid-psc \
  gs://cymbal-build-sandbox-cymbal-multi-tenant-artifacts/codebase/ \
- --project=ramp-portal-dev
+ --project="${GCP_PROJECT_ID}"
 
 gcloud run deploy cymbal-multi-tenant-patterns \
  --source=. \
- --project=ramp-portal-dev \
+ --project="${GCP_PROJECT_ID}" \
  --region=us-west1 \
  --execution-environment=gen2 \
  --no-allow-unauthenticated \
- --set-env-vars="GOOGLE_CLOUD_PROJECT=ramp-portal-dev,CYMBAL_LIVE_GCP=1"
+ --set-env-vars="GOOGLE_CLOUD_PROJECT=${GCP_PROJECT_ID},CYMBAL_LIVE_GCP=1"
 ```
 
 
@@ -178,7 +178,7 @@ node scripts/capture_real_gcp_and_saas_screenshots.mjs
 python3 -B scripts/run_deep_forensic_audit.py
 ```
 
-* **Verified Inventory (`screenshots/verified-cloud-console/`)**: 23/23 Verified Live `full-screen` console captures (19 Live Google Cloud Console captures across `cymbal-ge-hub-2026` & `cymbal-ge-silo-2026` — including 8 BEFORE → AFTER resolution pairs + 6 runnable stack execution proofs — plus 4 Live Commercial SaaS captures across Atlassian Jira Cloud & ThoughtSpot Cloud, 0 pending SSO)
+* **Verified Inventory (`screenshots/verified-cloud-console/`)**: 23/23 Verified Live `full-screen` console captures (19 Live Google Cloud Console captures across `cymbal-hub-prod` & `cymbal-silo-prod` — including 8 BEFORE → AFTER resolution pairs + 6 runnable stack execution proofs — plus 4 Live Commercial SaaS captures across Atlassian Jira Cloud & ThoughtSpot Cloud, 0 pending SSO)
 * **Cloud Console & Runtime Verification Receipt**: [`docs/cloud_console_verification_receipt.json`](cloud_console_verification_receipt.json)
 * **Cross-Cloud 10-SaaS MCP Receipt**: [`docs/third_party_5_saas_verification_receipt.json`](third_party_5_saas_verification_receipt.json)
 * **Cross-Run Continuity Ledger (`4` Active Repeatable Steps)**: [`slides/cloud_viewer_manifest.json`](../slides/cloud_viewer_manifest.json)

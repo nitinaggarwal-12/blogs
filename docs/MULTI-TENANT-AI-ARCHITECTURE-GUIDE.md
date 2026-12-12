@@ -85,7 +85,7 @@ Every turn across Patterns A, B, and C separates execution into four operational
 
 | Stage / Hop | Module | Control Enforced | Fail-Closed Signal |
 | :--- | :--- | :--- | :--- |
-| **1. Identity (`Policy Gateways` & `The Vault`)** | [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Cloud Armor / External ALB strips caller-forged `X-Tenant-Id`; RFC 8693 OBO + RFC 9449 DPoP (cached public JWKS) enforces Three-Layer Lock (`Tenant ∩ User ∩ Agent`) | `HTTP 401` / `403` |
+| **1. Identity (`Policy Gateways` & `The Vault`)** | [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) | Cloud Armor / External ALB strips caller-forged `X-Tenant-Id`; RFC 8693 3LO OAuth + RFC 9449 DPoP (cached public JWKS) enforces Three-Layer Lock (`Tenant ∩ User ∩ Agent`) | `HTTP 401` / `403` |
 | **2A. Catalog Pruning (`Policy Gateways`)** | [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) | Agent Registry tenant labels + ADK `before_agent_callback` dynamic tool pruning (`-94%` tool schema tokens) | Hidden agent / `HTTP 403` |
 | **2B & 3. Compute & Session (`The Brain`, `The Hands` & `Memory Bank`)** | [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | `Agent Sandboxes in Gemini`, Firestore checkpoints, `Memory Bank` exact scopes + Cloud IAM `memoryScope` CEL, Memorystore for Redis Tier RPM/TPM caps, Gemini prefix cache | Clamped budget / `HTTP 429` |
 | **4A. AI Guardrails (`Model Armor`)** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline `Model Armor` prompt & egress screening (inline), tenant semantic NLC enforcement, SDP PII/PHI redaction | `HTTP 422` / Redacted |
@@ -94,8 +94,8 @@ Every turn across Patterns A, B, and C separates execution into four operational
 ### 0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps & FinVault (`Priya`, SRE)
 
 - **ISV Operator (`Cymbal CloudOps`)**: Publishes the *Shared Incident Diagnostic Agent* powered by Gemini 2.5 Flash with 32k shared prefix caching (`89.1%` net input savings), dynamic Firestore/Memorystore for Redis tenant configuration, and 2LO core telemetry.
-- **Enterprise Regulated Tenant (`FinVault` · Lead SRE `Priya`)**: Okta / Google Workspace OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Agent Alpha` ([`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py)).
-- **Standard Commercial Tenant (`RetailStream`)**: Microsoft Entra ID OIDC federation, SharePoint + ServiceNow 3LO tools, `MEDIUM` `thinkingLevel` (`4,000 maxOutputTokens`) / `120 RPM`, PCI PAN redaction, and strict isolation from FinVault's `Agent Alpha` (`HTTP 403`).
+- **Enterprise Regulated Tenant (`FinVault` · Lead SRE `Priya`)**: Okta / Google Workspace OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Regulatory Compliance Agent` ([`finvault_compliance_agent.py`](../core-cymbal-agent/agents/finvault_compliance_agent.py)).
+- **Standard Commercial Tenant (`RetailStream`)**: Microsoft Entra ID OIDC federation, SharePoint + ServiceNow 3LO tools, `MEDIUM` `thinkingLevel` (`4,000 maxOutputTokens`) / `120 RPM`, PCI PAN redaction, and strict isolation from FinVault's `Regulatory Compliance Agent` (`HTTP 403`).
 
 ### 0.5 Master Map of All 12 Approved Simplified-Header Diagrams
 
@@ -184,7 +184,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
 | **1. OIDC + DPoP Proof** | Tenant caller submits signed HTTPS + DPoP JWT; untrusted tenant headers are stripped unconditionally. |
-| **2. 5-Min ECDSA P-256 STS** | Hop 1 validates OBO + 0.4ms JTI replay cache and mints immutable signed TenantContext. |
+| **2. 5-Min ECDSA P-256 STS** | Hop 1 validates 3LO OAuth + 0.4ms JTI replay cache and mints immutable signed TenantContext. |
 | **3. ARD Filter + Memorystore for Redis Cap** | Hop 2 prunes unauthorized tools; Hop 3 enforces tenant RPM/token caps and single-flight cache lock. |
 | **4. Model Armor + 32k Cache** | Hop 4 screens prompt (inline) and hits shared Gemini prefix cache (0.10x cached token rate). |
 | **5. SET LOCAL RLS + 3LO** | Hop 5 binds set_config('app.current_tenant', ..., true) inside AlloyDB and attaches user-scoped 3LO MCP token. |
@@ -491,22 +491,22 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram ID** | `decision-guide-dynamic-skill-delegation-swimlane` |
 | **Workstream & Deliverable** | `WS5` • Deliverable `5.2` |
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
-| **Plane Demarcation** | CONTROL (Tenant ownership guard + ARD dynamic routing) • COMPUTE (Shared Diagnostic Agent -> Private Agent Alpha + GCS Skills) • DATA (Firestore tenant config + GCS skill buckets + BigQuery OTel) |
+| **Plane Demarcation** | CONTROL (Tenant ownership guard + ARD dynamic routing) • COMPUTE (Shared Diagnostic Agent -> Private Regulatory Compliance Agent + GCS Skills) • DATA (Firestore tenant config + GCS skill buckets + BigQuery OTel) |
 | **Editable Sources** | [`SVG`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg) • [`.drawio`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.drawio) (`76` vertices • `12` edges) |
 | **Companion Slide Deck** | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) |
-| **Grounded Implementation** | [`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py) • [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) • [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) |
+| **Grounded Implementation** | [`finvault_compliance_agent.py`](../core-cymbal-agent/agents/finvault_compliance_agent.py) • [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) • [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) |
 
 ![Diagram 12 (Slide 12/12) — Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg)
 
 *Figure 12. Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel (`diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg`).*
 
 - **Architectural question answered:** *How do enterprise tenants safely layer private self-service agents and dynamic GCS skill bundles on top of the shared diagnostic agent?*
-- **Executive & technical summary:** Traces dynamic Firestore/Memorystore prompt loading, tenant-scoped GCS Skill URI verification, private Agent Alpha A2A delegation with tenant ownership guard, and zero-PII BigQuery FinOps attribution.
+- **Executive & technical summary:** Traces dynamic Firestore/Memorystore prompt loading, tenant-scoped GCS Skill URI verification, private Regulatory Compliance Agent A2A delegation with tenant ownership guard, and zero-PII BigQuery FinOps attribution.
 
 | Stage | End-to-End Execution Contract |
 | :--- | :--- |
 | **1. Dynamic Config Load** | Shared Diagnostic Agent fetches tenant prompt template, model cap, and signed GCS skill URIs from Firestore/Memorystore for Redis. |
-| **2. Private A2A Delegation** | For FinVault escalations, ARD authorizes A2A delegation to private Agent Alpha (HTTP 403 for RetailStream). |
+| **2. Private A2A Delegation** | For FinVault escalations, ARD authorizes A2A delegation to private Regulatory Compliance Agent (HTTP 403 for RetailStream). |
 | **3. Model Hot-Swap Guard** | Enterprise tenant can hot-swap dedicated Gemma 3 or Gemini endpoint under ownership verification. |
 | **4. Zero-PII FinOps Emit** | Structured OTel span records hashed prompt digest, cached token ratio, and tenant_id in BigQuery. |
 
@@ -559,7 +559,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Gemini Enterprise, ADK & Auth Manager** | Managed Google Cloud agent runtime, `Agent Sandboxes in Gemini`, Agent Catalog (ARD), `Memory Bank`, and Out-of-Process Credential Broker (`The Vault`) |
 | **ADK** | Agent Development Kit; `before_agent_callback` enforces tenant-scoped tool pruning (Hop 2) |
 | **5-Hop Cryptographic Context Chain** | The 80% reusable governance core in [`core-cymbal-agent/governance/`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) |
-| **OBO / DPoP** | RFC 8693 On-Behalf-Of token exchange and RFC 9449 Demonstration of Proof-of-Possession sender-constrained JWTs (Hop 1) |
+| **3LO OAuth / DPoP** | RFC 8693 On-Behalf-Of token exchange and RFC 9449 Demonstration of Proof-of-Possession sender-constrained JWTs (Hop 1) |
 | **2LO / 3LO** | Two-legged service vs. three-legged user-delegated OAuth for MCP tool servers |
 | **ARD** | Agent Resource Descriptor — catalog driving Hop 2 tenant visibility and schema pruning |
 | **Model Armor / SDP** | Inline prompt/response guardrails and Sensitive Data Protection PII/PHI redaction (Hop 4) |
@@ -606,7 +606,7 @@ Every architectural invariant across Parts 1–4 (`Pattern A`, `Pattern B`, `Pat
 
 > **Verified Live Retina Capture Status (Fail-Closed `verify_slide_screenshots.mjs --audience external`):**
 > - **Commercial 3P SaaS Retina Captures (`6/6` Verified `2880x1620`):** Live ThoughtSpot Cloud (`team2.thoughtspot.cloud`) Liveboard ([`saas_01_thoughtspot_liveboard.png`](../screenshots/verified-cloud-console/saas_01_thoughtspot_liveboard.png), SHA-256 `fd5cb15c0902...`), Saved Answer ([`saas_02_thoughtspot_saved_answer.png`](../screenshots/verified-cloud-console/saas_02_thoughtspot_saved_answer.png), SHA-256 `3fcab795d1e5...`), Spotter before/after pair, and Atlassian Jira Cloud 3LO before/after pair. Zero open-source stand-ins or unattested UIs.
-> - **Google Cloud Console Captures (`19/19` Verified Live `2880x1620`, `0` Pending):** Live captures across `cymbal-ge-hub-2026` and `cymbal-ge-silo-2026` covering Model Armor, Cloud Armor WAF, BigQuery `SESSION_USER()` RLS, Cloud KMS CMEK kill-switch, Hub/Spoke VPCs, and Cloud Run A2A/MCP Federation Hub.
+> - **Google Cloud Console Captures (`19/19` Verified Live `2880x1620`, `0` Pending):** Live captures across `cymbal-hub-prod` and `cymbal-silo-prod` covering Model Armor, Cloud Armor WAF, BigQuery `SESSION_USER()` RLS, Cloud KMS CMEK kill-switch, Hub/Spoke VPCs, and Cloud Run A2A/MCP Federation Hub.
 
 | SaaS ID & Enterprise Domain | AWS AgentCore Target ID | Commercial SaaS Integration Scope | Persisted Amazon S3 Audit Ledger JSON (`?format=json`) |
 | :--- | :--- | :--- | :--- |

@@ -25,6 +25,6 @@ Ask the customer three qualifying questions to select the right starting pattern
 
 ### Step 2: Live Tier Upgrade Runbook (`Standard Pool -> Enterprise PSC Spoke`)
 1. Run the Terraform Spoke module (`pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/`) to provision the customer's dedicated GCP project, Cloud KMS CMEK key, and PSC `ServiceAttachment`.
-2. Trigger `execute_zero_downtime_tier_upgrade()` to replicate AlloyDB RLS rows (`WHERE tenant_id = '<tenant>'`) and 5-Level Memory Bank namespaces to the dedicated spoke.
+2. Trigger `execute_zero_downtime_tier_upgrade()` to replicate AlloyDB RLS rows (`WHERE tenant_id = '<tenant>'`) and Memory Bank Controls 1–3 namespaces to the dedicated spoke.
 3. Verify `replication_lag_ms == 0` and `PSC_CONNECTION_ACCEPTED`, then commit the atomic Firestore route cutover.
 4. Confirm in BigQuery OTel logs that subsequent turns route to `PATTERN_C_HYBRID_PSC_SPOKE` with an upgraded `HIGH` / `8,000 maxOutputTokens` budget and CMEK encryption.

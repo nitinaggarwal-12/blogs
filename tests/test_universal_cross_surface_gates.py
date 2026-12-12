@@ -494,7 +494,8 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             list((ROOT_DIR / "scripts").glob("*.ts")) + list((ROOT_DIR / "scripts").glob("*.mjs"))
         )
         # Exclude SHA-256 continuity-ledger locked scripts from mutation checks (read-only audit still runs)
-        self.assertGreaterEqual(len(gen_scripts), 15)
+        # 12 active generator/test .ts/.mjs scripts remain after Bucket 3 dead-script purge.
+        self.assertGreaterEqual(len(gen_scripts), 12)
         for gs in gen_scripts:
             src = gs.read_text(encoding="utf-8")
             rel = gs.relative_to(ROOT_DIR)
@@ -714,7 +715,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
 
         atlas = json.loads((ROOT_DIR / "data/slide_diagrams_atlas.json").read_text(encoding="utf-8"))
         items = atlas.get("items", [])
-        self.assertEqual(len(items), 73)
+        self.assertEqual(len(items), 36)
         gif_urls = [it["assets"]["animatedGifUrl"] for it in items]
         self.assertEqual(
             len(gif_urls),

@@ -2445,7 +2445,7 @@ class TestCreateBlog1EngineAndRoutes(unittest.TestCase):
             "diagrams/pattern-*.*",
             "diagrams/decision-guide-*.*",
             "slides/*-12slide-master-deck.pptx",
-            "scripts/lib/ws1_to_ws5_specs.mjs",
+            "scripts/lib/pattern_specs.mjs",
             "screenshots/verified-cloud-console/screenshot_provenance.json",
         )
 

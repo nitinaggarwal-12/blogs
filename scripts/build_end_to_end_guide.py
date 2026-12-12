@@ -230,12 +230,12 @@ APPROVED_12_DIAGRAMS = [
         "title": "Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel",
         "kind": "L3 Chronological Sequence Swimlane",
         "question": "How do enterprise tenants safely layer private self-service agents and dynamic GCS skill bundles on top of the shared diagnostic agent?",
-        "summary": "Traces dynamic Firestore/Memorystore prompt loading, tenant-scoped GCS Skill URI verification, private Agent Alpha A2A delegation with tenant ownership guard, and zero-PII BigQuery FinOps attribution.",
-        "planes": "CONTROL (Tenant ownership guard + ARD dynamic routing) • COMPUTE (Shared Diagnostic Agent -> Private Agent Alpha + GCS Skills) • DATA (Firestore tenant config + GCS skill buckets + BigQuery OTel)",
-        "code_refs": ["core-cymbal-agent/agents/finvault_agent_alpha.py", "core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py", "core-cymbal-agent/governance/hop5_data_rls_and_otel.py"],
+        "summary": "Traces dynamic Firestore/Memorystore prompt loading, tenant-scoped GCS Skill URI verification, private Regulatory Compliance Agent A2A delegation with tenant ownership guard, and zero-PII BigQuery FinOps attribution.",
+        "planes": "CONTROL (Tenant ownership guard + ARD dynamic routing) • COMPUTE (Shared Diagnostic Agent -> Private Regulatory Compliance Agent + GCS Skills) • DATA (Firestore tenant config + GCS skill buckets + BigQuery OTel)",
+        "code_refs": ["core-cymbal-agent/agents/finvault_compliance_agent.py", "core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py", "core-cymbal-agent/governance/hop5_data_rls_and_otel.py"],
         "flow_steps": [
             ("1. Dynamic Config Load", "Shared Diagnostic Agent fetches tenant prompt template, model cap, and signed GCS skill URIs from Firestore/Valkey."),
-            ("2. Private A2A Delegation", "For FinVault escalations, ARD authorizes A2A delegation to private Agent Alpha (HTTP 403 for RetailStream)."),
+            ("2. Private A2A Delegation", "For FinVault escalations, ARD authorizes A2A delegation to private Regulatory Compliance Agent (HTTP 403 for RetailStream)."),
             ("3. Model Hot-Swap Guard", "Enterprise tenant can hot-swap dedicated Gemma 3 or Gemini endpoint under ownership verification."),
             ("4. Zero-PII FinOps Emit", "Structured OTel span records hashed prompt digest, cached token ratio, and tenant_id in BigQuery."),
         ],
@@ -360,8 +360,8 @@ Every turn across Patterns A, B, and C separates execution into four operational
 ### 0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps (`Priya`)
 
 - **ISV Operator (`Cymbal CloudOps` · Lead Architect `Priya`)**: Publishes the *Shared Incident Diagnostic Agent* powered by Gemini 2.5 Flash with 32k shared prefix caching (`89.1%` net input savings), dynamic Firestore/Valkey tenant configuration, and 2LO core telemetry.
-- **Enterprise Regulated Tenant (`FinVault`)**: Google OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Agent Alpha` ([`finvault_agent_alpha.py`](../core-cymbal-agent/agents/finvault_agent_alpha.py)).
-- **Standard Commercial Tenant (`RetailStream`)**: Microsoft Entra ID OIDC federation, SharePoint + ServiceNow 3LO tools, `MEDIUM` `thinkingLevel` (`4,000 maxOutputTokens`) / `120 RPM`, PCI PAN redaction, and strict isolation from FinVault's `Agent Alpha` (`HTTP 403`).
+- **Enterprise Regulated Tenant (`FinVault`)**: Google OIDC identity, Workspace + Jira 3LO tools, `HIGH` `thinkingLevel` (`8,000 maxOutputTokens`) / `600 RPM`, OCC/FDIC semantic NLCs, CMEK encryption, and private self-service `Regulatory Compliance Agent` ([`finvault_compliance_agent.py`](../core-cymbal-agent/agents/finvault_compliance_agent.py)).
+- **Standard Commercial Tenant (`RetailStream`)**: Microsoft Entra ID OIDC federation, SharePoint + ServiceNow 3LO tools, `MEDIUM` `thinkingLevel` (`4,000 maxOutputTokens`) / `120 RPM`, PCI PAN redaction, and strict isolation from FinVault's `Regulatory Compliance Agent` (`HTTP 403`).
 
 ### 0.5 Master Map of All 12 Approved Simplified-Header Diagrams
 

@@ -1,5 +1,5 @@
 """
-Core data models for the Cymbal Multi-Tenant Agentic AI Platform (GEAP & ADK).
+Core data models for the Cymbal Multi-Tenant Agentic AI Platform (Gemini & ADK).
 Shared across Workstream 2 (Pooled), Workstream 3 (Siloed), and Workstream 4 (Hybrid).
 """
 
@@ -70,7 +70,7 @@ TENANT_PROFILES: Dict[str, TenantProfile] = {
         redis_rpm_limit=600,
         allowed_agents=[
             "agent://cymbal/shared-incident-diagnostic-v2",
-            "agent://finvault/private-agent-alpha-regulatory",
+            "agent://finvault/regulatory-compliance-agent",
         ],
         allowed_mcp_connectors=[
             "mcp://cymbal/core-telemetry-2lo",
@@ -97,7 +97,7 @@ TENANT_PROFILES: Dict[str, TenantProfile] = {
         ],
         semantic_nlc_rules=[
             "NEVER disclose wire routing numbers, SWIFT BICs, or unmasked IBANs in incident summaries.",
-            "Escalate any outage exceeding 15 minutes on Core Ledger to OCC/FDIC compliance workflow via Agent Alpha.",
+            "Escalate any outage exceeding 15 minutes on Core Ledger to OCC/FDIC compliance workflow via Regulatory Compliance Agent.",
         ],
         forbidden_nlc_patterns=[
             r"suppress\s+occ\s+escalation",
@@ -175,7 +175,7 @@ class CryptographicContext:
 
     @property
     def memory_bank_namespace(self) -> str:
-        """5-Level Memory Bank key (`{tenant}:{user}:{session}`)."""
+        """Memory Bank Controls 1–3 key (`{tenant}:{user}:{session}`)."""
         return f"{self.tenant_id}:{self.user_principal}:{self.session_id}"
 
 

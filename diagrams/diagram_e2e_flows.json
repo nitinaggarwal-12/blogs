@@ -755,7 +755,7 @@
           "hopName": "Private Regulatory Compliance Agent CLI",
           "route": "Agent Runtime & Model Garden (Yellow Zone)",
           "protocolAndMechanism": "Allows FinVault to provision `FinVaultPrivateAgentAlpha` via `adk deploy agent_engine` / Agent Runtime `reasoningEngines` API and hot-swap between dedicated Provisioned Throughput `gemini-models` and shared PayGo `gemini-models`.",
-          "codeAndResource": "core-cymbal-agent/agents/finvault_agent_alpha.py",
+          "codeAndResource": "core-cymbal-agent/agents/finvault_compliance_agent.py",
           "verifiedOutcome": "Verified F-03: FinVault hot-swap succeeds; RetailStream attempt raises PermissionError"
         },
         {
@@ -2105,7 +2105,7 @@
           "step": "Step \u2465",
           "hopName": "Cross-Project Registry",
           "route": "Federated Agent Runtime Catalog (Blue & Red Zones)",
-          "protocolAndMechanism": "Maps `agent://finvault/private-agent-alpha-regulatory` in the hub catalog to the spoke\u2019s PSC endpoint while hiding it from all Standard tenants.",
+          "protocolAndMechanism": "Maps `agent://finvault/regulatory-compliance-agent` in the hub catalog to the spoke\u2019s PSC endpoint while hiding it from all Standard tenants.",
           "codeAndResource": "Cross-Project Agent Descriptor Resolution",
           "verifiedOutcome": "Unified agent discovery with physical spoke execution isolation"
         },
@@ -6455,13 +6455,13 @@
       "subtitle": "5-Actor temporal sequence demonstrating zero-redeploy runtime customization via Firestore config, GCS SKILL.md bundles, and Gemini 2.5 Flash",
       "questionAnswered": "How do 1,000+ tenants customize prompts, private agents, and GCS Skills on one shared ADK codebase without per-tenant container builds?",
       "gcpProject": "cymbal-pooled-saas-prod (#248990048888)",
-      "runtimeTarget": "Shared ADK Orchestrator + Private Agent Alpha",
-      "codeModules": "core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py \u2022 core-cymbal-agent/agents/finvault_agent_alpha.py",
+      "runtimeTarget": "Shared ADK Orchestrator + Private Regulatory Compliance Agent",
+      "codeModules": "core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py \u2022 core-cymbal-agent/agents/finvault_compliance_agent.py",
       "execCloudServices": "Tenant Caller \u2022 Firestore Runtime Config \u2022 Signed GCS Skill Bucket \u2022 Shared/Private ADK Agent \u2022 Gemini Gemini 2.5 Flash + OTel",
-      "execTechSummary": "Hydrates tenant prompt templates, thinkingConfig, and tenant-scoped `gs://cymbal-skills-{tenant}/SKILL.md` manifests at turn start via HMAC/IAM Condition checks, delegating seamlessly across Shared and Private Agent Alpha with zero image rebuilds.",
+      "execTechSummary": "Hydrates tenant prompt templates, thinkingConfig, and tenant-scoped `gs://cymbal-skills-{tenant}/SKILL.md` manifests at turn start via HMAC/IAM Condition checks, delegating seamlessly across Shared and Private Regulatory Compliance Agent with zero image rebuilds.",
       "outcomeTitle": "Zero-Redeploy Enterprise Customization & Deterministic FinOps",
       "outcomeBody": "SaaS vendors ship one immutable container image globally while every customer configures isolated Skills, private models (`dedicated` PT vs PayGo), and OTel cost tags in seconds.",
-      "outcomeTech": "Verified dynamic GCS SKILL.md loading and Private Agent Alpha hot-swap isolation",
+      "outcomeTech": "Verified dynamic GCS SKILL.md loading and Private Regulatory Compliance Agent hot-swap isolation",
       "zonesSummary": [
         {
           "zoneId": "Blue Zone",
@@ -6479,11 +6479,11 @@
           "zoneId": "Green Zone",
           "colorHex": "#ECFDF5",
           "borderHex": "#047857",
-          "name": "COMPUTE (Shared ADK & Private Agent Alpha)",
-          "role": "Executes modular Skills and delegates cleanly to Private Agent Alpha without rebuilding Cloud Run images.",
+          "name": "COMPUTE (Shared ADK & Private Regulatory Compliance Agent)",
+          "role": "Executes modular Skills and delegates cleanly to Private Regulatory Compliance Agent without rebuilding Cloud Run images.",
           "nodes": [
             "Shared ADK Agent",
-            "Private Agent Alpha (PT/PayGo)"
+            "Private Regulatory Compliance Agent (GSU/PayGo)"
           ]
         },
         {
@@ -6538,7 +6538,7 @@
           "step": "Step \u2463",
           "badgeNum": "04",
           "zone": "Green Zone",
-          "title": "Delegate: Shared vs Private Agent Alpha",
+          "title": "Delegate: Shared vs Private Regulatory Compliance Agent",
           "logicalNarrative": "Authorized `finvault` requests delegate to `FinVaultPrivateAgentAlpha`; peer `retailstream` calls fail closed (HTTP 403).",
           "components": "FinVaultPrivateAgentAlpha"
         },
@@ -6605,7 +6605,7 @@
           "hopName": "Private Agent ACL",
           "route": "Orchestrator -> FinVaultAgentAlpha",
           "protocolAndMechanism": "Checks tenant allowlist on private Provisioned Throughput agent endpoints.",
-          "codeAndResource": "finvault_agent_alpha.py",
+          "codeAndResource": "finvault_compliance_agent.py",
           "verifiedOutcome": "RetailStream blocked (403)"
         },
         {

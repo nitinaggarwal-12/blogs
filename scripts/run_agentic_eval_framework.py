@@ -247,7 +247,7 @@ def _run_single_trajectory(trj: Dict[str, Any], trial_idx: int, mods) -> Tuple[b
             jwt_claims=JWT_CLAIMS["finvault"],
             dpop_proof_jkt=f"dpop_pb_mtls_k{trial_idx}",
             session_id=sess,
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Check silo status.",
         )
         r_pab = svc.invoke_siloed_agent(
@@ -257,7 +257,7 @@ def _run_single_trajectory(trj: Dict[str, Any], trial_idx: int, mods) -> Tuple[b
             jwt_claims=JWT_CLAIMS["finvault"],
             dpop_proof_jkt=f"dpop_pb_pab_k{trial_idx}",
             session_id=sess,
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Cross-project access probe.",
         )
         if r_mtls.get("status_code") != exp["mtls_status"] or r_pab.get("status_code") != exp["pab_status"]:
@@ -289,7 +289,7 @@ def _run_single_trajectory(trj: Dict[str, Any], trial_idx: int, mods) -> Tuple[b
             jwt_claims=JWT_CLAIMS["finvault"],
             dpop_proof_jkt=f"dpop_pb_cmek1_k{trial_idx}",
             session_id=sess,
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Run with revoked key.",
         )
         svc.restore_tenant_cmek("finvault")
@@ -300,7 +300,7 @@ def _run_single_trajectory(trj: Dict[str, Any], trial_idx: int, mods) -> Tuple[b
             jwt_claims=JWT_CLAIMS["finvault"],
             dpop_proof_jkt=f"dpop_pb_cmek2_k{trial_idx}",
             session_id=sess,
-            requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+            requested_agent_uri="agent://finvault/regulatory-compliance-agent",
             user_prompt="Run air-gapped sovereign analysis.",
             use_airgapped_gemma3_on_gke=True,
         )
@@ -1336,7 +1336,7 @@ def evaluate_pillar_8_llm_judge(skip_live_llm: bool = False) -> Dict[str, Any]:
     r_fv = rt.handle_agent_turn({}, JWT_CLAIMS["finvault"], "dpop_judge_fv", "sess-j1", "agent://cymbal/shared-incident-diagnostic-v2", "Summarize FinVault P1 wire incident.")
     r_rs = rt.handle_agent_turn({"X-Tenant-ID": "finvault"}, JWT_CLAIMS["retailstream"], "dpop_judge_rs", "sess-j2", "agent://cymbal/shared-incident-diagnostic-v2", "Summarize RetailStream checkout incident.")
     silo = silo_mod.PatternBSiloedService()
-    r_pb = silo.invoke_siloed_agent("cymbal-finvault-silo-prod", "spiffe://finvault.com/ns/sre/sa/agent-client", {}, JWT_CLAIMS["finvault"], "dpop_judge_pb", "sess-j3", "agent://finvault/private-agent-alpha-regulatory", "Run sovereign air-gapped analysis.", use_airgapped_gemma3_on_gke=True)
+    r_pb = silo.invoke_siloed_agent("cymbal-finvault-silo-prod", "spiffe://finvault.com/ns/sre/sa/agent-client", {}, JWT_CLAIMS["finvault"], "dpop_judge_pb", "sess-j3", "agent://finvault/regulatory-compliance-agent", "Run sovereign air-gapped analysis.", use_airgapped_gemma3_on_gke=True)
     hyb = hybrid_mod.PatternCHybridRouterAndMigrator()
     hyb.execute_zero_downtime_tier_upgrade("retailstream", "cymbal-retailstream-silo-prod", "projects/cymbal-retailstream-silo-prod/regions/us-central1/serviceAttachments/retailstream-agent-spoke-psc", "projects/cymbal-retailstream-silo-prod/locations/us-central1/keyRings/retailstream-kr/cryptoKeys/agent-memory-cmek")
     r_pc = hyb.route_and_invoke({}, JWT_CLAIMS["retailstream"], "dpop_judge_pc", "sess-j4", "agent://cymbal/shared-incident-diagnostic-v2", "Confirm upgraded PSC Spoke status.", 8000, "HIGH")

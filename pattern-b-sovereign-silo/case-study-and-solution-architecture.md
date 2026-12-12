@@ -62,7 +62,7 @@ flowchart TB
 | Control Layer | Pattern A (Pooled) Baseline | Pattern B (Dedicated Silos) Delta |
 | :--- | :--- | :--- |
 | **Network Perimeter** | Shared VPC + Cloud Armor WAF | Per-project **VPC Service Controls (VPC-SC)** enforced service perimeters + `restricted.googleapis.com` + regional PSC for `*.rep.googleapis.com` + **mTLS** client cert pinning |
-| **Identity Boundary** | RFC 8693 OBO + DPoP claims | Organization-level **IAM Principal Access Boundary (PAB)** bound to each tenant's Workload Identity Pool & Agent Runtime SA |
+| **Identity Boundary** | RFC 8693 3LO OAuth + DPoP claims | Organization-level **IAM Principal Access Boundary (PAB)** bound to each tenant's Workload Identity Pool & Agent Runtime SA |
 | **Encryption & Kill-Switch** | Envelope CMEK on Enterprise namespace | Project-wide **Cloud KMS CMEK** across Memory Bank, AlloyDB, GKE Persistent Disks, Filestore ROX, and BigQuery with `< 60s` (`41.2s`) runtime `HTTP 423` kill-switch + async DB KEK shutdown |
 | **Model Serving** | Shared Gemini 2.5 Flash (`ContextCacheConfig`) + Model Garden | Dedicated Provisioned Throughput (`X-Vertex-AI-LLM-Request-Type: dedicated`) OR **Air-Gapped Gemma 3 (27B) on Private GKE** inside the VPC-SC perimeter |
 

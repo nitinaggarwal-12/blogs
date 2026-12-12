@@ -39,7 +39,7 @@ Because the Hub VPC holds private PSC consumer endpoints for multiple enterprise
 from google.adk.agents.callback_context import CallbackContext
 
 POOLED_MEMORY_URI = "projects/cymbal-pool-prod/locations/us-central1/memoryBanks/mb-shared"
-POOLED_EGRESS_TARGET = "pool://cymbal-shared-pooled-runtime-v2"
+POOLED_HTTPS_ENDPOINT = "https://pooled-mcp.internal.cymbal.example"
 
 
 async def resolve_hybrid_topology_callback(
@@ -64,7 +64,7 @@ async def resolve_hybrid_topology_callback(
         callback_context.state["temp:egress_psc_target"] = psc_target
     elif tier == "standard_pooled":
         callback_context.state["temp:memory_bank_uri"] = POOLED_MEMORY_URI
-        callback_context.state["temp:egress_psc_target"] = POOLED_EGRESS_TARGET
+        callback_context.state["temp:egress_psc_target"] = POOLED_HTTPS_ENDPOINT
     else:
         raise PermissionError(f"E_UNKNOWN_TIER: Unrecognized tier={tier!r}.")
 ```
@@ -118,7 +118,7 @@ CREATE POLICY spoke_memory_insert_rbac ON hybrid_spoke_episodic_memory
 
 When a Standard-tier account upgrades to an Enterprise PSC Spoke, five deterministic phases migrate state with zero maintenance window and zero dropped active turns:
 
-- **Phase 1, provision the spoke:** Terraform creates the spoke VPC, regional Cloud KMS CMEK key, dedicated database, and PSC `ServiceAttachment` while live traffic continues running on `pool://` at `route_epoch = N`.
+- **Phase 1, provision the spoke:** Terraform creates the spoke VPC, regional Cloud KMS CMEK key, dedicated database, and PSC `ServiceAttachment` while live traffic continues running on pooled Hub HTTPS at `route_epoch = N`.
 - **Phase 2, enable shadow sync:** The Hub flips tenant state to `SHADOW_SYNC`. Active reads stay on the shared pool while new session and memory writes dual-commit to both Pool and Spoke.
 - **Phase 3, backfill and verify parity:** Historical rows and vector embeddings stream over PSC under the spoke CMEK key. Cutover stays blocked until canonical `SHA-256` digests match across Pool and Spoke (`pool_sha256 == spoke_sha256`).
 - **Phase 4, atomic Firestore CAS flip:** A single [Cloud Firestore transaction](https://cloud.google.com/firestore/docs/manage-data/transactions) increments `route_epoch` to `N + 1`, flips the routing pointer from the shared Hub pool to the dedicated PSC consumer endpoint, and elevates tier reasoning caps. The very next turn routes cleanly to the spoke.

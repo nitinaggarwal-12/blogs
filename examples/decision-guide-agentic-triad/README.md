@@ -1,5 +1,9 @@
 # Part 4 (Decision Guide) — Runnable Multi-Agent A2A + MCP & Zero-PII BigQuery Telemetry Starter
 
+<!-- PRE-PUBLIC-RELEASE: replace cloudshell_git_repo targets with GoogleCloudPlatform/generative-ai at GA -->
+**Public Mirror (Zero-Auth 1-Click):** [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/nitinaggarwal-12/blogs&cloudshell_working_dir=examples/decision-guide-agentic-triad)  
+**Internal Org (`cloud-ai-fde`, run `gh auth login` once if prompted):** [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/decision-guide-agentic-triad)
+
 Self-contained, **zero-modification** deployment for [Part 4: Topology Decision Guide & Multi-Agent Catalog](../../blogs/decision-guide-agentic-triad.md).
 
 ## What Gets Deployed

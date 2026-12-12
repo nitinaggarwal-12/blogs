@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Zero-modification 1-command deployment for Part 4 (Decision Guide — Agentic Triad A2A + MCP OBO + Zero-PII FinOps)
+# Zero-modification 1-command deployment for Part 4 (Decision Guide — Agentic Triad A2A + Governed MCP Gateway + Zero-PII FinOps)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -12,7 +12,7 @@ if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
   exit 1
 fi
 
-echo "==> [Part 4 / Decision Guide] Deploying Agentic Triad (A2A Orchestrator -> A2A Specialist -> MCP OBO Gateway + BQ FinOps)"
+echo "==> [Part 4 / Decision Guide] Deploying Agentic Triad (A2A Orchestrator -> A2A Specialist -> Governed MCP Tool Gateway + BQ FinOps)"
 echo "    Project : ${PROJECT_ID}"
 echo "    Region  : ${REGION}"
 
@@ -96,4 +96,4 @@ if [[ -n "${ACTIVE_ACCOUNT}" && "${ACTIVE_ACCOUNT}" != "(unset)" ]]; then
 fi
 
 echo ""
-echo "✅ Part 4 (Decision Guide — Agentic Triad) deployed! Run ./verify.sh to prove A2A discovery, MCP OBO 200/403, and Zero-PII BQ FinOps."
+echo "✅ Part 4 (Decision Guide — Agentic Triad) deployed! Run ./verify.sh to prove spec-valid A2A discovery, signed ctx+jwt MCP 200/403, and Zero-PII BQ FinOps."

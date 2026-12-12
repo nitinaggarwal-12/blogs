@@ -1,7 +1,7 @@
 # Building Multi-Tenant AI Agents on Google Cloud (v0.2.0): 1-Page Executive Summaries & Content Directory
 
-> **Interactive Cloud Run Portal (`ge-blogs` • 100% Traffic)**: Deployed via Cloud Run + Google Cloud IAP (`ramp-portal-dev` • `us-west1`)
-> **GitHub Repositories (`main` • `13/13` Forensic PASS • `8/8` AEF v2.0 CERTIFIED • `12/12` Cross-Viewport Visual UX PASS)**: [https://github.com/cloud-ai-fde/ge-blogs](https://github.com/cloud-ai-fde/ge-blogs)
+> **Interactive Cloud Run Portal (`ge-blogs` • 100% Traffic)**: Deployed via Cloud Run + Google Cloud IAP (`<YOUR_GCP_PROJECT_ID>` • `us-west1`)
+> **GitHub Repositories (`main` • `13/13` Forensic PASS • `8/8` AEF v2.0 CERTIFIED • `12/12` Cross-Viewport Visual UX PASS)**: [https://github.com/GoogleCloudPlatform/generative-ai](https://github.com/GoogleCloudPlatform/generative-ai)
 > **Anchor Google Cloud Reference**: [Multi-tenant agentic AI system — Cloud Architecture Center](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system)
 
 ## Quick-Access Master Matrix (Parts 1–5 + Master Compendium)

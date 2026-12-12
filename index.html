@@ -2350,8 +2350,8 @@
         const lineCount = activeFile.lineCount ?? activeFile.lines ?? 0;
         const fileBytes = activeFile.bytes ?? (activeFile.code || activeFile.content || '').length;
         const fileCode = activeFile.code ?? activeFile.content ?? '';
-        const gcsUrl = activeFile.gcsConsoleUrl || `https://console.cloud.google.com/storage/browser/_details/ge-blogs-248990048888-artifacts/codebase/${activeFile.path}?project=ramp-portal-dev`;
-        const runSourceUrl = activeFile.cloudRunSourceUrl || 'https://console.cloud.google.com/run/detail/us-west1/ge-blogs/source?project=ramp-portal-dev';
+        const gcsUrl = activeFile.gcsConsoleUrl || `https://console.cloud.google.com/storage/browser/_details/ge-blogs-248990048888-artifacts/codebase/${activeFile.path}`;
+        const runSourceUrl = activeFile.cloudRunSourceUrl || 'https://console.cloud.google.com/run/detail/us-west1/ge-blogs/source';
         const safePathJs = escapeHtml(activeFile.path).replace(/'/g, "\\'");
         const isMarkdownFile = String(activeFile.path || '').endsWith('.md');
         const openBtnHtml = isMarkdownFile
@@ -4521,7 +4521,7 @@
             "enterpriseDomain": "Google Cloud Marketplace / Commercial Free Trial (Free Trial (Active))",
             "targetId": "HXGGFMZBKE",
             "mcpTool": "query_thoughtspot_liveboard_rls",
-            "cloudRunUrl": "https://console.cloud.google.com/marketplace/product/thoughtspot-public/thoughtspot-enterprise-saas-gcp?project=ramp-portal-dev",
+            "cloudRunUrl": "https://console.cloud.google.com/marketplace/product/thoughtspot-public/thoughtspot-enterprise-saas-gcp",
             "credentials": "Auth: Google Cloud Marketplace / IAM OIDC + GCP Secret Manager (cymbal-saas-demo-credentials)",
             "username": "sre-lead@finvault.com (IAM OIDC Role)",
             "password": "[Redacted \u2014 Secret Manager: cymbal-saas-demo-credentials]",
@@ -4572,7 +4572,7 @@
             "enterpriseDomain": "Enterprise Sales-Assisted Only (No Self-Service Marketplace Trial) \u2014 Backed by GCP Integration Connectors (Enterprise MSA Only)",
             "targetId": "TWQU0KSRVF",
             "mcpTool": "sync_clinical_trial_edc_cohort",
-            "cloudRunUrl": "https://console.cloud.google.com/integration-connectors/connections?project=ramp-portal-dev",
+            "cloudRunUrl": "https://console.cloud.google.com/integration-connectors/connections",
             "credentials": "Auth: Google Cloud Marketplace / IAM OIDC + GCP Secret Manager (cymbal-saas-demo-credentials)",
             "username": "sre-lead@finvault.com (IAM OIDC Role)",
             "password": "[Redacted \u2014 Secret Manager: cymbal-saas-demo-credentials]",
@@ -4603,10 +4603,10 @@
             "key": "databricks",
             "saasId": "SAAS-06",
             "title": "Databricks Data Intelligence (Unity Catalog)",
-            "enterpriseDomain": "Google Cloud Marketplace (ramp-portal-dev) (14-Day Free Trial / PAYG)",
+            "enterpriseDomain": "Google Cloud Marketplace (14-Day Free Trial / PAYG)",
             "targetId": "TERCK8SLBP",
             "mcpTool": "execute_uc_genie_federated_sql",
-            "cloudRunUrl": "https://console.cloud.google.com/marketplace/product/databricks-prod/databricks?project=ramp-portal-dev",
+            "cloudRunUrl": "https://console.cloud.google.com/marketplace/product/databricks-prod/databricks",
             "credentials": "Auth: Google Cloud Marketplace / IAM OIDC + GCP Secret Manager (cymbal-saas-demo-credentials)",
             "username": "sre-lead@finvault.com (IAM OIDC Role)",
             "password": "[Redacted \u2014 Secret Manager: cymbal-saas-demo-credentials]",
@@ -4620,10 +4620,10 @@
             "key": "snowflake",
             "saasId": "SAAS-07",
             "title": "Snowflake AI Data Cloud (Cortex SQL)",
-            "enterpriseDomain": "Google Cloud Marketplace (ramp-portal-dev) (30-Day Free Trial / PAYG)",
+            "enterpriseDomain": "Google Cloud Marketplace (30-Day Free Trial / PAYG)",
             "targetId": "CCMDEVZV2S",
             "mcpTool": "execute_cortex_analyst_sql",
-            "cloudRunUrl": "https://console.cloud.google.com/marketplace/browse?q=Snowflake&project=ramp-portal-dev",
+            "cloudRunUrl": "https://console.cloud.google.com/marketplace/browse?q=Snowflake",
             "credentials": "Auth: Google Cloud Marketplace / IAM OIDC + GCP Secret Manager (cymbal-saas-demo-credentials)",
             "username": "sre-lead@finvault.com (IAM OIDC Role)",
             "password": "[Redacted \u2014 Secret Manager: cymbal-saas-demo-credentials]",
@@ -4640,7 +4640,7 @@
             "enterpriseDomain": "Enterprise Sales-Assisted Only (No Self-Service Marketplace Trial) \u2014 Backed by GCP Integration Connectors (Enterprise MSA Only)",
             "targetId": "RAOTMUMJTZ",
             "mcpTool": "fetch_compensation_raas_report",
-            "cloudRunUrl": "https://console.cloud.google.com/integration-connectors/connections?project=ramp-portal-dev",
+            "cloudRunUrl": "https://console.cloud.google.com/integration-connectors/connections",
             "credentials": "Auth: Google Cloud Marketplace / IAM OIDC + GCP Secret Manager (cymbal-saas-demo-credentials)",
             "username": "sre-lead@finvault.com (IAM OIDC Role)",
             "password": "[Redacted \u2014 Secret Manager: cymbal-saas-demo-credentials]",
@@ -4654,10 +4654,10 @@
             "key": "datadog",
             "saasId": "SAAS-09",
             "title": "Datadog Cloud Observability & Bits AI SRE",
-            "enterpriseDomain": "Google Cloud Marketplace (ramp-portal-dev) (14-Day Free Trial / PAYG)",
+            "enterpriseDomain": "Google Cloud Marketplace (14-Day Free Trial / PAYG)",
             "targetId": "G767QR3TQZ",
             "mcpTool": "query_tenant_apm_logs",
-            "cloudRunUrl": "https://console.cloud.google.com/marketplace/browse?q=Datadog&project=ramp-portal-dev",
+            "cloudRunUrl": "https://console.cloud.google.com/marketplace/browse?q=Datadog",
             "credentials": "Auth: Google Cloud Marketplace / IAM OIDC + GCP Secret Manager (cymbal-saas-demo-credentials)",
             "username": "sre-lead@finvault.com (IAM OIDC Role)",
             "password": "[Redacted \u2014 Secret Manager: cymbal-saas-demo-credentials]",

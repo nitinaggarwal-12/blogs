@@ -707,9 +707,9 @@ class TestV020TemplateCompliance(unittest.TestCase):
         for banned_e2e in ("Sovereign Agent Engine", "60-second", "cryptoKeyDecrypter", "immediately renders"):
             self.assertNotIn(banned_e2e, e2e_raw)
         self.assertNotIn("Vertex AI Agent Engine", (ROOT_DIR / "diagrams/pattern-b-sovereign-silos-architecture.drawio").read_text(encoding="utf-8"))
-        s16_txt = (ROOT_DIR / "diagrams/s16-pattern-b-confidential-gke-sev-snp-enclave.drawio").read_text(encoding="utf-8")
-        self.assertIn("Intel TDX + H100 80GB Confidential GPU", s16_txt)
-        self.assertNotIn("AMD EPYC SEV-SNP encrypts model weights", s16_txt)
+        pb_v7_txt = (ROOT_DIR / "diagrams/pattern-b-sovereign-silo-v7-topology.drawio").read_text(encoding="utf-8")
+        self.assertIn("TDX/H100", pb_v7_txt)
+        self.assertNotIn("AMD EPYC SEV-SNP encrypts model weights", pb_v7_txt)
 
         # Cloud Shell starter ground truth (vpc_access + dynamic primary key check + zero x-cloud-trace-context auth bypass)
         ex_tf = (ROOT_DIR / "examples/pattern-b-sovereign-silo/terraform/main.tf").read_text(encoding="utf-8")
@@ -1083,6 +1083,35 @@ class TestV020TemplateCompliance(unittest.TestCase):
                     "q_silo",
                 ):
                     self.assertNotIn(bad, joined_slides, f"slides/{deck_name} regressed with {bad!r}")
+
+
+        # 8. Bucket 1+2+3 purge ratchet: zero internal sandbox project IDs or internal Google Docs/Slides links in customer-facing blogs, zero legacy filenames/dead scripts
+        for blog_name in (
+            "pattern-a-pooled.md",
+            "pattern-b-sovereign-silo.md",
+            "pattern-c-hybrid-psc.md",
+            "decision-guide-agentic-triad.md",
+            "saas-10-visual-verification-and-redteam-atlas.md",
+        ):
+            btxt = (ROOT_DIR / "blogs" / blog_name).read_text(encoding="utf-8")
+            for bad_ext in (
+                "cymbal-ge-hub-2026",
+                "cymbal-ge-silo-2026",
+                "ramp-portal-dev",
+                "docs.google.com/presentation/d/",
+                "docs.google.com/document/d/",
+                "finvault_agent_alpha.py",
+            ):
+                self.assertNotIn(bad_ext, btxt, f"blogs/{blog_name} leaked internal/legacy string {bad_ext!r}")
+        for purged_rel in (
+            "scripts/lib/ws1_to_ws5_specs.mjs",
+            "core-cymbal-agent/agents/finvault_agent_alpha.py",
+            "scripts/build_all_workstream_diagrams.mjs",
+            "scripts/build_diagram_e2e_flows.mjs",
+            "scripts/run_all_repeatable_e2e_verifications.py",
+            "scripts/run_multi_model_llm_judge_blogs.py",
+        ):
+            self.assertFalse((ROOT_DIR / purged_rel).exists(), f"Purged legacy file returned: {purged_rel}")
 
 
 if __name__ == "__main__":

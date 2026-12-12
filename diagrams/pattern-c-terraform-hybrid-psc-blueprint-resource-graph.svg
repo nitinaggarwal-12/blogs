@@ -248,7 +248,7 @@
     </g>
   
   <text x="148" y="1208" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">Resolve</text>
-  <text x="148" y="1226" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">psc:// target</text>
+  <text x="148" y="1226" font-family="'Google Sans', 'Roboto', Arial, sans-serif" font-size="13.5" fill="#202124">PSC  target</text>
 
   <path d="M 290 910 L 312 910 L 312 944 L 340 944" fill="none" stroke="#202124" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   <path d="M 290 1146 L 320 1146 L 320 976 L 340 976" fill="none" stroke="#202124" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>

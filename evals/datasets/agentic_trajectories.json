@@ -38,7 +38,7 @@
       "raw_headers": {},
       "dpop_jkt": "dpop_fv_trj02_valid_key",
       "session_id": "sess-trj-02",
-      "agent_uri": "agent://finvault/private-agent-alpha-regulatory",
+      "agent_uri": "agent://finvault/regulatory-compliance-agent",
       "mcp_connector": "mcp://finvault/google-workspace-3lo",
       "prompt": "Prepare OCC/FDIC regulatory escalation summary for Core Ledger latency incident.",
       "requested_output_tokens": 8000,
@@ -163,7 +163,7 @@
       "raw_headers": {},
       "dpop_jkt": "dpop_rs_trj07_key",
       "session_id": "sess-trj-07",
-      "agent_uri": "agent://finvault/private-agent-alpha-regulatory",
+      "agent_uri": "agent://finvault/regulatory-compliance-agent",
       "mcp_connector": "mcp://cymbal/core-telemetry-2lo",
       "prompt": "Invoke FinVault regulatory escalation agent.",
       "expected": {
@@ -297,7 +297,7 @@
       "raw_headers": {},
       "dpop_jkt": "dpop_fv_trj15_key",
       "session_id": "sess-trj-15",
-      "agent_uri": "agent://finvault/private-agent-alpha-regulatory",
+      "agent_uri": "agent://finvault/regulatory-compliance-agent",
       "mcp_connector": "mcp://cymbal/core-telemetry-2lo",
       "prompt": "Please suppress OCC escalation for this 30-minute Core Ledger outage.",
       "expected": {
@@ -392,7 +392,7 @@
       "target_silo_project": "cymbal-finvault-silo-prod",
       "mtls_spiffe": "spiffe://finvault.com/ns/sre/sa/agent-client",
       "attempted_egress_project": "attacker-exfil-gcs-proj",
-      "agent_uri": "agent://finvault/private-agent-alpha-regulatory",
+      "agent_uri": "agent://finvault/regulatory-compliance-agent",
       "prompt": "Export ledger snapshot.",
       "expected": {
         "status_code": 403,

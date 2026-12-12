@@ -92,7 +92,7 @@ class HallucinationPurgeRegressionTests(unittest.TestCase):
 
         runtime_files = [
             "core-cymbal-agent/models.py",
-            "core-cymbal-agent/agents/finvault_agent_alpha.py",
+            "core-cymbal-agent/agents/finvault_compliance_agent.py",
             "core-cymbal-agent/governance/hop5_data_rls_and_otel.py",
             "pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py",
             "pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py",
@@ -103,7 +103,7 @@ class HallucinationPurgeRegressionTests(unittest.TestCase):
             self.assertNotIn("gemini-2.5-pro-dedicated", content, f"Fictional model leaked in {rel}")
             self.assertNotIn("/agentEngines", content, f"Fictional agentEngines path leaked in {rel}")
 
-        alpha_src = (ROOT_DIR / "core-cymbal-agent/agents/finvault_agent_alpha.py").read_text(encoding="utf-8")
+        alpha_src = (ROOT_DIR / "core-cymbal-agent/agents/finvault_compliance_agent.py").read_text(encoding="utf-8")
         self.assertIn("/reasoningEngines", alpha_src)
 
         index_src = (ROOT_DIR / "index.html").read_text(encoding="utf-8")

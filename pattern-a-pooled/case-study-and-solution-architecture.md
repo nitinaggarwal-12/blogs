@@ -34,7 +34,7 @@ flowchart LR
     subgraph Ingress["Hop 1: Edge Identity PEP"]
         CA["Cloud Armor WAF + IAP"]
         Strip["Strip Forged X-Tenant-ID"]
-        OBO["RFC 8693 OBO + DPoP (jkt)"]
+        OBO["RFC 8693 3LO OAuth + DPoP (jkt)"]
     end
 
     subgraph Registry["Hop 2: Registry PDP"]
@@ -61,7 +61,7 @@ flowchart LR
         OTel["BigQuery OTel FinOps &<br/>Security Audit Sink"]
     end
 
-    CA --> Strip --> OBO --> PDP --> Prune --> Runtime
+    CA --> Strip --> 3LO OAuth --> PDP --> Prune --> Runtime
     Runtime --> Cache & Bulkhead & Mem
     Runtime --> InScreen --> NLC --> AuthMgr
     AuthMgr --> RLS --> OutSDP --> OTel
@@ -74,7 +74,7 @@ flowchart LR
 | Governance Pillar | Tenant Alpha: FinVault Bank (`Enterprise`) | Tenant Beta: RetailStream Corp (`Standard`) | Gemini Enterprise & GCP Enforcement Mechanism |
 | :--- | :--- | :--- | :--- |
 | **1. Catalog & Agent Visibility (Hop 2 • Registry PDP)** | - Shared Diagnostic Agent<br/>- Private `Regulatory Compliance Agent` (Full CRUD & API Owner) | - Shared Diagnostic Agent<br/>- `Regulatory Compliance Agent` Hidden (`403 Forbidden` on direct ID call) | Gemini Enterprise Agent Registry (PDP) tenant labels + ARD catalog filtering + ADK `before_agent_callback` deterministic tool pruning |
-| **2. Identity & Tool Auth (Hop 1 & 5 • 2LO / 3LO)** | - 2LO Implicit: Cymbal Telemetry API<br/>- 3LO Google OIDC: Drive, Calendar, Gmail, Jira | - 2LO Implicit: Cymbal Telemetry API<br/>- 3LO Entra ID: SharePoint & ServiceNow (Inline OAuth) | Cloud Armor/IAP (strips forged `X-Tenant-ID`) $\rightarrow$ RFC 8693 OBO + DPoP $\rightarrow$ GCP Agent Identity (Auth Manager) |
+| **2. Identity & Tool Auth (Hop 1 & 5 • 2LO / 3LO)** | - 2LO Implicit: Cymbal Telemetry API<br/>- 3LO Google OIDC: Drive, Calendar, Gmail, Jira | - 2LO Implicit: Cymbal Telemetry API<br/>- 3LO Entra ID: SharePoint & ServiceNow (Inline OAuth) | Cloud Armor/IAP (strips forged `X-Tenant-ID`) $\rightarrow$ RFC 8693 3LO OAuth + DPoP $\rightarrow$ GCP Agent Identity (Auth Manager) |
 | **3. Model, Memory & FinOps (Hop 3 • Compute Plane)** | - Gemini Models (`8,000` Output Budget)<br/>- Gemini Models (Dedicated GSU) (`Regulatory Compliance Agent`, hot-swappable)<br/>- Memory: `finvault:user:session` + CMEK | - Gemini Models/Flash (`4,000` Output Cap)<br/>- Shared Prompt Prefix Cache (up to `90%` savings on supported Gemini models)<br/>- Memory: `retailstream:user:session` | Cloud Run Brain (Gen2 microVM) + Agent Sandboxes (gVisor) + immutable `temp:tenant_id` + 4-Key Scoped Memory Bank + Redis Token Bulkheads |
 | **4. Guardrails, Data & Audit (Hop 4 & 5 • PEP & RLS)** | - Redacts bank account / IBAN / SWIFT PII in stack traces<br/>- Enforces regulatory NLCs & FinVault DB rows | - Redacts customer payment card PAN PII<br/>- Scopes queries strictly to RetailStream DB rows | Model Armor (Ingress prompt screen & Egress SDP DLP) + Semantic NLCs + AlloyDB RLS + BigQuery OTel |
 

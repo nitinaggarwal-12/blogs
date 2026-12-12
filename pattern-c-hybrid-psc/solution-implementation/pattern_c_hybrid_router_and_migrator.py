@@ -38,7 +38,7 @@ class PatternCHybridRouterAndMigrator:
             "finvault": {
                 "tier": core_models.TenantTier.ENTERPRISE,
                 "topology": core_models.IsolationTopology.PATTERN_C_HYBRID_PSC_SPOKE,
-                "target_endpoint": "psc://10.10.0.50/projects/cymbal-finvault-spoke-prod/serviceAttachments/finvault-agent-spoke-psc",
+                "target_endpoint": "https://finvault-spoke.internal.cymbal.example/projects/cymbal-finvault-spoke-prod/serviceAttachments/finvault-agent-spoke-psc",
                 "thinking_level": "HIGH",
                 "max_output_tokens": 8000,
                 "cmek_key_uri": self.runtime.tenant_profiles["finvault"].cmek_key_uri,
@@ -48,7 +48,7 @@ class PatternCHybridRouterAndMigrator:
             "retailstream": {
                 "tier": core_models.TenantTier.STANDARD,
                 "topology": core_models.IsolationTopology.PATTERN_C_HYBRID_POOL,
-                "target_endpoint": "pool://cymbal-shared-pooled-runtime-v2",
+                "target_endpoint": "https://pooled-mcp.internal.cymbal.example",
                 "thinking_level": "MEDIUM",
                 "max_output_tokens": 4000,
                 "cmek_key_uri": None,
@@ -203,7 +203,7 @@ class PatternCHybridRouterAndMigrator:
         self.routing_table[tenant_id] = {
             "tier": core_models.TenantTier.ENTERPRISE,
             "topology": core_models.IsolationTopology.PATTERN_C_HYBRID_PSC_SPOKE,
-            "target_endpoint": f"psc://10.10.0.51/{new_psc_attachment_uri}",
+            "target_endpoint": f"https://retailstream-spoke.internal.cymbal.example/{new_psc_attachment_uri}",
             "thinking_level": "HIGH",
             "max_output_tokens": 8000,
             "cmek_key_uri": new_cmek_key_uri,

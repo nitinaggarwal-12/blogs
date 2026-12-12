@@ -5,13 +5,13 @@ Part 3 (Pattern C).5 — Automated Zero-Downtime Tenant Tier Upgrade Test Suite
 
 Verifies:
 1. Initial Hybrid Routing:
-   - `retailstream` (Standard Tier) routes to `PATTERN_C_HYBRID_POOL` (`pool://...`)
+   - `retailstream` (Standard Tier) routes to `PATTERN_C_HYBRID_POOL` (`https://pooled-mcp.internal.cymbal.example/...`)
      with a MEDIUM (4,000 maxOutputTokens) cap.
-   - `finvault` (Enterprise Tier) routes over Private Service Connect (`psc://...`)
+   - `finvault` (Enterprise Tier) routes over Private Service Connect (`https://spoke-psc.internal.cymbal.example/...`)
      to `PATTERN_C_HYBRID_PSC_SPOKE` (`cymbal-finvault-spoke-prod`) with a HIGH (8,000 maxOutputTokens) budget.
 2. Live Zero-Downtime Tenant Tier Upgrade (`Standard Pool -> Enterprise PSC Spoke`):
    - Promotes `retailstream` mid-session while continuous synthetic traffic is flowing.
-   - Verifies 0 dropped requests, atomic cutover to `psc://10.10.0.51/...`,
+   - Verifies 0 dropped requests, atomic cutover to `https://retailstream-spoke.internal.cymbal.example/...`,
      upgraded HIGH (8,000 maxOutputTokens) budget, CMEK binding, and preserved RLS data isolation.
 """
 
@@ -76,14 +76,14 @@ def run_tier_migration_suite() -> None:
         jwt_claims=finvault_jwt,
         dpop_proof_jkt="dpop_jkt_fv_401",
         session_id="sess-fv-hybrid-01",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Enterprise spoke regulatory check.",
         requested_output_tokens=8000,
         requested_thinking_level="HIGH",
     )
     assert pre_fv["status_code"] == 200
     assert pre_fv["hybrid_route"]["topology"] == "PATTERN_C_HYBRID_PSC_SPOKE"
-    assert pre_fv["hybrid_route"]["target_endpoint"].startswith("psc://")
+    assert pre_fv["hybrid_route"]["target_endpoint"].startswith("https://finvault-spoke.internal.cymbal.example")
     assert pre_fv["runtime_config"]["effective_thinking_level"] == "HIGH"
     assert pre_fv["runtime_config"]["effective_output_token_cap"] == 8000
     print("[PASS] TEST 1B (Enterprise PSC Spoke): FinVault routed over Private Service Connect with HIGH thinkingLevel (8,000 token cap).")
@@ -122,7 +122,7 @@ def run_tier_migration_suite() -> None:
     assert post_rs["status_code"] == 200
     assert post_rs["hybrid_route"]["tier"] == "ENTERPRISE"
     assert post_rs["hybrid_route"]["topology"] == "PATTERN_C_HYBRID_PSC_SPOKE"
-    assert post_rs["hybrid_route"]["target_endpoint"].startswith("psc://10.10.0.51/")
+    assert post_rs["hybrid_route"]["target_endpoint"].startswith("https://retailstream-spoke.internal.cymbal.example")
     assert post_rs["runtime_config"]["effective_thinking_level"] == "HIGH"
     assert post_rs["runtime_config"]["effective_output_token_cap"] == 8000
     assert post_rs["runtime_config"]["hop3_finops_clamped"] is False

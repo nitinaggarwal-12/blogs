@@ -62,7 +62,7 @@ When promoting a tenant (e.g., `retailstream`) from `PATTERN_C_HYBRID_POOL` (Sta
 
 1. **Phase 1 — Provision Spoke & Shadow State Replication (`SHADOW_SYNC`)**:
    * Terraform provisions the dedicated spoke project (`cymbal-retailstream-spoke-prod`), Cloud KMS CMEK key, VPC-SC perimeter, and Private Service Connect (`PSC`) producer `ServiceAttachment`.
-   * The Migration Controller streams the tenant's AlloyDB RLS rows (`WHERE tenant_id = 'retailstream'`) and 5-Level Memory Bank entries (`retailstream:*`) into the dedicated CMEK spoke while the Pooled runtime continues serving live traffic.
+   * The Migration Controller streams the tenant's AlloyDB RLS rows (`WHERE tenant_id = 'retailstream'`) and Memory Bank Controls 1–3 entries (`retailstream:*`) into the dedicated CMEK spoke while the Pooled runtime continues serving live traffic.
 2. **Phase 2 — Atomic Control-Plane Cutover (`ATOMIC_CUTOVER`)**:
    * Once replication lag reaches `0 ms` and PSC endpoint health checks pass (`PSC_CONNECTION_ACCEPTED`), the Migration Controller performs a single atomic transaction in Firestore updating `tenant_routing_table['retailstream']`:
      * `topology`: `PATTERN_C_HYBRID_PSC_SPOKE`

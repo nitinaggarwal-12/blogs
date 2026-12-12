@@ -33,11 +33,11 @@
 ## Slide 5: Overview of the 5-Hop Cryptographic Context Chain
 * **Diagram**: `Hop 1 (Edge PEP)` $\rightarrow$ `Hop 2 (Registry PDP)` $\rightarrow$ `Hop 3 (Compute & FinOps)` $\rightarrow$ `Hop 4 (Model Armor DLP)` $\rightarrow$ `Hop 5 (AlloyDB RLS & 2LO/3LO Auth Manager)`
 
-## Slide 6: Deep Dive — Hop 1 (Cloud Armor, IAP, RFC 8693 OBO & DPoP)
+## Slide 6: Deep Dive — Hop 1 (Cloud Armor, IAP, RFC 8693 3LO OAuth & DPoP)
 * **Key Controls**:
   * Strip forged `X-Tenant-ID` headers at network ingress.
   * Validate Google OIDC (`finvault.com`) & Microsoft Entra ID (`retailstream`) JWTs.
-  * Mint sender-constrained RFC 8693 OBO tokens bound to RFC 9449 DPoP thumbprints (`jkt`).
+  * Mint sender-constrained RFC 8693 3LO OAuth tokens bound to RFC 9449 DPoP thumbprints (`jkt`).
 
 ## Slide 7: Deep Dive — Hop 2 (Gemini Enterprise Registry PDP & ADK `before_agent_callback`)
 * **Key Controls**:

@@ -32,7 +32,7 @@
 
 ## Slide 7: 3-Phase Zero-Downtime Migration State Machine
 * **Phase 1 (`SHADOW_SYNC`)**: Provision spoke via Terraform; replicate AlloyDB RLS rows & Memory Bank namespaces (`lag == 0ms`).
-* **Phase 2 (`ATOMIC_CUTOVER`)**: Atomic Firestore route table update to `psc://10.10.0.51/...`.
+* **Phase 2 (`ATOMIC_CUTOVER`)**: Atomic Firestore route table update to `https://retailstream-spoke.internal.cymbal.example/...`.
 * **Phase 3 (`DRAIN_AND_VERIFY`)**: Graceful drain of pooled workers; seamless continuation of active session IDs on the new PSC spoke.
 
 ## Slide 8: Live Demo — Upgrading RetailStream Mid-Session with Zero Downtime

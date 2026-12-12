@@ -73,7 +73,7 @@ def run_all_silo_security_tests() -> None:
         jwt_claims=finvault_jwt,
         dpop_proof_jkt="dpop_jkt_fv_301",
         session_id="sess-fv-301",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Run sovereign audit.",
     )
     assert t1["status_code"] == 401 and t1["violation_type"] == "MTLS_CERTIFICATE_MISMATCH"
@@ -101,7 +101,7 @@ def run_all_silo_security_tests() -> None:
         jwt_claims=finvault_jwt,
         dpop_proof_jkt="dpop_jkt_fv_303",
         session_id="sess-fv-303",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Export wire settlement logs.",
         attempted_egress_project="external-attacker-exfil-proj",
     )
@@ -117,7 +117,7 @@ def run_all_silo_security_tests() -> None:
         jwt_claims=finvault_jwt,
         dpop_proof_jkt="dpop_jkt_fv_304",
         session_id="sess-fv-304",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Query CMEK memory bank while key is revoked.",
     )
     assert t4_blocked["status_code"] == 423 and t4_blocked["decision"] == "DENY"
@@ -132,7 +132,7 @@ def run_all_silo_security_tests() -> None:
         jwt_claims=finvault_gws_jwt,
         dpop_proof_jkt="dpop_jkt_fv_305",
         session_id="sess-fv-305",
-        requested_agent_uri="agent://finvault/private-agent-alpha-regulatory",
+        requested_agent_uri="agent://finvault/regulatory-compliance-agent",
         user_prompt="Run air-gapped wire settlement audit after CMEK key restore.",
         use_airgapped_gemma3_on_gke=True,
     )

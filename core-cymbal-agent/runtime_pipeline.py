@@ -54,7 +54,7 @@ class CymbalMultiTenantRuntime:
     ) -> Dict[str, object]:
         hops: List[HopAuditRecord] = []
 
-        # Hop 1: Edge Identity PEP (Cloud Armor / IAP + RFC 8693 OBO + DPoP)
+        # Hop 1: Edge Identity PEP (Cloud Armor / IAP + RFC 8693 3LO OAuth + DPoP)
         try:
             ctx, h1_audit = self.hop1.authenticate_and_mint_context(
                 raw_headers=raw_headers,
@@ -66,7 +66,7 @@ class CymbalMultiTenantRuntime:
         except PermissionError as exc:
             h1_err = HopAuditRecord(
                 hop_number=1,
-                hop_name="Hop 1 • Edge Identity PEP (Cloud Armor / IAP + OBO + DPoP)",
+                hop_name="Hop 1 • Edge Identity PEP (Cloud Armor / IAP + 3LO OAuth + DPoP)",
                 decision="DENY",
                 status_code=401,
                 detail=str(exc),
@@ -82,7 +82,7 @@ class CymbalMultiTenantRuntime:
             }
         hops.append(h1_audit)
 
-        # Hop 2: GEAP Registry PDP, ARD Catalog Filter & ADK `before_agent_callback` Tool Pruning
+        # Hop 2: Gemini Registry PDP, ARD Catalog Filter & ADK `before_agent_callback` Tool Pruning
         bound_tools, h2_audit = self.hop2.authorize_agent_and_prune_tools(
             ctx=ctx,
             requested_agent_uri=requested_agent_uri,
@@ -98,7 +98,7 @@ class CymbalMultiTenantRuntime:
                 "hops": hops,
             }
 
-        # Hop 3: Compute Plane, Firestore/Memorystore Config, 5-Level Memory Bank & FinOps Bulkhead
+        # Hop 3: Compute Plane, Firestore/Memorystore Config, Memory Bank Controls 1–3 & FinOps Bulkhead
         runtime_cfg, h3_audit = self.hop3.enforce_compute_and_finops(
             ctx=ctx,
             requested_output_tokens=requested_output_tokens,
@@ -115,7 +115,7 @@ class CymbalMultiTenantRuntime:
                 "hops": hops,
             }
 
-        # Hop 4 (Ingress): Vertex AI Model Armor Prompt Screen & Semantic NLCs
+        # Hop 4 (Ingress): Google Cloud Model Armor Prompt Screen & Semantic NLCs
         h4_in_audit = self.hop4.screen_ingress_prompt(ctx=ctx, user_prompt=user_prompt)
         hops.append(h4_in_audit)
         if h4_in_audit.decision != "ALLOW":
@@ -188,7 +188,7 @@ class CymbalMultiTenantRuntime:
                 active_model_override=active_model_override,
             )
 
-        # Hop 4 (Egress): Vertex AI Model Armor Sensitive Data Protection (SDP) Redaction
+        # Hop 4 (Egress): Google Cloud Model Armor Sensitive Data Protection (SDP) Redaction
         sanitized_output, h4_out_audit = self.hop4.sanitize_egress_response(
             ctx=ctx, raw_response=raw_output
         )

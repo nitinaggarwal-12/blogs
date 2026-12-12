@@ -303,7 +303,7 @@ Figure 2 traces how **RetailStream** promotes live from Shared Pool to a dedicat
 #### Before: Shared Commercial Hub VPC & `/28` PSC NAT Subnet (`PC-BA-02`, `<HUB_PROJECT_ID>`)
 **Provider:** Google Cloud Console (`VPC Network`, `cymbal-pattern-c-hub-vpc`)
 
-![Pattern C BEFORE: Live Google Cloud VPC Subnets tab for cymbal-pattern-c-hub-vpc in cymbal-ge-hub-2026 showing cymbal-hub-app-us-west1 10.240.0.0/24 and cymbal-psc-nat-us-west1 10.240.10.0/28.](../screenshots/verified-cloud-console/pattern_c_before_shared_hub_vpc.png)
+![Pattern C BEFORE: Live Google Cloud VPC Subnets tab for cymbal-pattern-c-hub-vpc in cymbal-hub-prod showing cymbal-hub-app-us-west1 10.240.0.0/24 and cymbal-psc-nat-us-west1 10.240.10.0/28.](../screenshots/verified-cloud-console/pattern_c_before_shared_hub_vpc.png)
 *PC-BA-02 BEFORE: Standard accounts start in the shared Hub VPC (`cymbal-hub-app-us-west1` `10.240.0.0/24`; sandbox screenshot also displays `10.240.10.0/28`; in production PSC, the `/28` NAT subnet resides strictly in the Producer Spoke VPC alongside the `ServiceAttachment`).*
 
 #### After: Dedicated FinVault PSC Spoke VPC (`PC-BA-02`, `<SPOKE_PROJECT_ID>`)
@@ -357,12 +357,12 @@ cd examples/pattern-c-hybrid-psc
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Open Part 3 (12-Slide Unified Master Deck) in Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ) · [Download `.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx)
+  - [Download `.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx)
   - [Figure 1 Pattern C Hybrid PSC (`.drawio`)](../diagrams/pattern-c-hybrid-psc.drawio) · [Figure 1B Pattern C1 Layer Hybrid (`.drawio`)](../diagrams/pattern-c1-layer-hybrid-v7-topology.drawio) · [Figure 1C Pattern C2 Tier Hybrid (`.drawio`)](../diagrams/pattern-c2-tier-hybrid-v7-topology.drawio) · [Figure 2 Live Tier Promotion Swimlane (`.drawio`)](../diagrams/pattern-c-live-tier-promotion-swimlane.drawio)
-- **Implementation Guide, Migration Suite & Multi-Tab Google Doc:**
+- **Implementation Guide, Migration Suite & Downloadable Word Guide:**
   - [Part 3 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
   - [Hybrid Router & Live Migrator (`pattern_c_hybrid_router_and_migrator.py`)](../pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py) · [Spoke AlloyDB RLS DDL (`hybrid_spoke_rbac_rls.sql`)](../pattern-c-hybrid-psc/solution-implementation/hybrid_spoke_rbac_rls.sql) · [Zero-Downtime Migration Suite (`run_tier_migration_suite.py`)](../pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py) · [Terraform Hybrid PSC Blueprint](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/README.md) · [Hub WIF & Spoke Memory Bank CEL (`wif_and_memory_cel.tf`)](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf)
-  - [Open Part 3 Multi-Tab Google Doc ↗](https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw) · [Download Clean Customer `.docx`](../docs/word/pattern-c-hybrid-psc.docx)
+  - [Download Clean Customer `.docx`](../docs/word/pattern-c-hybrid-psc.docx)
 - **Series Navigation:**
   - **Previous:** [Part 2: Pattern B Dedicated Sovereign Silos](pattern-b-sovereign-silo.md) · **Next:** [Part 4: Topology Decision Guide & Multi-Agent Catalog](decision-guide-agentic-triad.md) · [Verification Atlas](saas-10-visual-verification-and-redteam-atlas.md)
 

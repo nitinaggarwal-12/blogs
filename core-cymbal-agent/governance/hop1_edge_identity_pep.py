@@ -1,5 +1,5 @@
 """
-Hop 1 — Edge Identity & Token Exchange PEP (Cloud Armor / IAP + RFC 8693 OBO + DPoP).
+Hop 1 — Edge Identity & Token Exchange PEP (Cloud Armor / IAP + RFC 8693 3LO OAuth + DPoP).
 
 Enforces Governance Pillar 2 (Identity & Tool Auth) at the network edge:
 1. Strips any client-supplied or forged `X-Tenant-ID` / `X-Cymbal-Tier` headers.
@@ -38,7 +38,7 @@ IDP_ISSUER_MAP = {
 
 
 class EdgeIdentityPEP:
-    """Enforces Cloud Armor + Identity-Aware Proxy (IAP) + RFC 8693 OBO + Cached KMS JWKS (<0.15ms SLO) + JTI Deny-List (~3ms Valkey SLO) at Hop 1."""
+    """Enforces Cloud Armor + Identity-Aware Proxy (IAP) + RFC 8693 3LO OAuth + Cached KMS JWKS (<0.15ms SLO) + JTI Deny-List (~3ms Valkey SLO) at Hop 1."""
 
     def __init__(self, tenant_profiles: Optional[Dict[str, TenantProfile]] = None) -> None:
         self.tenant_profiles = tenant_profiles if tenant_profiles is not None else TENANT_PROFILES
@@ -146,7 +146,7 @@ class EdgeIdentityPEP:
 
         audit = HopAuditRecord(
             hop_number=1,
-            hop_name="Hop 1 • Edge Identity PEP (Cloud Armor / IAP + RFC 8693 OBO + DPoP)",
+            hop_name="Hop 1 • Edge Identity PEP (Cloud Armor / IAP + RFC 8693 3LO OAuth + DPoP)",
             decision="ALLOW",
             status_code=200,
             detail=(
