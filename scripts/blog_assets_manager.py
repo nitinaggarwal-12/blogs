@@ -101,7 +101,7 @@ BLOG_CATALOG: List[Dict[str, Any]] = [
         "shortLabel": "Part 4 · Decision & A2A",
         "badge": "PART 4 · DECISION GUIDE & A2A TRIAD",
         "title": "Part 4: Executive Decision Guide, A2A Catalog & Multi-Cloud Bridge",
-        "subtitle": "2-question binary topology selector, multi-agent A2A catalog & dynamic GCS skills delegation, and live Before & After Console & SaaS proofs.",
+        "subtitle": "3-axis topology selector (A vs. C1/C2 vs. B), multi-agent A2A catalog & dynamic GCS skills delegation, and live Before & After Console & SaaS proofs.",
         "docPath": "blogs/decision-guide-agentic-triad.md",
         "blogPortalUrl": "/?tab=patterns&ws=DECISION_GUIDE&doc=blogs%2Fdecision-guide-agentic-triad.md",
         "slideRange": "Slides 11–13",

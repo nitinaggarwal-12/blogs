@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Zero-modification 1-command deployment for Blog 4 (Part 3 — Pattern C Dynamic Hybrid & PSC Spokes)
+# Zero-modification 1-command deployment for Part 3 (Pattern C — Dynamic Hybrid & PSC Spokes)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -100,4 +100,4 @@ if [[ -n "${ACTIVE_ACCOUNT}" && "${ACTIVE_ACCOUNT}" != "(unset)" ]]; then
 fi
 
 echo ""
-echo "✅ Blog 4 (Part 3 — Pattern C Hybrid) deployed! Run ./verify.sh to prove zero-downtime Pool -> PSC Spoke cutover."
+echo "✅ Part 3 (Pattern C Dynamic Hybrid) deployed! Run ./verify.sh to prove zero-downtime Pool -> PSC Spoke cutover."

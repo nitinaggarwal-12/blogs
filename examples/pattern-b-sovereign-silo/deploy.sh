@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Zero-modification 1-command deployment for Blog 3 (WS3 — Pattern B Sovereign Silos & CMEK Kill-Switch)
+# Zero-modification 1-command deployment for Part 2 (Pattern B — Sovereign Silos & CMEK Kill-Switch)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -12,7 +12,7 @@ if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
   exit 1
 fi
 
-echo "==> [Blog 3 / WS3] Deploying Pattern B Sovereign Silo & CMEK Kill-Switch"
+echo "==> [Part 2 / Pattern B] Deploying Pattern B Sovereign Silo & CMEK Kill-Switch"
 echo "    Project : ${PROJECT_ID}"
 echo "    Region  : ${REGION}"
 

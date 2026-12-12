@@ -144,7 +144,32 @@ function toSpokenPhonetic(narration) {
     .replace(/\bgVisor\b/g, "G-Visor")
     .replace(/\bFinOps\b/g, "Fin-Ops")
     .replace(/\bHTTP 429\b/g, "H-T-T-P 429")
+    .replace(/\bHTTP 423\b/g, "H-T-T-P 423")
+    .replace(/\bHTTP 403\b/g, "H-T-T-P 403")
+    .replace(/\bHTTP 200\b/g, "H-T-T-P 200")
     .replace(/\bSQL\b/g, "S-Q-L");
+}
+
+function getAtlasDiagramUrl(diagramId, fallbackUrl) {
+  try {
+    const atlas = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/slide_diagrams_atlas.json"), "utf8"));
+    const item = (atlas.items || []).find(i => (i.diagramId || i.id) === diagramId);
+    const rawUrl = item?.drawioStandaloneHashUrl || item?.assets?.drawioStandaloneHashUrl || item?.drawioViewerUrl;
+    if (rawUrl) return rawUrl.replace("edit=_blank&", "");
+  } catch {}
+  return fallbackUrl;
+}
+
+const SLUG_ALIAS_MAP = Object.freeze({
+  ws2: "pattern-a-pooled",
+  ws3: "pattern-b-sovereign-silo",
+  ws4: "pattern-c-hybrid-psc",
+  ws5: "decision-guide-agentic-triad"
+});
+
+function resolveCanonicalSlug(raw) {
+  const k = String(raw || "").trim().toLowerCase();
+  return SLUG_ALIAS_MAP[k] || k;
 }
 
 function toDigitVariant(s) {
@@ -179,9 +204,27 @@ function getConfiguredSaasOrigins() {
   };
 }
 
+function getRunbookSlidesMeta(wsKey) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "slides/cloud_viewer_manifest.json"), "utf8"));
+    const entry = manifest?.slides?.[wsKey];
+    if (entry?.runbookSlidesEditUrl) {
+      return {
+        runbookSlidesUrl: entry.runbookSlidesEditUrl,
+        runbookSlidesLabel: `Live Runbook Slides (${entry.runbookSlideCount || 20}) ↗`
+      };
+    }
+  } catch {}
+  return {};
+}
+
 function buildBlogCatalog() {
   const origins = getConfiguredSaasOrigins();
   const loggingWindowIso = new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString();
+  const patbSuffix = process.env.PATB_SUFFIX || "629253";
+  const patcSuffix = process.env.PATC_SUFFIX || "686975";
+  const pat4Suffix = process.env.PAT4_SUFFIX || "2590db";
+  const pat4Prefix = process.env.PAT4_PREFIX || "cymbal-p4";
 
   return {
     ws1: {
@@ -322,10 +365,10 @@ function buildBlogCatalog() {
       ]
     },
 
-    ws2: {
-      slug: "ws2",
-      wsKey: "WS2",
-      demoTitle: "Part 2 · Pattern A Pooled Architecture: Install, Config, Testing & Live Proofs",
+    "pattern-a-pooled": {
+      slug: "pattern-a-pooled",
+      wsKey: "PATTERN_A",
+      demoTitle: "Part 1 · Pattern A: Foundations & Pooled Architecture: Install, Config, Testing & Live Proofs",
       demoSubtitle: "Live v7 Blueprint, Cloud Shell Install & Terraform Setup, RLS Policies, Tests, BigQuery & Databricks BEFORE/AFTER",
       runbookSlidesUrl: "https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit",
       runbookSlidesLabel: "Live Runbook Slides (20) ↗",
@@ -360,7 +403,7 @@ function buildBlogCatalog() {
           metrics: [
             "Blueprint: Customer BYO IdP + Opt. CTA + Egress GW",
             "Installer: examples/pattern-a-pooled/",
-            "Toolchain: FastAPI 0.115 + Terraform v1.9.8"
+            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
           ],
           beats: [
             "Hi everyone! Let's build and test Pattern A live, starting from our pooled blueprint and four governed targets.",
@@ -604,82 +647,203 @@ function buildBlogCatalog() {
       ]
     },
 
-    ws3: {
-      slug: "ws3",
-      wsKey: "WS3",
-      demoTitle: "Part 3 · Pattern B Dedicated Silos & Okta Workforce Identity",
-      demoSubtitle: "Live Sovereign VPC, Cloud KMS CMEK Kill-Switch, GCS Vault & Okta DPoP",
-      meetCode: "ge-ws3-silo",
+    "pattern-b-sovereign-silo": {
+      slug: "pattern-b-sovereign-silo",
+      wsKey: "PATTERN_B",
+      demoTitle: "Part 2 · Pattern B Sovereign Silo: Install, Config, Kill-Switch & Live Proofs",
+      demoSubtitle: "Live v7 Blueprint, Cloud Shell Install & Terraform Setup, Sovereign VPC, Cloud KMS CMEK Kill-Switch & Audit Proofs",
+      ...getRunbookSlidesMeta("PATTERN_B"),
+      expressiveMode: true,
+      meetCode: "ge-patb-silo",
       saasTarget: {
-        saasId: "SAAS-10a",
-        name: "Okta Workforce Identity",
-        origin: origins.oktaAdmin || "https://developer.okta.com",
-        mode: "BEFORE → AFTER"
+        saasId: "GCP-SILO-PART2",
+        name: "Google Cloud Sovereign Silos (CMEK + VPC)",
+        origin: "https://console.cloud.google.com",
+        mode: "BEFORE → AFTER (CMEK KILL-SWITCH)"
       },
       chapters: [
         {
           chapterNum: 1,
-          id: "ch01_sovereign_vpc_and_cloudrun",
-          shortTitle: "Sovereign VPC & Cloud Run",
-          title: "Pattern B Dedicated Cloud Run Compute & Sovereign VPC Boundary",
-          surface: "Google Cloud Console · Cloud Run & VPC",
-          phaseBadge: "GCP SOVEREIGN SILO",
-          primaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws3-silo-629253/security?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-silo-vpc-629253?project=${GCP_HUB_PROJECT}`,
+          id: "ch01_blueprint_and_repo_install",
+          shortTitle: "Blueprint & Repo Install",
+          title: "Pattern B v7 Sovereign Blueprint & Cloud Shell Repository Install",
+          surface: "Draw.io Live Viewer · Google Cloud Shell",
+          phaseBadge: "STEP 1 · INSTALL",
+          primaryUrl: getAtlasDiagramUrl(
+            "pattern-b-sovereign-silo-v7-topology",
+            `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws3-silo-${patbSuffix}/security?project=${GCP_HUB_PROJECT}`
+          ),
+          secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd2: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd2: `cd "$HOME/blogs/examples/pattern-b-sovereign-silo" && ls -la && echo "--- app/requirements.txt ---" && cat app/requirements.txt && echo "--- terraform ---" && terraform version | head -n1`,
           metrics: [
-            "Compute: cymbal-ws3-silo-629253",
-            "Network: cymbal-silo-vpc-629253",
-            "Isolation: Dedicated sovereign tenant topology"
+            "Blueprint: Dedicated Project + VPC-SC + Cloud KMS CMEK",
+            "Installer: examples/pattern-b-sovereign-silo/",
+            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
           ],
           beats: [
-            "Hi everyone, let's walk through Pattern B dedicated sovereign silos for regulated workloads live on Google Cloud.",
-            "Here's dedicated Cloud Run compute deployed alongside an isolated sovereign VPC network and customer-managed key boundaries."
+            "Hi everyone! Let's build and test Pattern B sovereign silos live, starting from our isolated architecture blueprint.",
+            "Over in Cloud Shell, we'll inspect the sovereign starter repo, our FastAPI dependencies, and our pinned Terraform binary."
+          ],
+          beatCues: [
+            "Warm welcoming smile, bright engaged eyes, friendly opening nod kicking off the Pattern B sovereign silo build.",
+            "Conversational leaning-in energy, curious engaged eyes as we transition smoothly into Cloud Shell."
+          ],
+          actionKind: "v7_diagram_then_cloudshell_cmd"
+        },
+        {
+          chapterNum: 2,
+          id: "ch02_terraform_silo_and_validate",
+          shortTitle: "Terraform & CMEK Config",
+          title: "Terraform Sovereign VPC, Cloud KMS CMEK & Vault IaC Validation",
+          surface: "Google Cloud Shell · Terraform v1.9.8",
+          phaseBadge: "STEP 2 · SETUP & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs/examples/pattern-b-sovereign-silo"; clear`,
+          cmd1: `sed -n '73,101p;130,141p;167,179p;209,229p' terraform/main.tf`,
+          cmd2: `clear && terraform -chdir=terraform init -input=false -no-color && terraform -chdir=terraform validate -no-color`,
+          metrics: [
+            "IaC: Dedicated VPC + Cloud KMS CMEK + BQ & GCS Vault",
+            "Compute: Direct VPC Egress + Gen2 concurrency=1",
+            "Check: terraform init & validate PASS"
+          ],
+          beats: [
+            "Here's the Terraform stack provisioning a dedicated VPC, a customer-managed encryption key, and encrypted BigQuery and storage vaults.",
+            "Before deploying anything, we'll run Terraform init and validate so we know every sovereign policy is rock solid."
+          ],
+          beatCues: [
+            "Engaging warm architect clarity, subtle counting nods across VPC, Cloud KMS CMEK, and encrypted vault resources.",
+            "Assured confident smile with an approving nod emphasizing clean validation before deployment."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 3,
+          id: "ch03_live_deploy_and_cloudrun_vpc",
+          shortTitle: "Deploy & Cloud Run Silo",
+          title: "One-Command deploy.sh Receipt & Live Cloud Run Direct VPC Gen2 Config",
+          surface: "Google Cloud Shell · Cloud Run Gen2",
+          phaseBadge: "STEP 3 · DEPLOY & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws3-silo-${patbSuffix}/containers?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd1: `grep -E '^(==> |Apply complete|bq_|gcs_|kms_|service_url|✅)' /tmp/patb_live_deploy.log 2>/dev/null | tail -n 10; echo '--- Terraform Sovereign State ---'; terraform -chdir="$HOME/blogs/examples/pattern-b-sovereign-silo/terraform" state list | head -n 10`,
+          metrics: [
+            "Script: ./deploy.sh (Build + Apply + Vault Seed)",
+            `Service: cymbal-ws3-silo-${patbSuffix} (Gen2 microVM)`,
+            "Controls: Direct VPC Egress + CMEK_KEY_NAME env"
+          ],
+          beats: [
+            "Now our automated deploy script builds the silo container, applies Terraform, and seeds encrypted records into BigQuery and storage.",
+            "Inside Cloud Run, you'll see Direct VPC egress, our CMEK key reference, and isolated concurrency pinned onto dedicated sandboxes."
+          ],
+          beatCues: [
+            "Upbeat progressive momentum, warm engaging eyes walking through the automated sovereign rollout.",
+            "Pleased clear guiding expression highlighting Direct VPC egress and CMEK bindings on Cloud Run."
+          ],
+          actionKind: "cloudshell_cmd_then_cloudrun_tabs"
+        },
+        {
+          chapterNum: 4,
+          id: "ch04_sovereign_vpc_and_kms_keyring",
+          shortTitle: "Sovereign VPC & KMS Ring",
+          title: "Dedicated Sovereign VPC Subnet & Customer-Managed KMS Keyring",
+          surface: "Google Cloud Console · VPC & Cloud KMS",
+          phaseBadge: "STEP 4 · SILO INFRA",
+          primaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-silo-vpc-${patbSuffix}?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-silo-cmek-kr-${patbSuffix}/key?project=${GCP_HUB_PROJECT}`,
+          metrics: [
+            `Network: cymbal-silo-vpc-${patbSuffix} (10.40.0.0/24)`,
+            "Access: Private Google Access enabled",
+            `Keyring: cymbal-silo-cmek-kr-${patbSuffix} (sovereign-vault-cmek)`
+          ],
+          beats: [
+            "Inspecting the sovereign VPC shows a private subnet with Private Google Access enabled and zero shared tenant routing.",
+            "Over in Cloud KMS, this dedicated keyring holds the customer-managed key protecting both BigQuery and storage artifacts."
+          ],
+          beatCues: [
+            "Thoughtful clear explanatory expression walking cleanly through private VPC isolation.",
+            "Crisp assured emphasis highlighting dedicated customer-managed encryption custody in Cloud KMS."
           ],
           actionKind: "scroll_and_tab2_inspect"
         },
         {
-          chapterNum: 2,
-          id: "ch02_kms_cmek_side_by_side",
-          shortTitle: "Cloud KMS CMEK States",
-          title: "Cloud KMS Customer-Managed Keys (Available vs. Revoked Kill-Switch)",
-          surface: "Google Cloud Console · Cloud KMS",
-          phaseBadge: "CRYPTO CONTROL PLANE",
-          primaryUrl: `https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-silo-cmek-kr-629253/key?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/security/kms/keyring/manage/us-west1/cymbal-multi-tenant-kr/key?project=${GCP_SILO_PROJECT}`,
+          chapterNum: 5,
+          id: "ch05_unit_silo_tests_and_live_verify",
+          shortTitle: "Silo Tests & verify.sh",
+          title: "Automated 6/6 Sovereign Silo Security Suite & Live ./verify.sh Kill-Switch",
+          surface: "Google Cloud Shell · Live Test Suite",
+          phaseBadge: "STEP 5 · VERIFY & KILL-SWITCH",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" TF_DIR="$HOME/blogs/examples/pattern-b-sovereign-silo/terraform" && export SERVICE_URL="$(terraform -chdir="$TF_DIR" output -raw service_url)" KEYRING="$(terraform -chdir="$TF_DIR" output -raw kms_keyring)" KEY_NAME="$(terraform -chdir="$TF_DIR" output -raw kms_key_name)" BQ_DATASET="$(terraform -chdir="$TF_DIR" output -raw bq_dataset)" BQ_TABLE="$(terraform -chdir="$TF_DIR" output -raw bq_table)" ID_TOKEN="$(gcloud auth print-identity-token)" && export PRIMARY_VER="$(gcloud kms keys describe "$KEY_NAME" --keyring="$KEYRING" --location=us-central1 --project=${GCP_HUB_PROJECT} --format='value(primary.name.basename())' 2>/dev/null || echo 1)" && curl -sS -o /dev/null -H "Authorization: Bearer $ID_TOKEN" "$SERVICE_URL/health"; clear`,
+          cmd1: `cd "$HOME/blogs" && python3 -B pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py`,
+          cmd2: `clear && cd "$HOME/blogs/examples/pattern-b-sovereign-silo" && VERIFY_SKIP_BQ=1 PROJECT_ID=${GCP_HUB_PROJECT} ./verify.sh`,
           metrics: [
-            "Active: sovereign-vault-cmek & finvault-silo-cmek",
-            "Revoked: medcore-revoked-cmek (DISABLED)",
-            "Projects: cymbal-ge-hub-2026 & cymbal-ge-silo-2026"
+            "Policy Suite: 6/6 mTLS, PAB, VPC-SC & CMEK PASS",
+            "Live API: Active 200 -> Cross-Egress 403",
+            "Kill-Switch: KMS Disable -> HTTP 423 LOCKED -> Restore"
           ],
           beats: [
-            "Inside Cloud KMS, every sovereign vault binds to a dedicated symmetric encryption key controlled by the customer.",
-            "You'll see FinVault remains available while the revoked MedCore key is disabled for instant cryptographic lockout."
+            "Next, we'll run six automated silo tests proving mTLS pinning, Principal Access Boundaries, and perimeter exfiltration blocks.",
+            "Then our live verify script disables the customer encryption key, triggers HTTP 423 lockout immediately, and cleanly restores access."
+          ],
+          beatCues: [
+            "Energetic focused enthusiasm with warm confident eyes kicking off the six sovereign security checks.",
+            "Proud lively reveal smile with crisp emphasis on live HTTP 423 cryptographic lockout and automatic recovery."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 6,
+          id: "ch06_kms_available_vs_revoked",
+          shortTitle: "KMS Enabled vs. Revoked",
+          title: "Cloud KMS Control Plane: Active FinVault Key vs. Disabled MedCore Key",
+          surface: "Google Cloud Console · Cloud KMS",
+          phaseBadge: "CRYPTO CONTROL PLANE",
+          primaryUrl: `https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-silo-cmek-kr-${patbSuffix}/key?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/security/kms/keyring/manage/us-west1/cymbal-multi-tenant-kr/key?project=${GCP_SILO_PROJECT}`,
+          metrics: [
+            "Active Keys: sovereign-vault-cmek & finvault-silo-cmek",
+            "Revoked Key: medcore-revoked-cmek (DISABLED)",
+            "Custody: Dedicated regional sovereign keyring"
+          ],
+          beats: [
+            "Inside Cloud KMS, you can compare an active sovereign encryption key directly alongside a revoked customer key.",
+            "FinVault's key stays enabled for live operations while MedCore's disabled key enforces an instant cryptographic kill-switch."
+          ],
+          beatCues: [
+            "Focused guiding expression inviting viewers to compare the two live Cloud KMS key states.",
+            "Decisive authoritative nod underscoring immediate cryptographic kill-switch custody."
           ],
           actionKind: "kms_keyring_drill_in"
         },
         {
-          chapterNum: 3,
-          id: "ch03_bigquery_cmek_before_decrypted",
+          chapterNum: 7,
+          id: "ch07_bigquery_cmek_before_decrypted",
           shortTitle: "CMEK Vault BEFORE",
-          title: "BigQuery CMEK Vault BEFORE: Active Key Decrypts Sovereign Rows",
+          title: "BigQuery CMEK Vault BEFORE: Active Key Decrypts Sovereign Records",
           surface: "Google Cloud Console · BigQuery Studio",
           phaseBadge: "BEFORE (CMEK ENABLED)",
           primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_SILO_PROJECT}`,
           metrics: [
-            "Project: cymbal-ge-silo-2026 (us-west1)",
+            "Vault: cymbal_silo_finvault_usw1 (us-west1)",
             "CMEK Key: finvault-silo-cmek (ENABLED)",
-            "Records: VAULT-FV-9001 & VAULT-FV-9002"
+            "Records: VAULT-FV-9001 & VAULT-FV-9002 decrypted"
           ],
           beats: [
-            "While the FinVault encryption key stays enabled, querying the sovereign BigQuery vault decrypts regulatory records cleanly.",
-            "We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional sovereign project."
+            "While FinVault's encryption key stays enabled, querying their sovereign BigQuery vault decrypts regulatory records cleanly.",
+            "We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional project."
+          ],
+          beatCues: [
+            "Clear confident warmth as BigQuery decrypts the authorized sovereign records.",
+            "Reassuring nod highlighting strict regional data residency inside the dedicated project."
           ],
           actionKind: "bigquery_run_query",
-          sql: "SELECT vault_record_id, tenant_id, isolation_pattern, classification FROM `cymbal-ge-silo-2026.cymbal_silo_finvault_usw1.pattern_b_silo_finvault_cmek_vault` ORDER BY vault_record_id;"
+          sql: "-- Pattern B BEFORE: Active CMEK Key Decrypts Sovereign Vault Records\nSELECT vault_record_id, tenant_id, isolation_pattern, classification\nFROM `cymbal-ge-silo-2026.cymbal_silo_finvault_usw1.pattern_b_silo_finvault_cmek_vault`\nORDER BY vault_record_id;"
         },
         {
-          chapterNum: 4,
-          id: "ch04_bigquery_cmek_after_revoked",
+          chapterNum: 8,
+          id: "ch08_bigquery_cmek_after_revoked",
           shortTitle: "CMEK Kill-Switch AFTER",
           title: "BigQuery CMEK Vault AFTER: Revoked Key Fails Closed Immediately",
           surface: "Google Cloud Console · BigQuery Studio",
@@ -688,65 +852,80 @@ function buildBlogCatalog() {
           metrics: [
             "CMEK Key: medcore-revoked-cmek (DISABLED)",
             "Verdict: Cloud KMS Error (key version disabled)",
-            "Outcome: Instant cryptographic lockout"
+            "Outcome: Zero plaintext reads on disabled key"
           ],
           beats: [
-            "Now let's query the sovereign vault backed by the disabled MedCore key to test live cryptographic revocation.",
-            "BigQuery fails closed with a Cloud KMS disabled error, so encrypted tenant records can't be read anymore."
+            "Now watch what happens when we query the sovereign vault backed by MedCore's disabled encryption key.",
+            "BigQuery fails closed with a Cloud KMS disabled error, so encrypted customer records can't be read anymore."
+          ],
+          beatCues: [
+            "Candid leaning-in anticipation right before running the revoked-key query.",
+            "Crisp proud reveal smile confirming fail-closed cryptographic denial directly inside BigQuery."
           ],
           actionKind: "bigquery_run_query",
-          sql: "SELECT * FROM `cymbal-ge-silo-2026.cymbal_silo_finvault_usw1.pattern_b_silo_medcore_revoked_vault` LIMIT 5;"
+          sql: "-- Pattern B AFTER: Disabled CMEK Key Enforces Fail-Closed Cryptographic Lockout\nSELECT *\nFROM `cymbal-ge-silo-2026.cymbal_silo_finvault_usw1.pattern_b_silo_medcore_revoked_vault`\nLIMIT 5;"
         },
         {
-          chapterNum: 5,
-          id: "ch05_kms_signing_and_cmek_gcs",
+          chapterNum: 9,
+          id: "ch09_kms_signing_and_cmek_gcs",
           shortTitle: "KMS Signing & CMEK GCS",
           title: "Sovereign Asymmetric KMS Signing Key & CMEK-Protected GCS Vault",
           surface: "Google Cloud Console · KMS & Cloud Storage",
-          phaseBadge: "GCP SOVEREIGN STORAGE",
+          phaseBadge: "SOVEREIGN STORAGE",
           primaryUrl: `https://console.cloud.google.com/security/kms/key/manage/us-west1/cymbal-multi-tenant-kr/adk-agent-signing-key?project=${GCP_SILO_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/storage/browser/cymbal-ge-hub-2026-silo-vault-629253;tab=configuration?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/storage/browser/cymbal-ge-hub-2026-silo-vault-${patbSuffix};tab=configuration?project=${GCP_HUB_PROJECT}`,
           metrics: [
             "Signing Key: adk-agent-signing-key (ASYMMETRIC_SIGN)",
-            "GCS Bucket: cymbal-ge-hub-2026-silo-vault-629253",
-            "Controls: CMEK + UBLA + Public Access Prevention"
+            "GCS Vault: CMEK-encrypted sovereign bucket",
+            "Controls: UBLA + Public Access Prevention enforced"
           ],
           beats: [
-            "In the sovereign silo project, our asymmetric Cloud KMS signing key stands ready to sign high-trust agent actions.",
-            "Paired with our CMEK Cloud Storage vault, every artifact stays private and fail-closed. Thanks for watching."
+            "In the sovereign project, our asymmetric Cloud KMS signing key cryptographically signs high-trust agent actions and audit proofs.",
+            "Over in Cloud Storage, uniform bucket access, public access prevention, and CMEK lock down every stored artifact."
+          ],
+          beatCues: [
+            "Approachable expert clarity explaining asymmetric signing custody for regulated audits.",
+            "Assured warm nod walking through UBLA, public access prevention, and CMEK on Cloud Storage."
           ],
           actionKind: "kms_then_gcs_config_to_permissions"
         },
         {
-          chapterNum: 6,
-          id: "ch06_saas_okta_dpop_before_after",
-          shortTitle: "Okta DPoP & System Log",
-          title: "SAAS-10a Okta Workforce Identity: DPoP Policy & Live System Log Denial",
-          surface: "Okta Workforce Identity (SAAS-10a)",
-          phaseBadge: "BEFORE → AFTER (DPoP)",
-          requiresSaas: "okta",
-          primaryUrl: origins.oktaAdmin ? `${origins.oktaAdmin}/admin/apps/active` : "https://developer.okta.com/",
-          secondaryUrl: origins.oktaAdmin ? `${origins.oktaAdmin}/report/system_log_2` : "https://developer.okta.com/",
+          chapterNum: 10,
+          id: "ch10_silo_audit_logs_and_teardown",
+          shortTitle: "Audit Logs & Teardown",
+          title: "Cloud Logging CMEK Lockout Audit Trail & Clean ./destroy.sh Teardown",
+          surface: "Google Cloud Console · Logging & Cloud Shell",
+          phaseBadge: "AUDIT & TEARDOWN",
+          primaryUrl: `https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-ws3-silo-${patbSuffix}%22;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd2: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd2: `cd "$HOME/blogs/examples/pattern-b-sovereign-silo" && echo '--- Clean Teardown Script (destroy.sh) ---' && cat destroy.sh`,
           metrics: [
-            "SaaS: SAAS-10a Okta Workforce Identity",
-            "App: Cymbal Sovereign Agent Vault (DPoP Required)",
-            "System Log: app.oauth2.as.token.grant invalid_dpop_proof"
+            "Logging: Immutable 200, 403 & 423 audit trail",
+            "Cleanup: ./destroy.sh Terraform teardown ready",
+            "Parity: Same agent code across every sovereign silo"
           ],
           beats: [
-            "Inside live Okta Workforce Identity, we inspect our sovereign application policy enforcing sender-constrained DPoP token binding.",
-            "Opening Okta System Log confirms requests without DPoP proofs fail closed cleanly. Thanks for watching."
+            "Cloud Logging captures every authorized call, cross-project block, and cryptographic lockout for zero-gap compliance audits.",
+            "When your validation wraps up, one clean destroy command tears down the entire silo safely. Thanks for watching."
           ],
-          actionKind: "okta_app_then_syslog"
+          beatCues: [
+            "Confident reassuring warmth pointing to immutable Cloud Logging compliance evidence.",
+            "Warm grateful closing smile with a friendly nod and lingering warmth on Thanks for watching."
+          ],
+          actionKind: "logging_expand_then_cloudshell_cmd"
         }
       ]
     },
 
-    ws4: {
-      slug: "ws4",
-      wsKey: "WS4",
-      demoTitle: "Part 4 · Pattern C Hybrid PSC Bridge & Atlassian Jira Cloud",
-      demoSubtitle: "Live Hub Router, Private Service Connect, Firestore Cutover & Jira 3LO",
-      meetCode: "ge-ws4-hybrid",
+    "pattern-c-hybrid-psc": {
+      slug: "pattern-c-hybrid-psc",
+      wsKey: "PATTERN_C",
+      demoTitle: "Part 3 · Pattern C Hybrid PSC: Install, Config, Live Promotion & Jira 3LO Proofs",
+      demoSubtitle: "Live v7 Blueprint, Cloud Shell Install & Dual-VPC PSC Terraform, Atomic Firestore Cutover, Spoke Isolation & Jira 3LO",
+      ...getRunbookSlidesMeta("PATTERN_C"),
+      expressiveMode: true,
+      meetCode: "ge-patc-hybrid",
       saasTarget: {
         saasId: "SAAS-05a",
         name: "Atlassian Jira & Confluence Cloud",
@@ -756,93 +935,217 @@ function buildBlogCatalog() {
       chapters: [
         {
           chapterNum: 1,
-          id: "ch01_cloudrun_hub_router_and_vpc",
-          shortTitle: "Hub Router & Hub VPC",
-          title: "Pattern C BEFORE: Cloud Run Hub Router & Commercial Hub VPC",
-          surface: "Google Cloud Console · Cloud Run & VPC",
-          phaseBadge: "BEFORE (HUB POOL)",
-          primaryUrl: `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-patc-hub-vpc-686975?project=${GCP_HUB_PROJECT}`,
+          id: "ch01_blueprint_and_repo_install",
+          shortTitle: "Blueprint & Repo Install",
+          title: "Pattern C2 Hybrid Blueprint & Cloud Shell Repository Install",
+          surface: "Draw.io Live Viewer · Google Cloud Shell",
+          phaseBadge: "STEP 1 · INSTALL",
+          primaryUrl: getAtlasDiagramUrl(
+            "pattern-c2-tier-hybrid-v7-topology",
+            `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`
+          ),
+          secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd2: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd2: `cd "$HOME/blogs/examples/pattern-c-hybrid-psc" && ls -la && echo "--- app/requirements.txt ---" && cat app/requirements.txt && echo "--- terraform ---" && terraform version | head -n1`,
           metrics: [
-            "Hub Router: cymbal-ws4-hub-router-686975",
-            "Hub VPC: cymbal-patc-hub-vpc-686975",
-            "PSC Consumer Endpoint: 10.10.0.2"
+            "Blueprint: Shared Hub -> /28 PSC -> Enterprise Spoke",
+            "Installer: examples/pattern-c-hybrid-psc/",
+            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
           ],
           beats: [
-            "Hi everyone, let's explore Pattern C hybrid routing and live tier upgrades running on Google Cloud.",
-            "Commercial workloads enter through our authenticated Cloud Run hub router and Hub VPC consumer endpoint."
+            "Hi everyone! Let's build and test Pattern C hybrid routing live, bridging a shared hub into dedicated spokes.",
+            "Over in Cloud Shell, we'll inspect the hybrid starter repo, our FastAPI dependencies, and our pinned Terraform binary."
           ],
-          actionKind: "cloudrun_filter_then_tab2",
-          filterText: "cymbal-ws4-"
+          beatCues: [
+            "Warm welcoming smile, bright engaged eyes, upbeat approachable energy kicking off the Pattern C hybrid demo.",
+            "Conversational leaning-in energy with a slight head tilt transitioning cleanly into Cloud Shell."
+          ],
+          actionKind: "v7_diagram_then_cloudshell_cmd"
         },
         {
           chapterNum: 2,
-          id: "ch02_psc_service_attachment",
+          id: "ch02_terraform_psc_and_validate",
+          shortTitle: "Terraform Dual-VPC & PSC",
+          title: "Terraform Isolated Hub & Spoke VPCs, /28 PSC NAT & Validation",
+          surface: "Google Cloud Shell · Terraform v1.9.8",
+          phaseBadge: "STEP 2 · SETUP & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs/examples/pattern-c-hybrid-psc"; clear`,
+          cmd1: `sed -n '77,106p;118,125p;255,269p;289,297p' terraform/main.tf`,
+          cmd2: `clear && terraform -chdir=terraform init -input=false -no-color && terraform -chdir=terraform validate -no-color`,
+          metrics: [
+            "VPCs: Hub (10.10.0.0/20) & Spoke (10.140.0.0/24)",
+            "Bridge: /28 PRIVATE_SERVICE_CONNECT NAT + ServiceAttachment",
+            "Check: terraform init & validate PASS"
+          ],
+          beats: [
+            "Here's the Terraform stack declaring isolated Hub and Spoke VPCs plus a unidirectional Private Service Connect subnet.",
+            "Next we'll run Terraform init and validate so we know every network and router block is ready before deployment."
+          ],
+          beatCues: [
+            "Engaging warm architect clarity explaining dual-VPC isolation without fragile VPC peering.",
+            "Assured confident smile with an approving nod emphasizing clean validation before deployment."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 3,
+          id: "ch03_live_deploy_and_hub_router",
+          shortTitle: "Deploy & Hub Router",
+          title: "One-Command deploy.sh Output & Live Cloud Run Hub, Pool & Spoke Services",
+          surface: "Google Cloud Shell · Cloud Run Gen2",
+          phaseBadge: "STEP 3 · DEPLOY & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd1: `grep -E '^(==> |Apply complete|hub_router|psc_|✅)' /tmp/patc_live_deploy.log 2>/dev/null | tail -n 10; echo '--- Terraform Hybrid State ---'; terraform -chdir="$HOME/blogs/examples/pattern-c-hybrid-psc/terraform" state list | head -n 10`,
+          metrics: [
+            "Script: ./deploy.sh (3 Cloud Run Gen2 services)",
+            "Services: hub-router, shared-pool & enterprise-spoke",
+            "Auth: Signed ctx+jwt + IAM invoker enforcement"
+          ],
+          beats: [
+            "Our deploy script builds one container image and wires the hub router, shared pool, and dedicated spoke backends.",
+            "Switching to Cloud Run, you'll see all three authenticated services deployed cleanly with signed context enforcement."
+          ],
+          beatCues: [
+            "Upbeat progressive momentum walking through the single-image hybrid rollout.",
+            "Pleased guiding smile highlighting the three authenticated Cloud Run services."
+          ],
+          actionKind: "cloudshell_cmd_then_cloudrun_filter",
+          filterText: "cymbal-ws4-"
+        },
+        {
+          chapterNum: 4,
+          id: "ch04_psc_service_attachment",
           shortTitle: "PSC Service Attachment",
           title: "Unidirectional /28 Private Service Connect Bridge (Zero VPC Peering)",
           surface: "Google Cloud Console · Private Service Connect",
-          phaseBadge: "PSC BRIDGE",
-          primaryUrl: `https://console.cloud.google.com/net-services/psc/producers/details/us-central1/cymbal-patc-spoke-psc-686975/overview?project=${GCP_HUB_PROJECT}`,
+          phaseBadge: "STEP 4 · PSC BRIDGE",
+          primaryUrl: `https://console.cloud.google.com/net-services/psc/producers/details/us-central1/cymbal-patc-spoke-psc-${patcSuffix}/overview?project=${GCP_HUB_PROJECT}`,
           metrics: [
-            "Service: cymbal-patc-spoke-psc-686975",
-            "Connected forwarding rules: 1 (Accept manually)",
-            "NAT IP addresses in use: 1 (/28 NAT subnet)"
+            `Service: cymbal-patc-spoke-psc-${patcSuffix}`,
+            "Forwarding rules: 1 connected (Accept manually)",
+            "NAT Subnet: /28 PSC NAT (zero CIDR overlap)"
           ],
           beats: [
             "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally.",
-            "Here's the service attachment confirming our active forwarding rule so CIDRs don't collide across projects."
+            "Here's the live producer confirming our active forwarding rule so tenant CIDRs never collide across projects."
+          ],
+          beatCues: [
+            "Thoughtful clear architect clarity contrasting unidirectional PSC against VPC peering.",
+            "Confident nod pointing to the active manual-accept forwarding rule."
           ],
           actionKind: "psc_inspect_tabs"
         },
         {
-          chapterNum: 3,
-          id: "ch03_spoke_vpc_after_promotion",
-          shortTitle: "Sovereign Spoke VPC",
-          title: "Pattern C AFTER: Dedicated Sovereign Enterprise Spoke VPC Isolation",
-          surface: "Google Cloud Console · VPC Networks",
-          phaseBadge: "AFTER (SPOKE VPC)",
-          primaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-patc-spoke-vpc-686975?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-pattern-c-finvault-spoke-vpc?project=${GCP_SILO_PROJECT}`,
+          chapterNum: 5,
+          id: "ch05_migration_tests_and_live_verify",
+          shortTitle: "Cutover Tests & verify.sh",
+          title: "Automated 4/4 Tier Migration Suite & Live ./verify.sh Zero-Downtime Cutover",
+          surface: "Google Cloud Shell · Live Test Suite",
+          phaseBadge: "STEP 5 · VERIFY & PROMOTE",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" TF_DIR="$HOME/blogs/examples/pattern-c-hybrid-psc/terraform" && export HUB_URL="$(terraform -chdir="$TF_DIR" output -raw hub_router_url)" PSC_ATTACHMENT="$(terraform -chdir="$TF_DIR" output -raw psc_service_attachment)" PSC_IP="$(terraform -chdir="$TF_DIR" output -raw hub_psc_consumer_ip)" POOL_URL="$(terraform -chdir="$TF_DIR" output -raw shared_pool_url 2>/dev/null || gcloud run services describe cymbal-ws4-pool-${patcSuffix} --project=${GCP_HUB_PROJECT} --region=us-central1 --format='value(status.url)')" ID_TOKEN="$(gcloud auth print-identity-token)" ACCESS_TOKEN="$(gcloud auth print-access-token)" && curl -sS -o /dev/null -X PATCH "https://firestore.googleapis.com/v1/projects/${GCP_HUB_PROJECT}/databases/cymbal-hybrid-router-${patcSuffix}/documents/tenant_routes/retailstream" -H "Authorization: Bearer $ACCESS_TOKEN" -H "Content-Type: application/json" -d "{\\"fields\\":{\\"tenant_id\\":{\\"stringValue\\":\\"retailstream\\"},\\"tier\\":{\\"stringValue\\":\\"STANDARD\\"},\\"topology\\":{\\"stringValue\\":\\"PATTERN_A_POOLED\\"},\\"target_url\\":{\\"stringValue\\":\\"$POOL_URL\\"},\\"psc_endpoint\\":{\\"stringValue\\":\\"\\"},\\"route_version\\":{\\"integerValue\\":\\"1\\"},\\"cutover_status\\":{\\"stringValue\\":\\"ACTIVE_POOL\\"}}}" && curl -sS -o /dev/null -H "Authorization: Bearer $ID_TOKEN" "$HUB_URL/health"; clear`,
+          cmd1: `cd "$HOME/blogs" && python3 -B pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py`,
+          cmd2: `clear && cd "$HOME/blogs/examples/pattern-c-hybrid-psc" && PROJECT_ID=${GCP_HUB_PROJECT} ./verify.sh`,
           metrics: [
-            "Hub Spoke VPC: cymbal-patc-spoke-vpc-686975",
-            "Sovereign Spoke: cymbal-pattern-c-finvault-spoke-vpc",
-            "Subnet: 10.140.0.0/24 (cymbal-ge-silo-2026)"
+            "Migration Suite: 4/4 dual-tier & 403 fail-closed PASS",
+            "BEFORE: retailstream -> shared_pool (same URL)",
+            "AFTER: /v1/admin/promote -> enterprise_spoke (0 drops)"
           ],
           beats: [
-            "After promotion, enterprise workloads land inside an isolated Spoke VPC backed by dedicated Cloud Run compute.",
-            "You'll notice complete subnet isolation separating the commercial hub from this dedicated sovereign spoke project."
+            "Next, we'll run our automated tier migration suite confirming zero dropped turns and fail-closed unknown tenant protection.",
+            "Then our live verify script promotes RetailStream from shared pool to dedicated spoke using the exact same hub endpoint."
+          ],
+          beatCues: [
+            "Energetic focused enthusiasm launching the four-point tier migration verification.",
+            "Proud lively reveal smile emphasizing zero-downtime live promotion on one unchanged URL."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 6,
+          id: "ch06_hub_vpc_before_pool",
+          shortTitle: "Hub VPC BEFORE",
+          title: "Pattern C BEFORE: Commercial Hub VPC & PSC Consumer Forwarding Rule",
+          surface: "Google Cloud Console · VPC Networks",
+          phaseBadge: "BEFORE (HUB POOL)",
+          primaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-patc-hub-vpc-${patcSuffix}?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws4-hub-router-${patcSuffix}/security?project=${GCP_HUB_PROJECT}`,
+          metrics: [
+            `Hub VPC: cymbal-patc-hub-vpc-${patcSuffix} (10.10.0.0/20)`,
+            "Consumer IP: 10.10.0.2 PSC forwarding endpoint",
+            "Hub Router: Require IAM authentication"
+          ],
+          beats: [
+            "Before promotion, standard tenants enter through this shared commercial Hub VPC and land on pooled Cloud Run compute.",
+            "Our authenticated hub router inspects signed tenant claims on every request before picking a pool or spoke route."
+          ],
+          beatCues: [
+            "Clear guiding expression walking through the baseline commercial Hub VPC.",
+            "Assured architect nod highlighting signed claim verification at the hub router."
           ],
           actionKind: "scroll_and_tab2_inspect"
         },
         {
-          chapterNum: 4,
-          id: "ch04_firestore_atomic_cutover",
+          chapterNum: 7,
+          id: "ch07_firestore_atomic_cutover",
           shortTitle: "Firestore Tier Cutover",
           title: "Firestore Dynamic Routing Table: Versioned Enterprise Spoke Assignment",
           surface: "Google Cloud Console · Firestore",
           phaseBadge: "ATOMIC CUTOVER",
-          primaryUrl: `https://console.cloud.google.com/firestore/databases/cymbal-hybrid-router-686975/data?project=${GCP_HUB_PROJECT}`,
+          primaryUrl: `https://console.cloud.google.com/firestore/databases/cymbal-hybrid-router-${patcSuffix}/data?project=${GCP_HUB_PROJECT}`,
           thumbnailFracs: [0.32, 0.42, 0.78],
           metrics: [
-            "DB: cymbal-hybrid-router-686975",
-            "Document: retailstream (route_version: 2)",
-            "Target Tier: enterprise_spoke"
+            `DB: cymbal-hybrid-router-${patcSuffix} (Firestore)`,
+            "Document: retailstream (route_version incremented)",
+            "Tier: ENTERPRISE · PATTERN_C_HYBRID_PSC_SPOKE"
           ],
           beats: [
-            "In Firestore, our dynamic routing control plane stores versioned tenant tier assignments read atomically by the router.",
-            "We've updated RetailStream's routing document to the enterprise spoke target under an incremented route version."
+            "In Firestore, our dynamic routing table stores versioned tenant tier assignments read atomically on every turn.",
+            "You'll see RetailStream's document flipped cleanly to the enterprise spoke target with zero DNS changes or downtime."
+          ],
+          beatCues: [
+            "Engaging explanatory eyes showing the live Firestore routing documents.",
+            "Excited proud smile highlighting atomic cutover with zero DNS changes."
           ],
           actionKind: "firestore_select_retailstream"
         },
         {
-          chapterNum: 5,
-          id: "ch05_jira_before_unfiltered_board",
+          chapterNum: 8,
+          id: "ch08_spoke_vpc_after_promotion",
+          shortTitle: "Sovereign Spoke AFTER",
+          title: "Pattern C AFTER: Dedicated Sovereign Enterprise Spoke VPC Isolation",
+          surface: "Google Cloud Console · VPC Networks",
+          phaseBadge: "AFTER (SPOKE VPC)",
+          primaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-patc-spoke-vpc-${patcSuffix}?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/networking/networks/details/cymbal-pattern-c-finvault-spoke-vpc?project=${GCP_SILO_PROJECT}`,
+          metrics: [
+            `Hub Spoke VPC: cymbal-patc-spoke-vpc-${patcSuffix}`,
+            "Sovereign Spoke: cymbal-pattern-c-finvault-spoke-vpc",
+            "Subnet: 10.140.0.0/24 isolated regional spoke"
+          ],
+          beats: [
+            "After promotion, enterprise workloads land directly inside an isolated Spoke VPC backed by dedicated Cloud Run compute.",
+            "You'll notice complete subnet separation isolating commercial pooled traffic from this sovereign enterprise spoke project."
+          ],
+          beatCues: [
+            "Confident reveal warmth showing the promoted enterprise spoke VPC.",
+            "Reassuring nod underscoring strict subnet isolation across projects."
+          ],
+          actionKind: "scroll_and_tab2_inspect"
+        },
+        {
+          chapterNum: 9,
+          id: "ch09_jira_before_unfiltered_board",
           shortTitle: "Jira BEFORE (6 Issues)",
           title: "SAAS-05a Atlassian Jira BEFORE: Unfiltered Board & Sprint Backlog",
           surface: "Atlassian Jira Cloud (SAAS-05a)",
           phaseBadge: "BEFORE (SAAS BOARD)",
           requiresSaas: "jira",
           primaryUrl: `${origins.jira}/jira/software/projects/SCRUM/boards/1`,
+          secondaryUrl: `${origins.jira}/jira/software/projects/SCRUM/boards/1/backlog`,
           thumbnailFracs: [0.14, 0.22, 0.30],
           metrics: [
             "SaaS: gcp-team-sbiarllr.atlassian.net",
@@ -851,19 +1154,24 @@ function buildBlogCatalog() {
           ],
           beats: [
             "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together.",
-            "Switching to the unfiltered Sprint Backlog view exposes all six active engineering items across sprint tiers together."
+            "Switching to the unfiltered Sprint Backlog view still exposes every active item across competing tenant teams."
+          ],
+          beatCues: [
+            "Fresh upbeat transition smile as we switch over to live Atlassian Jira Cloud.",
+            "Candid raised-eyebrow contrast highlighting mixed tickets visible before scoping."
           ],
           actionKind: "jira_before_board_then_backlog"
         },
         {
-          chapterNum: 6,
-          id: "ch06_jira_after_board_filter_and_summary",
+          chapterNum: 10,
+          id: "ch10_jira_after_3lo_isolation",
           shortTitle: "Jira AFTER (3LO Filter)",
           title: "SAAS-05a Atlassian Jira AFTER: Live 3LO Search Isolation & Sprint Timeline",
           surface: "Atlassian Jira Cloud (SAAS-05a)",
           phaseBadge: "AFTER (3LO SCOPED)",
           requiresSaas: "jira",
           primaryUrl: `${origins.jira}/jira/software/projects/SCRUM/boards/1`,
+          secondaryUrl: `${origins.jira}/jira/software/projects/SCRUM/boards/1/timeline`,
           thumbnailFracs: [0.22, 0.28, 0.34],
           metrics: [
             "Filter: Live '3LO' search query",
@@ -872,31 +1180,171 @@ function buildBlogCatalog() {
           ],
           beats: [
             "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed.",
-            "And switching to Jira Sprint Timeline confirms active release schedules with complete privacy. Thanks for watching."
+            "And switching to Jira Sprint Timeline confirms active release schedules with complete tenant privacy. Thanks for watching."
+          ],
+          beatCues: [
+            "Proud engaging smile as Jira filters down strictly to the two authorized tickets.",
+            "Warm grateful closing smile with a friendly nod and lingering warmth on Thanks for watching."
           ],
           actionKind: "jira_filter_3lo_then_timeline"
         }
       ]
     },
 
-    ws5: {
-      slug: "ws5",
-      wsKey: "WS5",
-      demoTitle: "Part 5 · Multi-Tenant Agentic Triad & Datadog Cloud Observability",
-      demoSubtitle: "Live Connectors Baseline, Cloud Run Triad, BigQuery Telemetry & Datadog Logs",
-      meetCode: "ge-ws5-triad",
+    "decision-guide-agentic-triad": {
+      slug: "decision-guide-agentic-triad",
+      wsKey: "DECISION_GUIDE",
+      demoTitle: "Part 4 · Decision Guide & Agentic Triad: Install, A2A Card, Verify & Zero-PII FinOps",
+      demoSubtitle: "Live v7 Blueprint, Cloud Shell Install & 3-Service Terraform, Spec-Valid A2A Card, Signed ctx+jwt 200/403 & BigQuery Ledger",
+      ...getRunbookSlidesMeta("DECISION_GUIDE"),
+      expressiveMode: true,
+      meetCode: "ge-pat4-triad",
       saasTarget: {
-        saasId: "SAAS-09",
-        name: "Datadog Cloud Observability",
-        origin: origins.datadog,
-        mode: "BEFORE → AFTER"
+        saasId: "GCP-TRIAD-PART4",
+        name: "Google Cloud Agentic Triad & BigQuery Telemetry",
+        origin: "https://console.cloud.google.com",
+        mode: "BEFORE → AFTER (CONNECTORS → TRIAD)"
       },
       chapters: [
         {
           chapterNum: 1,
-          id: "ch01_connectors_before_baseline",
+          id: "ch01_blueprint_and_repo_install",
+          shortTitle: "Blueprint & Repo Install",
+          title: "Multi-Agent A2A Triad Blueprint & Cloud Shell Repository Install",
+          surface: "Draw.io Live Viewer · Google Cloud Shell",
+          phaseBadge: "STEP 1 · INSTALL",
+          primaryUrl: getAtlasDiagramUrl(
+            "decision-guide-a2a-v7-topology",
+            `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`
+          ),
+          secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd2: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd2: `cd "$HOME/blogs/examples/decision-guide-agentic-triad" && ls -la && echo "--- app/requirements.txt ---" && cat app/requirements.txt && echo "--- terraform ---" && terraform version | head -n1`,
+          metrics: [
+            "Blueprint: 3-Axis Selector + A2A Orchestrator -> MCP",
+            "Installer: examples/decision-guide-agentic-triad/",
+            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
+          ],
+          beats: [
+            "Hi everyone! Let's build and test the Multi-Tenant Agentic Triad live, uniting A2A delegation, MCP tooling, and telemetry.",
+            "Over in Cloud Shell, we'll inspect the starter repo, our FastAPI dependencies, and our pinned Terraform binary."
+          ],
+          beatCues: [
+            "Warm welcoming smile, bright engaged eyes kicking off the Agentic Triad live build.",
+            "Conversational leaning-in energy with a slight head tilt moving cleanly into Cloud Shell."
+          ],
+          actionKind: "v7_diagram_then_cloudshell_cmd"
+        },
+        {
+          chapterNum: 2,
+          id: "ch02_terraform_triad_and_validate",
+          shortTitle: "Terraform 3-SA Triad",
+          title: "Terraform 3-Service Least-Privilege IAM & Zero-PII BigQuery Validation",
+          surface: "Google Cloud Shell · Terraform v1.9.8",
+          phaseBadge: "STEP 2 · SETUP & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs/examples/decision-guide-agentic-triad"; clear`,
+          cmd1: `sed -n '47,64p;87,103p;167,173p;216,222p' terraform/main.tf`,
+          cmd2: `clear && terraform -chdir=terraform init -input=false -no-color && terraform -chdir=terraform validate -no-color`,
+          metrics: [
+            "IAM: 3 distinct least-privilege SAs + hop-by-hop invoker",
+            "Ledger: BigQuery otel_finops_chargeback (Zero-PII)",
+            "Check: terraform init & validate PASS"
+          ],
+          beats: [
+            "Here's the Terraform stack declaring three separate service accounts plus our hashed BigQuery FinOps chargeback table.",
+            "Next we'll run Terraform init and validate so we know every IAM binding and schema is rock solid."
+          ],
+          beatCues: [
+            "Engaging warm architect clarity counting the three distinct least-privilege service accounts.",
+            "Assured confident smile with an approving nod emphasizing clean validation before deployment."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 3,
+          id: "ch03_live_deploy_and_triad_services",
+          shortTitle: "Deploy & Triad Services",
+          title: "One-Command deploy.sh Receipt & 3 Authenticated Cloud Run Services",
+          surface: "Google Cloud Shell · Cloud Run Gen2",
+          phaseBadge: "STEP 3 · DEPLOY & CONFIG",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd1: `grep -E '^(==> |Apply complete|orchestrator_|specialist_|mcp_|bq_|✅)' /tmp/pat4_live_deploy.log 2>/dev/null | tail -n 10; echo '--- Terraform Triad State ---'; terraform -chdir="$HOME/blogs/examples/decision-guide-agentic-triad/terraform" state list | head -n 10`,
+          metrics: [
+            "Script: ./deploy.sh (Build + Apply 3 Cloud Run Gen2)",
+            `Services: ${pat4Prefix}-{a2a-orch,a2a-spec,mcp-gw}`,
+            "Security: Require IAM authentication on every hop"
+          ],
+          beats: [
+            "Our automated deploy script builds the triad image and rolls out the orchestrator, specialist, and MCP tool gateway.",
+            "Over in Cloud Run, you'll see all three authenticated services running on second-generation sandboxes with strict invoker bindings."
+          ],
+          beatCues: [
+            "Upbeat progressive momentum walking through the three-tier Cloud Run rollout.",
+            "Pleased guiding smile pointing out the three live authenticated Cloud Run services."
+          ],
+          actionKind: "cloudshell_cmd_then_cloudrun_filter",
+          filterText: `${pat4Prefix}-`
+        },
+        {
+          chapterNum: 4,
+          id: "ch04_a2a_agent_card_discovery",
+          shortTitle: "A2A AgentCard Discovery",
+          title: "Spec-Valid A2A /.well-known/agent-card.json & Extended Card Auth",
+          surface: "Google Cloud Shell · Live A2A Discovery",
+          phaseBadge: "STEP 4 · A2A SPEC CARD",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" EX_DIR="$HOME/blogs/examples/decision-guide-agentic-triad" && export SPEC_URL="$(terraform -chdir="$EX_DIR/terraform" output -raw specialist_url)" ID_TOKEN="$(gcloud auth print-identity-token)" && export CTX_JWT="$(python3 -B -c "import json,sys; sys.path.insert(0,'$EX_DIR/app'); from core import mint_signed_context_token; st=json.load(open('$EX_DIR/terraform/terraform.tfstate')); sec=[r['instances'][0]['attributes']['hex'] for r in st['resources'] if r['name']=='ctx_signing_secret'][0]; print(mint_signed_context_token(tenant_id='finvault', user_principal='sre@finvault.example', agent_id='cymbal-root-orchestrator', audience='agent://cymbal/enterprise-specialist', signing_secret=sec))")"; clear`,
+          cmd1: `curl -sS -H "Authorization: Bearer $ID_TOKEN" "$SPEC_URL/.well-known/agent-card.json" | jq .`,
+          cmd2: `echo '--- Authenticated Extended Card (OIDC + Signed ctx+jwt) ---' && curl -sS -H "Authorization: Bearer $ID_TOKEN" -H "X-App-Authorization: Bearer $ID_TOKEN" -H "X-Tenant-Context: $CTX_JWT" "$SPEC_URL/v1/a2a/extended-card" | jq .`,
+          metrics: [
+            "Public Card: /.well-known/agent-card.json (0 leaks)",
+            "Auth: OIDC Bearer + signed X-Tenant-Context ctx+jwt",
+            "Extended Card: FinVault tenant-scoped skills (200)"
+          ],
+          beats: [
+            "Calling the well-known Agent Card endpoint returns clean A2A metadata with security schemes and zero leaked tenant names.",
+            "Only after verifying a caller's identity token does the extended card reveal tenant-scoped skills cleanly."
+          ],
+          beatCues: [
+            "Thoughtful crisp architect clarity highlighting spec-valid A2A discovery with zero tenant leakage.",
+            "Confident reassuring nod showing tenant-scoped skills unlocked strictly after OIDC and signed context verification."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 5,
+          id: "ch05_eval_suite_and_live_verify",
+          shortTitle: "Evals & Live verify.sh",
+          title: "Runnable Stack Security Tests & Live ./verify.sh (200 vs. 403 Proof)",
+          surface: "Google Cloud Shell · Live Test Suite",
+          phaseBadge: "STEP 5 · VERIFY & EVALS",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" TF_DIR="$HOME/blogs/examples/decision-guide-agentic-triad/terraform" && export ORCH_URL="$(terraform -chdir="$TF_DIR" output -raw orchestrator_url)" SPEC_URL="$(terraform -chdir="$TF_DIR" output -raw specialist_url)" BQ_DATASET="$(terraform -chdir="$TF_DIR" output -raw bq_dataset)" BQ_TABLE="$(terraform -chdir="$TF_DIR" output -raw bq_table)" ID_TOKEN="$(gcloud auth print-identity-token)" && curl -sS -o /dev/null -H "Authorization: Bearer $ID_TOKEN" "$ORCH_URL/health" && curl -sS -o /dev/null -H "Authorization: Bearer $ID_TOKEN" "$SPEC_URL/health"; clear`,
+          cmd1: `cd "$HOME/blogs" && python3 -B -m unittest tests/test_runnable_blog_examples.py`,
+          cmd2: `clear && cd "$HOME/blogs/examples/decision-guide-agentic-triad" && VERIFY_SKIP_BQ=1 PROJECT_ID=${GCP_HUB_PROJECT} ./verify.sh`,
+          metrics: [
+            "Regression: Non-root Docker + OIDC + zero leaks PASS",
+            "FinVault: Signed ctx+jwt -> MCP HTTP 200 ALLOW",
+            "RetailStream: Cross-tenant probe -> HTTP 403 DENY"
+          ],
+          beats: [
+            "Next, we'll run our automated stack regression tests locking non-root containers, cryptographic OIDC checks, and zero hardcoded IDs.",
+            "Then our live verify script proves FinVault invokes its wire ledger cleanly while RetailStream hits HTTP 403 immediately."
+          ],
+          beatCues: [
+            "Energetic focused enthusiasm running the stack regression suite live.",
+            "Proud lively reveal smile underscoring FinVault allow versus RetailStream HTTP 403 deny."
+          ],
+          actionKind: "cloudshell_two_step"
+        },
+        {
+          chapterNum: 6,
+          id: "ch06_connectors_before_baseline",
           shortTitle: "Connectors BEFORE",
-          title: "Part 5 BEFORE: Standalone Integration Connectors Catalog Baseline",
+          title: "Triad BEFORE: Standalone Integration Connectors Point-to-Point Baseline",
           surface: "Google Cloud Console · Integration Connectors",
           phaseBadge: "BEFORE (POINT-TO-POINT)",
           primaryUrl: `https://console.cloud.google.com/connectors/marketplace?project=${GCP_HUB_PROJECT}`,
@@ -904,113 +1352,115 @@ function buildBlogCatalog() {
           metrics: [
             "Catalog: Standalone Integration Connectors",
             "Pattern: Point-to-point per-endpoint setup",
-            "Project: cymbal-ge-hub-2026"
+            "Gap: No shared A2A identity or FinOps ledger"
           ],
           beats: [
-            "Hi everyone, let's see how the Multi-Tenant Agentic Triad unifies A2A delegation, MCP tooling, and telemetry.",
-            "Without A2A federation, standalone point-to-point connectors don't share governed credentials or cross-tenant visibility."
+            "Before adopting the Agentic Triad, standalone point-to-point connectors force separate credentials and manual per-endpoint setup.",
+            "Without centralized A2A federation, security teams don't get unified token delegation or cross-tenant audit visibility."
+          ],
+          beatCues: [
+            "Candid raised-eyebrow contrast walking through standalone point-to-point connectors.",
+            "Earnest explanatory expression highlighting why unfederated connectors create blind spots."
           ],
           actionKind: "connectors_browse_and_filter"
         },
         {
-          chapterNum: 2,
-          id: "ch02_cloudrun_after_agentic_triad",
+          chapterNum: 7,
+          id: "ch07_cloudrun_triad_iam_handoff",
           shortTitle: "Cloud Run Triad AFTER",
-          title: "Part 5 AFTER: Unified Cloud Run A2A Orchestrator, Specialist & MCP Gateway",
+          title: "Triad AFTER: Authenticated Orchestrator, Specialist & MCP Tool Gateway",
           surface: "Google Cloud Console · Cloud Run",
           phaseBadge: "AFTER (AGENTIC TRIAD)",
           primaryUrl: `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws5-a2a-orch-2590db/security?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/${pat4Prefix}-a2a-orch-${pat4Suffix}/security?project=${GCP_HUB_PROJECT}`,
           metrics: [
-            "Services: a2a-orch, a2a-spec, mcp-gw (2590db)",
+            `Services: ${pat4Prefix}-{a2a-orch,a2a-spec,mcp-gw}`,
             "Security: Require IAM authentication",
-            "Handoffs: Signed identity token enforcement"
+            "Handoffs: Cryptographic OIDC + signed ctx+jwt"
           ],
           beats: [
             "Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services.",
-            "Every agent-to-agent handoff validates signed identity tokens before invoking downstream Model Context Protocol tools."
+            "Every agent-to-agent handoff verifies signed identity tokens before invoking downstream Model Context Protocol tools."
+          ],
+          beatCues: [
+            "Excited proud reveal smile showcasing the unified authenticated triad on Cloud Run.",
+            "Authoritative warmth with a decisive nod emphasizing cryptographic handoff checks."
           ],
           actionKind: "cloudrun_filter_then_tab2",
-          filterText: "cymbal-ws5-"
+          filterText: `${pat4Prefix}-`
         },
         {
-          chapterNum: 3,
-          id: "ch03_bigquery_finops_live_rows",
+          chapterNum: 8,
+          id: "ch08_bigquery_finops_live_rows",
           shortTitle: "BigQuery Telemetry Rows",
           title: "BigQuery Zero-PII Telemetry Ledger: Live 200 vs. 403 Rows & Prompt Hashes",
           surface: "Google Cloud Console · BigQuery Studio",
           phaseBadge: "ZERO-PII LEDGER",
           primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}`,
           metrics: [
-            "Table: cymbal_triad_finops_2590db.otel_finops_chargeback",
+            `Table: cymbal_triad_finops_${pat4Suffix}.otel_finops_chargeback`,
             "Privacy: SHA-256 prompt hashes (0 plaintext PII)",
             "Outcomes: FinVault 200 vs. RetailStream 403"
           ],
           beats: [
             "In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII.",
-            "You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden."
+            "You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes log HTTP 403 denials."
+          ],
+          beatCues: [
+            "Clear engaging warmth showing hashed prompts with zero plaintext customer PII.",
+            "Proud reassuring nod pointing out live allowed and forbidden audit rows side by side."
           ],
           actionKind: "bigquery_run_query",
-          sql: "SELECT tenant_id, mcp_tool, http_status, SUBSTR(prompt_sha256, 1, 16) AS hash_prefix, estimated_usd FROM `cymbal-ge-hub-2026.cymbal_triad_finops_2590db.otel_finops_chargeback` ORDER BY recorded_at DESC LIMIT 10;"
+          sql: `-- Part 4 Zero-PII FinOps Telemetry Ledger (SHA-256 Hashes, 0 Plaintext PII)\nSELECT tenant_id, agent_id, mcp_tool, http_status, SUBSTR(prompt_sha256, 1, 16) AS hash_prefix, input_tokens, cached_tokens\nFROM \`cymbal-ge-hub-2026.cymbal_triad_finops_${pat4Suffix}.otel_finops_chargeback\`\nORDER BY recorded_at DESC\nLIMIT 10;`
         },
         {
-          chapterNum: 4,
-          id: "ch04_bigquery_finops_schema",
-          shortTitle: "BigQuery Telemetry Schema",
-          title: "BigQuery Telemetry Schema: Token Counters & Per-Tenant Attribution",
+          chapterNum: 9,
+          id: "ch09_bigquery_finops_schema",
+          shortTitle: "BigQuery FinOps Schema",
+          title: "BigQuery Telemetry Schema: Cached Token Counters & Tenant Attribution",
           surface: "Google Cloud Console · BigQuery Table",
           phaseBadge: "TOKEN ATTRIBUTION",
-          primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}&p=${GCP_HUB_PROJECT}&d=cymbal_triad_finops_2590db&t=otel_finops_chargeback&page=table`,
+          primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}&p=${GCP_HUB_PROJECT}&d=cymbal_triad_finops_${pat4Suffix}&t=otel_finops_chargeback&page=table`,
           metrics: [
-            "Columns: cached_tokens, dynamic_tokens, tenant_id",
-            "Governance: mcp_tool & http_status attribution",
-            "Dataset: cymbal_triad_finops_2590db"
+            "Columns: input_tokens, cached_tokens, tenant_id",
+            "Governance: agent_id, mcp_tool & http_status",
+            `Dataset: cymbal_triad_finops_${pat4Suffix} (US)`
           ],
           beats: [
-            "Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant usage attribution.",
-            "That's how security teams audit per-tenant AI usage in one governed table. Thanks for watching."
+            "Inspecting the BigQuery schema confirms cached token counters, input token usage, and per-tenant chargeback columns.",
+            "That's how platform teams track exact multi-agent AI spend and security outcomes inside one governed table."
+          ],
+          beatCues: [
+            "Thoughtful architect clarity walking through FinOps token attribution columns.",
+            "Assured smile nodding to unified chargeback and governance in one table."
           ],
           actionKind: "bigquery_schema_to_details"
         },
         {
-          chapterNum: 5,
-          id: "ch05_datadog_before_unfiltered_logs",
-          shortTitle: "Datadog BEFORE (Multi-Tenant)",
-          title: "SAAS-09 Datadog BEFORE: Unfiltered Exported Telemetry Ledger Logs",
-          surface: "Datadog Cloud Observability (SAAS-09)",
-          phaseBadge: "BEFORE (SAAS LOGS)",
-          requiresSaas: "datadog",
-          primaryUrl: `${origins.datadog}/logs?query=${encodeURIComponent("service:cymbal-finops-ledger")}`,
+          chapterNum: 10,
+          id: "ch10_triad_audit_logs_and_teardown",
+          shortTitle: "Audit Logs & Teardown",
+          title: "Cloud Logging A2A/MCP Audit Trail & Clean ./destroy.sh Teardown",
+          surface: "Google Cloud Console · Logging & Cloud Shell",
+          phaseBadge: "AUDIT & TEARDOWN",
+          primaryUrl: `https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22${pat4Prefix}-a2a-orch-${pat4Suffix}%22;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          preCmd2: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
+          cmd2: `cd "$HOME/blogs/examples/decision-guide-agentic-triad" && echo '--- Clean Teardown Script (destroy.sh) ---' && cat destroy.sh`,
           metrics: [
-            "SaaS: SAAS-09 Datadog Cloud Observability",
-            "Query: service:cymbal-finops-ledger",
-            "Data: Verbatim BigQuery OTel ledger exports"
+            "Logging: End-to-end A2A & MCP call audit spans",
+            "Cleanup: ./destroy.sh Terraform teardown ready",
+            "Decision: Pool (A) -> Hybrid (C) -> Silo (B)"
           ],
           beats: [
-            "In live Datadog Log Explorer, exported telemetry ledger events initially combine records from competing tenants together.",
-            "Both authorized FinVault entries and forbidden RetailStream entries appear side by side before tenant log filtering applies."
+            "Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors.",
+            "When you finish testing, a clean destroy script removes all three services safely. Thanks for watching."
           ],
-          actionKind: "datadog_inspect_unfiltered"
-        },
-        {
-          chapterNum: 6,
-          id: "ch06_datadog_after_tenant_scoped_log",
-          shortTitle: "Datadog AFTER (FinVault)",
-          title: "SAAS-09 Datadog AFTER: Tenant-Scoped FinVault Log & Zero-PII JSON Drawer",
-          surface: "Datadog Cloud Observability (SAAS-09)",
-          phaseBadge: "AFTER (TENANT SCOPED)",
-          requiresSaas: "datadog",
-          primaryUrl: `${origins.datadog}/logs?query=${encodeURIComponent("service:cymbal-finops-ledger")}`,
-          metrics: [
-            "Filter: tenant_id:finvault live search",
-            "Drawer: prompt_sha256, tokens, http_status",
-            "Privacy: Strictly zero raw customer PII"
+          beatCues: [
+            "Confident authoritative warmth highlighting end-to-end auditability in Cloud Logging.",
+            "Warm grateful closing smile with a friendly nod and lingering warmth on Thanks for watching."
           ],
-          beats: [
-            "Applying our live FinVault tenant filter immediately isolates strictly authorized FinVault ledger records inside Datadog.",
-            "Opening an exported log record confirms its prompt hash and token counts privately. Thanks for watching."
-          ],
-          actionKind: "datadog_filter_and_drawer"
+          actionKind: "logging_expand_then_cloudshell_cmd"
         }
       ]
     }
@@ -1020,6 +1470,29 @@ function buildBlogCatalog() {
 // ============================================================================
 // Load-Time Fail-Closed 60-Beat Verification Gate (v0.2.0 + Humanized Twin)
 // ============================================================================
+const DUAL_TAB_ACTION_KINDS = new Set([
+  "v7_diagram_then_cloudshell_cmd",
+  "v7_diagram_then_cloudrun_scaling",
+  "cloudshell_cmd_then_cloudrun_tabs",
+  "cloudshell_cmd_then_cloudrun_filter",
+  "scroll_and_tab2_inspect",
+  "scroll_and_click_rules_then_tab2",
+  "kms_keyring_drill_in",
+  "kms_then_gcs_config_to_permissions",
+  "logging_expand_then_cloudshell_cmd",
+  "bigquery_query_then_logging_expand",
+  "firestore_click_then_logging_expand",
+  "databricks_fn_then_before_run",
+  "databricks_catalog_then_rls_run",
+  "thoughtspot_spotter_before_after",
+  "thoughtspot_liveboard_to_answer",
+  "jira_before_board_then_backlog",
+  "jira_filter_3lo_then_timeline",
+  "jira_filter_3lo_then_summary",
+  "connectors_browse_and_filter",
+  "cloudrun_filter_then_tab2"
+]);
+
 function verifyAll60BeatsAtLoad(catalog) {
   const contractionRe = /\b(?:I'm|we're|we'll|we've|you'll|you're|let's|here's|that's|there's|it's|don't|doesn't|can't|won't|isn't|aren't)\b/i;
   const roboticOrV020BanRe = /\b(?:welcome\s+to\s+blog|blog\s+(?:one|two|three|four|five|\d+)|workstream|slide\s+\d+|chapter\s+\d+|section\s+\d+|vertex|geap|cogs|um|uh|basically|essentially|literally)\b|[$—]/i;
@@ -1027,6 +1500,9 @@ function verifyAll60BeatsAtLoad(catalog) {
   for (const [slug, blog] of Object.entries(catalog)) {
     let gcpContractions = 0;
     for (const ch of blog.chapters) {
+      if (DUAL_TAB_ACTION_KINDS.has(ch.actionKind) && !ch.secondaryUrl) {
+        throw new Error(`Load-time choreography gate FAIL (${slug}.ch${ch.chapterNum}): actionKind "${ch.actionKind}" requires secondaryUrl`);
+      }
       for (let i = 0; i < ch.beats.length; i++) {
         const text = ch.beats[i];
         const label = `${slug}.ch${ch.chapterNum}.b${i + 1}`;
@@ -1070,12 +1546,12 @@ function verifyAll60BeatsAtLoad(catalog) {
       (acc, c) => acc + c.beats.filter(b => contractionRe.test(b)).length,
       0
     );
-    if (totalContractions < 4 || ((slug === "ws3" || slug === "ws5") && gcpContractions < 4)) {
+    if (totalContractions < 4 || (gcpContractions < 4 && slug !== "ws1")) {
       throw new Error(`Load-time contraction gate FAIL (${slug}): total=${totalContractions}, gcp=${gcpContractions}`);
     }
   }
-  if (count < 68) {
-    throw new Error(`Expected exactly 68 beats across ws1..ws5, found ${count}`);
+  if (count < 92) {
+    throw new Error(`Expected >= 92 beats across catalog, found ${count}`);
   }
   return count;
 }
@@ -1634,6 +2110,7 @@ async function executeChapterChoreography({
     await smoothGlide(ptr, 360, 240, 1020, 360, 14);
     // Beat 2: Switch to pre-settled Sprint Backlog view & scroll + interact with backlog list (zero personal names!)
     await clock.waitUntilSec(beat1DurSec + 0.4, `${chapter.id}_b2_backlog`);
+    if (!tab2) throw new Error(`${chapter.id}: jira_before_board_then_backlog requires secondaryUrl`);
     await activateTab2WithCursor();
     await engine.sleep(900);
     await scrollOn(tab2.sessionId, 640, 440, "down", 5);
@@ -1660,6 +2137,7 @@ async function executeChapterChoreography({
     await smoothGlide(ptr, 440, 460, 620, 320, 12);
     // Beat 2: Switch to live Jira Sprint Timeline tab & filter/zoom schedule cleanly (zero Recent Activity personal names!)
     await clock.waitUntilSec(beat1DurSec + 0.5, `${chapter.id}_b2_start`);
+    if (!tab2) throw new Error(`${chapter.id}: ${kind} requires secondaryUrl`);
     await activateTab2WithCursor();
     await engine.sleep(900);
     const tlSearch = await clickSelectorWithX11(cdp, tab2.sessionId, ptr, chromeTopPx, {
@@ -1779,6 +2257,61 @@ async function executeChapterChoreography({
     }
     await engine.sleep(2800);
     await smoothGlide(ptr, 680, 520, 480, 420, 12);
+  } else if (kind === "cloudshell_cmd_then_cloudrun_filter") {
+    // Beat 1: Show live deploy.sh completion receipt + terraform state list inside Google Cloud Shell
+    await smoothGlide(ptr, 280, 260, 560, 360, 10);
+    if (chapter.cmd1) {
+      await runCloudShellCommand(cdp, tab1.sessionId, chapter.cmd1);
+    }
+    await engine.sleep(2600);
+    await smoothGlide(ptr, 560, 360, 760, 520, 12);
+    // Beat 2: Switch to Cloud Run Services list and filter to this pattern's deployed services
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    await activateTab2WithCursor();
+    await engine.sleep(600);
+    const filterHit =
+      (await clickSelectorWithX11(cdp, tab2.sessionId, ptr, chromeTopPx, {
+        selector: 'cfc-filter [role="combobox"], div[id^="chip-list-input-"], input[placeholder*="Filter services" i], input[aria-label*="Filter services" i]',
+        minY: 120
+      })) ||
+      (await clickSelectorWithX11(cdp, tab2.sessionId, ptr, chromeTopPx, {
+        textRegex: "^Filter services$",
+        minY: 120
+      }));
+    if (filterHit && chapter.filterText) {
+      await engine.dispatchCdpText(cdpSend, chapter.filterText, { delayMs: 55, sessionId: tab2.sessionId });
+      await engine.dispatchCdpKey(cdpSend, "Enter", tab2.sessionId);
+      await engine.sleep(450);
+      await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }, tab2.sessionId);
+      await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 }, tab2.sessionId);
+    }
+    await engine.sleep(1600);
+    await scrollOn(tab2.sessionId, 520, 420, "down", 4);
+  } else if (kind === "logging_expand_then_cloudshell_cmd") {
+    // Beat 1: Expand Cloud Logging audit entry live on camera
+    await smoothGlide(ptr, 360, 300, 560, 440, 12);
+    await clickSelectorWithX11(cdp, tab1.sessionId, ptr, chromeTopPx, {
+      selector: 'button[aria-label*="Close" i]',
+      minX: 400,
+      minY: 360
+    });
+    await engine.sleep(400);
+    await clickSelectorWithX11(cdp, tab1.sessionId, ptr, chromeTopPx, {
+      selector: 'button[aria-label*="Expand this log entry" i], [role="button"][aria-label*="Expand this log entry" i]',
+      minX: 380,
+      minY: 460
+    });
+    await engine.sleep(1600);
+    await scrollOn(tab1.sessionId, 720, 580, "down", 5);
+    // Beat 2: Switch to Cloud Shell Tab 2 and show clean ./destroy.sh teardown script
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    await activateTab2WithCursor();
+    await engine.sleep(400);
+    if (chapter.cmd2) {
+      await runCloudShellCommand(cdp, tab2.sessionId, chapter.cmd2);
+    }
+    await engine.sleep(2200);
+    await smoothGlide(ptr, 380, 300, 720, 480, 14);
   } else if (kind === "cloudshell_cmd_then_cloudrun_tabs") {
     // Beat 1: Show live deploy.sh completion receipt + terraform state list inside Google Cloud Shell
     await smoothGlide(ptr, 280, 260, 560, 360, 10);
@@ -2568,7 +3101,7 @@ async function captureChapterWithX11Grab({
     if (refreshedTop) chromeTopPx = refreshedTop;
   }
 
-  if (chapter.actionKind === "cloudshell_two_step" || chapter.actionKind === "cloudshell_cmd_then_cloudrun_tabs") {
+  if (chapter.actionKind === "cloudshell_two_step" || chapter.actionKind === "cloudshell_cmd_then_cloudrun_tabs" || chapter.actionKind === "cloudshell_cmd_then_cloudrun_filter") {
     await waitForCloudShellReady(cdp, tab1.sessionId, chapter.preCmd1 || "clear");
   }
   if (chapter.sql && (chapter.actionKind === "bigquery_run_query" || chapter.actionKind === "bigquery_query_then_logging_expand")) {
@@ -2621,7 +3154,7 @@ async function captureChapterWithX11Grab({
     const opened2 = await openTabInWindow(cdp, demoWin, tab1, "about:blank");
     await cdp.send("Target.activateTarget", { targetId: opened2.targetId });
     await navigateAndWaitSettled(cdp, opened2.sessionId, chapter.secondaryUrl);
-    if (chapter.actionKind === "v7_diagram_then_cloudshell_cmd") {
+    if (chapter.actionKind === "v7_diagram_then_cloudshell_cmd" || chapter.actionKind === "logging_expand_then_cloudshell_cmd") {
       await waitForCloudShellReady(cdp, opened2.sessionId, chapter.preCmd2 || "clear");
     }
     if (chapter.sql && (chapter.actionKind === "databricks_catalog_then_rls_run" || chapter.actionKind === "databricks_fn_then_before_run")) {
@@ -2936,21 +3469,21 @@ async function remuxWithRequiredMetadataAndVerify({ concatMp4, finalMp4, title, 
 // Run Blog Recording Pipeline (Single Exemplar Chapter OR Full 6-Chapter Blog)
 // ============================================================================
 const GCP_ONLY_BLOG_OVERRIDES = {
-  ws3: {
-    demoTitle: "Part 3 · Pattern B Dedicated Silos & Cloud KMS CMEK Kill-Switch",
+  "pattern-b-sovereign-silo": {
+    demoTitle: "Part 2 · Pattern B Dedicated Silos & Cloud KMS CMEK Kill-Switch",
     demoSubtitle: "Live Sovereign VPC, Cloud Run Silo, Cloud KMS CMEK Revocation & GCS Vault",
     saasTarget: {
-      saasId: "GCP-SILO-PART3",
+      saasId: "GCP-SILO-PART2",
       name: "Google Cloud Sovereign Silos (CMEK + VPC)",
       origin: "https://console.cloud.google.com",
       mode: "BEFORE → AFTER (CMEK KILL-SWITCH)"
     }
   },
-  ws5: {
-    demoTitle: "Part 5 · Multi-Tenant Agentic Triad & BigQuery Token Telemetry",
+  "decision-guide-agentic-triad": {
+    demoTitle: "Part 4 · Multi-Tenant Agentic Triad & BigQuery Token Telemetry",
     demoSubtitle: "Live Connectors Baseline → Cloud Run Triad & BigQuery Zero-PII Telemetry",
     saasTarget: {
-      saasId: "GCP-TRIAD-PART5",
+      saasId: "GCP-TRIAD-PART4",
       name: "Google Cloud Agentic Triad & BigQuery Telemetry",
       origin: "https://console.cloud.google.com",
       mode: "BEFORE → AFTER (CONNECTORS → TRIAD)"
@@ -3146,7 +3679,7 @@ async function processBlog({
       beatOverlays,
       outMp4: segMp4,
       durationSec: baked.totalDurationSec,
-      crf: 22,
+      crf: useExpressive ? 24 : 22,
       threads: 4
     });
     segmentPaths.push(segMp4);
@@ -3198,7 +3731,8 @@ async function processBlog({
     outMp4: concatMp4,
     workDir: path.join(workDir, "work"),
     smoothXfadeFrames: useExpressive ? 5 : 0,
-    crf: 22,
+    crf: useExpressive ? 24 : 22,
+    audioBitrate: useExpressive ? "128k" : "192k",
     threads: 4
   });
   if (concatRes && Array.isArray(concatRes.chapters)) {
@@ -3399,7 +3933,7 @@ async function runSessionPreflight(cdp, demoWin, catalog, targetSlugs) {
 // ============================================================================
 function parseCliArgs(argv) {
   const opts = {
-    blogs: ["ws4"],
+    blogs: ["pattern-c-hybrid-psc"],
     chapters: null,
     stage1Exemplar: false,
     bakeOnly: false,
@@ -3417,7 +3951,7 @@ function parseCliArgs(argv) {
       opts.blogs = ["ws4"];
       opts.chapters = new Set([5]);
     } else if (a === "--blogs" && argv[i + 1]) {
-      opts.blogs = argv[++i].split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+      opts.blogs = argv[++i].split(",").map(s => resolveCanonicalSlug(s)).filter(Boolean);
     } else if (a === "--chapters" && argv[i + 1]) {
       opts.chapters = new Set(argv[++i].split(",").map(n => Number(n.trim())).filter(n => n >= 1));
     } else if (a === "--bake-only") {
@@ -3517,7 +4051,7 @@ async function main() {
   verifyApprovedPlanToken();
   const catalog = buildBlogCatalog();
   const beatCount = verifyAll60BeatsAtLoad(catalog);
-  console.log(`✅ Load-time gate PASS: ${beatCount}/68 beats verified against Pure Omni 1.2, v0.2.0 & Humanized contracts.`);
+  console.log(`✅ Load-time gate PASS: ${beatCount}/92 beats verified against Pure Omni 1.2, v0.2.0 & Humanized contracts.`);
   if (process.argv.includes("--validate-only")) return;
 
   const opts = parseCliArgs(process.argv);

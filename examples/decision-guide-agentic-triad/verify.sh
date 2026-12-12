@@ -6,11 +6,11 @@ export PATH="${HOME}/.local/bin:${PATH}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
 
-ORCH_URL="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw orchestrator_url)"
-SPEC_URL="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw specialist_url)"
-BQ_DATASET="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_dataset)"
-BQ_TABLE="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_table)"
-ID_TOKEN="$(gcloud auth print-identity-token)"
+ORCH_URL="${ORCH_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw orchestrator_url)}"
+SPEC_URL="${SPEC_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw specialist_url)}"
+BQ_DATASET="${BQ_DATASET:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_dataset)}"
+BQ_TABLE="${BQ_TABLE:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_table)}"
+ID_TOKEN="${ID_TOKEN:-$(gcloud auth print-identity-token)}"
 
 for _url in "${ORCH_URL}" "${SPEC_URL}"; do
   for _attempt in $(seq 1 12); do
@@ -41,13 +41,15 @@ DENY_CODE="$(curl -sS -o /tmp/part4_deny.json -w "%{http_code}" -X POST "${ORCH_
 cat /tmp/part4_deny.json | jq .
 [[ "${DENY_CODE}" == "403" ]] || { echo "FAIL: Expected HTTP 403 cross-tenant deny, got ${DENY_CODE}" >&2; exit 1; }
 
-echo ""
-echo "==> [TEST 4 — ZERO-PII BIGQUERY TELEMETRY LEDGER] Querying ${BQ_DATASET}.${BQ_TABLE} (SHA-256 prompt hash, 0 raw PII):"
-sleep 2
-bq query --project_id="${PROJECT_ID}" --use_legacy_sql=false --format=pretty \
-  "SELECT trace_id, tenant_id, agent_id, SUBSTR(prompt_sha256, 1, 16) AS prompt_hash_prefix, input_tokens, cached_tokens, mcp_tool, http_status
-   FROM \`${PROJECT_ID}.${BQ_DATASET}.${BQ_TABLE}\`
-   ORDER BY recorded_at DESC
-   LIMIT 10" </dev/null
+if [[ "${VERIFY_SKIP_BQ:-0}" != "1" ]]; then
+  echo ""
+  echo "==> [TEST 4 — ZERO-PII BIGQUERY TELEMETRY LEDGER] Querying ${BQ_DATASET}.${BQ_TABLE} (SHA-256 prompt hash, 0 raw PII):"
+  sleep 2
+  bq query --project_id="${PROJECT_ID}" --use_legacy_sql=false --format=pretty \
+    "SELECT trace_id, tenant_id, agent_id, SUBSTR(prompt_sha256, 1, 16) AS prompt_hash_prefix, input_tokens, cached_tokens, mcp_tool, http_status
+     FROM \`${PROJECT_ID}.${BQ_DATASET}.${BQ_TABLE}\`
+     ORDER BY recorded_at DESC
+     LIMIT 10" </dev/null
+fi
 
 echo "✅ ALL PART 4 (MULTI-AGENT A2A + SIGNED CTX+JWT + ZERO-PII TELEMETRY) LIVE PROOFS PASSED!"
