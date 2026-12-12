@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-12T06:14:27.566Z",
+  "updatedAt": "2026-12-12T17:35:15.298Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -348,7 +348,7 @@
     {
       "relFile": "shots/step_11_live_verify.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/decision-guide-agentic-triad/shots/step_11_live_verify.png",
-      "capturedAt": "2026-12-12T06:05:42.570Z",
+      "capturedAt": "2026-12-12T17:34:29.244Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -358,10 +358,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
+        "172.217.215.139",
+        "172.217.215.101",
         "172.217.215.100",
-        "172.217.215.113",
-        "172.217.215.102",
-        "172.217.215.138"
+        "172.217.215.113"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -372,12 +372,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 380104,
-      "sha256": "28fbdc435ecea94ed17c5bac5de8c11876a4dc4f0826c264d47585bb15dde5c2",
-      "rawPixelsSha256": "6387a2443431896e7769333a9c01b4e887bc9473f5c4d2fd4170baa060c12f70",
-      "dHash64": "03d8ecd84fb39b00",
-      "meanLuma": 59.7,
-      "note": "Step 11: Live ./verify.sh proving A2A AgentCard, FinVault HTTP 200, RetailStream HTTP 403, and Zero-PII BigQuery telemetry"
+      "bytes": 392301,
+      "sha256": "1756625705ff4c2f244cfa5d4bdc75061911dc9dfa1cfeba342ce14fd801abb1",
+      "rawPixelsSha256": "8f71962f5bda57ba725591bcfa59850afbb846fb701cf24437afa8faa08f65db",
+      "dHash64": "03d8fcd84fb39b00",
+      "meanLuma": 59.89,
+      "note": "Step 11: Live ./verify.sh proving spec-valid A2A discovery, Cloud KMS ES256 ctx+jwt 200 vs 403 isolation, live Gemini 3.5 Flash token ledger & Zero-PII BigQuery rows"
     },
     {
       "relFile": "shots/step_12_connectors_before.png",
@@ -650,6 +650,74 @@
       "dHash64": "23ecfcf800000000",
       "meanLuma": 56.99,
       "note": "Step 19: Clean ./destroy.sh Terraform teardown script (read-only view, live stack preserved)"
+    },
+    {
+      "relFile": "shots/step_20_live_prod_eval_scorecard.png",
+      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/decision-guide-agentic-triad/shots/step_20_live_prod_eval_scorecard.png",
+      "capturedAt": "2026-12-12T17:35:07.188Z",
+      "captureMethod": "cdp_live",
+      "audience": "external",
+      "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
+      "hostname": "shell.cloud.google.com",
+      "originTier": "canonical_external",
+      "allowOriginsUsed": [],
+      "pageTitle": "Cloud Shell",
+      "browserProduct": "Chrome/159.0.8154.58",
+      "resolvedAddresses": [
+        "172.217.215.113",
+        "172.217.215.101",
+        "2607:f8b0:4002:c0f::64",
+        "2607:f8b0:4002:c0f::66"
+      ],
+      "securityState": "secure",
+      "isSecureContext": true,
+      "nextHopProtocol": "h2",
+      "suspiciousBrowserFlags": [],
+      "visibleBlockers": [],
+      "viewportCss": "1440x810",
+      "deviceScaleFactor": 2,
+      "width": 2880,
+      "height": 1620,
+      "bytes": 154712,
+      "sha256": "8f06bb3b7e638f05d48389bf4e3b97bc9b3b17cd6efc3412367b9320d9c675a6",
+      "rawPixelsSha256": "48c43f6db12fe1d5953a58321ca5e2bd46c1f27300879fb6f65c32955dbaf854",
+      "dHash64": "03f8ff0000000000",
+      "meanLuma": 56.84,
+      "note": "Step 20: Live E1-E5 production evaluation scorecard for Part 4 Agentic Triad (OWASP 5/5, A2A/MCP 403 isolation, BigQuery Zero-PII ledger, orthogonal Vertex AI LLM Judge 5.0/5.0/5.0)"
+    },
+    {
+      "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
+      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/decision-guide-agentic-triad/shots/step_21_prod_hardening_kms_monitoring.png",
+      "capturedAt": "2026-12-12T17:35:15.296Z",
+      "captureMethod": "cdp_live",
+      "audience": "external",
+      "canonicalOriginUrl": "https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-p4-ctx-kr-aa3a4d/key?project=cymbal-ge-hub-2026",
+      "hostname": "console.cloud.google.com",
+      "originTier": "canonical_external",
+      "allowOriginsUsed": [],
+      "pageTitle": "Key ring details – Security – Cymbal GE Hub – Google Cloud console",
+      "browserProduct": "Chrome/159.0.8154.58",
+      "resolvedAddresses": [
+        "172.253.124.102",
+        "172.253.124.139",
+        "172.253.124.100",
+        "172.253.124.138"
+      ],
+      "securityState": "secure",
+      "isSecureContext": true,
+      "nextHopProtocol": "h2",
+      "suspiciousBrowserFlags": [],
+      "visibleBlockers": [],
+      "viewportCss": "1440x810",
+      "deviceScaleFactor": 2,
+      "width": 2880,
+      "height": 1620,
+      "bytes": 245689,
+      "sha256": "78bc3e949eca2080eacca5632da32c1896ef0a3d0ff25079a2d4cbc5a5adf7f4",
+      "rawPixelsSha256": "c44357d9847d7e18fde04eca737f87d2b9c8ad59d7f03d7ddbf36ec4f9dbb643",
+      "dHash64": "25a6869901050505",
+      "meanLuma": 247.99,
+      "note": "Step 21: Live Cloud KMS Asymmetric ES256 Key Ring (cymbal-p4-ctx-kr-aa3a4d / triad-ctx-es256-signer) backing zero-plaintext-secret A2A & MCP delegation"
     }
   ]
 }

@@ -584,7 +584,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             self.assertIn(
                 r_id,
                 tab_shots_txt,
-                f"[Gate U-07] tab_screenshots.html must link {r_key} 20-Slide Live Runbook ({r_id})",
+                f"[Gate U-07] tab_screenshots.html must link {r_key} 22-Slide Live Runbook ({r_id})",
             )
             self.assertIn(
                 r_id,

@@ -1052,6 +1052,10 @@ def _load_runbook_screenshots(clean_slug: str, host_origin: str = "") -> List[Di
                 step_num = int(m_note.group(1))
             elif m_fname:
                 step_num = int(m_fname.group(1))
+            elif "before_pooled_rls" in fname:
+                step_num = 12
+            elif "after_pooled_rls" in fname:
+                step_num = 13
             else:
                 step_num = 99
             prov_sha = str(entry.get("sha256") or "")

@@ -522,7 +522,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
             "Part 3 · Pattern C",
             "Part 4 · Decision Guide",
             "12-Slide Unified Master",
-            "20-Slide Live Runbook",
+            "22-Slide Live Runbook",
         ):
             self.assertIn(req_ov, ov_txt, f"tab_overview.html missing updated Option A label {req_ov!r}")
         for banned_ov in (

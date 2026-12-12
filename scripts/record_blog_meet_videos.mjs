@@ -211,7 +211,7 @@ function getRunbookSlidesMeta(wsKey) {
     if (entry?.runbookSlidesEditUrl) {
       return {
         runbookSlidesUrl: entry.runbookSlidesEditUrl,
-        runbookSlidesLabel: `Live Runbook Slides (${entry.runbookSlideCount || 20}) ↗`
+        runbookSlidesLabel: `Live Runbook Slides (${entry.runbookSlideCount || 22}) ↗`
       };
     }
   } catch {}
@@ -371,7 +371,7 @@ function buildBlogCatalog() {
       demoTitle: "Part 1 · Pattern A: Foundations & Pooled Architecture: Install, Config, Testing & Live Proofs",
       demoSubtitle: "Live v7 Blueprint, Cloud Shell Install & Terraform Setup, RLS Policies, Tests, BigQuery & Databricks BEFORE/AFTER",
       runbookSlidesUrl: "https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit",
-      runbookSlidesLabel: "Live Runbook Slides (20) ↗",
+      runbookSlidesLabel: "Live Runbook Slides (22) ↗",
       expressiveMode: true,
       meetCode: "ge-ws2-pooled",
       saasTarget: {

@@ -4,8 +4,8 @@ Implements:
   - Spec-valid A2A v0.3/v1.0 AgentCard (`securitySchemes` + `security` + `capabilities.extendedAgentCard`)
     with zero tenant names exposed on unauthenticated discovery cards.
   - Authenticated extended AgentCard filtered strictly by verified `tenant_id`.
-  - Signed `ctx+jwt` context envelope (`HS256` for this self-contained starter; production swaps to
-    Cloud KMS asymmetric `ES256` where downstream services verify with public keys only).
+  - Asymmetric Cloud KMS `ES256` (`EC_SIGN_P256_SHA256`) signed `ctx+jwt` context envelopes where
+    downstream A2A and MCP services verify signatures strictly with public keys (`roles/cloudkms.publicKeyViewer`).
   - Tenant-scoped MCP tool authorization & Zero-PII SHA-256 BigQuery telemetry (zero hardcoded
     token counts or fabricated USD pricing).
 """
@@ -14,7 +14,6 @@ from __future__ import annotations
 import base64
 import datetime
 import hashlib
-import hmac
 import json
 import re
 import time
@@ -72,73 +71,6 @@ def validate_tenant_id(tenant_id: str) -> str:
     if not TENANT_ID_RE.fullmatch(cleaned):
         raise ValueError("Invalid tenant_id format")
     return cleaned
-
-
-def mint_signed_context_token(
-    *,
-    tenant_id: str,
-    user_principal: str,
-    agent_id: str,
-    audience: str,
-    signing_secret: str,
-    ttl_seconds: int = 300,
-) -> str:
-    """Mint a short-lived signed `ctx+jwt` envelope binding Tenant ∩ User ∩ Agent.
-
-    Note: This zero-KMS-fee starter signs with HMAC-SHA256 using a Terraform-generated
-    secret; production deployments sign with Cloud KMS asymmetric `ES256` (`EC_SIGN_P256_SHA256`)
-    so downstream A2A/MCP services verify with public keys only.
-    """
-    if not signing_secret or len(signing_secret) < 16:
-        raise ValueError("CTX_SIGNING_SECRET must be >= 16 characters")
-    vt = validate_tenant_id(tenant_id)
-    now = int(time.time())
-    header = {"alg": "HS256", "typ": "ctx+jwt"}
-    payload = {
-        "tenant_id": vt,
-        "sub": str(user_principal).strip() or "unknown",
-        "agent_id": str(agent_id).strip(),
-        "aud": str(audience).strip(),
-        "jti": f"ctx-{uuid.uuid4().hex[:16]}",
-        "iat": now,
-        "exp": now + int(ttl_seconds),
-    }
-    signing_input = f"{_b64url_encode(json.dumps(header, separators=(',', ':')).encode())}.{_b64url_encode(json.dumps(payload, separators=(',', ':')).encode())}"
-    sig = hmac.new(signing_secret.encode("utf-8"), signing_input.encode("ascii"), hashlib.sha256).digest()
-    return f"{signing_input}.{_b64url_encode(sig)}"
-
-
-def verify_signed_context_token(
-    token: str,
-    *,
-    signing_secret: str,
-    expected_audience: str = "",
-) -> dict[str, Any]:
-    """Fail-closed verification of `ctx+jwt` signature, expiry, tenant format, and audience."""
-    if not token or not signing_secret:
-        raise PermissionError("Missing signed ctx+jwt or verifier secret")
-    parts = token.strip().split(".")
-    if len(parts) != 3:
-        raise PermissionError("Malformed ctx+jwt structure")
-    signing_input = f"{parts[0]}.{parts[1]}".encode("ascii")
-    expected_sig = hmac.new(signing_secret.encode("utf-8"), signing_input, hashlib.sha256).digest()
-    try:
-        actual_sig = _b64url_decode(parts[2])
-        header = json.loads(_b64url_decode(parts[0]).decode("utf-8"))
-        payload = json.loads(_b64url_decode(parts[1]).decode("utf-8"))
-    except Exception as exc:
-        raise PermissionError(f"Unparseable ctx+jwt: {exc}") from exc
-    if not hmac.compare_digest(actual_sig, expected_sig):
-        raise PermissionError("Invalid ctx+jwt cryptographic signature")
-    if header.get("typ") != "ctx+jwt":
-        raise PermissionError("Unexpected JWT typ (expected ctx+jwt)")
-    now = int(time.time())
-    if int(payload.get("exp", 0)) < now:
-        raise PermissionError("Expired ctx+jwt token")
-    if expected_audience and payload.get("aud") != expected_audience:
-        raise PermissionError("ctx+jwt audience mismatch")
-    payload["tenant_id"] = validate_tenant_id(str(payload.get("tenant_id", "")))
-    return payload
 
 
 def authorize_mcp_tool_call(verified_tenant_id: str, tool_name: str) -> McpAuthDecision:

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T02:02:39Z",
+  "updatedAt": "2026-12-12T17:53:07Z",
   "accountEmail": "248990048888-compute@developer.gserviceaccount.com",
   "oauthClientId": "",
   "slides": {
@@ -18,7 +18,7 @@
       "webViewLink": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit?usp=drivesdk",
       "runbookSlidesId": "1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit",
-      "runbookSlideCount": 20,
+      "runbookSlideCount": 22,
       "syncedAt": "2026-12-10T04:19:12Z"
     },
     "PATTERN_B": {
@@ -36,7 +36,7 @@
       "webViewLink": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit?usp=drivesdk",
       "runbookSlidesId": "1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA/edit?resourcekey=0-3ZHzoR7KF3cDFk4lNTlbug",
-      "runbookSlideCount": 20,
+      "runbookSlideCount": 22,
       "syncedAt": "2026-12-10T04:55:35Z"
     },
     "PATTERN_C": {
@@ -54,7 +54,7 @@
       "webViewLink": "https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?usp=drivesdk&resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ",
       "runbookSlidesId": "1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4/edit",
-      "runbookSlideCount": 20,
+      "runbookSlideCount": 22,
       "syncedAt": "2026-12-10T05:04:30Z"
     },
     "DECISION_GUIDE": {
@@ -72,7 +72,7 @@
       "webViewLink": "https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit?usp=drivesdk",
       "runbookSlidesId": "1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ",
-      "runbookSlideCount": 20,
+      "runbookSlideCount": 22,
       "syncedAt": "2026-12-03T23:50:22.082Z"
     },
     "COMPENDIUM": {
@@ -223,20 +223,20 @@
       "key": "ALL",
       "title": "ALL Parts 1\u20134 End-to-End Architecture & Verification Compendium (26 Slides \u2022 12 Approved Diagrams)",
       "mdPath": "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
-      "sha256": "c2505c8ee778a778fa271208351c8058ac1b518ea454b7d226385f13f2ba913f",
-      "sizeBytes": 77944,
+      "sha256": "9453c5cc0028062a3dacdab73bc0d98dd4f5a08c27f0c28ebaad2bf6e50802fa",
+      "sizeBytes": 78854,
       "googleDocsId": "150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM",
       "googleDocsEditUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/edit?resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/preview?resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "googleDocsPdfUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/export?format=pdf&tab=t.0&resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "webViewLink": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/edit?resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
-      "syncedAt": "2026-12-12T02:01:44Z",
+      "syncedAt": "2026-12-12T17:53:07Z",
       "googleDocsDocxUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/export?format=docx&tab=t.0&resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "wordDocxPath": "docs/word/multi-tenant-ai-architecture-guide.docx",
-      "wordDocxSizeBytes": 5820786,
+      "wordDocxSizeBytes": 5820781,
       "resourceKey": "0-hSujxBUvoiHkoIFajcWeQg",
-      "bytes": 77944,
-      "mdSha256": "c2505c8ee778a778fa271208351c8058ac1b518ea454b7d226385f13f2ba913f",
+      "bytes": 78854,
+      "mdSha256": "9453c5cc0028062a3dacdab73bc0d98dd4f5a08c27f0c28ebaad2bf6e50802fa",
       "tab2Path": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
       "tab2Sha256": "e8235fa2bc56341def2d112289e6db459b54aa08a9ca19c16845d9e0ccf659b3",
       "tab3Path": "docs/internal-guides/terminology-bible.md",

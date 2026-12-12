@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-12T05:05:16.588Z",
+  "updatedAt": "2026-12-12T17:33:21.368Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -650,6 +650,74 @@
       "dHash64": "23fcf8dc00000000",
       "meanLuma": 57.04,
       "note": "Step 19: Clean ./destroy.sh Terraform teardown script (read-only view, live stack preserved)"
+    },
+    {
+      "relFile": "shots/step_20_live_prod_eval_scorecard.png",
+      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-b-sovereign-silo/shots/step_20_live_prod_eval_scorecard.png",
+      "capturedAt": "2026-12-12T17:33:11.579Z",
+      "captureMethod": "cdp_live",
+      "audience": "external",
+      "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
+      "hostname": "shell.cloud.google.com",
+      "originTier": "canonical_external",
+      "allowOriginsUsed": [],
+      "pageTitle": "Cloud Shell",
+      "browserProduct": "Chrome/159.0.8154.58",
+      "resolvedAddresses": [
+        "172.217.215.100",
+        "172.217.215.113",
+        "172.217.215.102",
+        "172.217.215.139"
+      ],
+      "securityState": "secure",
+      "isSecureContext": true,
+      "nextHopProtocol": "h2",
+      "suspiciousBrowserFlags": [],
+      "visibleBlockers": [],
+      "viewportCss": "1440x810",
+      "deviceScaleFactor": 2,
+      "width": 2880,
+      "height": 1620,
+      "bytes": 156873,
+      "sha256": "74d46b261fc0e69de2cb479d9f105a1ce494e7d677053fe4ed6a8e4958f6b0ea",
+      "rawPixelsSha256": "f94d9b2bfed1a0273ee9c05b33cb82cec14499654ecbf4f8959c33b8cb7c4284",
+      "dHash64": "03dcf70000000000",
+      "meanLuma": 56.85,
+      "note": "Step 20: Live E1-E5 production evaluation scorecard for Pattern B Sovereign Silo (OWASP 5/5, isolation, regional Gemini 3.5 Flash SLO, orthogonal Vertex AI LLM Judge 5.0/5.0/5.0)"
+    },
+    {
+      "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
+      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-b-sovereign-silo/shots/step_21_prod_hardening_kms_monitoring.png",
+      "capturedAt": "2026-12-12T17:33:21.366Z",
+      "captureMethod": "cdp_live",
+      "audience": "external",
+      "canonicalOriginUrl": "https://console.cloud.google.com/monitoring/alerting/policies/13072502857125509824?project=cymbal-ge-hub-2026",
+      "hostname": "console.cloud.google.com",
+      "originTier": "canonical_external",
+      "allowOriginsUsed": [],
+      "pageTitle": "Policy details – Monitoring – Cymbal GE Hub – Google Cloud console",
+      "browserProduct": "Chrome/159.0.8154.58",
+      "resolvedAddresses": [
+        "172.253.124.101",
+        "2607:f8b0:4002:c10::8b",
+        "2607:f8b0:4002:c10::8a",
+        "2607:f8b0:4002:c10::65"
+      ],
+      "securityState": "secure",
+      "isSecureContext": true,
+      "nextHopProtocol": "h2",
+      "suspiciousBrowserFlags": [],
+      "visibleBlockers": [],
+      "viewportCss": "1440x810",
+      "deviceScaleFactor": 2,
+      "width": 2880,
+      "height": 1620,
+      "bytes": 199268,
+      "sha256": "015b7a7c44ff5c9f287b4f2f178b674f152719b0489bdd103be4b6c5fe6f9769",
+      "rawPixelsSha256": "0dc9d44fa4dfc190aa79cb22eda257acbd899ed7c4f628e42a4ad65ecf67347b",
+      "dHash64": "2541815531291200",
+      "meanLuma": 248.79,
+      "note": "Step 21: Live Cloud Monitoring 5xx SLO Alert Policy (Cymbal Pattern B Sovereign Silo 5xx Alert) guarding sovereign Cloud Run service"
     }
   ]
 }

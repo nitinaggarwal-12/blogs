@@ -585,7 +585,9 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
             self.assertEqual(st, 200)
             data = json.loads(raw.decode("utf-8"))
             rb_shots = data.get("runbookScreenshots") or []
-            self.assertGreaterEqual(len(rb_shots), 19, f"{slug} must expose >=19 step-by-step runbook screenshots")
+            self.assertGreaterEqual(len(rb_shots), 21, f"{slug} must expose >=21 step-by-step runbook screenshots")
+            step_nums = [int(sh.get("stepNumber", 0)) for sh in rb_shots]
+            self.assertEqual(step_nums, list(range(1, 22)), f"{slug} runbook screenshots must cover Steps 01..21 in order, got {step_nums}")
             self.assertTrue(
                 str(data.get("runbookSlidesEditUrl", "")).startswith("https://docs.google.com/presentation/d/"),
                 f"{slug} missing canonical runbookSlidesEditUrl",

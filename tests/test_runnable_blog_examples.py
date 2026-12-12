@@ -211,26 +211,37 @@ class TestRunnableBlogExamples(unittest.TestCase):
         self.assertNotIn("regulatory-compliance-check", ext_rs_ids)
         self.assertGreaterEqual(len(ext_rs_ids), 1)
 
-        # Signed ctx+jwt mint + verify + tamper + audience mismatch rejection
-        tok = m.mint_signed_context_token(
+        # Asymmetric ES256 ctx+jwt mint + verify + tamper + audience mismatch rejection
+        import base64
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import ec
+
+        priv = ec.generate_private_key(ec.SECP256R1())
+        pub_pem = priv.public_key().public_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+        signing_input, _ = m.build_es256_context_signing_input(
             tenant_id="finvault",
             user_principal="priya@finvault.example.com",
             agent_id="cymbal-enterprise-specialist",
             audience="https://spec.example.run.app",
-            signing_secret="test-signing-secret-0123456789",
+            kid="1",
         )
-        claims = m.verify_signed_context_token(
+        raw_sig = m.der_to_p1363_es256(priv.sign(signing_input.encode("ascii"), ec.ECDSA(hashes.SHA256())))
+        tok = f"{signing_input}.{base64.urlsafe_b64encode(raw_sig).rstrip(b'=').decode('ascii')}"
+        claims = m.verify_es256_context_token(
             tok,
-            signing_secret="test-signing-secret-0123456789",
+            public_key_pem=pub_pem,
             expected_audience="https://spec.example.run.app",
         )
         self.assertEqual(claims["tenant_id"], "finvault")
         with self.assertRaises(PermissionError):
-            m.verify_signed_context_token(tok + "x", signing_secret="test-signing-secret-0123456789")
+            m.verify_es256_context_token(tok + "x", public_key_pem=pub_pem)
         with self.assertRaises(PermissionError):
-            m.verify_signed_context_token(
+            m.verify_es256_context_token(
                 tok,
-                signing_secret="test-signing-secret-0123456789",
+                public_key_pem=pub_pem,
                 expected_audience="https://wrong-aud.example.run.app",
             )
 
@@ -268,10 +279,13 @@ class TestRunnableBlogExamples(unittest.TestCase):
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import ec
 
-        # 1. Zero plaintext CTX_SIGNING_SECRET in Part 3 & Part 4 Terraform
+        # 1. Zero plaintext CTX_SIGNING_SECRET / HS256 in Part 3 & Part 4 Terraform and core.py
         for stack in ("pattern-c-hybrid-psc", "decision-guide-agentic-triad"):
             tf_txt = (EXAMPLES_DIR / stack / "terraform/main.tf").read_text(encoding="utf-8")
+            core_txt = (EXAMPLES_DIR / stack / "app/core.py").read_text(encoding="utf-8")
             self.assertNotIn("CTX_SIGNING_SECRET", tf_txt, f"{stack} Terraform must not pass plaintext CTX_SIGNING_SECRET")
+            self.assertNotIn("CTX_SIGNING_SECRET", core_txt, f"{stack} core.py must not retain legacy CTX_SIGNING_SECRET")
+            self.assertNotIn("HS256", core_txt, f"{stack} core.py must not retain legacy HS256 signing")
             self.assertIn("EC_SIGN_P256_SHA256", tf_txt, f"{stack} Terraform must provision Cloud KMS ES256 key")
             self.assertIn("roles/cloudkms.publicKeyViewer", tf_txt, f"{stack} downstream verifier must use publicKeyViewer only")
 
