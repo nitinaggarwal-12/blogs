@@ -1,15 +1,16 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.0.0",
   "slug": "decision-guide-agentic-triad",
   "wsKey": "DECISION_GUIDE",
-  "title": "Part 4 \u00b7 Multi-Tenant Agentic Triad & BigQuery Token Telemetry",
-  "subtitle": "Live Connectors Baseline \u2192 Cloud Run Triad & BigQuery Zero-PII Telemetry",
-  "compositeLabel": "Automated 24fps X11 Live Capture \u00b7 Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
-  "presenterName": "AI Digital Twin \u00b7 Google Cloud",
+  "title": "Part 4 · Decision Guide & Agentic Triad: Install, A2A Card, Verify & Zero-PII FinOps",
+  "subtitle": "Live v7 Blueprint, Cloud Shell Install & 3-Service Terraform, Spec-Valid A2A Card, Signed ctx+jwt 200/403 & BigQuery Ledger",
+  "runbookSlidesUrl": "https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ",
+  "runbookSlidesLabel": "20-Slide Live Runbook",
+  "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
+  "presenterName": "AI Digital Twin · Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
-  "pacingMode": "live_x11_2beat_synchronized",
   "capturePrimitive": "ffmpeg -f x11grab -framerate 24 -draw_mouse 1",
   "approvedPlanToken": {
     "planSha256": "0d0ad2f6218678b30dcd8ed131a3c8159f990e170060bb5bdc4b88038d321c3e",
@@ -21,47 +22,47 @@
     "saasId": "GCP-TRIAD-PART4",
     "name": "Google Cloud Agentic Triad & BigQuery Telemetry",
     "origin": "https://console.cloud.google.com",
-    "mode": "BEFORE \u2192 AFTER (CONNECTORS \u2192 TRIAD)"
+    "mode": "BEFORE → AFTER (CONNECTORS → TRIAD)"
   },
   "videoUrl": "/recordings/decision-guide-agentic-triad/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/decision-guide-agentic-triad/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/decision-guide-agentic-triad/captions.vtt",
-  "videoSha256": "d77d0b95b1846b1649cc7b4d3e6698b60cec675edb773834d533ab8b9dceb7a7",
-  "videoBytes": 5456307,
+  "videoSha256": "4d69863ca075fb14b3d15c57283ed7f0a5a7675ba5331d626ecf6f261e8f1608",
+  "videoBytes": 9880314,
   "width": 1920,
   "height": 1080,
   "fps": 24,
-  "durationSec": 80.21,
+  "durationSec": 165.96,
   "contentViewportCrop": "1267:706:94:158",
-  "generatedAt": "2026-12-01T20:15:55.081Z",
+  "generatedAt": "2026-12-12T06:02:59.555Z",
   "chapters": [
     {
       "chapterNum": 1,
       "originalChapterNum": 1,
-      "id": "ch01_connectors_before_baseline",
-      "shortTitle": "Connectors BEFORE",
-      "title": "Part 4 BEFORE: Standalone Integration Connectors Catalog Baseline",
-      "surface": "Google Cloud Console \u00b7 Integration Connectors",
-      "phaseBadge": "BEFORE (POINT-TO-POINT)",
-      "displayUrl": "https://console.cloud.google.com/connectors/marketplace?project=cymbal-ge-hub-2026",
+      "id": "ch01_blueprint_and_repo_install",
+      "shortTitle": "Blueprint & Repo Install",
+      "title": "Multi-Agent A2A Triad Blueprint & Cloud Shell Repository Install",
+      "surface": "Draw.io Live Viewer · Google Cloud Shell",
+      "phaseBadge": "STEP 1 · INSTALL",
+      "displayUrl": "https://viewer.diagrams.net/?highlight=1a73e8&layers=1&nav=1&title=decision-guide-a2a-v7-topology.drawio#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",
       "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-01.png",
       "metrics": [
-        "Catalog: Standalone Integration Connectors",
-        "Pattern: Point-to-point per-endpoint setup",
-        "Project: cymbal-ge-hub-2026"
+        "Blueprint: 3-Axis Selector + A2A Orchestrator -> MCP",
+        "Installer: examples/decision-guide-agentic-triad/",
+        "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
       ],
-      "script": "Hi everyone, let's see how the Multi-Tenant Agentic Triad unifies A2A delegation, MCP tooling, and telemetry. Without A2A federation, standalone point-to-point connectors don't share governed credentials or cross-tenant visibility.",
+      "script": "Hi everyone! Let's build and test the Multi-Tenant Agentic Triad live, uniting A2A delegation, MCP tooling, and telemetry. Over in Cloud Shell, we'll inspect the starter repo, our FastAPI dependencies, and our pinned Terraform binary.",
       "beats": [
-        "Hi everyone, let's see how the Multi-Tenant Agentic Triad unifies A2A delegation, MCP tooling, and telemetry.",
-        "Without A2A federation, standalone point-to-point connectors don't share governed credentials or cross-tenant visibility."
+        "Hi everyone! Let's build and test the Multi-Tenant Agentic Triad live, uniting A2A delegation, MCP tooling, and telemetry.",
+        "Over in Cloud Shell, we'll inspect the starter repo, our FastAPI dependencies, and our pinned Terraform binary."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        9.25,
+        8.417
       ],
       "startSec": 0,
-      "endSec": 20.053,
-      "durationSec": 20.053,
+      "endSec": 17.583,
+      "durationSec": 17.583,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -80,7 +81,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "18.27",
           "-c:v",
           "libx264",
           "-preset",
@@ -89,51 +90,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws5/work/screen_01.mp4"
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_01.mp4"
         ],
-        "ffmpegPid": 442487,
-        "startedAtIso": "2026-11-22T07:17:09.579Z",
-        "stoppedAtIso": "2026-11-22T07:17:30.424Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws5/work/screen_01.mp4",
-        "rawScreenSha256": "939a245ea50ec31e256417586a9a01ef1e5f88fab4b82b6f13dc0ce51e2741cf",
-        "rawScreenBytes": 1184783,
+        "ffmpegPid": 2939978,
+        "startedAtIso": "2026-12-12T05:57:01.837Z",
+        "stoppedAtIso": "2026-12-12T05:57:20.363Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_01.mp4",
+        "rawScreenSha256": "1febbff791b5b0b140a675b079bd3ab749ace06ef68358ffa7da37e471039266",
+        "rawScreenBytes": 194710,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 18.29
         }
       }
     },
     {
       "chapterNum": 2,
       "originalChapterNum": 2,
-      "id": "ch02_cloudrun_after_agentic_triad",
-      "shortTitle": "Cloud Run Triad AFTER",
-      "title": "Part 4 AFTER: Unified Cloud Run A2A Orchestrator, Specialist & MCP Gateway",
-      "surface": "Google Cloud Console \u00b7 Cloud Run",
-      "phaseBadge": "AFTER (AGENTIC TRIAD)",
-      "displayUrl": "https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026",
+      "id": "ch02_terraform_triad_and_validate",
+      "shortTitle": "Terraform 3-SA Triad",
+      "title": "Terraform 3-Service Least-Privilege IAM & Zero-PII BigQuery Validation",
+      "surface": "Google Cloud Shell · Terraform v1.9.8",
+      "phaseBadge": "STEP 2 · SETUP & CONFIG",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-02.png",
       "metrics": [
-        "Services: a2a-orch, a2a-spec, mcp-gw (2590db)",
-        "Security: Require IAM authentication",
-        "Handoffs: Signed identity token enforcement"
+        "IAM: 3 distinct least-privilege SAs + hop-by-hop invoker",
+        "Ledger: BigQuery otel_finops_chargeback (Zero-PII)",
+        "Check: terraform init & validate PASS"
       ],
-      "script": "Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services. Every agent-to-agent handoff validates signed identity tokens before invoking downstream Model Context Protocol tools.",
+      "script": "Here's the Terraform stack declaring three separate service accounts plus our hashed BigQuery FinOps chargeback table. Next we'll run Terraform init and validate so we know every IAM binding and schema is rock solid.",
       "beats": [
-        "Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services.",
-        "Every agent-to-agent handoff validates signed identity tokens before invoking downstream Model Context Protocol tools."
+        "Here's the Terraform stack declaring three separate service accounts plus our hashed BigQuery FinOps chargeback table.",
+        "Next we'll run Terraform init and validate so we know every IAM binding and schema is rock solid."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        7.792,
+        7.708
       ],
-      "startSec": 20.053,
-      "endSec": 40.106,
-      "durationSec": 20.053,
+      "startSec": 17.583,
+      "endSec": 32.875,
+      "durationSec": 15.292,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -152,7 +153,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "16.1",
           "-c:v",
           "libx264",
           "-preset",
@@ -161,51 +162,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws5/work/screen_02.mp4"
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_02.mp4"
         ],
-        "ffmpegPid": 394323,
-        "startedAtIso": "2026-11-22T07:03:33.269Z",
-        "stoppedAtIso": "2026-11-22T07:03:54.118Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws5/work/screen_02.mp4",
-        "rawScreenSha256": "9e73d1b660d403664c2304b2973428b5dea23841f53a2e084f3acbcbc99305dd",
-        "rawScreenBytes": 463015,
+        "ffmpegPid": 2942055,
+        "startedAtIso": "2026-12-12T05:57:32.126Z",
+        "stoppedAtIso": "2026-12-12T05:57:48.419Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_02.mp4",
+        "rawScreenSha256": "61cb3e2738756ce0743e8defb0b4afebe1827d7d3b252e52c24005971d784525",
+        "rawScreenBytes": 217225,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 16.13
         }
       }
     },
     {
       "chapterNum": 3,
       "originalChapterNum": 3,
-      "id": "ch03_bigquery_finops_live_rows",
-      "shortTitle": "BigQuery Telemetry Rows",
-      "title": "BigQuery Zero-PII Telemetry Ledger: Live 200 vs. 403 Rows & Prompt Hashes",
-      "surface": "Google Cloud Console \u00b7 BigQuery Studio",
-      "phaseBadge": "ZERO-PII LEDGER",
-      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026",
+      "id": "ch03_live_deploy_and_triad_services",
+      "shortTitle": "Deploy & Triad Services",
+      "title": "One-Command deploy.sh Receipt & 3 Authenticated Cloud Run Services",
+      "surface": "Google Cloud Shell · Cloud Run Gen2",
+      "phaseBadge": "STEP 3 · DEPLOY & CONFIG",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-03.png",
       "metrics": [
-        "Table: cymbal_triad_finops_2590db.otel_finops_chargeback",
-        "Privacy: SHA-256 prompt hashes (0 plaintext PII)",
-        "Outcomes: FinVault 200 vs. RetailStream 403"
+        "Script: ./deploy.sh (Build + Apply 3 Cloud Run Gen2)",
+        "Services: cymbal-p4-{a2a-orch,a2a-spec,mcp-gw}",
+        "Security: Require IAM authentication on every hop"
       ],
-      "script": "In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII. You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden.",
+      "script": "Our automated deploy script builds the triad image and rolls out the orchestrator, specialist, and MCP tool gateway. Over in Cloud Run, you'll see all three authenticated services running on second-generation sandboxes with strict invoker bindings.",
       "beats": [
-        "In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII.",
-        "You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden."
+        "Our automated deploy script builds the triad image and rolls out the orchestrator, specialist, and MCP tool gateway.",
+        "Over in Cloud Run, you'll see all three authenticated services running on second-generation sandboxes with strict invoker bindings."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        7.708,
+        9.334
       ],
-      "startSec": 40.106,
-      "endSec": 60.159,
-      "durationSec": 20.053,
+      "startSec": 32.875,
+      "endSec": 49.708,
+      "durationSec": 16.833,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -224,7 +225,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "17.64",
           "-c:v",
           "libx264",
           "-preset",
@@ -233,51 +234,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws5/work/screen_03.mp4"
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_03.mp4"
         ],
-        "ffmpegPid": 1212571,
-        "startedAtIso": "2026-11-23T05:01:33.131Z",
-        "stoppedAtIso": "2026-11-23T05:01:53.968Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws5/work/screen_03.mp4",
-        "rawScreenSha256": "a7257e6d4d061086d03c99867d31f57d94a28a0db6dc23c79928b98afc943c58",
-        "rawScreenBytes": 253345,
+        "ffmpegPid": 2945145,
+        "startedAtIso": "2026-12-12T05:58:09.527Z",
+        "stoppedAtIso": "2026-12-12T05:58:27.372Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_03.mp4",
+        "rawScreenSha256": "e139be0e3dbccadfc7da23317a911dc44d42fe3d8c16a96f799ad5b1634444e2",
+        "rawScreenBytes": 353210,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 17.67
         }
       }
     },
     {
       "chapterNum": 4,
       "originalChapterNum": 4,
-      "id": "ch04_bigquery_finops_schema",
-      "shortTitle": "BigQuery Telemetry Schema",
-      "title": "BigQuery Telemetry Schema: Token Counters & Per-Tenant Attribution",
-      "surface": "Google Cloud Console \u00b7 BigQuery Table",
-      "phaseBadge": "TOKEN ATTRIBUTION",
-      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&p=cymbal-ge-hub-2026&d=cymbal_triad_finops_2590db&t=otel_finops_chargeback&page=table",
+      "id": "ch04_a2a_agent_card_discovery",
+      "shortTitle": "A2A AgentCard Discovery",
+      "title": "Spec-Valid A2A /.well-known/agent-card.json & Extended Card Auth",
+      "surface": "Google Cloud Shell · Live A2A Discovery",
+      "phaseBadge": "STEP 4 · A2A SPEC CARD",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-04.png",
       "metrics": [
-        "Columns: cached_tokens, dynamic_tokens, tenant_id",
-        "Governance: mcp_tool & http_status attribution",
-        "Dataset: cymbal_triad_finops_2590db"
+        "Public Card: /.well-known/agent-card.json (0 leaks)",
+        "Auth: OIDC Bearer + signed X-Tenant-Context ctx+jwt",
+        "Extended Card: FinVault tenant-scoped skills (200)"
       ],
-      "script": "Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant usage attribution. That's how security teams audit per-tenant AI usage in one governed table. Thanks for watching.",
+      "script": "Calling the well-known Agent Card endpoint returns clean A2A metadata with security schemes and zero leaked tenant names. Only after verifying a caller's identity token does the extended card reveal tenant-scoped skills cleanly.",
       "beats": [
-        "Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant usage attribution.",
-        "That's how security teams audit per-tenant AI usage in one governed table. Thanks for watching."
+        "Calling the well-known Agent Card endpoint returns clean A2A metadata with security schemes and zero leaked tenant names.",
+        "Only after verifying a caller's identity token does the extended card reveal tenant-scoped skills cleanly."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        9.375,
+        7.958
       ],
-      "startSec": 60.159,
-      "endSec": 80.212,
-      "durationSec": 20.053,
+      "startSec": 49.708,
+      "endSec": 66.833,
+      "durationSec": 17.125,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -296,7 +297,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "17.93",
           "-c:v",
           "libx264",
           "-preset",
@@ -305,21 +306,453 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws5/work/screen_04.mp4"
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_04.mp4"
         ],
-        "ffmpegPid": 401655,
-        "startedAtIso": "2026-11-22T07:04:37.858Z",
-        "stoppedAtIso": "2026-11-22T07:04:58.692Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws5/work/screen_04.mp4",
-        "rawScreenSha256": "f8da3e6ad840e69e5dc0c695649af89a423ebf371e61eeb9062f87e9c3ef5f9a",
-        "rawScreenBytes": 275601,
+        "ffmpegPid": 2946481,
+        "startedAtIso": "2026-12-12T05:58:40.311Z",
+        "stoppedAtIso": "2026-12-12T05:58:58.436Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_04.mp4",
+        "rawScreenSha256": "2331554425981f057e18e4114818d975e6abc77d09be1ccdf880cd7e68f16e0e",
+        "rawScreenBytes": 259470,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 17.96
+        }
+      }
+    },
+    {
+      "chapterNum": 5,
+      "originalChapterNum": 5,
+      "id": "ch05_eval_suite_and_live_verify",
+      "shortTitle": "Evals & Live verify.sh",
+      "title": "Runnable Stack Security Tests & Live ./verify.sh (200 vs. 403 Proof)",
+      "surface": "Google Cloud Shell · Live Test Suite",
+      "phaseBadge": "STEP 5 · VERIFY & EVALS",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
+      "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-05.png",
+      "metrics": [
+        "Regression: Non-root Docker + OIDC + zero leaks PASS",
+        "FinVault: Signed ctx+jwt -> MCP HTTP 200 ALLOW",
+        "RetailStream: Cross-tenant probe -> HTTP 403 DENY"
+      ],
+      "script": "Next, we'll run our automated stack regression tests locking non-root containers, cryptographic OIDC checks, and zero hardcoded IDs. Then our live verify script proves FinVault invokes its wire ledger cleanly while RetailStream hits HTTP 403 immediately.",
+      "beats": [
+        "Next, we'll run our automated stack regression tests locking non-root containers, cryptographic OIDC checks, and zero hardcoded IDs.",
+        "Then our live verify script proves FinVault invokes its wire ledger cleanly while RetailStream hits HTTP 403 immediately."
+      ],
+      "beatDurations": [
+        7.458,
+        8.459
+      ],
+      "startSec": 66.833,
+      "endSec": 82.542,
+      "durationSec": 15.708,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "16.52",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_05.mp4"
+        ],
+        "ffmpegPid": 2949281,
+        "startedAtIso": "2026-12-12T05:59:14.906Z",
+        "stoppedAtIso": "2026-12-12T05:59:31.614Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_05.mp4",
+        "rawScreenSha256": "5617bfc065a431a6d7249a58968f57db7be9de46fd63a2b942e9c65377af10e9",
+        "rawScreenBytes": 275782,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 16.54
+        }
+      }
+    },
+    {
+      "chapterNum": 6,
+      "originalChapterNum": 6,
+      "id": "ch06_connectors_before_baseline",
+      "shortTitle": "Connectors BEFORE",
+      "title": "Triad BEFORE: Standalone Integration Connectors Point-to-Point Baseline",
+      "surface": "Google Cloud Console · Integration Connectors",
+      "phaseBadge": "BEFORE (POINT-TO-POINT)",
+      "displayUrl": "https://console.cloud.google.com/connectors/marketplace?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-06.png",
+      "metrics": [
+        "Catalog: Standalone Integration Connectors",
+        "Pattern: Point-to-point per-endpoint setup",
+        "Gap: No shared A2A identity or FinOps ledger"
+      ],
+      "script": "Before adopting the Agentic Triad, standalone point-to-point connectors force separate credentials and manual per-endpoint setup. Without centralized A2A federation, security teams don't get unified token delegation or cross-tenant audit visibility.",
+      "beats": [
+        "Before adopting the Agentic Triad, standalone point-to-point connectors force separate credentials and manual per-endpoint setup.",
+        "Without centralized A2A federation, security teams don't get unified token delegation or cross-tenant audit visibility."
+      ],
+      "beatDurations": [
+        8.958,
+        8.75
+      ],
+      "startSec": 82.542,
+      "endSec": 100.042,
+      "durationSec": 17.5,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "18.31",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_06.mp4"
+        ],
+        "ffmpegPid": 2951405,
+        "startedAtIso": "2026-12-12T05:59:51.890Z",
+        "stoppedAtIso": "2026-12-12T06:00:10.398Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_06.mp4",
+        "rawScreenSha256": "5fe1db98ae2bba5adf9ef2a730fb1ed398f1a40a8965aa9deb343cb69f4c79b2",
+        "rawScreenBytes": 1228892,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 18.33
+        }
+      }
+    },
+    {
+      "chapterNum": 7,
+      "originalChapterNum": 7,
+      "id": "ch07_cloudrun_triad_iam_handoff",
+      "shortTitle": "Cloud Run Triad AFTER",
+      "title": "Triad AFTER: Authenticated Orchestrator, Specialist & MCP Tool Gateway",
+      "surface": "Google Cloud Console · Cloud Run",
+      "phaseBadge": "AFTER (AGENTIC TRIAD)",
+      "displayUrl": "https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-07.png",
+      "metrics": [
+        "Services: cymbal-p4-{a2a-orch,a2a-spec,mcp-gw}",
+        "Security: Require IAM authentication",
+        "Handoffs: Cryptographic OIDC + signed ctx+jwt"
+      ],
+      "script": "Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services. Every agent-to-agent handoff verifies signed identity tokens before invoking downstream Model Context Protocol tools.",
+      "beats": [
+        "Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services.",
+        "Every agent-to-agent handoff verifies signed identity tokens before invoking downstream Model Context Protocol tools."
+      ],
+      "beatDurations": [
+        7.542,
+        8.541
+      ],
+      "startSec": 100.042,
+      "endSec": 115.917,
+      "durationSec": 15.875,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "16.68",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_07.mp4"
+        ],
+        "ffmpegPid": 2984233,
+        "startedAtIso": "2026-12-12T06:00:33.966Z",
+        "stoppedAtIso": "2026-12-12T06:00:50.901Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_07.mp4",
+        "rawScreenSha256": "c551b76e3a0fb68c18bc7c47c5e63532771506910372523b1bc2651255171ec6",
+        "rawScreenBytes": 393892,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 16.71
+        }
+      }
+    },
+    {
+      "chapterNum": 8,
+      "originalChapterNum": 8,
+      "id": "ch08_bigquery_finops_live_rows",
+      "shortTitle": "BigQuery Telemetry Rows",
+      "title": "BigQuery Zero-PII Telemetry Ledger: Live 200 vs. 403 Rows & Prompt Hashes",
+      "surface": "Google Cloud Console · BigQuery Studio",
+      "phaseBadge": "ZERO-PII LEDGER",
+      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-08.png",
+      "metrics": [
+        "Table: cymbal_triad_finops_aa3a4d.otel_finops_chargeback",
+        "Privacy: SHA-256 prompt hashes (0 plaintext PII)",
+        "Outcomes: FinVault 200 vs. RetailStream 403"
+      ],
+      "script": "In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII. You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes log HTTP 403 denials.",
+      "beats": [
+        "In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII.",
+        "You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes log HTTP 403 denials."
+      ],
+      "beatDurations": [
+        8.625,
+        8.625
+      ],
+      "startSec": 115.917,
+      "endSec": 132.958,
+      "durationSec": 17.042,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "17.85",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_08.mp4"
+        ],
+        "ffmpegPid": 3015123,
+        "startedAtIso": "2026-12-12T06:01:11.264Z",
+        "stoppedAtIso": "2026-12-12T06:01:29.308Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_08.mp4",
+        "rawScreenSha256": "9d3337cd09f04b8fbab8e4bafbbef2716b916a105dfd23004645b9df5c46ea38",
+        "rawScreenBytes": 312189,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 17.88
+        }
+      }
+    },
+    {
+      "chapterNum": 9,
+      "originalChapterNum": 9,
+      "id": "ch09_bigquery_finops_schema",
+      "shortTitle": "BigQuery FinOps Schema",
+      "title": "BigQuery Telemetry Schema: Cached Token Counters & Tenant Attribution",
+      "surface": "Google Cloud Console · BigQuery Table",
+      "phaseBadge": "TOKEN ATTRIBUTION",
+      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-hub-2026&p=cymbal-ge-hub-2026&d=cymbal_triad_finops_aa3a4d&t=otel_finops_chargeback&page=table",
+      "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-09.png",
+      "metrics": [
+        "Columns: input_tokens, cached_tokens, tenant_id",
+        "Governance: agent_id, mcp_tool & http_status",
+        "Dataset: cymbal_triad_finops_aa3a4d (US)"
+      ],
+      "script": "Inspecting the BigQuery schema confirms cached token counters, input token usage, and per-tenant chargeback columns. That's how platform teams track exact multi-agent AI spend and security outcomes inside one governed table.",
+      "beats": [
+        "Inspecting the BigQuery schema confirms cached token counters, input token usage, and per-tenant chargeback columns.",
+        "That's how platform teams track exact multi-agent AI spend and security outcomes inside one governed table."
+      ],
+      "beatDurations": [
+        8.458,
+        8.375
+      ],
+      "startSec": 132.958,
+      "endSec": 149.583,
+      "durationSec": 16.625,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "17.43",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_09.mp4"
+        ],
+        "ffmpegPid": 3017237,
+        "startedAtIso": "2026-12-12T06:01:43.691Z",
+        "stoppedAtIso": "2026-12-12T06:02:01.316Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_09.mp4",
+        "rawScreenSha256": "88bd3017a9ae386137f10d5272f7bf793c743cf1d4201f74482607c07d87f03b",
+        "rawScreenBytes": 334303,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 17.46
+        }
+      }
+    },
+    {
+      "chapterNum": 10,
+      "originalChapterNum": 10,
+      "id": "ch10_triad_audit_logs_and_teardown",
+      "shortTitle": "Audit Logs & Teardown",
+      "title": "Cloud Logging A2A/MCP Audit Trail & Clean ./destroy.sh Teardown",
+      "surface": "Google Cloud Console · Logging & Cloud Shell",
+      "phaseBadge": "AUDIT & TEARDOWN",
+      "displayUrl": "https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-p4-a2a-orch-aa3a4d%22;startTime=2026-11-17T05%3A56%3A22.709Z?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-10.png",
+      "metrics": [
+        "Logging: End-to-end A2A & MCP call audit spans",
+        "Cleanup: ./destroy.sh Terraform teardown ready",
+        "Decision: Pool (A) -> Hybrid (C) -> Silo (B)"
+      ],
+      "script": "Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors. When you finish testing, a clean destroy script removes all three services safely. Thanks for watching.",
+      "beats": [
+        "Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors.",
+        "When you finish testing, a clean destroy script removes all three services safely. Thanks for watching."
+      ],
+      "beatDurations": [
+        8.958,
+        7.542
+      ],
+      "startSec": 149.583,
+      "endSec": 165.958,
+      "durationSec": 16.375,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "17.1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_10.mp4"
+        ],
+        "ffmpegPid": 3021674,
+        "startedAtIso": "2026-12-12T06:02:24.294Z",
+        "stoppedAtIso": "2026-12-12T06:02:41.600Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_10.mp4",
+        "rawScreenSha256": "f199be3cf0c25a8acdb4b4f683c9dba8dad537a4bfd2634771583d28472d7ec4",
+        "rawScreenBytes": 444653,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 17.13
         }
       }
     }

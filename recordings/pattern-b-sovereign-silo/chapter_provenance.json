@@ -1,57 +1,102 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "pattern-b-sovereign-silo",
-  "generatedAt": "2026-12-01T19:45:20.223Z",
+  "generatedAt": "2026-12-12T04:42:33.420Z",
   "poster": {
     "pathRel": "recordings/pattern-b-sovereign-silo/meet_recording_poster.jpg",
-    "sha256": "4658ada8cf178b59be44e58fa58f1ebacba92e541dda322a1227a7ecba19bcfc",
-    "bytes": 216364,
+    "sha256": "a35a4cf32223da11c2b4a3cf5cb0a783c8608747d2db40ec17882ac2ab74095b",
+    "bytes": 220719,
     "width": 1920,
     "height": 1080
   },
   "chapters": [
     {
       "chapterNum": 1,
-      "id": "ch01_sovereign_vpc_and_cloudrun",
+      "id": "ch01_blueprint_and_repo_install",
       "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-01.png",
-      "sha256": "40afcd7ee05f9acef62e64e5ec48fe046d3541dac2b743353d6c58c781f143ff",
-      "bytes": 298530,
+      "sha256": "9ae7df5c914db528df333c3e492c01de0b1b96a0339c53ce177c498fc7743bba",
+      "bytes": 337231,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 2,
-      "id": "ch02_kms_cmek_side_by_side",
+      "id": "ch02_terraform_silo_and_validate",
       "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-02.png",
-      "sha256": "2b1bd408ab836fb3add2bf888a9ac706c046852204eabf808c190790ceca5730",
-      "bytes": 245127,
+      "sha256": "0732d5781a49706bbbfc50cd17eb04384a5b4f298c37ddbf4daa58c2b9153fb5",
+      "bytes": 211505,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 3,
-      "id": "ch03_bigquery_cmek_before_decrypted",
+      "id": "ch03_live_deploy_and_cloudrun_vpc",
       "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-03.png",
-      "sha256": "e735e33e5e353104cf43d098ea4c65d36a6b47413e00c27f384b4775799cf096",
-      "bytes": 236575,
+      "sha256": "b43f4c33c68c8656f4648c475ac32b3f5ad5aef487ed4b82383065410e51c589",
+      "bytes": 222701,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 4,
-      "id": "ch04_bigquery_cmek_after_revoked",
+      "id": "ch04_sovereign_vpc_and_kms_keyring",
       "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-04.png",
-      "sha256": "47fe20fe405bb28cb3a44bfc4c374fe902630cd4b5a366c05c1feca821ae015a",
-      "bytes": 204638,
+      "sha256": "9c9d1a1a0bc5ae5695bfda9cac59694a225c48d4b45f0980531987f9ef38333b",
+      "bytes": 187354,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 5,
-      "id": "ch05_kms_signing_and_cmek_gcs",
+      "id": "ch05_unit_silo_tests_and_live_verify",
       "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-05.png",
-      "sha256": "6879dff147364356cc1ea3e99c4953f82fa0582fd65009f1ff062be4a30f054c",
-      "bytes": 235195,
+      "sha256": "027e4d3cb12f38e7523997cbfaf6d07362a87e3407b6f8c16e9548f99de747f8",
+      "bytes": 234295,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 6,
+      "id": "ch06_kms_available_vs_revoked",
+      "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-06.png",
+      "sha256": "e585017c43e75eca54b19f9d6f11d1bf48fb3074bcca1f362c8718173b9056b9",
+      "bytes": 254019,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 7,
+      "id": "ch07_bigquery_cmek_before_decrypted",
+      "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-07.png",
+      "sha256": "b240ca48c860a31a3cf57262d8805b622874a96dd47483097c729b65195ebcf2",
+      "bytes": 300976,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 8,
+      "id": "ch08_bigquery_cmek_after_revoked",
+      "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-08.png",
+      "sha256": "ab5b786d12307eef2c27011e48049f7f81e03c4e8d8dd483a98a15ac20e0a041",
+      "bytes": 273373,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 9,
+      "id": "ch09_kms_signing_and_cmek_gcs",
+      "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-09.png",
+      "sha256": "812435ea943929b4cd0b5aae0b6647d622ecaa4cbadccccf2a145a2839ce3f2f",
+      "bytes": 262724,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 10,
+      "id": "ch10_silo_audit_logs_and_teardown",
+      "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-10.png",
+      "sha256": "beb56e8b11af13bf8d26f3279a0c0fc8e3f6695241ab35317eeecf951ba83a58",
+      "bytes": 367670,
       "width": 1280,
       "height": 800
     }

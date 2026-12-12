@@ -1,48 +1,102 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "decision-guide-agentic-triad",
-  "generatedAt": "2026-12-01T20:15:55.075Z",
+  "generatedAt": "2026-12-12T06:02:59.542Z",
   "poster": {
     "pathRel": "recordings/decision-guide-agentic-triad/meet_recording_poster.jpg",
-    "sha256": "772fe8166104e5a4aef8f1934290e139e59730c49cfcdf2eb03957295e2a1cf4",
-    "bytes": 279093,
+    "sha256": "e92ff875ffb5dba9534affc86ac4e4259d2271673057252162b1e72e6185c42a",
+    "bytes": 221034,
     "width": 1920,
     "height": 1080
   },
   "chapters": [
     {
       "chapterNum": 1,
-      "id": "ch01_connectors_before_baseline",
+      "id": "ch01_blueprint_and_repo_install",
       "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-01.png",
-      "sha256": "99433fe52d1dadf3ba74889407fb12ed3fa8b256dd30754d444191e34e0a0b9c",
-      "bytes": 360736,
+      "sha256": "6d25b50afb44e776a3784801dd0640496621e46c66a0b340d40183ffb8b41a12",
+      "bytes": 321979,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 2,
-      "id": "ch02_cloudrun_after_agentic_triad",
+      "id": "ch02_terraform_triad_and_validate",
       "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-02.png",
-      "sha256": "f7fc29b935737a2f12b9724a707f77993f17c83164b307c1d7e2f1806f25eb9c",
-      "bytes": 234777,
+      "sha256": "e5bd46f886637e223f5465279edd436075aef8fd397fd4d791d1e297a15b6524",
+      "bytes": 254958,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 3,
-      "id": "ch03_bigquery_finops_live_rows",
+      "id": "ch03_live_deploy_and_triad_services",
       "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-03.png",
-      "sha256": "a062cb8828e21ed019e84732819b8988fdcbe3dc099c970e9522c1187aef2981",
-      "bytes": 242920,
+      "sha256": "57585901d5ee9c830c22321d4a76735d945a6dba7a72a5bc9306c2dfa0c8dfdf",
+      "bytes": 249980,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 4,
-      "id": "ch04_bigquery_finops_schema",
+      "id": "ch04_a2a_agent_card_discovery",
       "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-04.png",
-      "sha256": "9fc3d974f416edf0ad258ac2234b9aefa3ec7cd3a88a64a1520f675e744fdaae",
-      "bytes": 255263,
+      "sha256": "fdeb23e7fd797dc6867fcc82ab4ec41bd8c712c0750e2fd28350e31822f042af",
+      "bytes": 194710,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 5,
+      "id": "ch05_eval_suite_and_live_verify",
+      "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-05.png",
+      "sha256": "c19fd2d91d52c120d3d609289ee02bcf6bd2143df15eb1a98ae7667a6e08f63b",
+      "bytes": 263079,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 6,
+      "id": "ch06_connectors_before_baseline",
+      "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-06.png",
+      "sha256": "a9db8bc1db1325601c046d6dfcd65093f97f84a1de5ff2874ae6f3bf8da2bb8c",
+      "bytes": 396240,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 7,
+      "id": "ch07_cloudrun_triad_iam_handoff",
+      "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-07.png",
+      "sha256": "cb1e8feb7f65529d1178f1ba7a9692ddeb2d7227da59cb00c0cb7207775cf4e5",
+      "bytes": 392990,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 8,
+      "id": "ch08_bigquery_finops_live_rows",
+      "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-08.png",
+      "sha256": "1772ae8ad0a9b01fc037db02021dbc6c3e28b0ac03e4701ca61433cd6f822964",
+      "bytes": 310476,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 9,
+      "id": "ch09_bigquery_finops_schema",
+      "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-09.png",
+      "sha256": "a86baf8e965b426fa6c04f1647d8bb837a220c88df9689a72891310b7ba67dd2",
+      "bytes": 282240,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 10,
+      "id": "ch10_triad_audit_logs_and_teardown",
+      "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-10.png",
+      "sha256": "9b0006b529f946c5bdddfddf6c00d9f8bff3f58f5e8b00342db189c35b0f730c",
+      "bytes": 352419,
       "width": 1280,
       "height": 800
     }

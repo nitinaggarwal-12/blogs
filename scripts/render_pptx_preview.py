@@ -214,7 +214,7 @@ def _cust_geom_svg(sppr, x, y, w, h, flip_h, flip_v, fill, ln):
     )
 
 
-def render_slide(zf, slide_path, rels, out_html):
+def render_slide(zf, slide_path, rels, out_html, slide_w_px=1280.0, slide_h_px=720.0):
     root = ET.fromstring(zf.read(slide_path))
     bg = root.find("p:cSld/p:bg", NS)
     bg_color = "#ffffff"
@@ -397,9 +397,12 @@ def render_slide(zf, slide_path, rels, out_html):
             )
         else:
             ordered.append(i)
+    scale_x = 1280.0 / max(1.0, slide_w_px)
+    scale_y = 720.0 / max(1.0, slide_h_px)
+    scale_css = f"transform:scale({scale_x:.6f},{scale_y:.6f});transform-origin:0 0;" if (abs(scale_x - 1.0) > 0.005 or abs(scale_y - 1.0) > 0.005) else ""
     doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"/><style>
     html,body{{margin:0;padding:0;width:1280px;height:720px;overflow:hidden;background:{bg_color};font-family:Arial,Helvetica,sans-serif}}
-    .slide{{position:relative;width:1280px;height:720px;background:{bg_color}}}
+    .slide{{position:relative;width:{slide_w_px:.1f}px;height:{slide_h_px:.1f}px;background:{bg_color};{scale_css}}}
     .sp,.pic,.tbl{{position:absolute;box-sizing:border-box}}
     .pic{{object-fit:contain}}
     </style></head><body><div class="slide">{"".join(ordered)}</div></body></html>"""
@@ -421,6 +424,9 @@ def main():
 
     with zipfile.ZipFile(pptx_path) as zf:
         pres = ET.fromstring(zf.read("ppt/presentation.xml"))
+        sld_sz = pres.find("p:sldSz", NS)
+        slide_w_px = emu_px(sld_sz.get("cx", "12192000")) if sld_sz is not None else 1280.0
+        slide_h_px = emu_px(sld_sz.get("cy", "6858000")) if sld_sz is not None else 720.0
         pres_rels = ET.fromstring(zf.read("ppt/_rels/presentation.xml.rels"))
         rid_to_target = {r.get("Id"): r.get("Target") for r in pres_rels}
         slide_ids = pres.find("p:sldIdLst", NS)
@@ -436,7 +442,7 @@ def main():
             if rels_path in zf.namelist():
                 rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(zf.read(rels_path))}
             out_html = tmp / f"slide_{idx:02d}.html"
-            render_slide(zf, slide_path, rels, out_html)
+            render_slide(zf, slide_path, rels, out_html, slide_w_px=slide_w_px, slide_h_px=slide_h_px)
             rendered.append((idx, out_html))
 
     node_script = Path(__file__).resolve().parent / "screenshot_html_dir.mjs"

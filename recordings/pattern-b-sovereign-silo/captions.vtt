@@ -1,41 +1,81 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.030
-AI Digital Twin · Google Cloud: Hi everyone, let's walk through Pattern B dedicated sovereign silos for regulated workloads live on Google Cloud.
+00:00:00.000 --> 00:00:08.083
+AI Digital Twin · Google Cloud: Hi everyone! Let's build and test Pattern B sovereign silos live, starting from our isolated architecture blueprint.
 
 2
-00:00:10.030 --> 00:00:20.053
-AI Digital Twin · Google Cloud: Here's dedicated Cloud Run compute deployed alongside an isolated sovereign VPC network and customer-managed key boundaries.
+00:00:08.083 --> 00:00:16.667
+AI Digital Twin · Google Cloud: Over in Cloud Shell, we'll inspect the sovereign starter repo, our FastAPI dependencies, and our pinned Terraform binary.
 
 3
-00:00:20.053 --> 00:00:30.083
-AI Digital Twin · Google Cloud: Inside Cloud KMS, every sovereign vault binds to a dedicated symmetric encryption key controlled by the customer.
+00:00:16.667 --> 00:00:25.334
+AI Digital Twin · Google Cloud: Here's the Terraform stack provisioning a dedicated VPC, a customer-managed encryption key, and encrypted BigQuery and storage vaults.
 
 4
-00:00:30.083 --> 00:00:40.106
-AI Digital Twin · Google Cloud: You'll see FinVault remains available while the revoked MedCore key is disabled for instant cryptographic lockout.
+00:00:25.334 --> 00:00:33.250
+AI Digital Twin · Google Cloud: Before deploying anything, we'll run Terraform init and validate so we know every sovereign policy is rock solid.
 
 5
-00:00:40.106 --> 00:00:50.136
-AI Digital Twin · Google Cloud: While the FinVault encryption key stays enabled, querying the sovereign BigQuery vault decrypts regulatory records cleanly.
+00:00:33.250 --> 00:00:41.667
+AI Digital Twin · Google Cloud: Now our automated deploy script builds the silo container, applies Terraform, and seeds encrypted records into BigQuery and storage.
 
 6
-00:00:50.136 --> 00:01:00.159
-AI Digital Twin · Google Cloud: We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional sovereign project.
+00:00:41.667 --> 00:00:51.458
+AI Digital Twin · Google Cloud: Inside Cloud Run, you'll see Direct VPC egress, our CMEK key reference, and isolated concurrency pinned onto dedicated sandboxes.
 
 7
-00:01:00.159 --> 00:01:10.189
-AI Digital Twin · Google Cloud: Now let's query the sovereign vault backed by the disabled MedCore key to test live cryptographic revocation.
+00:00:51.458 --> 00:00:58.833
+AI Digital Twin · Google Cloud: Inspecting the sovereign VPC shows a private subnet with Private Google Access enabled and zero shared tenant routing.
 
 8
-00:01:10.189 --> 00:01:20.212
-AI Digital Twin · Google Cloud: BigQuery fails closed with a Cloud KMS disabled error, so encrypted tenant records can't be read anymore.
+00:00:58.833 --> 00:01:07.208
+AI Digital Twin · Google Cloud: Over in Cloud KMS, this dedicated keyring holds the customer-managed key protecting both BigQuery and storage artifacts.
 
 9
-00:01:20.212 --> 00:01:30.242
-AI Digital Twin · Google Cloud: In the sovereign silo project, our asymmetric Cloud KMS signing key stands ready to sign high-trust agent actions.
+00:01:07.208 --> 00:01:15.958
+AI Digital Twin · Google Cloud: Next, we'll run six automated silo tests proving mTLS pinning, Principal Access Boundaries, and perimeter exfiltration blocks.
 
 10
-00:01:30.242 --> 00:01:40.265
-AI Digital Twin · Google Cloud: Paired with our CMEK Cloud Storage vault, every artifact stays private and fail-closed. Thanks for watching.
+00:01:15.958 --> 00:01:23.750
+AI Digital Twin · Google Cloud: Then our live verify script disables the customer encryption key, triggers HTTP 423 lockout immediately, and cleanly restores access.
+
+11
+00:01:23.750 --> 00:01:30.958
+AI Digital Twin · Google Cloud: Inside Cloud KMS, you can compare an active sovereign encryption key directly alongside a revoked customer key.
+
+12
+00:01:30.958 --> 00:01:39.792
+AI Digital Twin · Google Cloud: FinVault's key stays enabled for live operations while MedCore's disabled key enforces an instant cryptographic kill-switch.
+
+13
+00:01:39.792 --> 00:01:47.709
+AI Digital Twin · Google Cloud: While FinVault's encryption key stays enabled, querying their sovereign BigQuery vault decrypts regulatory records cleanly.
+
+14
+00:01:47.709 --> 00:01:55.167
+AI Digital Twin · Google Cloud: We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional project.
+
+15
+00:01:55.167 --> 00:02:03.292
+AI Digital Twin · Google Cloud: Now watch what happens when we query the sovereign vault backed by MedCore's disabled encryption key.
+
+16
+00:02:03.292 --> 00:02:10.833
+AI Digital Twin · Google Cloud: BigQuery fails closed with a Cloud KMS disabled error, so encrypted customer records can't be read anymore.
+
+17
+00:02:10.833 --> 00:02:18.208
+AI Digital Twin · Google Cloud: In the sovereign project, our asymmetric Cloud KMS signing key cryptographically signs high-trust agent actions and audit proofs.
+
+18
+00:02:18.208 --> 00:02:25.750
+AI Digital Twin · Google Cloud: Over in Cloud Storage, uniform bucket access, public access prevention, and CMEK lock down every stored artifact.
+
+19
+00:02:25.750 --> 00:02:33.292
+AI Digital Twin · Google Cloud: Cloud Logging captures every authorized call, cross-project block, and cryptographic lockout for zero-gap compliance audits.
+
+20
+00:02:33.292 --> 00:02:42.792
+AI Digital Twin · Google Cloud: When your validation wraps up, one clean destroy command tears down the entire silo safely. Thanks for watching.

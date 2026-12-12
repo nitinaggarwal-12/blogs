@@ -556,17 +556,41 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         self.assertIn('data-testid="blog-top-gdoc-link"', idx_txt)
         meet_js_txt = (ROOT_DIR / "js/blog_meet_player.js").read_text(encoding="utf-8")
         self.assertIn('blog-meet-runbook-slides-link', meet_js_txt)
-        ws2_manifest = json.loads((ROOT_DIR / "recordings/pattern-a-pooled/meet_recording_manifest.json").read_text(encoding="utf-8"))
-        self.assertIn(
-            "1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s",
-            str(ws2_manifest.get("runbookSlidesUrl", "")),
-            "[Gate U-07] WS2 meet_recording_manifest.json must link the 20-Slide Live Implementation Runbook",
-        )
-        self.assertIn(
-            'data-testid="ov-pattern-a-live-runbook-chip"',
-            tab_ov_txt,
-            "[Gate U-07] Overview Pattern A card header must surface the Live Runbook (20) chip directly",
-        )
+        tab_shots_txt = (ROOT_DIR / "templates/tab_screenshots.html").read_text(encoding="utf-8")
+        expected_runbooks = [
+            ("pattern-a-pooled", "PATTERN_A", "1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s", "ov-pattern-a-live-runbook-chip"),
+            ("pattern-b-sovereign-silo", "PATTERN_B", "1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA", "ov-pattern-b-live-runbook-chip"),
+            ("pattern-c-hybrid-psc", "PATTERN_C", "1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4", "ov-pattern-c-live-runbook-chip"),
+            ("decision-guide-agentic-triad", "DECISION_GUIDE", "1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM", "ov-decision-guide-live-runbook-chip"),
+        ]
+        cvm_live = json.loads((ROOT_DIR / "slides/cloud_viewer_manifest.json").read_text(encoding="utf-8"))
+        for r_slug, r_key, r_id, r_chip in expected_runbooks:
+            m_data = json.loads((ROOT_DIR / f"recordings/{r_slug}/meet_recording_manifest.json").read_text(encoding="utf-8"))
+            self.assertIn(
+                r_id,
+                str(m_data.get("runbookSlidesUrl", "")),
+                f"[Gate U-07] {r_slug} meet_recording_manifest.json must link its 20-Slide Live Implementation Runbook ({r_id})",
+            )
+            self.assertEqual(
+                cvm_live.get("slides", {}).get(r_key, {}).get("runbookSlidesId"),
+                r_id,
+                f"[Gate U-07] cloud_viewer_manifest.json {r_key} must bind runbookSlidesId={r_id}",
+            )
+            self.assertIn(
+                f'data-testid="{r_chip}"',
+                tab_ov_txt,
+                f"[Gate U-07] Overview {r_key} card header must surface {r_chip}",
+            )
+            self.assertIn(
+                r_id,
+                tab_shots_txt,
+                f"[Gate U-07] tab_screenshots.html must link {r_key} 20-Slide Live Runbook ({r_id})",
+            )
+            self.assertIn(
+                r_id,
+                idx_txt,
+                f"[Gate U-07] index.html must embed {r_key} runbookSlidesId ({r_id})",
+            )
         self.assertIn(
             "v.startsWith('VIEW:')",
             idx_txt,
