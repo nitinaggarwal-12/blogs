@@ -271,10 +271,14 @@ def orchestrator_execute(
     bq_written = _record_telemetry_row(telemetry_row)
 
     if task_res.status_code != 200:
+        try:
+            upstream_detail = task_res.json().get("detail", "Specialist/MCP rejected turn.")
+        except Exception:
+            upstream_detail = (task_res.text or "Specialist/MCP rejected turn.")[:300]
         raise HTTPException(
             status_code=task_res.status_code,
             detail={
-                "upstream_error": task_res.json().get("detail", "Specialist/MCP rejected turn."),
+                "upstream_error": upstream_detail,
                 "telemetry_recorded": bq_written,
                 "prompt_sha256": telemetry_row["prompt_sha256"],
             },

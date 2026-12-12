@@ -201,6 +201,8 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
         if not rec_root.is_dir():
             return
 
+        reg = json.loads((ROOT_DIR / "data/blog_video_registry.json").read_text(encoding="utf-8"))
+        reg_blogs = reg.get("blogs", {})
         total_bytes = 0
         ffprobe_bin = shutil.which("ffprobe")
         for slug_dir in sorted(p for p in rec_root.iterdir() if p.is_dir() and not p.name.startswith("_")):
@@ -208,6 +210,8 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
             slide_manifest_path = slug_dir / "slide_deck_delivery_manifest.json"
             if not manifest_path.is_file() and not slide_manifest_path.is_file():
                 continue
+
+            reg_entry = reg_blogs.get(slug_dir.name) or {}
 
             if slide_manifest_path.is_file():
                 raw_sm = slide_manifest_path.read_text(encoding="utf-8")
@@ -220,8 +224,17 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
                 s_vtt = slug_dir / "slide_captions.vtt"
                 for req_f in (s_mp4, s_poster, s_vtt):
                     self.assertTrue(req_f.is_file(), f"Missing slide presentation artifact: {req_f}")
-                self.assertLessEqual(s_mp4.stat().st_size, MAX_SINGLE_MP4_BYTES)
-                self.assertEqual(hashlib.sha256(s_mp4.read_bytes()).hexdigest(), sm.get("videoSha256"))
+                s_mp4_bytes = s_mp4.stat().st_size
+                s_mp4_sha = hashlib.sha256(s_mp4.read_bytes()).hexdigest()
+                self.assertLessEqual(s_mp4_bytes, MAX_SINGLE_MP4_BYTES)
+                self.assertEqual(s_mp4_sha, sm.get("videoSha256"))
+                for subk in ("slidePresentation", "slideDeck", "slides"):
+                    sub = reg_entry.get(subk)
+                    if isinstance(sub, dict):
+                        self.assertEqual(sub.get("videoSha256"), s_mp4_sha, f"Registry {slug_dir.name}.{subk}.videoSha256 stale vs disk")
+                        self.assertEqual(sub.get("fileSizeBytes"), s_mp4_bytes, f"Registry {slug_dir.name}.{subk}.fileSizeBytes stale vs disk")
+                        self.assertEqual(sub.get("slidesCount"), sm.get("slidesCount"), f"Registry {slug_dir.name}.{subk}.slidesCount stale vs manifest")
+                        self.assertEqual(sub.get("durationSec"), sm.get("durationSec"), f"Registry {slug_dir.name}.{subk}.durationSec stale vs manifest")
                 s_vtt_text = s_vtt.read_text(encoding="utf-8")
                 self.assertTrue(s_vtt_text.startswith("WEBVTT"))
                 for tok in BANNED_RECORDING_TOKENS:
@@ -272,11 +285,16 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
                 MAX_SINGLE_MP4_BYTES,
                 f"{mp4_path.name} ({mp4_bytes} B) exceeds {MAX_SINGLE_MP4_BYTES} B cap",
             )
+            mp4_sha = hashlib.sha256(mp4_path.read_bytes()).hexdigest()
             self.assertEqual(
-                hashlib.sha256(mp4_path.read_bytes()).hexdigest(),
+                mp4_sha,
                 manifest.get("videoSha256"),
                 f"SHA-256 mismatch for {mp4_path}",
             )
+            if reg_entry:
+                self.assertEqual(reg_entry.get("videoSha256"), mp4_sha, f"Registry {slug_dir.name}.videoSha256 stale vs disk")
+                self.assertEqual(reg_entry.get("videoBytes"), mp4_bytes, f"Registry {slug_dir.name}.videoBytes stale vs disk")
+                self.assertEqual(reg_entry.get("durationSec"), manifest.get("durationSec"), f"Registry {slug_dir.name}.durationSec stale vs manifest")
 
             vtt_text = vtt_path.read_text(encoding="utf-8")
             self.assertTrue(vtt_text.startswith("WEBVTT"), f"{vtt_path} missing WEBVTT header")

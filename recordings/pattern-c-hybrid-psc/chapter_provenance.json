@@ -1,66 +1,102 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "pattern-c-hybrid-psc",
-  "generatedAt": "2026-12-01T20:19:37.334Z",
+  "generatedAt": "2026-12-12T05:30:08.970Z",
   "poster": {
     "pathRel": "recordings/pattern-c-hybrid-psc/meet_recording_poster.jpg",
-    "sha256": "4a351deab2b74cb4d3e4ae2b8739c23d6277d16ac9283a6d899192141c945f21",
-    "bytes": 193208,
+    "sha256": "984fa18a81750cac438a776165eb8546d0d4f3fe699c525d64e1a5ed7f07b936",
+    "bytes": 213186,
     "width": 1920,
     "height": 1080
   },
   "chapters": [
     {
       "chapterNum": 1,
-      "id": "ch01_cloudrun_hub_router_and_vpc",
+      "id": "ch01_blueprint_and_repo_install",
       "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-01.png",
-      "sha256": "50f750cb4cd3363e8994fbb3c6542a149ad252bcb3cb91a608fdea3a7211e7db",
-      "bytes": 230717,
+      "sha256": "ad76589dbda08b95868c89892f5b66cc19401407cb167fc0b0e90f43bd7a58ac",
+      "bytes": 312042,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 2,
-      "id": "ch02_psc_service_attachment",
+      "id": "ch02_terraform_psc_and_validate",
       "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-02.png",
-      "sha256": "8c4d230fb3cfb748a68f0126d6a794410b547a3880290c7df07092c38506e038",
-      "bytes": 288382,
+      "sha256": "eb93dd58285bbcfbc16b7eb6930a59c477bf266ddee5fbb8a49330e4dbf2493e",
+      "bytes": 233702,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 3,
-      "id": "ch03_spoke_vpc_after_promotion",
+      "id": "ch03_live_deploy_and_hub_router",
       "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-03.png",
-      "sha256": "a8852c5c103c149ae277e3a0b1754f6e700cacc72ab83c371db88d5704235f6f",
-      "bytes": 295874,
+      "sha256": "971730c6eb277a94d06662252469fd3f44bd71f161efa1c3bafad2c3b2f9b2a5",
+      "bytes": 241141,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 4,
-      "id": "ch04_firestore_atomic_cutover",
+      "id": "ch04_psc_service_attachment",
       "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-04.png",
-      "sha256": "7cd7373f80ed64851f0048cdcb62ff6f6c8661818e7ad9814ca662dc1bccd4b3",
-      "bytes": 196594,
+      "sha256": "bd602c908b1b5cfb893d30e9410835fd86128b6656cfd70f6a10291873e210f7",
+      "bytes": 264745,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 5,
-      "id": "ch05_jira_before_unfiltered_board",
+      "id": "ch05_migration_tests_and_live_verify",
       "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-05.png",
-      "sha256": "791852196ad82979989501fd58b34e08c0a94b566effec346031a90ad1bc4357",
-      "bytes": 224359,
+      "sha256": "6c8c0608203f82fbaf9c44bfdff9add97440649d58a1d5187cf499aa49382a03",
+      "bytes": 275181,
       "width": 1280,
       "height": 800
     },
     {
       "chapterNum": 6,
-      "id": "ch06_jira_after_board_filter_and_summary",
+      "id": "ch06_hub_vpc_before_pool",
       "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-06.png",
-      "sha256": "96cf10b3e4cfc5e137c7ae71c780b05cb7c2c7dbef0358fbfd7b91b407a84784",
-      "bytes": 167156,
+      "sha256": "a9ab1414c27d85c4287f11fa00e212cdf663620c9c35923e24d9ea68b07a521c",
+      "bytes": 187686,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 7,
+      "id": "ch07_firestore_atomic_cutover",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-07.png",
+      "sha256": "56ba93a38c03e2798c3b3b25ac0a3ae6832f5e2b81a03df37c1a9002fc58878f",
+      "bytes": 204978,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 8,
+      "id": "ch08_spoke_vpc_after_promotion",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-08.png",
+      "sha256": "c9cac88ecdfdcd4dc5144d8e35340313742979dde4cfec509b9a9749fe2f1997",
+      "bytes": 188522,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 9,
+      "id": "ch09_jira_before_unfiltered_board",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-09.png",
+      "sha256": "868e1db48bbca046c9f05b2bf344bb8fd25817d6b793a495e6c649f71dfb42fe",
+      "bytes": 220444,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 10,
+      "id": "ch10_jira_after_3lo_isolation",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-10.png",
+      "sha256": "573216b91950645b66c7486d5088699e347bc413d58cf6f22abc0da27a149033",
+      "bytes": 171034,
       "width": 1280,
       "height": 800
     }

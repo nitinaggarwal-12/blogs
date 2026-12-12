@@ -1,33 +1,81 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.030
-AI Digital Twin · Google Cloud: Hi everyone, let's see how the Multi-Tenant Agentic Triad unifies A2A delegation, MCP tooling, and telemetry.
+00:00:00.000 --> 00:00:09.250
+AI Digital Twin · Google Cloud: Hi everyone! Let's build and test the Multi-Tenant Agentic Triad live, uniting A2A delegation, MCP tooling, and telemetry.
 
 2
-00:00:10.030 --> 00:00:20.053
-AI Digital Twin · Google Cloud: Without A2A federation, standalone point-to-point connectors don't share governed credentials or cross-tenant visibility.
+00:00:09.250 --> 00:00:17.583
+AI Digital Twin · Google Cloud: Over in Cloud Shell, we'll inspect the starter repo, our FastAPI dependencies, and our pinned Terraform binary.
 
 3
-00:00:20.053 --> 00:00:30.083
-AI Digital Twin · Google Cloud: Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services.
+00:00:17.583 --> 00:00:25.375
+AI Digital Twin · Google Cloud: Here's the Terraform stack declaring three separate service accounts plus our hashed BigQuery FinOps chargeback table.
 
 4
-00:00:30.083 --> 00:00:40.106
-AI Digital Twin · Google Cloud: Every agent-to-agent handoff validates signed identity tokens before invoking downstream Model Context Protocol tools.
+00:00:25.375 --> 00:00:32.875
+AI Digital Twin · Google Cloud: Next we'll run Terraform init and validate so we know every IAM binding and schema is rock solid.
 
 5
-00:00:40.106 --> 00:00:50.136
-AI Digital Twin · Google Cloud: In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII.
+00:00:32.875 --> 00:00:40.583
+AI Digital Twin · Google Cloud: Our automated deploy script builds the triad image and rolls out the orchestrator, specialist, and MCP tool gateway.
 
 6
-00:00:50.136 --> 00:01:00.159
-AI Digital Twin · Google Cloud: You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes fail with HTTP forbidden.
+00:00:40.583 --> 00:00:49.708
+AI Digital Twin · Google Cloud: Over in Cloud Run, you'll see all three authenticated services running on second-generation sandboxes with strict invoker bindings.
 
 7
-00:01:00.159 --> 00:01:10.189
-AI Digital Twin · Google Cloud: Inspecting the BigQuery schema confirms cached token counters, dynamic token usage, and per-tenant usage attribution.
+00:00:49.708 --> 00:00:59.083
+AI Digital Twin · Google Cloud: Calling the well-known Agent Card endpoint returns clean A2A metadata with security schemes and zero leaked tenant names.
 
 8
-00:01:10.189 --> 00:01:20.212
-AI Digital Twin · Google Cloud: That's how security teams audit per-tenant AI usage in one governed table. Thanks for watching.
+00:00:59.083 --> 00:01:06.833
+AI Digital Twin · Google Cloud: Only after verifying a caller's identity token does the extended card reveal tenant-scoped skills cleanly.
+
+9
+00:01:06.833 --> 00:01:14.291
+AI Digital Twin · Google Cloud: Next, we'll run our automated stack regression tests locking non-root containers, cryptographic OIDC checks, and zero hardcoded IDs.
+
+10
+00:01:14.291 --> 00:01:22.542
+AI Digital Twin · Google Cloud: Then our live verify script proves FinVault invokes its wire ledger cleanly while RetailStream hits HTTP 403 immediately.
+
+11
+00:01:22.542 --> 00:01:31.500
+AI Digital Twin · Google Cloud: Before adopting the Agentic Triad, standalone point-to-point connectors force separate credentials and manual per-endpoint setup.
+
+12
+00:01:31.500 --> 00:01:40.042
+AI Digital Twin · Google Cloud: Without centralized A2A federation, security teams don't get unified token delegation or cross-tenant audit visibility.
+
+13
+00:01:40.042 --> 00:01:47.584
+AI Digital Twin · Google Cloud: Here's the deployed Agentic Triad: our orchestrator, specialist agent, and MCP gateway run as authenticated Cloud Run services.
+
+14
+00:01:47.584 --> 00:01:55.917
+AI Digital Twin · Google Cloud: Every agent-to-agent handoff verifies signed identity tokens before invoking downstream Model Context Protocol tools.
+
+15
+00:01:55.917 --> 00:02:04.542
+AI Digital Twin · Google Cloud: In BigQuery, our OpenTelemetry ledger stores cryptographic prompt hashes so we're never persisting plaintext customer PII.
+
+16
+00:02:04.542 --> 00:02:12.958
+AI Digital Twin · Google Cloud: You'll see authorized FinVault calls succeed cleanly while cross-tenant RetailStream probes log HTTP 403 denials.
+
+17
+00:02:12.958 --> 00:02:21.416
+AI Digital Twin · Google Cloud: Inspecting the BigQuery schema confirms cached token counters, input token usage, and per-tenant chargeback columns.
+
+18
+00:02:21.416 --> 00:02:29.583
+AI Digital Twin · Google Cloud: That's how platform teams track exact multi-agent AI spend and security outcomes inside one governed table.
+
+19
+00:02:29.583 --> 00:02:38.541
+AI Digital Twin · Google Cloud: Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors.
+
+20
+00:02:38.541 --> 00:02:45.958
+AI Digital Twin · Google Cloud: When you finish testing, a clean destroy script removes all three services safely. Thanks for watching.

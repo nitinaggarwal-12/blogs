@@ -1,15 +1,14 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.0.0",
   "slug": "pattern-c-hybrid-psc",
   "wsKey": "PATTERN_C",
-  "title": "Part 3 \u00b7 Pattern C Hybrid PSC Bridge & Atlassian Jira Cloud",
-  "subtitle": "Live Hub Router, Private Service Connect, Firestore Cutover & Jira 3LO",
+  "title": "Part 3 \u00b7 Pattern C Hybrid PSC: Install, Config, Live Promotion & Jira 3LO Proofs",
+  "subtitle": "Live v7 Blueprint, Cloud Shell Install & Dual-VPC PSC Terraform, Atomic Firestore Cutover, Spoke Isolation & Jira 3LO",
   "compositeLabel": "Automated 24fps X11 Live Capture \u00b7 Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "presenterName": "AI Digital Twin \u00b7 Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
-  "pacingMode": "live_x11_2beat_synchronized",
   "capturePrimitive": "ffmpeg -f x11grab -framerate 24 -draw_mouse 1",
   "approvedPlanToken": {
     "planSha256": "0d0ad2f6218678b30dcd8ed131a3c8159f990e170060bb5bdc4b88038d321c3e",
@@ -19,49 +18,49 @@
   },
   "saasTarget": {
     "saasId": "SAAS-05a",
-    "name": "Atlassian Jira Cloud",
+    "name": "Atlassian Jira & Confluence Cloud",
     "origin": "https://gcp-team-sbiarllr.atlassian.net",
     "mode": "BEFORE \u2192 AFTER"
   },
   "videoUrl": "/recordings/pattern-c-hybrid-psc/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/pattern-c-hybrid-psc/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/pattern-c-hybrid-psc/captions.vtt",
-  "videoSha256": "90f0271577c823df177afbf9ff9a5cc1f8b542fd0f245cfc8c97cf2b89bf9559",
-  "videoBytes": 7371997,
+  "videoSha256": "de3f01fe0e014219ac65c6117dc1747e439a45ae766d036d35170d5bcb323fc4",
+  "videoBytes": 9014162,
   "width": 1920,
   "height": 1080,
   "fps": 24,
-  "durationSec": 120.32,
+  "durationSec": 160.67,
   "contentViewportCrop": "1267:672:94:192",
-  "generatedAt": "2026-12-01T20:19:37.344Z",
+  "generatedAt": "2026-12-12T05:30:08.982Z",
   "chapters": [
     {
       "chapterNum": 1,
       "originalChapterNum": 1,
-      "id": "ch01_cloudrun_hub_router_and_vpc",
-      "shortTitle": "Hub Router & Hub VPC",
-      "title": "Pattern C BEFORE: Cloud Run Hub Router & Commercial Hub VPC",
-      "surface": "Google Cloud Console \u00b7 Cloud Run & VPC",
-      "phaseBadge": "BEFORE (HUB POOL)",
-      "displayUrl": "https://console.cloud.google.com/run/services?project=cymbal-ge-hub-2026",
+      "id": "ch01_blueprint_and_repo_install",
+      "shortTitle": "Blueprint & Repo Install",
+      "title": "Pattern C2 Hybrid Blueprint & Cloud Shell Repository Install",
+      "surface": "Draw.io Live Viewer \u00b7 Google Cloud Shell",
+      "phaseBadge": "STEP 1 \u00b7 INSTALL",
+      "displayUrl": "https://viewer.diagrams.net/?highlight=1a73e8&layers=1&nav=1&title=pattern-c2-tier-hybrid-v7-topology.drawio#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",
       "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-01.png",
       "metrics": [
-        "Hub Router: cymbal-ws4-hub-router-686975",
-        "Hub VPC: cymbal-patc-hub-vpc-686975",
-        "PSC Consumer Endpoint: 10.10.0.2"
+        "Blueprint: Shared Hub -> /28 PSC -> Enterprise Spoke",
+        "Installer: examples/pattern-c-hybrid-psc/",
+        "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
       ],
-      "script": "Hi everyone, let's explore Pattern C hybrid routing and live tier upgrades running on Google Cloud. Commercial workloads enter through our authenticated Cloud Run hub router and Hub VPC consumer endpoint.",
+      "script": "Hi everyone! Let's build and test Pattern C hybrid routing live, bridging a shared hub into dedicated spokes. Over in Cloud Shell, we'll inspect the hybrid starter repo, our FastAPI dependencies, and our pinned Terraform binary.",
       "beats": [
-        "Hi everyone, let's explore Pattern C hybrid routing and live tier upgrades running on Google Cloud.",
-        "Commercial workloads enter through our authenticated Cloud Run hub router and Hub VPC consumer endpoint."
+        "Hi everyone! Let's build and test Pattern C hybrid routing live, bridging a shared hub into dedicated spokes.",
+        "Over in Cloud Shell, we'll inspect the hybrid starter repo, our FastAPI dependencies, and our pinned Terraform binary."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        7.583,
+        7.667
       ],
       "startSec": 0,
-      "endSec": 20.053,
-      "durationSec": 20.053,
+      "endSec": 15.167,
+      "durationSec": 15.167,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -80,7 +79,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "15.85",
           "-c:v",
           "libx264",
           "-preset",
@@ -89,51 +88,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws4/work/screen_01.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_01.mp4"
         ],
-        "ffmpegPid": 266589,
-        "startedAtIso": "2026-11-22T06:26:37.164Z",
-        "stoppedAtIso": "2026-11-22T06:26:58.027Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_01.mp4",
-        "rawScreenSha256": "8ffb18af6c8d343404f665e546139d6d434f00d5c45830cdf51d85f23894fe40",
-        "rawScreenBytes": 429212,
+        "ffmpegPid": 2628414,
+        "startedAtIso": "2026-12-12T05:24:33.252Z",
+        "stoppedAtIso": "2026-12-12T05:24:49.326Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_01.mp4",
+        "rawScreenSha256": "a47b263db2a3a407c1572e0f41a27fe33fd7055d1d9ef9f5a3e01bf52d461b29",
+        "rawScreenBytes": 191923,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 15.88
         }
       }
     },
     {
       "chapterNum": 2,
       "originalChapterNum": 2,
-      "id": "ch02_psc_service_attachment",
-      "shortTitle": "PSC Service Attachment",
-      "title": "Unidirectional /28 Private Service Connect Bridge (Zero VPC Peering)",
-      "surface": "Google Cloud Console \u00b7 Private Service Connect",
-      "phaseBadge": "PSC BRIDGE",
-      "displayUrl": "https://console.cloud.google.com/net-services/psc/producers/details/us-central1/cymbal-patc-spoke-psc-686975/overview?project=cymbal-ge-hub-2026",
+      "id": "ch02_terraform_psc_and_validate",
+      "shortTitle": "Terraform Dual-VPC & PSC",
+      "title": "Terraform Isolated Hub & Spoke VPCs, /28 PSC NAT & Validation",
+      "surface": "Google Cloud Shell \u00b7 Terraform v1.9.8",
+      "phaseBadge": "STEP 2 \u00b7 SETUP & CONFIG",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-02.png",
       "metrics": [
-        "Service: cymbal-patc-spoke-psc-686975",
-        "Connected forwarding rules: 1 (Accept manually)",
-        "NAT IP addresses in use: 1 (/28 NAT subnet)"
+        "VPCs: Hub (10.10.0.0/20) & Spoke (10.140.0.0/24)",
+        "Bridge: /28 PRIVATE_SERVICE_CONNECT NAT + ServiceAttachment",
+        "Check: terraform init & validate PASS"
       ],
-      "script": "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally. Here's the service attachment confirming our active forwarding rule so CIDRs don't collide across projects.",
+      "script": "Here's the Terraform stack declaring isolated Hub and Spoke VPCs plus a unidirectional Private Service Connect subnet. Next we'll run Terraform init and validate so we know every network and router block is ready before deployment.",
       "beats": [
-        "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally.",
-        "Here's the service attachment confirming our active forwarding rule so CIDRs don't collide across projects."
+        "Here's the Terraform stack declaring isolated Hub and Spoke VPCs plus a unidirectional Private Service Connect subnet.",
+        "Next we'll run Terraform init and validate so we know every network and router block is ready before deployment."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        8.042,
+        7.625
       ],
-      "startSec": 20.053,
-      "endSec": 40.106,
-      "durationSec": 20.053,
+      "startSec": 15.167,
+      "endSec": 30.625,
+      "durationSec": 15.458,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -152,7 +151,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "16.27",
           "-c:v",
           "libx264",
           "-preset",
@@ -161,51 +160,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws4/work/screen_02.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_02.mp4"
         ],
-        "ffmpegPid": 207494,
-        "startedAtIso": "2026-11-22T06:20:03.172Z",
-        "stoppedAtIso": "2026-11-22T06:20:24.025Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_02.mp4",
-        "rawScreenSha256": "6484af62fc5ce7defe3f6ecec24cef80f28e1d2c2261cc1ea02066c774732816",
-        "rawScreenBytes": 499723,
+        "ffmpegPid": 2634898,
+        "startedAtIso": "2026-12-12T05:25:00.504Z",
+        "stoppedAtIso": "2026-12-12T05:25:16.963Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_02.mp4",
+        "rawScreenSha256": "dc4cd6be2068f5f24f081628932842746b217b04b2770c003afb7478f78697e7",
+        "rawScreenBytes": 184737,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 16.29
         }
       }
     },
     {
       "chapterNum": 3,
       "originalChapterNum": 3,
-      "id": "ch03_spoke_vpc_after_promotion",
-      "shortTitle": "Sovereign Spoke VPC",
-      "title": "Pattern C AFTER: Dedicated Sovereign Enterprise Spoke VPC Isolation",
-      "surface": "Google Cloud Console \u00b7 VPC Networks",
-      "phaseBadge": "AFTER (SPOKE VPC)",
-      "displayUrl": "https://console.cloud.google.com/networking/networks/details/cymbal-patc-spoke-vpc-686975?project=cymbal-ge-hub-2026",
+      "id": "ch03_live_deploy_and_hub_router",
+      "shortTitle": "Deploy & Hub Router",
+      "title": "One-Command deploy.sh Output & Live Cloud Run Hub, Pool & Spoke Services",
+      "surface": "Google Cloud Shell \u00b7 Cloud Run Gen2",
+      "phaseBadge": "STEP 3 \u00b7 DEPLOY & CONFIG",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-03.png",
       "metrics": [
-        "Hub Spoke VPC: cymbal-patc-spoke-vpc-686975",
-        "Sovereign Spoke: cymbal-pattern-c-finvault-spoke-vpc",
-        "Subnet: 10.140.0.0/24 (cymbal-ge-silo-2026)"
+        "Script: ./deploy.sh (3 Cloud Run Gen2 services)",
+        "Services: hub-router, shared-pool & enterprise-spoke",
+        "Auth: Signed ctx+jwt + IAM invoker enforcement"
       ],
-      "script": "After promotion, enterprise workloads land inside an isolated Spoke VPC backed by dedicated Cloud Run compute. You'll notice complete subnet isolation separating the commercial hub from this dedicated sovereign spoke project.",
+      "script": "Our deploy script builds one container image and wires the hub router, shared pool, and dedicated spoke backends. Switching to Cloud Run, you'll see all three authenticated services deployed cleanly with signed context enforcement.",
       "beats": [
-        "After promotion, enterprise workloads land inside an isolated Spoke VPC backed by dedicated Cloud Run compute.",
-        "You'll notice complete subnet isolation separating the commercial hub from this dedicated sovereign spoke project."
+        "Our deploy script builds one container image and wires the hub router, shared pool, and dedicated spoke backends.",
+        "Switching to Cloud Run, you'll see all three authenticated services deployed cleanly with signed context enforcement."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        8.042,
+        8.666
       ],
-      "startSec": 40.106,
-      "endSec": 60.159,
-      "durationSec": 20.053,
+      "startSec": 30.625,
+      "endSec": 47.125,
+      "durationSec": 16.5,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -224,7 +223,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "17.31",
           "-c:v",
           "libx264",
           "-preset",
@@ -233,51 +232,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws4/work/screen_03.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_03.mp4"
         ],
-        "ffmpegPid": 212351,
-        "startedAtIso": "2026-11-22T06:20:45.850Z",
-        "stoppedAtIso": "2026-11-22T06:21:06.699Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_03.mp4",
-        "rawScreenSha256": "928aa034ce0697a53b6fdfbf490294bb8d6338765b55656f9e720c0b2374be9c",
-        "rawScreenBytes": 352139,
+        "ffmpegPid": 2655767,
+        "startedAtIso": "2026-12-12T05:25:37.060Z",
+        "stoppedAtIso": "2026-12-12T05:25:54.576Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_03.mp4",
+        "rawScreenSha256": "bd980be33a8ae01e80e4626d3439c9d4ec4ce42368a296930715e6ab3e40edcf",
+        "rawScreenBytes": 337565,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 17.33
         }
       }
     },
     {
       "chapterNum": 4,
       "originalChapterNum": 4,
-      "id": "ch04_firestore_atomic_cutover",
-      "shortTitle": "Firestore Tier Cutover",
-      "title": "Firestore Dynamic Routing Table: Versioned Enterprise Spoke Assignment",
-      "surface": "Google Cloud Console \u00b7 Firestore",
-      "phaseBadge": "ATOMIC CUTOVER",
-      "displayUrl": "https://console.cloud.google.com/firestore/databases/cymbal-hybrid-router-686975/data?project=cymbal-ge-hub-2026",
+      "id": "ch04_psc_service_attachment",
+      "shortTitle": "PSC Service Attachment",
+      "title": "Unidirectional /28 Private Service Connect Bridge (Zero VPC Peering)",
+      "surface": "Google Cloud Console \u00b7 Private Service Connect",
+      "phaseBadge": "STEP 4 \u00b7 PSC BRIDGE",
+      "displayUrl": "https://console.cloud.google.com/net-services/psc/producers/details/us-central1/cymbal-patc-spoke-psc-686975/overview?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-04.png",
       "metrics": [
-        "DB: cymbal-hybrid-router-686975",
-        "Document: retailstream (route_version: 2)",
-        "Target Tier: enterprise_spoke"
+        "Service: cymbal-patc-spoke-psc-686975",
+        "Forwarding rules: 1 connected (Accept manually)",
+        "NAT Subnet: /28 PSC NAT (zero CIDR overlap)"
       ],
-      "script": "In Firestore, our dynamic routing control plane stores versioned tenant tier assignments read atomically by the router. We've updated RetailStream's routing document to the enterprise spoke target under an incremented route version.",
+      "script": "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally. Here's the live producer confirming our active forwarding rule so tenant CIDRs never collide across projects.",
       "beats": [
-        "In Firestore, our dynamic routing control plane stores versioned tenant tier assignments read atomically by the router.",
-        "We've updated RetailStream's routing document to the enterprise spoke target under an incremented route version."
+        "Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally.",
+        "Here's the live producer confirming our active forwarding rule so tenant CIDRs never collide across projects."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        7.25,
+        7.375
       ],
-      "startSec": 60.159,
-      "endSec": 80.212,
-      "durationSec": 20.053,
+      "startSec": 47.125,
+      "endSec": 61.542,
+      "durationSec": 14.417,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -296,7 +295,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "15.22",
           "-c:v",
           "libx264",
           "-preset",
@@ -305,51 +304,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws4/work/screen_04.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_04.mp4"
         ],
-        "ffmpegPid": 215917,
-        "startedAtIso": "2026-11-22T06:21:21.234Z",
-        "stoppedAtIso": "2026-11-22T06:21:42.069Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_04.mp4",
-        "rawScreenSha256": "ebeacd6f8a0932d5d16e2cf6d9777fbfd83dd66afcf49c10925bde9042a1c3b3",
-        "rawScreenBytes": 195694,
+        "ffmpegPid": 2658495,
+        "startedAtIso": "2026-12-12T05:26:08.750Z",
+        "stoppedAtIso": "2026-12-12T05:26:24.172Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_04.mp4",
+        "rawScreenSha256": "efa7196b088ad45c9c423135fd25145942659d12368060d36930c8e10277b213",
+        "rawScreenBytes": 486336,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 15.25
         }
       }
     },
     {
       "chapterNum": 5,
       "originalChapterNum": 5,
-      "id": "ch05_jira_before_unfiltered_board",
-      "shortTitle": "Jira BEFORE (6 Issues)",
-      "title": "SAAS-05a Atlassian Jira BEFORE: Unfiltered Board & Sprint Backlog",
-      "surface": "Atlassian Jira Cloud (SAAS-05a)",
-      "phaseBadge": "BEFORE (SAAS BOARD)",
-      "displayUrl": "https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1",
+      "id": "ch05_migration_tests_and_live_verify",
+      "shortTitle": "Cutover Tests & verify.sh",
+      "title": "Automated 4/4 Tier Migration Suite & Live ./verify.sh Zero-Downtime Cutover",
+      "surface": "Google Cloud Shell \u00b7 Live Test Suite",
+      "phaseBadge": "STEP 5 \u00b7 VERIFY & PROMOTE",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-05.png",
       "metrics": [
-        "SaaS: gcp-team-sbiarllr.atlassian.net",
-        "Board: All 6 mixed tickets (SCRUM-5..SCRUM-10)",
-        "Backlog: Unfiltered sprint & backlog view"
+        "Migration Suite: 4/4 dual-tier & 403 fail-closed PASS",
+        "BEFORE: retailstream -> shared_pool (same URL)",
+        "AFTER: /v1/admin/promote -> enterprise_spoke (0 drops)"
       ],
-      "script": "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together. Switching to the unfiltered Sprint Backlog view exposes all six active engineering items across sprint tiers together.",
+      "script": "Next, we'll run our automated tier migration suite confirming zero dropped turns and fail-closed unknown tenant protection. Then our live verify script promotes RetailStream from shared pool to dedicated spoke using the exact same hub endpoint.",
       "beats": [
-        "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together.",
-        "Switching to the unfiltered Sprint Backlog view exposes all six active engineering items across sprint tiers together."
+        "Next, we'll run our automated tier migration suite confirming zero dropped turns and fail-closed unknown tenant protection.",
+        "Then our live verify script promotes RetailStream from shared pool to dedicated spoke using the exact same hub endpoint."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        8.333,
+        10
       ],
-      "startSec": 80.212,
-      "endSec": 100.265,
-      "durationSec": 20.053,
+      "startSec": 61.542,
+      "endSec": 79.667,
+      "durationSec": 18.125,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -368,7 +367,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "18.93",
           "-c:v",
           "libx264",
           "-preset",
@@ -377,51 +376,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws4/work/screen_05.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_05.mp4"
         ],
-        "ffmpegPid": 2877995,
-        "startedAtIso": "2026-12-01T20:18:02.474Z",
-        "stoppedAtIso": "2026-12-01T20:18:23.313Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_05.mp4",
-        "rawScreenSha256": "5370c7007bb4550598549dfad6180ef3b4844178eb1a796c6877a224c5f0191c",
-        "rawScreenBytes": 509272,
-        "chromeTopPx": 121,
-        "contentViewportCrop": "1267:672:94:192",
+        "ffmpegPid": 2660198,
+        "startedAtIso": "2026-12-12T05:26:42.904Z",
+        "stoppedAtIso": "2026-12-12T05:27:02.052Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_05.mp4",
+        "rawScreenSha256": "6feac35e8e43198a35b5e2a157309360a1e777887ab660077433b78dbe11afa5",
+        "rawScreenBytes": 306489,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 18.96
         }
       }
     },
     {
       "chapterNum": 6,
       "originalChapterNum": 6,
-      "id": "ch06_jira_after_board_filter_and_summary",
-      "shortTitle": "Jira AFTER (3LO Filter)",
-      "title": "SAAS-05a Atlassian Jira AFTER: Live 3LO Search Isolation & Sprint Timeline",
-      "surface": "Atlassian Jira Cloud (SAAS-05a)",
-      "phaseBadge": "AFTER (3LO SCOPED)",
-      "displayUrl": "https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1",
+      "id": "ch06_hub_vpc_before_pool",
+      "shortTitle": "Hub VPC BEFORE",
+      "title": "Pattern C BEFORE: Commercial Hub VPC & PSC Consumer Forwarding Rule",
+      "surface": "Google Cloud Console \u00b7 VPC Networks",
+      "phaseBadge": "BEFORE (HUB POOL)",
+      "displayUrl": "https://console.cloud.google.com/networking/networks/details/cymbal-patc-hub-vpc-686975?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-06.png",
       "metrics": [
-        "Filter: Live '3LO' search query",
-        "Visible: Strictly SCRUM-5 & SCRUM-6 (4 hidden)",
-        "Timeline: Scoped Sprint release schedule"
+        "Hub VPC: cymbal-patc-hub-vpc-686975 (10.10.0.0/20)",
+        "Consumer IP: 10.10.0.2 PSC forwarding endpoint",
+        "Hub Router: Require IAM authentication"
       ],
-      "script": "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed. And switching to Jira Sprint Timeline confirms active release schedules with complete privacy. Thanks for watching.",
+      "script": "Before promotion, standard tenants enter through this shared commercial Hub VPC and land on pooled Cloud Run compute. Our authenticated hub router inspects signed tenant claims on every request before picking a pool or spoke route.",
       "beats": [
-        "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed.",
-        "And switching to Jira Sprint Timeline confirms active release schedules with complete privacy. Thanks for watching."
+        "Before promotion, standard tenants enter through this shared commercial Hub VPC and land on pooled Cloud Run compute.",
+        "Our authenticated hub router inspects signed tenant claims on every request before picking a pool or spoke route."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        7.875,
+        8.458
       ],
-      "startSec": 100.265,
-      "endSec": 120.318,
-      "durationSec": 20.053,
+      "startSec": 79.667,
+      "endSec": 95.792,
+      "durationSec": 16.125,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -440,7 +439,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "16.93",
           "-c:v",
           "libx264",
           "-preset",
@@ -449,23 +448,313 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws4/work/screen_06.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_06.mp4"
         ],
-        "ffmpegPid": 2881512,
-        "startedAtIso": "2026-12-01T20:18:28.309Z",
-        "stoppedAtIso": "2026-12-01T20:18:49.148Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws4/work/screen_06.mp4",
-        "rawScreenSha256": "0fd20ca611e4cdc2ed835ba1aba829f38b6d495aa6a4f95b7ce27f8ddbef238a",
-        "rawScreenBytes": 244950,
+        "ffmpegPid": 2662512,
+        "startedAtIso": "2026-12-12T05:27:23.971Z",
+        "stoppedAtIso": "2026-12-12T05:27:41.130Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_06.mp4",
+        "rawScreenSha256": "b44e5a24359177f720e0e707243c368daf04eaba3942f057844d6a7dbd44ab57",
+        "rawScreenBytes": 297920,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 16.96
+        }
+      }
+    },
+    {
+      "chapterNum": 7,
+      "originalChapterNum": 7,
+      "id": "ch07_firestore_atomic_cutover",
+      "shortTitle": "Firestore Tier Cutover",
+      "title": "Firestore Dynamic Routing Table: Versioned Enterprise Spoke Assignment",
+      "surface": "Google Cloud Console \u00b7 Firestore",
+      "phaseBadge": "ATOMIC CUTOVER",
+      "displayUrl": "https://console.cloud.google.com/firestore/databases/cymbal-hybrid-router-686975/data?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-07.png",
+      "metrics": [
+        "DB: cymbal-hybrid-router-686975 (Firestore)",
+        "Document: retailstream (route_version incremented)",
+        "Tier: ENTERPRISE \u00b7 PATTERN_C_HYBRID_PSC_SPOKE"
+      ],
+      "script": "In Firestore, our dynamic routing table stores versioned tenant tier assignments read atomically on every turn. You'll see RetailStream's document flipped cleanly to the enterprise spoke target with zero DNS changes or downtime.",
+      "beats": [
+        "In Firestore, our dynamic routing table stores versioned tenant tier assignments read atomically on every turn.",
+        "You'll see RetailStream's document flipped cleanly to the enterprise spoke target with zero DNS changes or downtime."
+      ],
+      "beatDurations": [
+        8.417,
+        7.958
+      ],
+      "startSec": 95.792,
+      "endSec": 111.958,
+      "durationSec": 16.167,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "16.98",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_07.mp4"
+        ],
+        "ffmpegPid": 2663954,
+        "startedAtIso": "2026-12-12T05:27:54.984Z",
+        "stoppedAtIso": "2026-12-12T05:28:12.168Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_07.mp4",
+        "rawScreenSha256": "929161acbb1a3b4eec1fd81a8f10f4836442d0d8693e39228672e87028a05374",
+        "rawScreenBytes": 202939,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 17
+        }
+      }
+    },
+    {
+      "chapterNum": 8,
+      "originalChapterNum": 8,
+      "id": "ch08_spoke_vpc_after_promotion",
+      "shortTitle": "Sovereign Spoke AFTER",
+      "title": "Pattern C AFTER: Dedicated Sovereign Enterprise Spoke VPC Isolation",
+      "surface": "Google Cloud Console \u00b7 VPC Networks",
+      "phaseBadge": "AFTER (SPOKE VPC)",
+      "displayUrl": "https://console.cloud.google.com/networking/networks/details/cymbal-patc-spoke-vpc-686975?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-08.png",
+      "metrics": [
+        "Hub Spoke VPC: cymbal-patc-spoke-vpc-686975",
+        "Sovereign Spoke: cymbal-pattern-c-finvault-spoke-vpc",
+        "Subnet: 10.140.0.0/24 isolated regional spoke"
+      ],
+      "script": "After promotion, enterprise workloads land directly inside an isolated Spoke VPC backed by dedicated Cloud Run compute. You'll notice complete subnet separation isolating commercial pooled traffic from this sovereign enterprise spoke project.",
+      "beats": [
+        "After promotion, enterprise workloads land directly inside an isolated Spoke VPC backed by dedicated Cloud Run compute.",
+        "You'll notice complete subnet separation isolating commercial pooled traffic from this sovereign enterprise spoke project."
+      ],
+      "beatDurations": [
+        8.25,
+        8.208
+      ],
+      "startSec": 111.958,
+      "endSec": 128.208,
+      "durationSec": 16.25,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "17.06",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_08.mp4"
+        ],
+        "ffmpegPid": 2667144,
+        "startedAtIso": "2026-12-12T05:28:32.312Z",
+        "stoppedAtIso": "2026-12-12T05:28:49.577Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_08.mp4",
+        "rawScreenSha256": "0f4d7632f774dddc9b495f04de8f330c2551c7a681ded3caf1918528c7766352",
+        "rawScreenBytes": 255474,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 17.08
+        }
+      }
+    },
+    {
+      "chapterNum": 9,
+      "originalChapterNum": 9,
+      "id": "ch09_jira_before_unfiltered_board",
+      "shortTitle": "Jira BEFORE (6 Issues)",
+      "title": "SAAS-05a Atlassian Jira BEFORE: Unfiltered Board & Sprint Backlog",
+      "surface": "Atlassian Jira Cloud (SAAS-05a)",
+      "phaseBadge": "BEFORE (SAAS BOARD)",
+      "displayUrl": "https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1",
+      "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-09.png",
+      "metrics": [
+        "SaaS: gcp-team-sbiarllr.atlassian.net",
+        "Board: All 6 mixed tickets (SCRUM-5..SCRUM-10)",
+        "Backlog: Unfiltered sprint & backlog view"
+      ],
+      "script": "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together. Switching to the unfiltered Sprint Backlog view still exposes every active item across competing tenant teams.",
+      "beats": [
+        "Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together.",
+        "Switching to the unfiltered Sprint Backlog view still exposes every active item across competing tenant teams."
+      ],
+      "beatDurations": [
+        8.708,
+        8.584
+      ],
+      "startSec": 128.208,
+      "endSec": 145.292,
+      "durationSec": 17.083,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "17.89",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_09.mp4"
+        ],
+        "ffmpegPid": 2669447,
+        "startedAtIso": "2026-12-12T05:29:05.416Z",
+        "stoppedAtIso": "2026-12-12T05:29:23.513Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_09.mp4",
+        "rawScreenSha256": "6dad3621233f523a76c7011dfba94208f1a2298a20f117566d6eb4cfb1fc3835",
+        "rawScreenBytes": 482068,
         "chromeTopPx": 121,
         "contentViewportCrop": "1267:672:94:192",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 17.92
+        }
+      }
+    },
+    {
+      "chapterNum": 10,
+      "originalChapterNum": 10,
+      "id": "ch10_jira_after_3lo_isolation",
+      "shortTitle": "Jira AFTER (3LO Filter)",
+      "title": "SAAS-05a Atlassian Jira AFTER: Live 3LO Search Isolation & Sprint Timeline",
+      "surface": "Atlassian Jira Cloud (SAAS-05a)",
+      "phaseBadge": "AFTER (3LO SCOPED)",
+      "displayUrl": "https://gcp-team-sbiarllr.atlassian.net/jira/software/projects/SCRUM/boards/1",
+      "thumbnailUrl": "/recordings/pattern-c-hybrid-psc/chapters/ch-10.png",
+      "metrics": [
+        "Filter: Live '3LO' search query",
+        "Visible: Strictly SCRUM-5 & SCRUM-6 (4 hidden)",
+        "Timeline: Scoped Sprint release schedule"
+      ],
+      "script": "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed. And switching to Jira Sprint Timeline confirms active release schedules with complete tenant privacy. Thanks for watching.",
+      "beats": [
+        "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed.",
+        "And switching to Jira Sprint Timeline confirms active release schedules with complete tenant privacy. Thanks for watching."
+      ],
+      "beatDurations": [
+        7.833,
+        7.667
+      ],
+      "startSec": 145.292,
+      "endSec": 160.667,
+      "durationSec": 15.375,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "16.1",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_10.mp4"
+        ],
+        "ffmpegPid": 2671790,
+        "startedAtIso": "2026-12-12T05:29:35.924Z",
+        "stoppedAtIso": "2026-12-12T05:29:52.230Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-c-hybrid-psc/work/screen_10.mp4",
+        "rawScreenSha256": "6e7f3ed1a8287dec32ed6434077721bca8bbe859f338aec99860f90ecc74395c",
+        "rawScreenBytes": 201706,
+        "chromeTopPx": 121,
+        "contentViewportCrop": "1267:672:94:192",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 16.13
         }
       }
     }
-  ]
+  ],
+  "runbookSlidesUrl": "https://docs.google.com/presentation/d/1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4/edit",
+  "runbookSlidesLabel": "Live Runbook Slides (20) \u2197"
 }

@@ -1,49 +1,81 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:10.030
-AI Digital Twin · Google Cloud: Hi everyone, let's explore Pattern C hybrid routing and live tier upgrades running on Google Cloud.
+00:00:00.000 --> 00:00:07.583
+AI Digital Twin · Google Cloud: Hi everyone! Let's build and test Pattern C hybrid routing live, bridging a shared hub into dedicated spokes.
 
 2
-00:00:10.030 --> 00:00:20.053
-AI Digital Twin · Google Cloud: Commercial workloads enter through our authenticated Cloud Run hub router and Hub VPC consumer endpoint.
+00:00:07.583 --> 00:00:15.167
+AI Digital Twin · Google Cloud: Over in Cloud Shell, we'll inspect the hybrid starter repo, our FastAPI dependencies, and our pinned Terraform binary.
 
 3
-00:00:20.053 --> 00:00:30.083
-AI Digital Twin · Google Cloud: Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally.
+00:00:15.167 --> 00:00:23.209
+AI Digital Twin · Google Cloud: Here's the Terraform stack declaring isolated Hub and Spoke VPCs plus a unidirectional Private Service Connect subnet.
 
 4
-00:00:30.083 --> 00:00:40.106
-AI Digital Twin · Google Cloud: Here's the service attachment confirming our active forwarding rule so CIDRs don't collide across projects.
+00:00:23.209 --> 00:00:30.625
+AI Digital Twin · Google Cloud: Next we'll run Terraform init and validate so we know every network and router block is ready before deployment.
 
 5
-00:00:40.106 --> 00:00:50.136
-AI Digital Twin · Google Cloud: After promotion, enterprise workloads land inside an isolated Spoke VPC backed by dedicated Cloud Run compute.
+00:00:30.625 --> 00:00:38.667
+AI Digital Twin · Google Cloud: Our deploy script builds one container image and wires the hub router, shared pool, and dedicated spoke backends.
 
 6
-00:00:50.136 --> 00:01:00.159
-AI Digital Twin · Google Cloud: You'll notice complete subnet isolation separating the commercial hub from this dedicated sovereign spoke project.
+00:00:38.667 --> 00:00:47.125
+AI Digital Twin · Google Cloud: Switching to Cloud Run, you'll see all three authenticated services deployed cleanly with signed context enforcement.
 
 7
-00:01:00.159 --> 00:01:10.189
-AI Digital Twin · Google Cloud: In Firestore, our dynamic routing control plane stores versioned tenant tier assignments read atomically by the router.
+00:00:47.125 --> 00:00:54.375
+AI Digital Twin · Google Cloud: Instead of fragile VPC peering, our Private Service Connect attachment bridges Hub and Spoke unidirectionally.
 
 8
-00:01:10.189 --> 00:01:20.212
-AI Digital Twin · Google Cloud: We've updated RetailStream's routing document to the enterprise spoke target under an incremented route version.
+00:00:54.375 --> 00:01:01.542
+AI Digital Twin · Google Cloud: Here's the live producer confirming our active forwarding rule so tenant CIDRs never collide across projects.
 
 9
-00:01:20.212 --> 00:01:30.242
-AI Digital Twin · Google Cloud: Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together.
+00:01:01.542 --> 00:01:09.875
+AI Digital Twin · Google Cloud: Next, we'll run our automated tier migration suite confirming zero dropped turns and fail-closed unknown tenant protection.
 
 10
-00:01:30.242 --> 00:01:40.265
-AI Digital Twin · Google Cloud: Switching to the unfiltered Sprint Backlog view exposes all six active engineering items across sprint tiers together.
+00:01:09.875 --> 00:01:19.667
+AI Digital Twin · Google Cloud: Then our live verify script promotes RetailStream from shared pool to dedicated spoke using the exact same hub endpoint.
 
 11
-00:01:40.265 --> 00:01:50.295
-AI Digital Twin · Google Cloud: Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed.
+00:01:19.667 --> 00:01:27.542
+AI Digital Twin · Google Cloud: Before promotion, standard tenants enter through this shared commercial Hub VPC and land on pooled Cloud Run compute.
 
 12
-00:01:50.295 --> 00:02:00.318
-AI Digital Twin · Google Cloud: And switching to Jira Sprint Timeline confirms active release schedules with complete privacy. Thanks for watching.
+00:01:27.542 --> 00:01:35.792
+AI Digital Twin · Google Cloud: Our authenticated hub router inspects signed tenant claims on every request before picking a pool or spoke route.
+
+13
+00:01:35.792 --> 00:01:44.209
+AI Digital Twin · Google Cloud: In Firestore, our dynamic routing table stores versioned tenant tier assignments read atomically on every turn.
+
+14
+00:01:44.209 --> 00:01:51.958
+AI Digital Twin · Google Cloud: You'll see RetailStream's document flipped cleanly to the enterprise spoke target with zero DNS changes or downtime.
+
+15
+00:01:51.958 --> 00:02:00.208
+AI Digital Twin · Google Cloud: After promotion, enterprise workloads land directly inside an isolated Spoke VPC backed by dedicated Cloud Run compute.
+
+16
+00:02:00.208 --> 00:02:08.208
+AI Digital Twin · Google Cloud: You'll notice complete subnet separation isolating commercial pooled traffic from this sovereign enterprise spoke project.
+
+17
+00:02:08.208 --> 00:02:16.916
+AI Digital Twin · Google Cloud: Moving to live Atlassian Jira Cloud, this unfiltered Scrum board initially exposes all six mixed engineering tickets together.
+
+18
+00:02:16.916 --> 00:02:25.292
+AI Digital Twin · Google Cloud: Switching to the unfiltered Sprint Backlog view still exposes every active item across competing tenant teams.
+
+19
+00:02:25.292 --> 00:02:33.125
+AI Digital Twin · Google Cloud: Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed.
+
+20
+00:02:33.125 --> 00:02:40.667
+AI Digital Twin · Google Cloud: And switching to Jira Sprint Timeline confirms active release schedules with complete tenant privacy. Thanks for watching.

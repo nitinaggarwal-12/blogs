@@ -1,15 +1,14 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.0.0",
   "slug": "pattern-b-sovereign-silo",
   "wsKey": "PATTERN_B",
-  "title": "Part 2 \u00b7 Pattern B Dedicated Silos & Cloud KMS CMEK Kill-Switch",
-  "subtitle": "Live Sovereign VPC, Cloud Run Silo, Cloud KMS CMEK Revocation & GCS Vault",
+  "title": "Part 2 \u00b7 Pattern B Sovereign Silo: Install, Config, Kill-Switch & Live Proofs",
+  "subtitle": "Live v7 Blueprint, Cloud Shell Install & Terraform Setup, Sovereign VPC, Cloud KMS CMEK Kill-Switch & Audit Proofs",
   "compositeLabel": "Automated 24fps X11 Live Capture \u00b7 Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "presenterName": "AI Digital Twin \u00b7 Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
   "personaId": "cloud-ai-digital-twin",
   "twinEngine": "models/omni_1p2",
-  "pacingMode": "live_x11_2beat_synchronized",
   "capturePrimitive": "ffmpeg -f x11grab -framerate 24 -draw_mouse 1",
   "approvedPlanToken": {
     "planSha256": "0d0ad2f6218678b30dcd8ed131a3c8159f990e170060bb5bdc4b88038d321c3e",
@@ -26,42 +25,42 @@
   "videoUrl": "/recordings/pattern-b-sovereign-silo/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/pattern-b-sovereign-silo/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/pattern-b-sovereign-silo/captions.vtt",
-  "videoSha256": "00f80d198e5bda0a47ac5296c9207a4bdfcf54f270263c22991753da63d9d182",
-  "videoBytes": 6050816,
+  "videoSha256": "f8dcb5b35a3f11fa02d405996cb613168a7424d9489556efd29101a560fdf8c5",
+  "videoBytes": 9336262,
   "width": 1920,
   "height": 1080,
   "fps": 24,
-  "durationSec": 100.27,
+  "durationSec": 162.79,
   "contentViewportCrop": "1267:706:94:158",
-  "generatedAt": "2026-12-01T19:45:20.229Z",
+  "generatedAt": "2026-12-12T04:42:33.432Z",
   "chapters": [
     {
       "chapterNum": 1,
       "originalChapterNum": 1,
-      "id": "ch01_sovereign_vpc_and_cloudrun",
-      "shortTitle": "Sovereign VPC & Cloud Run",
-      "title": "Pattern B Dedicated Cloud Run Compute & Sovereign VPC Boundary",
-      "surface": "Google Cloud Console \u00b7 Cloud Run & VPC",
-      "phaseBadge": "GCP SOVEREIGN SILO",
-      "displayUrl": "https://console.cloud.google.com/run/detail/us-central1/cymbal-ws3-silo-629253/security?project=cymbal-ge-hub-2026",
+      "id": "ch01_blueprint_and_repo_install",
+      "shortTitle": "Blueprint & Repo Install",
+      "title": "Pattern B v7 Sovereign Blueprint & Cloud Shell Repository Install",
+      "surface": "Draw.io Live Viewer \u00b7 Google Cloud Shell",
+      "phaseBadge": "STEP 1 \u00b7 INSTALL",
+      "displayUrl": "https://viewer.diagrams.net/?highlight=1a73e8&layers=1&nav=1&title=pattern-b-sovereign-silo-v7-topology.drawio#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",
       "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-01.png",
       "metrics": [
-        "Compute: cymbal-ws3-silo-629253 (Starter)",
-        "Network: cymbal-silo-vpc-629253 (cymbal-ge-hub-2026)",
-        "Isolation: Dedicated per-tenant topology"
+        "Blueprint: Dedicated Project + VPC-SC + Cloud KMS CMEK",
+        "Installer: examples/pattern-b-sovereign-silo/",
+        "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
       ],
-      "script": "Hi everyone, let's walk through Pattern B dedicated sovereign silos for regulated workloads live on Google Cloud. Here's dedicated Cloud Run compute deployed alongside an isolated sovereign VPC network and customer-managed key boundaries.",
+      "script": "Hi everyone! Let's build and test Pattern B sovereign silos live, starting from our isolated architecture blueprint. Over in Cloud Shell, we'll inspect the sovereign starter repo, our FastAPI dependencies, and our pinned Terraform binary.",
       "beats": [
-        "Hi everyone, let's walk through Pattern B dedicated sovereign silos for regulated workloads live on Google Cloud.",
-        "Here's dedicated Cloud Run compute deployed alongside an isolated sovereign VPC network and customer-managed key boundaries."
+        "Hi everyone! Let's build and test Pattern B sovereign silos live, starting from our isolated architecture blueprint.",
+        "Over in Cloud Shell, we'll inspect the sovereign starter repo, our FastAPI dependencies, and our pinned Terraform binary."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        8.083,
+        8.667
       ],
       "startSec": 0,
-      "endSec": 20.053,
-      "durationSec": 20.053,
+      "endSec": 16.667,
+      "durationSec": 16.667,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -80,7 +79,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "17.35",
           "-c:v",
           "libx264",
           "-preset",
@@ -89,51 +88,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws3/work/screen_01.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_01.mp4"
         ],
-        "ffmpegPid": 383470,
-        "startedAtIso": "2026-11-22T06:59:49.470Z",
-        "stoppedAtIso": "2026-11-22T07:00:10.315Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws3/work/screen_01.mp4",
-        "rawScreenSha256": "ea1e6d8d35d3afa1ad82c212d9824cd83fdb20da6399b4935f3a7a31c2f63db8",
-        "rawScreenBytes": 333745,
+        "ffmpegPid": 1667038,
+        "startedAtIso": "2026-12-12T04:36:07.971Z",
+        "stoppedAtIso": "2026-12-12T04:36:25.565Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_01.mp4",
+        "rawScreenSha256": "06b9c3502c55ffbbadd1b0677383016e9a50c4de8ce6478d900c4c529ffa178f",
+        "rawScreenBytes": 204956,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 17.38
         }
       }
     },
     {
       "chapterNum": 2,
       "originalChapterNum": 2,
-      "id": "ch02_kms_cmek_side_by_side",
-      "shortTitle": "Cloud KMS CMEK States",
-      "title": "Cloud KMS Customer-Managed Keys (Available vs. Revoked Kill-Switch)",
-      "surface": "Google Cloud Console \u00b7 Cloud KMS",
-      "phaseBadge": "CRYPTO CONTROL PLANE",
-      "displayUrl": "https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-silo-cmek-kr-629253/key?project=cymbal-ge-hub-2026",
+      "id": "ch02_terraform_silo_and_validate",
+      "shortTitle": "Terraform & CMEK Config",
+      "title": "Terraform Sovereign VPC, Cloud KMS CMEK & Vault IaC Validation",
+      "surface": "Google Cloud Shell \u00b7 Terraform v1.9.8",
+      "phaseBadge": "STEP 2 \u00b7 SETUP & CONFIG",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-02.png",
       "metrics": [
-        "Active: finvault-silo-cmek (Software Sandbox)",
-        "Companion Disabled: medcore-revoked-cmek",
-        "Projects: cymbal-ge-hub-2026 & cymbal-ge-silo-2026"
+        "IaC: Dedicated VPC + Cloud KMS CMEK + BQ & GCS Vault",
+        "Compute: Direct VPC Egress + Gen2 concurrency=1",
+        "Check: terraform init & validate PASS"
       ],
-      "script": "Inside Cloud KMS, every sovereign vault binds to a dedicated symmetric encryption key controlled by the customer. You'll see FinVault remains available while the revoked MedCore key is disabled for instant cryptographic lockout.",
+      "script": "Here's the Terraform stack provisioning a dedicated VPC, a customer-managed encryption key, and encrypted BigQuery and storage vaults. Before deploying anything, we'll run Terraform init and validate so we know every sovereign policy is rock solid.",
       "beats": [
-        "Inside Cloud KMS, every sovereign vault binds to a dedicated symmetric encryption key controlled by the customer.",
-        "You'll see FinVault remains available while the revoked MedCore key is disabled for instant cryptographic lockout."
+        "Here's the Terraform stack provisioning a dedicated VPC, a customer-managed encryption key, and encrypted BigQuery and storage vaults.",
+        "Before deploying anything, we'll run Terraform init and validate so we know every sovereign policy is rock solid."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        8.667,
+        8.125
       ],
-      "startSec": 20.053,
-      "endSec": 40.106,
-      "durationSec": 20.053,
+      "startSec": 16.667,
+      "endSec": 33.25,
+      "durationSec": 16.583,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -152,7 +151,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "17.39",
           "-c:v",
           "libx264",
           "-preset",
@@ -161,51 +160,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws3/work/screen_02.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_02.mp4"
         ],
-        "ffmpegPid": 1187296,
-        "startedAtIso": "2026-11-23T04:58:56.047Z",
-        "stoppedAtIso": "2026-11-23T04:59:16.894Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws3/work/screen_02.mp4",
-        "rawScreenSha256": "dd85629f5be383ae6af19d3d44c876fbd274ada5dc62495ed6d7a8ace4fa4f7c",
-        "rawScreenBytes": 368550,
+        "ffmpegPid": 1678898,
+        "startedAtIso": "2026-12-12T04:36:37.518Z",
+        "stoppedAtIso": "2026-12-12T04:36:55.101Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_02.mp4",
+        "rawScreenSha256": "699a6f29f1d444140998e3e322891a0c6c9e2e8f9472a78ebf6c47b8511704ea",
+        "rawScreenBytes": 182814,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 17.42
         }
       }
     },
     {
       "chapterNum": 3,
       "originalChapterNum": 3,
-      "id": "ch03_bigquery_cmek_before_decrypted",
-      "shortTitle": "CMEK Vault BEFORE",
-      "title": "BigQuery CMEK Vault BEFORE: Active Key Decrypts Sovereign Rows",
-      "surface": "Google Cloud Console \u00b7 BigQuery Studio",
-      "phaseBadge": "BEFORE (CMEK ENABLED)",
-      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-silo-2026",
+      "id": "ch03_live_deploy_and_cloudrun_vpc",
+      "shortTitle": "Deploy & Cloud Run Silo",
+      "title": "One-Command deploy.sh Receipt & Live Cloud Run Direct VPC Gen2 Config",
+      "surface": "Google Cloud Shell \u00b7 Cloud Run Gen2",
+      "phaseBadge": "STEP 3 \u00b7 DEPLOY & CONFIG",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-03.png",
       "metrics": [
-        "Project: cymbal-ge-silo-2026 (us-west1)",
-        "CMEK Key: finvault-silo-cmek (Software Tier)",
-        "Records: VAULT-FV-9001 & VAULT-FV-9002"
+        "Script: ./deploy.sh (Build + Apply + Vault Seed)",
+        "Service: cymbal-ws3-silo-629253 (Gen2 microVM)",
+        "Controls: Direct VPC Egress + CMEK_KEY_NAME env"
       ],
-      "script": "While the FinVault encryption key stays enabled, querying the sovereign BigQuery vault decrypts regulatory records cleanly. We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional sovereign project.",
+      "script": "Now our automated deploy script builds the silo container, applies Terraform, and seeds encrypted records into BigQuery and storage. Inside Cloud Run, you'll see Direct VPC egress, our CMEK key reference, and isolated concurrency pinned onto dedicated sandboxes.",
       "beats": [
-        "While the FinVault encryption key stays enabled, querying the sovereign BigQuery vault decrypts regulatory records cleanly.",
-        "We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional sovereign project."
+        "Now our automated deploy script builds the silo container, applies Terraform, and seeds encrypted records into BigQuery and storage.",
+        "Inside Cloud Run, you'll see Direct VPC egress, our CMEK key reference, and isolated concurrency pinned onto dedicated sandboxes."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        8.417,
+        10
       ],
-      "startSec": 40.106,
-      "endSec": 60.159,
-      "durationSec": 20.053,
+      "startSec": 33.25,
+      "endSec": 51.458,
+      "durationSec": 18.208,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -224,7 +223,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "19.02",
           "-c:v",
           "libx264",
           "-preset",
@@ -233,51 +232,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws3/work/screen_03.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_03.mp4"
         ],
-        "ffmpegPid": 1189963,
-        "startedAtIso": "2026-11-23T04:59:36.195Z",
-        "stoppedAtIso": "2026-11-23T04:59:57.050Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws3/work/screen_03.mp4",
-        "rawScreenSha256": "920c6a5e38cd297c5b6a7beb92b9fcf2b369ddf6ab441df4a31f59e9e85ece38",
-        "rawScreenBytes": 227886,
+        "ffmpegPid": 1692912,
+        "startedAtIso": "2026-12-12T04:37:16.821Z",
+        "stoppedAtIso": "2026-12-12T04:37:36.077Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_03.mp4",
+        "rawScreenSha256": "a7da96e680d6794d68bf5d0dad05b78decf75f975882cf48ca5a613b3af58804",
+        "rawScreenBytes": 461050,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 19.04
         }
       }
     },
     {
       "chapterNum": 4,
       "originalChapterNum": 4,
-      "id": "ch04_bigquery_cmek_after_revoked",
-      "shortTitle": "CMEK Kill-Switch AFTER",
-      "title": "BigQuery CMEK Vault AFTER: Companion Disabled Key Fails Closed",
-      "surface": "Google Cloud Console \u00b7 BigQuery Studio",
-      "phaseBadge": "AFTER (CMEK DISABLED)",
-      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-silo-2026",
+      "id": "ch04_sovereign_vpc_and_kms_keyring",
+      "shortTitle": "Sovereign VPC & KMS Ring",
+      "title": "Dedicated Sovereign VPC Subnet & Customer-Managed KMS Keyring",
+      "surface": "Google Cloud Console \u00b7 VPC & Cloud KMS",
+      "phaseBadge": "STEP 4 \u00b7 SILO INFRA",
+      "displayUrl": "https://console.cloud.google.com/networking/networks/details/cymbal-silo-vpc-629253?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-04.png",
       "metrics": [
-        "CMEK Key: medcore-revoked-cmek (DISABLED)",
-        "Verdict: Cloud KMS Error (key version disabled)",
-        "Runtime SLA: <60s (41.2s) + <=1h BQ KEK Lock"
+        "Network: cymbal-silo-vpc-629253 (10.40.0.0/24)",
+        "Access: Private Google Access enabled",
+        "Keyring: cymbal-silo-cmek-kr-629253 (sovereign-vault-cmek)"
       ],
-      "script": "Now let's query the sovereign vault backed by the disabled MedCore key to test live cryptographic revocation. BigQuery fails closed with a Cloud KMS disabled error, so encrypted tenant records can't be read anymore.",
+      "script": "Inspecting the sovereign VPC shows a private subnet with Private Google Access enabled and zero shared tenant routing. Over in Cloud KMS, this dedicated keyring holds the customer-managed key protecting both BigQuery and storage artifacts.",
       "beats": [
-        "Now let's query the sovereign vault backed by the disabled MedCore key to test live cryptographic revocation.",
-        "BigQuery fails closed with a Cloud KMS disabled error, so encrypted tenant records can't be read anymore."
+        "Inspecting the sovereign VPC shows a private subnet with Private Google Access enabled and zero shared tenant routing.",
+        "Over in Cloud KMS, this dedicated keyring holds the customer-managed key protecting both BigQuery and storage artifacts."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        7.375,
+        8.583
       ],
-      "startSec": 60.159,
-      "endSec": 80.212,
-      "durationSec": 20.053,
+      "startSec": 51.458,
+      "endSec": 67.208,
+      "durationSec": 15.75,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -296,7 +295,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "16.56",
           "-c:v",
           "libx264",
           "-preset",
@@ -305,51 +304,51 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws3/work/screen_04.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_04.mp4"
         ],
-        "ffmpegPid": 1193295,
-        "startedAtIso": "2026-11-23T05:00:14.458Z",
-        "stoppedAtIso": "2026-11-23T05:00:35.306Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws3/work/screen_04.mp4",
-        "rawScreenSha256": "f4b3fa4e783a7ec747ed8c3cfbbbd95ccbbca6cbcf404ad84b0fd8fb60add4d4",
-        "rawScreenBytes": 202514,
+        "ffmpegPid": 1749552,
+        "startedAtIso": "2026-12-12T04:38:04.493Z",
+        "stoppedAtIso": "2026-12-12T04:38:21.256Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_04.mp4",
+        "rawScreenSha256": "991a48939afaa3da61d0ae8f0a2c31d64b93c5891f0ae6b703f10393925c795b",
+        "rawScreenBytes": 195669,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 16.58
         }
       }
     },
     {
       "chapterNum": 5,
       "originalChapterNum": 5,
-      "id": "ch05_kms_signing_and_cmek_gcs",
-      "shortTitle": "KMS Signing & CMEK GCS",
-      "title": "Sovereign Asymmetric KMS Signing Key & CMEK-Protected GCS Vault",
-      "surface": "Google Cloud Console \u00b7 KMS & Cloud Storage",
-      "phaseBadge": "GCP SOVEREIGN STORAGE",
-      "displayUrl": "https://console.cloud.google.com/security/kms/key/manage/us-west1/cymbal-multi-tenant-kr/adk-agent-signing-key?project=cymbal-ge-silo-2026",
+      "id": "ch05_unit_silo_tests_and_live_verify",
+      "shortTitle": "Silo Tests & verify.sh",
+      "title": "Automated 6/6 Sovereign Silo Security Suite & Live ./verify.sh Kill-Switch",
+      "surface": "Google Cloud Shell \u00b7 Live Test Suite",
+      "phaseBadge": "STEP 5 \u00b7 VERIFY & KILL-SWITCH",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
       "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-05.png",
       "metrics": [
-        "Signing Key: adk-agent-signing-key (cymbal-ge-silo-2026)",
-        "Starter Bucket: cymbal-ge-hub-2026-silo-vault-629253",
-        "Controls: CMEK + UBLA + Public Access Prevention"
+        "Policy Suite: 6/6 mTLS, PAB, VPC-SC & CMEK PASS",
+        "Live API: Active 200 -> Cross-Egress 403",
+        "Kill-Switch: KMS Disable -> HTTP 423 LOCKED -> Restore"
       ],
-      "script": "In the sovereign silo project, our asymmetric Cloud KMS signing key stands ready to sign high-trust agent actions. Paired with our CMEK Cloud Storage vault, every artifact stays private and fail-closed. Thanks for watching.",
+      "script": "Next, we'll run six automated silo tests proving mTLS pinning, Principal Access Boundaries, and perimeter exfiltration blocks. Then our live verify script disables the customer encryption key, triggers HTTP 423 lockout immediately, and cleanly restores access.",
       "beats": [
-        "In the sovereign silo project, our asymmetric Cloud KMS signing key stands ready to sign high-trust agent actions.",
-        "Paired with our CMEK Cloud Storage vault, every artifact stays private and fail-closed. Thanks for watching."
+        "Next, we'll run six automated silo tests proving mTLS pinning, Principal Access Boundaries, and perimeter exfiltration blocks.",
+        "Then our live verify script disables the customer encryption key, triggers HTTP 423 lockout immediately, and cleanly restores access."
       ],
       "beatDurations": [
-        10.03,
-        10.03
+        8.75,
+        8
       ],
-      "startSec": 80.212,
-      "endSec": 100.265,
-      "durationSec": 20.053,
+      "startSec": 67.208,
+      "endSec": 83.75,
+      "durationSec": 16.542,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -368,7 +367,7 @@
           "-i",
           ":99.0+0,0",
           "-t",
-          "20.65",
+          "17.35",
           "-c:v",
           "libx264",
           "-preset",
@@ -377,23 +376,385 @@
           "16",
           "-pix_fmt",
           "yuv420p",
-          ".local_backup/meet_work/ws3/work/screen_05.mp4"
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_05.mp4"
         ],
-        "ffmpegPid": 439179,
-        "startedAtIso": "2026-11-22T07:16:21.493Z",
-        "stoppedAtIso": "2026-11-22T07:16:42.343Z",
-        "rawScreenPathRel": ".local_backup/meet_work/ws3/work/screen_05.mp4",
-        "rawScreenSha256": "8c48bded82d404df15c15e17a31fbc1ec65abac02e8f95a0e204a949e946fda5",
-        "rawScreenBytes": 603877,
+        "ffmpegPid": 1753987,
+        "startedAtIso": "2026-12-12T04:38:39.332Z",
+        "stoppedAtIso": "2026-12-12T04:38:56.878Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_05.mp4",
+        "rawScreenSha256": "2a904a1d647fef589e23cdbc3f4eac62a180b3666d9f252876bb47dc0cdb84eb",
+        "rawScreenBytes": 330101,
         "chromeTopPx": 87,
         "contentViewportCrop": "1267:706:94:158",
         "rawFfprobe": {
           "width": 1280,
           "height": 800,
           "avgFps": 24,
-          "durationSec": 20.67
+          "durationSec": 17.38
+        }
+      }
+    },
+    {
+      "chapterNum": 6,
+      "originalChapterNum": 6,
+      "id": "ch06_kms_available_vs_revoked",
+      "shortTitle": "KMS Enabled vs. Revoked",
+      "title": "Cloud KMS Control Plane: Active FinVault Key vs. Disabled MedCore Key",
+      "surface": "Google Cloud Console \u00b7 Cloud KMS",
+      "phaseBadge": "CRYPTO CONTROL PLANE",
+      "displayUrl": "https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-silo-cmek-kr-629253/key?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-06.png",
+      "metrics": [
+        "Active Keys: sovereign-vault-cmek & finvault-silo-cmek",
+        "Revoked Key: medcore-revoked-cmek (DISABLED)",
+        "Custody: Dedicated regional sovereign keyring"
+      ],
+      "script": "Inside Cloud KMS, you can compare an active sovereign encryption key directly alongside a revoked customer key. FinVault's key stays enabled for live operations while MedCore's disabled key enforces an instant cryptographic kill-switch.",
+      "beats": [
+        "Inside Cloud KMS, you can compare an active sovereign encryption key directly alongside a revoked customer key.",
+        "FinVault's key stays enabled for live operations while MedCore's disabled key enforces an instant cryptographic kill-switch."
+      ],
+      "beatDurations": [
+        7.208,
+        9.042
+      ],
+      "startSec": 83.75,
+      "endSec": 99.792,
+      "durationSec": 16.042,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "16.85",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_06.mp4"
+        ],
+        "ffmpegPid": 1780019,
+        "startedAtIso": "2026-12-12T04:39:22.347Z",
+        "stoppedAtIso": "2026-12-12T04:39:39.403Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_06.mp4",
+        "rawScreenSha256": "0aebe070e21091ab63a6b6c57467b805105a51c2b5da6e8883f3d2da6a1667ff",
+        "rawScreenBytes": 229905,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 16.88
+        }
+      }
+    },
+    {
+      "chapterNum": 7,
+      "originalChapterNum": 7,
+      "id": "ch07_bigquery_cmek_before_decrypted",
+      "shortTitle": "CMEK Vault BEFORE",
+      "title": "BigQuery CMEK Vault BEFORE: Active Key Decrypts Sovereign Records",
+      "surface": "Google Cloud Console \u00b7 BigQuery Studio",
+      "phaseBadge": "BEFORE (CMEK ENABLED)",
+      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-silo-2026",
+      "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-07.png",
+      "metrics": [
+        "Vault: cymbal_silo_finvault_usw1 (us-west1)",
+        "CMEK Key: finvault-silo-cmek (ENABLED)",
+        "Records: VAULT-FV-9001 & VAULT-FV-9002 decrypted"
+      ],
+      "script": "While FinVault's encryption key stays enabled, querying their sovereign BigQuery vault decrypts regulatory records cleanly. We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional project.",
+      "beats": [
+        "While FinVault's encryption key stays enabled, querying their sovereign BigQuery vault decrypts regulatory records cleanly.",
+        "We're keeping all storage ciphertext and query execution pinned inside the customer's dedicated regional project."
+      ],
+      "beatDurations": [
+        7.917,
+        7.666
+      ],
+      "startSec": 99.792,
+      "endSec": 115.167,
+      "durationSec": 15.375,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "16.18",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_07.mp4"
+        ],
+        "ffmpegPid": 1786662,
+        "startedAtIso": "2026-12-12T04:39:59.439Z",
+        "stoppedAtIso": "2026-12-12T04:40:15.821Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_07.mp4",
+        "rawScreenSha256": "defdb9dccdc3bb3ecc45242b3a7b74b208bef4c71a2fcdc3860477b3b3ab28b6",
+        "rawScreenBytes": 280129,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 16.21
+        }
+      }
+    },
+    {
+      "chapterNum": 8,
+      "originalChapterNum": 8,
+      "id": "ch08_bigquery_cmek_after_revoked",
+      "shortTitle": "CMEK Kill-Switch AFTER",
+      "title": "BigQuery CMEK Vault AFTER: Revoked Key Fails Closed Immediately",
+      "surface": "Google Cloud Console \u00b7 BigQuery Studio",
+      "phaseBadge": "AFTER (CMEK DISABLED)",
+      "displayUrl": "https://console.cloud.google.com/bigquery?project=cymbal-ge-silo-2026",
+      "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-08.png",
+      "metrics": [
+        "CMEK Key: medcore-revoked-cmek (DISABLED)",
+        "Verdict: Cloud KMS Error (key version disabled)",
+        "Outcome: Zero plaintext reads on disabled key"
+      ],
+      "script": "Now watch what happens when we query the sovereign vault backed by MedCore's disabled encryption key. BigQuery fails closed with a Cloud KMS disabled error, so encrypted customer records can't be read anymore.",
+      "beats": [
+        "Now watch what happens when we query the sovereign vault backed by MedCore's disabled encryption key.",
+        "BigQuery fails closed with a Cloud KMS disabled error, so encrypted customer records can't be read anymore."
+      ],
+      "beatDurations": [
+        8.125,
+        7.75
+      ],
+      "startSec": 115.167,
+      "endSec": 130.833,
+      "durationSec": 15.667,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "16.48",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_08.mp4"
+        ],
+        "ffmpegPid": 1797802,
+        "startedAtIso": "2026-12-12T04:40:35.251Z",
+        "stoppedAtIso": "2026-12-12T04:40:51.916Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_08.mp4",
+        "rawScreenSha256": "d55676e719c963e76f404ed9ca4c76a5e5635205ddb665aa0db0dc10aaca61e1",
+        "rawScreenBytes": 232030,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 16.5
+        }
+      }
+    },
+    {
+      "chapterNum": 9,
+      "originalChapterNum": 9,
+      "id": "ch09_kms_signing_and_cmek_gcs",
+      "shortTitle": "KMS Signing & CMEK GCS",
+      "title": "Sovereign Asymmetric KMS Signing Key & CMEK-Protected GCS Vault",
+      "surface": "Google Cloud Console \u00b7 KMS & Cloud Storage",
+      "phaseBadge": "SOVEREIGN STORAGE",
+      "displayUrl": "https://console.cloud.google.com/security/kms/key/manage/us-west1/cymbal-multi-tenant-kr/adk-agent-signing-key?project=cymbal-ge-silo-2026",
+      "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-09.png",
+      "metrics": [
+        "Signing Key: adk-agent-signing-key (ASYMMETRIC_SIGN)",
+        "GCS Vault: CMEK-encrypted sovereign bucket",
+        "Controls: UBLA + Public Access Prevention enforced"
+      ],
+      "script": "In the sovereign project, our asymmetric Cloud KMS signing key cryptographically signs high-trust agent actions and audit proofs. Over in Cloud Storage, uniform bucket access, public access prevention, and CMEK lock down every stored artifact.",
+      "beats": [
+        "In the sovereign project, our asymmetric Cloud KMS signing key cryptographically signs high-trust agent actions and audit proofs.",
+        "Over in Cloud Storage, uniform bucket access, public access prevention, and CMEK lock down every stored artifact."
+      ],
+      "beatDurations": [
+        7.375,
+        7.75
+      ],
+      "startSec": 130.833,
+      "endSec": 145.75,
+      "durationSec": 14.917,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "15.72",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_09.mp4"
+        ],
+        "ffmpegPid": 1804687,
+        "startedAtIso": "2026-12-12T04:41:16.106Z",
+        "stoppedAtIso": "2026-12-12T04:41:32.077Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_09.mp4",
+        "rawScreenSha256": "187aa74f60a74db464421780b07847cfb10e166e2558f0e7042a671e33ef61cd",
+        "rawScreenBytes": 591860,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 15.75
+        }
+      }
+    },
+    {
+      "chapterNum": 10,
+      "originalChapterNum": 10,
+      "id": "ch10_silo_audit_logs_and_teardown",
+      "shortTitle": "Audit Logs & Teardown",
+      "title": "Cloud Logging CMEK Lockout Audit Trail & Clean ./destroy.sh Teardown",
+      "surface": "Google Cloud Console \u00b7 Logging & Cloud Shell",
+      "phaseBadge": "AUDIT & TEARDOWN",
+      "displayUrl": "https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-ws3-silo-629253%22;startTime=2026-11-17T04%3A35%3A28.734Z?project=cymbal-ge-hub-2026",
+      "thumbnailUrl": "/recordings/pattern-b-sovereign-silo/chapters/ch-10.png",
+      "metrics": [
+        "Logging: Immutable 200, 403 & 423 audit trail",
+        "Cleanup: ./destroy.sh Terraform teardown ready",
+        "Parity: Same agent code across every sovereign silo"
+      ],
+      "script": "Cloud Logging captures every authorized call, cross-project block, and cryptographic lockout for zero-gap compliance audits. When your validation wraps up, one clean destroy command tears down the entire silo safely. Thanks for watching.",
+      "beats": [
+        "Cloud Logging captures every authorized call, cross-project block, and cryptographic lockout for zero-gap compliance audits.",
+        "When your validation wraps up, one clean destroy command tears down the entire silo safely. Thanks for watching."
+      ],
+      "beatDurations": [
+        7.542,
+        9.625
+      ],
+      "startSec": 145.75,
+      "endSec": 162.792,
+      "durationSec": 17.042,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "17.77",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_10.mp4"
+        ],
+        "ffmpegPid": 1810750,
+        "startedAtIso": "2026-12-12T04:41:57.015Z",
+        "stoppedAtIso": "2026-12-12T04:42:15.007Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/pattern-b-sovereign-silo/work/screen_10.mp4",
+        "rawScreenSha256": "263429237b88f7a2a406781ef5cfa5352b9ad3f6caf335de7aeaee4d65e20ca3",
+        "rawScreenBytes": 408570,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 17.79
         }
       }
     }
-  ]
+  ],
+  "runbookSlidesUrl": "https://docs.google.com/presentation/d/1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA/edit?resourcekey=0-3ZHzoR7KF3cDFk4lNTlbug",
+  "runbookSlidesLabel": "Live Runbook Slides (20) \u2197"
 }
