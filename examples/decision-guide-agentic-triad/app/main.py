@@ -344,9 +344,14 @@ def orchestrator_execute(
         if req.tenant_id and validate_tenant_id(req.tenant_id) != tenant:
             raise HTTPException(status_code=403, detail="Request body tenant_id does not match verified ctx+jwt.")
     else:
+        email_claim = str(oidc_claims.get("email") or "").strip().lower()
+        email_allowed = bool(email_claim) and oidc_claims.get("email_verified") is not False
+        sub_claim = str(oidc_claims.get("sub") or "").strip()
         claim_tenant = str(
             oidc_claims.get("tenant_id")
             or (oidc_claims.get("firebase") or {}).get("tenant", "")
+            or (IDP_ISSUER_TENANT_MAP.get(email_claim, "") if email_allowed else "")
+            or IDP_ISSUER_TENANT_MAP.get(sub_claim, "")
             or IDP_ISSUER_TENANT_MAP.get(str(oidc_claims.get("iss", "")), "")
             or IDP_ISSUER_TENANT_MAP.get(str(oidc_claims.get("hd", "")), "")
             or ""

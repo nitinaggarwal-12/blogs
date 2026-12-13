@@ -46,8 +46,20 @@ locals {
   optional_apis = toset(compact([
     var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
     var.enable_monitoring_alerts ? "monitoring.googleapis.com" : "",
+    var.strict_jwt_tenant_binding ? "iamcredentials.googleapis.com" : "",
   ]))
   apis = setunion(local.base_apis, local.optional_apis)
+  demo_tenant_sa_specs = {
+    finvault     = "fv"
+    retailstream = "rs"
+  }
+  demo_tenant_sa_map = {
+    for tenant, sa in google_service_account.tenant_caller : lower(sa.email) => tenant
+  }
+  effective_idp_tenant_map_json = jsonencode(merge(
+    local.demo_tenant_sa_map,
+    jsondecode(var.idp_issuer_tenant_map_json),
+  ))
 }
 
 resource "google_project_service" "required" {
@@ -82,6 +94,21 @@ resource "google_project_iam_member" "silo_vertex_user" {
   member  = "serviceAccount:${google_service_account.silo_sa.email}"
 }
 
+# 1b. Optional Verified Per-Tenant Caller Service Accounts (for Live STRICT_JWT_TENANT_BINDING=1 Proofs)
+resource "google_service_account" "tenant_caller" {
+  for_each     = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities ? local.demo_tenant_sa_specs : {}
+  account_id   = "cymbal-pb-${each.value}-${local.suffix}"
+  display_name = "Cymbal Pattern B Verified Tenant Caller (${each.key})"
+  depends_on   = [google_project_service.required]
+}
+
+resource "google_service_account_iam_member" "operator_impersonate_tenant" {
+  for_each           = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities && var.operator_member != "" ? local.demo_tenant_sa_specs : {}
+  service_account_id = google_service_account.tenant_caller[each.key].name
+  role               = "roles/iam.serviceAccountTokenCreator"
+  member             = var.operator_member
+}
+
 # 2. Dedicated Sovereign VPC (Private Google Access, zero public subnets required)
 resource "google_compute_network" "sovereign_vpc" {
   name                    = "cymbal-silo-vpc-${local.suffix}"
@@ -105,7 +132,7 @@ resource "google_kms_key_ring" "silo_kr" {
 }
 
 resource "google_kms_crypto_key" "tenant_cmek" {
-  name            = "sovereign-vault-cmek"
+  name            = var.kms_protection_level == "HSM" ? "sovereign-vault-cmek-hsm" : "sovereign-vault-cmek"
   key_ring        = google_kms_key_ring.silo_kr.id
   purpose         = "ENCRYPT_DECRYPT"
   rotation_period = "7776000s"
@@ -297,7 +324,7 @@ resource "google_cloud_run_v2_service" "silo_service" {
       }
       env {
         name  = "IDP_ISSUER_TENANT_MAP_JSON"
-        value = var.idp_issuer_tenant_map_json
+        value = local.effective_idp_tenant_map_json
       }
       env {
         name  = "ENABLE_LIVE_GEMINI"
@@ -318,13 +345,37 @@ resource "google_cloud_run_v2_service" "silo_service" {
   }
 }
 
-# 8. Optional Production Cloud Monitoring Alert Policy (Sovereign Silo 5xx SLO)
+resource "google_cloud_run_v2_service_iam_member" "tenant_caller_invoker" {
+  for_each = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities ? local.demo_tenant_sa_specs : {}
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_service.silo_service.name
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.tenant_caller[each.key].email}"
+}
+
+# 8. Optional Production Cloud Monitoring Notification Channel & Alert Policy (Sovereign Silo 5xx SLO)
+resource "google_monitoring_notification_channel" "ops_email" {
+  count        = var.enable_monitoring_alerts && trimspace(var.alert_notification_email) != "" ? 1 : 0
+  project      = var.project_id
+  display_name = "Cymbal Pattern B Ops Alerts (${local.suffix})"
+  type         = "email"
+  labels = {
+    email_address = trimspace(var.alert_notification_email)
+  }
+  depends_on = [google_project_service.required]
+}
+
 resource "google_monitoring_alert_policy" "silo_5xx_alert" {
   count        = var.enable_monitoring_alerts ? 1 : 0
   project      = var.project_id
   display_name = "Cymbal Pattern B Sovereign Silo 5xx Alert (${local.suffix})"
   combiner     = "OR"
-  depends_on   = [google_cloud_run_v2_service.silo_service]
+  notification_channels = concat(
+    var.notification_channel_ids,
+    [for ch in google_monitoring_notification_channel.ops_email : ch.name],
+  )
+  depends_on = [google_cloud_run_v2_service.silo_service]
 
   conditions {
     display_name = "Sovereign Silo 5xx responses > 1/min"

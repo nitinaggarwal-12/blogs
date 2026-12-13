@@ -8,6 +8,9 @@ REGION="${REGION:-us-central1}"
 AR_REPO="${AR_REPO:-cymbal-ge-examples}"
 ENABLE_LIVE_GEMINI="${ENABLE_LIVE_GEMINI:-0}"
 ENABLE_MONITORING_ALERTS="${ENABLE_MONITORING_ALERTS:-0}"
+ALERT_NOTIFICATION_EMAIL="${ALERT_NOTIFICATION_EMAIL:-}"
+STRICT_JWT_TENANT_BINDING="${STRICT_JWT_TENANT_BINDING:-0}"
+KMS_PROTECTION_LEVEL="${KMS_PROTECTION_LEVEL:-SOFTWARE}"
 TF_STATE_BUCKET="${TF_STATE_BUCKET:-}"
 TF_VARS_FILE="${TF_VARS_FILE:-}"
 
@@ -48,6 +51,7 @@ API_LIST=(
 )
 [[ "${ENABLE_LIVE_GEMINI}" == "1" || "${ENABLE_LIVE_GEMINI}" == "true" ]] && API_LIST+=(aiplatform.googleapis.com)
 [[ "${ENABLE_MONITORING_ALERTS}" == "1" || "${ENABLE_MONITORING_ALERTS}" == "true" ]] && API_LIST+=(monitoring.googleapis.com)
+[[ "${STRICT_JWT_TENANT_BINDING}" == "1" || "${STRICT_JWT_TENANT_BINDING}" == "true" ]] && API_LIST+=(iamcredentials.googleapis.com)
 gcloud services enable "${API_LIST[@]}" --project="${PROJECT_ID}" --quiet
 
 bq show --encryption_service_account --project_id="${PROJECT_ID}" </dev/null >/dev/null 2>&1 || true
@@ -79,7 +83,7 @@ if ! gcloud builds submit "${SCRIPT_DIR}/app" --tag="${IMAGE_URI}" --project="${
 fi
 
 export PATH="${HOME}/.local/bin:${PATH}"
-export TF_PLUGIN_CACHE_DIR="${TF_PLUGIN_CACHE_DIR:-/tmp/tf-plugin-cache}"
+export TF_PLUGIN_CACHE_DIR="${TF_PLUGIN_CACHE_DIR:-${HOME}/.cache/tf-plugin-cache}"
 mkdir -p "${TF_PLUGIN_CACHE_DIR}"
 
 if ! terraform version 2>/dev/null | grep -q '^Terraform v'; then
@@ -117,15 +121,31 @@ fi
 
 export GOOGLE_OAUTH_ACCESS_TOKEN="${GOOGLE_OAUTH_ACCESS_TOKEN:-$(gcloud auth print-access-token)}"
 
+if [[ "${ACTIVE_ACCOUNT}" == *"gserviceaccount.com" ]]; then
+  CALLER_MEMBER="serviceAccount:${ACTIVE_ACCOUNT}"
+else
+  CALLER_MEMBER="user:${ACTIVE_ACCOUNT}"
+fi
+
+if [[ "${ENABLE_MONITORING_ALERTS}" == "1" || "${ENABLE_MONITORING_ALERTS}" == "true" ]]; then
+  if [[ -z "${ALERT_NOTIFICATION_EMAIL}" && "${ACTIVE_ACCOUNT}" != *"gserviceaccount.com" ]]; then
+    ALERT_NOTIFICATION_EMAIL="${ACTIVE_ACCOUNT}"
+  fi
+fi
+
 TF_APPLY_ARGS=(
   -auto-approve
   -input=false
   -var="project_id=${PROJECT_ID}"
   -var="region=${REGION}"
   -var="image_uri=${IMAGE_URI}"
+  -var="operator_member=${CALLER_MEMBER}"
+  -var="kms_protection_level=${KMS_PROTECTION_LEVEL}"
 )
 [[ "${ENABLE_LIVE_GEMINI}" == "1" || "${ENABLE_LIVE_GEMINI}" == "true" ]] && TF_APPLY_ARGS+=(-var="enable_live_gemini=true")
 [[ "${ENABLE_MONITORING_ALERTS}" == "1" || "${ENABLE_MONITORING_ALERTS}" == "true" ]] && TF_APPLY_ARGS+=(-var="enable_monitoring_alerts=true")
+[[ -n "${ALERT_NOTIFICATION_EMAIL}" ]] && TF_APPLY_ARGS+=(-var="alert_notification_email=${ALERT_NOTIFICATION_EMAIL}")
+[[ "${STRICT_JWT_TENANT_BINDING}" == "1" || "${STRICT_JWT_TENANT_BINDING}" == "true" ]] && TF_APPLY_ARGS+=(-var="strict_jwt_tenant_binding=true")
 [[ -n "${TF_VARS_FILE}" ]] && TF_APPLY_ARGS+=(-var-file="${TF_VARS_FILE}")
 
 echo "==> [4/5] Applying Terraform stack (KMS CMEK + Encrypted BQ + Encrypted GCS + Sovereign VPC + Cloud Run)..."

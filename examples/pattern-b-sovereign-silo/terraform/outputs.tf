@@ -37,3 +37,13 @@ output "monitoring_alert_policy" {
   description = "Cloud Monitoring alert policy resource name when enable_monitoring_alerts = true."
   value       = var.enable_monitoring_alerts ? google_monitoring_alert_policy.silo_5xx_alert[0].name : ""
 }
+
+output "monitoring_notification_channel" {
+  description = "Cloud Monitoring Email notification channel attached to the 5xx alert policy."
+  value       = length(google_monitoring_notification_channel.ops_email) > 0 ? google_monitoring_notification_channel.ops_email[0].name : ""
+}
+
+output "tenant_caller_service_accounts" {
+  description = "Map of tenant_id -> verified caller Service Account email when strict_jwt_tenant_binding = true."
+  value       = { for t, sa in google_service_account.tenant_caller : t => sa.email }
+}

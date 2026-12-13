@@ -17,6 +17,20 @@ KEY_NAME="${KEY_NAME:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw k
 BQ_DATASET="${BQ_DATASET:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_dataset)}"
 BQ_TABLE="${BQ_TABLE:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_table)}"
 ID_TOKEN="${ID_TOKEN:-$(gcloud auth print-identity-token)}"
+OP_TOKEN="${ID_TOKEN}"
+TENANT_SAS_JSON="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -json tenant_caller_service_accounts 2>/dev/null || echo '{}')"
+mint_tenant_token() {
+  local t="$1"
+  local sa
+  sa="$(echo "${TENANT_SAS_JSON}" | jq -r --arg t "${t}" '.[$t] // empty')"
+  if [[ -n "${sa}" ]]; then
+    gcloud auth print-identity-token --impersonate-service-account="${sa}" --audiences="${SERVICE_URL}" --include-email
+  else
+    echo "${OP_TOKEN}"
+  fi
+}
+FV_TOKEN="$(mint_tenant_token finvault)"
+RS_TOKEN="$(mint_tenant_token retailstream)"
 PRIMARY_VER="${PRIMARY_VER:-$(gcloud kms keys describe "${KEY_NAME}" --keyring="${KEYRING}" --location="${REGION}" --project="${PROJECT_ID}" --format="value(primary.name.basename())" 2>/dev/null || echo "1")}"
 PRIMARY_VER="${PRIMARY_VER:-1}"
 
@@ -35,12 +49,26 @@ for _attempt in $(seq 1 12); do
 done
 
 echo "==> [TEST 1 — BEFORE] CMEK key ENABLED: Sovereign BigQuery + GCS vault decrypts cleanly (expect HTTP 200)"
+ID_TOKEN="${FV_TOKEN}"
 BEFORE_CODE="$(curl -sS -o /tmp/blog03_before.json -w "%{http_code}" -X POST "${SERVICE_URL}/v1/silo/vault" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{}')"
 cat /tmp/blog03_before.json | jq .
 [[ "${BEFORE_CODE}" == "200" ]] || { echo "FAIL: Expected HTTP 200 when CMEK ENABLED, got ${BEFORE_CODE}" >&2; exit 1; }
+
+if [[ "${RS_TOKEN}" != "${OP_TOKEN}" ]]; then
+  echo ""
+  echo "==> [TEST 1b — STRICT SOVEREIGN JWT LOCK] RetailStream OIDC token denied on FinVault's dedicated silo (expect HTTP 403):"
+  ID_TOKEN="${RS_TOKEN}"
+  MISMATCH_CODE="$(curl -sS -o /tmp/blog03_mismatch.json -w "%{http_code}" -X POST "${SERVICE_URL}/v1/silo/vault" \
+    -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
+    -H "Content-Type: application/json" \
+    -d '{}')"
+  cat /tmp/blog03_mismatch.json | jq .
+  [[ "${MISMATCH_CODE}" == "403" ]] || { echo "FAIL: Expected HTTP 403 on cross-tenant silo token, got ${MISMATCH_CODE}" >&2; exit 1; }
+  ID_TOKEN="${FV_TOKEN}"
+fi
 
 echo ""
 echo "==> [TEST 2 — PERIMETER EGRESS] Cross-project egress outside silo project denied (expect HTTP 403)"

@@ -8,8 +8,10 @@ cloud_run_ingress         = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
 strict_jwt_tenant_binding = true
 enable_live_gemini        = true
 vertex_model              = "gemini-3.5-flash"
-enable_monitoring_alerts  = true
-rpm_limit_per_tenant      = 120
+enable_monitoring_alerts   = true
+alert_notification_email   = "sre-oncall@example.com"
+notification_channel_ids   = []
+rpm_limit_per_tenant       = 120
 idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\",\"https://login.microsoftonline.com/retailstream-tenant-guid/v2.0\":\"retailstream\"}"
 # Set to your Memorystore for Redis private IP (requires VPC Serverless Connector / Direct VPC Egress):
 redis_host = ""

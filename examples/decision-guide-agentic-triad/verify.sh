@@ -15,6 +15,20 @@ SPEC_URL="${SPEC_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw s
 BQ_DATASET="${BQ_DATASET:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_dataset)}"
 BQ_TABLE="${BQ_TABLE:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw bq_table)}"
 ID_TOKEN="${ID_TOKEN:-$(gcloud auth print-identity-token)}"
+OP_TOKEN="${ID_TOKEN}"
+TENANT_SAS_JSON="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -json tenant_caller_service_accounts 2>/dev/null || echo '{}')"
+mint_tenant_token() {
+  local t="$1"
+  local sa
+  sa="$(echo "${TENANT_SAS_JSON}" | jq -r --arg t "${t}" '.[$t] // empty')"
+  if [[ -n "${sa}" ]]; then
+    gcloud auth print-identity-token --impersonate-service-account="${sa}" --audiences="${ORCH_URL}" --include-email
+  else
+    echo "${OP_TOKEN}"
+  fi
+}
+FV_TOKEN="$(mint_tenant_token finvault)"
+RS_TOKEN="$(mint_tenant_token retailstream)"
 
 for _url in "${ORCH_URL}" "${SPEC_URL}"; do
   for _attempt in $(seq 1 12); do
@@ -29,6 +43,7 @@ curl -sS -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: 
 
 echo ""
 echo "==> [TEST 2 — AUTHORIZED A2A -> MCP DELEGATION] FinVault invoking finvault-wire-ledger via verified OIDC + signed ctx+jwt (expect HTTP 200):"
+ID_TOKEN="${FV_TOKEN}"
 OK_CODE="$(curl -sS -o /tmp/part4_ok.json -w "%{http_code}" -X POST "${ORCH_URL}/v1/triad/execute" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -38,6 +53,7 @@ cat /tmp/part4_ok.json | jq .
 
 echo ""
 echo "==> [TEST 3 — CROSS-TENANT MCP DELEGATION ATTACK] RetailStream attempting finvault-wire-ledger (expect HTTP 403):"
+ID_TOKEN="${RS_TOKEN}"
 DENY_CODE="$(curl -sS -o /tmp/part4_deny.json -w "%{http_code}" -X POST "${ORCH_URL}/v1/triad/execute" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \

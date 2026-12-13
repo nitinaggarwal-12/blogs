@@ -349,9 +349,27 @@ class TestRunnableBlogExamples(unittest.TestCase):
             self.assertTrue((sdir / "terraform/prod.tfvars.example").is_file(), f"Missing prod.tfvars.example in {stack}")
             self.assertTrue((sdir / "terraform/backend.tf.gcs.example").is_file(), f"Missing backend.tf.gcs.example in {stack}")
             self.assertIn("TF_PLUGIN_CACHE_DIR", (sdir / "deploy.sh").read_text(encoding="utf-8"))
+            self.assertNotIn("/tmp/tf-plugin-cache", (sdir / "deploy.sh").read_text(encoding="utf-8"))
             self.assertIn("STRICT_JWT_TENANT_BINDING", (sdir / "app/main.py").read_text(encoding="utf-8"))
+            self.assertIn("email_verified", (sdir / "app/main.py").read_text(encoding="utf-8"))
             self.assertIn("ENABLE_LIVE_GEMINI", (sdir / "app/main.py").read_text(encoding="utf-8"))
-            self.assertIn("google_monitoring_alert_policy", (sdir / "terraform/main.tf").read_text(encoding="utf-8"))
+            tf_txt = (sdir / "terraform/main.tf").read_text(encoding="utf-8")
+            self.assertIn("google_monitoring_alert_policy", tf_txt)
+            self.assertIn("google_monitoring_notification_channel", tf_txt)
+            self.assertIn("notification_channels", tf_txt)
+            self.assertIn("google_service_account\" \"tenant_caller\"", tf_txt)
+            self.assertIn("iamcredentials.googleapis.com", tf_txt)
+            self.assertIn("impersonate-service-account", (sdir / "verify.sh").read_text(encoding="utf-8"))
+            self.assertIn("--include-email", (sdir / "verify.sh").read_text(encoding="utf-8"))
+
+        # Lock Dependabot CVE patch (fast-xml-parser >= 5.12.1) and PyPI CVE floors
+        import json as _json
+        pkg = _json.loads((ROOT_DIR / "package.json").read_text(encoding="utf-8"))
+        fxp_ver = tuple(int(x) for x in pkg["dependencies"]["fast-xml-parser"].lstrip("^~").split("."))
+        self.assertGreaterEqual(fxp_ver, (5, 12, 1), f"fast-xml-parser must be >= 5.12.1 to clear Dependabot CVEs, got {fxp_ver}")
+        for stack in EXPECTED_STACKS:
+            req_txt = (EXAMPLES_DIR / stack / "app/requirements.txt").read_text(encoding="utf-8")
+            self.assertNotIn("starlette>=0.49.1,<0.50.0", req_txt, f"{stack} requirements.txt still pins vulnerable Starlette <0.50")
 
         self.assertTrue((EXAMPLES_DIR / "cloudbuild-canary-eval.yaml").is_file())
         eval_p = ROOT_DIR / "scripts/eval_live_deployment.py"

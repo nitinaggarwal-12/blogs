@@ -114,9 +114,14 @@ def _verify_authenticated_request(request: Request) -> dict[str, Any]:
 
 def _enforce_sovereign_tenant_claim(claims: dict[str, Any]) -> str:
     """When STRICT_JWT_TENANT_BINDING=true, require verified IdP claim matching SOVEREIGN_TENANT_ID."""
+    email_claim = str(claims.get("email") or "").strip().lower()
+    email_allowed = bool(email_claim) and claims.get("email_verified") is not False
+    sub_claim = str(claims.get("sub") or "").strip()
     claim_tenant = str(
         claims.get("tenant_id")
         or (claims.get("firebase") or {}).get("tenant", "")
+        or (IDP_ISSUER_TENANT_MAP.get(email_claim, "") if email_allowed else "")
+        or IDP_ISSUER_TENANT_MAP.get(sub_claim, "")
         or IDP_ISSUER_TENANT_MAP.get(str(claims.get("iss", "")), "")
         or IDP_ISSUER_TENANT_MAP.get(str(claims.get("hd", "")), "")
         or ""

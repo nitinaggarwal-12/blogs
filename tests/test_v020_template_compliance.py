@@ -874,7 +874,11 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
         for req_p in sorted((ROOT_DIR / "examples").rglob("requirements.txt")):
             req_txt = req_p.read_text(encoding="utf-8")
-            self.assertIn("starlette>=0.49.1", req_txt, f"{req_p.relative_to(ROOT_DIR)} must pin Starlette >=0.49.1 (CVE-2025-62727 / CVE-2025-54121)")
+            m_st = re.search(r"starlette>=(\d+)\.(\d+)\.(\d+)", req_txt)
+            self.assertIsNotNone(m_st, f"{req_p.relative_to(ROOT_DIR)} missing starlette>=X.Y.Z floor pin")
+            assert m_st is not None
+            st_ver = tuple(int(m_st.group(i)) for i in (1, 2, 3))
+            self.assertGreaterEqual(st_ver, (1, 6, 0), f"{req_p.relative_to(ROOT_DIR)} must pin Starlette >=1.6.0 (patches 2025/2026 CVEs), got {st_ver}")
             self.assertNotIn("fastapi==0.115.12", req_txt, f"{req_p.relative_to(ROOT_DIR)} still pins legacy fastapi==0.115.12")
 
     def test_13_list_blogs_filters_unhydrated_slugs_when_gcs_disabled(self) -> None:

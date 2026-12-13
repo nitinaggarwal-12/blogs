@@ -221,10 +221,15 @@ function getRunbookSlidesMeta(wsKey) {
 function buildBlogCatalog() {
   const origins = getConfiguredSaasOrigins();
   const loggingWindowIso = new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString();
+  const pataSuffix = process.env.PATA_SUFFIX || "01f991";
   const patbSuffix = process.env.PATB_SUFFIX || "629253";
   const patcSuffix = process.env.PATC_SUFFIX || "686975";
-  const pat4Suffix = process.env.PAT4_SUFFIX || "2590db";
+  const pat4Suffix = process.env.PAT4_SUFFIX || "aa3a4d";
   const pat4Prefix = process.env.PAT4_PREFIX || "cymbal-p4";
+  const pataAlertId = process.env.PATA_ALERT_ID || "8157166524727318945";
+  const patbAlertId = process.env.PATB_ALERT_ID || "13072502857125509824";
+  const patcAlertId = process.env.PATC_ALERT_ID || "9590138441069830209";
+  const pat4AlertId = process.env.PAT4_ALERT_ID || "17336942030992730833";
 
   return {
     ws1: {
@@ -395,15 +400,15 @@ function buildBlogCatalog() {
               const rawUrl = item?.drawioStandaloneHashUrl || item?.assets?.drawioStandaloneHashUrl || item?.drawioViewerUrl;
               if (rawUrl) return rawUrl.replace("edit=_blank&", "");
             } catch {}
-            return `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-ab385c/containers?project=${GCP_HUB_PROJECT}`;
+            return `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-${pataSuffix}/containers?project=${GCP_HUB_PROJECT}`;
           })(),
           secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
           preCmd2: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
-          cmd2: `cd "$HOME/ws2-live-demo/examples/pattern-a-pooled" && ls -la && echo "--- app/requirements.txt ---" && cat app/requirements.txt && echo "--- terraform ---" && terraform version | head -n1`,
+          cmd2: `cd "$HOME/blogs/examples/pattern-a-pooled" && ls -la && echo "--- app/requirements.txt ---" && cat app/requirements.txt && echo "--- terraform ---" && terraform version | head -n1`,
           metrics: [
             "Blueprint: Customer BYO IdP + Opt. CTA + Egress GW",
             "Installer: examples/pattern-a-pooled/",
-            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
+            "Toolchain: FastAPI 0.168.0 + Terraform v1.9.8"
           ],
           beats: [
             "Hi everyone! Let's build and test Pattern A live, starting from our pooled blueprint and four governed targets.",
@@ -423,8 +428,8 @@ function buildBlogCatalog() {
           surface: "Google Cloud Shell · Terraform v1.9.8",
           phaseBadge: "STEP 2 · SETUP & CONFIG",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
-          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/ws2-live-demo/examples/pattern-a-pooled"; clear`,
-          cmd1: `sed -n '98,144p' terraform/main.tf`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs/examples/pattern-a-pooled"; clear`,
+          cmd1: `sed -n '110,165p' terraform/main.tf`,
           cmd2: `clear && terraform -chdir=terraform init -input=false -no-color && terraform -chdir=terraform validate -no-color`,
           metrics: [
             "IaC: SA + BQ Row Policies + Firestore + Cloud Run",
@@ -449,13 +454,13 @@ function buildBlogCatalog() {
           surface: "Google Cloud Shell · Cloud Run Gen2",
           phaseBadge: "STEP 3 · DEPLOY & CONFIG",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
-          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-ab385c/containers?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws2-pooled-${pataSuffix}/containers?project=${GCP_HUB_PROJECT}`,
           preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; clear`,
-          cmd1: `grep -E '^(==> |Apply complete|bq_|firestore_|service_url|✅)' /tmp/ws2_live_deploy.log | tail -n 10 && echo '--- IAM Admin Bindings ---' && gcloud projects get-iam-policy ${GCP_HUB_PROJECT} --flatten='bindings[].members' --filter='bindings.members:cymbal-pool-sa-ab385c' --format='table(bindings.role,bindings.members)' 2>/dev/null && terraform -chdir="$HOME/ge-blogs/examples/pattern-a-pooled/terraform" state list | head -n 8`,
+          cmd1: `grep -E '^(==> |Apply complete|bq_|firestore_|service_url|✅)' /tmp/pata_live_deploy.log 2>/dev/null | tail -n 10; echo '--- IAM Admin Bindings ---' && gcloud projects get-iam-policy ${GCP_HUB_PROJECT} --flatten='bindings[].members' --filter='bindings.members:cymbal-pool-sa-${pataSuffix}' --format='table(bindings.role,bindings.members)' 2>/dev/null && terraform -chdir="$HOME/blogs/examples/pattern-a-pooled/terraform" state list | head -n 8`,
           metrics: [
             "Script: ./deploy.sh (Build + Apply + 7-row seed)",
-            "Service: cymbal-ws2-pooled-ab385c (Gen2 microVM)",
-            "Runtime: concurrency=1 · RPM_LIMIT_PER_TENANT=5"
+            `Service: cymbal-ws2-pooled-${pataSuffix} (Gen2 microVM)`,
+            "Runtime: concurrency=1 · STRICT_JWT_TENANT_BINDING=1"
           ],
           beats: [
             "Now our automated deploy script builds the container, applies Terraform, and seeds seven multi-tenant rows into BigQuery.",
@@ -478,7 +483,7 @@ function buildBlogCatalog() {
           metrics: [
             "Baseline: operator_unscoped_baseline_policy (TRUE)",
             "Runtime: finvault_tenant_rls_policy (finvault)",
-            "Grantee: cymbal-pool-sa-ab385c service account"
+            `Grantee: cymbal-pool-sa-${pataSuffix} service account`
           ],
           beats: [
             "Checking BigQuery's row access policy metadata shows why our before-and-after test behaves differently for each caller.",
@@ -489,7 +494,7 @@ function buildBlogCatalog() {
             "Crisp contrasting emphasis, slight head tilt distinguishing the open baseline from the strict FinVault lock."
           ],
           actionKind: "bigquery_run_query",
-          sql: "-- WS2 CONFIG: Active Row-Level Access Policies Driving BEFORE vs AFTER\nSELECT row_access_policy_name, table_name, filter_predicate, creation_time\nFROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.INFORMATION_SCHEMA.ROW_ACCESS_POLICIES`\nORDER BY row_access_policy_name;"
+          sql: `-- Pattern A CONFIG: Active Row-Level Access Policies Driving BEFORE vs AFTER\nSELECT row_access_policy_name, table_name, filter_predicate, creation_time\nFROM \`cymbal-ge-hub-2026.cymbal_pattern_a_pooled_${pataSuffix}.INFORMATION_SCHEMA.ROW_ACCESS_POLICIES\`\nORDER BY row_access_policy_name;`
         },
         {
           chapterNum: 5,
@@ -499,9 +504,9 @@ function buildBlogCatalog() {
           surface: "Google Cloud Shell · Live Test Suite",
           phaseBadge: "STEP 5 · VERIFY & TEST",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
-          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" TF_DIR="$HOME/ge-blogs/examples/pattern-a-pooled/terraform" && export SERVICE_URL="$(terraform -chdir="$TF_DIR" output -raw service_url)" BQ_DATASET="$(terraform -chdir="$TF_DIR" output -raw bq_dataset)" BQ_TABLE="$(terraform -chdir="$TF_DIR" output -raw bq_table)" ID_TOKEN="$(gcloud auth print-identity-token)" && curl -sS -o /dev/null -H "Authorization: Bearer $ID_TOKEN" "$SERVICE_URL/health"`,
-          cmd1: `cd "$HOME/ge-blogs" && python3 -B -m unittest core-cymbal-agent/tests/test_five_hop_pipeline.py && python3 -B pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py`,
-          cmd2: `clear && cd "$HOME/ge-blogs/examples/pattern-a-pooled" && VERIFY_SKIP_TEST1=1 PROJECT_ID=${GCP_HUB_PROJECT} ./verify.sh`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" TF_DIR="$HOME/blogs/examples/pattern-a-pooled/terraform" && export SERVICE_URL="$(terraform -chdir="$TF_DIR" output -raw service_url)" ID_TOKEN="$(gcloud auth print-identity-token)" && curl -sS -o /dev/null -H "Authorization: Bearer $ID_TOKEN" "$SERVICE_URL/health"`,
+          cmd1: `cd "$HOME/blogs" && python3 -B -m unittest core-cymbal-agent/tests/test_five_hop_pipeline.py && python3 -B pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py`,
+          cmd2: `clear && cd "$HOME/blogs/examples/pattern-a-pooled" && VERIFY_SKIP_TEST1=1 PROJECT_ID=${GCP_HUB_PROJECT} ./verify.sh`,
           metrics: [
             "Unit + Breach: 10/10 pipeline + 10/10 breach PASS",
             "Live API: POST /v1/pooled/query -> 2 FinVault rows",
@@ -526,7 +531,7 @@ function buildBlogCatalog() {
           phaseBadge: "BEFORE (7 MIXED ROWS)",
           primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}`,
           metrics: [
-            "Table: cymbal_pattern_a_pooled_ab385c.pooled_rls_entities",
+            `Table: cymbal_pattern_a_pooled_${pataSuffix}.pooled_rls_entities`,
             "BEFORE Result: 7 combined rows across 4 tenants",
             "Leaked Tenants: finvault, globex, medcore, retailstream"
           ],
@@ -539,7 +544,7 @@ function buildBlogCatalog() {
             "Earnest, emphatic expression highlighting the competing tenant rows sitting side by side in one grid."
           ],
           actionKind: "bigquery_run_query",
-          sql: "-- WS2 BEFORE: Unscoped Pooled Query (Cross-Tenant Bleed Across 4 Tenants)\nSELECT tenant_id, entity_id, classification\nFROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.pooled_rls_entities`\nORDER BY tenant_id, entity_id;"
+          sql: `-- Pattern A BEFORE: Unscoped Pooled Query (Cross-Tenant Bleed Across 4 Tenants)\nSELECT tenant_id, entity_id, classification\nFROM \`cymbal-ge-hub-2026.cymbal_pattern_a_pooled_${pataSuffix}.pooled_rls_entities\`\nORDER BY tenant_id, entity_id;`
         },
         {
           chapterNum: 7,
@@ -549,11 +554,11 @@ function buildBlogCatalog() {
           surface: "Google Cloud Console · BigQuery & Logging",
           phaseBadge: "AFTER (2 FINVAULT ROWS · 0 FOREIGN)",
           primaryUrl: `https://console.cloud.google.com/bigquery?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/logs/query;query=protoPayload.authenticationInfo.principalEmail%3D%22cymbal-pool-sa-ab385c%40cymbal-ge-hub-2026.iam.gserviceaccount.com%22;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/logs/query;query=protoPayload.authenticationInfo.principalEmail%3D%22cymbal-pool-sa-${pataSuffix}%40cymbal-ge-hub-2026.iam.gserviceaccount.com%22;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
           metrics: [
             "AFTER Result: Strictly 2 FinVault rows (0 foreign)",
             "Policy: finvault_tenant_rls_policy (tenant_id = 'finvault')",
-            "SA Audit: cymbal-pool-sa-ab385c parameterized queries"
+            `SA Audit: cymbal-pool-sa-${pataSuffix} parameterized queries`
           ],
           beats: [
             "Now watch the exact same table under FinVault's verified context, narrowing straight down to their two rows.",
@@ -564,7 +569,7 @@ function buildBlogCatalog() {
             "Reassuring, authoritative warmth with a firm confident nod underscoring zero foreign tenant leaks."
           ],
           actionKind: "bigquery_query_then_logging_expand",
-          sql: "-- WS2 AFTER: FinVault JWT Context + Native Row Access Policy (0 Foreign Rows)\nWITH jwt_claims AS (SELECT 'finvault' AS tenant_id)\nSELECT e.tenant_id, e.entity_id, e.classification\nFROM `cymbal-ge-hub-2026.cymbal_pattern_a_pooled_ab385c.pooled_rls_entities` e\nJOIN jwt_claims j ON e.tenant_id = j.tenant_id\nORDER BY e.entity_id;"
+          sql: `-- Pattern A AFTER: FinVault JWT Context + Native Row Access Policy (0 Foreign Rows)\nWITH jwt_claims AS (SELECT 'finvault' AS tenant_id)\nSELECT e.tenant_id, e.entity_id, e.classification\nFROM \`cymbal-ge-hub-2026.cymbal_pattern_a_pooled_${pataSuffix}.pooled_rls_entities\` e\nJOIN jwt_claims j ON e.tenant_id = j.tenant_id\nORDER BY e.entity_id;`
         },
         {
           chapterNum: 8,
@@ -573,10 +578,10 @@ function buildBlogCatalog() {
           title: "Hop 3 Firestore Per-Tenant RPM Bulkhead & HTTP 429 Throttling",
           surface: "Google Cloud Console · Firestore & Logging",
           phaseBadge: "NOISY-NEIGHBOR BULKHEAD",
-          primaryUrl: `https://console.cloud.google.com/firestore/databases/cymbal-pool-limiter-ab385c/data?project=${GCP_HUB_PROJECT}`,
-          secondaryUrl: `https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-ws2-pooled-ab385c%22%20AND%20%28httpRequest.status%3D429%20OR%20httpRequest.status%3D200%29;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
+          primaryUrl: `https://console.cloud.google.com/firestore/databases/cymbal-pool-limiter-${pataSuffix}/data?project=${GCP_HUB_PROJECT}`,
+          secondaryUrl: `https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-ws2-pooled-${pataSuffix}%22%20AND%20%28httpRequest.status%3D429%20OR%20httpRequest.status%3D200%29;startTime=${encodeURIComponent(loggingWindowIso)}?project=${GCP_HUB_PROJECT}`,
           metrics: [
-            "DB: cymbal-pool-limiter-ab385c (Firestore)",
+            `DB: cymbal-pool-limiter-${pataSuffix} (Firestore)`,
             "Enforcement: Atomic per-tenant RPM counters",
             "Protection: Deterministic HTTP 429 + 200 turns"
           ],
@@ -635,14 +640,40 @@ function buildBlogCatalog() {
           ],
           beats: [
             "In Databricks Catalog Explorer, you'll see our active Unity Catalog row filter bound straight onto the pooled table.",
-            "Re-running that exact query returns strictly FinVault rows with zero cross-tenant bleed. Thanks for watching."
+            "Re-running that exact query returns strictly FinVault rows, proving clean cross-cloud isolation before our live production evals."
           ],
           beatCues: [
             "Proud, engaging smile pointing out the active Unity Catalog row filter policy live on the table.",
-            "Warm, grateful closing smile with genuine friendly nod and lingering warmth on Thanks for watching."
+            "Confident upbeat transition nod leading smoothly into our final live production evaluation scorecard."
           ],
           actionKind: "databricks_catalog_then_rls_run",
           sql: "-- Pattern A AFTER: Unity Catalog Row Filter Active (Zero WHERE Clause)\nSELECT tenant_id, entity_id, classification, region\nFROM workspace.cymbal_pattern_a.pooled_entities_rls\nORDER BY entity_id;"
+        },
+        {
+          chapterNum: 11,
+          id: "ch11_live_prod_evals_and_alerts",
+          shortTitle: "Live Evals & Alert Channel",
+          title: "Live Production Evals (E1-E5), Strict JWT Lock & 5xx Alert Channel",
+          surface: "Google Cloud Shell · Cloud Monitoring",
+          phaseBadge: "STEP 6 · PROD EVALS & SLO",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/monitoring/alerting/policies/${pataAlertId}?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
+          cmd1: `python3 -B scripts/eval_live_deployment.py --stack pattern-a-pooled --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          metrics: [
+            "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
+            "Auth Lock: STRICT_JWT_TENANT_BINDING=1",
+            "SLO Alert: 5xx Policy + Email Channel"
+          ],
+          beats: [
+            "Finally, let's run our live production evaluation suite, grading strict JWT isolation, latency SLOs, and orthogonal Gemini Pro scoring.",
+            "Over in Cloud Monitoring, our enabled alert policy links directly to an active notification channel for real-time coverage. Thanks for watching."
+          ],
+          beatCues: [
+            "Energetic assured smile presenting the live five-gate production evaluation scorecard in Cloud Shell.",
+            "Warm grateful closing smile with genuine friendly nod and lingering warmth on Thanks for watching."
+          ],
+          actionKind: "cloudshell_eval_then_console_scroll"
         }
       ]
     },
@@ -679,7 +710,7 @@ function buildBlogCatalog() {
           metrics: [
             "Blueprint: Dedicated Project + VPC-SC + Cloud KMS CMEK",
             "Installer: examples/pattern-b-sovereign-silo/",
-            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
+            "Toolchain: FastAPI 0.168.0 + Terraform v1.9.8"
           ],
           beats: [
             "Hi everyone! Let's build and test Pattern B sovereign silos live, starting from our isolated architecture blueprint.",
@@ -907,13 +938,39 @@ function buildBlogCatalog() {
           ],
           beats: [
             "Cloud Logging captures every authorized call, cross-project block, and cryptographic lockout for zero-gap compliance audits.",
-            "When your validation wraps up, one clean destroy command tears down the entire silo safely. Thanks for watching."
+            "When your validation wraps up, one clean destroy script tears down the silo safely after our live production evals."
           ],
           beatCues: [
             "Confident reassuring warmth pointing to immutable Cloud Logging compliance evidence.",
-            "Warm grateful closing smile with a friendly nod and lingering warmth on Thanks for watching."
+            "Upbeat transition nod moving smoothly into our final live sovereign evaluation scorecard."
           ],
           actionKind: "logging_expand_then_cloudshell_cmd"
+        },
+        {
+          chapterNum: 11,
+          id: "ch11_live_prod_evals_and_hsm_alert",
+          shortTitle: "Live Evals, HSM & Alerts",
+          title: "Live Sovereign Evals (E1-E5), HSM CMEK & 5xx Alert Notification Channel",
+          surface: "Google Cloud Shell · Cloud Monitoring",
+          phaseBadge: "STEP 6 · PROD EVALS & HSM",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/monitoring/alerting/policies/${patbAlertId}?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
+          cmd1: `python3 -B scripts/eval_live_deployment.py --stack pattern-b-sovereign-silo --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          metrics: [
+            "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
+            "Hardening: HSM CMEK + Strict JWT Lock",
+            "SLO Alert: 5xx Policy + Email Channel"
+          ],
+          beats: [
+            "Finally, let's run our live sovereign evaluation suite, checking HSM encryption, strict JWT binding, and orthogonal Gemini Pro scoring.",
+            "Over in Cloud Monitoring, our sovereign alert policy routes live error spikes straight to an attached notification channel. Thanks for watching."
+          ],
+          beatCues: [
+            "Energetic assured smile presenting the live sovereign five-gate production evaluation scorecard.",
+            "Warm grateful closing smile with genuine friendly nod and lingering warmth on Thanks for watching."
+          ],
+          actionKind: "cloudshell_eval_then_console_scroll"
         }
       ]
     },
@@ -950,7 +1007,7 @@ function buildBlogCatalog() {
           metrics: [
             "Blueprint: Shared Hub -> /28 PSC -> Enterprise Spoke",
             "Installer: examples/pattern-c-hybrid-psc/",
-            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
+            "Toolchain: FastAPI 0.168.0 + Terraform v1.9.8"
           ],
           beats: [
             "Hi everyone! Let's build and test Pattern C hybrid routing live, bridging a shared hub into dedicated spokes.",
@@ -1180,13 +1237,39 @@ function buildBlogCatalog() {
           ],
           beats: [
             "Typing our live board search query isolates matching OAuth tickets cleanly so unrelated items aren't exposed.",
-            "And switching to Jira Sprint Timeline confirms active release schedules with complete tenant privacy. Thanks for watching."
+            "Switching to Jira Sprint Timeline confirms active release schedules with complete tenant privacy before our final production evals."
           ],
           beatCues: [
             "Proud engaging smile as Jira filters down strictly to the two authorized tickets.",
-            "Warm grateful closing smile with a friendly nod and lingering warmth on Thanks for watching."
+            "Confident upbeat transition nod leading smoothly into our final live hybrid evaluation scorecard."
           ],
           actionKind: "jira_filter_3lo_then_timeline"
+        },
+        {
+          chapterNum: 11,
+          id: "ch11_live_prod_evals_and_kms_hsm",
+          shortTitle: "Live Evals & KMS HSM",
+          title: "Live Hybrid Evals (E1-E5), Cloud KMS HSM ES256 & 5xx Alert Channel",
+          surface: "Google Cloud Shell · Cloud KMS HSM",
+          phaseBadge: "STEP 6 · PROD EVALS & HSM",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/security/kms/key/manage/us-central1/cymbal-patc-ctx-kr-${patcSuffix}/ctx-jwt-es256-hsm?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
+          cmd1: `python3 -B scripts/eval_live_deployment.py --stack pattern-c-hybrid-psc --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          metrics: [
+            "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
+            "KMS Key: ctx-jwt-es256-hsm (EC_SIGN_P256)",
+            "Hardening: Strict JWT + Alert Channel"
+          ],
+          beats: [
+            "Finally, let's run our live hybrid evaluation suite, grading private PSC routing, strict JWT claims, and orthogonal Gemini Pro scoring.",
+            "In Cloud KMS, you'll see our hardware-backed signing key protecting every tenant context token with zero shared secrets. Thanks for watching."
+          ],
+          beatCues: [
+            "Energetic assured smile presenting the live hybrid five-gate production evaluation scorecard.",
+            "Warm grateful closing smile with genuine friendly nod and lingering warmth on Thanks for watching."
+          ],
+          actionKind: "cloudshell_eval_then_console_scroll"
         }
       ]
     },
@@ -1223,7 +1306,7 @@ function buildBlogCatalog() {
           metrics: [
             "Blueprint: 3-Axis Selector + A2A Orchestrator -> MCP",
             "Installer: examples/decision-guide-agentic-triad/",
-            "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
+            "Toolchain: FastAPI 0.168.0 + Terraform v1.9.8"
           ],
           beats: [
             "Hi everyone! Let's build and test the Multi-Tenant Agentic Triad live, uniting A2A delegation, MCP tooling, and telemetry.",
@@ -1296,7 +1379,7 @@ function buildBlogCatalog() {
           surface: "Google Cloud Shell · Live A2A Discovery",
           phaseBadge: "STEP 4 · A2A SPEC CARD",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
-          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" EX_DIR="$HOME/blogs/examples/decision-guide-agentic-triad" && export SPEC_URL="$(terraform -chdir="$EX_DIR/terraform" output -raw specialist_url)" ID_TOKEN="$(gcloud auth print-identity-token)" && export CTX_JWT="$(python3 -B -c "import json,sys; sys.path.insert(0,'$EX_DIR/app'); from core import mint_signed_context_token; st=json.load(open('$EX_DIR/terraform/terraform.tfstate')); sec=[r['instances'][0]['attributes']['hex'] for r in st['resources'] if r['name']=='ctx_signing_secret'][0]; print(mint_signed_context_token(tenant_id='finvault', user_principal='sre@finvault.example', agent_id='cymbal-root-orchestrator', audience='agent://cymbal/enterprise-specialist', signing_secret=sec))")"; clear`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH" EX_DIR="$HOME/blogs/examples/decision-guide-agentic-triad" && export SPEC_URL="$(terraform -chdir="$EX_DIR/terraform" output -raw specialist_url)" KMS_VER="$(terraform -chdir="$EX_DIR/terraform" output -raw kms_signing_key_version)" ID_TOKEN="$(gcloud auth print-identity-token)" ACCESS_TOKEN="$(gcloud auth print-access-token)" && export CTX_JWT="$(python3 -B -c "import base64,hashlib,json,os,sys,urllib.request; sys.path.insert(0,os.environ['EX_DIR']+'/app'); from core import build_es256_context_signing_input, der_to_p1363_es256; si,_=build_es256_context_signing_input(tenant_id='finvault',user_principal='sre@finvault.example',agent_id='cymbal-root-orchestrator',audience='agent://cymbal/enterprise-specialist',kid='1'); dig=base64.b64encode(hashlib.sha256(si.encode('ascii')).digest()).decode('ascii'); req=urllib.request.Request('https://cloudkms.googleapis.com/v1/'+os.environ['KMS_VER']+':asymmetricSign',data=json.dumps({'digest':{'sha256':dig}}).encode(),headers={'Authorization':'Bearer '+os.environ['ACCESS_TOKEN'],'Content-Type':'application/json'}); sig_der=base64.b64decode(json.loads(urllib.request.urlopen(req).read())['signature']); print(si+'.'+base64.urlsafe_b64encode(der_to_p1363_es256(sig_der)).rstrip(b'=').decode('ascii'))")"; clear`,
           cmd1: `curl -sS -H "Authorization: Bearer $ID_TOKEN" "$SPEC_URL/.well-known/agent-card.json" | jq .`,
           cmd2: `echo '--- Authenticated Extended Card (OIDC + Signed ctx+jwt) ---' && curl -sS -H "Authorization: Bearer $ID_TOKEN" -H "X-App-Authorization: Bearer $ID_TOKEN" -H "X-Tenant-Context: $CTX_JWT" "$SPEC_URL/v1/a2a/extended-card" | jq .`,
           metrics: [
@@ -1454,13 +1537,39 @@ function buildBlogCatalog() {
           ],
           beats: [
             "Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors.",
-            "When you finish testing, a clean destroy script removes all three services safely. Thanks for watching."
+            "When you finish testing, a clean destroy script removes all three services safely right after our final production evals."
           ],
           beatCues: [
             "Confident authoritative warmth highlighting end-to-end auditability in Cloud Logging.",
-            "Warm grateful closing smile with a friendly nod and lingering warmth on Thanks for watching."
+            "Upbeat transition nod moving smoothly into our final live Agentic Triad production evaluation."
           ],
           actionKind: "logging_expand_then_cloudshell_cmd"
+        },
+        {
+          chapterNum: 11,
+          id: "ch11_live_prod_evals_and_kms_hsm",
+          shortTitle: "Live Evals & KMS HSM",
+          title: "Live Triad Evals (E1-E5), Cloud KMS HSM ES256 & 5xx Alert Channel",
+          surface: "Google Cloud Shell · Cloud KMS HSM",
+          phaseBadge: "STEP 6 · PROD EVALS & HSM",
+          primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
+          secondaryUrl: `https://console.cloud.google.com/security/kms/key/manage/us-central1/cymbal-p4-ctx-kr-${pat4Suffix}/triad-ctx-es256-hsm?project=${GCP_HUB_PROJECT}`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
+          cmd1: `python3 -B scripts/eval_live_deployment.py --stack decision-guide-agentic-triad --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          metrics: [
+            "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
+            "KMS Key: triad-ctx-es256-hsm (EC_SIGN_P256)",
+            "Hardening: Strict JWT + Alert Channel"
+          ],
+          beats: [
+            "Finally, let's run our live triad evaluation suite, grading A2A delegation, zero-PII BigQuery rows, and orthogonal Gemini Pro scoring.",
+            "In Cloud KMS, our hardware-backed signing key verifies every downstream tool call with public keys only and alert coverage. Thanks for watching."
+          ],
+          beatCues: [
+            "Energetic assured smile presenting the live Agentic Triad five-gate production evaluation scorecard.",
+            "Warm grateful closing smile with genuine friendly nod and lingering warmth on Thanks for watching."
+          ],
+          actionKind: "cloudshell_eval_then_console_scroll"
         }
       ]
     }
@@ -1475,6 +1584,7 @@ const DUAL_TAB_ACTION_KINDS = new Set([
   "v7_diagram_then_cloudrun_scaling",
   "cloudshell_cmd_then_cloudrun_tabs",
   "cloudshell_cmd_then_cloudrun_filter",
+  "cloudshell_eval_then_console_scroll",
   "scroll_and_tab2_inspect",
   "scroll_and_click_rules_then_tab2",
   "kms_keyring_drill_in",
@@ -2312,6 +2422,22 @@ async function executeChapterChoreography({
     }
     await engine.sleep(2200);
     await smoothGlide(ptr, 380, 300, 720, 480, 14);
+  } else if (kind === "cloudshell_eval_then_console_scroll") {
+    // Beat 1: Execute live E1-E5 production evaluation suite in Cloud Shell and glide over green PROD_EVAL_PASS gates
+    await smoothGlide(ptr, 280, 260, 580, 360, 10);
+    if (chapter.cmd1) {
+      await runCloudShellCommand(cdp, tab1.sessionId, chapter.cmd1);
+    }
+    await engine.sleep(4200);
+    await smoothGlide(ptr, 580, 360, 720, 520, 14);
+    // Beat 2: Switch smoothly to Tab 2 (Cloud Monitoring 5xx Alert Policy w/ Email Channel OR Cloud KMS HSM Key) and scroll details
+    await clock.waitUntilSec(beat1DurSec + 0.3, `${chapter.id}_b2_start`);
+    await activateTab2WithCursor();
+    await engine.sleep(900);
+    await smoothGlide(ptr, 360, 260, 680, 420, 12);
+    await scrollOn(tab2.sessionId, 640, 440, "down", 6);
+    await engine.sleep(1500);
+    await scrollOn(tab2.sessionId, 640, 440, "up", 3);
   } else if (kind === "cloudshell_cmd_then_cloudrun_tabs") {
     // Beat 1: Show live deploy.sh completion receipt + terraform state list inside Google Cloud Shell
     await smoothGlide(ptr, 280, 260, 560, 360, 10);
@@ -2546,7 +2672,7 @@ async function executeChapterChoreography({
     await clock.waitUntilSec(2.8, `${chapter.id}_b1_drill`);
     const k1Hit = await clickSelectorWithX11(cdp, tab1.sessionId, ptr, chromeTopPx, {
       selector: "a",
-      selectorTextRegex: "sovereign-vault-cmek",
+      selectorTextRegex: "sovereign-vault-cmek-hsm|sovereign-vault-cmek",
       minX: 200,
       minY: 220
     });
@@ -3101,7 +3227,12 @@ async function captureChapterWithX11Grab({
     if (refreshedTop) chromeTopPx = refreshedTop;
   }
 
-  if (chapter.actionKind === "cloudshell_two_step" || chapter.actionKind === "cloudshell_cmd_then_cloudrun_tabs" || chapter.actionKind === "cloudshell_cmd_then_cloudrun_filter") {
+  if (
+    chapter.actionKind === "cloudshell_two_step" ||
+    chapter.actionKind === "cloudshell_cmd_then_cloudrun_tabs" ||
+    chapter.actionKind === "cloudshell_cmd_then_cloudrun_filter" ||
+    chapter.actionKind === "cloudshell_eval_then_console_scroll"
+  ) {
     await waitForCloudShellReady(cdp, tab1.sessionId, chapter.preCmd1 || "clear");
   }
   if (chapter.sql && (chapter.actionKind === "bigquery_run_query" || chapter.actionKind === "bigquery_query_then_logging_expand")) {

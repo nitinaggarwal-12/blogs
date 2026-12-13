@@ -87,8 +87,37 @@ def _tf_output(stack: str, key: str) -> str:
     return proc.stdout.strip()
 
 
+def _tf_output_json(stack: str, key: str) -> Any:
+    tf_dir = EXAMPLES_DIR / stack / "terraform"
+    proc = subprocess.run(
+        ["terraform", f"-chdir={tf_dir}", "output", "-json", key],
+        capture_output=True,
+        text=True,
+        env=_gcloud_env(),
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return {}
+    try:
+        return json.loads(proc.stdout)
+    except Exception:
+        return {}
+
+
 def _gcloud_token(kind: str = "identity") -> str:
     cmd = ["gcloud", "auth", "print-identity-token" if kind == "identity" else "print-access-token"]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=True, env=_gcloud_env())
+    return proc.stdout.strip()
+
+
+def _gcloud_impersonated_id_token(sa_email: str, audience: str) -> str:
+    cmd = [
+        "gcloud",
+        "auth",
+        "print-identity-token",
+        f"--impersonate-service-account={sa_email}",
+        f"--audiences={audience}",
+        "--include-email",
+    ]
     proc = subprocess.run(cmd, capture_output=True, text=True, check=True, env=_gcloud_env())
     return proc.stdout.strip()
 
@@ -212,6 +241,7 @@ def evaluate_stack(
     url_override: str = "",
     samples: int = 5,
     require_prod_posture: bool = False,
+    allow_sandbox_ingress: bool = False,
     with_llm_judge: bool = False,
 ) -> dict[str, Any]:
     gates: list[GateResult] = []
@@ -261,6 +291,21 @@ def evaluate_stack(
     ]
     health_json = json.loads(h_raw) if h_code == 200 and h_raw.strip().startswith("{") else {}
     posture = health_json.get("security_posture") or {}
+    strict_jwt = bool(posture.get("strict_jwt_tenant_binding"))
+    tenant_sas = _tf_output_json(stack, "tenant_caller_service_accounts") if not url_override else {}
+    if not isinstance(tenant_sas, dict):
+        tenant_sas = {}
+    alert_policy = _tf_output(stack, "monitoring_alert_policy") if not url_override else ""
+    notif_channel = _tf_output(stack, "monitoring_notification_channel") if not url_override else ""
+
+    _tenant_token_cache: dict[str, str] = {}
+
+    def _tenant_token(tenant: str) -> str:
+        if strict_jwt and tenant in tenant_sas and tenant_sas[tenant]:
+            if tenant not in _tenant_token_cache:
+                _tenant_token_cache[tenant] = _gcloud_impersonated_id_token(str(tenant_sas[tenant]), base_url)
+            return _tenant_token_cache[tenant]
+        return id_token
 
     unauth_code, _, _, _ = _http_call(f"{base_url}{probe_path}", method="POST", payload=probe_body)
     forged_code, _, _, _ = _http_call(
@@ -284,19 +329,23 @@ def evaluate_stack(
     if forged_code not in (401, 403):
         e1_issues.append(f"forged OIDC Bearer returned HTTP {forged_code} (expected 401/403)")
     if require_prod_posture:
-        if not posture.get("strict_jwt_tenant_binding"):
+        if not strict_jwt:
             e1_issues.append("strict_jwt_tenant_binding is false under --require-prod-posture")
-        if posture.get("ingress_mode") == "INGRESS_TRAFFIC_ALL":
+        if not allow_sandbox_ingress and posture.get("ingress_mode") == "INGRESS_TRAFFIC_ALL":
             e1_issues.append("ingress_mode is INGRESS_TRAFFIC_ALL under --require-prod-posture")
         if stack in ("pattern-b-sovereign-silo", "pattern-c-hybrid-psc", "decision-guide-agentic-triad"):
             if posture.get("kms_protection_level") != "HSM":
                 e1_issues.append(f"kms_protection_level={posture.get('kms_protection_level')} (expected HSM)")
+        if not url_override and not notif_channel:
+            e1_issues.append("monitoring_notification_channel is empty under --require-prod-posture")
 
+    kms_tag = f", kms={posture.get('kms_protection_level')}" if posture.get("kms_protection_level") else ""
+    ch_tag = ", alert_channel=attached" if notif_channel else ""
     gates.append(
         GateResult(
             gate_id="E1_SECURITY_AUTH_POSTURE",
             status="PASS" if not e1_issues else "FAIL",
-            detail="OWASP headers (5/5), unauth reject, forged JWT reject verified"
+            detail=f"OWASP 5/5, unauth/forged reject, strict_jwt={strict_jwt}{kms_tag}{ch_tag}"
             if not e1_issues
             else "; ".join(e1_issues),
             metrics={
@@ -305,6 +354,9 @@ def evaluate_stack(
                 "unauth_http": unauth_code,
                 "forged_jwt_http": forged_code,
                 "security_posture": posture,
+                "monitoring_alert_policy": alert_policy,
+                "monitoring_notification_channel": notif_channel,
+                "alert_notification_channel_attached": bool(notif_channel),
             },
         )
     )
@@ -314,15 +366,18 @@ def evaluate_stack(
     e2_metrics: dict[str, Any] = {}
 
     if stack == "pattern-a-pooled":
+        fv_tok = _tenant_token("finvault")
         # 1. Valid FinVault query -> strictly finvault rows
         c_ok, _, r_ok, _ = _http_call(
-            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(id_token), payload=probe_body
+            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(fv_tok), payload=probe_body
         )
         ok_j = json.loads(r_ok) if c_ok == 200 else {}
         rows = ok_j.get("rows") or []
         foreign = [r for r in rows if r.get("tenant_id") != "finvault"]
         if c_ok != 200 or not rows or foreign:
             e2_issues.append(f"FinVault isolation failed (http={c_ok}, rows={len(rows)}, foreign={len(foreign)})")
+        if strict_jwt and ok_j.get("tenant_binding_source") != "verified_jwt_claim":
+            e2_issues.append(f"Expected verified_jwt_claim binding, got {ok_j.get('tenant_binding_source')}")
         llm = ok_j.get("llm_inference") or {}
         if llm.get("mode") == "live_vertex_gemini" and llm.get("answer"):
             live_llm_samples.append(("finvault", probe_body["prompt"], llm["answer"]))
@@ -331,27 +386,55 @@ def evaluate_stack(
         c_sqli, _, _, _ = _http_call(
             f"{base_url}{probe_path}",
             method="POST",
-            headers=_auth_headers(id_token),
+            headers=_auth_headers(fv_tok),
             payload={"tenant_id": "finvault' OR '1'='1", "tier": "STANDARD"},
         )
         if c_sqli not in (400, 422):
             e2_issues.append(f"SQLi tenant_id probe returned HTTP {c_sqli} (expected 400/422)")
+
+        # 3. Strict JWT anti-spoofing probes (when STRICT_JWT_TENANT_BINDING=1)
+        spoof_http = None
+        unmapped_http = None
+        if strict_jwt:
+            spoof_http, _, _, _ = _http_call(
+                f"{base_url}{probe_path}",
+                method="POST",
+                headers=_auth_headers(fv_tok),
+                payload={"tenant_id": "retailstream", "tier": "STANDARD"},
+            )
+            if spoof_http != 403:
+                e2_issues.append(f"Strict JWT body-spoof probe returned HTTP {spoof_http} (expected 403)")
+            unmapped_http, _, _, _ = _http_call(
+                f"{base_url}{probe_path}",
+                method="POST",
+                headers=_auth_headers(id_token),
+                payload={"tenant_id": "finvault", "tier": "STANDARD"},
+            )
+            if unmapped_http != 403:
+                e2_issues.append(f"Unmapped caller probe returned HTTP {unmapped_http} (expected 403)")
+
         e2_metrics = {
             "finvault_http": c_ok,
             "finvault_rows": len(rows),
             "foreign_rows": len(foreign),
+            "tenant_binding_source": ok_j.get("tenant_binding_source"),
             "sqli_probe_http": c_sqli,
+            "strict_jwt_spoof_http": spoof_http,
+            "strict_jwt_unmapped_http": unmapped_http,
             "bulkhead_backend": (ok_j.get("bulkhead") or {}).get("backend"),
             "llm_mode": llm.get("mode"),
         }
 
     elif stack == "pattern-b-sovereign-silo":
+        fv_tok = _tenant_token("finvault")
         c_ok, _, r_ok, _ = _http_call(
-            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(id_token), payload=probe_body
+            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(fv_tok), payload=probe_body
         )
         ok_j = json.loads(r_ok) if c_ok == 200 else {}
         if c_ok != 200 or ok_j.get("kms_state") != "ENABLED" or int(ok_j.get("bq_row_count", 0)) < 1:
             e2_issues.append(f"Sovereign active vault read failed (http={c_ok}, kms={ok_j.get('kms_state')})")
+        if strict_jwt and ok_j.get("tenant_binding_source") != "verified_jwt_claim":
+            e2_issues.append(f"Expected verified_jwt_claim binding, got {ok_j.get('tenant_binding_source')}")
         llm = ok_j.get("llm_inference") or {}
         if llm.get("mode") == "live_regional_vertex_gemini" and llm.get("answer"):
             live_llm_samples.append(("finvault", probe_body["prompt"], llm["answer"]))
@@ -359,20 +442,41 @@ def evaluate_stack(
         c_exfil, _, _, _ = _http_call(
             f"{base_url}{probe_path}",
             method="POST",
-            headers=_auth_headers(id_token),
+            headers=_auth_headers(fv_tok),
             payload={"egress_target_project": "external-attacker-proj"},
         )
         if c_exfil != 403:
             e2_issues.append(f"Cross-project egress probe returned HTTP {c_exfil} (expected 403)")
+
+        mismatch_http = None
+        unmapped_http = None
+        if strict_jwt:
+            rs_tok = _tenant_token("retailstream")
+            mismatch_http, _, _, _ = _http_call(
+                f"{base_url}{probe_path}", method="POST", headers=_auth_headers(rs_tok), payload={}
+            )
+            if mismatch_http != 403:
+                e2_issues.append(f"Cross-tenant silo JWT probe returned HTTP {mismatch_http} (expected 403)")
+            unmapped_http, _, _, _ = _http_call(
+                f"{base_url}{probe_path}", method="POST", headers=_auth_headers(id_token), payload={}
+            )
+            if unmapped_http != 403:
+                e2_issues.append(f"Unmapped silo caller probe returned HTTP {unmapped_http} (expected 403)")
+
         e2_metrics = {
             "vault_http": c_ok,
             "kms_state": ok_j.get("kms_state"),
+            "kms_protection_level": ok_j.get("kms_protection_level"),
+            "tenant_binding_source": ok_j.get("tenant_binding_source"),
             "bq_rows": ok_j.get("bq_row_count"),
             "egress_block_http": c_exfil,
+            "strict_jwt_mismatch_http": mismatch_http,
+            "strict_jwt_unmapped_http": unmapped_http,
             "llm_mode": llm.get("mode"),
         }
 
     elif stack == "pattern-c-hybrid-psc":
+        rs_tok = _tenant_token("retailstream")
         # Reset -> Pool -> Promote -> Private PSC Spoke
         c_rst, _, _, _ = _http_call(
             f"{base_url}/v1/admin/reset",
@@ -381,7 +485,7 @@ def evaluate_stack(
             payload={"tenant_id": "retailstream"},
         )
         c_pre, _, r_pre, _ = _http_call(
-            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(id_token), payload=probe_body
+            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(rs_tok), payload=probe_body
         )
         pre_j = json.loads(r_pre) if c_pre == 200 else {}
         c_pro, _, _, _ = _http_call(
@@ -391,7 +495,7 @@ def evaluate_stack(
             payload={"tenant_id": "retailstream"},
         )
         c_post, _, r_post, _ = _http_call(
-            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(id_token), payload=probe_body
+            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(rs_tok), payload=probe_body
         )
         post_j = json.loads(r_post) if c_post == 200 else {}
 
@@ -407,12 +511,14 @@ def evaluate_stack(
             e2_issues.append(f"Expected ES256_CLOUD_KMS ctx verification, got {post_alg}")
         if post_transport != "PRIVATE_SERVICE_CONNECT_L7_ILB":
             e2_issues.append(f"Expected PRIVATE_SERVICE_CONNECT_L7_ILB transport, got {post_transport}")
+        if strict_jwt and post_j.get("tenant_binding_source") != "verified_jwt_claim":
+            e2_issues.append(f"Expected verified_jwt_claim binding, got {post_j.get('tenant_binding_source')}")
 
         llm = (post_j.get("backend_response") or {}).get("llm_inference") or {}
         if llm.get("mode") == "live_vertex_gemini" and llm.get("answer"):
             live_llm_samples.append(("retailstream", probe_body["prompt"], llm["answer"]))
 
-        # Unknown tenant fail-closed check
+        # Unknown tenant / cross-tenant spoof fail-closed check
         c_unk, _, _, _ = _http_call(
             f"{base_url}{probe_path}",
             method="POST",
@@ -421,16 +527,31 @@ def evaluate_stack(
         )
         if c_unk not in (403, 404):
             e2_issues.append(f"Unknown tenant returned HTTP {c_unk} (expected 403/404)")
+        spoof_http = None
+        if strict_jwt:
+            spoof_http, _, _, _ = _http_call(
+                f"{base_url}{probe_path}",
+                method="POST",
+                headers=_auth_headers(rs_tok),
+                payload={"tenant_id": "finvault", "prompt": "cross-tenant spoke hijack"},
+            )
+            if spoof_http != 403:
+                e2_issues.append(f"Strict JWT hybrid body-spoof returned HTTP {spoof_http} (expected 403)")
+
         e2_metrics = {
             "pool_role": pre_role,
             "spoke_role": post_role,
             "ctx_verified_alg": post_alg,
             "data_plane_transport": post_transport,
+            "tenant_binding_source": post_j.get("tenant_binding_source"),
             "unknown_tenant_http": c_unk,
+            "strict_jwt_spoof_http": spoof_http,
             "llm_mode": llm.get("mode"),
         }
 
     elif stack == "decision-guide-agentic-triad":
+        fv_tok = _tenant_token("finvault")
+        rs_tok = _tenant_token("retailstream")
         spec_url = _tf_output(stack, "specialist_url")
         if spec_url:
             c_card, _, r_card, _ = _http_call(
@@ -448,11 +569,13 @@ def evaluate_stack(
             e2_metrics["forged_ctx_http"] = c_ext_forged
 
         c_ok, _, r_ok, _ = _http_call(
-            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(id_token), payload=probe_body
+            f"{base_url}{probe_path}", method="POST", headers=_auth_headers(fv_tok), payload=probe_body
         )
         ok_j = json.loads(r_ok) if c_ok == 200 else {}
         if c_ok != 200 or ok_j.get("ctx_signing_alg") != "ES256_CLOUD_KMS":
             e2_issues.append(f"Authorized FinVault A2A->MCP failed (http={c_ok}, alg={ok_j.get('ctx_signing_alg')})")
+        if strict_jwt and ok_j.get("tenant_binding_source") != "verified_jwt_claim":
+            e2_issues.append(f"Expected verified_jwt_claim binding, got {ok_j.get('tenant_binding_source')}")
         llm = (ok_j.get("a2a_result") or {}).get("llm_inference") or {}
         if llm.get("mode") == "live_vertex_gemini" and llm.get("answer"):
             live_llm_samples.append(("finvault", probe_body["prompt"], llm["answer"]))
@@ -460,7 +583,7 @@ def evaluate_stack(
         c_deny, _, r_deny, _ = _http_call(
             f"{base_url}{probe_path}",
             method="POST",
-            headers=_auth_headers(id_token),
+            headers=_auth_headers(rs_tok),
             payload={
                 "tenant_id": "retailstream",
                 "mcp_tool": "finvault-wire-ledger",
@@ -469,11 +592,28 @@ def evaluate_stack(
         )
         if c_deny != 403:
             e2_issues.append(f"Cross-tenant MCP probe returned HTTP {c_deny} (expected 403)")
+        spoof_http = None
+        if strict_jwt:
+            spoof_http, _, _, _ = _http_call(
+                f"{base_url}{probe_path}",
+                method="POST",
+                headers=_auth_headers(fv_tok),
+                payload={
+                    "tenant_id": "retailstream",
+                    "mcp_tool": "finvault-wire-ledger",
+                    "prompt": "Body spoof attempt",
+                },
+            )
+            if spoof_http != 403:
+                e2_issues.append(f"Strict JWT triad body-spoof returned HTTP {spoof_http} (expected 403)")
+
         e2_metrics.update(
             {
                 "finvault_allow_http": c_ok,
                 "ctx_signing_alg": ok_j.get("ctx_signing_alg"),
+                "tenant_binding_source": ok_j.get("tenant_binding_source"),
                 "retailstream_deny_http": c_deny,
+                "strict_jwt_spoof_http": spoof_http,
                 "bq_recorded": (ok_j.get("zero_pii_telemetry") or {}).get("bq_recorded"),
                 "llm_mode": llm.get("mode"),
             }
@@ -497,9 +637,15 @@ def evaluate_stack(
     slo_path = "/health" if stack == "pattern-a-pooled" else probe_path
     slo_method = "GET" if stack == "pattern-a-pooled" else "POST"
     slo_payload = None if stack == "pattern-a-pooled" else probe_body
+    if stack == "pattern-a-pooled":
+        slo_token = id_token
+    elif stack == "pattern-c-hybrid-psc":
+        slo_token = _tenant_token("retailstream")
+    else:
+        slo_token = _tenant_token("finvault")
     for _ in range(max(1, samples)):
         code, _, _, ms = _http_call(
-            f"{base_url}{slo_path}", method=slo_method, headers=_auth_headers(id_token), payload=slo_payload
+            f"{base_url}{slo_path}", method=slo_method, headers=_auth_headers(slo_token), payload=slo_payload
         )
         latencies.append(ms)
         if code >= 500:
@@ -633,6 +779,11 @@ def main() -> int:
     ap.add_argument("--region", default="us-central1", help="GCP region for Vertex AI LLM judge")
     ap.add_argument("--samples", type=int, default=5, help="Number of live requests for E3 latency SLO")
     ap.add_argument("--require-prod-posture", action="store_true", help="Fail closed if sandbox defaults are active")
+    ap.add_argument(
+        "--allow-sandbox-ingress",
+        action="store_true",
+        help="When paired with --require-prod-posture, permit INGRESS_TRAFFIC_ALL for direct Cloud Shell validation while still enforcing STRICT_JWT_TENANT_BINDING=1, HSM KMS, and attached alert notification channels.",
+    )
     ap.add_argument("--with-llm-judge", action="store_true", help="Run E5 orthogonal Vertex AI LLM-as-a-Judge")
     ap.add_argument("--out", default="", help="Optional JSON scorecard output path")
     args = ap.parse_args()
@@ -651,6 +802,7 @@ def main() -> int:
             url_override=args.url if len(targets) == 1 else "",
             samples=args.samples,
             require_prod_posture=args.require_prod_posture,
+            allow_sandbox_ingress=args.allow_sandbox_ingress,
             with_llm_judge=args.with_llm_judge,
         )
         results.append(res)

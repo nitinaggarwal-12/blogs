@@ -202,9 +202,14 @@ def _verify_authenticated_request(request: Request) -> tuple[str, dict[str, Any]
 
 def _resolve_verified_tenant(req_tenant_id: str | None, claims: dict[str, Any]) -> tuple[str, str]:
     """Resolve tenant_id from verified OIDC/Identity Platform claims (strict in prod; sandbox fallback when off)."""
+    email_claim = str(claims.get("email") or "").strip().lower()
+    email_allowed = bool(email_claim) and claims.get("email_verified") is not False
+    sub_claim = str(claims.get("sub") or "").strip()
     claim_tenant = str(
         claims.get("tenant_id")
         or (claims.get("firebase") or {}).get("tenant", "")
+        or (IDP_ISSUER_TENANT_MAP.get(email_claim, "") if email_allowed else "")
+        or IDP_ISSUER_TENANT_MAP.get(sub_claim, "")
         or IDP_ISSUER_TENANT_MAP.get(str(claims.get("iss", "")), "")
         or IDP_ISSUER_TENANT_MAP.get(str(claims.get("hd", "")), "")
         or ""

@@ -50,8 +50,20 @@ locals {
   optional_apis = toset(compact([
     var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
     var.enable_monitoring_alerts ? "monitoring.googleapis.com" : "",
+    var.strict_jwt_tenant_binding ? "iamcredentials.googleapis.com" : "",
   ]))
   apis = setunion(local.base_apis, local.optional_apis)
+  demo_tenant_sa_specs = {
+    finvault     = "fv"
+    retailstream = "rs"
+  }
+  demo_tenant_sa_map = {
+    for tenant, sa in google_service_account.tenant_caller : lower(sa.email) => tenant
+  }
+  effective_idp_tenant_map_json = jsonencode(merge(
+    local.demo_tenant_sa_map,
+    jsondecode(var.idp_issuer_tenant_map_json),
+  ))
 }
 
 resource "google_project_service" "hub_apis" {
@@ -87,6 +99,21 @@ resource "google_project_iam_member" "backend_vertex_user" {
   member  = "serviceAccount:${google_service_account.backend_sa.email}"
 }
 
+# 1a. Optional Verified Per-Tenant Caller Service Accounts (for Live STRICT_JWT_TENANT_BINDING=1 Proofs)
+resource "google_service_account" "tenant_caller" {
+  for_each     = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities ? local.demo_tenant_sa_specs : {}
+  account_id   = "cymbal-pc-${each.value}-${local.suffix}"
+  display_name = "Cymbal Pattern C Verified Tenant Caller (${each.key})"
+  depends_on   = [google_project_service.hub_apis]
+}
+
+resource "google_service_account_iam_member" "operator_impersonate_tenant" {
+  for_each           = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities && var.operator_member != "" ? local.demo_tenant_sa_specs : {}
+  service_account_id = google_service_account.tenant_caller[each.key].name
+  role               = "roles/iam.serviceAccountTokenCreator"
+  member             = var.operator_member
+}
+
 # 1b. Asymmetric Cloud KMS ES256 Signing Key (Zero Shared Secrets on Downstream Backends)
 resource "google_kms_key_ring" "ctx_kr" {
   name       = "cymbal-patc-ctx-kr-${local.suffix}"
@@ -95,7 +122,7 @@ resource "google_kms_key_ring" "ctx_kr" {
 }
 
 resource "google_kms_crypto_key" "ctx_signer" {
-  name     = "ctx-jwt-es256-signer"
+  name     = var.kms_protection_level == "HSM" ? "ctx-jwt-es256-hsm" : "ctx-jwt-es256-signer"
   key_ring = google_kms_key_ring.ctx_kr.id
   purpose  = "ASYMMETRIC_SIGN"
 
@@ -495,7 +522,7 @@ resource "google_cloud_run_v2_service" "hub_router" {
       }
       env {
         name  = "IDP_ISSUER_TENANT_MAP_JSON"
-        value = var.idp_issuer_tenant_map_json
+        value = local.effective_idp_tenant_map_json
       }
       env {
         name  = "ENABLE_LIVE_GEMINI"
@@ -509,13 +536,37 @@ resource "google_cloud_run_v2_service" "hub_router" {
   }
 }
 
-# 7. Optional Production Cloud Monitoring Alert Policy (Hub Router 5xx SLO)
+resource "google_cloud_run_v2_service_iam_member" "tenant_caller_invoker" {
+  for_each = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities ? local.demo_tenant_sa_specs : {}
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_service.hub_router.name
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.tenant_caller[each.key].email}"
+}
+
+# 7. Optional Production Cloud Monitoring Notification Channel & Alert Policy (Hub Router 5xx SLO)
+resource "google_monitoring_notification_channel" "ops_email" {
+  count        = var.enable_monitoring_alerts && trimspace(var.alert_notification_email) != "" ? 1 : 0
+  project      = var.project_id
+  display_name = "Cymbal Pattern C Ops Alerts (${local.suffix})"
+  type         = "email"
+  labels = {
+    email_address = trimspace(var.alert_notification_email)
+  }
+  depends_on = [google_project_service.hub_apis]
+}
+
 resource "google_monitoring_alert_policy" "hybrid_5xx_alert" {
   count        = var.enable_monitoring_alerts ? 1 : 0
   project      = var.project_id
   display_name = "Cymbal Pattern C Hub Router 5xx Alert (${local.suffix})"
   combiner     = "OR"
-  depends_on   = [google_cloud_run_v2_service.hub_router]
+  notification_channels = concat(
+    var.notification_channel_ids,
+    [for ch in google_monitoring_notification_channel.ops_email : ch.name],
+  )
+  depends_on = [google_cloud_run_v2_service.hub_router]
 
   conditions {
     display_name = "Hub Router 5xx responses > 1/min"

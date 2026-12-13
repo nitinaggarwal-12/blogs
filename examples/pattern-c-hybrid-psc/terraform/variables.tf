@@ -88,3 +88,27 @@ variable "enable_monitoring_alerts" {
   type        = bool
   default     = false
 }
+
+variable "alert_notification_email" {
+  description = "Optional email address for an automatically provisioned Cloud Monitoring Email Notification Channel attached to the 5xx alert policy."
+  type        = string
+  default     = ""
+}
+
+variable "notification_channel_ids" {
+  description = "Optional list of pre-existing Cloud Monitoring notification channel resource names attached to the 5xx alert policy."
+  type        = list(string)
+  default     = []
+}
+
+variable "operator_member" {
+  description = "Optional IAM member (user:<email> or serviceAccount:<email>) granted roles/iam.serviceAccountTokenCreator on demo tenant caller SAs when strict_jwt_tenant_binding = true."
+  type        = string
+  default     = ""
+}
+
+variable "provision_demo_tenant_identities" {
+  description = "When strict_jwt_tenant_binding = true, provision least-privilege per-tenant caller Service Accounts mapped in IDP_ISSUER_TENANT_MAP_JSON for live OIDC impersonation proofs."
+  type        = bool
+  default     = true
+}

@@ -12,6 +12,19 @@ HUB_URL="${HUB_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub
 PSC_ATTACHMENT="${PSC_ATTACHMENT:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw psc_service_attachment)}"
 PSC_IP="${PSC_IP:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_psc_consumer_ip)}"
 ID_TOKEN="${ID_TOKEN:-$(gcloud auth print-identity-token)}"
+OP_TOKEN="${ID_TOKEN}"
+TENANT_SAS_JSON="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -json tenant_caller_service_accounts 2>/dev/null || echo '{}')"
+mint_tenant_token() {
+  local t="$1"
+  local sa
+  sa="$(echo "${TENANT_SAS_JSON}" | jq -r --arg t "${t}" '.[$t] // empty')"
+  if [[ -n "${sa}" ]]; then
+    gcloud auth print-identity-token --impersonate-service-account="${sa}" --audiences="${HUB_URL}" --include-email
+  else
+    echo "${OP_TOKEN}"
+  fi
+}
+RS_TOKEN="$(mint_tenant_token retailstream)"
 
 echo "==> Hub Router URL     : ${HUB_URL}"
 echo "==> PSC Attachment     : ${PSC_ATTACHMENT}"
@@ -32,6 +45,7 @@ curl -sS -X POST "${HUB_URL}/v1/admin/reset" \
 
 echo ""
 echo "==> [TEST 1 — BEFORE] Standard tenant 'retailstream' hits single Hub URL -> routed to shared_pool (Cloud KMS ES256 ctx+jwt):"
+ID_TOKEN="${RS_TOKEN}"
 BEFORE_JSON="$(curl -sS -X POST "${HUB_URL}/v1/hybrid/turn" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -41,6 +55,7 @@ echo "${BEFORE_JSON}" | jq -e '.backend_response.executed_by_role == "shared_poo
 
 echo ""
 echo "==> [TEST 2 — LIVE ATOMIC PROMOTION] Promoting 'retailstream' (Standard Pool -> Enterprise PSC Spoke) in Firestore:"
+ID_TOKEN="${OP_TOKEN}"
 curl -sS -X POST "${HUB_URL}/v1/admin/promote" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \
@@ -48,6 +63,7 @@ curl -sS -X POST "${HUB_URL}/v1/admin/promote" \
 
 echo ""
 echo "==> [TEST 3 — AFTER] Exact same Hub URL immediately routes 'retailstream' over private PSC tunnel to enterprise_spoke (0 dropped turns):"
+ID_TOKEN="${RS_TOKEN}"
 AFTER_JSON="$(curl -sS -X POST "${HUB_URL}/v1/hybrid/turn" \
   -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" -H "X-App-Authorization: Bearer ${ID_TOKEN}" \
   -H "Content-Type: application/json" \

@@ -35,8 +35,21 @@ locals {
   optional_apis = toset(compact([
     var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
     var.enable_monitoring_alerts ? "monitoring.googleapis.com" : "",
+    var.strict_jwt_tenant_binding ? "iamcredentials.googleapis.com" : "",
   ]))
   apis = setunion(local.base_apis, local.optional_apis)
+  demo_tenant_sa_specs = {
+    finvault     = "fv"
+    globex       = "gx"
+    retailstream = "rs"
+  }
+  demo_tenant_sa_map = {
+    for tenant, sa in google_service_account.tenant_caller : lower(sa.email) => tenant
+  }
+  effective_idp_tenant_map_json = jsonencode(merge(
+    local.demo_tenant_sa_map,
+    jsondecode(var.idp_issuer_tenant_map_json),
+  ))
 }
 
 resource "google_project_service" "required" {
@@ -76,6 +89,21 @@ resource "google_project_iam_member" "pooled_firestore_user" {
     description = "Restrict Firestore access strictly to this starter's named RPM bulkhead database."
     expression  = "resource.name.startsWith(\"projects/${var.project_id}/databases/cymbal-pool-limiter-${local.suffix}\")"
   }
+}
+
+# 1b. Optional Verified Per-Tenant Caller Service Accounts (for Live STRICT_JWT_TENANT_BINDING=1 Proofs)
+resource "google_service_account" "tenant_caller" {
+  for_each     = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities ? local.demo_tenant_sa_specs : {}
+  account_id   = "cymbal-pa-${each.value}-${local.suffix}"
+  display_name = "Cymbal Pattern A Verified Tenant Caller (${each.key})"
+  depends_on   = [google_project_service.required]
+}
+
+resource "google_service_account_iam_member" "operator_impersonate_tenant" {
+  for_each           = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities && var.operator_member != "" ? local.demo_tenant_sa_specs : {}
+  service_account_id = google_service_account.tenant_caller[each.key].name
+  role               = "roles/iam.serviceAccountTokenCreator"
+  member             = var.operator_member
 }
 
 # 2. Shared Multi-Tenant BigQuery Dataset + Table + Native Row-Level Access Policy
@@ -185,7 +213,7 @@ resource "google_cloud_run_v2_service" "pooled_service" {
       }
       env {
         name  = "IDP_ISSUER_TENANT_MAP_JSON"
-        value = var.idp_issuer_tenant_map_json
+        value = local.effective_idp_tenant_map_json
       }
       env {
         name  = "ENABLE_LIVE_GEMINI"
@@ -218,13 +246,37 @@ resource "google_cloud_run_v2_service" "pooled_service" {
   }
 }
 
-# 5. Optional Production Cloud Monitoring Alert Policy (5xx Error Rate SLO)
+resource "google_cloud_run_v2_service_iam_member" "tenant_caller_invoker" {
+  for_each = var.strict_jwt_tenant_binding && var.provision_demo_tenant_identities ? local.demo_tenant_sa_specs : {}
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_service.pooled_service.name
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.tenant_caller[each.key].email}"
+}
+
+# 5. Optional Production Cloud Monitoring Notification Channel & Alert Policy (5xx Error Rate SLO)
+resource "google_monitoring_notification_channel" "ops_email" {
+  count        = var.enable_monitoring_alerts && trimspace(var.alert_notification_email) != "" ? 1 : 0
+  project      = var.project_id
+  display_name = "Cymbal Pattern A Ops Alerts (${local.suffix})"
+  type         = "email"
+  labels = {
+    email_address = trimspace(var.alert_notification_email)
+  }
+  depends_on = [google_project_service.required]
+}
+
 resource "google_monitoring_alert_policy" "pooled_5xx_alert" {
   count        = var.enable_monitoring_alerts ? 1 : 0
   project      = var.project_id
   display_name = "Cymbal Pattern A Pooled 5xx Alert (${local.suffix})"
   combiner     = "OR"
-  depends_on   = [google_cloud_run_v2_service.pooled_service]
+  notification_channels = concat(
+    var.notification_channel_ids,
+    [for ch in google_monitoring_notification_channel.ops_email : ch.name],
+  )
+  depends_on = [google_cloud_run_v2_service.pooled_service]
 
   conditions {
     display_name = "Cloud Run 5xx responses > 1/min"
