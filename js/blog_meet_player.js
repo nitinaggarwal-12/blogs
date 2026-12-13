@@ -461,7 +461,7 @@
           btn.setAttribute('data-start-sec', String(Number(ch.startSec || 0)));
 
           const fallbackThumb = isSlideTrack
-            ? '/slides/previews/' + slug + '-12slide-master-deck/slide_' + String(chNum).padStart(2, '0') + '.png'
+            ? '/slides/previews/' + slug + '-' + ({'pattern-a-pooled':11,'pattern-b-sovereign-silo':13,'pattern-c-hybrid-psc':14,'decision-guide-agentic-triad':15}[slug] || 11) + 'slide-master-deck/slide_' + String(chNum).padStart(2, '0') + '.png'
             : '/recordings/' + slug + '/chapters/ch-' + String(chNum).padStart(2, '0') + '.png';
           const thumbUrl = safeLocalUrl(ch.thumbnailUrl || fallbackThumb);
           if (thumbUrl) {

@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "pattern-c-hybrid-psc",
-  "generatedAt": "2026-12-12T05:30:08.970Z",
+  "generatedAt": "2026-12-13T18:07:12.420Z",
   "poster": {
     "pathRel": "recordings/pattern-c-hybrid-psc/meet_recording_poster.jpg",
-    "sha256": "984fa18a81750cac438a776165eb8546d0d4f3fe699c525d64e1a5ed7f07b936",
-    "bytes": 213186,
+    "sha256": "217c8116e267cb2e551184e6eab08ccffd71a3fa4b4f48cd0660aaca5b9693dc",
+    "bytes": 212999,
     "width": 1920,
     "height": 1080
   },
@@ -97,6 +97,15 @@
       "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-10.png",
       "sha256": "573216b91950645b66c7486d5088699e347bc413d58cf6f22abc0da27a149033",
       "bytes": 171034,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 11,
+      "id": "ch11_live_prod_evals_and_kms_hsm",
+      "pathRel": "recordings/pattern-c-hybrid-psc/chapters/ch-11.png",
+      "sha256": "1658d2857b9dd958cfe57aa37225eb007b80935b0e1f89f93c232ccd0f3e59f3",
+      "bytes": 213500,
       "width": 1280,
       "height": 800
     }

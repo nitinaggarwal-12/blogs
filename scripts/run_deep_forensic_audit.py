@@ -1216,23 +1216,23 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
         import zipfile as _mp_zipfile
 
         _pattern_deck_specs = [
-            ("PATTERN_A", "slides/pattern-a-pooled-12slide-master-deck.pptx", "slides/previews/pattern-a-pooled-12slide-master-deck", 12, [
+            ("PATTERN_A", "slides/pattern-a-pooled-11slide-master-deck.pptx", "slides/previews/pattern-a-pooled-11slide-master-deck", 11, [
                 (4, "pattern-a-pooled-v7-topology.drawio", "Pooled Agent Runtime"),
                 (8, "pattern-a-pooled.drawio", "Pooled Agent Runtime"),
             ]),
-            ("PATTERN_B", "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", "slides/previews/pattern-b-sovereign-silo-12slide-master-deck", 12, [
-                (4, "pattern-b-sovereign-silo-v7-topology.drawio", "Sovereign"),
+            ("PATTERN_B", "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx", "slides/previews/pattern-b-sovereign-silo-13slide-master-deck", 13, [
+                (3, "pattern-b-sovereign-silo-v7-topology.drawio", "Sovereign"),
                 (8, "pattern-b-sovereign-silo.drawio", "Dedicated Silo"),
             ]),
-            ("PATTERN_C", "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx", "slides/previews/pattern-c-hybrid-psc-12slide-master-deck", 12, [
+            ("PATTERN_C", "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx", "slides/previews/pattern-c-hybrid-psc-14slide-master-deck", 14, [
                 (4, "pattern-c1-layer-hybrid-v7-topology.drawio", "Layer-Decoupled Hybrid"),
                 (5, "pattern-c2-tier-hybrid-v7-topology.drawio", "Tier-Based Hybrid"),
-                (8, "pattern-c-hybrid-psc.drawio", "Governed Hub-and-Spoke"),
+                (10, "pattern-c-hybrid-psc.drawio", "Governed Hub-and-Spoke"),
             ]),
-            ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-12slide-master-deck.pptx", "slides/previews/decision-guide-agentic-triad-12slide-master-deck", 12, [
-                (4, "decision-guide-a2a-v7-topology.drawio", "Decision Selector"),
-                (5, "decision-guide-quick-ref-matrix-v7-topology.drawio", "Quick-Reference Matrix"),
-                (8, "decision-guide-pattern-selector.drawio", "Pattern Selector"),
+            ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-15slide-master-deck.pptx", "slides/previews/decision-guide-agentic-triad-15slide-master-deck", 15, [
+                (5, "decision-guide-a2a-v7-topology.drawio", "Decision Selector"),
+                (6, "decision-guide-quick-ref-matrix-v7-topology.drawio", "Quick-Reference Matrix"),
+                (11, "decision-guide-pattern-selector.drawio", "Pattern Selector"),
             ]),
         ]
         _mp_manifest_path = ROOT_DIR / "slides/cloud_viewer_manifest.json"

@@ -34,27 +34,27 @@
       "decks": {
         "WS1": {
           "title": "Part 1 — Multi-Tenant Reference Architecture & Disaggregated Brain",
-          "file": "slides/pattern-a-pooled-12slide-master-deck.pptx",
+          "file": "slides/pattern-a-pooled-11slide-master-deck.pptx",
           "slides": 12
         },
         "WS2": {
           "title": "Part 2 — Pattern A: Shared Multi-Tenant Pool",
-          "file": "slides/pattern-a-pooled-12slide-master-deck.pptx",
+          "file": "slides/pattern-a-pooled-11slide-master-deck.pptx",
           "slides": 12
         },
         "WS3": {
           "title": "Part 3 — Pattern B: Dedicated Sovereign Silo Vaults",
-          "file": "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx",
+          "file": "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx",
           "slides": 9
         },
         "WS4": {
           "title": "Part 4 — Pattern C: Hybrid PSC Router & Zero-Downtime Upgrade",
-          "file": "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx",
+          "file": "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx",
           "slides": 11
         },
         "WS5": {
           "title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog",
-          "file": "slides/decision-guide-agentic-triad-12slide-master-deck.pptx",
+          "file": "slides/decision-guide-agentic-triad-15slide-master-deck.pptx",
           "slides": 11
         },
         "ALL": {

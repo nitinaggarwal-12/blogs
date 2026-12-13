@@ -10,7 +10,7 @@ reading_time: "13 min read"
 tags: ["Gemini", "Pattern B Dedicated Silo", "VPC Service Controls", "IAM PAB", "Cloud HSM CMEK", "Confidential GKE", "Gemma 3", "21 CFR Part 11", "EU DORA", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
 diagrams: ["pattern-b-sovereign-silo", "pattern-b-sovereign-silo-v7-topology", "pattern-b-cmek-killswitch-swimlane"]
-editable_slides: "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx"
+editable_slides: "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 2: Pattern B, Dedicated Sovereign Silos
@@ -295,7 +295,7 @@ cd examples/pattern-b-sovereign-silo
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Download `.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx)
+  - [Download `.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx)
   - [Figure 1 Pattern B Silo (`.drawio`)](../diagrams/pattern-b-sovereign-silo.drawio) · [Figure 1B Sovereign Silo Multi-Enclave Topology (`.drawio`)](../diagrams/pattern-b-sovereign-silo-v7-topology.drawio) · [Figure 2 CMEK Revocation Swimlane (`.drawio`)](../diagrams/pattern-b-cmek-killswitch-swimlane.drawio)
 - **Implementation Guide, Security Suite & Downloadable Word Guide:**
   - [Part 2 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

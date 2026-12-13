@@ -64,10 +64,10 @@ class TestV020TemplateCompliance(unittest.TestCase):
     )
 
     SERIES_SLIDE_DECKS = (
-        "slides/pattern-a-pooled-12slide-master-deck.pptx",
-        "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx",
-        "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx",
-        "slides/decision-guide-agentic-triad-12slide-master-deck.pptx",
+        "slides/pattern-a-pooled-11slide-master-deck.pptx",
+        "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx",
+        "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx",
+        "slides/decision-guide-agentic-triad-15slide-master-deck.pptx",
     )
 
     def test_01_ws1_to_ws5_customer_blogs_v020_section_flow_and_redlines(self) -> None:
@@ -159,7 +159,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertIn("tab=t.0", str(dentry.get("googleDocsDocxUrl") or ""), f"{key} docx URL missing tab=t.0")
             self.assertIn("tab=t.0", str(dentry.get("googleDocsPdfUrl") or ""), f"{key} pdf URL missing tab=t.0")
 
-        self.assertIn("12-Slide", str((manifest.get("slides") or {}).get("PATTERN_A", {}).get("title") or ""))
+        self.assertIn("11-Slide", str((manifest.get("slides") or {}).get("PATTERN_A", {}).get("title") or ""))
         self.assertNotIn("GEAP", str((manifest.get("verifiedProofs") or {}).get("folderName") or ""))
 
         for rel in self.SERIES_DOCX:
@@ -521,7 +521,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
             "Part 2 · Pattern B",
             "Part 3 · Pattern C",
             "Part 4 · Decision Guide",
-            "12-Slide Unified Master",
+            "11-Slide Unified Master",
             "22-Slide Live Runbook",
         ):
             self.assertIn(req_ov, ov_txt, f"tab_overview.html missing updated Option A label {req_ov!r}")
@@ -556,10 +556,10 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
         e2e_md = (ROOT_DIR / "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md").read_text(encoding="utf-8")
         for req_e2e in (
-            "pattern-a-pooled-12slide-master-deck.pptx",
-            "pattern-b-sovereign-silo-12slide-master-deck.pptx",
-            "pattern-c-hybrid-psc-12slide-master-deck.pptx",
-            "decision-guide-agentic-triad-12slide-master-deck.pptx",
+            "pattern-a-pooled-11slide-master-deck.pptx",
+            "pattern-b-sovereign-silo-13slide-master-deck.pptx",
+            "pattern-c-hybrid-psc-14slide-master-deck.pptx",
+            "decision-guide-agentic-triad-15slide-master-deck.pptx",
             "terminology-bible.md",
         ):
             self.assertIn(req_e2e, e2e_md, f"END-TO-END guide missing {req_e2e!r}")
@@ -720,19 +720,19 @@ class TestV020TemplateCompliance(unittest.TestCase):
         self.assertIn("crypto_key.primary", ex_py)
         self.assertNotIn("x-cloud-trace-context", ex_py, "Spoofable x-cloud-trace-context auth bypass regressed in starter app/main.py")
 
-        # Pattern B 12-Slide Master Deck: TDX H100 GPU attribution (S02 + S06), Blue/Green active proof (S03/S09), regional KMS non-replication DR (S11)
-        with zipfile.ZipFile(ROOT_DIR / "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", "r") as zf:
+        # Pattern B 13-Slide Master Deck: TDX H100 GPU attribution (S02 + S06), Blue/Green active proof (S04/S10), regional KMS non-replication DR (S12)
+        with zipfile.ZipFile(ROOT_DIR / "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx", "r") as zf:
             s2_xml = zf.read("ppt/slides/slide2.xml").decode("utf-8")
             s6_xml = zf.read("ppt/slides/slide6.xml").decode("utf-8")
             self.assertIn("Intel TDX", s2_xml)
             self.assertIn("Intel Xeon TDX", s6_xml)
             self.assertIn("H100", s6_xml)
             self.assertNotIn("AMD SEV-SNP Confidential VMs", s2_xml)
-            s9_xml = zf.read("ppt/slides/slide9.xml").decode("utf-8")
-            self.assertNotIn('val="B91C1C"', s9_xml, "Pattern B Slide 9 regressed to crimson ACTIVE wrapper")
-            s11_xml = zf.read("ppt/slides/slide11.xml").decode("utf-8")
-            self.assertIn("never replicates", s11_xml.lower())
-            self.assertNotIn("Hop 4 trap", s11_xml)
+            s10_xml = zf.read("ppt/slides/slide10.xml").decode("utf-8")
+            self.assertNotIn('val="B91C1C"', s10_xml, "Pattern B Slide 10 regressed to crimson ACTIVE wrapper")
+            s12_xml = zf.read("ppt/slides/slide12.xml").decode("utf-8")
+            self.assertIn("never replicates", s12_xml.lower())
+            self.assertNotIn("Hop 4 trap", s12_xml)
 
     def test_10_executive_navy_gdocs_styler_wired_and_valid(self) -> None:
         from scripts import apply_executive_navy_gdocs_style as gdoc_navy
@@ -1060,10 +1060,10 @@ class TestV020TemplateCompliance(unittest.TestCase):
                 self.assertNotIn(bad, stxt, f"diagrams/{svg_name} regressed with {bad!r}")
 
         for deck_name in (
-            "pattern-a-pooled-12slide-master-deck.pptx",
-            "pattern-b-sovereign-silo-12slide-master-deck.pptx",
-            "pattern-c-hybrid-psc-12slide-master-deck.pptx",
-            "decision-guide-agentic-triad-12slide-master-deck.pptx",
+            "pattern-a-pooled-11slide-master-deck.pptx",
+            "pattern-b-sovereign-silo-13slide-master-deck.pptx",
+            "pattern-c-hybrid-psc-14slide-master-deck.pptx",
+            "decision-guide-agentic-triad-15slide-master-deck.pptx",
         ):
             with zipfile.ZipFile(ROOT_DIR / "slides" / deck_name) as zf:
                 joined_slides = "\n".join(

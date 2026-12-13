@@ -223,10 +223,10 @@ DECKS = [
         (10, "pattern-c-live-tier-promotion-swimlane"), (11, "decision-guide-pattern-selector"),
         (12, "saas10-multicloud-a2a-mcp-bridge"), (13, "decision-guide-dynamic-skill-delegation-swimlane"),
     ]),
-    ("PATTERN_A", "slides/pattern-a-pooled-12slide-master-deck.pptx", 12, [(8, "pattern-a-pooled")]),
-    ("PATTERN_B", "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", 12, [(8, "pattern-b-sovereign-silo")]),
-    ("PATTERN_C", "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx", 12, [(8, "pattern-c-hybrid-psc")]),
-    ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-12slide-master-deck.pptx", 12, [(8, "decision-guide-pattern-selector")]),
+    ("PATTERN_A", "slides/pattern-a-pooled-11slide-master-deck.pptx", 11, [(8, "pattern-a-pooled")]),
+    ("PATTERN_B", "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx", 13, [(8, "pattern-b-sovereign-silo")]),
+    ("PATTERN_C", "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx", 14, [(10, "pattern-c-hybrid-psc")]),
+    ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-15slide-master-deck.pptx", 15, [(11, "decision-guide-pattern-selector")]),
     ("ATLAS", "slides/saas-10-visual-verification-atlas-17slide-deck.pptx", 17, [(3, "saas10-multicloud-a2a-mcp-bridge")]),
 ]
 

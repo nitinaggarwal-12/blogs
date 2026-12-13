@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-12T17:34:11.887Z",
+  "updatedAt": "2026-12-13T17:46:07.235Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -654,7 +654,7 @@
     {
       "relFile": "shots/step_20_live_prod_eval_scorecard.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_20_live_prod_eval_scorecard.png",
-      "capturedAt": "2026-12-12T17:34:03.094Z",
+      "capturedAt": "2026-12-13T17:45:59.082Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -664,10 +664,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.139",
-        "172.217.215.101",
         "172.217.215.138",
-        "172.217.215.100"
+        "172.217.215.101",
+        "172.217.215.102",
+        "172.217.215.139"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -678,30 +678,30 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 157024,
-      "sha256": "475f6d117161c74b9f5aff425010273e09141fdbfc4330c1c861c99a64c56816",
-      "rawPixelsSha256": "855bd4545f80e44912d1d57cc266caa08c1614e0870bfa0513d886bbe07242cd",
-      "dHash64": "03dcf70000000000",
-      "meanLuma": 56.87,
-      "note": "Step 20: Live E1-E5 production evaluation scorecard for Pattern C Hybrid PSC (Cloud KMS ES256, PSC L7 ILB data plane, p50/p95 SLO, orthogonal Vertex AI LLM Judge 5.0/5.0/5.0)"
+      "bytes": 160980,
+      "sha256": "ae0e00dcabe023e3056005a01bf3097f1f5cda0edbda2e8a3dc2bcfed5f8e3ba",
+      "rawPixelsSha256": "55c8f461daa03ec42f27ee079df09181039bb6d872f99b3f5769a148eaa8e127",
+      "dHash64": "03dc770000000000",
+      "meanLuma": 56.94,
+      "note": "Step 20: Live E1-E5 production evaluation scorecard for Pattern C Hybrid PSC (strict_jwt=True, Cloud KMS HSM ES256, PSC L7 ILB, alert_channel=attached, orthogonal Gemini Pro LLM Judge 5.0/5.0/5.0)"
     },
     {
       "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_21_prod_hardening_kms_monitoring.png",
-      "capturedAt": "2026-12-12T17:34:11.885Z",
+      "capturedAt": "2026-12-13T17:46:07.233Z",
       "captureMethod": "cdp_live",
       "audience": "external",
-      "canonicalOriginUrl": "https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-patc-ctx-kr-686975/key?project=cymbal-ge-hub-2026",
+      "canonicalOriginUrl": "https://console.cloud.google.com/security/kms/key/manage/us-central1/cymbal-patc-ctx-kr-686975/ctx-jwt-es256-hsm?project=cymbal-ge-hub-2026",
       "hostname": "console.cloud.google.com",
       "originTier": "canonical_external",
       "allowOriginsUsed": [],
-      "pageTitle": "Key ring details – Security – Cymbal GE Hub – Google Cloud console",
+      "pageTitle": "Key: “ctx-jwt-es256-hsm” – Security – Cymbal GE Hub – Google Cloud console",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.253.124.100",
-        "172.253.124.138",
+        "172.253.124.102",
         "172.253.124.113",
-        "172.253.124.101"
+        "172.253.124.101",
+        "172.253.124.139"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -712,12 +712,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 248446,
-      "sha256": "a5100d43fd4c19936df6f48b49acb3ec9c5a10edf101e9752f7e7c80eafbaeb7",
-      "rawPixelsSha256": "8ff42dbca3d1eaedaf2bdabda6f5e6d53ab59b645857dab78fd381c5faed1861",
-      "dHash64": "25a6869901050505",
-      "meanLuma": 247.97,
-      "note": "Step 21: Live Cloud KMS Asymmetric ES256 Key Ring (cymbal-patc-ctx-kr-686975 / ctx-jwt-es256-signer) eliminating plaintext shared signing secrets in Pattern C"
+      "bytes": 283394,
+      "sha256": "188c3428cea319c9d9a87fd4f6a4f7817da53aaa66ef9356c580fcdd1daee0cf",
+      "rawPixelsSha256": "84ad4d22b5c65f18a53722f52bafa82d9fb65b717f0465bcb50a06de8b526828",
+      "dHash64": "2186460dd0050505",
+      "meanLuma": 248.41,
+      "note": "Step 21: Live Cloud KMS FIPS 140-2 Level 3 HSM ES256 Signing Key (cymbal-patc-ctx-kr-686975 / ctx-jwt-es256-hsm) backing Pattern C"
     }
   ]
 }

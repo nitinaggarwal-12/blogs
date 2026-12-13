@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "decision-guide-agentic-triad",
-  "generatedAt": "2026-12-12T06:02:59.542Z",
+  "generatedAt": "2026-12-13T18:10:10.964Z",
   "poster": {
     "pathRel": "recordings/decision-guide-agentic-triad/meet_recording_poster.jpg",
-    "sha256": "e92ff875ffb5dba9534affc86ac4e4259d2271673057252162b1e72e6185c42a",
-    "bytes": 221034,
+    "sha256": "e4c98dedcc1c13c033f13f7740e83a7ed7bbe7d3532ee908056bc1256e717717",
+    "bytes": 220796,
     "width": 1920,
     "height": 1080
   },
@@ -95,8 +95,17 @@
       "chapterNum": 10,
       "id": "ch10_triad_audit_logs_and_teardown",
       "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-10.png",
-      "sha256": "9b0006b529f946c5bdddfddf6c00d9f8bff3f58f5e8b00342db189c35b0f730c",
-      "bytes": 352419,
+      "sha256": "141cc7a54b864f0d0c946639f18639216f1cc0a258f2177792523988e633a144",
+      "bytes": 352355,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 11,
+      "id": "ch11_live_prod_evals_and_kms_hsm",
+      "pathRel": "recordings/decision-guide-agentic-triad/chapters/ch-11.png",
+      "sha256": "28f1fa8a556fe193c1aebd6aaf0bdeddc857dd56489feadfa737541dc7829dc1",
+      "bytes": 210846,
       "width": 1280,
       "height": 800
     }

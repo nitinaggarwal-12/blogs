@@ -10,7 +10,7 @@ reading_time: "15 min read"
 tags: ["Gemini", "B2B SaaS", "Pattern C Hybrid", "Private Service Connect", "BYO-OAuth", "Zero-Downtime Migration", "ADK", "Agent Sandboxes", "Memory Bank", "Auth Manager", "AlloyDB", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
 diagrams: ["pattern-c-hybrid-psc", "pattern-c1-layer-hybrid-v7-topology", "pattern-c2-tier-hybrid-v7-topology", "pattern-c-live-tier-promotion-swimlane"]
-editable_slides: "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx"
+editable_slides: "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 3: Pattern C, The Hybrid Bridge Architecture
@@ -357,7 +357,7 @@ cd examples/pattern-c-hybrid-psc
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Download `.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx)
+  - [Download `.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx)
   - [Figure 1 Pattern C Hybrid PSC (`.drawio`)](../diagrams/pattern-c-hybrid-psc.drawio) · [Figure 1B Pattern C1 Layer Hybrid (`.drawio`)](../diagrams/pattern-c1-layer-hybrid-v7-topology.drawio) · [Figure 1C Pattern C2 Tier Hybrid (`.drawio`)](../diagrams/pattern-c2-tier-hybrid-v7-topology.drawio) · [Figure 2 Live Tier Promotion Swimlane (`.drawio`)](../diagrams/pattern-c-live-tier-promotion-swimlane.drawio)
 - **Implementation Guide, Migration Suite & Downloadable Word Guide:**
   - [Part 3 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

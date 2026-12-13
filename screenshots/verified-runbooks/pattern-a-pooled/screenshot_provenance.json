@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-12T17:32:38.001Z",
+  "updatedAt": "2026-12-13T17:44:45.522Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -41,8 +41,8 @@
     },
     {
       "relFile": "shots/step_02_cloudshell_auth.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_02_cloudshell_auth.png",
-      "capturedAt": "2026-12-09T18:53:59.543Z",
+      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_02_cloudshell_auth.png",
+      "capturedAt": "2026-12-13T17:44:10.439Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -52,10 +52,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "142.250.9.102",
-        "142.250.9.100",
-        "142.250.9.139",
-        "142.250.9.138"
+        "172.217.215.101",
+        "172.217.215.102",
+        "172.217.215.113",
+        "172.217.215.139"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -66,12 +66,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 162227,
-      "sha256": "025c8e3e9598d407fbfd64594d01f2e7511fc7ddb3a4c4b72258ab6414e688ed",
-      "rawPixelsSha256": "61ad35469f82a11bd86bbd64e84fdf5b9d21e761e5a480bc11956f9e926a6032",
-      "dHash64": "23e0780000000000",
-      "meanLuma": 56.46,
-      "note": "Step 02: Cloud Shell active project, live OIDC identity token check (>700 bytes), and starter layout"
+      "bytes": 175417,
+      "sha256": "225c397dc3da93f3e96b091359ce216e3e299452050c09fa13c14326c51dfb0c",
+      "rawPixelsSha256": "0b157166b7c0fe61d798ae84c6ce6a4cebce2a90f6f74bd2f4e9749ec05b9bcc",
+      "dHash64": "23e0e09000000000",
+      "meanLuma": 56.59,
+      "note": "Step 02: Live Cloud Shell authenticated to cymbal-ge-hub-2026 inside canonical ~/blogs/examples/pattern-a-pooled workspace"
     },
     {
       "relFile": "shots/step_03_starter_repo_layout.png",
@@ -211,8 +211,8 @@
     },
     {
       "relFile": "shots/step_07_live_deploy.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_07_live_deploy.png",
-      "capturedAt": "2026-12-09T18:54:22.202Z",
+      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_07_live_deploy.png",
+      "capturedAt": "2026-12-13T17:44:16.812Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -222,10 +222,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "142.250.9.139",
-        "142.250.9.138",
-        "142.250.9.101",
-        "142.250.9.113"
+        "172.217.215.138",
+        "172.217.215.101",
+        "172.217.215.102",
+        "172.217.215.113"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -236,12 +236,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 324465,
-      "sha256": "c2108fbb1ff0d572e8d62d3e372b486c1d9a5b8333cd822ff13690e025d4c474",
-      "rawPixelsSha256": "9926020cb0ccd533672e3acb144566b2d9f0752d20f4204ad6e9767e4c49d453",
-      "dHash64": "337efef070d80000",
+      "bytes": 304176,
+      "sha256": "ae0b35c96d41354f7cc764faf4160d0bc64a008aaabb7efd14b9bb7d4ef1194c",
+      "rawPixelsSha256": "703fd6c26b24237bac355375c622d1c9f1220ad0e23a8c79ef5d85edc4063145",
+      "dHash64": "1bfc7baf10000000",
       "meanLuma": 58.84,
-      "note": "Step 07: Live ./deploy.sh receipt (Apply complete, outputs, 7-row seed) and terraform state list"
+      "note": "Step 07: Live Pattern A Terraform deployment outputs and hardened Cloud Run Gen2 revision (STRICT_JWT_TENANT_BINDING=1) inside canonical ~/blogs/examples/pattern-a-pooled"
     },
     {
       "relFile": "shots/step_08_cloudrun_gen2.png",
@@ -583,7 +583,7 @@
     {
       "relFile": "shots/step_20_live_prod_eval_scorecard.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_20_live_prod_eval_scorecard.png",
-      "capturedAt": "2026-12-12T17:32:28.580Z",
+      "capturedAt": "2026-12-13T17:44:37.568Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -593,10 +593,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.113",
-        "172.217.215.102",
         "172.217.215.139",
-        "172.217.215.101"
+        "172.217.215.138",
+        "172.217.215.113",
+        "2607:f8b0:4002:c0f::64"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -607,17 +607,17 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 157989,
-      "sha256": "c24b4aa641623e0fb30d31d518e9af4ac37a58333e77578dee467049d5cb61d8",
-      "rawPixelsSha256": "cd0ef530612d7c78c0cec5b508512b403a2a17d88085a230f8ca31106ee815d6",
-      "dHash64": "03dc770000000000",
-      "meanLuma": 56.87,
-      "note": "Step 20: Live E1-E5 production evaluation scorecard for Pattern A (OWASP 5/5, isolation, p50/p95 SLO, 0 5xx, orthogonal Vertex AI LLM Judge 5.0/5.0/5.0)"
+      "bytes": 156951,
+      "sha256": "f284e55eb011c6cbc4bed38c58cce6ff51a3639c44911d3f7f6e145930e69b51",
+      "rawPixelsSha256": "b3e9799de470fd74ff2301a9e162594a103612fbc681ac37f30ff74af182dae4",
+      "dHash64": "03dcf70000000000",
+      "meanLuma": 56.86,
+      "note": "Step 20: Live E1-E5 production evaluation scorecard for Pattern A (OWASP 5/5, strict_jwt=True, attached alert channel, p50/p95 SLO, orthogonal Gemini Pro LLM Judge 5.0/5.0/5.0)"
     },
     {
       "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_21_prod_hardening_kms_monitoring.png",
-      "capturedAt": "2026-12-12T17:32:38.000Z",
+      "capturedAt": "2026-12-13T17:44:45.520Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://console.cloud.google.com/monitoring/alerting/policies/8157166524727318945?project=cymbal-ge-hub-2026",
@@ -627,10 +627,10 @@
       "pageTitle": "Policy details – Monitoring – Cymbal GE Hub – Google Cloud console",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
+        "172.253.124.113",
         "172.253.124.101",
-        "172.253.124.100",
-        "2607:f8b0:4002:c10::8b",
-        "2607:f8b0:4002:c10::8a"
+        "172.253.124.139",
+        "172.253.124.138"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -641,12 +641,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 193600,
-      "sha256": "e405de1fafc45bbf5d4c16335f6f2357825a5fa2898c079dd0c3f0108c57bc3b",
-      "rawPixelsSha256": "362d5eb1167e1db6d34e491d43567374a06d952a156a0bd284b900173192aa5c",
-      "dHash64": "2541815529011601",
-      "meanLuma": 248.87,
-      "note": "Step 21: Live Cloud Monitoring 5xx SLO Alert Policy (Cymbal Pattern A Pooled 5xx Alert) provisioned via Terraform production opt-in"
+      "bytes": 191479,
+      "sha256": "524d7271f919bee7fe12fe3091d0648ad2e2fac4f51782da61efab8b671e10bf",
+      "rawPixelsSha256": "5de4fa0f3c9019abe6ea35b77f96e5efcbd806681fabc18308fce50d5d794109",
+      "dHash64": "2541815531290a00",
+      "meanLuma": 248.9,
+      "note": "Step 21: Live Cloud Monitoring 5xx SLO Alert Policy (Cymbal Pattern A Pooled 5xx Alert) with attached Email Notification Channel"
     },
     {
       "relFile": "shots/ws2_after_pooled_rls_tenant_isolated.png",

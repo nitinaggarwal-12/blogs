@@ -111,10 +111,10 @@ class TestCanvasAndDeckParity(unittest.TestCase):
         slides_map = manifest.get("slides", {})
 
         lean_decks = [
-            ("PATTERN_A", "slides/pattern-a-pooled-12slide-master-deck.pptx", "slides/previews/pattern-a-pooled-12slide-master-deck", 12),
-            ("PATTERN_B", "slides/pattern-b-sovereign-silo-12slide-master-deck.pptx", "slides/previews/pattern-b-sovereign-silo-12slide-master-deck", 12),
-            ("PATTERN_C", "slides/pattern-c-hybrid-psc-12slide-master-deck.pptx", "slides/previews/pattern-c-hybrid-psc-12slide-master-deck", 12),
-            ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-12slide-master-deck.pptx", "slides/previews/decision-guide-agentic-triad-12slide-master-deck", 12),
+            ("PATTERN_A", "slides/pattern-a-pooled-11slide-master-deck.pptx", "slides/previews/pattern-a-pooled-11slide-master-deck", 11),
+            ("PATTERN_B", "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx", "slides/previews/pattern-b-sovereign-silo-13slide-master-deck", 13),
+            ("PATTERN_C", "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx", "slides/previews/pattern-c-hybrid-psc-14slide-master-deck", 14),
+            ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-15slide-master-deck.pptx", "slides/previews/decision-guide-agentic-triad-15slide-master-deck", 15),
         ]
         ns = {
             "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -671,8 +671,8 @@ try {
                     f"{pptx_p.name} final slide note missing anchored thank-you closing",
                 )
 
-                # Verify 1:1 lead-script parity with Digital Twin Slide Presentation manifests on WS1..WS5 Lean decks
-                m_ws = re.match(r"^(ws[1-5])-12slide-visual-deck\.pptx$", pptx_p.name)
+                # Verify 1:1 lead-script parity with Digital Twin Slide Presentation manifests on all 4 Master decks
+                m_ws = re.match(r"^(pattern-a-pooled|pattern-b-sovereign-silo|pattern-c-hybrid-psc|decision-guide-agentic-triad)-\d+slide-master-deck\.pptx$", pptx_p.name)
                 if m_ws:
                     ws_slug = m_ws.group(1)
                     sm_p = ROOT_DIR / "recordings" / ws_slug / "slide_deck_delivery_manifest.json"
@@ -692,21 +692,21 @@ try {
                                 f"{pptx_p.name} slide {ch_idx+1} lead paragraph out of sync with {ws_slug} Digital Twin script",
                             )
 
-                if pptx_p.name == "pattern-b-sovereign-silo-12slide-master-deck.pptx":
-                    self.assertEqual(len(slide_texts), 12, "Pattern B master deck must have 12 slides")
+                if pptx_p.name == "pattern-b-sovereign-silo-13slide-master-deck.pptx":
+                    self.assertEqual(len(slide_texts), 13, "Pattern B master deck must have 13 slides")
                     for tok in ("41.2s", "VPC-SC", "IAM PAB"):
                         self.assertIn(tok, slide_texts[0], f"Pattern B slide1.xml missing {tok!r}")
                     for tok in ("europe-west4", "europe-west3", "AMD SEV-SNP", "Intel TDX"):
                         self.assertIn(tok, slide_texts[5], f"Pattern B slide6.xml missing {tok!r}")
-                    for tok in ("41.2s", "HTTP 423", "Memorystore", "Spanner"):
+                    for tok in ("41.2s", "HTTP 423", "KMS"):
                         self.assertIn(tok, slide_texts[6], f"Pattern B slide7.xml missing {tok!r}")
                     for tok in ("AS PERMISSIVE", "AS RESTRICTIVE", "6 / 6 PASS"):
-                        self.assertIn(tok, slide_texts[9], f"Pattern B slide10.xml missing {tok!r}")
+                        self.assertIn(tok, slide_texts[10], f"Pattern B slide11.xml missing {tok!r}")
                     self.assertIn("HIPAA and 21 CFR Part 11", notes_texts[1])
                     self.assertIn(
                         "'Cloud KMS Error: ... is not enabled, current state is: DISABLED'",
-                        notes_texts[2],
-                        "Pattern B slide 3 speaker note mutated verbatim quoted Cloud KMS error string",
+                        notes_texts[3],
+                        "Pattern B slide 4 speaker note mutated verbatim quoted Cloud KMS error string",
                     )
 
         # Verify zero duplicate .pptx links under What's next across ALL blogs/*.md
@@ -759,6 +759,36 @@ try {
             self.assertTrue(
                 matched_strict_share,
                 f"{rel_pub} missing AST-verified subprocess.run gdrive mutate share google.com reader call",
+            )
+
+    def test_09_cross_deck_visual_and_structural_uniqueness(self) -> None:
+        """Fail-closed enforcement of per-deck visual & structural uniqueness across all 4 Masters and 4 Runbooks."""
+        uniq_bin = Path.home() / ".gemini/config/plugins/default-demo-slide-template/skills/default-demo-slide-template/scripts/audit_cross_deck_uniqueness.mjs"
+        if not uniq_bin.is_file():
+            self.skipTest(f"audit_cross_deck_uniqueness.mjs not installed at {uniq_bin}")
+        masters = [
+            str(ROOT_DIR / "slides/pattern-a-pooled-11slide-master-deck.pptx"),
+            str(ROOT_DIR / "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx"),
+            str(ROOT_DIR / "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx"),
+            str(ROOT_DIR / "slides/decision-guide-agentic-triad-15slide-master-deck.pptx"),
+        ]
+        runbooks = [
+            str(ROOT_DIR / "slides/pattern-a-pooled-22slide-live-runbook.pptx"),
+            str(ROOT_DIR / "slides/pattern-b-sovereign-silo-25slide-live-runbook.pptx"),
+            str(ROOT_DIR / "slides/pattern-c-hybrid-psc-23slide-live-runbook.pptx"),
+            str(ROOT_DIR / "slides/decision-guide-agentic-triad-24slide-live-runbook.pptx"),
+        ]
+        for label, group in (("4 Master Decks", masters), ("4 Live Runbooks", runbooks)):
+            res = subprocess.run(
+                ["node", str(uniq_bin), "--require-distinct-slide-counts", "--pptx", *group],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(
+                res.returncode,
+                0,
+                f"Cross-deck uniqueness gate FAILED on {label}:\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}",
             )
 
 

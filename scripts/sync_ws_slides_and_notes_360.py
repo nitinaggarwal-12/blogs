@@ -115,11 +115,10 @@ V020_SLIDE_REPLACEMENTS: list[tuple[str, str]] = [
 ]
 
 LIVE_GSLIDES_PAIRS: list[tuple[str, str, list[tuple[str, str]]]] = [
-    ("pattern-a-pooled-12slide-master-deck.pptx", "1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w", V020_SLIDE_REPLACEMENTS),
-    ("pattern-a-pooled-12slide-master-deck.pptx", "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", V020_SLIDE_REPLACEMENTS),
-    ("pattern-b-sovereign-silo-12slide-master-deck.pptx", "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac", WS3_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
-    ("pattern-c-hybrid-psc-12slide-master-deck.pptx", "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
-    ("decision-guide-agentic-triad-12slide-master-deck.pptx", "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("pattern-a-pooled-11slide-master-deck.pptx", "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ", V020_SLIDE_REPLACEMENTS),
+    ("pattern-b-sovereign-silo-13slide-master-deck.pptx", "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac", WS3_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("pattern-c-hybrid-psc-14slide-master-deck.pptx", "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
+    ("decision-guide-agentic-triad-15slide-master-deck.pptx", "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A", WS4_WS5_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
     ("ws1-executive-architecture-11slide-deck.pptx", "1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg", WS1_EXEC_TEXT_REPLACEMENTS + V020_SLIDE_REPLACEMENTS),
     ("ws3-executive-architecture-10slide-deck.pptx", "1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A", V020_SLIDE_REPLACEMENTS),
     ("ws4-executive-architecture-10slide-deck.pptx", "1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s", V020_SLIDE_REPLACEMENTS),
@@ -131,11 +130,10 @@ LIVE_GSLIDES_PAIRS: list[tuple[str, str, list[tuple[str, str]]]] = [
 ]
 
 LEAN_TWIN_MANIFEST_MAP = {
-    "pattern-a-pooled-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-a-pooled/slide_deck_delivery_manifest.json",
-    "pattern-a-pooled-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-a-pooled/slide_deck_delivery_manifest.json",
-    "pattern-b-sovereign-silo-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-b-sovereign-silo/slide_deck_delivery_manifest.json",
-    "pattern-c-hybrid-psc-12slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-c-hybrid-psc/slide_deck_delivery_manifest.json",
-    "decision-guide-agentic-triad-12slide-master-deck.pptx": ROOT_DIR / "recordings/decision-guide-agentic-triad/slide_deck_delivery_manifest.json",
+    "pattern-a-pooled-11slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-a-pooled/slide_deck_delivery_manifest.json",
+    "pattern-b-sovereign-silo-13slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-b-sovereign-silo/slide_deck_delivery_manifest.json",
+    "pattern-c-hybrid-psc-14slide-master-deck.pptx": ROOT_DIR / "recordings/pattern-c-hybrid-psc/slide_deck_delivery_manifest.json",
+    "decision-guide-agentic-triad-15slide-master-deck.pptx": ROOT_DIR / "recordings/decision-guide-agentic-triad/slide_deck_delivery_manifest.json",
 }
 
 CONTRACTION_RE = re.compile(

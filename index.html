@@ -395,7 +395,7 @@
               const diagMatch = resolved.match(/diagrams\/(?:compendium\/drawio\/)?([a-zA-Z0-9_-]+)\.(?:drawio\.png|svg|png)/);
               const diagId = diagMatch ? diagMatch[1] : '';
               if (!diagId) {
-                const slideMatch = resolved.match(/(?:slides\/previews\/)?(pattern-a-pooled|pattern-b-sovereign-silo|pattern-c-hybrid-psc|decision-guide-agentic-triad|ws[1-5])-(?:12slide-master-deck|12slide-visual-deck)\/slide_(\d+)\.png/i);
+                const slideMatch = resolved.match(/(?:slides\/previews\/)?(pattern-a-pooled|pattern-b-sovereign-silo|pattern-c-hybrid-psc|decision-guide-agentic-triad|ws[1-5])-(?:\d+slide-master-deck|\d+slide-visual-deck)\/slide_(\d+)\.png/i);
                 const isFigureDiagram = Boolean(slideMatch || /^Figure /i.test(alt) || resolved.includes('/slides/previews/'));
                 if (isFigureDiagram) {
                   const wsKey = slideMatch ? normalizeWorkstreamKey(slideMatch[1]) : (activeHubWsKey || 'PATTERN_A');
@@ -1794,7 +1794,7 @@
     let cloudViewerManifest = {
       slides: {
         PATTERN_A: {
-          slideCount: 12,
+          slideCount: 11,
           googleSlidesId: '1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/preview',
@@ -1805,7 +1805,7 @@
           runbookSlideCount: 22
         },
         PATTERN_B: {
-          slideCount: 12,
+          slideCount: 13,
           googleSlidesId: '1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/preview',
@@ -1813,10 +1813,10 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/export/pdf',
           runbookSlidesId: '1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA',
           runbookSlidesEditUrl: 'https://docs.google.com/presentation/d/1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA/edit?resourcekey=0-3ZHzoR7KF3cDFk4lNTlbug',
-          runbookSlideCount: 22
+          runbookSlideCount: 25
         },
         PATTERN_C: {
-          slideCount: 12,
+          slideCount: 14,
           googleSlidesId: '1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/preview?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
@@ -1824,10 +1824,10 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/export/pdf?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
           runbookSlidesId: '1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4',
           runbookSlidesEditUrl: 'https://docs.google.com/presentation/d/1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4/edit',
-          runbookSlideCount: 22
+          runbookSlideCount: 23
         },
         DECISION_GUIDE: {
-          slideCount: 12,
+          slideCount: 15,
           googleSlidesId: '1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A',
           googleSlidesEditUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit',
           googleSlidesPreviewUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/preview',
@@ -1835,7 +1835,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/export/pdf',
           runbookSlidesId: '1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM',
           runbookSlidesEditUrl: 'https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ',
-          runbookSlideCount: 22
+          runbookSlideCount: 24
         },
         COMPENDIUM: {
           slideCount: 13,

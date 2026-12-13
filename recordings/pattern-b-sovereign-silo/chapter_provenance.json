@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "slug": "pattern-b-sovereign-silo",
-  "generatedAt": "2026-12-12T04:42:33.420Z",
+  "generatedAt": "2026-12-13T18:04:28.917Z",
   "poster": {
     "pathRel": "recordings/pattern-b-sovereign-silo/meet_recording_poster.jpg",
-    "sha256": "a35a4cf32223da11c2b4a3cf5cb0a783c8608747d2db40ec17882ac2ab74095b",
-    "bytes": 220719,
+    "sha256": "c4c1d0d3cbe8755701de169a97669f25a1ad9a69cc83e86a37439c1f877a01ef",
+    "bytes": 220615,
     "width": 1920,
     "height": 1080
   },
@@ -95,8 +95,17 @@
       "chapterNum": 10,
       "id": "ch10_silo_audit_logs_and_teardown",
       "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-10.png",
-      "sha256": "beb56e8b11af13bf8d26f3279a0c0fc8e3f6695241ab35317eeecf951ba83a58",
-      "bytes": 367670,
+      "sha256": "e875dcfb4c83861bc848b950e3543433b5f617c75a2c760d2f253d0f0a351018",
+      "bytes": 376414,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "chapterNum": 11,
+      "id": "ch11_live_prod_evals_and_hsm_alert",
+      "pathRel": "recordings/pattern-b-sovereign-silo/chapters/ch-11.png",
+      "sha256": "35ca710ce84b017530a3f802197e2e25818fb057d31b6f7bbc8155dc513b54c8",
+      "bytes": 213060,
       "width": 1280,
       "height": 800
     }

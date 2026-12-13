@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-12T17:35:15.298Z",
+  "updatedAt": "2026-12-13T17:46:50.570Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -654,7 +654,7 @@
     {
       "relFile": "shots/step_20_live_prod_eval_scorecard.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/decision-guide-agentic-triad/shots/step_20_live_prod_eval_scorecard.png",
-      "capturedAt": "2026-12-12T17:35:07.188Z",
+      "capturedAt": "2026-12-13T17:46:42.579Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -664,10 +664,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.113",
-        "172.217.215.101",
-        "2607:f8b0:4002:c0f::64",
-        "2607:f8b0:4002:c0f::66"
+        "172.217.215.138",
+        "172.217.215.102",
+        "172.217.215.139",
+        "172.217.215.113"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -678,30 +678,30 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 154712,
-      "sha256": "8f06bb3b7e638f05d48389bf4e3b97bc9b3b17cd6efc3412367b9320d9c675a6",
-      "rawPixelsSha256": "48c43f6db12fe1d5953a58321ca5e2bd46c1f27300879fb6f65c32955dbaf854",
-      "dHash64": "03f8ff0000000000",
-      "meanLuma": 56.84,
-      "note": "Step 20: Live E1-E5 production evaluation scorecard for Part 4 Agentic Triad (OWASP 5/5, A2A/MCP 403 isolation, BigQuery Zero-PII ledger, orthogonal Vertex AI LLM Judge 5.0/5.0/5.0)"
+      "bytes": 157389,
+      "sha256": "a6e0d762bdd9d5c1165bba3e5a2471f91abd710bad9e1bcfa2cd8c86f418fb7a",
+      "rawPixelsSha256": "db9997822ddbc6ba7b70cbfd1503b0ffd7fcc6016ca984c631cc053998d4eb14",
+      "dHash64": "03fcff0000000000",
+      "meanLuma": 56.87,
+      "note": "Step 20: Live E1-E5 production evaluation scorecard for Part 4 Agentic Triad (strict_jwt=True, Cloud KMS HSM ES256, A2A/MCP 403 isolation, BigQuery Zero-PII ledger, orthogonal Gemini Pro LLM Judge 5.0/5.0/5.0)"
     },
     {
       "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/decision-guide-agentic-triad/shots/step_21_prod_hardening_kms_monitoring.png",
-      "capturedAt": "2026-12-12T17:35:15.296Z",
+      "capturedAt": "2026-12-13T17:46:50.568Z",
       "captureMethod": "cdp_live",
       "audience": "external",
-      "canonicalOriginUrl": "https://console.cloud.google.com/security/kms/keyring/manage/us-central1/cymbal-p4-ctx-kr-aa3a4d/key?project=cymbal-ge-hub-2026",
+      "canonicalOriginUrl": "https://console.cloud.google.com/security/kms/key/manage/us-central1/cymbal-p4-ctx-kr-aa3a4d/triad-ctx-es256-hsm?project=cymbal-ge-hub-2026",
       "hostname": "console.cloud.google.com",
       "originTier": "canonical_external",
       "allowOriginsUsed": [],
-      "pageTitle": "Key ring details – Security – Cymbal GE Hub – Google Cloud console",
+      "pageTitle": "Key: “triad-ctx-es256-hsm” – Security – Cymbal GE Hub – Google Cloud console",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.253.124.102",
         "172.253.124.139",
-        "172.253.124.100",
-        "172.253.124.138"
+        "172.253.124.138",
+        "172.253.124.101",
+        "172.253.124.113"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -712,12 +712,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 245689,
-      "sha256": "78bc3e949eca2080eacca5632da32c1896ef0a3d0ff25079a2d4cbc5a5adf7f4",
-      "rawPixelsSha256": "c44357d9847d7e18fde04eca737f87d2b9c8ad59d7f03d7ddbf36ec4f9dbb643",
-      "dHash64": "25a6869901050505",
-      "meanLuma": 247.99,
-      "note": "Step 21: Live Cloud KMS Asymmetric ES256 Key Ring (cymbal-p4-ctx-kr-aa3a4d / triad-ctx-es256-signer) backing zero-plaintext-secret A2A & MCP delegation"
+      "bytes": 281956,
+      "sha256": "1ed78ac0c4f0f63cb674d81a73fc9f75e63d33d444cb92129bdb87a0a8711413",
+      "rawPixelsSha256": "7ce146e62ba868bb3c6d0f5b61a13c85807b7b4fec5ed6ac102692e1eb24cf3a",
+      "dHash64": "2586460dd0050505",
+      "meanLuma": 248.38,
+      "note": "Step 21: Live Cloud KMS FIPS 140-2 Level 3 HSM ES256 Signing Key (cymbal-p4-ctx-kr-aa3a4d / triad-ctx-es256-hsm) backing A2A & MCP delegation"
     }
   ]
 }

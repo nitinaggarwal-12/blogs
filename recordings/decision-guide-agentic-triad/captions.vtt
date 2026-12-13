@@ -77,5 +77,13 @@ AI Digital Twin · Google Cloud: That's how platform teams track exact multi-age
 AI Digital Twin · Google Cloud: Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors.
 
 20
-00:02:38.541 --> 00:02:45.958
-AI Digital Twin · Google Cloud: When you finish testing, a clean destroy script removes all three services safely. Thanks for watching.
+00:02:38.541 --> 00:02:46.500
+AI Digital Twin · Google Cloud: When you finish testing, a clean destroy script removes all three services safely right after our final production evals.
+
+21
+00:02:46.500 --> 00:02:56.208
+AI Digital Twin · Google Cloud: Finally, let's run our live triad evaluation suite, grading A2A delegation, zero-PII BigQuery rows, and orthogonal Gemini Pro scoring.
+
+22
+00:02:56.208 --> 00:03:06.042
+AI Digital Twin · Google Cloud: In Cloud KMS, our hardware-backed signing key verifies every downstream tool call with public keys only and alert coverage. Thanks for watching.

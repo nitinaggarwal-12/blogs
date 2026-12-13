@@ -1,81 +1,89 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:07.542
+00:00:00.000 --> 00:00:07.625
 AI Digital Twin · Google Cloud: Hi everyone! Let's build and test Pattern A live, starting from our pooled blueprint and four governed targets.
 
 2
-00:00:07.542 --> 00:00:16.375
+00:00:07.625 --> 00:00:16.417
 AI Digital Twin · Google Cloud: Over in Cloud Shell, we'll inspect the starter repo, our FastAPI app dependencies, and our pinned Terraform binary.
 
 3
-00:00:16.375 --> 00:00:25.292
+00:00:16.417 --> 00:00:25.417
 AI Digital Twin · Google Cloud: Here's the Terraform stack behind our isolation, wiring a least-privilege service account, row access policies, and Firestore bulkheads.
 
 4
-00:00:25.292 --> 00:00:33.333
+00:00:25.417 --> 00:00:34.625
 AI Digital Twin · Google Cloud: Before deploying anything, we'll run Terraform init and validate so we know our providers and config are rock solid.
 
 5
-00:00:33.333 --> 00:00:41.666
+00:00:34.625 --> 00:00:42.042
 AI Digital Twin · Google Cloud: Now our automated deploy script builds the container, applies Terraform, and seeds seven multi-tenant rows into BigQuery.
 
 6
-00:00:41.666 --> 00:00:50.042
+00:00:42.042 --> 00:00:50.500
 AI Digital Twin · Google Cloud: Inside Cloud Run, you'll see our environment variables and isolated concurrency pinned right onto second-generation sandboxes.
 
 7
-00:00:50.042 --> 00:00:58.084
+00:00:50.500 --> 00:00:59.208
 AI Digital Twin · Google Cloud: Checking BigQuery's row access policy metadata shows why our before-and-after test behaves differently for each caller.
 
 8
-00:00:58.084 --> 00:01:06.250
+00:00:59.208 --> 00:01:07.250
 AI Digital Twin · Google Cloud: Notice how the operator role keeps an open baseline, while our pooled runtime account is locked strictly to FinVault.
 
 9
-00:01:06.250 --> 00:01:13.750
+00:01:07.250 --> 00:01:14.667
 AI Digital Twin · Google Cloud: Next, we'll run the full pipeline unit suite right alongside ten automated breach simulations in Cloud Shell.
 
 10
-00:01:13.750 --> 00:01:22.333
+00:01:14.667 --> 00:01:24.167
 AI Digital Twin · Google Cloud: Then our live verify script proves FinVault isolation, clamps output tokens, and triggers HTTP 429 throttling on Globex.
 
 11
-00:01:22.333 --> 00:01:29.958
+00:01:24.167 --> 00:01:32.000
 AI Digital Twin · Google Cloud: First, watch what happens before tenant enforcement when an unscoped operator queries the shared pooled BigQuery table.
 
 12
-00:01:29.958 --> 00:01:38.125
+00:01:32.000 --> 00:01:40.042
 AI Digital Twin · Google Cloud: All seven records from FinVault, Globex, MedCore, and RetailStream show up side by side in the same result grid.
 
 13
-00:01:38.125 --> 00:01:45.833
+00:01:40.042 --> 00:01:47.792
 AI Digital Twin · Google Cloud: Now watch the exact same table under FinVault's verified context, narrowing straight down to their two rows.
 
 14
-00:01:45.833 --> 00:01:53.417
+00:01:47.792 --> 00:01:55.417
 AI Digital Twin · Google Cloud: Zero foreign rows leak through, and Cloud Logging confirms our pooled service account enforces isolation on every turn.
 
 15
-00:01:53.417 --> 00:02:01.084
+00:01:55.417 --> 00:02:02.709
 AI Digital Twin · Google Cloud: So noisy neighbors can't drain shared quotas, Firestore tracks live per-tenant request windows across the pool.
 
 16
-00:02:01.084 --> 00:02:09.542
+00:02:02.709 --> 00:02:10.542
 AI Digital Twin · Google Cloud: Once a tenant crosses its limit, deterministic throttling kicks in right away and protects latency for everyone else.
 
 17
-00:02:09.542 --> 00:02:18.459
+00:02:10.542 --> 00:02:20.084
 AI Digital Twin · Google Cloud: Switching over to Databricks Unity Catalog, here's the SQL row-filter function that governs pooled lakehouse queries dynamically.
 
 18
-00:02:18.459 --> 00:02:26.667
+00:02:20.084 --> 00:02:28.167
 AI Digital Twin · Google Cloud: Before we attach that policy, querying the raw pooled table still exposes six mixed rows across competing tenants.
 
 19
-00:02:26.667 --> 00:02:34.000
+00:02:28.167 --> 00:02:35.334
 AI Digital Twin · Google Cloud: In Databricks Catalog Explorer, you'll see our active Unity Catalog row filter bound straight onto the pooled table.
 
 20
-00:02:34.000 --> 00:02:41.042
-AI Digital Twin · Google Cloud: Re-running that exact query returns strictly FinVault rows with zero cross-tenant bleed. Thanks for watching.
+00:02:35.334 --> 00:02:43.083
+AI Digital Twin · Google Cloud: Re-running that exact query returns strictly FinVault rows, proving clean cross-cloud isolation before our live production evals.
+
+21
+00:02:43.083 --> 00:02:50.916
+AI Digital Twin · Google Cloud: Finally, let's run our live production evaluation suite, grading strict JWT isolation, latency SLOs, and orthogonal Gemini Pro scoring.
+
+22
+00:02:50.916 --> 00:03:00.250
+AI Digital Twin · Google Cloud: Over in Cloud Monitoring, our enabled alert policy links directly to an active notification channel for real-time coverage. Thanks for watching.

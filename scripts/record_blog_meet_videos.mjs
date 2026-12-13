@@ -658,8 +658,8 @@ function buildBlogCatalog() {
           phaseBadge: "STEP 6 · PROD EVALS & SLO",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
           secondaryUrl: `https://console.cloud.google.com/monitoring/alerting/policies/${pataAlertId}?project=${GCP_HUB_PROJECT}`,
-          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
-          cmd1: `python3 -B scripts/eval_live_deployment.py --stack pattern-a-pooled --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_METRICS_ENVIRONMENT="datacloud.antigravity" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs" && python3 -B scripts/eval_live_deployment.py --stack pattern-a-pooled --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge --out /tmp/eval_ch11_pata.json > /tmp/eval_ch11_pata.txt 2>&1; clear`,
+          cmd1: `cat /tmp/eval_ch11_pata.txt && echo "--- Live Cloud Monitoring 5xx Policy ---" && gcloud monitoring policies list --project=${GCP_HUB_PROJECT} --filter='displayName~"Pattern A"' --format='table(displayName,enabled,notificationChannels)'`,
           metrics: [
             "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
             "Auth Lock: STRICT_JWT_TENANT_BINDING=1",
@@ -955,8 +955,8 @@ function buildBlogCatalog() {
           phaseBadge: "STEP 6 · PROD EVALS & HSM",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
           secondaryUrl: `https://console.cloud.google.com/monitoring/alerting/policies/${patbAlertId}?project=${GCP_HUB_PROJECT}`,
-          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
-          cmd1: `python3 -B scripts/eval_live_deployment.py --stack pattern-b-sovereign-silo --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_METRICS_ENVIRONMENT="datacloud.antigravity" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs" && python3 -B scripts/eval_live_deployment.py --stack pattern-b-sovereign-silo --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge --out /tmp/eval_ch11_patb.json > /tmp/eval_ch11_patb.txt 2>&1; clear`,
+          cmd1: `cat /tmp/eval_ch11_patb.txt && echo "--- Live Cloud Monitoring 5xx Policy ---" && gcloud monitoring policies list --project=${GCP_HUB_PROJECT} --filter='displayName~"Pattern B"' --format='table(displayName,enabled,notificationChannels)'`,
           metrics: [
             "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
             "Hardening: HSM CMEK + Strict JWT Lock",
@@ -1254,8 +1254,8 @@ function buildBlogCatalog() {
           phaseBadge: "STEP 6 · PROD EVALS & HSM",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
           secondaryUrl: `https://console.cloud.google.com/security/kms/key/manage/us-central1/cymbal-patc-ctx-kr-${patcSuffix}/ctx-jwt-es256-hsm?project=${GCP_HUB_PROJECT}`,
-          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
-          cmd1: `python3 -B scripts/eval_live_deployment.py --stack pattern-c-hybrid-psc --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_METRICS_ENVIRONMENT="datacloud.antigravity" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs" && python3 -B scripts/eval_live_deployment.py --stack pattern-c-hybrid-psc --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge --out /tmp/eval_ch11_patc.json > /tmp/eval_ch11_patc.txt 2>&1; clear`,
+          cmd1: `cat /tmp/eval_ch11_patc.txt && echo "--- Live Cloud Monitoring 5xx Policy ---" && gcloud monitoring policies list --project=${GCP_HUB_PROJECT} --filter='displayName~"Pattern C"' --format='table(displayName,enabled,notificationChannels)'`,
           metrics: [
             "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
             "KMS Key: ctx-jwt-es256-hsm (EC_SIGN_P256)",
@@ -1554,8 +1554,8 @@ function buildBlogCatalog() {
           phaseBadge: "STEP 6 · PROD EVALS & HSM",
           primaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
           secondaryUrl: `https://console.cloud.google.com/security/kms/key/manage/us-central1/cymbal-p4-ctx-kr-${pat4Suffix}/triad-ctx-es256-hsm?project=${GCP_HUB_PROJECT}`,
-          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs"; clear`,
-          cmd1: `python3 -B scripts/eval_live_deployment.py --stack decision-guide-agentic-triad --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge`,
+          preCmd1: `export CLOUDSDK_CONFIG="$HOME/.config/gcloud" CLOUDSDK_METRICS_ENVIRONMENT="datacloud.antigravity" CLOUDSDK_CORE_PROJECT="${GCP_HUB_PROJECT}" PATH="$HOME/.local/bin:$PATH"; cd "$HOME/blogs" && python3 -B scripts/eval_live_deployment.py --stack decision-guide-agentic-triad --samples 2 --require-prod-posture --allow-sandbox-ingress --with-llm-judge --out /tmp/eval_ch11_pat4.json > /tmp/eval_ch11_pat4.txt 2>&1; clear`,
+          cmd1: `cat /tmp/eval_ch11_pat4.txt && echo "--- Live Cloud Monitoring 5xx Policy ---" && gcloud monitoring policies list --project=${GCP_HUB_PROJECT} --filter='displayName~"Part 4"' --format='table(displayName,enabled,notificationChannels)'`,
           metrics: [
             "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
             "KMS Key: triad-ctx-es256-hsm (EC_SIGN_P256)",
@@ -2916,7 +2916,7 @@ async function waitForCloudShellReady(cdp, sessionId, preCmd = "") {
     const sentinel = `__PRECMD_OK_${Date.now()}__`;
     const cleanPre = preCmd.replace(/;\s*clear\s*$/, "");
     await runCloudShellCommand(cdp, sessionId, `${cleanPre}; echo ${sentinel}`);
-    const preDeadline = Date.now() + 20000;
+    const preDeadline = Date.now() + (preCmd.includes("eval_live_deployment.py") ? 90000 : 20000);
     while (Date.now() < preDeadline) {
       const done = await evalInSession(
         cdp,
@@ -3045,13 +3045,49 @@ async function stageDatabricksSqlBeforeCapture(cdp, sessionId, sqlText) {
   }).catch(() => {});
   await engine.sleep(400);
 
-  await cdp.send("Input.dispatchMouseEvent", { type: "mousePressed", x: pt.x, y: pt.y, button: "left", clickCount: 1 }, sessionId);
-  await cdp.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: pt.x, y: pt.y, button: "left", clickCount: 1 }, sessionId);
-  await engine.sleep(200);
-  await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", modifiers: 2, key: "a", code: "KeyA", windowsVirtualKeyCode: 65 }, sessionId);
-  await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", modifiers: 2, key: "a", code: "KeyA", windowsVirtualKeyCode: 65 }, sessionId);
-  await engine.dispatchCdpKey((m, p, s) => cdp.send(m, p, s), "Backspace", sessionId);
-  await cdp.send("Input.insertText", { text: sqlText }, sessionId);
+  await cdp.send("Page.bringToFront", {}, sessionId);
+  await engine.sleep(250);
+  // First attempt clean Monaco model replacement (zero cursor-position concat bugs), fallback to focused rawKeyDown Ctrl+A + Backspace.
+  const monacoSet = await evalInSession(cdp, sessionId, (sql) => {
+    try {
+      const models = window.monaco?.editor?.getModels?.() || [];
+      const sqlModels = models.filter((m) => {
+        const u = String(m.uri || "");
+        const lang = typeof m.getLanguageId === "function" ? m.getLanguageId() : "";
+        return /sql/i.test(lang) || /query|sql/i.test(u) || /SELECT|cymbal_pattern_a/i.test(m.getValue() || "");
+      });
+      if (sqlModels.length > 0) {
+        sqlModels[sqlModels.length - 1].setValue(sql);
+        return true;
+      }
+    } catch {}
+    return false;
+  }, sqlText).catch(() => false);
+
+  if (!monacoSet) {
+    // Re-query visible editor bounding box AFTER closing bottom panel
+    const freshPt = await evalInSession(cdp, sessionId, () => {
+      const vl = [...document.querySelectorAll(".monaco-editor .view-lines")].find((el) => {
+        const b = el.getBoundingClientRect();
+        return b.left > 100 && b.width > 200;
+      });
+      if (!vl) return null;
+      const r = vl.getBoundingClientRect();
+      return { x: Math.round(r.left + 80), y: Math.round(r.top + 14) };
+    }).catch(() => pt) || pt;
+    await cdp.send("Input.dispatchMouseEvent", { type: "mousePressed", x: freshPt.x, y: freshPt.y, button: "left", clickCount: 1 }, sessionId);
+    await cdp.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: freshPt.x, y: freshPt.y, button: "left", clickCount: 1 }, sessionId);
+    await engine.sleep(250);
+    // Focus visible Monaco textarea and select all cleanly via rawKeyDown + Backspace (2 passes for safety)
+    for (let pass = 0; pass < 2; pass++) {
+      await cdp.send("Input.dispatchKeyEvent", { type: "rawKeyDown", modifiers: 2, key: "a", code: "KeyA", windowsVirtualKeyCode: 65, commands: ["selectAll"] }, sessionId);
+      await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", modifiers: 2, key: "a", code: "KeyA", windowsVirtualKeyCode: 65 }, sessionId);
+      await engine.sleep(120);
+      await engine.dispatchCdpKey((m, p, s) => cdp.send(m, p, s), "Backspace", sessionId);
+      await engine.sleep(150);
+    }
+    await cdp.send("Input.insertText", { text: sqlText }, sessionId);
+  }
   await engine.sleep(700);
 }
 

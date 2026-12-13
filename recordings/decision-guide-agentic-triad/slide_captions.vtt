@@ -1,49 +1,61 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:09.542
+00:00:00.000 --> 00:00:09.458
 AI Digital Twin · Google Cloud: Hi everyone! Let's bring the series together with our 3-axis selector, multi-agent A2A catalog, and keyless cloud federation.
 
 2
-00:00:09.542 --> 00:00:18.250
+00:00:09.458 --> 00:00:18.083
 AI Digital Twin · Google Cloud: Without objective gates, teams over-silo accounts, escalate sub-agent privileges, and scatter static third-party cloud keys.
 
 3
-00:00:18.250 --> 00:00:25.875
-AI Digital Twin · Google Cloud: Here's live Google Cloud Console proof replacing manual connectors with 4 authenticated Cloud Run A2A and MCP services.
+00:00:18.083 --> 00:00:27.583
+AI Digital Twin · Google Cloud: Here's the three-axis formula: score physical silo, data custody, and dedicated compute to pick Pattern A, C1, C2, or B.
 
 4
-00:00:25.875 --> 00:00:34.750
-AI Digital Twin · Google Cloud: 3 isolation axes route every contract to Pool, Hybrid, or Silo while sharing one A2A catalog and federation gateway.
+00:00:27.583 --> 00:00:35.125
+AI Digital Twin · Google Cloud: Here's live Google Cloud Console proof replacing manual connectors with 4 authenticated Cloud Run A2A and MCP services.
 
 5
-00:00:34.750 --> 00:00:42.208
-AI Digital Twin · Google Cloud: Here's your 1-page decision matrix: start commercial deals in Pattern A, graduate live to Hybrid, and stamp Silos for regulators.
+00:00:35.125 --> 00:00:43.917
+AI Digital Twin · Google Cloud: 3 isolation axes route every contract to Pool, Hybrid, or Silo while sharing one A2A catalog and federation gateway.
 
 6
-00:00:42.208 --> 00:00:51.375
-AI Digital Twin · Google Cloud: We're re-verifying context tokens and SPIFFE certificates on every A2A hop while loading versioned Agent Registry skills with zero rebuilds.
+00:00:43.917 --> 00:00:51.292
+AI Digital Twin · Google Cloud: Here's your 1-page decision matrix: start commercial deals in Pattern A, graduate live to Hybrid, and stamp Silos for regulators.
 
 7
-00:00:51.375 --> 00:01:01.167
-AI Digital Twin · Google Cloud: Memory Bank scopes by agent ID, keyless OIDC tokens federate to AWS without static secrets, and 4 databases enforce RBAC.
+00:00:51.292 --> 00:00:59.083
+AI Digital Twin · Google Cloud: Monotonic attenuation guarantees scopes only shrink across hops, and our MCP gateway verifies HSM signatures with public keys only.
 
 8
-00:01:01.167 --> 00:01:10.542
-AI Digital Twin · Google Cloud: Across every tier, 3 invariants never fork: governed gateways to Model Garden, 80 percent shared code, and Zero-PII FinOps.
+00:00:59.083 --> 00:01:08.167
+AI Digital Twin · Google Cloud: We're re-verifying context tokens and SPIFFE certificates on every A2A hop while loading versioned Agent Registry skills with zero rebuilds.
 
 9
-00:01:10.542 --> 00:01:19.958
-AI Digital Twin · Google Cloud: You'll see single-domain ThoughtSpot BI on the left and our live BigQuery Zero-PII OpenTelemetry chargeback table on the right.
+00:01:08.167 --> 00:01:17.958
+AI Digital Twin · Google Cloud: Memory Bank scopes by agent ID, keyless OIDC tokens federate to AWS without static secrets, and 4 databases enforce RBAC.
 
 10
-00:01:19.958 --> 00:01:27.083
-AI Digital Twin · Google Cloud: Each specialist publishes a spec-valid A2A Agent Card with securitySchemes, and our suite passes all 30 multi-cloud SaaS flows.
+00:01:17.958 --> 00:01:27.292
+AI Digital Twin · Google Cloud: Multi-agent systems split ownership cleanly across three groups: platform control planes, specialist authors, and tenant admins.
 
 11
-00:01:27.083 --> 00:01:36.625
-AI Digital Twin · Google Cloud: It's smart to cap synchronous A2A at 2 hops, always pin skill hashes, and keep simple workflows inside 1 governed agent.
+00:01:27.292 --> 00:01:36.583
+AI Digital Twin · Google Cloud: Across every tier, 3 invariants never fork: governed gateways to Model Garden, 80 percent shared code, and Zero-PII FinOps.
 
 12
-00:01:36.625 --> 00:01:45.667
+00:01:36.583 --> 00:01:44.917
+AI Digital Twin · Google Cloud: You'll see our live BigQuery zero-PII chargeback ledger on the left, paired with governed ThoughtSpot BI on the right.
+
+13
+00:01:44.917 --> 00:01:51.958
+AI Digital Twin · Google Cloud: Each specialist publishes a spec-valid A2A Agent Card with securitySchemes, and our suite passes all 30 multi-cloud SaaS flows.
+
+14
+00:01:51.958 --> 00:02:01.417
+AI Digital Twin · Google Cloud: It's smart to cap synchronous A2A at 2 hops, always pin skill hashes, and keep simple workflows inside 1 governed agent.
+
+15
+00:02:01.417 --> 00:02:10.375
 AI Digital Twin · Google Cloud: Within 2 weeks, you'll classify your customer portfolio and ship a governed multi-agent Triad live. Thanks for watching.

@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-12T17:33:21.368Z",
+  "updatedAt": "2026-12-13T17:45:27.280Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -654,7 +654,7 @@
     {
       "relFile": "shots/step_20_live_prod_eval_scorecard.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-b-sovereign-silo/shots/step_20_live_prod_eval_scorecard.png",
-      "capturedAt": "2026-12-12T17:33:11.579Z",
+      "capturedAt": "2026-12-13T17:45:18.982Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -664,10 +664,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.100",
-        "172.217.215.113",
-        "172.217.215.102",
-        "172.217.215.139"
+        "172.217.215.139",
+        "2607:f8b0:4002:c0f::66",
+        "2607:f8b0:4002:c0f::64",
+        "2607:f8b0:4002:c0f::71"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -678,17 +678,17 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 156873,
-      "sha256": "74d46b261fc0e69de2cb479d9f105a1ce494e7d677053fe4ed6a8e4958f6b0ea",
-      "rawPixelsSha256": "f94d9b2bfed1a0273ee9c05b33cb82cec14499654ecbf4f8959c33b8cb7c4284",
+      "bytes": 159547,
+      "sha256": "868bd7f61c4be31fa3f1aaac64dd624cc6d4fa7a8086b3cf53dedc8830295147",
+      "rawPixelsSha256": "5a8255f35bc4841ce12695b8fb0029e358345ed94a4b483735250e50bbdd278d",
       "dHash64": "03dcf70000000000",
-      "meanLuma": 56.85,
-      "note": "Step 20: Live E1-E5 production evaluation scorecard for Pattern B Sovereign Silo (OWASP 5/5, isolation, regional Gemini 3.5 Flash SLO, orthogonal Vertex AI LLM Judge 5.0/5.0/5.0)"
+      "meanLuma": 56.89,
+      "note": "Step 20: Live E1-E5 production evaluation scorecard for Pattern B Sovereign Silo (OWASP 5/5, strict_jwt=True, kms=HSM, alert_channel=attached, orthogonal Gemini Pro LLM Judge 5.0/5.0/5.0)"
     },
     {
       "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-b-sovereign-silo/shots/step_21_prod_hardening_kms_monitoring.png",
-      "capturedAt": "2026-12-12T17:33:21.366Z",
+      "capturedAt": "2026-12-13T17:45:27.278Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://console.cloud.google.com/monitoring/alerting/policies/13072502857125509824?project=cymbal-ge-hub-2026",
@@ -698,10 +698,10 @@
       "pageTitle": "Policy details – Monitoring – Cymbal GE Hub – Google Cloud console",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.253.124.101",
-        "2607:f8b0:4002:c10::8b",
-        "2607:f8b0:4002:c10::8a",
-        "2607:f8b0:4002:c10::65"
+        "172.253.124.100",
+        "172.253.124.102",
+        "172.253.124.113",
+        "172.253.124.101"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -712,12 +712,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 199268,
-      "sha256": "015b7a7c44ff5c9f287b4f2f178b674f152719b0489bdd103be4b6c5fe6f9769",
-      "rawPixelsSha256": "0dc9d44fa4dfc190aa79cb22eda257acbd899ed7c4f628e42a4ad65ecf67347b",
-      "dHash64": "2541815531291200",
+      "bytes": 197396,
+      "sha256": "299547d51a62b06236684471e271d2d66986737ae8decbcb6891689fe6743b26",
+      "rawPixelsSha256": "86b7129cc83d70da41e506a193b34d1b75ead377a23c7e7124c47e0f9cdece25",
+      "dHash64": "2541815531290b00",
       "meanLuma": 248.79,
-      "note": "Step 21: Live Cloud Monitoring 5xx SLO Alert Policy (Cymbal Pattern B Sovereign Silo 5xx Alert) guarding sovereign Cloud Run service"
+      "note": "Step 21: Live Cloud Monitoring 5xx SLO Alert Policy (Cymbal Pattern B Sovereign Silo 5xx Alert) with attached Email Notification Channel"
     }
   ]
 }

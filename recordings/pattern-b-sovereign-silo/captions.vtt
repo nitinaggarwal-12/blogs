@@ -77,5 +77,13 @@ AI Digital Twin · Google Cloud: Over in Cloud Storage, uniform bucket access, p
 AI Digital Twin · Google Cloud: Cloud Logging captures every authorized call, cross-project block, and cryptographic lockout for zero-gap compliance audits.
 
 20
-00:02:33.292 --> 00:02:42.792
-AI Digital Twin · Google Cloud: When your validation wraps up, one clean destroy command tears down the entire silo safely. Thanks for watching.
+00:02:33.292 --> 00:02:41.708
+AI Digital Twin · Google Cloud: When your validation wraps up, one clean destroy script tears down the silo safely after our live production evals.
+
+21
+00:02:41.708 --> 00:02:50.666
+AI Digital Twin · Google Cloud: Finally, let's run our live sovereign evaluation suite, checking HSM encryption, strict JWT binding, and orthogonal Gemini Pro scoring.
+
+22
+00:02:50.666 --> 00:03:00.125
+AI Digital Twin · Google Cloud: Over in Cloud Monitoring, our sovereign alert policy routes live error spikes straight to an attached notification channel. Thanks for watching.

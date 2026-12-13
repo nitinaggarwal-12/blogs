@@ -4,8 +4,6 @@
   "wsKey": "DECISION_GUIDE",
   "title": "Part 4 · Decision Guide & Agentic Triad: Install, A2A Card, Verify & Zero-PII FinOps",
   "subtitle": "Live v7 Blueprint, Cloud Shell Install & 3-Service Terraform, Spec-Valid A2A Card, Signed ctx+jwt 200/403 & BigQuery Ledger",
-  "runbookSlidesUrl": "https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ",
-  "runbookSlidesLabel": "Live Runbook Slides (22) \u2197",
   "compositeLabel": "Automated 24fps X11 Live Capture · Pure Omni 1.2 AI Digital Twin (Meet-Style Side-by-Side Composite)",
   "presenterName": "AI Digital Twin · Google Cloud",
   "previewBadge": "AI-GENERATED DIGITAL TWIN",
@@ -27,14 +25,16 @@
   "videoUrl": "/recordings/decision-guide-agentic-triad/meet_live_execution_recording.mp4",
   "posterUrl": "/recordings/decision-guide-agentic-triad/meet_recording_poster.jpg",
   "captionsUrl": "/recordings/decision-guide-agentic-triad/captions.vtt",
-  "videoSha256": "4d69863ca075fb14b3d15c57283ed7f0a5a7675ba5331d626ecf6f261e8f1608",
-  "videoBytes": 9880314,
+  "runbookSlidesUrl": "https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ",
+  "runbookSlidesLabel": "Live Runbook Slides (24) ↗",
+  "videoSha256": "129fed2c5012c1b42923301ffe97b6125be040d8b51c88a5bcf30b9cf4361f5c",
+  "videoBytes": 10855478,
   "width": 1920,
   "height": 1080,
   "fps": 24,
-  "durationSec": 165.96,
+  "durationSec": 186.04,
   "contentViewportCrop": "1267:706:94:158",
-  "generatedAt": "2026-12-12T06:02:59.555Z",
+  "generatedAt": "2026-12-13T18:10:10.977Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -49,7 +49,7 @@
       "metrics": [
         "Blueprint: 3-Axis Selector + A2A Orchestrator -> MCP",
         "Installer: examples/decision-guide-agentic-triad/",
-        "Toolchain: FastAPI 0.120.4 + Terraform v1.9.8"
+        "Toolchain: FastAPI 0.168.0 + Terraform v1.9.8"
       ],
       "script": "Hi everyone! Let's build and test the Multi-Tenant Agentic Triad live, uniting A2A delegation, MCP tooling, and telemetry. Over in Cloud Shell, we'll inspect the starter repo, our FastAPI dependencies, and our pinned Terraform binary.",
       "beats": [
@@ -692,25 +692,25 @@
       "title": "Cloud Logging A2A/MCP Audit Trail & Clean ./destroy.sh Teardown",
       "surface": "Google Cloud Console · Logging & Cloud Shell",
       "phaseBadge": "AUDIT & TEARDOWN",
-      "displayUrl": "https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-p4-a2a-orch-aa3a4d%22;startTime=2026-11-17T05%3A56%3A22.709Z?project=cymbal-ge-hub-2026",
+      "displayUrl": "https://console.cloud.google.com/logs/query;query=resource.labels.service_name%3D%22cymbal-p4-a2a-orch-aa3a4d%22;startTime=2026-11-18T18%3A02%3A00.216Z?project=cymbal-ge-hub-2026",
       "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-10.png",
       "metrics": [
         "Logging: End-to-end A2A & MCP call audit spans",
         "Cleanup: ./destroy.sh Terraform teardown ready",
         "Decision: Pool (A) -> Hybrid (C) -> Silo (B)"
       ],
-      "script": "Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors. When you finish testing, a clean destroy script removes all three services safely. Thanks for watching.",
+      "script": "Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors. When you finish testing, a clean destroy script removes all three services safely right after our final production evals.",
       "beats": [
         "Cloud Logging ties every A2A delegation and MCP tool decision directly to verified tenant identities for auditors.",
-        "When you finish testing, a clean destroy script removes all three services safely. Thanks for watching."
+        "When you finish testing, a clean destroy script removes all three services safely right after our final production evals."
       ],
       "beatDurations": [
         8.958,
-        7.542
+        9.167
       ],
       "startSec": 149.583,
-      "endSec": 165.958,
-      "durationSec": 16.375,
+      "endSec": 166.5,
+      "durationSec": 16.917,
       "captureProvenance": {
         "ffmpegArgv": [
           "ffmpeg",
@@ -753,6 +753,78 @@
           "height": 800,
           "avgFps": 24,
           "durationSec": 17.13
+        }
+      }
+    },
+    {
+      "chapterNum": 11,
+      "originalChapterNum": 11,
+      "id": "ch11_live_prod_evals_and_kms_hsm",
+      "shortTitle": "Live Evals & KMS HSM",
+      "title": "Live Triad Evals (E1-E5), Cloud KMS HSM ES256 & 5xx Alert Channel",
+      "surface": "Google Cloud Shell · Cloud KMS HSM",
+      "phaseBadge": "STEP 6 · PROD EVALS & HSM",
+      "displayUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
+      "thumbnailUrl": "/recordings/decision-guide-agentic-triad/chapters/ch-11.png",
+      "metrics": [
+        "Eval Runner: E1-E5 PROD_EVAL_PASS (5/5)",
+        "KMS Key: triad-ctx-es256-hsm (EC_SIGN_P256)",
+        "Hardening: Strict JWT + Alert Channel"
+      ],
+      "script": "Finally, let's run our live triad evaluation suite, grading A2A delegation, zero-PII BigQuery rows, and orthogonal Gemini Pro scoring. In Cloud KMS, our hardware-backed signing key verifies every downstream tool call with public keys only and alert coverage. Thanks for watching.",
+      "beats": [
+        "Finally, let's run our live triad evaluation suite, grading A2A delegation, zero-PII BigQuery rows, and orthogonal Gemini Pro scoring.",
+        "In Cloud KMS, our hardware-backed signing key verifies every downstream tool call with public keys only and alert coverage. Thanks for watching."
+      ],
+      "beatDurations": [
+        9.708,
+        9.959
+      ],
+      "startSec": 166.5,
+      "endSec": 186.042,
+      "durationSec": 19.542,
+      "captureProvenance": {
+        "ffmpegArgv": [
+          "ffmpeg",
+          "-y",
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-f",
+          "x11grab",
+          "-framerate",
+          "24",
+          "-draw_mouse",
+          "1",
+          "-video_size",
+          "1280x800",
+          "-i",
+          ":99.0+0,0",
+          "-t",
+          "20.27",
+          "-c:v",
+          "libx264",
+          "-preset",
+          "veryfast",
+          "-crf",
+          "16",
+          "-pix_fmt",
+          "yuv420p",
+          "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_11.mp4"
+        ],
+        "ffmpegPid": 1368541,
+        "startedAtIso": "2026-12-13T18:09:32.343Z",
+        "stoppedAtIso": "2026-12-13T18:09:52.814Z",
+        "rawScreenPathRel": "../../.cache/ge_blogs_meet_work/decision-guide-agentic-triad/work/screen_11.mp4",
+        "rawScreenSha256": "a56c4a02f8884c4a6e863b89f6affc8d4bebb63833bd709a2499b76b7d57b9d7",
+        "rawScreenBytes": 221067,
+        "chromeTopPx": 87,
+        "contentViewportCrop": "1267:706:94:158",
+        "rawFfprobe": {
+          "width": 1280,
+          "height": 800,
+          "avgFps": 24,
+          "durationSec": 20.29
         }
       }
     }

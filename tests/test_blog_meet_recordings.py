@@ -504,11 +504,22 @@ class TestBlogMeetRecordingsContract(unittest.TestCase):
 
             # Mechanical mtime freshness lock: Video 1 MP4 MUST NOT be older than its source .pptx or slide_*.png previews!
             slide_mp4 = slug_dir / "slide_deck_delivery_recording.mp4"
-            pptx_p = ROOT_DIR / "slides" / f"{slug}-12slide-master-deck.pptx"
-            prev_dir = ROOT_DIR / "slides" / "previews" / f"{slug}-12slide-master-deck"
+            cvm = json.loads((ROOT_DIR / "slides/cloud_viewer_manifest.json").read_text(encoding="utf-8")).get("slides", {})
+            key_by_slug = {
+                "pattern-a-pooled": "PATTERN_A",
+                "pattern-b-sovereign-silo": "PATTERN_B",
+                "pattern-c-hybrid-psc": "PATTERN_C",
+                "decision-guide-agentic-triad": "DECISION_GUIDE",
+            }
+            cvm_entry = cvm.get(key_by_slug[slug], {})
+            pptx_p = ROOT_DIR / str(cvm_entry.get("pptxPath") or f"slides/{slug}-11slide-master-deck.pptx")
+            prev_dir = ROOT_DIR / "slides" / "previews" / pptx_p.stem
+            expected_slides = int(cvm_entry.get("slideCount") or 11)
             mp4_mtime = slide_mp4.stat().st_mtime
             self.assertGreater((ROOT_DIR / 'recordings' / slug / 'slide_deck_delivery_recording.mp4').stat().st_size, 10000, f"{slug} slide_deck_delivery_recording.mp4 empty")
-            for png_p in sorted(prev_dir.glob("slide_*.png")):
+            prev_pngs = sorted(prev_dir.glob("slide_*.png"))
+            self.assertEqual(len(prev_pngs), expected_slides, f"{slug} preview PNG count {len(prev_pngs)} != {expected_slides}")
+            for png_p in prev_pngs:
                 self.assertGreaterEqual(
                     mp4_mtime + 1.0,
                     png_p.stat().st_mtime,

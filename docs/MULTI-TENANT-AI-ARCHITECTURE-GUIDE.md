@@ -145,7 +145,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (Hops 1, 2, 4 + Memorystore for Redis caps + OTel) • COMPUTE (Front End + Hop 3 ADK gVisor + Gemini prefix cache) • DATA (Memorystore for Redis sessions + Hop 5 Pool / PSC / Silo stores) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-a-5hop-governance-baseline.svg) • [`.drawio`](../diagrams/pattern-a-5hop-governance-baseline.drawio) (`94` vertices • `23` edges) |
-| **Companion Slide Deck** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
 | **Grounded Implementation** | [`runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) • [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) • [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) • [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) • [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) • [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) |
 
 ![Diagram 01 (Slide 01/12) — Shared 5-Hop Multi-Tenant Agent Platform Architecture](../diagrams/pattern-a-5hop-governance-baseline.svg)
@@ -171,7 +171,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Hop 1 STS, Hop 2 Agent Registry, Hop 3 RPM cap, Hop 4 Model Armor) • COMPUTE (LLM Gemini prefix cache + MCP dispatch) • DATA (Memorystore for Redis cache:{tenant}:* + AlloyDB FORCE RLS) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-a-5hop-process-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-5hop-process-swimlane.drawio) (`79` vertices • `12` edges) |
-| **Companion Slide Deck** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
 | **Grounded Implementation** | [`runtime_pipeline.py`](../core-cymbal-agent/runtime_pipeline.py) • [`hop1_edge_identity_pep.py`](../core-cymbal-agent/governance/hop1_edge_identity_pep.py) |
 
 ![Diagram 02 (Slide 02/12) — 5-Hop Cryptographic Request & Token Exchange Swimlane](../diagrams/pattern-a-5hop-process-swimlane.svg)
@@ -215,7 +215,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (BYO IdP sidecar, API Ingress Gateway, Inline SaaS Service Endpoint PDP, Out-of-Band Admin Control Plane, Optional CTA, Egress Agent Gateway, AI Gateway, Auth Vault & Redis) • COMPUTE (Front End upstream of API Ingress, Cloud Run Gen2 microVM Brain + per-session gVisor Agent Sandboxes, Pooled MCP & Model Garden) • DATA (App-layer AEAD Cloud Firestore sessions, IAM CEL Memory Bank, GCS Skills & Shared-Role AlloyDB FORCE RLS) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-a-pooled.svg) • [`.drawio`](../diagrams/pattern-a-pooled.drawio) (`92` vertices • `23` edges) |
-| **Companion Slide Deck** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
 | **Grounded Implementation** | [`pattern_a_pooled_service.py`](../pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py) • [`pooled_gateway_and_rls.sql`](../pattern-a-pooled/solution-implementation/pooled_gateway_and_rls.sql) • [`run_breach_simulations.py`](../pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py) • [`main.tf`](../pattern-a-pooled/terraform-starter/main.tf) |
 
 ![Diagram 03 (Slide 03/12) — Pattern A: High-Density Pooled Multi-Tenant Architecture](../diagrams/pattern-a-pooled.svg)
@@ -241,7 +241,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (API Ingress + STS/CAB broker) • COMPUTE (Cloud Run Gen2 microVM CoW pre-fork worker, `post_fork()` clients, 1-turn lifecycle + 1-shot gVisor tool sandbox) • DATA (Unlink `TMPDIR` + `exit(0)` OS reclamation + Firestore/Redis/AlloyDB persisted state) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-a-cow-prefork-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-cow-prefork-swimlane.drawio) (`77` vertices • `12` edges) |
-| **Companion Slide Deck** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
 | **Grounded Implementation** | [`pattern_a_pooled_service.py`](../pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py) |
 
 ![Diagram 04 (Slide 04/12) — Pattern A Stateless CoW Pre-Fork & Per-Turn Worker Reclamation](../diagrams/pattern-a-cow-prefork-swimlane.svg)
@@ -267,7 +267,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Immutable tenant latch guard + STS verification) • COMPUTE (Zero-credential per-session gVisor sandbox) • DATA (Tenant-latched ephemeral workspace + scoped Firestore/Redis checkpoints) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-a-session-sandbox-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-session-sandbox-swimlane.drawio) (`78` vertices • `12` edges) |
-| **Companion Slide Deck** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
 | **Grounded Implementation** | [`pattern_a_pooled_service.py`](../pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py) • [`run_breach_simulations.py`](../pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py) |
 
 ![Diagram 05 (Slide 05/12) — Pattern A Per-Session gVisor Sandbox & Tenant Latch](../diagrams/pattern-a-session-sandbox-swimlane.svg)
@@ -309,7 +309,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (Per-silo IAM PAB, VPC-SC perimeter, Cloud KMS HSM CMEK) • COMPUTE (Dedicated Cloud Run / Private GKE Gemma 3 27B) • DATA (Dedicated CMEK AlloyDB, Memorystore for Redis & BigQuery per tenant) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-b-sovereign-silo.svg) • [`.drawio`](../diagrams/pattern-b-sovereign-silo.drawio) (`95` vertices • `19` edges) |
-| **Companion Slide Deck** | [`pattern-b-sovereign-silo-12slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-b-sovereign-silo-13slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx) |
 | **Grounded Implementation** | [`pattern_b_siloed_service.py`](../pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py) • [`gke_gemma3_airgapped_manifest.yaml`](../pattern-b-sovereign-silo/solution-implementation/gke_gemma3_airgapped_manifest.yaml) • [`run_silo_security_tests.py`](../pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py) • [`main.tf`](../pattern-b-sovereign-silo/terraform-silo-blueprint/main.tf) |
 
 ![Diagram 06 (Slide 06/12) — Pattern B: Zero-Trust Sovereign Silos](../diagrams/pattern-b-sovereign-silo.svg)
@@ -335,7 +335,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Cloud KMS HSM + Audit Log / Eventarc kill-switch) • COMPUTE (Silo ADK Runtime fail-closed gate) • DATA (Memorystore for Redis SCAN+UNLINK purge + CMEK-locked AlloyDB/GCS) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-b-cmek-killswitch-swimlane.svg) • [`.drawio`](../diagrams/pattern-b-cmek-killswitch-swimlane.drawio) (`77` vertices • `12` edges) |
-| **Companion Slide Deck** | [`pattern-b-sovereign-silo-12slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-b-sovereign-silo-13slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx) |
 | **Grounded Implementation** | [`pattern_b_siloed_service.py`](../pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py) • [`run_silo_security_tests.py`](../pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py) |
 
 ![Diagram 07 (Slide 07/12) — Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement](../diagrams/pattern-b-cmek-killswitch-swimlane.svg)
@@ -377,7 +377,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L2 Physical Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (Unified Hub Edge PEP, Dynamic Tier Router, ARD & Model Armor) • COMPUTE (Shared Hub Pool + PSC-bridged Enterprise Spoke Runtimes) • DATA (Shared RLS Pool + Dedicated CMEK Spoke DBs) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-c-hybrid-psc.svg) • [`.drawio`](../diagrams/pattern-c-hybrid-psc.drawio) (`91` vertices • `24` edges) |
-| **Companion Slide Deck** | [`pattern-c-hybrid-psc-12slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-c-hybrid-psc-14slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx) |
 | **Grounded Implementation** | [`pattern_c_hybrid_router_and_migrator.py`](../pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py) • [`run_tier_migration_suite.py`](../pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py) • [`main.tf`](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/main.tf) |
 
 ![Diagram 08 (Slide 08/12) — Pattern C: Dynamic Hybrid Hub-and-Spoke & Cross-Project /28 PSC](../diagrams/pattern-c-hybrid-psc.svg)
@@ -403,7 +403,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Migration Orchestrator + Atomic Epoch Pointer) • COMPUTE (Dual-path Hub Router + Target Spoke Warmup) • DATA (CDC Shadow Backfill + Checksum Verification + Pool Tombstone) |
 | **Editable Sources** | [`SVG`](../diagrams/pattern-c-live-tier-promotion-swimlane.svg) • [`.drawio`](../diagrams/pattern-c-live-tier-promotion-swimlane.drawio) (`78` vertices • `12` edges) |
-| **Companion Slide Deck** | [`pattern-c-hybrid-psc-12slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`pattern-c-hybrid-psc-14slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx) |
 | **Grounded Implementation** | [`pattern_c_hybrid_router_and_migrator.py`](../pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py) • [`run_tier_migration_suite.py`](../pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py) |
 
 ![Diagram 09 (Slide 09/12) — Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover](../diagrams/pattern-c-live-tier-promotion-swimlane.svg)
@@ -441,7 +441,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | Executive Decision Matrix (Simplified Header) |
 | **Plane Demarcation** | CONTROL (Agentic Triad Pillar 1: Cryptographic Identity) • COMPUTE (Pillar 2: Tiered Compute & Memory Bulkheads) • DATA (Pillar 3: Zero-PII FinOps & RLS/CMEK Persistence) |
 | **Editable Sources** | [`SVG`](../diagrams/decision-guide-pattern-selector.svg) • [`.drawio`](../diagrams/decision-guide-pattern-selector.drawio) (`34` vertices • `14` edges) |
-| **Companion Slide Deck** | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) |
 | **Grounded Implementation** | [`5.1-pattern-comparison-and-decision-guide.md`](../decision-guide-agentic-triad/pattern-comparison-and-decision-guide.md) • [`5.2-capstone-backlog-and-ga-roadmap.md`](../decision-guide-agentic-triad/capstone-backlog-and-ga-roadmap.md) |
 
 ![Diagram 10 (Slide 10/12) — Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad](../diagrams/decision-guide-pattern-selector.svg)
@@ -467,7 +467,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | Multi-Cloud Cross-Plane Topology (Simplified Header) |
 | **Plane Demarcation** | CONTROL (GCP STS OBO/DPoP <-> AWS AgentCore Gateway IAM/SigV4) • COMPUTE (Cloud Run ADK + 10 AgentCore MCP Targets) • DATA (Tenant-scoped 10 Commercial SaaS APIs + S3 Audit Ledgers) |
 | **Editable Sources** | [`SVG`](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg) • [`.drawio`](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio) (`52` vertices • `13` edges) |
-| **Companion Slide Deck** | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) |
 | **Grounded Implementation** | [`10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md`](../docs/10-THIRD-PARTY-SAAS-3-PATTERN-MANUAL-TESTING-PLAYBOOK.md) • [`third_party_5_saas_verification_receipt.json`](../docs/third_party_5_saas_verification_receipt.json) • [`enterprise_5_saas_bi_mcp.py`](../core-cymbal-agent/mcp_servers/enterprise_5_saas_bi_mcp.py) |
 
 ![Diagram 11 (Slide 11/12) — Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg)
@@ -493,7 +493,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **Diagram Type** | L3 Chronological Sequence Swimlane |
 | **Plane Demarcation** | CONTROL (Tenant ownership guard + ARD dynamic routing) • COMPUTE (Shared Diagnostic Agent -> Private Regulatory Compliance Agent + GCS Skills) • DATA (Firestore tenant config + GCS skill buckets + BigQuery OTel) |
 | **Editable Sources** | [`SVG`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg) • [`.drawio`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.drawio) (`76` vertices • `12` edges) |
-| **Companion Slide Deck** | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) |
+| **Companion Slide Deck** | [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) |
 | **Grounded Implementation** | [`finvault_compliance_agent.py`](../core-cymbal-agent/agents/finvault_compliance_agent.py) • [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) • [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) |
 
 ![Diagram 12 (Slide 12/12) — Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg)
@@ -517,39 +517,39 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 
 | Slide | Workstream | Title | Geometry (`Draw.io`) | Live Files | Companion Deck |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **01** | `WS1` `1.1 / 1.3` | Shared 5-Hop Multi-Tenant Agent Platform Architecture | `94v / 23e` | [`SVG`](../diagrams/pattern-a-5hop-governance-baseline.svg) • [`.drawio`](../diagrams/pattern-a-5hop-governance-baseline.drawio) | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
-| **02** | `WS1` `1.3` | 5-Hop Cryptographic Request & Token Exchange Swimlane | `79v / 12e` | [`SVG`](../diagrams/pattern-a-5hop-process-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-5hop-process-swimlane.drawio) | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
-| **03** | `WS2` `2.1 / 2.6` | Pattern A: High-Density Pooled Multi-Tenant Architecture (BYO IdP & Plane Ownership) | `92v / 23e` | [`SVG`](../diagrams/pattern-a-pooled.svg) • [`.drawio`](../diagrams/pattern-a-pooled.drawio) | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
-| **04** | `WS2` `2.1 / 2.6` | Pattern A: End-to-End Request, BYO IdP Control Plane & 4-Target Egress Topology (v7) | `v7 Native` | [`SVG`](../diagrams/pattern-a-pooled-v7-topology.svg) • [`.drawio`](../diagrams/pattern-a-pooled-v7-topology.drawio) | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
-| **05** | `WS2` `2.3 / 2.5` | Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe | `77v / 12e` | [`SVG`](../diagrams/pattern-a-cow-prefork-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-cow-prefork-swimlane.drawio) | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
-| **06** | `WS2` `2.3 / 2.5` | Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch | `78v / 12e` | [`SVG`](../diagrams/pattern-a-session-sandbox-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-session-sandbox-swimlane.drawio) | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) |
-| **07** | `WS3` `3.1 / 3.2 / 3.6` | Pattern B: Zero-Trust Sovereign Silos | `95v / 19e` | [`SVG`](../diagrams/pattern-b-sovereign-silo.svg) • [`.drawio`](../diagrams/pattern-b-sovereign-silo.drawio) | [`pattern-b-sovereign-silo-12slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx) |
-| **08** | `WS3` `3.5` | Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement | `77v / 12e` | [`SVG`](../diagrams/pattern-b-cmek-killswitch-swimlane.svg) • [`.drawio`](../diagrams/pattern-b-cmek-killswitch-swimlane.drawio) | [`pattern-b-sovereign-silo-12slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx) |
-| **09** | `WS4` `4.1 / 4.2 / 4.6` | Pattern C: Dynamic Hybrid Hub-and-Spoke & Cross-Project /28 PSC | `91v / 24e` | [`SVG`](../diagrams/pattern-c-hybrid-psc.svg) • [`.drawio`](../diagrams/pattern-c-hybrid-psc.drawio) | [`pattern-c-hybrid-psc-12slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx) |
-| **10** | `WS4` `4.5` | Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover | `78v / 12e` | [`SVG`](../diagrams/pattern-c-live-tier-promotion-swimlane.svg) • [`.drawio`](../diagrams/pattern-c-live-tier-promotion-swimlane.drawio) | [`pattern-c-hybrid-psc-12slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx) |
-| **11** | `WS5` `5.1 / 5.2` | Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad | `34v / 14e` | [`SVG`](../diagrams/decision-guide-pattern-selector.svg) • [`.drawio`](../diagrams/decision-guide-pattern-selector.drawio) | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) |
-| **12** | `WS5` `Multi-Cloud` | Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS | `52v / 13e` | [`SVG`](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg) • [`.drawio`](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio) | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) |
-| **13** | `WS5` `5.2` | Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel | `76v / 12e` | [`SVG`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg) • [`.drawio`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.drawio) | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) |
+| **01** | `WS1` `1.1 / 1.3` | Shared 5-Hop Multi-Tenant Agent Platform Architecture | `94v / 23e` | [`SVG`](../diagrams/pattern-a-5hop-governance-baseline.svg) • [`.drawio`](../diagrams/pattern-a-5hop-governance-baseline.drawio) | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
+| **02** | `WS1` `1.3` | 5-Hop Cryptographic Request & Token Exchange Swimlane | `79v / 12e` | [`SVG`](../diagrams/pattern-a-5hop-process-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-5hop-process-swimlane.drawio) | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
+| **03** | `WS2` `2.1 / 2.6` | Pattern A: High-Density Pooled Multi-Tenant Architecture (BYO IdP & Plane Ownership) | `92v / 23e` | [`SVG`](../diagrams/pattern-a-pooled.svg) • [`.drawio`](../diagrams/pattern-a-pooled.drawio) | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
+| **04** | `WS2` `2.1 / 2.6` | Pattern A: End-to-End Request, BYO IdP Control Plane & 4-Target Egress Topology (v7) | `v7 Native` | [`SVG`](../diagrams/pattern-a-pooled-v7-topology.svg) • [`.drawio`](../diagrams/pattern-a-pooled-v7-topology.drawio) | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
+| **05** | `WS2` `2.3 / 2.5` | Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe | `77v / 12e` | [`SVG`](../diagrams/pattern-a-cow-prefork-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-cow-prefork-swimlane.drawio) | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
+| **06** | `WS2` `2.3 / 2.5` | Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch | `78v / 12e` | [`SVG`](../diagrams/pattern-a-session-sandbox-swimlane.svg) • [`.drawio`](../diagrams/pattern-a-session-sandbox-swimlane.drawio) | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) |
+| **07** | `WS3` `3.1 / 3.2 / 3.6` | Pattern B: Zero-Trust Sovereign Silos | `95v / 19e` | [`SVG`](../diagrams/pattern-b-sovereign-silo.svg) • [`.drawio`](../diagrams/pattern-b-sovereign-silo.drawio) | [`pattern-b-sovereign-silo-13slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx) |
+| **08** | `WS3` `3.5` | Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement | `77v / 12e` | [`SVG`](../diagrams/pattern-b-cmek-killswitch-swimlane.svg) • [`.drawio`](../diagrams/pattern-b-cmek-killswitch-swimlane.drawio) | [`pattern-b-sovereign-silo-13slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx) |
+| **09** | `WS4` `4.1 / 4.2 / 4.6` | Pattern C: Dynamic Hybrid Hub-and-Spoke & Cross-Project /28 PSC | `91v / 24e` | [`SVG`](../diagrams/pattern-c-hybrid-psc.svg) • [`.drawio`](../diagrams/pattern-c-hybrid-psc.drawio) | [`pattern-c-hybrid-psc-14slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx) |
+| **10** | `WS4` `4.5` | Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover | `78v / 12e` | [`SVG`](../diagrams/pattern-c-live-tier-promotion-swimlane.svg) • [`.drawio`](../diagrams/pattern-c-live-tier-promotion-swimlane.drawio) | [`pattern-c-hybrid-psc-14slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx) |
+| **11** | `WS5` `5.1 / 5.2` | Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad | `34v / 14e` | [`SVG`](../diagrams/decision-guide-pattern-selector.svg) • [`.drawio`](../diagrams/decision-guide-pattern-selector.drawio) | [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) |
+| **12** | `WS5` `Multi-Cloud` | Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS | `52v / 13e` | [`SVG`](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg) • [`.drawio`](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio) | [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) |
+| **13** | `WS5` `5.2` | Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel | `76v / 12e` | [`SVG`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg) • [`.drawio`](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.drawio) | [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) |
 
 ## Appendix B — Editable v0.2.0 Slide Decks, Internal Guides & Series Deliverables
 
-### B.1 Canonical v0.2.0 Unified Master Decks (`[12, 12, 12, 12]` target) & Zero-to-Hero Live Runbooks
+### B.1 Canonical v0.2.0 Unified Master Decks (`[11, 13, 14, 15]` unique decks) & Zero-to-Hero Live Runbooks (`[22, 25, 23, 24]`)
 
 | Part | Unified Master Deck (`.pptx` & Google Slides) | Zero-to-Hero Live Runbook | Companion Customer Blog & Internal Guide |
 | :--- | :--- | :--- | :--- |
-| **Part 1 (`PATTERN_A`)** | **12 Slides (Unified Master)** · [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)) | **22 Slides (Zero-to-Hero Live Runbook)** · [`pattern-a-pooled-22slide-live-runbook.pptx`](../slides/pattern-a-pooled-22slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit)) | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) • [`pattern-a-pooled-internal-guide.md`](internal-guides/pattern-a-pooled-internal-guide.md) |
-| **Part 2 (`PATTERN_B`)** | **12 Slides (Unified Master)** · [`pattern-b-sovereign-silo-12slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)) | **22 Slides (Zero-to-Hero Live Runbook)** · [`pattern-b-sovereign-silo-22slide-live-runbook.pptx`](../slides/pattern-b-sovereign-silo-22slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA/edit?resourcekey=0-3ZHzoR7KF3cDFk4lNTlbug)) | [`pattern-b-sovereign-silo.md`](../blogs/pattern-b-sovereign-silo.md) • [`pattern-b-sovereign-silo-internal-guide.md`](internal-guides/pattern-b-sovereign-silo-internal-guide.md) |
-| **Part 3 (`PATTERN_C`)** | **12 Slides (Unified Master)** · [`pattern-c-hybrid-psc-12slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ)) | **22 Slides (Zero-to-Hero Live Runbook)** · [`pattern-c-hybrid-psc-22slide-live-runbook.pptx`](../slides/pattern-c-hybrid-psc-22slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4/edit)) | [`pattern-c-hybrid-psc.md`](../blogs/pattern-c-hybrid-psc.md) • [`pattern-c-hybrid-psc-internal-guide.md`](internal-guides/pattern-c-hybrid-psc-internal-guide.md) |
-| **Part 4 (`DECISION_GUIDE`)** | **12 Slides (Unified Master)** · [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit)) | **22 Slides (Zero-to-Hero Live Runbook)** · [`decision-guide-agentic-triad-22slide-live-runbook.pptx`](../slides/decision-guide-agentic-triad-22slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ)) | [`decision-guide-agentic-triad.md`](../blogs/decision-guide-agentic-triad.md) • [`decision-guide-agentic-triad-internal-guide.md`](internal-guides/decision-guide-agentic-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md) |
+| **Part 1 (`PATTERN_A`)** | **11 Slides (Unified Master)** · [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)) | **22 Slides (Zero-to-Hero Live Runbook)** · [`pattern-a-pooled-22slide-live-runbook.pptx`](../slides/pattern-a-pooled-22slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit)) | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) • [`pattern-a-pooled-internal-guide.md`](internal-guides/pattern-a-pooled-internal-guide.md) |
+| **Part 2 (`PATTERN_B`)** | **13 Slides (Unified Master)** · [`pattern-b-sovereign-silo-13slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)) | **25 Slides (Zero-to-Hero Live Runbook)** · [`pattern-b-sovereign-silo-25slide-live-runbook.pptx`](../slides/pattern-b-sovereign-silo-25slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA/edit?resourcekey=0-3ZHzoR7KF3cDFk4lNTlbug)) | [`pattern-b-sovereign-silo.md`](../blogs/pattern-b-sovereign-silo.md) • [`pattern-b-sovereign-silo-internal-guide.md`](internal-guides/pattern-b-sovereign-silo-internal-guide.md) |
+| **Part 3 (`PATTERN_C`)** | **14 Slides (Unified Master)** · [`pattern-c-hybrid-psc-14slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ)) | **23 Slides (Zero-to-Hero Live Runbook)** · [`pattern-c-hybrid-psc-23slide-live-runbook.pptx`](../slides/pattern-c-hybrid-psc-23slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4/edit)) | [`pattern-c-hybrid-psc.md`](../blogs/pattern-c-hybrid-psc.md) • [`pattern-c-hybrid-psc-internal-guide.md`](internal-guides/pattern-c-hybrid-psc-internal-guide.md) |
+| **Part 4 (`DECISION_GUIDE`)** | **15 Slides (Unified Master)** · [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit)) | **24 Slides (Zero-to-Hero Live Runbook)** · [`decision-guide-agentic-triad-24slide-live-runbook.pptx`](../slides/decision-guide-agentic-triad-24slide-live-runbook.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ)) | [`decision-guide-agentic-triad.md`](../blogs/decision-guide-agentic-triad.md) • [`decision-guide-agentic-triad-internal-guide.md`](internal-guides/decision-guide-agentic-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md) |
 
 ### B.2 Program Compendium & Master Synthesis Decks
 
 | Key | Editable Deck (`.pptx`) | Slides | Companion Blog |
 | :--- | :--- | :--- | :--- |
-| **PATTERN_A** | [`pattern-a-pooled-12slide-master-deck.pptx`](../slides/pattern-a-pooled-12slide-master-deck.pptx) | 12 | [pattern-a-pooled.md](../blogs/pattern-a-pooled.md) |
-| **PATTERN_B** | [`pattern-b-sovereign-silo-12slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-12slide-master-deck.pptx) | 9 | [pattern-b-sovereign-silo.md](../blogs/pattern-b-sovereign-silo.md) |
-| **PATTERN_C** | [`pattern-c-hybrid-psc-12slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-12slide-master-deck.pptx) | 11 | [pattern-c-hybrid-psc.md](../blogs/pattern-c-hybrid-psc.md) |
-| **DECISION_GUIDE** | [`decision-guide-agentic-triad-12slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx) | 11 | [decision-guide-agentic-triad.md](../blogs/decision-guide-agentic-triad.md) |
+| **PATTERN_A** | [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) | 11 | [pattern-a-pooled.md](../blogs/pattern-a-pooled.md) |
+| **PATTERN_B** | [`pattern-b-sovereign-silo-13slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx) | 13 | [pattern-b-sovereign-silo.md](../blogs/pattern-b-sovereign-silo.md) |
+| **PATTERN_C** | [`pattern-c-hybrid-psc-14slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx) | 14 | [pattern-c-hybrid-psc.md](../blogs/pattern-c-hybrid-psc.md) |
+| **DECISION_GUIDE** | [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) | 15 | [decision-guide-agentic-triad.md](../blogs/decision-guide-agentic-triad.md) |
 | **ALL** | [`multi-tenant-ai-master-deck.pptx`](../slides/multi-tenant-ai-master-deck.pptx) | 26 | All four parts |
 
 ## Appendix C — Glossary

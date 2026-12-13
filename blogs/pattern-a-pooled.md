@@ -10,7 +10,7 @@ reading_time: "15 min read"
 tags: ["Gemini", "Pattern A Pooled", "Reference Architecture", "ADK", "Agent Sandboxes", "Memory Bank", "Auth Manager", "AlloyDB", "Model Armor", "Cloud DLP", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
 diagrams: ["pattern-a-pooled", "pattern-a-pooled-v7-topology", "pattern-a-cow-prefork-swimlane", "pattern-a-session-sandbox-swimlane", "pattern-a-5hop-process-swimlane"]
-editable_slides: "slides/pattern-a-pooled-12slide-master-deck.pptx"
+editable_slides: "slides/pattern-a-pooled-11slide-master-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 1: Foundations and Pattern A, The Pooled Architecture
@@ -455,7 +455,7 @@ cd examples/pattern-a-pooled
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Part 1 · Pattern A Unified 12-Slide Master Deck (`.pptx`)](../slides/pattern-a-pooled-12slide-master-deck.pptx)
+  - [Part 1 · Pattern A Unified 11-Slide Master Deck (`.pptx`)](../slides/pattern-a-pooled-11slide-master-deck.pptx)
   - [Figure 1 Pattern A Platform (`.drawio`)](../diagrams/pattern-a-pooled.drawio) · [Figure 2 Pattern A E2E Topology v7 (`.drawio`)](../diagrams/pattern-a-pooled-v7-topology.drawio) · [Figure 3 Stateless CoW Pre-Fork (`.drawio`)](../diagrams/pattern-a-cow-prefork-swimlane.drawio) · [Figure 4 Per-Session gVisor Sandbox (`.drawio`)](../diagrams/pattern-a-session-sandbox-swimlane.drawio) · [Figure 5 5-Hop Request Sequence (`.drawio`)](../diagrams/pattern-a-5hop-process-swimlane.drawio)
 - **Implementation Guide, Breach Suite & Offline Document:**
   - [Part 1 Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-a-pooled-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

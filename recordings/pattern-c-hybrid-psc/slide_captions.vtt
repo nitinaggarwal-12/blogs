@@ -1,49 +1,57 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:08.458
+00:00:00.000 --> 00:00:08.375
 AI Digital Twin · Google Cloud: Hi everyone! Let's look at how Pattern C bridges a shared Cloud Run Hub into dedicated enterprise spokes with zero downtime.
 
 2
-00:00:08.458 --> 00:00:17.750
+00:00:08.375 --> 00:00:17.583
 AI Digital Twin · Google Cloud: VPC peering hits quota limits and subnet collisions, so Pattern C uses unidirectional Private Service Connect and live tier upgrades.
 
 3
-00:00:17.750 --> 00:00:27.083
+00:00:17.583 --> 00:00:26.875
 AI Digital Twin · Google Cloud: Here's live Google Cloud Console proof: accounts start in the shared Hub VPC and bridge cleanly into an isolated spoke VPC.
 
 4
-00:00:27.083 --> 00:00:36.250
+00:00:26.875 --> 00:00:35.958
 AI Digital Twin · Google Cloud: In Pattern C1, compute stays shared in the Hub while enterprise databases and MCP tools sit behind unidirectional PSC spokes.
 
 5
-00:00:36.250 --> 00:00:46.042
+00:00:35.958 --> 00:00:45.750
 AI Digital Twin · Google Cloud: When buyers also need dedicated compute, Pattern C2 routes Standard tenants to the pool and Enterprise turns to reserved spokes.
 
 6
-00:00:46.042 --> 00:00:55.375
-AI Digital Twin · Google Cloud: We're resolving every spoke strictly from KMS-signed claims, failing closed on missing routes while keeping customer BYO-OAuth tokens intact.
+00:00:45.750 --> 00:00:55.375
+AI Digital Twin · Google Cloud: Picking C1 or C2 depends on your cut line: isolate data alone in C1, or add dedicated compute and GSU in C2.
 
 7
-00:00:55.375 --> 00:01:05.167
-AI Digital Twin · Google Cloud: To upgrade live tenants, SHADOW_SYNC dual-writes and verifies SHA-256 parity before one atomic Firestore transaction flips routes with zero drops.
+00:00:55.375 --> 00:01:04.667
+AI Digital Twin · Google Cloud: We're resolving every spoke strictly from KMS-signed claims, failing closed on missing routes while keeping customer BYO-OAuth tokens intact.
 
 8
-00:01:05.167 --> 00:01:13.792
-AI Digital Twin · Google Cloud: Here's the clean ownership boundary: shared Hub ingress and stateless workers bridge cleanly into isolated tenant spokes and Model Garden.
+00:01:04.667 --> 00:01:14.125
+AI Digital Twin · Google Cloud: With customer BYO-OAuth over PSC, tenants keep full consent control and can revoke Jira or ServiceNow access unilaterally.
 
 9
-00:01:13.792 --> 00:01:23.250
-AI Digital Twin · Google Cloud: You'll see our real PSC ServiceAttachment on the left and scoped Jira 3LO tickets surviving cutover cleanly on the right.
+00:01:14.125 --> 00:01:23.917
+AI Digital Twin · Google Cloud: To upgrade live tenants, SHADOW_SYNC dual-writes and verifies SHA-256 parity before one atomic Firestore transaction flips routes with zero drops.
 
 10
-00:01:23.250 --> 00:01:32.375
-AI Digital Twin · Google Cloud: Inside each spoke, paired AlloyDB policies block unauthorized writes, and our migration suite passes every routing and fail-closed check.
+00:01:23.917 --> 00:01:32.458
+AI Digital Twin · Google Cloud: Here's the clean ownership boundary: shared Hub ingress and stateless workers bridge cleanly into isolated tenant spokes and Model Garden.
 
 11
-00:01:32.375 --> 00:01:41.333
-AI Digital Twin · Google Cloud: It's crucial to size PSC NAT subnets for peak concurrency, and move straight to Pattern B whenever shared hubs are forbidden.
+00:01:32.458 --> 00:01:41.917
+AI Digital Twin · Google Cloud: You'll see our real PSC ServiceAttachment on the left and scoped Jira 3LO tickets surviving cutover cleanly on the right.
 
 12
-00:01:41.333 --> 00:01:49.125
+00:01:41.917 --> 00:01:50.958
+AI Digital Twin · Google Cloud: Inside each spoke, paired AlloyDB policies block unauthorized writes, and our migration suite passes every routing and fail-closed check.
+
+13
+00:01:50.958 --> 00:01:59.917
+AI Digital Twin · Google Cloud: It's crucial to size PSC NAT subnets for peak concurrency, and move straight to Pattern B whenever shared hubs are forbidden.
+
+14
+00:01:59.917 --> 00:02:07.625
 AI Digital Twin · Google Cloud: Within 2 weeks, you'll wire your first PSC spoke and rehearse a live zero-downtime upgrade. Thanks for watching.

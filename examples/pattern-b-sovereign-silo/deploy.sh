@@ -164,8 +164,26 @@ bq query --project_id="${PROJECT_ID}" --location="${REGION}" --use_legacy_sql=fa
      ('VAULT-FV-9001', 'finvault', 'OCC_TIER1_LEDGER', 'Sovereign Tier-1 Liquidity Attestation'),
      ('VAULT-FV-9002', 'finvault', 'FEDWIRE_AUDIT', 'CMEK-Protected Fedwire Settlement Snapshot');" </dev/null
 
-printf 'Sovereign CMEK-encrypted artifact for Pattern B kill-switch verification.\n' \
-  | gcloud storage cp - "gs://${GCS_BUCKET}/vault_attestation.txt" --project="${PROJECT_ID}" --quiet
+# Upload via GCS JSON API so upgrading an existing bucket from SOFTWARE -> HSM overwrites
+# vault_attestation.txt cleanly under the active CMEK key without pre-reading an old revoked key.
+GCS_SEED_OK=0
+for _attempt in $(seq 1 6); do
+  SEED_TOKEN="$(gcloud auth print-access-token 2>/dev/null || true)"
+  if [[ -n "${SEED_TOKEN}" ]] && curl -fsS -o /dev/null -X POST \
+    -H "Authorization: Bearer ${SEED_TOKEN}" \
+    -H "Content-Type: text/plain" \
+    --data-binary $'Sovereign CMEK-encrypted artifact for Pattern B kill-switch verification.\n' \
+    "https://storage.googleapis.com/upload/storage/v1/b/${GCS_BUCKET}/o?uploadType=media&name=vault_attestation.txt"; then
+    GCS_SEED_OK=1
+    break
+  fi
+  echo "    Waiting for Cloud KMS CMEK IAM propagation on GCS service agent (attempt ${_attempt}/6)..."
+  sleep 10
+done
+if [[ "${GCS_SEED_OK}" != "1" ]]; then
+  echo "ERROR: Failed to seed CMEK-encrypted gs://${GCS_BUCKET}/vault_attestation.txt after 6 attempts." >&2
+  exit 1
+fi
 
 if [[ "${ACTIVE_ACCOUNT}" == *"gserviceaccount.com" ]]; then
   CALLER_MEMBER="serviceAccount:${ACTIVE_ACCOUNT}"

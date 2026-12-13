@@ -10,7 +10,7 @@ reading_time: "14 min read"
 tags: ["Gemini", "Decision Guide", "A2A Delegation", "Dynamic Runtime Skills", "ADK", "Agent Sandboxes", "Memory Bank", "Auth Manager", "Multi-Cloud Federation", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
 diagrams: ["decision-guide-pattern-selector", "decision-guide-a2a-v7-topology", "decision-guide-quick-ref-matrix-v7-topology", "decision-guide-dynamic-skill-delegation-swimlane", "saas10-multicloud-a2a-mcp-bridge"]
-editable_slides: "slides/decision-guide-agentic-triad-12slide-master-deck.pptx"
+editable_slides: "slides/decision-guide-agentic-triad-15slide-master-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 4: Topology Decision Guide & Multi-Agent Catalog
@@ -280,7 +280,7 @@ cd examples/decision-guide-agentic-triad
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Download `.pptx`](../slides/decision-guide-agentic-triad-12slide-master-deck.pptx)
+  - [Download `.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx)
   - [Figure 1 Pattern Selector (`.drawio`)](../diagrams/decision-guide-pattern-selector.drawio) · [Figure 1B A2A Topology (`.drawio`)](../diagrams/decision-guide-a2a-v7-topology.drawio) · [Figure 1C Quick-Reference Matrix (`.drawio`)](../diagrams/decision-guide-quick-ref-matrix-v7-topology.drawio) · [Figure 2 A2A & Dynamic Skills Swimlane (`.drawio`)](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.drawio) · [Figure 3 Multi-Cloud Federation Bridge (`.drawio`)](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio)
 - **Implementation Guide, Multi-Agent Codebase & Downloadable Word Guide:**
   - [Part 4 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/decision-guide-agentic-triad-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)

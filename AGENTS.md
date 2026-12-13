@@ -27,6 +27,7 @@ Single source of truth for `the `ge-blogs` repository root`.
 - Zero unverified inline latency claims (`0 ms`, `<0.15 ms`, `<8 ms`), zero `gVisor VM` (use `gVisor sandbox`), zero prose em-dashes in `blogs/ws1..ws5*.md`.
 - Public deliverables (`.md`, `.docx`, `.pptx` including `docProps/core.xml`, `.drawio`, `.svg`, UI templates) must contain zero personal emails, personal home paths, internal private load-balancer URLs, or synthetic fixtures.
 - Word (`.docx`) exports use canonical **Executive Navy Slate** (`Montserrat` / `Roboto` / `Roboto Mono`, `#1B365D`).
+- **Mandatory Per-Deck Visual & Structural Uniqueness**: Every Master Architecture Deck AND every Live Implementation Runbook MUST have its own unique slide count, primary accent palette, cover composition, chrome framing, and interior layout geometry (zero cookie-cutter cloning across Parts 1–4 or Master vs. Runbook), verified fail-closed via `default-demo-slide-template/.../audit_cross_deck_uniqueness.mjs`.
 
 ## 4. Verification & Deploy
 - Run `python3 -B scripts/run_deep_forensic_audit.py` and `python3 -B -m unittest discover -s tests` (assert dynamic manifest↔disk consistency — do not hardcode legacy file counts).
