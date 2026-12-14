@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-14T02:38:03.497Z",
+  "updatedAt": "2026-12-14T06:18:39.836Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -144,7 +144,7 @@
     {
       "relFile": "shots/step_05_terraform_config.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_05_terraform_config.png",
-      "capturedAt": "2026-12-14T02:37:35.918Z",
+      "capturedAt": "2026-12-14T05:35:49.609Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -154,9 +154,9 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.138",
-        "172.217.215.139",
         "172.217.215.113",
+        "172.217.215.139",
+        "172.217.215.101",
         "172.217.215.102"
       ],
       "securityState": "secure",
@@ -168,12 +168,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 339535,
-      "sha256": "d772792ce422f003277cfeb9c2487793fc286ad7954272df143598705ce6947f",
-      "rawPixelsSha256": "2bf516960346d56db759738a435f61a419d177465cbff1258df76e13e6db4e87",
-      "dHash64": "3b7d789ebeb79fe3",
-      "meanLuma": 64.99,
-      "note": "Step 05: Terraform IaC declaring Cloud KMS HSM ES256 signer and unidirectional Private Service Connect attachment"
+      "bytes": 318827,
+      "sha256": "e3bea5ab81b5b9aae99caec7cd07f3fccfb74967d4ccdb7d6fcd5dd8bf440614",
+      "rawPixelsSha256": "1f83216f1a7de38e3d9783a453e0281e3acff98e773391ea0033b2bba2a13e55",
+      "dHash64": "279d7c369ee30000",
+      "meanLuma": 64.58,
+      "note": "Step 05: Terraform excerpt (the sed line ranges printed on the slide): Hub subnet 10.10.0.0/20, Spoke subnet 10.140.0.0/24, /28 PRIVATE_SERVICE_CONNECT NAT subnet, ACCEPT_MANUAL service attachment and the named Firestore routing database"
     },
     {
       "relFile": "shots/step_06_terraform_validate.png",
@@ -348,7 +348,7 @@
     {
       "relFile": "shots/step_11_live_verify.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_11_live_verify.png",
-      "capturedAt": "2026-12-14T02:37:59.085Z",
+      "capturedAt": "2026-12-14T06:18:39.835Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -358,10 +358,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.102",
         "172.217.215.101",
-        "172.217.215.100",
-        "172.217.215.138"
+        "172.217.215.138",
+        "172.217.215.139",
+        "172.217.215.102"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -372,12 +372,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 405581,
-      "sha256": "c8d42a897e05ebcad4f21cc6004798a35cc80331ab6244ed011b8ca72d30de2f",
-      "rawPixelsSha256": "a6cffb87576bc724047274615a0a2e9c3f49c2fac9a5c509d554db8cc50324d9",
-      "dHash64": "2b6b7c325b7d7ee7",
-      "meanLuma": 68.34,
-      "note": "Step 11: Live ./verify.sh proving idempotent BEFORE (shared_pool) -> atomic Firestore CAS -> AFTER (enterprise_spoke via PRIVATE_SERVICE_CONNECT_L7_ILB + ES256_CLOUD_KMS + Gemini 3.5 Flash)"
+      "bytes": 417416,
+      "sha256": "f8785dd8021d52292887a958d808c7a850adddbbac382e32c8b6592d5ac34705",
+      "rawPixelsSha256": "6e031841c6866f44509ccffa6e704f78e135e1fe22a228ee97933d925ba083ac",
+      "dHash64": "2f743e7c7b5fefe7",
+      "meanLuma": 69.14,
+      "note": "Step 11: Live ./verify.sh (output filtered to key lines): BEFORE on shared_pool, the atomic Firestore route flip, AFTER on enterprise_spoke over PRIVATE_SERVICE_CONNECT_L7_ILB, then TEST 4 repeating the promotion during 10 back-to-back turns and printing the HTTP status count"
     },
     {
       "relFile": "shots/step_12_hub_vpc_before.png",
@@ -586,7 +586,7 @@
     {
       "relFile": "shots/step_18_evals_and_gates.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_18_evals_and_gates.png",
-      "capturedAt": "2026-12-14T02:38:03.495Z",
+      "capturedAt": "2026-12-14T05:36:04.596Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -596,10 +596,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
+        "172.217.215.138",
         "172.217.215.113",
-        "172.217.215.102",
-        "172.217.215.101",
-        "172.217.215.100"
+        "172.217.215.139",
+        "172.217.215.101"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -610,12 +610,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 149310,
-      "sha256": "e21a67945643643308a4204f3c14c053b8b930793a57cc9b747ab8956f85f579",
-      "rawPixelsSha256": "5131e1816ce675738c2a07ed33d21723bfe7cb44230ee18f7321014d27b25b8d",
-      "dHash64": "33feb0f0b8000000",
-      "meanLuma": 58.6,
-      "note": "Step 18: Runnable stack security regression suite and live Hub Router /health OWASP headers"
+      "bytes": 280921,
+      "sha256": "ea0e1045790b2e5296a27090a6eec0f6b81582a6752073387fef66a150b8a793",
+      "rawPixelsSha256": "fc13d2756bd81ab8aafd39b0376ef997f78eb57b9ba14c53bc85e39febc5863b",
+      "dHash64": "0feef7bb70980000",
+      "meanLuma": 63.37,
+      "note": "Step 18: Runnable stack regression suite summary, Agentic Evaluation Framework (AEF v2.0 --mode core: 24x5 trajectories + 22 red-team probes) and live Hub Router /health security headers"
     },
     {
       "relFile": "shots/step_19_destroy_and_troubleshoot.png",

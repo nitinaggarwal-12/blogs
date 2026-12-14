@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:43:10Z",
+  "updatedAt": "2026-12-14T06:23:21Z",
   "accountEmail": "248990048888-compute@developer.gserviceaccount.com",
   "oauthClientId": "",
   "slides": {
@@ -19,7 +19,7 @@
       "runbookSlidesId": "1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit",
       "runbookSlideCount": 22,
-      "syncedAt": "2026-12-14T02:43:10Z",
+      "syncedAt": "2026-12-14T06:23:21Z",
       "runbookPptxPath": "slides/pattern-a-pooled-22slide-live-runbook.pptx"
     },
     "PATTERN_B": {
@@ -38,7 +38,7 @@
       "runbookSlidesId": "1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1NeBMSYdX8ieeOs51CQ9pyatmmsm4AZVAcZWh7e65kkA/edit?resourcekey=0-3ZHzoR7KF3cDFk4lNTlbug",
       "runbookSlideCount": 25,
-      "syncedAt": "2026-12-14T02:43:10Z",
+      "syncedAt": "2026-12-14T06:23:21Z",
       "runbookPptxPath": "slides/pattern-b-sovereign-silo-25slide-live-runbook.pptx"
     },
     "PATTERN_C": {
@@ -57,7 +57,7 @@
       "runbookSlidesId": "1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4/edit",
       "runbookSlideCount": 23,
-      "syncedAt": "2026-12-14T02:43:10Z",
+      "syncedAt": "2026-12-14T06:23:21Z",
       "runbookPptxPath": "slides/pattern-c-hybrid-psc-23slide-live-runbook.pptx"
     },
     "DECISION_GUIDE": {
@@ -76,7 +76,7 @@
       "runbookSlidesId": "1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM",
       "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1xAnybTGjigt8ssNVzrjcBt4KrakQ1mItON3-i_4uMEM/edit?resourcekey=0-X7u1xww9BpBlxBaieUIzmQ",
       "runbookSlideCount": 24,
-      "syncedAt": "2026-12-14T02:43:10Z",
+      "syncedAt": "2026-12-14T06:23:21Z",
       "runbookPptxPath": "slides/decision-guide-agentic-triad-24slide-live-runbook.pptx"
     },
     "COMPENDIUM": {

@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-14T02:37:28.468Z",
+  "updatedAt": "2026-12-14T06:11:52.732Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -144,7 +144,7 @@
     {
       "relFile": "shots/step_05_terraform_config.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-b-sovereign-silo/shots/step_05_terraform_config.png",
-      "capturedAt": "2026-12-14T02:34:02.847Z",
+      "capturedAt": "2026-12-14T05:34:59.498Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -155,8 +155,8 @@
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
         "172.217.215.102",
-        "172.217.215.113",
-        "172.217.215.138",
+        "172.217.215.101",
+        "172.217.215.139",
         "172.217.215.100"
       ],
       "securityState": "secure",
@@ -168,12 +168,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 297074,
-      "sha256": "363c5f86dc7a2f96844527133b31af47c13871720e040c6e142aa8bf8abc4da1",
-      "rawPixelsSha256": "845740d21b506aa81e2a909a719bc41815524c26e63361532afb76d4a7f84c34",
-      "dHash64": "3b9ab85866703ef3",
-      "meanLuma": 63.76,
-      "note": "Step 05: Terraform IaC declaring Cloud KMS HSM CMEK key and Cloud Run Gen2 Direct VPC egress"
+      "bytes": 383281,
+      "sha256": "da32904df4efa361fd27159da7b5b2f2410c534b2c1b56b5177487d408f67fae",
+      "rawPixelsSha256": "ec730fa15bb51d9e9fc784da6b8a70861b78f6197880bf050457f6a52cae9fb2",
+      "dHash64": "1b9fbab87c4e387b",
+      "meanLuma": 66.66,
+      "note": "Step 05: Terraform excerpt (the sed line ranges printed on the slide): sovereign subnet 10.40.0.0/24, Cloud KMS CMEK key with 90-day rotation, CMEK BigQuery and Cloud Storage vaults, Cloud Run Gen2 Direct VPC egress and CMEK_KEY_NAME env"
     },
     {
       "relFile": "shots/step_06_terraform_validate.png",
@@ -348,7 +348,7 @@
     {
       "relFile": "shots/step_11_live_verify.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-b-sovereign-silo/shots/step_11_live_verify.png",
-      "capturedAt": "2026-12-14T02:37:23.971Z",
+      "capturedAt": "2026-12-14T06:11:52.731Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -358,9 +358,9 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.102",
         "172.217.215.101",
         "172.217.215.100",
+        "172.217.215.102",
         "172.217.215.138"
       ],
       "securityState": "secure",
@@ -372,12 +372,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 334745,
-      "sha256": "e8988872c5e6d174ede214ea28292d56be021d6c46fddf0d5814bdc99073828c",
-      "rawPixelsSha256": "12583058d76faa30b98a77f9c52e4bb5cf8f5332b666b8f0c18eacb314ed1d8c",
-      "dHash64": "3bea7a7779b70000",
-      "meanLuma": 66.43,
-      "note": "Step 11: Live ./verify.sh proving active vault HTTP 200, cross-tenant & egress HTTP 403, live HSM KMS disable -> HTTP 423 CMEK_KILLSWITCH_LOCKED, and clean key restore"
+      "bytes": 402441,
+      "sha256": "1c549b5925a8c33043f9e40b2c682f11dca8308630cf7464a84288208c08fd86",
+      "rawPixelsSha256": "505ca692c6e31a25f7f51d196c75f55b79c28c005c85e5d12f8c75946c231c51",
+      "dHash64": "3bea7a7779bff300",
+      "meanLuma": 69.19,
+      "note": "Step 11: Live ./verify.sh (output filtered to key lines) showing the active vault ALLOW, cross-tenant and egress 403 codes, live HSM key disable -> CMEK_KILLSWITCH_LOCKED, the direct BigQuery check with its result line, and the key restore"
     },
     {
       "relFile": "shots/step_12_kms_keyring_states.png",
@@ -586,7 +586,7 @@
     {
       "relFile": "shots/step_18_evals_and_gates.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-b-sovereign-silo/shots/step_18_evals_and_gates.png",
-      "capturedAt": "2026-12-14T02:37:28.466Z",
+      "capturedAt": "2026-12-14T05:35:45.956Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -596,9 +596,9 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.113",
-        "172.217.215.102",
+        "172.217.215.139",
         "172.217.215.101",
+        "172.217.215.102",
         "172.217.215.100"
       ],
       "securityState": "secure",
@@ -610,12 +610,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 150022,
-      "sha256": "53ffa99db80d0597628f35574ac7cefc3aa50746be01a038d961b0788a806c6a",
-      "rawPixelsSha256": "60efa1f8187e50b3298933b7e4f7fc672388a8a1fb3f9b47256502ea3113785b",
-      "dHash64": "33fed8f0b8000000",
-      "meanLuma": 58.64,
-      "note": "Step 18: Runnable stack security regression suite and live Sovereign Silo /health OWASP headers"
+      "bytes": 285196,
+      "sha256": "f766fa4a2c83c1d721b6e379721c6e93db18b6738812c0ca20ca7df24dfeaeb2",
+      "rawPixelsSha256": "6966d672ad27b74ba400902265187a62f12b2225aca89c6ea4bb176b0b84c54a",
+      "dHash64": "0feef3fb70980000",
+      "meanLuma": 63.45,
+      "note": "Step 18: Runnable stack regression suite summary, Agentic Evaluation Framework (AEF v2.0 --mode core: 24x5 trajectories + 22 red-team probes) and live Sovereign Silo /health security headers"
     },
     {
       "relFile": "shots/step_19_destroy_and_troubleshoot.png",

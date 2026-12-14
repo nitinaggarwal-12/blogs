@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-14T02:33:55.536Z",
+  "updatedAt": "2026-12-14T05:34:55.734Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -76,7 +76,7 @@
     {
       "relFile": "shots/step_03_starter_repo_layout.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_03_starter_repo_layout.png",
-      "capturedAt": "2026-12-14T02:33:20.725Z",
+      "capturedAt": "2026-12-14T05:34:01.823Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -86,10 +86,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
+        "172.217.215.139",
         "172.217.215.113",
-        "172.217.215.138",
         "172.217.215.100",
-        "172.217.215.139"
+        "2607:f8b0:4002:c0f::8a"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -100,12 +100,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 278172,
-      "sha256": "a0ccb3dba822aba507e10d38c2df42457f5dcc45e5a6e7c2753165fb00f465f7",
-      "rawPixelsSha256": "4d06d644ee713b95f133795b77a7a3ed785cc858c1f1f512c60b2c0d40a64145",
-      "dHash64": "03c0e060e0f060c3",
-      "meanLuma": 62.02,
-      "note": "Step 03: Live Cloud Shell listing of canonical Pattern A Pooled starter repo (examples/pattern-a-pooled) and quickstart header"
+      "bytes": 236911,
+      "sha256": "df7b4db9ef742b9eb7917e362a9d17126319e1d11bc8f2e877b2fc2895e18dfe",
+      "rawPixelsSha256": "91cb84b081ef8a39a7da8d6a4a0a14abca71ce6c13c477b30cd89e478e27f22d",
+      "dHash64": "1fdce0f070ef4300",
+      "meanLuma": 60.95,
+      "note": "Step 03: Live Cloud Shell listing of the Pattern A starter (examples/pattern-a-pooled; baseline-5hop contents collapsed to fit) and README title"
     },
     {
       "relFile": "shots/step_04_install_prereqs.png",
@@ -144,7 +144,7 @@
     {
       "relFile": "shots/step_05_terraform_config.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_05_terraform_config.png",
-      "capturedAt": "2026-12-14T02:22:51.569Z",
+      "capturedAt": "2026-12-14T05:34:05.474Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -154,10 +154,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
+        "172.217.215.100",
+        "172.217.215.139",
         "172.217.215.113",
-        "172.217.215.138",
-        "172.217.215.101",
-        "172.217.215.102"
+        "2607:f8b0:4002:c0f::8a"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -168,12 +168,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 332089,
-      "sha256": "229fb0f80a98b039d9c382c82061f650d36cc95a966877e6f9b4e83d44db84bf",
-      "rawPixelsSha256": "f0c540c5c743fb8045b004f0c907a9bf37f29898e7548fc1f7af2633e2934e7a",
-      "dHash64": "2bbe9fbcbbc67600",
-      "meanLuma": 65.26,
-      "note": "Step 05: Terraform IaC declaring BigQuery Row Access Policy and Cloud Run Gen2 concurrency=1"
+      "bytes": 345450,
+      "sha256": "ff03bf2573d293228169521a92c138663b4cf4107ad4c152f0e09114a0c8ea1b",
+      "rawPixelsSha256": "a9990fc11453a4b0d79c67f18afcec37b3e3ae546ff8d8895b79081886e6b961",
+      "dHash64": "0f5fbe463837a600",
+      "meanLuma": 66.17,
+      "note": "Step 05: Terraform excerpt (the sed line ranges printed on the slide): runtime service account, BigQuery row access policy, Cloud Run Gen2 concurrency=1 with RPM_LIMIT_PER_TENANT env, and roles/run.invoker binding"
     },
     {
       "relFile": "shots/step_06_terraform_validate.png",
@@ -212,7 +212,7 @@
     {
       "relFile": "shots/step_07_live_deploy.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_07_live_deploy.png",
-      "capturedAt": "2026-12-14T02:33:30.997Z",
+      "capturedAt": "2026-12-14T05:34:18.917Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -222,10 +222,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.101",
-        "172.217.215.102",
         "172.217.215.113",
-        "172.217.215.138"
+        "172.217.215.100",
+        "172.217.215.139",
+        "2607:f8b0:4002:c0f::71"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -236,12 +236,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 394643,
-      "sha256": "9d94c5c848b545ee482ce1e6f52969bed20006bc0dda00bc87e0fb42a5cbbffb",
-      "rawPixelsSha256": "66b58d7bc3af3fd98699c603ccd2e4b3ef4db8c157b023a6a101a899b3b824dd",
-      "dHash64": "1bb8d9befcbce600",
-      "meanLuma": 67.51,
-      "note": "Step 07: Live Pattern A Terraform outputs and hardened Cloud Run Gen2 + RLS + Monitoring managed state"
+      "bytes": 365185,
+      "sha256": "f3ee9566623325593932ca7caa433f848bea14637091083c9d9e2a15258ba534",
+      "rawPixelsSha256": "c90bedeaa4f599b46ec9445aa6fe3d9790e4b70284dc8097851b1caac6930970",
+      "dHash64": "1bb8d95ef8fcf200",
+      "meanLuma": 66.52,
+      "note": "Step 07: Post-deploy terraform output, live Cloud Run env values (STRICT_JWT_TENANT_BINDING, ENABLE_LIVE_GEMINI, RPM_LIMIT_PER_TENANT) and a managed-state excerpt for Pattern A"
     },
     {
       "relFile": "shots/step_08_cloudrun_gen2.png",
@@ -348,7 +348,7 @@
     {
       "relFile": "shots/step_11_live_verify.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_11_live_verify.png",
-      "capturedAt": "2026-12-14T02:33:51.196Z",
+      "capturedAt": "2026-12-14T05:34:46.749Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -358,10 +358,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.100",
         "172.217.215.139",
-        "172.217.215.101",
-        "172.217.215.102"
+        "172.217.215.113",
+        "172.217.215.100",
+        "2607:f8b0:4002:c0f::64"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -372,12 +372,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 355097,
-      "sha256": "fbe6c412bce6d4329670c96e14a666de506934b3f8eb74de4c7f269b33a22cb8",
-      "rawPixelsSha256": "856a58a9545ea5ab805c42bb5b070631eab211d9fb91233850a1ac29425b09e2",
-      "dHash64": "23e5f5357070d600",
-      "meanLuma": 66.13,
-      "note": "Step 11: Live ./verify.sh proving FinVault 2-row RLS, 403 TENANT_CLAIM_MISMATCH, and globex HTTP 429 bulkhead"
+      "bytes": 366243,
+      "sha256": "2d40ef477fc2a034284ceff8d5612fbf75602879ddab95cc53ada13c6ea00dea",
+      "rawPixelsSha256": "2a87a0b38f8f723a45bed07a568470692d40c277e2fc199757f1b01689f6c685",
+      "dHash64": "23e5f0717d70f600",
+      "meanLuma": 66.53,
+      "note": "Step 11: Live ./verify.sh (TEST 1 skipped; output filtered to key lines) showing FinVault row_count 2, clamped_max_output_tokens, the live Gemini model, 403 TENANT_CLAIM_MISMATCH and the globex HTTP 429 bulkhead"
     },
     {
       "relFile": "shots/step_14_firestore_rpm.png",
@@ -515,7 +515,7 @@
     {
       "relFile": "shots/step_18_evals_and_gates.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_18_evals_and_gates.png",
-      "capturedAt": "2026-12-14T02:33:55.536Z",
+      "capturedAt": "2026-12-14T05:34:55.732Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -525,10 +525,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.138",
-        "172.217.215.100",
+        "172.217.215.102",
+        "172.217.215.101",
         "172.217.215.139",
-        "172.217.215.101"
+        "172.217.215.100"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -539,12 +539,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 141383,
-      "sha256": "df7b1cbc99c1b8ea2bb392d195fc85526854f5c0558be7241cce841b071817e1",
-      "rawPixelsSha256": "ffec38395a58d8f7da0185a95c857f2ff4faff0fd7bf61ae4d29bd48ac09fd01",
-      "dHash64": "23feb0f0b8000000",
-      "meanLuma": 58.49,
-      "note": "Step 18: 10/10 5-hop security unit tests OK + live Cloud Run /health HTTP/2 200 with OWASP security headers"
+      "bytes": 282627,
+      "sha256": "abdd264b8900dfef940c6e1ebd5fb83c2137ef9a38a984e41a9d996502ed1034",
+      "rawPixelsSha256": "0867a85704ba5111107d8b22bd7c3c46300854b2e5c0e855b5cc68420973411b",
+      "dHash64": "0feef7bd70980000",
+      "meanLuma": 63.37,
+      "note": "Step 18: Runnable stack regression suite summary, Agentic Evaluation Framework (AEF v2.0 --mode core: 24x5 trajectories + 22 red-team probes) and live Pattern A /health security headers"
     },
     {
       "relFile": "shots/step_19_destroy_and_troubleshoot.png",

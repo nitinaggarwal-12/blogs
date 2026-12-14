@@ -3,7 +3,7 @@
   "generator": "real-slide-screenshot-guard/capture_verified_ui.mjs",
   "generatorSha256": "00a83d96907aa4a1d2a85e3b645228c5c1c490ec3886fcdaa9f9a7248cd8d2a7",
   "audience": "external",
-  "updatedAt": "2026-12-14T02:39:34.004Z",
+  "updatedAt": "2026-12-14T05:36:54.056Z",
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
@@ -144,7 +144,7 @@
     {
       "relFile": "shots/step_05_terraform_config.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/decision-guide-agentic-triad/shots/step_05_terraform_config.png",
-      "capturedAt": "2026-12-14T02:27:29.171Z",
+      "capturedAt": "2026-12-14T05:36:08.245Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -154,8 +154,8 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.101",
         "172.217.215.100",
+        "172.217.215.138",
         "172.217.215.113",
         "172.217.215.139"
       ],
@@ -168,12 +168,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 266983,
-      "sha256": "802e903c9d0e226a00e34a9574d4fddd4c7a033a90a68aa9aa644c6b53d6e407",
-      "rawPixelsSha256": "4826d3259c8b991d90683e8dced20033df625e67b4d28be2e733da6697614151",
-      "dHash64": "3bfd789a6e3ba900",
-      "meanLuma": 62.62,
-      "note": "Step 05: Terraform IaC declaring Cloud KMS HSM ES256 signer and hop-by-hop least-privilege run.invoker IAM"
+      "bytes": 343333,
+      "sha256": "9e956df327b3739cc9632cc5f83e6bee46a2bf615b9305619a4eb9b84fb213dd",
+      "rawPixelsSha256": "0ea26277060de70dfa0837d0adb22e00b698e40499df237b5b17aacff1d053e4",
+      "dHash64": "1b5b389e37ab0000",
+      "meanLuma": 65.69,
+      "note": "Step 05: Terraform excerpt (the sed line ranges printed on the slide): three distinct service accounts, the otel_finops_chargeback table with its prompt_sha256 column, and roles/run.invoker bindings Orchestrator -> Specialist -> MCP Gateway"
     },
     {
       "relFile": "shots/step_06_terraform_validate.png",
@@ -348,7 +348,7 @@
     {
       "relFile": "shots/step_11_live_verify.png",
       "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/decision-guide-agentic-triad/shots/step_11_live_verify.png",
-      "capturedAt": "2026-12-14T02:38:30.230Z",
+      "capturedAt": "2026-12-14T05:36:54.054Z",
       "captureMethod": "cdp_live",
       "audience": "external",
       "canonicalOriginUrl": "https://shell.cloud.google.com/?project=cymbal-ge-hub-2026&show=terminal",
@@ -358,10 +358,10 @@
       "pageTitle": "Cloud Shell",
       "browserProduct": "Chrome/159.0.8154.58",
       "resolvedAddresses": [
-        "172.217.215.101",
+        "172.217.215.102",
         "172.217.215.100",
         "172.217.215.138",
-        "172.217.215.139"
+        "172.217.215.113"
       ],
       "securityState": "secure",
       "isSecureContext": true,
@@ -372,12 +372,12 @@
       "deviceScaleFactor": 2,
       "width": 2880,
       "height": 1620,
-      "bytes": 317847,
-      "sha256": "cad5ec7c1ce42aa34558f85dbd72a423e0ea2fbb43d377e8359c1c173f543908",
-      "rawPixelsSha256": "0a83caaa5f906ef4e6521ea7a27d2ccf4db394464cdb882366adcb0c2c4ca172",
-      "dHash64": "1f5f70703ad10000",
-      "meanLuma": 65.31,
-      "note": "Step 11: Live ./verify.sh proving spec-valid A2A discovery, Cloud KMS HSM ES256 ctx+jwt 200 vs 403 MCP_TENANT_SCOPE_DENIED isolation, and live Gemini 3.5 Flash"
+      "bytes": 412083,
+      "sha256": "cf9c483e8a34cc3e4cc6753720d18ab1944c64d2d0236aca84b365aa4710d1c4",
+      "rawPixelsSha256": "2a5be5b163df53db1c2df15656a5f6e1f7d260f6d73373484e8efc1b2dd91af9",
+      "dHash64": "1f5f707e3bd7f9e9",
+      "meanLuma": 68.62,
+      "note": "Step 11: Live ./verify.sh (output filtered to key lines) showing A2A card discovery, FinVault ALLOW via Cloud KMS ES256 ctx+jwt and RetailStream 403 MCP_TENANT_SCOPE_DENIED, followed by a separate summary query of the otel_finops_chargeback ledger (rows per tenant and status, SHA-256 hash length)"
     },
     {
       "relFile": "shots/step_12_connectors_before.png",
