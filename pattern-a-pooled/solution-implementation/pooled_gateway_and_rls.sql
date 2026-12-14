@@ -74,17 +74,6 @@ CREATE POLICY tenant_isolation_rls_policy ON cymbal_incidents
         AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     );
 
--- 3. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
-CREATE POLICY tenant_incidents_delete_rbac_policy ON cymbal_incidents
-    AS RESTRICTIVE
-    FOR DELETE
-    USING (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
-        AND current_setting('app.current_user_role', true) = 'sre_admin'
-        AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
-    );
-
 -- 2. RESTRICTIVE write RBAC policy: only sre_admin + shared diagnostic agent may UPDATE
 CREATE POLICY tenant_incidents_write_rbac_policy ON cymbal_incidents
     AS RESTRICTIVE
@@ -174,15 +163,6 @@ CREATE POLICY tenant_memory_insert_rbac_policy ON agent_episodic_memory
     AS RESTRICTIVE
     FOR INSERT
     WITH CHECK (
-        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
-        AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
-    );
-
--- 3. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
-CREATE POLICY tenant_memory_delete_rbac_policy ON agent_episodic_memory
-    AS RESTRICTIVE
-    FOR DELETE
-    USING (
         tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     );

@@ -171,6 +171,12 @@ class TestRunnableBlogExamples(unittest.TestCase):
         self.assertTrue(m.evaluate_vpc_sc_egress_boundary("my-silo-proj", "my-silo-proj").allowed)
         self.assertEqual(m.evaluate_vpc_sc_egress_boundary("my-silo-proj", "attacker-proj").http_status, 403)
 
+        # Regression lock: the direct BigQuery step is a check whose result is printed afterwards (PASS or NOTE);
+        # its header must not announce a rejection before the query has run.
+        b_verify_src = (EXAMPLES_DIR / "pattern-b-sovereign-silo/verify.sh").read_text(encoding="utf-8")
+        self.assertNotIn("BigQuery independently rejects", b_verify_src)
+        self.assertIn("[TEST 5 — DIRECT BIGQUERY CHECK]", b_verify_src)
+
     def test_05_blog04_pattern_c_atomic_cutover_immutability(self) -> None:
         m = _load_module("ex_blog04_core", EXAMPLES_DIR / "pattern-c-hybrid-psc/app/core.py")
         orig = {
@@ -185,7 +191,23 @@ class TestRunnableBlogExamples(unittest.TestCase):
         self.assertEqual(orig["tier"], "STANDARD")
         self.assertEqual(plan.previous_version, 1)
         self.assertEqual(plan.next_version, 2)
-        self.assertEqual(plan.phases, ["SHADOW_SYNC", "ATOMIC_CUTOVER", "DRAIN_AND_VERIFY"])
+        # Regression lock: the starter runs only the transactional route flip, so the plan (and the
+        # /v1/admin/promote `phases_completed` field built from it) must not name phases that no code executes.
+        self.assertEqual(plan.phases, ["ATOMIC_CUTOVER"])
+        reset_plan = m.build_pool_reset_plan(plan.next_route, "https://pool.example.run.app")
+        self.assertEqual(reset_plan.phases, ["ATOMIC_CUTOVER"])
+        c_main_src = (EXAMPLES_DIR / "pattern-c-hybrid-psc/app/main.py").read_text(encoding="utf-8")
+        c_core_src = (EXAMPLES_DIR / "pattern-c-hybrid-psc/app/core.py").read_text(encoding="utf-8")
+        for unexecuted_phase in ("SHADOW_SYNC", "DRAIN_AND_VERIFY", "POOL_RESET_SYNC", "VERIFY_POOL"):
+            self.assertNotIn(f'"{unexecuted_phase}"', c_core_src, f"core.py reports unexecuted phase {unexecuted_phase}")
+            self.assertNotIn(f'"{unexecuted_phase}"', c_main_src, f"main.py reports unexecuted phase {unexecuted_phase}")
+
+        # Regression lock: verify.sh may state a dropped-turn count only where it measures one.
+        c_verify_src = (EXAMPLES_DIR / "pattern-c-hybrid-psc/verify.sh").read_text(encoding="utf-8")
+        self.assertNotIn("0 dropped", c_verify_src, "verify.sh must not hardcode a zero-dropped-turns claim")
+        self.assertIn("CONTINUITY_TURNS", c_verify_src, "verify.sh must measure turns across the live promotion")
+        self.assertIn("CONTINUITY RESULT: ${OK_TURNS}/${TOTAL}", c_verify_src)
+        self.assertIn('"${FAILED_TURNS}" -ne 0', c_verify_src, "verify.sh must fail closed on any non-200 turn")
         self.assertEqual(plan.next_route["topology"], "PATTERN_C_HYBRID_PSC_SPOKE")
         self.assertEqual(plan.next_route["psc_endpoint"], "10.10.0.50")
 

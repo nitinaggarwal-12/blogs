@@ -352,7 +352,11 @@ def promote_tenant_zero_downtime(
     req: PromoteRequest,
     request: Request,
 ) -> dict[str, Any]:
-    """Execute 3-phase atomic Firestore CAS promotion (Standard Pool -> Enterprise PSC Spoke)."""
+    """Atomically flip one tenant's Firestore route (Standard Pool -> Enterprise PSC Spoke).
+
+    One transactional read-modify-write of `tenant_routes/<tenant>`. This is the only
+    migration phase the starter runs, so `phases_completed` reports ATOMIC_CUTOVER alone.
+    """
     _verify_authenticated_request(request)
     tenant = validate_tenant_id(req.tenant_id)
     fs = firestore.Client(project=PROJECT_ID, database=FIRESTORE_DB)

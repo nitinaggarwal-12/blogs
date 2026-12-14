@@ -95,12 +95,17 @@ cat /tmp/blog03_after.json | jq .
 
 if [[ "${VERIFY_SKIP_BQ:-0}" != "1" ]]; then
   echo ""
-  echo "==> [TEST 5 — DIRECT BIGQUERY PROOF] BigQuery independently rejects decryption while key is DISABLED:"
-  if bq query --project_id="${PROJECT_ID}" --location="${REGION}" --use_legacy_sql=false --nouse_cache \
-    "SELECT * FROM \`${PROJECT_ID}.${BQ_DATASET}.${BQ_TABLE}\`" </dev/null 2>&1; then
-    echo "NOTE: Native BigQuery KEK metadata/DEK cache propagation can take up to 1 hour on warm slots; the Cloud Run runtime gate already failed closed immediately with HTTP 423."
+  echo "==> [TEST 5 — DIRECT BIGQUERY CHECK] Querying the CMEK table directly while the key is DISABLED:"
+  BQ_OUT="$(bq query --project_id="${PROJECT_ID}" --location="${REGION}" --use_legacy_sql=false --nouse_cache \
+    "SELECT * FROM \`${PROJECT_ID}.${BQ_DATASET}.${BQ_TABLE}\`" </dev/null 2>&1)" && BQ_RC=0 || BQ_RC=$?
+  echo "${BQ_OUT}"
+  if [[ "${BQ_RC}" -eq 0 ]]; then
+    echo "NOTE: BigQuery still served this query from its cached key (propagation can take up to 1 hour); the Cloud Run gate in TEST 4 already returned HTTP 423."
+  elif grep -qi "kms" <<<"${BQ_OUT}"; then
+    echo "PASS: BigQuery itself rejected the query (Cloud KMS key DISABLED)."
   else
-    echo "PASS: BigQuery directly failed closed with Cloud KMS Error: DISABLED!"
+    echo "FAIL: The direct BigQuery query failed for a reason unrelated to the key state (see output above)." >&2
+    exit 1
   fi
 fi
 

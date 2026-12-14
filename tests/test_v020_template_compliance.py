@@ -958,6 +958,13 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertRegex(sql_txt, r"AS\s+RESTRICTIVE\s+FOR\s+INSERT", f"{rel_sql} missing AS RESTRICTIVE FOR INSERT")
             self.assertRegex(sql_txt, r"AS\s+RESTRICTIVE\s+FOR\s+UPDATE", f"{rel_sql} missing AS RESTRICTIVE FOR UPDATE")
             self.assertRegex(sql_txt, r"AS\s+RESTRICTIVE\s+FOR\s+DELETE", f"{rel_sql} missing AS RESTRICTIVE FOR DELETE")
+            # PostgreSQL rejects a second CREATE POLICY with the same name on the same table, so a repeated
+            # block makes the DDL file fail partway through when it is applied.
+            created_policies = re.findall(r"^CREATE POLICY\s+(\S+)\s+ON\s+(\S+)", sql_txt, flags=re.M)
+            repeated_policies = sorted(
+                {f"{name} ON {table}" for name, table in created_policies if created_policies.count((name, table)) > 1}
+            )
+            self.assertEqual(repeated_policies, [], f"{rel_sql} creates the same policy more than once: {repeated_policies}")
             self.assertNotIn("finvault_regulatory_escalation_agent", sql_txt)
 
         # 4. Baseline 5-Hop Starter: RFC 7515 ES256 DER -> 64-byte IEEE P1363 converter + cryptographic OIDC verify_oauth2_token

@@ -135,31 +135,11 @@ CREATE POLICY spoke_memory_base_rls_policy ON hybrid_spoke_episodic_memory
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
     );
 
--- 4. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
-CREATE POLICY spoke_memory_delete_rbac_policy ON hybrid_spoke_episodic_memory
-    AS RESTRICTIVE
-    FOR DELETE
-    USING (
-        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
-        AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
-        AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
-    );
-
 -- 2. RESTRICTIVE INSERT RBAC policy: blocks read_only_analyst memory inserts
 CREATE POLICY spoke_memory_insert_rbac_policy ON hybrid_spoke_episodic_memory
     AS RESTRICTIVE
     FOR INSERT
     WITH CHECK (
-        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
-        AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
-        AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')
-    );
-
--- 4. RESTRICTIVE DELETE RBAC policy: defense-in-depth blocking read_only_analyst DELETE
-CREATE POLICY spoke_memory_delete_rbac_policy ON hybrid_spoke_episodic_memory
-    AS RESTRICTIVE
-    FOR DELETE
-    USING (
         tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
         AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
         AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin')

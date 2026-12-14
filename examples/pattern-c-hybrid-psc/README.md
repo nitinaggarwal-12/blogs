@@ -17,12 +17,18 @@ Self-contained, **zero-modification** deployment for [Part 3: Pattern C — Dyna
 ```bash
 ./deploy.sh                                                          # Auto-detects active gcloud project, builds image, provisions VPC/PSC + KMS ES256 + Cloud Run (~4 min)
 ENABLE_LIVE_GEMINI=1 ENABLE_MONITORING_ALERTS=1 ./deploy.sh          # Production opt-in: live Vertex AI Gemini + 5xx SLO alerting
-./verify.sh                                                          # Idempotently proves BEFORE (shared_pool) -> atomic Firestore CAS promotion -> AFTER (enterprise_spoke over PSC + KMS ES256)
+./verify.sh                                                          # Proves BEFORE (shared_pool) -> atomic Firestore route flip -> AFTER (enterprise_spoke over PSC + KMS ES256), then repeats the flip while 10 back-to-back turns are in flight and counts every HTTP status
 python3 -B ../../scripts/eval_live_deployment.py --stack pattern-c-hybrid-psc --with-llm-judge  # Live E1-E5 prod evals
 ./destroy.sh                                                         # Cleanly removes all billable resources
 ```
 
 > **Production Hardening:** Copy `terraform/prod.tfvars.example` and `terraform/backend.tf.gcs.example` (or export `TF_STATE_BUCKET=<bucket>`).
+
+## What This Starter Does and Does Not Prove
+
+- **Runs live:** the per-tenant route in Firestore is flipped in one transaction (`/v1/admin/promote` returns `phases_completed: ["ATOMIC_CUTOVER"]`), and `./verify.sh` TEST 4 sends `CONTINUITY_TURNS` (default 10) back-to-back turns from one client while that flip happens, then fails unless every turn returned HTTP 200 and turns landed on both `shared_pool` and `enterprise_spoke`.
+- **Not implemented here:** copying tenant data into the spoke before the flip (shadow sync), parity checks, and draining or purging the pool afterwards. The Part 3 blog describes those as the production migration design; this starter has no per-tenant data store to migrate.
+- **Not measured here:** concurrent multi-client load, long-running streaming turns, or regional failover during the flip.
 
 ## Live Google Cloud Console Execution Proof
 

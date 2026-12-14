@@ -1,4 +1,9 @@
-"""Pure-Python Pattern C Dynamic Hybrid Router, 3-Phase Atomic CAS Cutover & RFC 7515 ES256 ctx+jwt."""
+"""Pure-Python Pattern C Dynamic Hybrid Router, Atomic Route Cutover & RFC 7515 ES256 ctx+jwt.
+
+Scope: this starter executes ONE migration phase, the atomic Firestore route flip
+(ATOMIC_CUTOVER). The data shadow-sync and drain/verify phases described in the Part 3
+blog are design guidance for production migrations and are not implemented here.
+"""
 from __future__ import annotations
 
 import base64
@@ -142,7 +147,11 @@ def build_atomic_promotion_plan(
     spoke_target_url: str,
     psc_consumer_ip: str,
 ) -> CutoverPlan:
-    """Compute an immutable, instance-scoped 3-phase Standard -> Enterprise promotion record."""
+    """Compute the immutable next route for an atomic Standard -> Enterprise promotion.
+
+    `phases` lists only what the caller actually executes: the single transactional
+    route flip. It must never name phases this starter does not run.
+    """
     route_copy = copy.deepcopy(current_route)
     tenant = validate_tenant_id(str(route_copy.get("tenant_id", "")))
     prev_ver = int(route_copy.get("route_version", 1))
@@ -160,7 +169,7 @@ def build_atomic_promotion_plan(
         tenant_id=tenant,
         previous_version=prev_ver,
         next_version=next_ver,
-        phases=["SHADOW_SYNC", "ATOMIC_CUTOVER", "DRAIN_AND_VERIFY"],
+        phases=["ATOMIC_CUTOVER"],
         next_route=next_route,
     )
 
@@ -187,6 +196,6 @@ def build_pool_reset_plan(
         tenant_id=tenant,
         previous_version=prev_ver,
         next_version=next_ver,
-        phases=["POOL_RESET_SYNC", "ATOMIC_CUTOVER", "VERIFY_POOL"],
+        phases=["ATOMIC_CUTOVER"],
         next_route=next_route,
     )
