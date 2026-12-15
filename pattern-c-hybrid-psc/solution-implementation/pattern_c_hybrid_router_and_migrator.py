@@ -1,15 +1,26 @@
 """
-Part 3 (Pattern C).3 — Pattern C (Dynamic Hybrid) Intelligent Ingress Router,
-Cross-Project Registry, PSC Bridge & Zero-Downtime Live Tier Migration Engine.
+Part 3 (Pattern C) - In-Memory Illustrative Reference: Pattern C (Dynamic Hybrid)
+Ingress Router & Tier Migration Coordinator.
 
-Extends the 80% reusable `CymbalMultiTenantRuntime` (`core-cymbal-agent/`) with:
-1. Tenant-Aware Intelligent Ingress Router (routes `STANDARD` tenants to the shared
-   Pooled Runtime and `ENTERPRISE` tenants over Private Service Connect (`PSC`) to
-   their dedicated Sovereign Spoke).
-2. Cross-Project Gemini on Google Cloud Agent & MCP Registry federation.
-3. 3-Phase Zero-Downtime Live Tier Migration Engine (`SHADOW_SYNC` -> `ATOMIC_CUTOVER` -> `DRAIN_AND_VERIFY`)
-   allowing a Standard tenant (e.g., `retailstream`) to upgrade to an Enterprise
-   PSC Spoke mid-session with 0 dropped requests and zero global state mutation.
+IMPORTANT (Scope / Simulation Notice):
+This module is a local, in-memory illustrative reference (not a live cloud
+migrator). `execute_zero_downtime_tier_upgrade` copies `list(rls_rows)` in
+memory and returns fixed simulated telemetry (`replication_lag_ms: 0`,
+`dropped_sessions: 0`); it does NOT perform live AlloyDB dual-writes, CMEK
+backfill, watermarked checksums, Memory Bank `ListMemories` -> `CreateMemory`
+copies, Memorystore cache invalidation, or a `>300s` epoch drain/soak. For the
+deployable Google Cloud starter that executes the live Phase 4 atomic Firestore
+CAS route flip over Private Service Connect, see `examples/pattern-c-hybrid-psc/`.
+
+Extends the reusable `CymbalMultiTenantRuntime` (`core-cymbal-agent/`) with:
+1. Tenant-Aware Ingress Router (routes `STANDARD` tenants to the shared Pooled
+   Runtime and `ENTERPRISE` tenants to their dedicated PSC Spoke entry).
+2. In-memory routing-table and profile-promotion model (instance-scoped; never
+   mutates global `TENANT_PROFILES`).
+3. Illustrative 3-record migration state machine (`PHASE_1_SHADOW_SYNC` ->
+   `PHASE_2_ATOMIC_CUTOVER` -> `PHASE_3_DRAIN_AND_VERIFY`) preserved for local
+   unit tests; see `blogs/pattern-c-hybrid-psc.md` Figure 2 for the full
+   6-phase production design blueprint.
 """
 
 import hashlib
@@ -30,7 +41,7 @@ core_models = importlib.import_module("core-cymbal-agent.models")
 
 
 class PatternCHybridRouterAndMigrator:
-    """Unified Control Plane Router & Zero-Downtime Tier Migration Engine."""
+    """In-Memory Inline Tier Router & Illustrative Tier Migration Reference."""
 
     def __init__(self) -> None:
         self.runtime = core_pipeline.CymbalMultiTenantRuntime()
@@ -38,7 +49,7 @@ class PatternCHybridRouterAndMigrator:
             "finvault": {
                 "tier": core_models.TenantTier.ENTERPRISE,
                 "topology": core_models.IsolationTopology.PATTERN_C_HYBRID_PSC_SPOKE,
-                "target_endpoint": "https://finvault-spoke.internal.cymbal.example/projects/cymbal-finvault-spoke-prod/serviceAttachments/finvault-agent-spoke-psc",
+                "target_endpoint": "https://finvault-spoke.internal.cymbal.example/projects/cymbal-finvault-spoke-prod/regions/us-central1/serviceAttachments/finvault-agent-spoke-psc",
                 "thinking_level": "HIGH",
                 "max_output_tokens": 8000,
                 "cmek_key_uri": self.runtime.tenant_profiles["finvault"].cmek_key_uri,
@@ -132,8 +143,11 @@ class PatternCHybridRouterAndMigrator:
         new_private_agent_uri: Optional[str] = None,
     ) -> Dict[str, object]:
         """
-        Executes the 3-Phase Silent Tenant Migration Protocol (`Standard Pool -> Enterprise PSC Spoke`)
-        strictly on the instance-scoped `self.runtime.tenant_profiles` dictionary.
+        In-memory illustrative simulation of the tenant tier promotion protocol
+        (`Standard Pool -> Enterprise PSC Spoke`) on the instance-scoped
+        `self.runtime.tenant_profiles` dictionary. Does NOT execute live
+        dual-writes, CMEK re-encryption, Memory Bank migration, Memorystore
+        cache invalidation, or a live `>= max(turn timeout, ctx+jwt TTL)` drain.
         """
         old_profile = self.runtime.tenant_profiles[tenant_id]
 
@@ -142,7 +156,7 @@ class PatternCHybridRouterAndMigrator:
             r for r in self.runtime.hop5.query_alloydb_with_rls(
                 core_models.CryptographicContext(
                     tenant_id=tenant_id,
-                    user_principal=f"migrator@{tenant_id}.com",
+                    user_principal=f"migrator@{tenant_id}.example.com",
                     tier=old_profile.tier,
                     idp=old_profile.idp,
                     obo_access_token_hash="migrator_obo",
@@ -157,6 +171,7 @@ class PatternCHybridRouterAndMigrator:
             payload = json.dumps(normalized, sort_keys=True, default=str).encode("utf-8")
             return hashlib.sha256(payload).hexdigest()
 
+        # Illustrative in-memory copy (not a live PSC/CMEK backfill or watermarked checksum).
         pool_sha256 = _canonical_rows_sha256(rls_rows)
         spoke_replicated_rows = list(rls_rows)
         spoke_sha256 = _canonical_rows_sha256(spoke_replicated_rows)
@@ -203,7 +218,7 @@ class PatternCHybridRouterAndMigrator:
         self.routing_table[tenant_id] = {
             "tier": core_models.TenantTier.ENTERPRISE,
             "topology": core_models.IsolationTopology.PATTERN_C_HYBRID_PSC_SPOKE,
-            "target_endpoint": f"https://retailstream-spoke.internal.cymbal.example/{new_psc_attachment_uri}",
+            "target_endpoint": f"https://{tenant_id}-spoke.internal.cymbal.example/{new_psc_attachment_uri}",
             "thinking_level": "HIGH",
             "max_output_tokens": 8000,
             "cmek_key_uri": new_cmek_key_uri,

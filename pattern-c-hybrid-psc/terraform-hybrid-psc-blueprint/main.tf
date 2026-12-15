@@ -70,7 +70,8 @@ resource "google_compute_service_attachment" "enterprise_spoke_psc_attachment" {
 
   consumer_accept_lists {
     project_id_or_num = var.hub_project_id
-    connection_limit  = 20
+    # Must stay <= 12 usable IPs in a /28 PSC NAT subnet (4 of 16 IPs are reserved by Google Cloud).
+    connection_limit = 10
   }
 }
 

@@ -16,7 +16,7 @@ TF_STATE_BUCKET="${TF_STATE_BUCKET:-}"
 TF_VARS_FILE="${TF_VARS_FILE:-}"
 
 if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
-  echo "ERROR: No active GCP project found. Run: gcloud config set project <YOUR_PROJECT_ID>" >&2
+  echo 'ERROR: No active GCP project found. Run: gcloud config set project "YOUR_PROJECT_ID"' >&2
   exit 1
 fi
 
@@ -55,6 +55,17 @@ API_LIST=(
 [[ "${ENABLE_MONITORING_ALERTS}" == "1" || "${ENABLE_MONITORING_ALERTS}" == "true" ]] && API_LIST+=(monitoring.googleapis.com)
 [[ "${STRICT_JWT_TENANT_BINDING}" == "1" || "${STRICT_JWT_TENANT_BINDING}" == "true" ]] && API_LIST+=(iamcredentials.googleapis.com)
 gcloud services enable "${API_LIST[@]}" --project="${PROJECT_ID}" --quiet
+if [[ -n "${SPOKE_PROJECT_ID}" && "${SPOKE_PROJECT_ID}" != "${PROJECT_ID}" ]]; then
+  echo "==> [1b/4] Enabling required APIs on cross-project spoke '${SPOKE_PROJECT_ID}'..."
+  SPOKE_API_LIST=(
+    compute.googleapis.com
+    iam.googleapis.com
+    run.googleapis.com
+    serviceusage.googleapis.com
+  )
+  [[ "${ENABLE_LIVE_GEMINI}" == "1" || "${ENABLE_LIVE_GEMINI}" == "true" ]] && SPOKE_API_LIST+=(aiplatform.googleapis.com)
+  gcloud services enable "${SPOKE_API_LIST[@]}" --project="${SPOKE_PROJECT_ID}" --quiet
+fi
 
 echo "==> [2/4] Ensuring Artifact Registry repository '${AR_REPO}' exists..."
 if ! gcloud artifacts repositories describe "${AR_REPO}" --location="${REGION}" --project="${PROJECT_ID}" >/dev/null 2>&1; then

@@ -7,7 +7,7 @@
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_01_console_signin_project.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_01_console_signin_project.png",
       "capturedAt": "2026-12-09T18:55:04.478Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -41,7 +41,7 @@
     },
     {
       "relFile": "shots/step_02_cloudshell_auth.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_02_cloudshell_auth.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_02_cloudshell_auth.png",
       "capturedAt": "2026-12-14T02:22:40.284Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -75,7 +75,7 @@
     },
     {
       "relFile": "shots/step_03_starter_repo_layout.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_03_starter_repo_layout.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_03_starter_repo_layout.png",
       "capturedAt": "2026-12-14T05:34:01.823Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -109,7 +109,7 @@
     },
     {
       "relFile": "shots/step_04_install_prereqs.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_04_install_prereqs.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_04_install_prereqs.png",
       "capturedAt": "2026-12-14T02:22:47.790Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -143,7 +143,7 @@
     },
     {
       "relFile": "shots/step_05_terraform_config.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_05_terraform_config.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_05_terraform_config.png",
       "capturedAt": "2026-12-14T05:34:05.474Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -177,7 +177,7 @@
     },
     {
       "relFile": "shots/step_06_terraform_validate.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_06_terraform_validate.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_06_terraform_validate.png",
       "capturedAt": "2026-12-14T02:33:26.587Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -211,7 +211,7 @@
     },
     {
       "relFile": "shots/step_07_live_deploy.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_07_live_deploy.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_07_live_deploy.png",
       "capturedAt": "2026-12-14T05:34:18.917Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -245,7 +245,7 @@
     },
     {
       "relFile": "shots/step_08_cloudrun_gen2.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_08_cloudrun_gen2.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_08_cloudrun_gen2.png",
       "capturedAt": "2026-12-09T18:55:11.209Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -279,7 +279,7 @@
     },
     {
       "relFile": "shots/step_09_bq_rls_config.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_09_bq_rls_config.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_09_bq_rls_config.png",
       "capturedAt": "2026-12-09T18:55:36.279Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -313,7 +313,7 @@
     },
     {
       "relFile": "shots/step_10_unit_and_breach.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_10_unit_and_breach.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_10_unit_and_breach.png",
       "capturedAt": "2026-12-14T02:33:34.749Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -347,7 +347,7 @@
     },
     {
       "relFile": "shots/step_11_live_verify.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_11_live_verify.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_11_live_verify.png",
       "capturedAt": "2026-12-14T05:34:46.749Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -381,7 +381,7 @@
     },
     {
       "relFile": "shots/step_14_firestore_rpm.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_14_firestore_rpm.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_14_firestore_rpm.png",
       "capturedAt": "2026-12-09T19:01:33.647Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -415,7 +415,7 @@
     },
     {
       "relFile": "shots/step_15_databricks_catalog.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_15_databricks_catalog.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_15_databricks_catalog.png",
       "capturedAt": "2026-12-09T19:01:40.764Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -448,7 +448,7 @@
     },
     {
       "relFile": "shots/step_16_databricks_before.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_16_databricks_before.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_16_databricks_before.png",
       "capturedAt": "2026-12-09T19:01:49.345Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -481,7 +481,7 @@
     },
     {
       "relFile": "shots/step_17_databricks_after.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/step_17_databricks_after.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_17_databricks_after.png",
       "capturedAt": "2026-12-09T19:01:57.880Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -514,7 +514,7 @@
     },
     {
       "relFile": "shots/step_18_evals_and_gates.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_18_evals_and_gates.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_18_evals_and_gates.png",
       "capturedAt": "2026-12-14T05:34:55.732Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -548,7 +548,7 @@
     },
     {
       "relFile": "shots/step_19_destroy_and_troubleshoot.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_19_destroy_and_troubleshoot.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_19_destroy_and_troubleshoot.png",
       "capturedAt": "2026-12-14T02:23:39.405Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -582,7 +582,7 @@
     },
     {
       "relFile": "shots/step_20_live_prod_eval_scorecard.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_20_live_prod_eval_scorecard.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_20_live_prod_eval_scorecard.png",
       "capturedAt": "2026-12-14T02:23:58.170Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -616,7 +616,7 @@
     },
     {
       "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-a-pooled/shots/step_21_prod_hardening_kms_monitoring.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/step_21_prod_hardening_kms_monitoring.png",
       "capturedAt": "2026-12-13T17:44:45.520Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -650,7 +650,7 @@
     },
     {
       "relFile": "shots/ws2_after_pooled_rls_tenant_isolated.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/ws2_after_pooled_rls_tenant_isolated.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/ws2_after_pooled_rls_tenant_isolated.png",
       "capturedAt": "2026-11-20T17:57:23.285Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -684,7 +684,7 @@
     },
     {
       "relFile": "shots/ws2_before_pooled_rls_cross_tenant_bleed.png",
-      "absPath": "/usr/local/google/home/nitinagga/.gemini/jetski/brain/2c7fde92-72d4-42ed-90f2-9fb2672c3870/scratch/ws2_live_runbook/shots/ws2_before_pooled_rls_cross_tenant_bleed.png",
+      "absPath": "screenshots/verified-runbooks/pattern-a-pooled/shots/ws2_before_pooled_rls_cross_tenant_bleed.png",
       "capturedAt": "2026-11-20T17:50:32.565Z",
       "captureMethod": "cdp_live",
       "audience": "external",

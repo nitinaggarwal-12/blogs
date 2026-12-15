@@ -89,7 +89,7 @@ Every turn across Patterns A, B, and C separates execution into four operational
 | **2A. Catalog Pruning (`Policy Gateways`)** | [`hop2_registry_pdp_callbacks.py`](../core-cymbal-agent/governance/hop2_registry_pdp_callbacks.py) | Agent Registry tenant labels + ADK `before_agent_callback` dynamic tool pruning (`-94%` tool schema tokens) | Hidden agent / `HTTP 403` |
 | **2B & 3. Compute & Session (`The Brain`, `The Hands` & `Memory Bank`)** | [`hop3_compute_finops_bulkhead.py`](../core-cymbal-agent/governance/hop3_compute_finops_bulkhead.py) | `Agent Sandboxes in Gemini`, Firestore checkpoints, `Memory Bank` exact scopes + Cloud IAM `memoryScope` CEL, Memorystore for Redis Tier RPM/TPM caps, Gemini prefix cache | Clamped budget / `HTTP 429` |
 | **4A. AI Guardrails (`Model Armor`)** | [`hop4_model_armor_guardrails.py`](../core-cymbal-agent/governance/hop4_model_armor_guardrails.py) | Inline `Model Armor` prompt & egress screening (inline), tenant semantic NLC enforcement, SDP PII/PHI redaction | `HTTP 422` / Redacted |
-| **4B. Governed Data (`4-Engine Portability`)** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB / Cloud SQL `set_config('app.current_tenant', ..., true)` (`FORCE RLS`), Spanner FGAC, BigQuery `SESSION_USER()` RLS, 2LO/3LO MCP broker, zero-PII BigQuery OTel | `0` foreign rows / `HTTP 423` (CMEK) |
+| **4B. Governed Data (`4-Engine Portability`)** | [`hop5_data_rls_and_otel.py`](../core-cymbal-agent/governance/hop5_data_rls_and_otel.py) | AlloyDB / Cloud SQL `set_config('app.current_tenant_id', ..., true)` (`FORCE RLS`), Spanner FGAC, BigQuery `SESSION_USER()` RLS, 2LO/3LO MCP broker, zero-PII BigQuery OTel | `0` foreign rows / `HTTP 423` (CMEK) |
 
 ### 0.4 Anchor B2B SaaS Case Study: Cymbal CloudOps & FinVault (`Priya`, SRE)
 
@@ -187,7 +187,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **2. 5-Min ECDSA P-256 STS** | Hop 1 validates 3LO OAuth + 0.4ms JTI replay cache and mints immutable signed TenantContext. |
 | **3. ARD Filter + Memorystore for Redis Cap** | Hop 2 prunes unauthorized tools; Hop 3 enforces tenant RPM/token caps and single-flight cache lock. |
 | **4. Model Armor + 32k Cache** | Hop 4 screens prompt (inline) and hits shared Gemini prefix cache (0.10x cached token rate). |
-| **5. SET LOCAL RLS + 3LO** | Hop 5 binds set_config('app.current_tenant', ..., true) inside AlloyDB and attaches user-scoped 3LO MCP token. |
+| **5. SET LOCAL RLS + 3LO** | Hop 5 binds set_config('app.current_tenant_id', ..., true) inside AlloyDB and attaches user-scoped 3LO MCP token. |
 | **6. Zero Foreign Rows + OTel** | Parameterized SQL returns tenant-scoped rows only and emits zero-PII SHA-256 OTel telemetry. |
 
 
@@ -229,7 +229,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | :--- | :--- |
 | **1. Shared Ingress & BYO IdP** | Browser users enter via Front End → API Ingress Gateway (headless APIs call API Ingress directly); middleware strips spoofed headers, invokes BYO IdP JWKS as a sidecar, and checks DPoP proofs before the inline SaaS Service Endpoint PDP signs KMS `ctx+jwt`. |
 | **2. Bulkhead, Egress & AI Gateway** | Mandatory Egress Agent Gateway enforces Agent Registry CEL rules, per-tenant Memorystore for Redis RPM/TPM ceilings, Model Armor, and Cloud DLP, dispatching LLM traffic via AI Gateway (Apigee / LiteLLM) to Model Garden (with `>=4k` immutable prefix caching on supported Gemini models). |
-| **3. Kernel RLS Enforcement** | Every pooled SQL transaction runs under a shared non-bypass PgBouncer role executing `set_config('app.current_tenant', ..., true)` under `FORCE ROW LEVEL SECURITY` (`0` foreign rows; portable to Spanner FGAC views and BigQuery lookup-table RAP). |
+| **3. Kernel RLS Enforcement** | Every pooled SQL transaction runs under a shared non-bypass PgBouncer role executing `set_config('app.current_tenant_id', ..., true)` under `FORCE ROW LEVEL SECURITY` (`0` foreign rows; portable to Spanner FGAC views and BigQuery lookup-table RAP). |
 | **4. 10/10 Breach Defense** | Automated red-team suite verifies 10/10 cross-tenant spoofing, prompt injection, cache poisoning, and tool escape attempts fail closed. |
 
 ### Diagram 04 (Slide 04/12) — Pattern A Stateless CoW Pre-Fork & Per-Turn Worker Reclamation
@@ -564,7 +564,7 @@ python3 -B scripts/run_agentic_eval_framework.py --mode full
 | **ARD** | Agent Resource Descriptor — catalog driving Hop 2 tenant visibility and schema pruning |
 | **Model Armor / SDP** | Inline prompt/response guardrails and Sensitive Data Protection PII/PHI redaction (Hop 4) |
 | **NLC** | Natural-language constraint — tenant-specific semantic compliance rule (e.g. OCC/FDIC) |
-| **FORCE RLS** | AlloyDB Row-Level Security keyed by `set_config('app.current_tenant', ..., true)` (Hop 5) |
+| **FORCE RLS** | AlloyDB Row-Level Security keyed by `set_config('app.current_tenant_id', ..., true)` (Hop 5) |
 | **VPC-SC / PAB / CMEK** | VPC Service Controls perimeter, IAM Principal Access Boundary, Customer-Managed HSM Encryption Keys (Pattern B) |
 | **PSC (`/28`)** | Private Service Connect producer *ServiceAttachment* in an Enterprise spoke, consumer endpoint in the Hub (Pattern C) |
 | **HTTP 423 `KMS_KEY_DISABLED`** | Fail-closed lock response triggered in `<60s` when a regulated tenant revokes its Cloud KMS CMEK key |

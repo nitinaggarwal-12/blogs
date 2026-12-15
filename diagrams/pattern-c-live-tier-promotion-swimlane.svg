@@ -1,105 +1,312 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="width:100%;height:auto;display:block;background:#FFFFFF;font-family:Arial,sans-serif;">
-<defs><marker id="arrowEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
-<rect x="0" y="0" width="1600" height="900" fill="#FFFFFF"/>
-<rect x="0.0" y="7.8" width="1600.0" height="59.4" rx="0" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.0"/>
-<rect x="0.0" y="0.0" width="400.0" height="7.8" rx="0" fill="#4285F4" stroke="none" stroke-width="0"/>
-<rect x="400.0" y="0.0" width="400.0" height="7.8" rx="0" fill="#EA4335" stroke="none" stroke-width="0"/>
-<rect x="799.9" y="0.0" width="400.0" height="7.8" rx="0" fill="#FBBC04" stroke="none" stroke-width="0"/>
-<rect x="1199.9" y="0.0" width="400.1" height="7.8" rx="0" fill="#34A853" stroke="none" stroke-width="0"/>
-<text x="80.0" y="41.9" text-anchor="start" fill="#202124" font-size="20.2" font-weight="bold">PART 3 · Pattern C /28 PSC &amp; Zero-Downtime Live Tier Promotion</text>
-<line x1="126.0" y1="199.2" x2="1500.0" y2="199.2" stroke="#CBD5E1" stroke-width="1.5" marker-end="url(#arrowEnd)"/>
-<rect x="75.6" y="86.4" width="100.8" height="43.2" rx="10" fill="#F8F9FA" stroke="#0F2942" stroke-width="1.2"/>
-<text x="126.0" y="110.9" text-anchor="middle" fill="#0F2942" font-size="11.2" font-weight="bold">ADMIN</text>
-<text x="126.0" y="156.8" text-anchor="middle" fill="#3C4043" font-size="12.2" font-weight="bold">Tenant Admin / SRE</text>
-<rect x="114.0" y="186.0" width="24.0" height="24.0" rx="50%" fill="#0F2942" stroke="none" stroke-width="0"/>
-<line x1="126.0" y1="210.0" x2="126.0" y2="800.4" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="351.6" y="86.4" width="100.8" height="43.2" rx="10" fill="#F8F9FA" stroke="#0D7A75" stroke-width="1.2"/>
-<text x="402.0" y="110.9" text-anchor="middle" fill="#0D7A75" font-size="11.2" font-weight="bold">ROUTER</text>
-<text x="402.0" y="156.8" text-anchor="middle" fill="#3C4043" font-size="12.2" font-weight="bold">Hub Tier Router</text>
-<rect x="390.0" y="186.0" width="24.0" height="24.0" rx="50%" fill="#0D7A75" stroke="none" stroke-width="0"/>
-<line x1="402.0" y1="210.0" x2="402.0" y2="800.4" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="627.6" y="86.4" width="100.8" height="43.2" rx="10" fill="#F8F9FA" stroke="#54728C" stroke-width="1.2"/>
-<text x="678.0" y="110.9" text-anchor="middle" fill="#54728C" font-size="11.2" font-weight="bold">MIGRATOR</text>
-<text x="678.0" y="156.8" text-anchor="middle" fill="#3C4043" font-size="12.2" font-weight="bold">Migration Coordinator</text>
-<rect x="666.0" y="186.0" width="24.0" height="24.0" rx="50%" fill="#54728C" stroke="none" stroke-width="0"/>
-<line x1="678.0" y1="210.0" x2="678.0" y2="800.4" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="903.6" y="86.4" width="100.8" height="43.2" rx="10" fill="#F8F9FA" stroke="#38988E" stroke-width="1.2"/>
-<text x="954.0" y="110.9" text-anchor="middle" fill="#38988E" font-size="11.2" font-weight="bold">POOL</text>
-<text x="954.0" y="156.8" text-anchor="middle" fill="#3C4043" font-size="12.2" font-weight="bold">Shared Pool (Pattern A)</text>
-<rect x="942.0" y="186.0" width="24.0" height="24.0" rx="50%" fill="#38988E" stroke="none" stroke-width="0"/>
-<line x1="954.0" y1="210.0" x2="954.0" y2="800.4" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="1203.6" y="86.4" width="100.8" height="43.2" rx="10" fill="#F8F9FA" stroke="#0F2942" stroke-width="1.2"/>
-<text x="1254.0" y="110.9" text-anchor="middle" fill="#0F2942" font-size="11.2" font-weight="bold">SPOKE</text>
-<text x="1254.0" y="156.8" text-anchor="middle" fill="#3C4043" font-size="12.2" font-weight="bold">PSC Spoke (Pattern C)</text>
-<rect x="1242.0" y="186.0" width="24.0" height="24.0" rx="50%" fill="#0F2942" stroke="none" stroke-width="0"/>
-<line x1="1254.0" y1="210.0" x2="1254.0" y2="800.4" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="116.4" y="228.0" width="19.2" height="90.0" rx="5" fill="#0F2942" stroke="none" stroke-width="0"/>
-<rect x="392.4" y="246.0" width="19.2" height="162.0" rx="5" fill="#0D7A75" stroke="none" stroke-width="0"/>
-<rect x="668.4" y="330.0" width="19.2" height="162.0" rx="5" fill="#54728C" stroke="none" stroke-width="0"/>
-<rect x="944.4" y="414.0" width="19.2" height="234.0" rx="5" fill="#38988E" stroke="none" stroke-width="0"/>
-<rect x="1244.4" y="588.0" width="19.2" height="199.2" rx="5" fill="#0F2942" stroke="none" stroke-width="0"/>
-<rect x="141.6" y="223.2" width="38.4" height="38.4" rx="50%" fill="#0F2942" stroke="none" stroke-width="0"/>
-<text x="160.8" y="246.1" text-anchor="middle" fill="#FFFFFF" font-size="14.3" font-weight="bold">1</text>
-<rect x="187.2" y="213.6" width="201.6" height="50.4" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
-<text x="196.2" y="235.3" text-anchor="start" fill="#0F172A" font-size="11.4" font-weight="bold">Promote Tenant Tier</text>
-<text x="196.2" y="248.1" text-anchor="start" fill="#0F172A" font-size="11.4" font-weight="normal">Standard Pool → PSC Spoke</text>
-<line x1="135.6" y1="295.2" x2="392.4" y2="295.2" stroke="#0F2942" stroke-width="1.5" marker-end="url(#arrowEnd)"/>
-<text x="264.0" y="282.2" text-anchor="middle" fill="#0F2942" font-size="10.1" font-weight="bold">Promote Tier → Spoke</text>
-<rect x="417.6" y="297.6" width="38.4" height="38.4" rx="50%" fill="#0D7A75" stroke="none" stroke-width="0"/>
-<text x="436.8" y="320.5" text-anchor="middle" fill="#FFFFFF" font-size="14.3" font-weight="bold">2</text>
-<rect x="463.2" y="292.8" width="201.6" height="52.8" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.0"/>
-<text x="472.2" y="315.7" text-anchor="start" fill="#B45309" font-size="11.4" font-weight="bold">Start SHADOW_SYNC</text>
-<text x="472.2" y="328.5" text-anchor="start" fill="#B45309" font-size="11.4" font-weight="normal">Dual-Write Pool → Spoke</text>
-<line x1="411.6" y1="381.6" x2="668.4" y2="381.6" stroke="#0D7A75" stroke-width="1.5" marker-end="url(#arrowEnd)"/>
-<text x="540.0" y="367.8" text-anchor="middle" fill="#0D7A75" font-size="9.1" font-weight="bold">Enable SHADOW_SYNC</text>
-<rect x="693.6" y="384.0" width="38.4" height="38.4" rx="50%" fill="#54728C" stroke="none" stroke-width="0"/>
-<text x="712.8" y="406.9" text-anchor="middle" fill="#FFFFFF" font-size="14.3" font-weight="bold">3</text>
-<rect x="739.2" y="379.2" width="201.6" height="52.8" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.0"/>
-<text x="748.2" y="402.1" text-anchor="start" fill="#1D4ED8" font-size="11.4" font-weight="bold">CMEK Re-Key + SHA-256</text>
-<text x="748.2" y="414.9" text-anchor="start" fill="#1D4ED8" font-size="11.4" font-weight="normal">100% Row &amp; Vector Parity</text>
-<line x1="687.6" y1="465.6" x2="944.4" y2="465.6" stroke="#54728C" stroke-width="1.5" marker-end="url(#arrowEnd)"/>
-<text x="816.0" y="451.9" text-anchor="middle" fill="#54728C" font-size="9.4" font-weight="bold">Backfill + CMEK Re-Key</text>
-<rect x="972.0" y="420.0" width="38.4" height="38.4" rx="50%" fill="#38988E" stroke="none" stroke-width="0"/>
-<text x="991.2" y="442.9" text-anchor="middle" fill="#FFFFFF" font-size="14.3" font-weight="bold">4</text>
-<rect x="1017.6" y="415.2" width="225.6" height="57.6" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.0"/>
-<text x="1026.6" y="440.5" text-anchor="start" fill="#047857" font-size="11.4" font-weight="bold">Zero Pause In-Flight</text>
-<text x="1026.6" y="453.3" text-anchor="start" fill="#047857" font-size="11.4" font-weight="normal">0 Dropped Active Turns</text>
-<rect x="969.6" y="482.4" width="268.8" height="86.4" rx="10" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.0"/>
-<text x="1104.0" y="514.3" text-anchor="middle" fill="#047857" font-size="12.0" font-weight="bold">Atomic CAS Pointer Flip</text>
-<text x="1104.0" y="552.1" text-anchor="middle" fill="#3C4043" font-size="9.6" font-weight="bold">Zero-Downtime Cutover • 0 Dropped Turns</text>
-<rect x="972.0" y="590.4" width="38.4" height="38.4" rx="50%" fill="#0D7A75" stroke="none" stroke-width="0"/>
-<text x="991.2" y="613.3" text-anchor="middle" fill="#FFFFFF" font-size="14.3" font-weight="bold">5</text>
-<rect x="823.2" y="580.8" width="112.8" height="33.6" rx="5" fill="#54728C" stroke="none" stroke-width="0"/>
-<text x="879.6" y="600.2" text-anchor="middle" fill="#FFFFFF" font-size="10.1" font-weight="bold">CAS Flip</text>
-<rect x="688.8" y="619.2" width="254.4" height="54.0" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.0"/>
-<text x="697.8" y="642.7" text-anchor="start" fill="#BE123C" font-size="11.4" font-weight="bold">Atomic Firestore Pointer Flip</text>
-<text x="697.8" y="655.5" text-anchor="start" fill="#BE123C" font-size="11.4" font-weight="normal">pooled → PSC ServiceAttachment</text>
-<line x1="963.6" y1="631.2" x2="1244.4" y2="631.2" stroke="#0F2942" stroke-width="1.5" marker-end="url(#arrowEnd)"/>
-<text x="1125.6" y="617.0" text-anchor="middle" fill="#0F2942" font-size="10.1" font-weight="bold">/28 PSC + Drain</text>
-<rect x="1272.0" y="600.0" width="38.4" height="38.4" rx="50%" fill="#0F2942" stroke="none" stroke-width="0"/>
-<text x="1291.2" y="622.9" text-anchor="middle" fill="#FFFFFF" font-size="14.3" font-weight="bold">6</text>
-<rect x="1317.6" y="595.2" width="232.8" height="62.4" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.0"/>
-<text x="1326.6" y="622.9" text-anchor="start" fill="#047857" font-size="11.4" font-weight="bold">Serve via /28 PSC + Drain</text>
-<text x="1326.6" y="635.7" text-anchor="start" fill="#047857" font-size="11.4" font-weight="normal">PSC Consumer IP:443 • Purge Old Pool</text>
-<rect x="1272.0" y="669.6" width="278.4" height="115.2" rx="10" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.0"/>
-<text x="1293.6" y="723.9" text-anchor="start" fill="#0F172A" font-size="11.2" font-weight="bold">• Atomic CAS Pointer Swap</text>
-<text x="1293.6" y="736.4" text-anchor="start" fill="#0F172A" font-size="11.2" font-weight="normal">• 0 Dropped Active Turns</text>
-<rect x="1468.8" y="693.6" width="72.0" height="67.2" rx="10" fill="#0F2942" stroke="none" stroke-width="0"/>
-<text x="1504.8" y="723.6" text-anchor="middle" fill="#FFFFFF" font-size="12.0" font-weight="bold">CAS</text>
-<text x="1504.8" y="737.0" text-anchor="middle" fill="#FFFFFF" font-size="12.0" font-weight="normal">SWAP</text>
-<rect x="57.5" y="700.0" width="352.5" height="95.0" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
-<text x="233.8" y="737.4" text-anchor="middle" fill="#B45309" font-size="11.7" font-weight="bold">1. Phase 1: SHADOW_SYNC</text>
-<text x="233.8" y="750.5" text-anchor="middle" fill="#B45309" font-size="11.7" font-weight="normal">Dual-Write Pool → Dedicated Spoke</text>
-<text x="233.8" y="763.6" text-anchor="middle" fill="#B45309" font-size="11.7" font-weight="normal">Zero Pause on In-Flight Turns</text>
-<rect x="450.0" y="700.0" width="352.5" height="95.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
-<text x="626.2" y="737.4" text-anchor="middle" fill="#1D4ED8" font-size="11.7" font-weight="bold">2. Phase 2: CMEK + Parity</text>
-<text x="626.2" y="750.5" text-anchor="middle" fill="#1D4ED8" font-size="11.7" font-weight="normal">Re-Encrypt Under Tenant KMS Key</text>
-<text x="626.2" y="763.6" text-anchor="middle" fill="#1D4ED8" font-size="11.7" font-weight="normal">SHA-256 Checksum &amp; Vector Parity</text>
-<rect x="842.5" y="700.0" width="352.5" height="95.0" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
-<text x="1018.8" y="737.4" text-anchor="middle" fill="#047857" font-size="11.7" font-weight="bold">3. Phase 3: Atomic CAS Cutover</text>
-<text x="1018.8" y="750.5" text-anchor="middle" fill="#047857" font-size="11.7" font-weight="normal">Firestore Pointer → /28 PSC Spoke</text>
-<text x="1018.8" y="763.6" text-anchor="middle" fill="#047857" font-size="11.7" font-weight="normal">Async Drain &amp; Purge Old Pool Rows</text>
-<line x1="412.5" y1="747.5" x2="447.5" y2="747.5" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrowEnd)"/>
-<line x1="805.0" y1="747.5" x2="840.0" y2="747.5" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowEnd)"/>
-<g id="plane_layer" width="1600" font-family="Arial, Helvetica, sans-serif"><rect x="349.1" y="83.9" width="105.8" height="48.2" rx="1.3" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6,4"/><rect x="625.1" y="83.9" width="105.8" height="48.2" rx="1.3" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6,4"/><rect x="901.1" y="83.9" width="105.8" height="48.2" rx="1.3" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/><rect x="1201.1" y="83.9" width="105.8" height="48.2" rx="1.3" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/><rect x="459.9" y="100.4" width="61.5" height="15.2" rx="7.6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="490.7" y="111.1" text-anchor="middle" xml:space="preserve"><tspan font-size="10.0" font-weight="700" fill="#1D4ED8">CONTROL</tspan></text><rect x="735.9" y="100.4" width="61.5" height="15.2" rx="7.6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="766.7" y="111.1" text-anchor="middle" xml:space="preserve"><tspan font-size="10.0" font-weight="700" fill="#1D4ED8">CONTROL</tspan></text><rect x="1011.9" y="100.4" width="63.8" height="15.2" rx="7.6" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="0.9"/><text x="1043.8" y="111.1" text-anchor="middle" xml:space="preserve"><tspan font-size="10.0" font-weight="700" fill="#047857">COMPUTE</tspan></text><rect x="1078.2" y="100.4" width="39.2" height="15.2" rx="7.6" fill="#FFFBEB" stroke="#FDBA74" stroke-width="0.9"/><text x="1097.7" y="111.1" text-anchor="middle" xml:space="preserve"><tspan font-size="10.0" font-weight="700" fill="#B45309">DATA</tspan></text><rect x="1311.9" y="100.4" width="63.8" height="15.2" rx="7.6" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="0.9"/><text x="1343.8" y="111.1" text-anchor="middle" xml:space="preserve"><tspan font-size="10.0" font-weight="700" fill="#047857">COMPUTE</tspan></text><rect x="1378.2" y="100.4" width="39.2" height="15.2" rx="7.6" fill="#FFFBEB" stroke="#FDBA74" stroke-width="0.9"/><text x="1397.7" y="111.1" text-anchor="middle" xml:space="preserve"><tspan font-size="10.0" font-weight="700" fill="#B45309">DATA</tspan></text><rect x="57.6" y="820.0" width="490.9" height="18.8" rx="3.4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/><text x="63.9" y="832.6" text-anchor="start" xml:space="preserve"><tspan font-size="10.2" font-weight="700" fill="#1D4ED8">CONTROL  </tspan><tspan font-size="10.2" font-weight="400" fill="#1F2937">Hub Tier Router + Migration Coordinator: SHADOW_SYNC &amp; atomic CAS flip</tspan></text><rect x="558.5" y="820.0" width="490.9" height="18.8" rx="3.4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.1"/><text x="564.8" y="832.6" text-anchor="start" xml:space="preserve"><tspan font-size="10.2" font-weight="700" fill="#047857">COMPUTE  </tspan><tspan font-size="10.2" font-weight="400" fill="#1F2937">Shared Pool (Pattern A) -&gt; PSC Spoke (Pattern C) via /28 ServiceAttachment</tspan></text><rect x="1059.5" y="820.0" width="490.9" height="18.8" rx="3.4" fill="#FFFBEB" stroke="#FDBA74" stroke-width="1.1"/><text x="1065.7" y="832.6" text-anchor="start" xml:space="preserve"><tspan font-size="10.2" font-weight="700" fill="#B45309">DATA  </tspan><tspan font-size="10.2" font-weight="400" fill="#1F2937">Dual-write &amp; CMEK re-key into Spoke DB (PSC Consumer IP:443) + async pool purge</tspan></text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="width:100%;height:auto;display:block;background:#FFFFFF;">
+  <defs>
+    <filter id="v7Shadow" x="-8%" y="-8%" width="120%" height="124%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#0F172A" flood-opacity="0.075"/></filter>
+
+    <marker id="arr_111827_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#111827"/>
+    </marker>
+    <marker id="arr_111827_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#111827"/>
+    </marker>
+    <marker id="arr_164DA7_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#164DA7"/>
+    </marker>
+    <marker id="arr_164DA7_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#164DA7"/>
+    </marker>
+    <marker id="arr_5C90CF_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#5C90CF"/>
+    </marker>
+    <marker id="arr_5C90CF_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#5C90CF"/>
+    </marker>
+    <marker id="arr_529361_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#529361"/>
+    </marker>
+    <marker id="arr_529361_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#529361"/>
+    </marker>
+    <marker id="arr_247038_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#247038"/>
+    </marker>
+    <marker id="arr_247038_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#247038"/>
+    </marker>
+    <marker id="arr_1D6F34_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#1D6F34"/>
+    </marker>
+    <marker id="arr_1D6F34_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#1D6F34"/>
+    </marker>
+    <marker id="arr_D8A31A_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#D8A31A"/>
+    </marker>
+    <marker id="arr_D8A31A_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#D8A31A"/>
+    </marker>
+    <marker id="arr_D1615E_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#D1615E"/>
+    </marker>
+    <marker id="arr_D1615E_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#D1615E"/>
+    </marker>
+    <marker id="arr_B02A2A_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#B02A2A"/>
+    </marker>
+    <marker id="arr_B02A2A_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#B02A2A"/>
+    </marker>
+    <marker id="arr_64748B_end" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr_64748B_start" viewBox="0 0 10 10" refX="1.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 10 1.2 L 0.8 5 L 10 8.8 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+  <rect data-kind="hdr" data-id="hdr_bar" x="42" y="28" width="1516" height="46" rx="10" fill="#164DA7"/>
+  <text data-owner="hdr_bar" x="60" y="57" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="16.5" font-weight="700" fill="#FFFFFF">Google Cloud Multi-Tenant AI (ISV / SaaS) · Part 3 · Figure 2: Live Tier Promotion Sequence</text>
+  <text data-owner="hdr_bar" x="1540" y="56" text-anchor="end" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="10.5" fill="#D9E6FA">DESIGN BLUEPRINT · Shared Pool → Enterprise PSC Spoke (Starter Runs Phase 4 Flip Only)</text>
+  <rect data-kind="zone" data-id="z_l1" x="42" y="152" width="1516" height="142" rx="11" fill="#FFFCF0" stroke="#D8A31A" stroke-width="1.35" stroke-dasharray="6,4"/>
+  <rect data-kind="zone" data-id="z_l2" x="42" y="308" width="1516" height="142" rx="11" fill="#F7FCF8" stroke="#63A574" stroke-width="1.35" stroke-dasharray="6,4"/>
+  <rect data-kind="zone" data-id="z_l3" x="42" y="464" width="1516" height="142" rx="11" fill="#F7FAFF" stroke="#6C9AD3" stroke-width="1.35" stroke-dasharray="6,4"/>
+  <rect data-kind="zone" data-id="z_l4" x="42" y="620" width="1516" height="142" rx="11" fill="#FFF9F9" stroke="#D1615E" stroke-width="1.35" stroke-dasharray="6,4"/>
+  <rect data-kind="card" data-id="ph0" x="42" y="92" width="146" height="46" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.05"/>
+  <text data-owner="ph0" x="115.0" y="111.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#1E293B">SWIMLANE / PHASE</text>
+  <text data-owner="ph0" x="115.0" y="124.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#334155">Left → Right Timeline</text>
+  <rect data-kind="card" data-id="ph1" x="204" y="92" width="204" height="46" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="ph1" x="306.0" y="111.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#FFFFFF">1 · PROVISION SPOKE</text>
+  <text data-owner="ph1" x="306.0" y="125.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#CBD5E1">AT DEPLOY · route_epoch N</text>
+  <rect data-kind="card" data-id="ph2" x="432" y="92" width="204" height="46" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="ph2" x="534.0" y="111.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#FFFFFF">2 · SHADOW_SYNC</text>
+  <text data-owner="ph2" x="534.0" y="125.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#CBD5E1">DESIGN · route_epoch N</text>
+  <rect data-kind="card" data-id="ph3" x="660" y="92" width="204" height="46" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="ph3" x="762.0" y="111.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#FFFFFF">3 · BACKFILL &amp; PARITY</text>
+  <text data-owner="ph3" x="762.0" y="125.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#CBD5E1">DESIGN · Split DB vs. MB</text>
+  <rect data-kind="card" data-id="ph4" x="888" y="92" width="204" height="46" rx="6" fill="#137333" stroke="#0D5224" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="ph4" x="990.0" y="111.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#FFFFFF">4 · ATOMIC CAS FLIP</text>
+  <text data-owner="ph4" x="990.0" y="125.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#DCFCE7">LIVE IN STARTER · N → N+1</text>
+  <rect data-kind="card" data-id="ph5" x="1116" y="92" width="204" height="46" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="ph5" x="1218.0" y="111.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#FFFFFF">5 · DRAIN &amp; SOAK</text>
+  <text data-owner="ph5" x="1218.0" y="125.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#CBD5E1">DESIGN · &gt;300s + Rollback</text>
+  <rect data-kind="card" data-id="ph6" x="1344" y="92" width="204" height="46" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="ph6" x="1446.0" y="111.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#FFFFFF">6 · PURGE POOL</text>
+  <text data-owner="ph6" x="1446.0" y="125.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#CBD5E1">DESIGN · route_epoch N+1</text>
+  <rect data-kind="card" data-id="lh1" x="52" y="164" width="136" height="118" rx="12" fill="#FDF7DF" stroke="#E0AE24" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="lh1" x="120.0" y="195.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#7D5700">Hub Ingress,</text>
+  <text data-owner="lh1" x="120.0" y="208.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#7D5700">Router &amp; Cache</text>
+  <text data-owner="lh1" x="120.0" y="221.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#946700">Inline Entry &amp; OOB CAS</text>
+  <text data-owner="lh1" x="120.0" y="234.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#4A4128">API GW · KMS ctx+jwt</text>
+  <text data-owner="lh1" x="120.0" y="246.1" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#4A4128">Firestore CAS table</text>
+  <text data-owner="lh1" x="120.0" y="257.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#4A4128">Memorystore cache</text>
+  <rect data-kind="card" data-id="lh2" x="52" y="320" width="136" height="118" rx="12" fill="#E7F4EA" stroke="#529361" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="lh2" x="120.0" y="351.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#1B632E">Shared Pool &amp;</text>
+  <text data-owner="lh2" x="120.0" y="364.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#1B632E">Hub Source</text>
+  <text data-owner="lh2" x="120.0" y="377.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#247038">Pattern A (Source)</text>
+  <text data-owner="lh2" x="120.0" y="390.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#2E4234">Pooled AlloyDB (RLS)</text>
+  <text data-owner="lh2" x="120.0" y="402.1" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#2E4234">pgvector · AEAD DEK</text>
+  <text data-owner="lh2" x="120.0" y="413.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#2E4234">Hub Memory (Compute)</text>
+  <rect data-kind="card" data-id="lh3" x="52" y="476" width="136" height="118" rx="12" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="lh3" x="120.0" y="507.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#0E4998">Spoke Path A:</text>
+  <text data-owner="lh3" x="120.0" y="520.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#0E4998">VPC Services</text>
+  <text data-owner="lh3" x="120.0" y="533.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#1B62B8">PSC Published Svcs</text>
+  <text data-owner="lh3" x="120.0" y="546.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#334155">Hub /32 → /28 NAT</text>
+  <text data-owner="lh3" x="120.0" y="558.1" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#334155">Internal ALB (mTLS)</text>
+  <text data-owner="lh3" x="120.0" y="569.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#334155">MCP · CMEK AlloyDB</text>
+  <rect data-kind="card" data-id="lh4" x="52" y="632" width="136" height="118" rx="12" fill="#FCE8E7" stroke="#D96B68" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="lh4" x="120.0" y="663.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#942020">Spoke Path B:</text>
+  <text data-owner="lh4" x="120.0" y="676.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.8" font-weight="700" fill="#942020">Managed APIs</text>
+  <text data-owner="lh4" x="120.0" y="689.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#B02A2A">PSC Google APIs</text>
+  <text data-owner="lh4" x="120.0" y="702.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#4A282B">vpc-sc bundle +</text>
+  <text data-owner="lh4" x="120.0" y="714.1" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#4A282B">VPC-SC Ingress rule</text>
+  <text data-owner="lh4" x="120.0" y="725.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.3" font-weight="400" fill="#4A282B">Opt. Ctrl 3B state</text>
+  <rect data-kind="card" data-id="p1_hub" x="204" y="168" width="204" height="110" rx="11" fill="#FFFFFF" stroke="#111827" stroke-width="1.55" filter="url(#v7Shadow)"/>
+  <text data-owner="p1_hub" x="306.0" y="201.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#111827">Serve Baseline Pool</text>
+  <text data-owner="p1_hub" x="306.0" y="214.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#1E4E8C">Same SaaS URL · epoch N</text>
+  <text data-owner="p1_hub" x="306.0" y="227.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#374151">BYO IdP + DPoP at Ingress</text>
+  <text data-owner="p1_hub" x="306.0" y="239.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#374151">ctx+jwt routes to Shared Pool</text>
+  <text data-owner="p1_hub" x="306.0" y="251.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#374151">Opt. BYO-OAuth app registered</text>
+  <rect data-kind="card" data-id="p1_pa" x="204" y="480" width="204" height="110" rx="11" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p1_pa" x="306.0" y="513.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#0E4998">Stamp Spoke &amp; Path A</text>
+  <text data-owner="p1_pa" x="306.0" y="526.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#1B62B8">Terraform · Same or Own Proj</text>
+  <text data-owner="p1_pa" x="306.0" y="539.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Spoke VPC + tenant CMEK key</text>
+  <text data-owner="p1_pa" x="306.0" y="551.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">/28 NAT + ServiceAttachment</text>
+  <text data-owner="p1_pa" x="306.0" y="563.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Hub /32 EP + Cloud DNS FQDN</text>
+  <rect data-kind="card" data-id="p1_pb" x="204" y="636" width="204" height="110" rx="11" fill="#FCE8E7" stroke="#D96B68" stroke-width="1.35" stroke-dasharray="6,4" filter="url(#v7Shadow)"/>
+  <text data-owner="p1_pb" x="306.0" y="669.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#942020">Wire Path B &amp; VPC-SC</text>
+  <text data-owner="p1_pb" x="306.0" y="682.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#B02A2A">No ServiceAttachment</text>
+  <text data-owner="p1_pb" x="306.0" y="695.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A282B">PSC for Google APIs (vpc-sc)</text>
+  <text data-owner="p1_pb" x="306.0" y="707.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A282B">Spoke VPC-SC Ingress allowlist</text>
+  <text data-owner="p1_pb" x="306.0" y="719.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A282B">Opt. Ctrl 3B MB &amp; Sessions</text>
+  <rect data-kind="card" data-id="p2_hub" x="432" y="168" width="204" height="110" rx="11" fill="#FDF7DF" stroke="#E0AE24" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p2_hub" x="534.0" y="201.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#7D5700">Enter SHADOW_SYNC</text>
+  <text data-owner="p2_hub" x="534.0" y="214.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#946700">Reads stay on Shared Pool</text>
+  <text data-owner="p2_hub" x="534.0" y="227.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A4128">Active turns stay unpaused</text>
+  <text data-owner="p2_hub" x="534.0" y="239.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A4128">Tag writes with monotonic</text>
+  <text data-owner="p2_hub" x="534.0" y="251.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A4128">row version &amp; route_epoch</text>
+  <rect data-kind="card" data-id="p2_pool" x="432" y="324" width="204" height="110" rx="11" fill="#E7F4EA" stroke="#529361" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p2_pool" x="534.0" y="357.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Primary Read + Write</text>
+  <text data-owner="p2_pool" x="534.0" y="370.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#247038">Source of truth (epoch N)</text>
+  <text data-owner="p2_pool" x="534.0" y="383.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Serves all active tenant reads</text>
+  <text data-owner="p2_pool" x="534.0" y="395.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Commits new AlloyDB rows</text>
+  <text data-owner="p2_pool" x="534.0" y="407.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">with version + updated_at</text>
+  <rect data-kind="card" data-id="p2_pa" x="432" y="480" width="204" height="110" rx="11" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p2_pa" x="534.0" y="513.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#0E4998">Dual-Write AlloyDB</text>
+  <text data-owner="p2_pa" x="534.0" y="526.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#1B62B8">Version-checked upsert</text>
+  <text data-owner="p2_pa" x="534.0" y="539.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Mirror new rows &amp; vectors</text>
+  <text data-owner="p2_pa" x="534.0" y="551.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">over PSC (private FQDN)</text>
+  <text data-owner="p2_pa" x="534.0" y="563.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Reject older row versions</text>
+  <rect data-kind="card" data-id="p2_pb" x="432" y="636" width="204" height="110" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.05" stroke-dasharray="6,4"/>
+  <text data-owner="p2_pb" x="534.0" y="669.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.4" font-weight="700" fill="#1E293B">No MB Dual-Write</text>
+  <text data-owner="p2_pb" x="534.0" y="682.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#334155">Separate from AlloyDB</text>
+  <text data-owner="p2_pb" x="534.0" y="695.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#475569">LLM consolidation is</text>
+  <text data-owner="p2_pb" x="534.0" y="707.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#475569">non-deterministic; hashes</text>
+  <text data-owner="p2_pb" x="534.0" y="719.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#475569">would not match across scopes</text>
+  <rect data-kind="card" data-id="p3_hub" x="660" y="168" width="204" height="110" rx="11" fill="#FDF7DF" stroke="#E0AE24" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p3_hub" x="762.0" y="201.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#7D5700">Preflight &amp; 403 Canary</text>
+  <text data-owner="p3_hub" x="762.0" y="214.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#946700">Fail-closed cutover gate</text>
+  <text data-owner="p3_hub" x="762.0" y="227.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A4128">Verify PSC FQDN + ALB mTLS</text>
+  <text data-owner="p3_hub" x="762.0" y="239.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A4128">Cross-spoke HTTP 403 canary</text>
+  <text data-owner="p3_hub" x="762.0" y="251.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#B42318">Abort flip on any parity drift</text>
+  <rect data-kind="card" data-id="p3_pool" x="660" y="324" width="204" height="110" rx="11" fill="#E7F4EA" stroke="#529361" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p3_pool" x="762.0" y="357.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Set Watermark T0</text>
+  <text data-owner="p3_pool" x="762.0" y="370.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#247038">Snapshot + pause old MB</text>
+  <text data-owner="p3_pool" x="762.0" y="383.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Pin watermark timestamp T0</text>
+  <text data-owner="p3_pool" x="762.0" y="395.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">for deterministic DB hash</text>
+  <text data-owner="p3_pool" x="762.0" y="407.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">If Ctrl 3B: stop GenerateMemories</text>
+  <rect data-kind="card" data-id="p3_pa" x="660" y="480" width="204" height="110" rx="11" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p3_pa" x="762.0" y="513.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#0E4998">3a. AlloyDB Backfill</text>
+  <text data-owner="p3_pa" x="762.0" y="526.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#1B62B8">Path A · SHA-256 at T0</text>
+  <text data-owner="p3_pa" x="762.0" y="539.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Copy rows ≤ T0 under CMEK</text>
+  <text data-owner="p3_pa" x="762.0" y="551.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Skip if spoke version is newer</text>
+  <text data-owner="p3_pa" x="762.0" y="563.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Compare SHA-256 at T0</text>
+  <rect data-kind="card" data-id="p3_pb" x="660" y="636" width="204" height="110" rx="11" fill="#FCE8E7" stroke="#D96B68" stroke-width="1.35" stroke-dasharray="6,4" filter="url(#v7Shadow)"/>
+  <text data-owner="p3_pb" x="762.0" y="669.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#942020">3b. Memory Bank Copy</text>
+  <text data-owner="p3_pb" x="762.0" y="682.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#B02A2A">Path B · Opt. Ctrl 3B only</text>
+  <text data-owner="p3_pb" x="762.0" y="695.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A282B">ListMemories (old scope)</text>
+  <text data-owner="p3_pb" x="762.0" y="707.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A282B">→ CreateMemory (spoke)</text>
+  <text data-owner="p3_pb" x="762.0" y="719.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A282B">Copy distilled facts; verify count</text>
+  <rect data-kind="card" data-id="p4_hub" x="888" y="168" width="204" height="110" rx="11" fill="#E7F4EA" stroke="#529361" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p4_hub" x="990.0" y="201.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.7" font-weight="700" fill="#1B632E">Firestore CAS Flip</text>
+  <text data-owner="p4_hub" x="990.0" y="214.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#247038">CAS LIVE · route_epoch N → N+1</text>
+  <text data-owner="p4_hub" x="990.0" y="228.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#2E4234">1 tx flips route to spoke FQDN</text>
+  <text data-owner="p4_hub" x="990.0" y="239.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="700" fill="#1B632E">Flush Memorystore (design)</text>
+  <text data-owner="p4_hub" x="990.0" y="251.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#2E4234">Fence stale epoch on replicas</text>
+  <rect data-kind="card" data-id="p4_pa" x="888" y="480" width="204" height="110" rx="11" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p4_pa" x="990.0" y="513.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#0E4998">Serve New Turns (N+1)</text>
+  <text data-owner="p4_pa" x="990.0" y="526.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#1B62B8">Private FQDN (no raw IP)</text>
+  <text data-owner="p4_pa" x="990.0" y="539.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">TLS SNI → Internal ALB</text>
+  <text data-owner="p4_pa" x="990.0" y="551.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Verify ctx+jwt + KMS pubkey</text>
+  <text data-owner="p4_pa" x="990.0" y="563.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#B42318">Check tenant_id == spoke</text>
+  <rect data-kind="card" data-id="p4_pb" x="888" y="636" width="204" height="110" rx="11" fill="#FCE8E7" stroke="#D96B68" stroke-width="1.35" stroke-dasharray="6,4" filter="url(#v7Shadow)"/>
+  <text data-owner="p4_pb" x="990.0" y="669.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#942020">Resume MB on Spoke</text>
+  <text data-owner="p4_pb" x="990.0" y="682.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#B02A2A">Opt. Ctrl 3B active</text>
+  <text data-owner="p4_pb" x="990.0" y="695.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A282B">Start GenerateMemories on</text>
+  <text data-owner="p4_pb" x="990.0" y="707.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A282B">spoke CMEK scope via PSC</text>
+  <text data-owner="p4_pb" x="990.0" y="719.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A282B">for Google APIs (vpc-sc)</text>
+  <rect data-kind="card" data-id="p5_hub" x="1116" y="168" width="204" height="110" rx="11" fill="#FDF7DF" stroke="#E0AE24" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p5_hub" x="1218.0" y="201.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#7D5700">Epoch Fence &amp; Drain</text>
+  <text data-owner="p5_hub" x="1218.0" y="214.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#946700">≥ max(turn, ctx+jwt TTL)</text>
+  <text data-owner="p5_hub" x="1218.0" y="228.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="700" fill="#B42318">Drain &gt;300s (not 30s)</text>
+  <text data-owner="p5_hub" x="1218.0" y="239.7" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A4128">Covers Part 2 300s JWT TTL</text>
+  <text data-owner="p5_hub" x="1218.0" y="251.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#4A4128">Reject stale epoch N writes</text>
+  <rect data-kind="card" data-id="p5_pool" x="1116" y="324" width="204" height="110" rx="11" fill="#E7F4EA" stroke="#529361" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p5_pool" x="1218.0" y="357.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Hold Pool Read-Only</text>
+  <text data-owner="p5_pool" x="1218.0" y="370.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#247038">Soak &amp; Rollback Window</text>
+  <text data-owner="p5_pool" x="1218.0" y="383.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Let in-flight epoch N finish</text>
+  <text data-owner="p5_pool" x="1218.0" y="395.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Retain Pool copy during soak</text>
+  <text data-owner="p5_pool" x="1218.0" y="407.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Rollback: CAS to N+2 (sync 1st)</text>
+  <rect data-kind="card" data-id="p5_pa" x="1116" y="480" width="204" height="110" rx="11" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p5_pa" x="1218.0" y="513.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#0E4998">Soak &amp; Verify Spoke</text>
+  <text data-owner="p5_pa" x="1218.0" y="526.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#1B62B8">Observe live N+1 traffic</text>
+  <text data-owner="p5_pa" x="1218.0" y="539.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Check 5xx, latency &amp; RLS</text>
+  <text data-owner="p5_pa" x="1218.0" y="551.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Watch PSC SNAT port headroom</text>
+  <text data-owner="p5_pa" x="1218.0" y="563.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#334155">Confirm all new turns on N+1</text>
+  <rect data-kind="card" data-id="p5_pb" x="1116" y="636" width="204" height="110" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.05" stroke-dasharray="6,4"/>
+  <text data-owner="p5_pb" x="1218.0" y="669.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.4" font-weight="700" fill="#1E293B">Default C1 Note</text>
+  <text data-owner="p5_pb" x="1218.0" y="682.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="700" fill="#334155">When state stays in Hub</text>
+  <text data-owner="p5_pb" x="1218.0" y="695.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#475569">If Sessions &amp; Memory Bank</text>
+  <text data-owner="p5_pb" x="1218.0" y="707.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#475569">stay in Shared Hub, skip 3b</text>
+  <text data-owner="p5_pb" x="1218.0" y="719.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#475569">and keep existing Hub scope</text>
+  <rect data-kind="card" data-id="p6_hub" x="1344" y="168" width="204" height="110" rx="11" fill="#FFFFFF" stroke="#111827" stroke-width="1.55" filter="url(#v7Shadow)"/>
+  <text data-owner="p6_hub" x="1446.0" y="201.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#111827">Close Migration</text>
+  <text data-owner="p6_hub" x="1446.0" y="214.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#1E4E8C">STEADY_STATE_SPOKE</text>
+  <text data-owner="p6_hub" x="1446.0" y="228.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#374151">Client keeps same SaaS URL</text>
+  <text data-owner="p6_hub" x="1446.0" y="239.7" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#374151">New BYO-OAuth Client ID</text>
+  <text data-owner="p6_hub" x="1446.0" y="251.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="400" fill="#374151">needs one-time re-consent</text>
+  <rect data-kind="card" data-id="p6_pool" x="1344" y="324" width="204" height="110" rx="11" fill="#FCE8E7" stroke="#D96B68" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p6_pool" x="1446.0" y="357.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#942020">Tombstone &amp; Purge</text>
+  <text data-owner="p6_pool" x="1446.0" y="370.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#B02A2A">Only after soak passes</text>
+  <text data-owner="p6_pool" x="1446.0" y="383.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A282B">Delete residual Pool DB rows</text>
+  <text data-owner="p6_pool" x="1446.0" y="395.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A282B">Unlink pooled AEAD DEK</text>
+  <text data-owner="p6_pool" x="1446.0" y="407.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#4A282B">Purge old MB scope (if 3B)</text>
+  <rect data-kind="card" data-id="p6_pa" x="1344" y="480" width="204" height="110" rx="11" fill="#E7F4EA" stroke="#529361" stroke-width="1.35" filter="url(#v7Shadow)"/>
+  <text data-owner="p6_pa" x="1446.0" y="513.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.6" font-weight="700" fill="#1B632E">Isolated Steady State</text>
+  <text data-owner="p6_pa" x="1446.0" y="526.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.7" font-weight="700" fill="#247038">Reversible (Pool ↔ Spoke)</text>
+  <text data-owner="p6_pa" x="1446.0" y="539.9" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Tenant runs on CMEK spoke</text>
+  <text data-owner="p6_pa" x="1446.0" y="551.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">Can move back to Pool if</text>
+  <text data-owner="p6_pa" x="1446.0" y="563.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.6" font-weight="400" fill="#2E4234">contract or workload changes</text>
+  <rect data-kind="card" data-id="p6_pb" x="1344" y="636" width="204" height="110" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.05" stroke-dasharray="6,4"/>
+  <text data-owner="p6_pb" x="1446.0" y="669.7" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.3" font-weight="700" fill="#1E293B">Starter Scope Note</text>
+  <text data-owner="p6_pb" x="1446.0" y="682.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.5" font-weight="700" fill="#334155">Honest live vs. design</text>
+  <text data-owner="p6_pb" x="1446.0" y="695.8" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.4" font-weight="400" fill="#475569">Starter deploys 1 demo spoke</text>
+  <text data-owner="p6_pb" x="1446.0" y="707.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.4" font-weight="400" fill="#475569">and runs Phase 4 CAS flip only;</text>
+  <text data-owner="p6_pb" x="1446.0" y="719.0" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7.4" font-weight="400" fill="#475569">Phases 2, 3, 5, 6 are design</text>
+  <path d="M 408 223 L 432 223" fill="none" stroke="#111827" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_111827_end)"/>
+  <path d="M 636 223 L 660 223" fill="none" stroke="#111827" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_111827_end)"/>
+  <path d="M 864 223 L 888 223" fill="none" stroke="#1D6F34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_1D6F34_end)"/>
+  <path d="M 1092 223 L 1116 223" fill="none" stroke="#164DA7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_164DA7_end)"/>
+  <path d="M 1320 223 L 1344 223" fill="none" stroke="#111827" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_111827_end)"/>
+  <path d="M 306 278 L 306 480" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr_64748B_end)"/>
+  <path d="M 306 590 L 306 636" fill="none" stroke="#D1615E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.6,3.4" marker-end="url(#arr_D1615E_end)"/>
+  <path d="M 534 278 L 534 324" fill="none" stroke="#529361" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_529361_end)"/>
+  <path d="M 534 434 L 534 480" fill="none" stroke="#164DA7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_164DA7_end)"/>
+  <path d="M 636 379 L 660 379" fill="none" stroke="#529361" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_529361_end)"/>
+  <path d="M 636 535 L 660 535" fill="none" stroke="#5C90CF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_5C90CF_end)"/>
+  <path d="M 762 434 L 762 480" fill="none" stroke="#164DA7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_164DA7_end)"/>
+  <path d="M 762 324 L 762 278" fill="none" stroke="#D8A31A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.6,3.4" marker-end="url(#arr_D8A31A_end)"/>
+  <path d="M 864 405 L 870.0 405.0 Q 876 405 876.0 411.0 L 876.0 662.0 Q 876 668 870.0 668.0 L 864 668" fill="none" stroke="#D1615E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr_D1615E_end)"/>
+  <path d="M 864 535 L 888 535" fill="none" stroke="#5C90CF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_5C90CF_end)"/>
+  <path d="M 864 704 L 888 704" fill="none" stroke="#D1615E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr_D1615E_end)"/>
+  <path d="M 990 278 L 990 480" fill="none" stroke="#1D6F34" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_1D6F34_end)"/>
+  <path d="M 1092 535 L 1116 535" fill="none" stroke="#5C90CF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_5C90CF_end)"/>
+  <path d="M 1320 535 L 1344 535" fill="none" stroke="#1D6F34" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr_1D6F34_end)"/>
+  <path d="M 1218 278 L 1218 324" fill="none" stroke="#D8A31A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.6,3.4" marker-end="url(#arr_D8A31A_end)"/>
+  <path d="M 1320 379 L 1344 379" fill="none" stroke="#B02A2A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arr_B02A2A_end)"/>
+  <path d="M 1446 278 L 1446 324" fill="none" stroke="#B02A2A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.6,3.4" marker-end="url(#arr_B02A2A_end)"/>
+  <rect data-kind="epill" data-id="ep_5" x="255.0" y="371.0" width="102" height="16" rx="8.0" fill="#FFFFFF" stroke="#64748B" stroke-width="0.9"/>
+  <text data-owner="ep_5" x="306" y="381.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7" font-weight="700" fill="#1F2937">Terraform (out-of-band)</text>
+  <rect data-kind="epill" data-id="ep_7" x="519.0" y="293.0" width="30" height="16" rx="8.0" fill="#E7F4EA" stroke="#529361" stroke-width="0.9"/>
+  <text data-owner="ep_7" x="534" y="303.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="6.6" font-weight="700" fill="#1B632E">R/W</text>
+  <rect data-kind="epill" data-id="ep_8" x="509.5" y="449.0" width="49" height="16" rx="8.0" fill="#E8F0FD" stroke="#5C90CF" stroke-width="0.9"/>
+  <text data-owner="ep_8" x="534" y="459.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="6.6" font-weight="700" fill="#0E4998">dual-write</text>
+  <rect data-kind="epill" data-id="ep_11" x="736.0" y="449.5" width="52" height="15" rx="7.5" fill="#E8F0FD" stroke="#5C90CF" stroke-width="0.9"/>
+  <text data-owner="ep_11" x="762" y="459.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" fill="#0E4998">≤ T0 + hash</text>
+  <rect data-kind="epill" data-id="ep_12" x="739.5" y="293.5" width="45" height="15" rx="7.5" fill="#FDF7DF" stroke="#D8A31A" stroke-width="0.9"/>
+  <text data-owner="ep_12" x="762" y="303.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" fill="#734F00">parity OK</text>
+  <rect data-kind="epill" data-id="ep_16" x="945.0" y="371.0" width="90" height="16" rx="8.0" fill="#E7F4EA" stroke="#529361" stroke-width="0.9"/>
+  <text data-owner="ep_16" x="990" y="381.4" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="7" font-weight="700" fill="#1B632E">epoch N+1 · PSC FQDN</text>
+  <rect data-kind="epill" data-id="ep_19" x="1192.0" y="293.5" width="52" height="15" rx="7.5" fill="#FDF7DF" stroke="#D8A31A" stroke-width="0.9"/>
+  <text data-owner="ep_19" x="1218" y="303.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" fill="#734F00">drain &gt;300s</text>
+  <rect data-kind="epill" data-id="ep_21" x="1422.0" y="293.5" width="48" height="15" rx="7.5" fill="#FCE8E7" stroke="#D1615E" stroke-width="0.9"/>
+  <text data-owner="ep_21" x="1446" y="303.3" text-anchor="middle" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" fill="#942020">after soak</text>
+  <rect data-kind="legend" data-id="legend_box" x="42" y="786" width="1516" height="78" rx="9" fill="#F8F9FB" stroke="#D8DEE6" stroke-width="1.05"/>
+  <text data-owner="legend_box" x="58" y="805" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#111827">Google Cloud Architecture &amp; Tenancy Legend:</text>
+  <rect x="58" y="817" width="13" height="13" rx="3" fill="#137333" stroke="#0D5224" stroke-width="1.25"/>
+  <text data-owner="legend_box" x="80" y="827.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Phase 4: Runs Live in Companion Starter (CAS flip)</text>
+  <rect x="429" y="817" width="13" height="13" rx="3" fill="#1E293B" stroke="#0F172A" stroke-width="1.25"/>
+  <text data-owner="legend_box" x="451" y="827.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Design-Blueprint Phases (not built in starter)</text>
+  <rect x="800" y="817" width="13" height="13" rx="3" fill="#FDF7DF" stroke="#E0AE24" stroke-width="1.25"/>
+  <text data-owner="legend_box" x="822" y="827.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Hub Ingress, Router, Firestore CAS &amp; Memorystore</text>
+  <rect x="1171" y="817" width="13" height="13" rx="3" fill="#E7F4EA" stroke="#529361" stroke-width="1.25"/>
+  <text data-owner="legend_box" x="1193" y="827.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Shared Pool (Source) / Active Cutover &amp; Steady State</text>
+  <rect x="58" y="839" width="13" height="13" rx="3" fill="#E8F0FD" stroke="#78A7E4" stroke-width="1.25"/>
+  <text data-owner="legend_box" x="80" y="849.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Spoke Path A: PSC Published Services (AlloyDB / MCP)</text>
+  <rect x="429" y="839" width="13" height="13" rx="3" fill="#FCE8E7" stroke="#D96B68" stroke-width="1.25" stroke-dasharray="3,2"/>
+  <text data-owner="legend_box" x="451" y="849.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Spoke Path B: PSC Google APIs (Opt. Ctrl 3B MB)</text>
+  <line x1="800" y1="845.5" x2="816" y2="845.5" stroke="#111827" stroke-width="1.9"/>
+  <text data-owner="legend_box" x="822" y="849.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Primary Sequence / Live Data &amp; Request Flow</text>
+  <line x1="1171" y1="845.5" x2="1187" y2="845.5" stroke="#64748B" stroke-width="1.9" stroke-dasharray="5,3"/>
+  <text data-owner="legend_box" x="1193" y="849.2" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="9.0" fill="#3A4452">Out-of-Band, Optional Ctrl 3B, or Post-Soak Action</text>
+  <text x="1556" y="888" text-anchor="end" font-family="'Google Sans', 'Roboto', Arial, Helvetica, sans-serif" font-size="8.2" fill="#94A3B8">DESIGN BLUEPRINT · Part 3: Pattern C (Hybrid Bridge) · Fictional tenants: Cymbal CloudOps, RetailStream, FinVault</text>
 </svg>

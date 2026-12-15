@@ -118,19 +118,23 @@ Even inside a dedicated spoke, keep intra-tenant [AlloyDB CMEK](https://cloud.go
 -- Copyright 2026 Google LLC
 -- SPDX-License-Identifier: Apache-2.0
 
+REVOKE ALL ON TABLE hybrid_spoke_episodic_memory FROM PUBLIC;
+GRANT SELECT, INSERT, UPDATE ON TABLE hybrid_spoke_episodic_memory TO cymbal_hybrid_mcp_app;
 ALTER TABLE hybrid_spoke_episodic_memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE hybrid_spoke_episodic_memory FORCE ROW LEVEL SECURITY;
 
 CREATE POLICY spoke_memory_base_rls ON hybrid_spoke_episodic_memory
   AS PERMISSIVE FOR ALL
   USING (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
+    AND user_id = NULLIF(current_setting('app.current_user_id', true), '')
     AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
     AND current_setting('app.current_user_role', true)
         IN ('compliance_officer', 'sre_admin', 'read_only_analyst')
   )
   WITH CHECK (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
+    AND user_id = NULLIF(current_setting('app.current_user_id', true), '')
     AND agent_id = NULLIF(current_setting('app.current_agent_id', true), '')
     AND current_setting('app.current_user_role', true)
         IN ('compliance_officer', 'sre_admin')
@@ -139,6 +143,13 @@ CREATE POLICY spoke_memory_base_rls ON hybrid_spoke_episodic_memory
 CREATE POLICY spoke_memory_insert_rbac ON hybrid_spoke_episodic_memory
   AS RESTRICTIVE FOR INSERT
   WITH CHECK (
+    current_setting('app.current_user_role', true)
+    IN ('compliance_officer', 'sre_admin')
+  );
+
+CREATE POLICY spoke_memory_delete_rbac ON hybrid_spoke_episodic_memory
+  AS RESTRICTIVE FOR DELETE
+  USING (
     current_setting('app.current_user_role', true)
     IN ('compliance_officer', 'sre_admin')
   );
@@ -152,22 +163,22 @@ When a Standard-tier account upgrades to an Enterprise PSC Spoke, five determini
 - **Phase 2, enable shadow sync:** The Hub flips tenant state to `SHADOW_SYNC`. Active reads stay on the shared pool while new session and memory writes dual-commit to both Pool and Spoke.
 - **Phase 3, backfill and verify parity:** Historical rows and vector embeddings stream over PSC under the spoke CMEK key. Cutover stays blocked until canonical `SHA-256` digests match across Pool and Spoke (`pool_sha256 == spoke_sha256`).
 - **Phase 4, atomic Firestore CAS flip:** A single [Cloud Firestore transaction](https://cloud.google.com/firestore/docs/manage-data/transactions) increments `route_epoch` to `N + 1`, flips the routing pointer from the shared Hub pool to the dedicated PSC consumer endpoint, and elevates tier reasoning caps. The very next turn routes cleanly to the spoke.
-- **Phase 5, drain and purge:** In-flight `epoch N` turns finish over a 30-second drain window with zero drops, then background workers tombstone and unlink legacy pooled records.
+- **Phase 5, drain and purge:** Drain in-flight `epoch N` turns for at least `max(turn timeout, ctx+jwt TTL)` (over 300 seconds for a 300-second token TTL), hold the pool read-only through a short soak window, then tombstone and purge legacy pooled records.
 
 ## Scaling quotas, NAT sizing, and when to graduate to Pattern B
 
 Plan for three production boundaries when scaling Hybrid PSC fleets:
 
-- **Producer PSC NAT sizing and pooling:** A `/28` NAT subnet works for pilot spokes, but high-concurrency fleets should expand NAT subnets (for example `/25` or multiple attached NAT subnets), enforce HTTP/2 or gRPC connection pooling at the Egress Agent Gateway, set explicit `consumer_accept_lists`, and shard Hub VPCs per region before hitting consumer endpoint limits.
-- **Asynchronous spoke CMEK propagation:** Disabling a spoke Cloud KMS key stops uncached reads promptly, while managed databases validate cached KEKs asynchronously. If an enterprise contract mandates a sub-60-second halt, combine spoke CMEK with the 30-second KMS heartbeat and sub-5-second Memorystore unlink pattern from Part 2.
-- **When to choose Pattern B instead:** If a regulated addendum prohibits any shared ingress or compute Hub, deploy **Pattern B (Dedicated Sovereign Silos)** from Part 2. Keep commercial accounts without CMEK or spoke-VPC mandates on **Pattern A** from Part 1.
+- **Producer PSC NAT sizing and pooling:** The `/28` NAT subnet sits in the producer Spoke VPC (the Hub allocates a `/32` endpoint). Widening `/28` adds room for more endpoints, not more ports per connection (default 1 NAT IP = 64,512 ports); use `--nat-ips-per-endpoint=2` (irreversible; capped by backend vCPUs), extra endpoints, HTTP/2 pooling, and explicit `consumer_accept_lists`.
+- **Asynchronous spoke CMEK propagation:** Disabling a spoke Cloud KMS key stops uncached reads promptly, while managed databases validate cached KEKs asynchronously. If an enterprise contract mandates a sub-60-second halt, combine spoke CMEK with the 30-second KMS heartbeat and sub-5-second Memorystore unlink pattern from upcoming Part 4 (Pattern B).
+- **When to choose Pattern B instead:** If a regulated addendum prohibits any shared ingress or compute Hub, deploy **Pattern B (Dedicated Silo)** in upcoming Part 4. Keep commercial accounts without CMEK or spoke-VPC mandates on **Pattern A** from Part 2.
 
 ## What comes next
 
 Pattern C lets you graduate growing enterprise customers from pooled to sovereign data spokes without rewriting agent code or scheduling downtime.
 
 - Review the Google Cloud Architecture Center [multi-tenant agentic AI system guide](https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system) and [Private Service Connect documentation](https://cloud.google.com/vpc/docs/private-service-connect).
-- Continue to **Part 4 of 4**, where we unify Patterns A, B, and C into a two-question decision tree and build cross-cloud multi-agent (A2A) catalogs with dynamic runtime skills.
+- Continue to upcoming **Part 4 (Pattern B: Dedicated Silo)** and the companion decision guide unifying Patterns A, C1, C2, and B in a three-axis topology model with A2A catalogs and `SKILL.md` skills.
 
 ## Section 4: Social Copy
 

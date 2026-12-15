@@ -1005,7 +1005,7 @@ def build_security_spec_v3(bp: Dict[str, Any], slug: str) -> Dict[str, Any]:
     )
     is_prog = "program_id" in _schema_txt and not _is_pg_rls
     if _is_pg_rls:
-        part_param = (_m_pg_var.group(1) or _m_pg_var.group(2)) if _m_pg_var else "app.current_tenant"
+        part_param = (_m_pg_var.group(1) or _m_pg_var.group(2)) if _m_pg_var else "app.current_tenant_id"
         _iso_role_lbl = "+ PG RLS Policy"
         _ctx_title = "Verified RLS Session Bind"
     elif is_prog:

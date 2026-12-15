@@ -671,26 +671,25 @@ try {
                     f"{pptx_p.name} final slide note missing anchored thank-you closing",
                 )
 
-                # Verify 1:1 lead-script parity with Digital Twin Slide Presentation manifests on all 4 Master decks
-                m_ws = re.match(r"^(pattern-a-pooled|pattern-b-sovereign-silo|pattern-c-hybrid-psc|decision-guide-agentic-triad)-\d+slide-master-deck\.pptx$", pptx_p.name)
-                if m_ws:
-                    ws_slug = m_ws.group(1)
-                    sm_p = ROOT_DIR / "recordings" / ws_slug / "slide_deck_delivery_manifest.json"
-                    if sm_p.is_file():
-                        sm = json.loads(sm_p.read_text(encoding="utf-8"))
-                        for ch_idx, ch in enumerate(sm.get("chapters") or []):
-                            expected_lead = re.sub(
-                                r"\s*Thanks for watching\.?\s*$",
-                                "",
-                                str(ch.get("script") or "").strip(),
-                                flags=re.I,
-                            ).strip()
-                            first_para = notes_texts[ch_idx].split("\n\n", 1)[0].strip()
-                            self.assertEqual(
-                                re.sub(r"\s+", " ", first_para),
-                                re.sub(r"\s+", " ", expected_lead),
-                                f"{pptx_p.name} slide {ch_idx+1} lead paragraph out of sync with {ws_slug} Digital Twin script",
-                            )
+                # Verify 1:1 lead-script parity with Digital Twin Slide Presentation manifests on the 4 video-bound Master decks
+                sm_p = sync360.LEAN_TWIN_MANIFEST_MAP.get(pptx_p.name)
+                if sm_p is not None and sm_p.is_file():
+                    sm = json.loads(sm_p.read_text(encoding="utf-8"))
+                    ws_slug = sm.get("blogSlug") or pptx_p.stem
+                    self.assertEqual(sm.get("pptxUrl"), f"/slides/{pptx_p.name}")
+                    for ch_idx, ch in enumerate(sm.get("chapters") or []):
+                        expected_lead = re.sub(
+                            r"\s*Thanks for watching\.?\s*$",
+                            "",
+                            str(ch.get("script") or "").strip(),
+                            flags=re.I,
+                        ).strip()
+                        first_para = notes_texts[ch_idx].split("\n\n", 1)[0].strip()
+                        self.assertEqual(
+                            re.sub(r"\s+", " ", first_para),
+                            re.sub(r"\s+", " ", expected_lead),
+                            f"{pptx_p.name} slide {ch_idx+1} lead paragraph out of sync with {ws_slug} Digital Twin script",
+                        )
 
                 if pptx_p.name == "pattern-b-sovereign-silo-13slide-master-deck.pptx":
                     self.assertEqual(len(slide_texts), 13, "Pattern B master deck must have 13 slides")

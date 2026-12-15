@@ -409,7 +409,7 @@ async function buildPatternA(browser) {
         terminalLines: [
           { text: "-- Copyright 2026 Google LLC | SPDX-License-Identifier: Apache-2.0", color: "#94A3B8" },
           { text: "BEGIN;", color: "#C084FC", bold: true },
-          { text: "  SELECT set_config('app.current_tenant', 'finvault', true);", color: "#34D399", bold: true },
+          { text: "  SELECT set_config('app.current_tenant_id', 'finvault', true);", color: "#34D399", bold: true },
           { text: "  -- Even if a prompt injects WHERE 1=1, PostgreSQL appends tenant_id = 'finvault'", color: "#94A3B8" },
           { text: "  SELECT entity_id, classification FROM tenant_incidents WHERE 1=1;", color: "#60A5FA" },
           { text: "  entity_id   | classification", color: "#E2E8F0" },
@@ -419,7 +419,7 @@ async function buildPatternA(browser) {
           { text: "  (2 rows — 0 peer tenant rows visible)", color: "#FBBF24", bold: true },
           { text: "COMMIT;  -- txn-local setting cleared on commit", color: "#C084FC", bold: true },
         ],
-        caption: "Binding app.current_tenant with is_local=true under FORCE RLS keeps peer rows invisible even against injected predicates.",
+        caption: "Binding app.current_tenant_id with is_local=true under FORCE RLS keeps peer rows invisible even against injected predicates.",
       },
       {
         header: "Step 3 · Automated Isolation Verification Suite (10 Adversarial Checks)",

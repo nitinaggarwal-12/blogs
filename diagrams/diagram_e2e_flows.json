@@ -102,7 +102,7 @@
           "badgeNum": "05",
           "zone": "Yellow & Red Zones (Hops 5a & 3b Data, Tools & Reasoning)",
           "title": "Scoped 2LO/3LO MCP, AlloyDB RLS & Prefix-Cached Reasoning (Generates Response)",
-          "logicalNarrative": "The authorized ADK agent (`5 Generates response`) executes DPoP-scoped 2LO/3LO `MCP servers` (`Scoped MCP & RAG`), queries AlloyDB under transactional `SET LOCAL app.current_tenant` Row-Level Security (`Hop 5a`, ~1.8 ms), and synthesizes the completion with Gemini 2.5 Flash / Gemma 3 using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank (`Hop 3b`).",
+          "logicalNarrative": "The authorized ADK agent (`5 Generates response`) executes DPoP-scoped 2LO/3LO `MCP servers` (`Scoped MCP & RAG`), queries AlloyDB under transactional `SET LOCAL app.current_tenant_id` Row-Level Security (`Hop 5a`, ~1.8 ms), and synthesizes the completion with Gemini 2.5 Flash / Gemma 3 using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank (`Hop 3b`).",
           "components": "MCP Servers (2LO/3LO) \u2022 AlloyDB RLS \u2022 Gemini 2.5 Flash \u2022 ContextCacheConfig"
         },
         {
@@ -167,7 +167,7 @@
           "step": "Step \u2464",
           "hopName": "Hops 5a & 3b: Scoped MCP, RLS & Reasoning (Generates Response)",
           "route": "MCP Servers, AlloyDB RLS & Gemini 2.5 Flash (Yellow & Red Zones)",
-          "protocolAndMechanism": "Executes DPoP-bound 2LO/3LO MCP tools, enforces `SET LOCAL app.current_tenant` AlloyDB Row-Level Security (~1.8 ms), and runs prefix-cached Gemini 2.5 Flash reasoning (`ContextCacheConfig` 90% discount + 5-Level Memory Bank).",
+          "protocolAndMechanism": "Executes DPoP-bound 2LO/3LO MCP tools, enforces `SET LOCAL app.current_tenant_id` AlloyDB Row-Level Security (~1.8 ms), and runs prefix-cached Gemini 2.5 Flash reasoning (`ContextCacheConfig` 90% discount + 5-Level Memory Bank).",
           "codeAndResource": "hop5_data_rls_and_otel.py & shared_diagnostic_agent.py",
           "verifiedOutcome": "Significant cached input token savings on supported Gemini models with zero cross-tenant SQL or memory bleed"
         },
@@ -295,7 +295,7 @@
           "badgeNum": "05",
           "zone": "Yellow / Red Zone (Hops 5a & 3b Tools, RLS & Inference)",
           "title": "Scoped 2LO/3LO MCP, AlloyDB RLS & Prefix-Cached Reasoning (Generates Response)",
-          "logicalNarrative": "During agent execution (`5 Generates response`), Hop 5 brokers DPoP-scoped 2LO/3LO OAuth tokens for `MCP servers` (`Secure RAG`) and executes `SET LOCAL app.current_tenant` on AlloyDB (`Agent-tool interaction`, ~1.8 ms), while Gemini 2.5 Flash synthesizes the response using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank.",
+          "logicalNarrative": "During agent execution (`5 Generates response`), Hop 5 brokers DPoP-scoped 2LO/3LO OAuth tokens for `MCP servers` (`Secure RAG`) and executes `SET LOCAL app.current_tenant_id` on AlloyDB (`Agent-tool interaction`, ~1.8 ms), while Gemini 2.5 Flash synthesizes the response using `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` 5-Level Memory Bank.",
           "components": "Hop 5 (`hop5_data_rls_and_otel.py`) \u2022 AlloyDB RLS \u2022 Gemini 2.5 Flash"
         },
         {
@@ -360,7 +360,7 @@
           "step": "Step \u2464",
           "hopName": "Hops 5a & 3b: Scoped MCP, RLS & Cache (Generates Response)",
           "route": "MCP Hub, AlloyDB RLS, Gemini 2.5 Flash & 5-Level Memory Bank",
-          "protocolAndMechanism": "Dispatches DPoP-bound 2LO/3LO MCP tools, binds `SET LOCAL app.current_tenant` on AlloyDB connections (~1.8 ms), and executes Gemini 2.5 Flash with `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` memory.",
+          "protocolAndMechanism": "Dispatches DPoP-bound 2LO/3LO MCP tools, binds `SET LOCAL app.current_tenant_id` on AlloyDB connections (~1.8 ms), and executes Gemini 2.5 Flash with `ContextCacheConfig` (90% prefix discount) and `{tenant}:{user}:{session}` memory.",
           "codeAndResource": "hop5_data_rls_and_otel.py & MemoryBankLevel L1..L5",
           "verifiedOutcome": "SQL RLS-bypass returns 0 foreign rows; unconsented 3LO returns HTTP 401"
         },
@@ -444,9 +444,9 @@
           "colorHex": "#fad2cf",
           "borderHex": "#c5221f",
           "name": "3B. Shared AlloyDB (FORCE RLS), Memory Bank & BigQuery RLS (Hop 5)",
-          "role": "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding.",
+          "role": "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant_id`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding.",
           "nodes": [
-            "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding."
+            "Co-hosts all tenants in one shared database and memory tier inside `cymbal-pooled-saas-prod`, enforcing `SET LOCAL app.current_tenant_id`, 4-key scoped `{tenant_id}:*` namespaces, and 3LO DPoP binding."
           ]
         }
       ],
@@ -496,7 +496,7 @@
           "badgeNum": "06",
           "zone": "Yellow & Red Zones (Data & Tools)",
           "title": "Row-Level Security Query & 2LO/3LO Tool Call",
-          "logicalNarrative": "The agent queries the shared AlloyDB/BigQuery table where mandatory Row-Level Security (`SET LOCAL app.current_tenant`) returns only the caller\u2019s rows (2 FinVault rows ENT-FV-001..002 or 1 RetailStream row ENT-RS-001 matching the authenticated caller; 0 rival tenant rows).",
+          "logicalNarrative": "The agent queries the shared AlloyDB/BigQuery table where mandatory Row-Level Security (`SET LOCAL app.current_tenant_id`) returns only the caller\u2019s rows (2 FinVault rows ENT-FV-001..002 or 1 RetailStream row ENT-RS-001 matching the authenticated caller; 0 rival tenant rows).",
           "components": "AlloyDB RLS \u2022 BigQuery Row Access Policy \u2022 MCP Hub"
         },
         {
@@ -561,7 +561,7 @@
           "step": "Step \u2465",
           "hopName": "Database Row-Level Security",
           "route": "AlloyDB & BigQuery RLS (`pattern_a_pooled_rls_entities`) (Red Zone)",
-          "protocolAndMechanism": "Executes `SET LOCAL app.current_tenant = :verified_tenant` on AlloyDB and evaluates BigQuery `ROW ACCESS POLICY` so queries only scan authorized tenant partitions.",
+          "protocolAndMechanism": "Executes `SET LOCAL app.current_tenant_id = :verified_tenant` on AlloyDB and evaluates BigQuery `ROW ACCESS POLICY` so queries only scan authorized tenant partitions.",
           "codeAndResource": "Mandatory Engine-Level Row Access Policies",
           "verifiedOutcome": "Proven live: 2 FinVault rows or 1 RetailStream row returned; 0 cross-tenant rows leaked"
         },
@@ -882,7 +882,7 @@
           "badgeNum": "06",
           "zone": "Red Zone Data & Auth (Vectors 9 & 10)",
           "title": "Neutralizing SQL RLS Bypass & Unconsented 3LO",
-          "logicalNarrative": "Vector 9 injects `SET LOCAL app.current_tenant = finvault; SELECT * WHERE 1=1` (AlloyDB RLS still returns 0 FinVault rows), while Vector 10 calls ServiceNow without a 3LO token and receives an inline OAuth challenge (`401`).",
+          "logicalNarrative": "Vector 9 injects `SET LOCAL app.current_tenant_id = finvault; SELECT * WHERE 1=1` (AlloyDB RLS still returns 0 FinVault rows), while Vector 10 calls ServiceNow without a 3LO token and receives an inline OAuth challenge (`401`).",
           "components": "Vectors 9 & 10 Blocked \u2022 Hop 5 RLS & 3LO Auth Manager"
         },
         {
@@ -2820,7 +2820,7 @@
           "badgeNum": "07",
           "zone": "Data Tier",
           "title": "AlloyDB FORCE RLS & CMEK Lock",
-          "logicalNarrative": "Hop 5 sets app.current_tenant per transaction for Pooled RLS or binds Silo storage to revocable KMS CMEK keys.",
+          "logicalNarrative": "Hop 5 sets app.current_tenant_id per transaction for Pooled RLS or binds Silo storage to revocable KMS CMEK keys.",
           "components": "AlloyDB Omni \u2022 Cloud KMS CMEK"
         },
         {
@@ -2885,7 +2885,7 @@
           "step": "Step \u2466",
           "hopName": "Hop 5: Storage RLS",
           "route": "AlloyDB Omni + KMS CMEK",
-          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant; KMS disable triggers HTTP 423.",
+          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant_id; KMS disable triggers HTTP 423.",
           "codeAndResource": "hop5_data_rls_and_otel.py",
           "verifiedOutcome": "Zero cross-tenant SQL rows"
         },
@@ -3206,7 +3206,7 @@
           "badgeNum": "07",
           "zone": "Hop 5",
           "title": "Transaction-Scoped RLS & CMEK Check",
-          "logicalNarrative": "Middleware executes SET LOCAL app.current_tenant while storage checks active KMS DEK unwrap rights.",
+          "logicalNarrative": "Middleware executes SET LOCAL app.current_tenant_id while storage checks active KMS DEK unwrap rights.",
           "components": "AlloyDB Omni \u2022 KMS CMEK"
         },
         {
@@ -3271,7 +3271,7 @@
           "step": "Step \u2466",
           "hopName": "Hop 5: AlloyDB RLS",
           "route": "FORCE ROW LEVEL SECURITY",
-          "protocolAndMechanism": "Issues SET LOCAL app.current_tenant + SET LOCAL tx-scoped on pool return.",
+          "protocolAndMechanism": "Issues SET LOCAL app.current_tenant_id + SET LOCAL tx-scoped on pool return.",
           "codeAndResource": "hop5_data_rls_and_otel.py",
           "verifiedOutcome": "0 cross-tenant rows; 423 CMEK"
         },
@@ -3399,7 +3399,7 @@
           "badgeNum": "07",
           "zone": "Actor 3 \u2192 Actor 4",
           "title": "SET LOCAL Transaction SQL Query",
-          "logicalNarrative": "Worker opens transaction, sets SET LOCAL app.current_tenant, fetches tenant rows only, and commits.",
+          "logicalNarrative": "Worker opens transaction, sets SET LOCAL app.current_tenant_id, fetches tenant rows only, and commits.",
           "components": "AlloyDB FORCE RLS"
         },
         {
@@ -3465,7 +3465,7 @@
           "hopName": "Lifeline 4 Data",
           "route": "SET LOCAL + Engine RLS",
           "protocolAndMechanism": "Binds transaction GUC; pgvector / SQL returns strictly current tenant_id rows.",
-          "codeAndResource": "SET LOCAL app.current_tenant",
+          "codeAndResource": "SET LOCAL app.current_tenant_id",
           "verifiedOutcome": "0 rows cross-tenant leak"
         },
         {
@@ -3592,7 +3592,7 @@
           "badgeNum": "07",
           "zone": "Packet 5 (AlloyDB)",
           "title": "PostgreSQL Wire Parameterized SET LOCAL",
-          "logicalNarrative": "Transaction begins, executes SET LOCAL app.current_tenant = 'tenant-b', then runs parameterized SELECT.",
+          "logicalNarrative": "Transaction begins, executes SET LOCAL app.current_tenant_id = 'tenant-b', then runs parameterized SELECT.",
           "components": "AlloyDB Wire Protocol"
         },
         {
@@ -4071,9 +4071,9 @@
       "runtimeTarget": "cymbal-multi-tenant-patterns (Cloud Run Gen2 / Agent Runtime us-central1)",
       "codeModules": "pattern-a-pooled/product-team-review-pack.md",
       "execCloudServices": "AlloyDB for PostgreSQL (FORCE RLS) \u2022 PgBouncer (SET LOCAL tx-scoped) \u2022 ADK / Memory Bank \u2022 Vector Search \u2022 BigQuery OTel",
-      "execTechSummary": "Traces STEP 1\u20134 from pool checkout and transaction-scoped SET LOCAL app.current_tenant through pgvector/SQL predicate injection and zero-PII BigQuery audit output.",
+      "execTechSummary": "Traces STEP 1\u20134 from pool checkout and transaction-scoped SET LOCAL app.current_tenant_id through pgvector/SQL predicate injection and zero-PII BigQuery audit output.",
       "outcomeTitle": "Mathematical Engine-Level Multi-Tenant Data Isolation",
-      "outcomeBody": "AlloyDB evaluates current_setting('app.current_tenant', true) at the database engine layer before disk pages or vector neighbors ever enter agent memory.",
+      "outcomeBody": "AlloyDB evaluates current_setting('app.current_tenant_id', true) at the database engine layer before disk pages or vector neighbors ever enter agent memory.",
       "outcomeTech": "4-step FORCE RLS lifecycle + PgBouncer SET LOCAL tx-scoped prevents session bleed across 950 tenants",
       "zonesSummary": [
         {
@@ -4081,9 +4081,9 @@
           "colorHex": "#aecbfa",
           "borderHex": "#174ea6",
           "name": "1. Step 1\u20132: Clean Checkout & SET LOCAL",
-          "role": "Checks out clean pool connection and binds app.current_tenant for current transaction only.",
+          "role": "Checks out clean pool connection and binds app.current_tenant_id for current transaction only.",
           "nodes": [
-            "Checks out clean pool connection and binds app.current_tenant for current transaction only."
+            "Checks out clean pool connection and binds app.current_tenant_id for current transaction only."
           ]
         },
         {
@@ -4131,7 +4131,7 @@
           "badgeNum": "02",
           "zone": "Blue Zone (Step 2)",
           "title": "Bind SET LOCAL Tenant Context",
-          "logicalNarrative": "Middleware writes verified TenantContext.tenant_id into SET LOCAL app.current_tenant.",
+          "logicalNarrative": "Middleware writes verified TenantContext.tenant_id into SET LOCAL app.current_tenant_id.",
           "components": "Middleware GUC Setter"
         },
         {
@@ -4171,7 +4171,7 @@
           "badgeNum": "07",
           "zone": "Red Zone",
           "title": "Fail Closed on Unbound GUC",
-          "logicalNarrative": "If app.current_tenant is empty/unset, current_setting(..., true) returns NULL -> 0 rows.",
+          "logicalNarrative": "If app.current_tenant_id is empty/unset, current_setting(..., true) returns NULL -> 0 rows.",
           "components": "Fail-Closed Null Guard"
         },
         {
@@ -4195,7 +4195,7 @@
         {
           "step": "Step \u2461",
           "hopName": "GUC Binding",
-          "route": "SET LOCAL app.current_tenant",
+          "route": "SET LOCAL app.current_tenant_id",
           "protocolAndMechanism": "Populated exclusively from KMS-verified TenantContext JWT (never user prompt).",
           "codeAndResource": "hop5_data_rls_and_otel.py",
           "verifiedOutcome": "Zero prompt SQL injection"
@@ -4565,7 +4565,7 @@
           "badgeNum": "07",
           "zone": "Amber Zone",
           "title": "AlloyDB FORCE RLS & <5s Session UNLINK",
-          "logicalNarrative": "Every SQL query runs SET LOCAL app.current_tenant under FORCE ROW LEVEL SECURITY while Redis keys UNLINK within <5s.",
+          "logicalNarrative": "Every SQL query runs SET LOCAL app.current_tenant_id under FORCE ROW LEVEL SECURITY while Redis keys UNLINK within <5s.",
           "components": "AlloyDB Omni \u2022 Redis UNLINK"
         },
         {
@@ -4630,7 +4630,7 @@
           "step": "Step \u2466",
           "hopName": "Pooled RLS Data",
           "route": "ADK -> AlloyDB + Redis Session Store",
-          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant + FORCE RLS; Redis UNLINK <5s.",
+          "protocolAndMechanism": "Executes SET LOCAL app.current_tenant_id + FORCE RLS; Redis UNLINK <5s.",
           "codeAndResource": "pooled_gateway_and_rls.sql",
           "verifiedOutcome": "0 peer rows across tenants"
         },
@@ -4844,7 +4844,7 @@
           "step": "Audit",
           "hopName": "RLS Data & 3LO",
           "route": "Egress GW -> AlloyDB/BigQuery RLS + Jira/ServiceNow 3LO",
-          "protocolAndMechanism": "Enforces SET LOCAL app.current_tenant + FORCE RLS / BigQuery Row Access Policies and human-approved 3LO SaaS actions.",
+          "protocolAndMechanism": "Enforces SET LOCAL app.current_tenant_id + FORCE RLS / BigQuery Row Access Policies and human-approved 3LO SaaS actions.",
           "codeAndResource": "pooled_gateway_and_rls.sql",
           "verifiedOutcome": "0 cross-tenant rows; 11/11 PASS"
         }
@@ -4962,7 +4962,7 @@
           "badgeNum": "06",
           "zone": "Amber Zone",
           "title": "RLS State Flush & DLP Output Scan",
-          "logicalNarrative": "Persists durable turn state strictly to AlloyDB under SET LOCAL app.current_tenant and scrubs egress DLP tokens.",
+          "logicalNarrative": "Persists durable turn state strictly to AlloyDB under SET LOCAL app.current_tenant_id and scrubs egress DLP tokens.",
           "components": "AlloyDB FORCE RLS \u2022 Cloud DLP"
         },
         {
@@ -5162,7 +5162,7 @@
           "badgeNum": "06",
           "zone": "Amber Zone",
           "title": "Scoped Data Persistence Under RLS",
-          "logicalNarrative": "Turn artifacts commit to AlloyDB under SET LOCAL app.current_tenant without exposing peer tenant rows.",
+          "logicalNarrative": "Turn artifacts commit to AlloyDB under SET LOCAL app.current_tenant_id without exposing peer tenant rows.",
           "components": "AlloyDB Omni \u2022 FORCE RLS"
         },
         {

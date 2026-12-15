@@ -107,14 +107,14 @@ ALTER TABLE tenant_incidents FORCE ROW LEVEL SECURITY;
 
 CREATE POLICY tenant_isolation_read ON tenant_incidents
   AS PERMISSIVE FOR SELECT
-  USING (tenant_id = current_setting('app.current_tenant', true));
+  USING (tenant_id = current_setting('app.current_tenant_id', true));
 
 CREATE POLICY tenant_isolation_write ON tenant_incidents
   AS RESTRICTIVE FOR INSERT
-  WITH CHECK (tenant_id = current_setting('app.current_tenant', true));
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true));
 
 BEGIN;
-  SELECT set_config('app.current_tenant', 'finvault', true);
+  SELECT set_config('app.current_tenant_id', 'finvault', true);
   SELECT entity_id, classification FROM tenant_incidents ORDER BY entity_id;
 COMMIT;
 ```

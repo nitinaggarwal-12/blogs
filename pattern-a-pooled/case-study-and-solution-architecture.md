@@ -57,7 +57,7 @@ flowchart LR
 
     subgraph Data["Hop 5: Data RLS & Audit"]
         AuthMgr["Auth Manager (2LO / 3LO<br/>+ Inline Entra Consent)"]
-        RLS["AlloyDB PostgreSQL RLS<br/>SET LOCAL app.current_tenant"]
+        RLS["AlloyDB PostgreSQL RLS<br/>SET LOCAL app.current_tenant_id"]
         OTel["BigQuery OTel FinOps &<br/>Security Audit Sink"]
     end
 

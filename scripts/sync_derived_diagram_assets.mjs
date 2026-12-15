@@ -48,7 +48,7 @@ function getSvgNaturalRenderDims(svgText, isSlideStatic) {
   const vw = parseFloat(m[1]);
   const vh = parseFloat(m[2]);
   if (!vw || !vh) return { width: 1600, height: 900 };
-  const scale = vw <= 1500 ? 2 : 1;
+  const scale = vw <= 1600 ? 2 : 1;
   return { width: Math.round(vw * scale), height: Math.round(vh * scale) };
 }
 

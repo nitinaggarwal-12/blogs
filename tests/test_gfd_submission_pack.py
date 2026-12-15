@@ -95,7 +95,7 @@ def _build_valid_fixture(root: Path, slug: str = "sample-pack") -> Path:
         "-- Copyright 2026 Google LLC",
         "-- SPDX-License-Identifier: Apache-2.0",
         "BEGIN;",
-        "SELECT set_config('app.current_tenant', 'finvault', true);",
+        "SELECT set_config('app.current_tenant_id', 'finvault', true);",
         "SELECT entity_id, summary FROM incidents ORDER BY entity_id;",
         "COMMIT;",
         "```",

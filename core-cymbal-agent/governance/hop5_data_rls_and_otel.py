@@ -2,7 +2,7 @@
 Hop 5 — Data Plane Row-Level Security (AlloyDB RLS), 2LO/3LO Tool Auth & BigQuery OTel Audit.
 
 Enforces Governance Pillar 2 (2LO/3LO Tool Auth) & Pillar 4 (AlloyDB RLS & BigQuery OTel):
-1. Binds `SET LOCAL app.current_tenant = '<tenant_id>'` on every AlloyDB transaction
+1. Binds `SET LOCAL app.current_tenant_id = '<tenant_id>'` on every AlloyDB transaction
    so PostgreSQL Row-Level Security (RLS) deterministically restricts rows to the active tenant.
 2. Brokers 2LO Implicit Session Passthrough for Cymbal Core Telemetry API and
    3LO OAuth tokens (Google OIDC for FinVault; Microsoft Entra ID with Inline OAuth
@@ -103,7 +103,7 @@ class DataPlaneRLSAndOTel:
 
         meta: Dict[str, object] = {
             "rls_session_tenant": rls_bound_tenant,
-            "rls_session_guc": f"SET LOCAL app.current_tenant = '{rls_bound_tenant}'",
+            "rls_session_guc": f"SET LOCAL app.current_tenant_id = '{rls_bound_tenant}'",
             "attempted_filter": attempted_tenant_filter or rls_bound_tenant,
             "rows_returned": len(visible_rows),
         }
@@ -125,7 +125,7 @@ class DataPlaneRLSAndOTel:
             decision="ALLOW",
             status_code=200,
             detail=(
-                f"Executed `SET LOCAL app.current_tenant = '{rls_bound_tenant}'`. "
+                f"Executed `SET LOCAL app.current_tenant_id = '{rls_bound_tenant}'`. "
                 f"Returned {len(visible_rows)} row(s) matching RLS policy."
             ),
             metadata=meta,
@@ -241,7 +241,7 @@ class DataPlaneRLSAndOTel:
                 "output_tokens": output_tokens,
                 "cogs_usd": 0.0082,
                 "cache_savings_pct": 84.7 if cache_hit else 0.0,
-                "rls_session_guc": f"app.current_tenant={ctx.tenant_id}",
+                "rls_session_guc": f"app.current_tenant_id={ctx.tenant_id}",
                 "kms_key_uri": f"projects/{GCP_PROJECT_ID}/locations/us-west1/keyRings/cymbal-multi-tenant-kr/cryptoKeys/{ctx.tenant_id}-silo-cmek",
                 "verdict": "PASS",
             }

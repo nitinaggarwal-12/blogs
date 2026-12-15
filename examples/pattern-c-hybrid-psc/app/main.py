@@ -212,7 +212,7 @@ def _call_vertex_gemini_backend(tenant: str, role: str, prompt: str) -> dict[str
         "generationConfig": {
             "maxOutputTokens": 512,
             "temperature": 0.1,
-            "thinkingConfig": {"thinkingBudget": 0},
+            "thinkingConfig": {"thinkingLevel": "LOW"},
         },
     }
     headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
@@ -267,8 +267,13 @@ def backend_execute(
     _verify_authenticated_request(request)
     ctx_claims = _verify_ctx_jwt_es256(request.headers.get("x-tenant-context") or "")
     tenant = ctx_claims["tenant_id"]
-    if req.tenant_id and validate_tenant_id(req.tenant_id) != tenant:
-        raise HTTPException(status_code=403, detail="Body tenant_id does not match verified ES256 ctx+jwt.")
+    if req.tenant_id:
+        try:
+            req_tenant = validate_tenant_id(req.tenant_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Invalid tenant_id format.") from exc
+        if req_tenant != tenant:
+            raise HTTPException(status_code=403, detail="Body tenant_id does not match verified ES256 ctx+jwt.")
 
     llm_inference: dict[str, Any] = {"mode": "deterministic_control_plane_proof"}
     if ENABLE_LIVE_GEMINI and req.prompt:
@@ -307,7 +312,12 @@ def route_hybrid_turn(
         raise HTTPException(status_code=403, detail="Target backend URL failed allow-list verification.")
 
     psc_ip = str(route.get("psc_endpoint") or "").strip()
-    use_psc_tunnel = bool(ROUTE_SPOKE_VIA_PSC and psc_ip and target_url == SPOKE_SERVICE_URL)
+    if ROUTE_SPOKE_VIA_PSC and psc_ip and target_url == SPOKE_SERVICE_URL:
+        if not PSC_CONSUMER_IP or psc_ip != PSC_CONSUMER_IP:
+            raise HTTPException(status_code=403, detail="PSC consumer endpoint failed allow-list verification.")
+        use_psc_tunnel = True
+    else:
+        use_psc_tunnel = False
     dispatch_url = f"http://{psc_ip}/v1/backend/execute" if use_psc_tunnel else f"{target_url}/v1/backend/execute"
     transport_mode = "PRIVATE_SERVICE_CONNECT_L7_ILB" if use_psc_tunnel else "AUTHENTICATED_CLOUD_RUN_HTTPS"
 
@@ -358,7 +368,10 @@ def promote_tenant_zero_downtime(
     migration phase the starter runs, so `phases_completed` reports ATOMIC_CUTOVER alone.
     """
     _verify_authenticated_request(request)
-    tenant = validate_tenant_id(req.tenant_id)
+    try:
+        tenant = validate_tenant_id(req.tenant_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid tenant_id format.") from exc
     fs = firestore.Client(project=PROJECT_ID, database=FIRESTORE_DB)
     doc_ref = fs.collection("tenant_routes").document(tenant)
 
@@ -389,7 +402,10 @@ def reset_tenant_to_pool(
 ) -> dict[str, Any]:
     """Atomically reset a tenant route back to Standard Shared Pool so verification runs are 100% idempotent."""
     _verify_authenticated_request(request)
-    tenant = validate_tenant_id(req.tenant_id)
+    try:
+        tenant = validate_tenant_id(req.tenant_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid tenant_id format.") from exc
     fs = firestore.Client(project=PROJECT_ID, database=FIRESTORE_DB)
     doc_ref = fs.collection("tenant_routes").document(tenant)
 

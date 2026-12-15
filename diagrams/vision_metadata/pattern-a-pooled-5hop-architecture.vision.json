@@ -522,8 +522,8 @@
     {
       "id": "chip_db_policy",
       "urlSlug": "OBJ-41-POLICY-TENANT-ISOLATION",
-      "label": "POLICY tenant_isolation USING (tenant_id = current_setting('app.current_tenant'))",
-      "plainTitle": "POLICY tenant_isolation USING (tenant_id = current_setting('app.current_tenant'))",
+      "label": "POLICY tenant_isolation USING (tenant_id = current_setting('app.current_tenant_id'))",
+      "plainTitle": "POLICY tenant_isolation USING (tenant_id = current_setting('app.current_tenant_id'))",
       "zone": "Governance & Footer",
       "x": 642,
       "y": 988,
@@ -534,8 +534,8 @@
     {
       "id": "lbl_db_foot",
       "urlSlug": "OBJ-42-SET-LOCAL-APP-CURRENT-TE",
-      "label": "⑥ SET LOCAL app.current_tenant → each tenant reads only its 2 rows • 0 cross-tenant rows",
-      "plainTitle": "⑥ SET LOCAL app.current_tenant → each tenant reads only its 2 rows • 0 cross-tenant rows",
+      "label": "⑥ SET LOCAL app.current_tenant_id → each tenant reads only its 2 rows • 0 cross-tenant rows",
+      "plainTitle": "⑥ SET LOCAL app.current_tenant_id → each tenant reads only its 2 rows • 0 cross-tenant rows",
       "zone": "Governance & Footer",
       "x": 640,
       "y": 1022,

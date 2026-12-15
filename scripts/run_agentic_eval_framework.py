@@ -860,7 +860,9 @@ EXPECTED_REBUILT_BLOG_DIAGRAMS: Dict[str, Tuple[str, ...]] = {
         "../diagrams/pattern-b-cmek-killswitch-swimlane.svg",
     ),
     "pattern-c-hybrid-psc.md": (
-        "../diagrams/pattern-c-hybrid-psc.svg",
+        "../diagrams/pattern-c-tenant-journey-v7.svg",
+        "../diagrams/pattern-c1-layer-hybrid-v7-topology.svg",
+        "../diagrams/pattern-c2-tier-hybrid-v7-topology.svg",
         "../diagrams/pattern-c-live-tier-promotion-swimlane.svg",
     ),
     "decision-guide-agentic-triad.md": (

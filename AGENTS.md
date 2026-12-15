@@ -22,7 +22,7 @@ Single source of truth for `the `ge-blogs` repository root`.
 
 ## 3. Factual Accuracy & Confidentiality (`Gate U-08`, `U-16`, `F-13`)
 - Cloud HSM is **`FIPS 140-2 Level 3`** (never `FIPS 140-3 HSM`).
-- PostgreSQL RLS GUC is `app.current_tenant` (`set_config('app.current_tenant', ..., true)`). Every table with `AS RESTRICTIVE` policy must also have a `PERMISSIVE` base policy under a `NOBYPASSRLS` role.
+- PostgreSQL RLS GUC is `app.current_tenant_id` (`set_config('app.current_tenant_id', ..., true)`). Every table with `AS RESTRICTIVE` policy must also have a `PERMISSIVE` base policy under a `NOBYPASSRLS` role.
 - WIF/2LO SA IDs use `sha256(...)` (never `md5(...)`).
 - Zero unverified inline latency claims (`0 ms`, `<0.15 ms`, `<8 ms`), zero `gVisor VM` (use `gVisor sandbox`), zero prose em-dashes in `blogs/ws1..ws5*.md`.
 - Public deliverables (`.md`, `.docx`, `.pptx` including `docProps/core.xml`, `.drawio`, `.svg`, UI templates) must contain zero personal emails, personal home paths, internal private load-balancer URLs, or synthetic fixtures.

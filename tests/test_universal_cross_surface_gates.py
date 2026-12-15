@@ -1271,7 +1271,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             rel = fp.relative_to(root)
             for rx, reason in banned_regexes:
                 self.assertNotRegex(txt, rx, f"[Gate U-16] {rel}: {reason}")
-            self.assertNotIn("app.current_tenant_id", txt, f"[Gate U-16] {rel}: SQL GUC mismatch (use app.current_tenant)")
+            self.assertNotRegex(txt, r"\bapp\.current_tenant(?!_id)\b", f"[Gate U-16] {rel}: SQL GUC mismatch (use app.current_tenant_id)")
 
         docx_files = sorted((root / "docs" / "word").glob("*.docx"))
         self.assertGreaterEqual(len(docx_files), 6, "[Gate U-16] expected 6 exported docs/word/*.docx files")
@@ -1282,7 +1282,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             rel = dp.relative_to(root)
             for rx, reason in banned_regexes:
                 self.assertNotRegex(plain, rx, f"[Gate U-16] {rel}: {reason}")
-            self.assertNotIn("app.current_tenant_id", plain, f"[Gate U-16] {rel}: SQL GUC mismatch (use app.current_tenant)")
+            self.assertNotRegex(plain, r"\bapp\.current_tenant(?!_id)\b", f"[Gate U-16] {rel}: SQL GUC mismatch (use app.current_tenant_id)")
             self.assertNotRegex(plain, r"(?i)C2\s+customer-hosted\s+spoke", f"[Gate U-16] {rel}: legacy C2 definition contradicts ws4")
             if dp.name.startswith("decision-guide-"):
                 da1 = plain.find("Axis 1 (Full Silo & Project Sovereignty)")
@@ -1320,7 +1320,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
             _stxt = _sfp.read_text(encoding="utf-8", errors="replace")
             _srel = _sfp.relative_to(root)
             self.assertNotRegex(_stxt, r"(?i)FIPS\s*140-3[^\n<]{0,40}HSM|HSM[^\n<]{0,40}FIPS\s*140-3", f"[Gate U-16] {_srel}: Cloud HSM is FIPS 140-2 Level 3")
-            self.assertNotIn("app.current_tenant_id", _stxt, f"[Gate U-16] {_srel}: use app.current_tenant")
+            self.assertNotRegex(_stxt, r"\bapp\.current_tenant(?!_id)\b", f"[Gate U-16] {_srel}: use app.current_tenant_id")
             self.assertNotRegex(_stxt, r"(?i)(?:<|&lt;)\s*(?:8|0\.15)\s*ms\b", f"[Gate U-16] {_srel}: unverified inline latency")
             self.assertNotRegex(_stxt, r"(?i)\b0\s*ms\b", f"[Gate U-16] {_srel}: unverified 0 ms latency")
         # Ensure ALLOWED_MODELS has zero retired gemini-2.5-* models

@@ -160,12 +160,12 @@ CREATE POLICY silo_docket_base_rls_policy ON regulatory_examination_dockets
   AS PERMISSIVE
   FOR ALL
   USING (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) IN ('compliance_officer', 'sre_admin', 'read_only_analyst')
     AND current_setting('app.current_agent_id', true) = 'cymbal_regulatory_compliance_agent'
   )
   WITH CHECK (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) = 'compliance_officer'
     AND current_setting('app.current_agent_id', true) = 'cymbal_regulatory_compliance_agent'
   );
@@ -175,7 +175,7 @@ CREATE POLICY silo_docket_insert_rbac_policy ON regulatory_examination_dockets
   AS RESTRICTIVE
   FOR INSERT
   WITH CHECK (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) = 'compliance_officer'
     AND current_setting('app.current_agent_id', true) = 'cymbal_regulatory_compliance_agent'
   );
@@ -184,12 +184,12 @@ CREATE POLICY silo_docket_write_rbac_policy ON regulatory_examination_dockets
   AS RESTRICTIVE
   FOR UPDATE
   USING (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) = 'compliance_officer'
     AND current_setting('app.current_agent_id', true) = 'cymbal_regulatory_compliance_agent'
   )
   WITH CHECK (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) = 'compliance_officer'
     AND current_setting('app.current_agent_id', true) = 'cymbal_regulatory_compliance_agent'
   );
@@ -198,7 +198,7 @@ CREATE POLICY silo_docket_delete_rbac_policy ON regulatory_examination_dockets
   AS RESTRICTIVE
   FOR DELETE
   USING (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) = 'compliance_officer'
     AND current_setting('app.current_agent_id', true) = 'cymbal_regulatory_compliance_agent'
   );

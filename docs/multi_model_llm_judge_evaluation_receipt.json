@@ -720,7 +720,7 @@
           "Self-contained, zero-modification Cloud Shell runnable example (deploy.sh, verify.sh, Terraform) that empirically proves row-level tenant isolation and per-tenant HTTP 429 noisy-neighbor bulkheads."
         ],
         "remaining_gaps_or_VERIFY_flags": [
-          "Minor SQL identifier alignment: Blog prose snippet references table `agent_episodic_memory` and session GUC `app.current_tenant_id`, whereas `pooled_gateway_and_rls.sql` defines `cymbal_incidents` and `app.current_tenant` (and omits the `NULLIF(..., '')` wrapper).",
+          "Minor SQL identifier alignment: Blog prose snippet references table `agent_episodic_memory` and session GUC `app.current_tenant_id`, whereas `pooled_gateway_and_rls.sql` defines `cymbal_incidents` and `app.current_tenant_id` (and omits the `NULLIF(..., '')` wrapper).",
           "Minor Terraform starter alignment: Blog prose states `2.6-terraform-starter/main.tf` provisions Memorystore for Valkey, AlloyDB (`pgvector`), and Identity Platform, whereas `2.6-terraform-starter/main.tf` provisions `google_redis_instance` (`REDIS_7_0`) and omits AlloyDB/Identity Platform resources (while the runnable `examples/pattern-a-pooled` intentionally substitutes BigQuery RLS + Firestore for fast 3-minute deployment).",
           "Filename label nuance: `slides/pattern-a-pooled-12slide-master-deck.pptx` contains 8 compiled slides (accurately labeled in prose as the '8-Slide Lean Visual Deck', though the filename retains `12slide`)."
         ]
@@ -821,7 +821,7 @@
           "Self-contained, zero-modification runnable example (`examples/pattern-a-pooled`) with automated `deploy.sh` and `verify.sh` scripts that prove live BEFORE/AFTER BigQuery Row-Level Security and per-tenant HTTP 429 RPM bulkheads."
         ],
         "remaining_gaps_or_VERIFY_flags": [
-          "Minor naming consistency note (non-blocking): The inline blog SQL snippet uses table `agent_episodic_memory` and session variable `app.current_tenant_id`, whereas `pooled_gateway_and_rls.sql` uses table `cymbal_incidents` and session variable `app.current_tenant`. Both are syntactically valid PostgreSQL `FORCE ROW LEVEL SECURITY` implementations."
+          "Minor naming consistency note (non-blocking): The inline blog SQL snippet uses table `agent_episodic_memory` and session variable `app.current_tenant_id`, whereas `pooled_gateway_and_rls.sql` uses table `cymbal_incidents` and session variable `app.current_tenant_id`. Both are syntactically valid PostgreSQL `FORCE ROW LEVEL SECURITY` implementations."
         ]
       }
     },

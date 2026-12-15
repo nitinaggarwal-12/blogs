@@ -4,7 +4,7 @@ Requests verify BYO IdP tokens at ingress, run in isolated Brain and gVisor Hand
 
 2
 00:00:06,000 --> 00:00:12,000
-Binding app.current_tenant with is_local=true under FORCE RLS keeps peer rows invisible even against injected predicates.
+Binding app.current_tenant_id with is_local=true under FORCE RLS keeps peer rows invisible even against injected predicates.
 
 3
 00:00:12,000 --> 00:00:19,000

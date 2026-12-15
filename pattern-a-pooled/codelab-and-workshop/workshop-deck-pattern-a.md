@@ -57,7 +57,7 @@
 
 ## Slide 10: Deep Dive — Hop 5 (AlloyDB RLS, Inline 3LO Consent & BigQuery OTel)
 * **Key Controls**:
-  * `SET LOCAL app.current_tenant = '<tenant_id>'` enforces PostgreSQL Row-Level Security on every transaction.
+  * `SET LOCAL app.current_tenant_id = '<tenant_id>'` enforces PostgreSQL Row-Level Security on every transaction.
   * Auth Manager brokers 2LO Implicit & 3LO OIDC/Entra ID with interactive mid-session consent challenges.
   * BigQuery OpenTelemetry sink tracks per-tenant token usage for FinOps chargeback.
 

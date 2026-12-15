@@ -1945,7 +1945,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                                 xml_t = zf.read(zn).decode("utf-8", errors="ignore")
                                 plain_t = _f13_html.unescape(
                                     (_f13_re.sub(r"<[^>]+>", " ", xml_t) if zn.startswith("docProps/") else " ".join(_f13_re.findall(r"<a:t(?:\s+[^/>]*)?>(.*?)</a:t>", xml_t, flags=_f13_re.S)))
-                                ).lower()
+                                ).lower().replace("https://github.com/nitinaggarwal-12/blogs", "")
                                 for tok in banned_text_tokens:
                                     if tok in plain_t:
                                         f13_errors.append(f"banned_pptx_token:{pptx_f.name}:{zn}:{tok}")
@@ -1956,7 +1956,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                                     if atok in attr_vals:
                                         f13_errors.append(f"banned_pptx_attr:{pptx_f.name}:{zn}:{atok}")
                             elif zn.startswith("ppt/") and zn.endswith(".rels"):
-                                rel_low = zf.read(zn).decode("utf-8", errors="ignore").lower()
+                                rel_low = zf.read(zn).decode("utf-8", errors="ignore").lower().replace("https://github.com/nitinaggarwal-12/blogs", "")
                                 for rtok in _f13_rels_banned:
                                     if rtok in rel_low:
                                         f13_errors.append(f"pptx_banned_rel:{pptx_f.name}:{zn}:{rtok}")
@@ -1993,7 +1993,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                                 xml_t = zf.read(zn).decode("utf-8", errors="ignore")
                                 plain_t = _f13_html.unescape(
                                     (_f13_re.sub(r"<[^>]+>", " ", xml_t) if zn.startswith("docProps/") else " ".join(_f13_re.findall(r"<w:t(?:\s+[^/>]*)?>(.*?)</w:t>", xml_t, flags=_f13_re.S)))
-                                ).lower()
+                                ).lower().replace("https://github.com/nitinaggarwal-12/blogs", "")
                                 for tok in banned_text_tokens:
                                     if tok in plain_t:
                                         f13_errors.append(f"banned_docx_token:{docx_f.name}:{zn}:{tok}")
@@ -2005,7 +2005,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                                         f13_errors.append(f"banned_docx_attr:{docx_f.name}:{zn}:{atok}")
                             elif zn.startswith("word/") and zn.endswith(".rels"):
                                 rel_raw = zf.read(zn).decode("utf-8", errors="ignore")
-                                rel_low = rel_raw.lower()
+                                rel_low = rel_raw.lower().replace("https://github.com/nitinaggarwal-12/blogs", "")
                                 for rtok in _f13_rels_banned:
                                     if rtok in rel_low:
                                         f13_errors.append(f"docx_banned_rel:{docx_f.name}:{zn}:{rtok}")

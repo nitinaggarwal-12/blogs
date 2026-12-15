@@ -53,8 +53,8 @@ CREATE POLICY tenant_isolation_rls_policy ON cymbal_incidents
     AS PERMISSIVE
     FOR ALL
     USING (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
+        NULLIF(current_setting('app.current_tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant_id', true)
         AND NULLIF(current_setting('app.current_user_role', true), '') IS NOT NULL
         AND current_setting('app.current_user_role', true) IN (
             'sre_admin',
@@ -68,8 +68,8 @@ CREATE POLICY tenant_isolation_rls_policy ON cymbal_incidents
         )
     )
     WITH CHECK (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
+        NULLIF(current_setting('app.current_tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant_id', true)
         AND current_setting('app.current_user_role', true) = 'sre_admin'
         AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     );
@@ -79,14 +79,14 @@ CREATE POLICY tenant_incidents_write_rbac_policy ON cymbal_incidents
     AS RESTRICTIVE
     FOR UPDATE
     USING (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
+        NULLIF(current_setting('app.current_tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant_id', true)
         AND current_setting('app.current_user_role', true) = 'sre_admin'
         AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     )
     WITH CHECK (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
+        NULLIF(current_setting('app.current_tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant_id', true)
         AND current_setting('app.current_user_role', true) = 'sre_admin'
         AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     );
@@ -96,8 +96,8 @@ CREATE POLICY tenant_incidents_delete_rbac_policy ON cymbal_incidents
     AS RESTRICTIVE
     FOR DELETE
     USING (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
+        NULLIF(current_setting('app.current_tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant_id', true)
         AND current_setting('app.current_user_role', true) = 'sre_admin'
         AND current_setting('app.current_agent_id', true) = 'cymbal_shared_diagnostic_agent'
     );
@@ -134,8 +134,8 @@ CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
     AS PERMISSIVE
     FOR ALL
     USING (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
+        NULLIF(current_setting('app.current_tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant_id', true)
         AND NULLIF(current_setting('app.current_user_role', true), '') IS NOT NULL
         AND current_setting('app.current_user_role', true) IN (
             'sre_admin',
@@ -149,8 +149,8 @@ CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
         )
     )
     WITH CHECK (
-        NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL
-        AND tenant_id = current_setting('app.current_tenant', true)
+        NULLIF(current_setting('app.current_tenant_id', true), '') IS NOT NULL
+        AND tenant_id = current_setting('app.current_tenant_id', true)
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
         AND current_setting('app.current_agent_id', true) IN (
             'cymbal_shared_diagnostic_agent',
@@ -163,7 +163,7 @@ CREATE POLICY tenant_memory_insert_rbac_policy ON agent_episodic_memory
     AS RESTRICTIVE
     FOR INSERT
     WITH CHECK (
-        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     );
 
@@ -171,11 +171,11 @@ CREATE POLICY tenant_memory_write_rbac_policy ON agent_episodic_memory
     AS RESTRICTIVE
     FOR UPDATE
     USING (
-        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     )
     WITH CHECK (
-        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     );
 
@@ -184,7 +184,7 @@ CREATE POLICY tenant_memory_delete_rbac_policy ON agent_episodic_memory
     AS RESTRICTIVE
     FOR DELETE
     USING (
-        tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+        tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
         AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
     );
 

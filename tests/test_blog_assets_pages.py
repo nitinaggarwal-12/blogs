@@ -189,7 +189,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
                 self.assertEqual(st_img, 200, f"Screenshot HTTP error: {sh['imageUrl']}")
                 self.assertTrue(img_bytes.startswith(b"\x89PNG\r\n\x1a\n"), f"Invalid PNG header: {sh['imageUrl']}")
                 self.assertTrue(
-                    sh["relPath"].startswith("screenshots/verified-cloud-console/"),
+                    sh["relPath"].startswith(("screenshots/verified-cloud-console/", "screenshots/verified-runbooks/")),
                     f"Non-verified screenshot path served in {slug}: {sh['relPath']}",
                 )
                 self.assertTrue(sh.get("verifiedProvenance"), f"Missing verified provenance: {sh['relPath']}")

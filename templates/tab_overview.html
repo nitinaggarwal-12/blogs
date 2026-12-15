@@ -116,7 +116,7 @@
               </div>
               <div class="ov-ds-guarantees">
                 <div class="ov-ds-grow"><span class="ov-ds-gidx">01</span><div class="ov-ds-gbody"><strong>Disaggregated Brain &amp; Hands</strong>: Stateless Cloud Run orchestrators dispatch untrusted scripts to out-of-process per-session <strong>gVisor Agent Sandboxes</strong> (zero standing keys) while sharing a <code>&gt;=4k</code> immutable prefix cache (up to 90% off cached input on supported Gemini models).</div></div>
-                <div class="ov-ds-grow"><span class="ov-ds-gidx">02</span><div class="ov-ds-gbody"><strong>Row-Level Security (RLS) Across 4 Engines</strong>: Enforces transaction-scoped <code>set_config('app.current_tenant', ..., true)</code> under AlloyDB/Cloud SQL <code>FORCE RLS</code>, portable to Spanner FGAC, BigQuery Row Policies, and Firestore.</div></div>
+                <div class="ov-ds-grow"><span class="ov-ds-gidx">02</span><div class="ov-ds-gbody"><strong>Row-Level Security (RLS) Across 4 Engines</strong>: Enforces transaction-scoped <code>set_config('app.current_tenant_id', ..., true)</code> under AlloyDB/Cloud SQL <code>FORCE RLS</code>, portable to Spanner FGAC, BigQuery Row Policies, and Firestore.</div></div>
                 <div class="ov-ds-grow"><span class="ov-ds-gidx">03</span><div class="ov-ds-gbody"><strong>Governed Egress &amp; Redis Bulkheads</strong>: Mandatory <strong>Egress Agent Gateway</strong> enforces Agent Registry CEL, Model Armor, Cloud DLP, AI Gateway routing to Model Garden, and <strong>Memorystore for Redis</strong> per-tenant RPM/TPM throttling (<code>HTTP 429</code>).</div></div>
               </div>
             </div>

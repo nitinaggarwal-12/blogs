@@ -17,7 +17,8 @@ terraform {
 }
 
 locals {
-  spoke_project = var.spoke_project_id != "" ? var.spoke_project_id : var.project_id
+  spoke_project    = var.spoke_project_id != "" ? var.spoke_project_id : var.project_id
+  is_cross_project = local.spoke_project != var.project_id
 }
 
 provider "google" {
@@ -53,6 +54,12 @@ locals {
     var.strict_jwt_tenant_binding ? "iamcredentials.googleapis.com" : "",
   ]))
   apis = setunion(local.base_apis, local.optional_apis)
+  spoke_apis = toset(compact([
+    "compute.googleapis.com",
+    "iam.googleapis.com",
+    "run.googleapis.com",
+    var.enable_live_gemini ? "aiplatform.googleapis.com" : "",
+  ]))
   demo_tenant_sa_specs = {
     finvault     = "fv"
     retailstream = "rs"
@@ -71,6 +78,20 @@ resource "google_project_service" "hub_apis" {
   project            = var.project_id
   service            = each.value
   disable_on_destroy = false
+}
+
+resource "google_project_service" "spoke_apis" {
+  provider           = google.spoke
+  for_each           = local.is_cross_project ? local.spoke_apis : toset([])
+  project            = local.spoke_project
+  service            = each.value
+  disable_on_destroy = false
+}
+
+data "google_project" "spoke" {
+  count      = local.is_cross_project ? 1 : 0
+  provider   = google.spoke
+  project_id = local.spoke_project
 }
 
 # 1. Least-Privilege Service Accounts (Hub Router, Shared Pool, Enterprise Spoke)
@@ -97,6 +118,32 @@ resource "google_project_iam_member" "backend_vertex_user" {
   project = var.project_id
   role    = "roles/aiplatform.user"
   member  = "serviceAccount:${google_service_account.backend_sa.email}"
+}
+
+# Cross-project spoke identity & IAM (no-op when spoke_project_id is empty / equals project_id)
+resource "google_service_account" "spoke_backend_sa" {
+  count        = local.is_cross_project ? 1 : 0
+  provider     = google.spoke
+  project      = local.spoke_project
+  account_id   = "cymbal-hyb-spk-${local.suffix}"
+  display_name = "Cymbal Part 3 Pattern C Cross-Project Spoke Backend SA"
+  depends_on   = [google_project_service.spoke_apis]
+}
+
+resource "google_project_iam_member" "spoke_backend_vertex_user" {
+  count    = local.is_cross_project && var.enable_live_gemini ? 1 : 0
+  provider = google.spoke
+  project  = local.spoke_project
+  role     = "roles/aiplatform.user"
+  member   = "serviceAccount:${google_service_account.spoke_backend_sa[0].email}"
+}
+
+resource "google_project_iam_member" "spoke_run_agent_ar_reader" {
+  count      = local.is_cross_project ? 1 : 0
+  project    = var.project_id
+  role       = "roles/artifactregistry.reader"
+  member     = "serviceAccount:service-${data.google_project.spoke[0].number}@serverless-robot-prod.iam.gserviceaccount.com"
+  depends_on = [google_project_service.spoke_apis]
 }
 
 # 1a. Optional Verified Per-Tenant Caller Service Accounts (for Live STRICT_JWT_TENANT_BINDING=1 Proofs)
@@ -144,11 +191,19 @@ resource "google_kms_crypto_key_iam_member" "backend_kms_public_viewer" {
   member        = "serviceAccount:${google_service_account.backend_sa.email}"
 }
 
+resource "google_kms_crypto_key_iam_member" "spoke_backend_kms_public_viewer" {
+  count         = local.is_cross_project ? 1 : 0
+  crypto_key_id = google_kms_crypto_key.ctx_signer.id
+  role          = "roles/cloudkms.publicKeyViewer"
+  member        = "serviceAccount:${google_service_account.spoke_backend_sa[0].email}"
+}
+
 resource "time_sleep" "wait_for_kms_iam" {
   create_duration = "20s"
   depends_on = [
     google_kms_crypto_key_iam_member.hub_kms_signer,
     google_kms_crypto_key_iam_member.backend_kms_public_viewer,
+    google_kms_crypto_key_iam_member.spoke_backend_kms_public_viewer,
   ]
 }
 
@@ -171,7 +226,7 @@ resource "google_compute_network" "spoke_vpc" {
   provider                = google.spoke
   name                    = "cymbal-patc-spoke-vpc-${local.suffix}"
   auto_create_subnetworks = false
-  depends_on              = [google_project_service.hub_apis]
+  depends_on              = [google_project_service.hub_apis, google_project_service.spoke_apis]
 }
 
 resource "google_compute_subnetwork" "spoke_app_subnet" {
@@ -257,10 +312,14 @@ resource "google_cloud_run_v2_service" "enterprise_spoke" {
   location            = var.region
   ingress             = var.spoke_ingress
   deletion_protection = false
-  depends_on          = [time_sleep.wait_for_kms_iam]
+  depends_on = [
+    time_sleep.wait_for_kms_iam,
+    google_project_service.spoke_apis,
+    google_project_iam_member.spoke_run_agent_ar_reader,
+  ]
 
   template {
-    service_account                  = google_service_account.backend_sa.email
+    service_account                  = local.is_cross_project ? google_service_account.spoke_backend_sa[0].email : google_service_account.backend_sa.email
     execution_environment            = "EXECUTION_ENVIRONMENT_GEN2"
     max_instance_request_concurrency = 1
     containers {
@@ -525,6 +584,10 @@ resource "google_cloud_run_v2_service" "hub_router" {
         value = local.effective_idp_tenant_map_json
       }
       env {
+        name  = "EXPECTED_OIDC_AUDIENCE"
+        value = var.expected_oidc_audience
+      }
+      env {
         name  = "ENABLE_LIVE_GEMINI"
         value = var.enable_live_gemini ? "1" : "0"
       }
@@ -576,8 +639,9 @@ resource "google_monitoring_alert_policy" "hybrid_5xx_alert" {
       comparison      = "COMPARISON_GT"
       threshold_value = 1
       aggregations {
-        alignment_period   = "60s"
-        per_series_aligner = "ALIGN_RATE"
+        alignment_period     = "60s"
+        per_series_aligner   = "ALIGN_DELTA"
+        cross_series_reducer = "REDUCE_SUM"
       }
     }
   }

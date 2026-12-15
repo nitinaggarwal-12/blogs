@@ -36,8 +36,8 @@ SCRATCH_OPS_DIR = Path(os.environ.get("GDOCS_SCRATCH_OPS_DIR", "/tmp/ge_blogs_gd
 GDOCS_BIN = "/google/bin/releases/gemini-agents-gdocs/gdocs"
 GDRIVE_BIN = "/google/bin/releases/gemini-agents-gdrive/gdrive"
 
-PORTAL_BASE = "https://github.com/cloud-ai-fde/ge-blogs"
-GITHUB_BLOB_BASE = "https://github.com/cloud-ai-fde/ge-blogs/blob/main"
+PORTAL_BASE = "https://github.com/nitinaggarwal-12/blogs"
+GITHUB_BLOB_BASE = "https://github.com/nitinaggarwal-12/blogs/blob/main"
 
 DOC_SPECS: List[Dict[str, Any]] = [
     {
@@ -281,9 +281,9 @@ def build_curated_master_compendium_markdown() -> str:
 def sanitize_currency_outside_math(line: str) -> str:
     """Replaces cost-tier ($)/($$)/($$$) and currency $527.0M outside LaTeX math spans."""
     # Replace (`$`), (`$$`), (`$$$`) and ($), ($$), ($$$)
-    line = re.sub(r"\(`?\$\$\$`?\)", "(Tier 3 — Dedicated)", line)
-    line = re.sub(r"\(`?\$\$`?\)", "(Tier 2 — Blended)", line)
-    line = re.sub(r"\(`?\$`?\)", "(Tier 1 — Pooled)", line)
+    line = re.sub(r"\(`?\$\$\$`?\)", "(Tier 3: Dedicated)", line)
+    line = re.sub(r"\(`?\$\$`?\)", "(Tier 2: Blended)", line)
+    line = re.sub(r"\(`?\$`?\)", "(Tier 1: Pooled)", line)
     # Replace currency like $527.0M, $312.5M, $10,000, $149 (a $ followed immediately by a digit)
     line = re.sub(r"\$(\d[\d,.]*[KMBkmb]?)", r"USD \1", line)
     return line
@@ -832,7 +832,8 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
         return 0
     bytes_by_name: Dict[str, bytes] = {}
     sha12_to_bytes: Dict[str, bytes] = {}
-    for p in sorted(vdir.glob("*.png")):
+    extra_proof_dir = ROOT_DIR / "screenshots" / "verified-runbooks" / "pattern-c-live-proofs" / "shots"
+    for p in sorted(list(vdir.glob("*.png")) + (list(extra_proof_dir.glob("*.png")) if extra_proof_dir.is_dir() else [])):
         if p.is_file():
             raw = p.read_bytes()
             bytes_by_name[p.name] = raw
@@ -883,14 +884,23 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
                         if fname.lower() in scope or Path(fname).stem.lower() in scope:
                             target_bytes = fbytes
                             break
-            # 3. Full semantic fallback across all 17 verified GCP Console & Commercial SaaS captures (zero reliance on SHA-256 prose!)
-            if target_bytes is None:
+            # 3. Full semantic fallback across verified GCP Console, Cloud Shell & Commercial SaaS captures (zero reliance on SHA-256 prose!)
+            # Never overwrite architecture diagram figures (Figure 1A/1B/1C/2) with a screenshot via broad substring match.
+            is_arch_fig = bool(re.match(r"^figure\s+[12][a-c]?:", immediate_cap))
+            if target_bytes is None and not is_arch_fig:
                 # Prefer immediate caption + docPr first, then wider surrounding context
                 for sem in (immediate_cap + " " + docpr_text, near_after + " " + docpr_text, ctx):
                     if target_bytes is not None:
                         break
+                    # Part 3 Dec 14 live Cloud Shell proofs (match BEFORE generic PSC / VPC rules!)
+                    if "pc-live-01" in sem or "p3-live-network-two-vpcs-one-way-psc" in sem:
+                        target_bytes = bytes_by_name.get("p3_live_network_two_vpcs_one_way_psc.png")
+                    elif "pc-live-02" in sem or "p3-live-refused-requests" in sem:
+                        target_bytes = bytes_by_name.get("p3_live_refused_requests.png")
+                    elif "pc-live-03" in sem or "p3-live-before-promote-after-and-continuity" in sem:
+                        target_bytes = bytes_by_name.get("p3_live_before_promote_after_and_continuity.png")
                     # Runnable Stack Live Execution Proofs (6 new exec_*.png captures — match BEFORE generic ws1..ws5 rules!)
-                    if ("cymbal-ws1-after-firewall-ba7ddd" in sem) or ("cymbal-ws1-before-unprotected-ba7ddd" in sem) or ("ws1 runnable deployment proof" in sem and "model armor" in sem):
+                    elif ("cymbal-ws1-after-firewall-ba7ddd" in sem) or ("cymbal-ws1-before-unprotected-ba7ddd" in sem) or ("ws1 runnable deployment proof" in sem and "model armor" in sem):
                         target_bytes = bytes_by_name.get("exec_pattern_a_model_armor_templates.png")
                     elif ("all 5 runnable blog stacks deployed live" in sem) or ("all 9 runnable blog cloud run" in sem) or ("all 9 `cymbal-ws1..ws5" in sem) or ("cymbal-ws1..ws5-*" in sem):
                         target_bytes = bytes_by_name.get("exec_all_patterns_cloudrun_services.png")

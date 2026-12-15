@@ -112,3 +112,9 @@ variable "provision_demo_tenant_identities" {
   type        = bool
   default     = true
 }
+
+variable "expected_oidc_audience" {
+  description = "Optional expected OIDC `aud` claim enforced by hub_router (e.g., Hub Router URL or custom ingress domain). Leave empty in sandbox mode so user-credential `gcloud auth print-identity-token` works in verify.sh."
+  type        = string
+  default     = ""
+}

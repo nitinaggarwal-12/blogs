@@ -7,7 +7,7 @@
   "entries": [
     {
       "relFile": "shots/step_01_console_signin_project.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_01_console_signin_project.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_01_console_signin_project.png",
       "capturedAt": "2026-12-12T05:32:13.847Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -41,7 +41,7 @@
     },
     {
       "relFile": "shots/step_02_cloudshell_auth.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_02_cloudshell_auth.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_02_cloudshell_auth.png",
       "capturedAt": "2026-12-14T02:25:41.439Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -75,7 +75,7 @@
     },
     {
       "relFile": "shots/step_03_starter_repo_layout.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_03_starter_repo_layout.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_03_starter_repo_layout.png",
       "capturedAt": "2026-12-14T02:37:32.216Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -109,7 +109,7 @@
     },
     {
       "relFile": "shots/step_04_install_prereqs.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_04_install_prereqs.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_04_install_prereqs.png",
       "capturedAt": "2026-12-14T02:25:48.738Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -143,7 +143,7 @@
     },
     {
       "relFile": "shots/step_05_terraform_config.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_05_terraform_config.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_05_terraform_config.png",
       "capturedAt": "2026-12-14T05:35:49.609Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -177,7 +177,7 @@
     },
     {
       "relFile": "shots/step_06_terraform_validate.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_06_terraform_validate.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_06_terraform_validate.png",
       "capturedAt": "2026-12-14T02:37:41.846Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -211,7 +211,7 @@
     },
     {
       "relFile": "shots/step_07_live_deploy.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_07_live_deploy.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_07_live_deploy.png",
       "capturedAt": "2026-12-14T02:37:47.059Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -245,7 +245,7 @@
     },
     {
       "relFile": "shots/step_08_cloudrun_hybrid_services.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_08_cloudrun_hybrid_services.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_08_cloudrun_hybrid_services.png",
       "capturedAt": "2026-12-12T05:42:39.992Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -279,7 +279,7 @@
     },
     {
       "relFile": "shots/step_09_psc_service_attachment.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_09_psc_service_attachment.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_09_psc_service_attachment.png",
       "capturedAt": "2026-12-12T05:34:32.820Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -313,7 +313,7 @@
     },
     {
       "relFile": "shots/step_10_migration_unit_tests.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_10_migration_unit_tests.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_10_migration_unit_tests.png",
       "capturedAt": "2026-12-14T02:26:07.275Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -347,7 +347,7 @@
     },
     {
       "relFile": "shots/step_11_live_verify.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_11_live_verify.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_11_live_verify.png",
       "capturedAt": "2026-12-14T06:18:39.835Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -381,7 +381,7 @@
     },
     {
       "relFile": "shots/step_12_hub_vpc_before.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_12_hub_vpc_before.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_12_hub_vpc_before.png",
       "capturedAt": "2026-12-12T05:34:39.891Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -415,7 +415,7 @@
     },
     {
       "relFile": "shots/step_13_firestore_cutover.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_13_firestore_cutover.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_13_firestore_cutover.png",
       "capturedAt": "2026-12-12T05:34:50.545Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -449,7 +449,7 @@
     },
     {
       "relFile": "shots/step_14_spoke_vpc_after.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_14_spoke_vpc_after.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_14_spoke_vpc_after.png",
       "capturedAt": "2026-12-12T05:34:57.552Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -483,7 +483,7 @@
     },
     {
       "relFile": "shots/step_15_cloud_logging_cutover.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_15_cloud_logging_cutover.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_15_cloud_logging_cutover.png",
       "capturedAt": "2026-12-12T05:35:09.268Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -517,7 +517,7 @@
     },
     {
       "relFile": "shots/step_16_shared_pool_backend.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_16_shared_pool_backend.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_16_shared_pool_backend.png",
       "capturedAt": "2026-12-12T05:42:46.982Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -551,7 +551,7 @@
     },
     {
       "relFile": "shots/step_17_enterprise_spoke_backend.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_17_enterprise_spoke_backend.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_17_enterprise_spoke_backend.png",
       "capturedAt": "2026-12-12T05:43:01.485Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -585,7 +585,7 @@
     },
     {
       "relFile": "shots/step_18_evals_and_gates.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_18_evals_and_gates.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_18_evals_and_gates.png",
       "capturedAt": "2026-12-14T05:36:04.596Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -619,7 +619,7 @@
     },
     {
       "relFile": "shots/step_19_destroy_and_troubleshoot.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_19_destroy_and_troubleshoot.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_19_destroy_and_troubleshoot.png",
       "capturedAt": "2026-12-14T02:26:47.078Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -653,7 +653,7 @@
     },
     {
       "relFile": "shots/step_20_live_prod_eval_scorecard.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_20_live_prod_eval_scorecard.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_20_live_prod_eval_scorecard.png",
       "capturedAt": "2026-12-14T02:27:13.479Z",
       "captureMethod": "cdp_live",
       "audience": "external",
@@ -687,7 +687,7 @@
     },
     {
       "relFile": "shots/step_21_prod_hardening_kms_monitoring.png",
-      "absPath": "/usr/local/google/home/nitinagga/Documents/blogs/screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_21_prod_hardening_kms_monitoring.png",
+      "absPath": "screenshots/verified-runbooks/pattern-c-hybrid-psc/shots/step_21_prod_hardening_kms_monitoring.png",
       "capturedAt": "2026-12-13T17:46:07.233Z",
       "captureMethod": "cdp_live",
       "audience": "external",

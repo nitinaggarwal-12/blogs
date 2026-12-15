@@ -251,7 +251,7 @@ CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
   AS PERMISSIVE
   FOR ALL
   USING (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) IN (
       'sre_admin', 'compliance_officer', 'read_only_analyst'
     )
@@ -261,7 +261,7 @@ CREATE POLICY tenant_isolation_policy ON agent_episodic_memory
     )
   )
   WITH CHECK (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) IN (
       'sre_admin', 'compliance_officer'
     )
@@ -276,7 +276,7 @@ CREATE POLICY tenant_memory_insert_rbac_policy ON agent_episodic_memory
   AS RESTRICTIVE
   FOR INSERT
   WITH CHECK (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
   );
 
@@ -284,11 +284,11 @@ CREATE POLICY tenant_memory_update_rbac_policy ON agent_episodic_memory
   AS RESTRICTIVE
   FOR UPDATE
   USING (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
   )
   WITH CHECK (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
   );
 
@@ -296,12 +296,12 @@ CREATE POLICY tenant_memory_delete_rbac_policy ON agent_episodic_memory
   AS RESTRICTIVE
   FOR DELETE
   USING (
-    tenant_id = NULLIF(current_setting('app.current_tenant', true), '')
+    tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')
     AND current_setting('app.current_user_role', true) IN ('sre_admin', 'compliance_officer')
   );
 
 BEGIN;
-  SELECT set_config('app.current_tenant', 'finvault', true);
+  SELECT set_config('app.current_tenant_id', 'finvault', true);
   SELECT set_config('app.current_user_role', 'sre_admin', true);
   SELECT set_config('app.current_agent_id', 'cymbal_shared_diagnostic_agent', true);
   SELECT id, content FROM agent_episodic_memory LIMIT 8;

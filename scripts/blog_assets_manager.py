@@ -334,6 +334,42 @@ VERIFIED_CONSOLE_META: Dict[str, Dict[str, str]] = {
         "pattern": "Part 3 · Pattern C Hybrid PSC",
         "liveConsoleUrl": "https://console.cloud.google.com/networking/networks/details/cymbal-pattern-c-finvault-spoke-vpc?project=cymbal-ge-silo-2026",
     },
+    "p3_live_network_two_vpcs_one_way_psc.png": {
+        "proofId": "PC-LIVE-01",
+        "phase": "LIVE",
+        "provider": "Google Cloud Shell",
+        "providerTag": "gcp",
+        "product": "Pattern C Live Proof 1 · Two Isolated VPCs, 0 Peerings & One-Way PSC (/28 NAT in Spoke)",
+        "resourceLabel": "cymbal-patc-hub-vpc-686975 (10.10.0.0/20, /32 EP 10.10.0.2) -> cymbal-patc-spoke-vpc-686975 (/28 NAT 10.140.10.0/28)",
+        "projectOrAccount": "shell.cloud.google.com (14 Dec 2026)",
+        "category": "Live PSC Network Topology Verification",
+        "pattern": "Part 3 · Pattern C Hybrid PSC",
+        "liveConsoleUrl": "https://shell.cloud.google.com/?show=terminal",
+    },
+    "p3_live_refused_requests.png": {
+        "proofId": "PC-LIVE-02",
+        "phase": "LIVE",
+        "provider": "Google Cloud Shell",
+        "providerTag": "gcp",
+        "product": "Pattern C Live Proof 2 · Fail-Closed Routing & 6/6 Refused Requests (Strict Binding On)",
+        "resourceLabel": "6 refused (3 Cloud Run, 2 Hub app, 1 pool app) + 1 allowed same-tenant HTTP 200",
+        "projectOrAccount": "shell.cloud.google.com (14 Dec 2026)",
+        "category": "Live Fail-Closed Auth & Isolation Verification",
+        "pattern": "Part 3 · Pattern C Hybrid PSC",
+        "liveConsoleUrl": "https://shell.cloud.google.com/?show=terminal",
+    },
+    "p3_live_before_promote_after_and_continuity.png": {
+        "proofId": "PC-LIVE-03",
+        "phase": "LIVE",
+        "provider": "Google Cloud Shell",
+        "providerTag": "gcp",
+        "product": "Pattern C Live Proof 3 · Atomic Firestore Route Flip (Before/After) & 10/10 Sequential Turns",
+        "resourceLabel": "retailstream shared_pool (v18) -> ATOMIC_CUTOVER -> enterprise_spoke (v19); 10/10 HTTP 200 (4 pool, 6 spoke)",
+        "projectOrAccount": "shell.cloud.google.com (14 Dec 2026)",
+        "category": "Live Phase 4 Atomic Route Flip Verification",
+        "pattern": "Part 3 · Pattern C Hybrid PSC",
+        "liveConsoleUrl": "https://shell.cloud.google.com/?show=terminal",
+    },
     "saas_01_thoughtspot_liveboard.png": {
         "proofId": "DG-BA-01-BEFORE",
         "pairId": "DG-BA-01",
@@ -953,17 +989,21 @@ def _read_png_dimensions(path: Path) -> Tuple[int, int]:
 
 def _load_verified_provenance_map() -> Dict[str, Dict[str, Any]]:
     out: Dict[str, Dict[str, Any]] = {}
-    prov_path = ROOT_DIR / "screenshots" / "verified-cloud-console" / "screenshot_provenance.json"
-    if not prov_path.is_file():
-        return out
-    try:
-        doc = json.loads(prov_path.read_text(encoding="utf-8"))
-        for entry in doc.get("entries", []):
-            rf = str(entry.get("relFile") or "").strip()
-            if rf:
-                out[Path(rf).name] = entry
-    except Exception:
-        pass
+    prov_paths = (
+        ROOT_DIR / "screenshots" / "verified-cloud-console" / "screenshot_provenance.json",
+        ROOT_DIR / "screenshots" / "verified-runbooks" / "pattern-c-live-proofs" / "screenshot_provenance.json",
+    )
+    for prov_path in prov_paths:
+        if not prov_path.is_file():
+            continue
+        try:
+            doc = json.loads(prov_path.read_text(encoding="utf-8"))
+            for entry in doc.get("entries", []):
+                rf = str(entry.get("relFile") or "").strip()
+                if rf:
+                    out[Path(rf).name] = entry
+        except Exception:
+            pass
     return out
 
 

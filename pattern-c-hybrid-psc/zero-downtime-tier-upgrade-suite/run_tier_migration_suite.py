@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """
-Part 3 (Pattern C).5 — Automated Zero-Downtime Tenant Tier Upgrade Test Suite
-(Pattern C: Dynamic Hybrid Architecture).
+Part 3 (Pattern C) — Local In-Memory Tier Routing & Migration Reference Suite
+(Pattern C: Hybrid Bridge Architecture).
 
-Verifies:
+Exercises the in-memory `PatternCHybridRouterAndMigrator` (does NOT execute live
+AlloyDB dual-writes, concurrent load, or a real GCP PSC cutover; see
+`examples/pattern-c-hybrid-psc/verify.sh` for the live Phase 4 Firestore CAS flip):
 1. Initial Hybrid Routing:
-   - `retailstream` (Standard Tier) routes to `PATTERN_C_HYBRID_POOL` (`https://pooled-mcp.internal.cymbal.example/...`)
+   - `retailstream` (Standard Tier) routes to `PATTERN_C_HYBRID_POOL` (`https://pooled-mcp.internal.cymbal.example`)
      with a MEDIUM (4,000 maxOutputTokens) cap.
-   - `finvault` (Enterprise Tier) routes over Private Service Connect (`https://spoke-psc.internal.cymbal.example/...`)
-     to `PATTERN_C_HYBRID_PSC_SPOKE` (`cymbal-finvault-spoke-prod`) with a HIGH (8,000 maxOutputTokens) budget.
-2. Live Zero-Downtime Tenant Tier Upgrade (`Standard Pool -> Enterprise PSC Spoke`):
-   - Promotes `retailstream` mid-session while continuous synthetic traffic is flowing.
-   - Verifies 0 dropped requests, atomic cutover to `https://retailstream-spoke.internal.cymbal.example/...`,
-     upgraded HIGH (8,000 maxOutputTokens) budget, CMEK binding, and preserved RLS data isolation.
+   - `finvault` (Enterprise Tier) routes to `PATTERN_C_HYBRID_PSC_SPOKE`
+     (`cymbal-finvault-spoke-prod`) with a HIGH (8,000 maxOutputTokens) cap.
+2. Simulated In-Memory Tier Promotion (`Standard Pool -> Enterprise PSC Spoke`):
+   - Copies rows in Python and flips the instance-scoped routing map for `retailstream`
+     to `https://retailstream-spoke.internal.cymbal.example/...` (fixed simulated metrics).
+   - Verifies upgraded HIGH (8,000 maxOutputTokens) cap, CMEK binding, and fail-closed
+     HTTP 403 on an unknown/missing tenant route.
 """
 
 import os

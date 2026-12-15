@@ -8,6 +8,8 @@ cloud_run_ingress          = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
 spoke_ingress              = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
 route_spoke_via_psc        = true
 strict_jwt_tenant_binding  = true
+# Set to your Hub Router URL or custom ingress domain (service-account / IdP tokens only):
+# expected_oidc_audience   = "https://api.cymbal.example.com"
 idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\",\"https://login.microsoftonline.com/retailstream-tenant-guid/v2.0\":\"retailstream\"}"
 enable_live_gemini         = true
 vertex_model               = "gemini-3.5-flash"

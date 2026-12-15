@@ -1037,8 +1037,57 @@ class TestV020TemplateCompliance(unittest.TestCase):
             "psc://",
             "cymbal-ge-silo-2026",
             "egress_psc_target",
+            "/28 consumer",
+            "DPoP thumbprint",
+            "PC-BA-01",
+            "PC-BA-02",
+            "textfields",
+            "10.240.10.0",
+            "10.10.0.50",
+            "docs/internal-guides/",
+            "Memory Bank in Gemini",
+            "gemini-enterprise-agent-platform/scale/sandbox",
+            "/memoryBanks/",
+            "`GSU`",
+            "REPO_URL",
+            "org-only",
+            "repo draft",
+            "companion draft",
         ):
             self.assertNotIn(bad_p3, p3_md, f"blogs/pattern-c-hybrid-psc.md regressed with {bad_p3!r}")
+        for req_p3 in (
+            "pattern-c-tenant-journey-v7.svg",
+            "Gemini platform Sessions",
+            "Gemini platform Memory Bank",
+            "PSC for Google APIs",
+            "vpc-sc",
+            "--nat-ips-per-endpoint=2",
+            'headerName: "X-Client-Cert-SPIFFE"',
+            'headerValue: "{client_cert_spiffe_id}"',
+            "REJECT_INVALID",
+            "reasoningEngines/1234567890",
+            "epoch N + 2",
+            "12 usable IPs; 4 are reserved",
+            "expected_spoke_tenant",
+            "app.current_tenant_id",
+            "app.current_user_id",
+            "GenerateMemories",
+            "ListMemories",
+            "CreateMemory",
+            "PC-LIVE-01",
+            "PC-LIVE-02",
+            "PC-LIVE-03",
+        ):
+            self.assertIn(req_p3, p3_md, f"blogs/pattern-c-hybrid-psc.md missing required fix {req_p3!r}")
+        p3_sql = (ROOT_DIR / "pattern-c-hybrid-psc/solution-implementation/hybrid_spoke_rbac_rls.sql").read_text(encoding="utf-8")
+        self.assertIn("user_id VARCHAR(128) NOT NULL", p3_sql)
+        self.assertIn("app.current_user_id", p3_sql)
+        self.assertIn("app.current_tenant_id", p3_sql)
+        # Prevent nested **bold** inside *italic* captions (gdocs import-md emits literal asterisks)
+        self.assertIsNone(
+            re.search(r"^\*[^*\n][^\n]*\*\*[^\n]*\*$", p3_md, flags=re.M),
+            "blogs/pattern-c-hybrid-psc.md contains nested **bold** inside an *italic* caption line",
+        )
 
         p4_md = (ROOT_DIR / "blogs/decision-guide-agentic-triad.md").read_text(encoding="utf-8")
         for bad_p4 in (
