@@ -43,7 +43,7 @@ variable "cloud_run_ingress" {
 }
 
 variable "spoke_ingress" {
-  description = "Dedicated Enterprise Spoke ingress policy (defaults to INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER so traffic arrives strictly through PSC Regional ILB)."
+  description = "Dedicated Enterprise Spoke ingress policy (defaults to INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER, which blocks direct public run.app calls while allowing internal and external ALBs; set INGRESS_TRAFFIC_INTERNAL_ONLY in production to restrict to internal/VPC-SC and Regional Internal ALB traffic only)."
   type        = string
   default     = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
 

@@ -77,7 +77,7 @@ if ! gcloud artifacts repositories describe "${AR_REPO}" --location="${REGION}" 
 fi
 
 IMAGE_TAG="$(date +%Y%m%d%H%M%S)"
-IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/blog-04-hybrid:${IMAGE_TAG}"
+IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/pattern-c-hybrid:${IMAGE_TAG}"
 
 echo "==> [3/4] Building shared Hub/Pool/Spoke container image: ${IMAGE_URI}"
 if ! gcloud builds submit "${SCRIPT_DIR}/app" --tag="${IMAGE_URI}" --project="${PROJECT_ID}" --quiet; then

@@ -5,7 +5,7 @@
 
 kms_protection_level       = "HSM"
 cloud_run_ingress          = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
-spoke_ingress              = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+spoke_ingress              = "INGRESS_TRAFFIC_INTERNAL_ONLY"
 route_spoke_via_psc        = true
 strict_jwt_tenant_binding  = true
 # Set to your Hub Router URL or custom ingress domain (service-account / IdP tokens only):

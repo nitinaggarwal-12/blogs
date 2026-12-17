@@ -17,7 +17,7 @@
       "googleSlidesPdfUrl": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/export/pdf",
       "webViewLink": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit?usp=drivesdk",
       "runbookSlidesId": "1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s",
-      "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit",
+      "runbookSlidesEditUrl": "https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit?resourcekey=0-AjzzlzWqcb0MobZ-Qm6_fg",
       "runbookSlideCount": 22,
       "syncedAt": "2026-12-14T06:23:21Z",
       "runbookPptxPath": "slides/pattern-a-runbook.pptx"
@@ -152,7 +152,7 @@
       "tab2Path": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
       "tab2Sha256": "207a99ec267cc955137076882aea80cd155e51cbfb03071a200ea869c1eda8b1",
       "tab3Path": "docs/internal-guides/terminology-bible.md",
-      "tab3Sha256": "a74fa40e4a566577c640608f20dfa9430d0181580f15939010987b296352556a"
+      "tab3Sha256": "0e6e7845c681c19ba556c1592d06ebeabbbb0bd8a4192989a5f6cb5deaf00b06"
     },
     "PATTERN_B": {
       "key": "PATTERN_B",
@@ -175,14 +175,14 @@
       "tab2Path": "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
       "tab2Sha256": "405e1450058be64db7c507ffc80c760f243d3878fb36ba895aa5fe0cd6e0520b",
       "tab3Path": "docs/internal-guides/terminology-bible.md",
-      "tab3Sha256": "a74fa40e4a566577c640608f20dfa9430d0181580f15939010987b296352556a"
+      "tab3Sha256": "0e6e7845c681c19ba556c1592d06ebeabbbb0bd8a4192989a5f6cb5deaf00b06"
     },
     "PATTERN_C": {
       "key": "PATTERN_C",
       "title": "Pattern C: Hybrid Bridge - Blog",
       "mdPath": "blogs/pattern-c-hybrid-psc.md",
-      "sha256": "ddd6197a105d31fd8e92f78d7355ef1a05d8681fbd81e5c47198cc0ff270baa2",
-      "sizeBytes": 64191,
+      "sha256": "2bed7666f3bbe30b59bc6228787b1d8b393ebc6880961c42e250fbd804c01ec9",
+      "sizeBytes": 64692,
       "googleDocsId": "1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I",
       "googleDocsEditUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/edit?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I/preview?resourcekey=0-I2qSR0LlhnB9ul1V-gZwPw",
@@ -193,12 +193,12 @@
       "wordDocxPath": "docs/word/pattern-c-hybrid-psc.docx",
       "wordDocxSizeBytes": 3979848,
       "resourceKey": "0-I2qSR0LlhnB9ul1V-gZwPw",
-      "bytes": 64191,
-      "mdSha256": "ddd6197a105d31fd8e92f78d7355ef1a05d8681fbd81e5c47198cc0ff270baa2",
+      "bytes": 64692,
+      "mdSha256": "2bed7666f3bbe30b59bc6228787b1d8b393ebc6880961c42e250fbd804c01ec9",
       "tab2Path": "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md",
-      "tab2Sha256": "02ffb58b4dcb325e24c4ff66bc14aeb0d95b8a8ba8e5e1425b9bb921b0c951fd",
+      "tab2Sha256": "bbd5171ee903fb037e6a37e98b08fa68824379d50dd70119c2d909d2b99983e9",
       "tab3Path": "docs/internal-guides/terminology-bible.md",
-      "tab3Sha256": "a74fa40e4a566577c640608f20dfa9430d0181580f15939010987b296352556a"
+      "tab3Sha256": "0e6e7845c681c19ba556c1592d06ebeabbbb0bd8a4192989a5f6cb5deaf00b06"
     },
     "DECISION_GUIDE": {
       "key": "DECISION_GUIDE",
@@ -221,14 +221,14 @@
       "tab2Path": "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md",
       "tab2Sha256": "883791c107a0a11181b83bfe7980931d721e4fa2be0ba12c889e7478546d1c92",
       "tab3Path": "docs/internal-guides/terminology-bible.md",
-      "tab3Sha256": "a74fa40e4a566577c640608f20dfa9430d0181580f15939010987b296352556a"
+      "tab3Sha256": "0e6e7845c681c19ba556c1592d06ebeabbbb0bd8a4192989a5f6cb5deaf00b06"
     },
     "ALL": {
       "key": "ALL",
       "title": "Multi-Tenant AI - Compendium (Doc)",
       "mdPath": "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
-      "sha256": "4583d15958f2717b2ac734c94da488c52b62d445f3a2b9d39e93033c813b356f",
-      "sizeBytes": 75579,
+      "sha256": "9f02903aa56fb118ee5b30f70aaf3fa3f9c9d430aec50538a05ef4747152d77c",
+      "sizeBytes": 75603,
       "googleDocsId": "150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM",
       "googleDocsEditUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/edit?resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
       "googleDocsPreviewUrl": "https://docs.google.com/document/d/150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM/preview?resourcekey=0-hSujxBUvoiHkoIFajcWeQg",
@@ -239,12 +239,12 @@
       "wordDocxPath": "docs/word/multi-tenant-ai-architecture-guide.docx",
       "wordDocxSizeBytes": 5820661,
       "resourceKey": "0-hSujxBUvoiHkoIFajcWeQg",
-      "bytes": 75579,
-      "mdSha256": "4583d15958f2717b2ac734c94da488c52b62d445f3a2b9d39e93033c813b356f",
+      "bytes": 75603,
+      "mdSha256": "9f02903aa56fb118ee5b30f70aaf3fa3f9c9d430aec50538a05ef4747152d77c",
       "tab2Path": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
       "tab2Sha256": "207a99ec267cc955137076882aea80cd155e51cbfb03071a200ea869c1eda8b1",
       "tab3Path": "docs/internal-guides/terminology-bible.md",
-      "tab3Sha256": "a74fa40e4a566577c640608f20dfa9430d0181580f15939010987b296352556a"
+      "tab3Sha256": "0e6e7845c681c19ba556c1592d06ebeabbbb0bd8a4192989a5f6cb5deaf00b06"
     },
     "ATLAS": {
       "key": "ATLAS",

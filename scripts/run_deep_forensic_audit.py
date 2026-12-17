@@ -1945,7 +1945,7 @@ def run_all_forensic_checks() -> List[Dict[str, object]]:
                                 xml_t = zf.read(zn).decode("utf-8", errors="ignore")
                                 plain_t = _f13_html.unescape(
                                     (_f13_re.sub(r"<[^>]+>", " ", xml_t) if zn.startswith("docProps/") else " ".join(_f13_re.findall(r"<a:t(?:\s+[^/>]*)?>(.*?)</a:t>", xml_t, flags=_f13_re.S)))
-                                ).lower().replace("https://github.com/nitinaggarwal-12/blogs", "")
+                                ).lower().replace("https://github.com/nitinaggarwal-12/blogs", "").replace('gh=github.com/nitinaggarwal-12 git clone "https://$gh/blogs"', "")
                                 for tok in banned_text_tokens:
                                     if tok in plain_t:
                                         f13_errors.append(f"banned_pptx_token:{pptx_f.name}:{zn}:{tok}")

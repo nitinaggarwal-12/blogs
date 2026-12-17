@@ -332,7 +332,7 @@ def _clean_single_note(raw: str, is_lean: bool, idx: int, total: int, twin_lead:
         txt = re.sub(r"\bSlide\s+\d+(?:\s+of\s+\d+)?\b", "this slide", txt, flags=re.I)
         txt = re.sub(r"\bSection\s+\d+\b", "this section", txt, flags=re.I)
         txt = re.sub(r"\bChapter\s+\d+\b", "this segment", txt, flags=re.I)
-        txt = re.sub(r"\bView\s+\d+\b", "this perspective", txt, flags=re.I)
+        txt = re.sub(r"\bView\s+\d+\b(?!\.\d)", "this perspective", txt, flags=re.I)
         txt = re.sub(r"\bTable\s+\d+\b", "this matrix", txt, flags=re.I)
         txt = re.sub(r"\bPillar\s+\d+\b", "this pillar", txt, flags=re.I)
         txt = re.sub(r"\bAppendix\s+[A-Z]\b", "the appendix", txt, flags=re.I)

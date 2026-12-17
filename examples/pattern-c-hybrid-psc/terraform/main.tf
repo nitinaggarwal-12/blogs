@@ -518,7 +518,10 @@ resource "google_cloud_run_v2_service" "hub_router" {
     execution_environment = "EXECUTION_ENVIRONMENT_GEN2"
 
     vpc_access {
-      egress = "PRIVATE_RANGES_ONLY"
+      # When cloud_run_ingress restricts shared_pool away from ALL, route
+      # hub_router -> shared_pool (*.run.app) through the VPC (PGA enabled) so
+      # Cloud Run recognizes the call as internal (private-networking).
+      egress = var.cloud_run_ingress == "INGRESS_TRAFFIC_ALL" ? "PRIVATE_RANGES_ONLY" : "ALL_TRAFFIC"
       network_interfaces {
         network    = google_compute_network.hub_vpc.name
         subnetwork = google_compute_subnetwork.hub_subnet.name

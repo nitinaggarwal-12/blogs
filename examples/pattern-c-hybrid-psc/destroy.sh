@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clean teardown for Blog 4 (Part 3 — Pattern C Dynamic Hybrid)
+# Clean teardown for Part 3 (Pattern C — Dynamic Hybrid)
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export GOOGLE_OAUTH_ACCESS_TOKEN="${GOOGLE_OAUTH_ACCESS_TOKEN:-$(gcloud auth print-access-token 2>/dev/null || true)}"

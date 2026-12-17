@@ -567,6 +567,16 @@ try {
             "CMEK_DENIED",
         )
 
+        # Regression: 'view 10.10.0.0/20' must NOT be rewritten to 'this perspective.10.0.0/20'
+        cidr_sample = (
+            "Open the Hub VPC subnet page to view 10.10.0.0/20 and confirm there's no peering.\n\n"
+            "We'll also inspect the spoke subnet 10.20.0.0/20 and the /28 PSC NAT subnet side by side.\n\n"
+            "That's how you confirm both VPCs stay isolated with a single unidirectional PSC endpoint."
+        )
+        cidr_out = sync360.build_humanized_deck_notes("pattern-c-runbook.pptx", [cidr_sample])[0]
+        self.assertIn("view 10.10.0.0/20", cidr_out)
+        self.assertNotIn("this perspective.10.0.0/20", cidr_out)
+
         pptx_files = sorted((ROOT_DIR / "slides").glob("*.pptx"))
         self.assertGreaterEqual(len(pptx_files), 8, "Expected >= 8 active Option A .pptx files under slides/")
 
@@ -653,6 +663,12 @@ try {
                     notes_texts,
                     f"build_humanized_deck_notes is non-idempotent on {pptx_p.name}",
                 )
+                for n_idx, nt in enumerate(notes_texts, 1):
+                    self.assertNotRegex(
+                        nt,
+                        r"this perspective\.\d",
+                        f"{pptx_p.name} note {n_idx} contains mangled CIDR/version from 'view N' rewrite",
+                    )
 
                 total_contractions = sum(len(contraction_re.findall(t)) for t in notes_texts)
                 self.assertGreaterEqual(

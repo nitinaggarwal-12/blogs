@@ -1,4 +1,4 @@
-"""Pure-Python Pattern C Dynamic Hybrid Router, Atomic Route Cutover & RFC 7515 ES256 ctx+jwt.
+"""Pure-Python Pattern C Dynamic Hybrid Router, Atomic Route Cutover & RFC 7515 / RFC 7518 §3.4 ES256 ctx+jwt.
 
 Scope: this starter executes ONE migration phase, the atomic Firestore route flip
 (ATOMIC_CUTOVER). The data shadow-sync and drain/verify phases described in the Part 3
@@ -44,7 +44,7 @@ def _b64u_decode(val: str) -> bytes:
 
 
 def der_to_p1363_es256(der_sig: bytes) -> bytes:
-    """Convert ASN.1 DER ECDSA P-256 (r, s) signature to 64-byte IEEE P1363 raw r||s per RFC 7515 ES256."""
+    """Convert ASN.1 DER ECDSA P-256 (r, s) signature to 64-byte IEEE P1363 raw r||s per RFC 7515 / RFC 7518 §3.4 ES256."""
     if len(der_sig) < 8 or der_sig[0] != 0x30:
         raise ValueError("Invalid ASN.1 DER ECDSA signature: missing SEQUENCE tag")
     idx = 2 + (der_sig[1] & 0x7F) if (der_sig[1] & 0x80) else 2

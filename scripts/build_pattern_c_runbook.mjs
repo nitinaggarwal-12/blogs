@@ -75,15 +75,19 @@ const STEPS = [
     phase: "SIGN IN & PROJECT",
     title: "Step 01: Sign In to Cloud Console & Pick Project",
     shot: path.join(RB_SHOTS, "step_01_console_signin_project.png"),
-    cmd: "Open:\nhttps://console.cloud.google.com\n\nSelect a billing-enabled\nGoogle Cloud Hub project.",
+    cmdLabel: "CONSOLE NAVIGATION",
+    cmd: "Open Google Cloud Console\nand select a billing-enabled\nHub project.",
+    cmdLinks: [
+      { label: "console.cloud.google.com ↗", url: "https://console.cloud.google.com" },
+    ],
     cards: [
       { h: "1. Sign In", b: "Open console.cloud.google.com in Chrome and select your billing-enabled Hub project." },
       { h: "2. Project Mode", b: "Default runs 2 VPCs in 1 project. Optional SPOKE_PROJECT_ID is not yet live-tested E2E." },
-      { h: "3. Required IAM", b: "Use Owner, or admins for Network, Run, Firestore, KMS, AR, Build, IAM, SA, Monitoring & Vertex." },
+      { h: "3. Required IAM", b: "Owner, or Service Usage, Storage, Network, Run, Firestore, KMS, AR, Build, IAM/SA, Monitoring, Logs & Vertex." },
     ],
     notes: [
       "Let's start by opening the Google Cloud Console in Chrome and picking a project with billing enabled. The starter builds two isolated VPCs inside that single Hub project by default, with no VPC peering between them.",
-      "You can also pass an optional spoke project variable for a two-project layout, though we haven't live-tested cross-project mode end to end yet. If you aren't using the Owner role, grant Service Usage, Compute Network, Cloud Run, Firestore, Cloud KMS, Artifact Registry, Cloud Build, Storage, Service Account Admin and User, Project IAM, Monitoring, and Vertex AI User roles.",
+      "You can also pass an optional spoke project variable for a two-project layout, though we haven't live-tested cross-project mode end to end yet. If you aren't using the Owner role, grant Service Usage, Compute Network, Cloud Run, Firestore, Cloud KMS, Artifact Registry, Cloud Build, Storage, Service Account Admin and User, Project IAM, Monitoring, Logs Viewer, and Vertex AI User roles.",
       "The screenshot shows our demo sandbox dashboard before deployment, including its prior sample spend and the legacy dashboard banner. Once your project is selected, we'll open Cloud Shell next.",
     ],
   },
@@ -93,15 +97,15 @@ const STEPS = [
     phase: "CLOUD SHELL AUTH",
     title: "Step 02: Launch Cloud Shell & Authenticate gcloud",
     shot: path.join(RB_SHOTS, "step_02_cloudshell_auth.png"),
-    cmd: "gcloud auth login\ngcloud config set project \\\n  \"YOUR_PROJECT_ID\"\ngcloud auth \\\n  print-identity-token | wc -c",
+    cmd: "# Skip login if already authed\ngcloud auth login\ngcloud config set project \\\n  \"YOUR_PROJECT_ID\"\ngcloud auth \\\n  print-identity-token | wc -c",
     cards: [
       { h: "1. Open Shell", b: "Click Activate Cloud Shell (>_) at top right, or visit shell.cloud.google.com." },
-      { h: "2. Set Project", b: "Replace YOUR_PROJECT_ID in quotes so bash never treats angle brackets as redirects." },
-      { h: "3. Check Token", b: "Confirm token length exceeds 700 bytes. (Shot shows a post-clone shell from Dec 14.)" },
+      { h: "2. Set Project", b: "Replace YOUR_PROJECT_ID in quotes. Skip gcloud auth login if Cloud Shell is already authed." },
+      { h: "3. Check Token", b: "Confirm token exceeds 700 bytes. (Shot: post-clone shell captured Dec 14.)" },
     ],
     notes: [
       "Next, click the Activate Cloud Shell icon in the top right of the Console, or open shell.cloud.google.com directly. When Cloud Shell prompts you to authorize access, approve it so gcloud can issue tokens.",
-      "Run gcloud auth login, set your active project using quotes around your project ID, and check that your identity token prints more than 700 bytes. That confirms your caller identity is ready for authenticated Cloud Run calls.",
+      "If you're in a fresh local shell or an untrusted temporary Cloud Shell, run gcloud auth login first; otherwise skip straight to setting your active project in quotes. Check that your identity token prints more than 700 bytes so your caller identity is ready for authenticated Cloud Run calls.",
       "One quick transparency note on the screenshot: it's captured inside a previously cloned starter folder on December 14, so the file sizes shown differ slightly from the latest repo commit. You'll clone a fresh copy in the next step.",
     ],
   },
@@ -111,20 +115,20 @@ const STEPS = [
     phase: "CLONE STARTER",
     title: "Step 03: Clone the Starter Repo & Inspect Layout",
     shot: path.join(RB_SHOTS, "step_03_starter_repo_layout.png"),
-    cmd: "git clone \\\n  https://github.com/nitinaggarwal-12/blogs.git\ncd ~/blogs/examples/pattern-c-hybrid-psc",
+    cmd: "GH=github.com/nitinaggarwal-12\ngit clone \"https://$GH/blogs\" \\\n  ~/blogs\ncd ~/blogs/examples\ncd pattern-c-hybrid-psc && ls",
     cmdLinks: [
       { label: "1-Click Cloud Shell (Public) ↗", url: CS_PUBLIC },
       { label: "Org Repo (gh auth login) ↗", url: CS_ORG },
     ],
     cards: [
-      { h: "1. Clone or 1-Click", b: "Clone the public mirror into ~/blogs, or use either 1-click Cloud Shell link on the left." },
-      { h: "2. Check Scripts", b: "Confirm deploy.sh, verify.sh, and destroy.sh sit beside README.md (title updated Dec 15)." },
+      { h: "1. Clone or 1-Click", b: "Clone into ~/blogs, or use 1-click (check Trust repo to keep creds and Terraform state)." },
+      { h: "2. Check Scripts", b: "Confirm deploy.sh, verify.sh, and destroy.sh sit beside README.md (H1 updated Dec 15)." },
       { h: "3. One Shared Image", b: "app/ builds one FastAPI image running hub router, shared pool, and spoke roles." },
     ],
     notes: [
-      "Now let's pull down the Pattern C starter repository into your Cloud Shell home directory and move into the starter folder. You can run the git clone command on the left, or use either clickable Cloud Shell link right below it.",
-      "The public mirror opens with zero sign-in, while the private cloud-ai-fde org repo asks you to run gh auth login once if prompted. Notice the folder path goes through the cloned blogs directory before entering examples.",
-      "Inside, you'll find deploy.sh, verify.sh, destroy.sh, the terraform folder, and one FastAPI app directory shared by all three Cloud Run roles. The screenshot predates the December 15 README heading refresh, which now says Live PSC Route Flip.",
+      "Now let's pull down the Pattern C starter repository into ~/blogs and enter the starter folder. You can run the git clone block on the left, or click either Cloud Shell link right below it.",
+      "Because neither repo is on Google's default allowlist, check Trust repo when prompted so Cloud Shell keeps your credentials and persistent home directory for Terraform state; the private cloud-ai-fde org repo also needs gh auth login once. Since 1-click clones into Cloud Shell's open folder instead of ~/blogs, later steps resolve the repo root with git rev-parse automatically.",
+      "Inside, you'll find deploy.sh, verify.sh, destroy.sh, the terraform folder, and one FastAPI app directory shared by all three Cloud Run roles. The screenshot predates the December 15 README heading refresh, which replaced Zero-Downtime with Live PSC Route Flip.",
     ],
   },
   {
@@ -137,10 +141,10 @@ const STEPS = [
     cards: [
       { h: "1. CLI Tooling", b: "Confirm python3 (3.12+), jq, gcloud, and curl are available on your PATH." },
       { h: "2. Terraform Check", b: "Needs 1.5.0+. If Cloud Shell prints a stub, deploy.sh installs 1.9.8 in ~/.local/bin." },
-      { h: "3. App Packages", b: "Review 9 pinned deps including fastapi, httpx, firestore, google-cloud-kms & cryptography." },
+      { h: "3. App Packages", b: "9 deps (7 exact ==, 2 ranges): fastapi, httpx, firestore, kms & cryptography." },
     ],
     notes: [
-      "Before touching infrastructure, let's check that Python 3.12 or newer, jq, gcloud, and curl are all ready in Cloud Shell. We'll also inspect the nine Python dependencies in requirements.txt.",
+      "Before touching infrastructure, let's check that Python 3.12 or newer, jq, gcloud, and curl are all ready in Cloud Shell. The screenshot shows Python, Terraform, jq, and the nine entries in requirements.txt, with seven exact pins and two version ranges.",
       "Pay attention to the Cloud KMS and cryptography packages alongside FastAPI, httpx, and Firestore. Those let the Hub Router sign asymmetric ES256 tenant context tokens and let backends verify them with the public key alone.",
       "If terraform version prints a Cloud Shell stub instead of a real version, don't worry. Our deploy script automatically downloads pinned Terraform 1.9.8 into your local bin folder, while the config itself requires 1.5.0 or higher.",
     ],
@@ -151,7 +155,7 @@ const STEPS = [
     phase: "IAC REVIEW",
     title: "Step 05: Review Dual-VPC, PSC NAT & Firestore IaC",
     shot: path.join(RB_SHOTS, "step_05_terraform_config.png"),
-    cmd: "grep -nE \\\n  -e 'google_compute_network\"' \\\n  -e 'google_compute_subnetwork\"' \\\n  -e 'ip_cidr_range' \\\n  -e 'PRIVATE_SERVICE_CONNECT' \\\n  -e 'ACCEPT_MANUAL' \\\n  -e 'google_firestore_database\"' \\\n  terraform/main.tf",
+    cmd: "grep -nE \\\n  -e 'compute_network\"' \\\n  -e 'compute_subnetwork\"' \\\n  -e 'ip_cidr_range' \\\n  -e PRIVATE_SERVICE_CONNECT \\\n  -e ACCEPT_MANUAL \\\n  -e 'firestore_database\"' \\\n  terraform/main.tf",
     cards: [
       { h: "1. Two Isolated VPCs", b: "Hub subnet 10.10.0.0/20; Spoke app 10.140.0.0/24 & proxy 10.140.2.0/24. Zero peering." },
       { h: "2. /28 PSC Bridge", b: "Spoke NAT subnet 10.140.10.0/28 with PRIVATE_SERVICE_CONNECT and ACCEPT_MANUAL." },
@@ -160,7 +164,7 @@ const STEPS = [
     notes: [
       "Let's inspect the core network and routing blocks inside terraform/main.tf using a pattern-based grep command. Unlike fixed line numbers, this search stays accurate even after future edits to the file.",
       "You'll see two separate VPCs with zero peering resources: the Hub subnet at 10.10.0.0/20, and the Spoke app, regional managed proxy, and /28 Private Service Connect NAT subnets in the 10.140 range.",
-      "You'll also spot the manual-accept service attachment and the named Firestore database that stores versioned tenant routes. The screenshot shows the same key declarations captured on December 14 before later lines were added.",
+      "You'll also spot the manual-accept service attachment and the named Firestore database that stores versioned tenant routes. The screenshot shows a formatted HCL excerpt from December 14 omitting the proxy subnet and network headers; your grep prints all 13 matching lines.",
     ],
   },
   {
@@ -169,7 +173,7 @@ const STEPS = [
     phase: "IAC VALIDATION",
     title: "Step 06: Initialize & Validate Terraform Config",
     shot: path.join(RB_SHOTS, "step_06_terraform_validate.png"),
-    cmd: "export PATH=\"$HOME/.local/bin:$PATH\"\nterraform -chdir=terraform init\nterraform -chdir=terraform \\\n  validate",
+    cmd: "P=\"$HOME/.local/bin\"\nexport PATH=\"$P:$PATH\"\nterraform -chdir=terraform \\\n  init\nterraform -chdir=terraform \\\n  validate",
     cards: [
       { h: "1. Stub Fallback", b: "If Terraform is still a Cloud Shell stub, skip to Step 07 so deploy.sh installs 1.9.8." },
       { h: "2. Dual Providers", b: "init loads the default Hub provider and aliased google.spoke provider (plus random/time)." },
@@ -189,14 +193,14 @@ const STEPS = [
     shot: path.join(RB_SHOTS, "step_07_live_deploy.png"),
     cmd: "STRICT_JWT_TENANT_BINDING=1 \\\nKMS_PROTECTION_LEVEL=HSM \\\nENABLE_LIVE_GEMINI=1 \\\nENABLE_MONITORING_ALERTS=1 \\\n./deploy.sh",
     cards: [
-      { h: "1. Hardened Flags", b: "Pass all 4 flags (51 resources) so Steps 19-20 pass. Bare ./deploy.sh uses SOFTWARE KMS (39)." },
+      { h: "1. Hardened Flags", b: "Pass all 4 flags (51 resources) so Steps 16, 19 & 20 pass. Bare uses SOFTWARE KMS (39)." },
       { h: "2. Four Stages", b: "Enables APIs, creates AR repo, builds shared image, and applies VPCs, PSC, KMS, DB & Run." },
-      { h: "3. Check Outputs", b: "Shot shows filtered post-deploy outputs and 7 of 51 state lines. Set ALERT_NOTIFICATION_EMAIL for SAs." },
+      { h: "3. Check Outputs", b: "Shot: 8 of 9 outputs & 7 of 51 state lines. SAs must set ALERT_NOTIFICATION_EMAIL (else 50)." },
     ],
     notes: [
       "Here's the key deployment step. Run deploy.sh with all four hardened flags enabled so you get strict JWT tenant binding, a hardware Cloud KMS ES256 key, live Gemini inference, and the Cloud Monitoring 5xx alert policy.",
-      "If you run bare deploy.sh instead, it uses sandbox defaults with software KMS and 39 resources, which means the later strict evaluation and HSM checks won't pass. When running as a service account, also pass an alert notification email variable.",
-      "The script runs four stages: enable APIs, create the Artifact Registry repo, build the shared container image, and apply Terraform. Note that the screenshot shows filtered terraform output and a 7-line excerpt of the 51 state resources after apply finished.",
+      "If you run bare deploy.sh instead, it uses sandbox defaults with software KMS and 39 resources, which means the strict-JWT refusals in Step 16, the Step 19 evaluation, and the Step 20 HSM check won't pass. When running as a service account, also pass an alert notification email variable, otherwise Terraform creates 50 resources without a channel and Step 19 gate E1 fails.",
+      "The script runs four stages: enable APIs, create the Artifact Registry repo, build the shared container image, and apply Terraform. Note that the screenshot shows eight of the nine Terraform outputs and a 7-line excerpt of the 51 state resources after apply finished.",
     ],
   },
   {
@@ -205,7 +209,7 @@ const STEPS = [
     phase: "HUB SECURITY",
     title: "Step 08: Inspect Hub Router Security & Service List",
     shot: path.join(RB_SHOTS, "step_08_cloudrun_hybrid_services.png"),
-    cmd: "gcloud run services list \\\n  --region=us-central1 \\\n  --filter=\"metadata.name~^cymbal-ws4-\"\n\n# Console: Cloud Run ->\n# cymbal-ws4-hub-router-* -> Security",
+    cmd: "F='metadata.name~^cymbal-ws4-'\ngcloud run services list \\\n  --region=us-central1 \\\n  --filter=\"$F\"\n\n# Console: Cloud Run ->\n# hub-router-* -> Security",
     cards: [
       { h: "1. Hub Security Tab", b: "Shot shows cymbal-ws4-hub-router-* Security tab with Require authentication enabled." },
       { h: "2. List All 3", b: "Run the gcloud filter to list hub-router, pool, and spoke (all Gen2; spoke concurrency=1)." },
@@ -225,6 +229,7 @@ const STEPS = [
     phase: "PSC ATTACHMENT",
     title: "Step 09: Inspect PSC Published Service Attachment",
     shot: path.join(RB_SHOTS, "step_09_psc_service_attachment.png"),
+    cmdLabel: "CONSOLE NAVIGATION",
     cmd: "Console -> Network Services\n-> Private Service Connect\n-> Published services\n-> cymbal-patc-spoke-psc-*",
     cards: [
       { h: "1. Manual Accept", b: "Confirm Accept manually and Connected forwarding rules = 1 (NAT IP in use: 1)." },
@@ -243,7 +248,7 @@ const STEPS = [
     phase: "TWO-VPC PROOF",
     title: "Step 10: Verify Two VPCs, CIDRs & Zero Peerings",
     shot: path.join(LP_SHOTS, "p3_live_network_two_vpcs_one_way_psc.png"),
-    cmd: "gcloud compute networks \\\n  subnets list --regions=us-central1\ngcloud compute networks \\\n  peerings list\ngcloud compute forwarding-rules \\\n  list --regions=us-central1",
+    cmd: "R=us-central1\ngcloud compute networks \\\n  subnets list --regions=$R\ngcloud compute networks \\\n  peerings list\ngcloud compute \\\n  forwarding-rules list \\\n  --regions=$R\ngcloud compute \\\n  service-attachments list \\\n  --regions=$R --format=yaml",
     cards: [
       { h: "1. Exact CIDRs", b: "Hub 10.10.0.0/20; Spoke 10.140.0.0/24 app, 10.140.2.0/24 proxy, 10.140.10.0/28 NAT." },
       { h: "2. Zero Peering", b: "VPC peerings = 0, so Hub and Spoke stay isolated with no transitive routing." },
@@ -252,7 +257,7 @@ const STEPS = [
     notes: [
       "Here's the live network proof showing both VPCs side by side in Cloud Shell. The Hub VPC holds 10.10.0.0/20, while the Spoke VPC holds its app, regional managed proxy, and /28 Private Service Connect NAT subnets.",
       "Look at the peering count: it's zero. Traffic crosses strictly from the Hub consumer endpoint at 10.10.0.2 into the Spoke service attachment, which lists an explicit accept-list limit of 10 and status ACCEPTED.",
-      "Because Private Service Connect is unidirectional, a spoke can't initiate connections back into the Hub VPC. This also replaces any ambiguity from the Console Overview tab by printing every CIDR directly.",
+      "Because Private Service Connect is unidirectional, a spoke can't initiate connections back into the Hub VPC. The screenshot formats those live gcloud outputs with capture-script labels; running the four commands on the left prints the full raw tables and service-attachment YAML including the accept list.",
     ],
   },
   {
@@ -261,6 +266,7 @@ const STEPS = [
     phase: "CONSOLE VPC CHECK",
     title: "Step 11: Inspect Hub VPC Overview in Console",
     shot: path.join(RB_SHOTS, "step_12_hub_vpc_before.png"),
+    cmdLabel: "CONSOLE NAVIGATION",
     cmd: "Console -> VPC network\n-> VPC networks\n-> cymbal-patc-hub-vpc-*\n(Open Subnets & Peering tabs)",
     cards: [
       { h: "1. Overview Tab", b: "Confirms custom subnet mode, regional dynamic routing, and MTU 1460 on the Hub VPC." },
@@ -269,7 +275,7 @@ const STEPS = [
     ],
     notes: [
       "If you'd like to cross-check the network in the Console, open VPC networks and click your Hub VPC. The screenshot shows its Overview tab with custom subnet creation, regional dynamic routing, and an MTU of 1460.",
-      "Because the Overview tab doesn't list IP ranges or peerings, click the Subnets tab to view 10.10.0.0/20 and the peering tab to confirm zero peerings. You can inspect the Spoke VPC in the same project right beside it.",
+      "Because the Overview tab doesn't list IP ranges or peerings, click the Subnets tab to inspect 10.10.0.0/20 and the peering tab to confirm zero peerings. You can inspect the Spoke VPC in the same project right beside it.",
       "Remember that in the full Hybrid Bridge design, managed APIs like Gemini platform Memory Bank are reached over VPC Service Controls rather than hosted inside a Spoke VPC. This starter keeps the spoke focused on the private Cloud Run backend.",
     ],
   },
@@ -279,14 +285,14 @@ const STEPS = [
     phase: "IN-MEMORY SUITE",
     title: "Step 12: Run In-Memory Tier Migration Suite (4/4)",
     shot: path.join(RB_SHOTS, "step_10_migration_unit_tests.png"),
-    cmd: "python3 -B \\\n  ~/blogs/pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py",
+    cmd: "(\ncd \"$(git rev-parse \\\n  --show-toplevel)\"\ncd pattern-c-hybrid-psc\nD=zero-downtime-tier-upgrade\ncd \"${D}-suite\"\npython3 -B \\\n  run_tier_migration_suite.py\n)",
     cards: [
       { h: "1. Local Only", b: "In-memory simulation on reference code; does not call your deployed Cloud Run stack." },
       { h: "2. 3-Phase Model", b: "Simulates routing (4k vs 8k budgets) and a 3-phase cutover (blog covers 6 phases)." },
       { h: "3. 403 vs Live 404", b: "Test 4 returns HTTP 403 for a missing route; the live starter returns HTTP 404." },
     ],
     notes: [
-      "Before flipping a live route, let's run the local four-test tier migration suite using its full path from your home directory. That way it works cleanly without changing your current working directory.",
+      "Before flipping a live route, let's run the local tier migration suite inside a subshell rooted via git rev-parse. That way it works for both manual and 1-click clones without changing your current working directory, printing five pass lines across tests 1A, 1B, 2, 3, and 4.",
       "Keep in mind this script is an in-memory simulation against reference policy code, not a call to your deployed stack. It walks through a simplified three-phase model, whereas the companion blog documents the full six-phase production promotion blueprint.",
       "Notice one important distinction on test four: the in-memory suite returns HTTP 403 for a missing tenant route, while the live FastAPI starter returns HTTP 404 when a Firestore route document doesn't exist.",
     ],
@@ -297,7 +303,7 @@ const STEPS = [
     phase: "LIVE ROUTE FLIP",
     title: "Step 13: Run Live ./verify.sh (Pool to Spoke Flip)",
     shot: path.join(RB_SHOTS, "step_11_live_verify.png"),
-    cmd: "cd ~/blogs/examples/pattern-c-hybrid-psc\n./verify.sh",
+    cmd: "cd \"$(git rev-parse \\\n  --show-toplevel)/examples\"\ncd pattern-c-hybrid-psc\n./verify.sh",
     cards: [
       { h: "1. Before & Flip", b: "Resets retailstream to shared_pool, calls Hub URL, then promotes via Firestore CAS." },
       { h: "2. Phase 4 Only", b: "Returns ATOMIC_CUTOVER only (no data migration); 1 shared demo spoke, HTTP to 10.10.0.2." },
@@ -305,7 +311,7 @@ const STEPS = [
     ],
     notes: [
       "Now let's run verify.sh from the starter directory to test the live route flip. It first resets retailstream to the shared pool, runs a turn, posts the promote call, and confirms the same Hub URL now reaches the spoke over Private Service Connect.",
-      "Test four then resets again and sends ten sequential turns from a single client, posting the promote after three turns finish. It's a small sequential continuity check, not a concurrent load test, and it runs only the atomic route flip with no data migration.",
+      "Test four then resets again and sends ten sequential turns from a single client, posting the promote after three turns finish (turn four is already in flight, so four hit pool and six hit spoke). It's a small sequential continuity check, not a concurrent load test, and it runs only the atomic route flip with no data migration.",
       "A fresh first run ends at route version 5 after the two resets and two promotes. The screenshot shows a filtered excerpt from a later re-run ending at version 9.",
     ],
   },
@@ -315,16 +321,17 @@ const STEPS = [
     phase: "PSC TRANSPORT PROOF",
     title: "Step 14: Confirm PSC Transport & 10/10 Continuity",
     shot: path.join(LP_SHOTS, "p3_live_before_promote_after_and_continuity.png"),
-    cmd: "# Paste in Console ->\n# Logging -> Logs Explorer:\nresource.labels.service_name =~ \"^cymbal-ws4-hub-router-\"",
+    cmdLabel: "LOGS EXPLORER QUERY (LQL)",
+    cmd: "-- Console -> Logging ->\n-- Logs Explorer (use --):\nresource.labels.service_name\n  =~ \"^cymbal-ws4-hub-router-\"",
     cards: [
       { h: "1. Transport Switch", b: "BEFORE: Cloud Run HTTPS (pool). AFTER: PSC L7 ILB to 10.10.0.2 (spoke)." },
       { h: "2. Shared Demo Spoke", b: "Both retailstream and finvault hit 10.10.0.2 here; prod assigns 1 spoke per tenant." },
-      { h: "3. 10/10 HTTP 200", b: "Re-run shows pool 4, spoke 6, failed 0, ES256_CLOUD_KMS. Use =~ (not =) in Logs Explorer." },
+      { h: "3. 10/10 HTTP 200", b: "Re-run (v18-v21): pool 4, spoke 6 (turn 4 in flight). LQL uses =~ and -- comments." },
     ],
     notes: [
-      "This live Cloud Shell summary makes the transport switch crystal clear. Before promotion, retailstream runs on the shared pool over authenticated Cloud Run HTTPS; after the atomic cutover, it lands on the enterprise spoke via 10.10.0.2.",
-      "Notice finvault also points to 10.10.0.2 because this starter provisions one shared demo spoke over plain HTTP. In production, each enterprise tenant gets its own spoke, private Cloud DNS HTTPS with mutual TLS, and a tenant match check.",
-      "To inspect the matching dispatch entries in Cloud Logging, use the regex operator shown on the left rather than an equals sign with a wildcard. Cloud Logging's equals operator doesn't expand asterisks and would return zero rows.",
+      "This formatted live Cloud Shell capture (from a later re-run at route versions 18 through 21) summarizes the HTTP responses. Before promotion, retailstream runs on the shared pool over authenticated Cloud Run HTTPS; after the atomic cutover, it lands on the enterprise spoke via 10.10.0.2, with turn four already in flight during the flip.",
+      "You'll notice finvault also points to 10.10.0.2 because this starter provisions one shared demo spoke over plain HTTP. In production, each enterprise tenant gets its own spoke, private Cloud DNS HTTPS with frontend mutual TLS or a Hub workload JWT, and a tenant match check.",
+      "To inspect matching Cloud Run request logs and httpx dispatch lines in Logs Explorer, paste the query on the left. Logging Query Language uses double-dash comments and the regex operator rather than an equals sign with a wildcard.",
     ],
   },
   {
@@ -333,7 +340,8 @@ const STEPS = [
     phase: "ROUTING RECORD",
     title: "Step 15: Inspect Firestore Routing Record",
     shot: path.join(RB_SHOTS, "step_13_firestore_cutover.png"),
-    cmd: "Console -> Firestore\n-> Databases\n-> cymbal-hybrid-router-*\n-> tenant_routes -> retailstream",
+    cmdLabel: "CONSOLE NAVIGATION",
+    cmd: "Console -> Firestore\n-> Databases\n-> cymbal-hybrid-router-*\n-> tenant_routes\n-> retailstream",
     cards: [
       { h: "1. Promoted State", b: "Verify tier=ENTERPRISE, PATTERN_C_HYBRID_PSC_SPOKE, and ACTIVE_SPOKE." },
       { h: "2. URL vs PSC IP", b: "target_url holds the run.app OIDC audience; Hub dials psc_endpoint (10.10.0.2)." },
@@ -351,7 +359,7 @@ const STEPS = [
     phase: "6/6 REFUSAL PROOF",
     title: "Step 16: Verify 6/6 Refused Requests & Spoke 404",
     shot: path.join(LP_SHOTS, "p3_live_refused_requests.png"),
-    cmd: "SPOKE_URL=$(gcloud run services list \\\n  --region=us-central1 \\\n  --filter=\"metadata.name~^cymbal-ws4-spoke-\" \\\n  --format=\"value(status.url)\")\ncurl -s -o /dev/null -w \"%{http_code}\\n\" \\\n  \"${SPOKE_URL}/health\"\n# Expect: 404",
+    cmd: "F='metadata.name~^cymbal-ws4-'\nU=$(gcloud run services list \\\n  --region=us-central1 \\\n  --filter=\"${F}spoke-\" \\\n  --limit=1 \\\n  --format='value(status.url)')\ncurl -s -o /dev/null \\\n  -w \"%{http_code}\\n\" \\\n  \"${U}/health\" # Expect: 404\n# Hub probes run in Step 19",
     cards: [
       { h: "1. Four HTTP 403s", b: "Blocks missing token, spoofed body tenant, unmapped caller, and tenant->pool direct." },
       { h: "2. Pool HTTP 401", b: "Operator calling pool directly without signed ctx+jwt is rejected (Malformed ES256)." },
@@ -359,8 +367,8 @@ const STEPS = [
     ],
     notes: [
       "Here's where we verify that every unauthorized path fails closed on the hardened stack. Four calls return HTTP 403: no bearer token, a retailstream caller spoofing finvault in the body, a signed-in caller with no tenant mapping, and a tenant calling the pool directly.",
-      "When the deploying operator calls the pool directly without a signed tenant context header, the pool app rejects it with HTTP 401. And calling the spoke's public run.app URL returns HTTP 404 because ingress is restricted to the internal load balancer.",
-      "Meanwhile, the same retailstream caller asking for its own tenant through the Hub receives HTTP 200. Check the quick curl probe on the left to confirm your spoke returns 404 from outside the VPC.",
+      "When the deploying operator calls the pool directly without a signed tenant context header, the pool app rejects it with HTTP 401. And calling the spoke's public run.app URL returns HTTP 404 because ingress uses internal-and-cloud-load-balancing, which blocks direct public run.app calls (tighten to internal-only in production to exclude external ALBs too).",
+      "Meanwhile, the same retailstream caller asking for its own tenant through the Hub receives HTTP 200. The command on the left runs the public-spoke 404 probe (1 of 6); Step 19 automates the unauthenticated, forged-JWT, unmapped-caller, and body-spoof probes, while the two direct-pool checks use standalone curl calls and the screenshot shows a formatted live capture of all six.",
     ],
   },
 
@@ -371,16 +379,16 @@ const STEPS = [
     phase: "BACKEND SECURITY",
     title: "Step 17: Inspect Shared Pool Backend Security",
     shot: path.join(RB_SHOTS, "step_16_shared_pool_backend.png"),
-    cmd: "POOL_SVC=$(gcloud run services list \\\n  --region=us-central1 \\\n  --filter=\"metadata.name~^cymbal-ws4-pool-\" \\\n  --format=\"value(metadata.name)\")\ngcloud run services get-iam-policy \\\n  \"${POOL_SVC}\" --region=us-central1",
+    cmd: "F='metadata.name~^cymbal-ws4-'\nM='value(metadata.name)'\nS=$(gcloud run services list \\\n  --region=us-central1 \\\n  --filter=\"${F}pool-\" \\\n  --limit=1 --format=\"$M\")\ngcloud run services \\\n  get-iam-policy \"$S\" \\\n  --region=us-central1",
     cards: [
       { h: "1. Auth Required", b: "Security tab confirms Require authentication is enabled on the shared pool service." },
-      { h: "2. Shared Backend SA", b: "In single-project mode, Pool and Spoke share cymbal-hyb-bkn-* (publicKeyViewer only)." },
-      { h: "3. Invoker IAM Note", b: "deploy.sh grants run.invoker to Hub Router AND the operator; revoke operator in prod." },
+      { h: "2. Shared Backend SA", b: "Pool & Spoke share cymbal-hyb-bkn-*: KMS publicKeyViewer only (+ aiplatform.user)." },
+      { h: "3. Invoker IAM Note", b: "Terraform grants Hub Router; deploy.sh also grants operator (revoke operator in prod)." },
     ],
     notes: [
-      "Now let's inspect the Shared Pool service's Security tab in Cloud Run. It confirms Require authentication is active, blocking anonymous callers at the Cloud Run edge.",
-      "In single-project mode, both the Shared Pool and the Enterprise Spoke run under the same backend service account, which holds only public key viewer access on Cloud KMS. Passing a separate spoke project creates a dedicated spoke service account.",
-      "Be accurate about invoker IAM: deploy.sh grants Cloud Run invoker to both the Hub Router and the deploying operator for testing, which is why the operator reached the pool's 401 check in Step 16. Revoke operator invoker access in production, and run get-iam-policy to view bindings since this tab doesn't list them.",
+      "Now let's inspect the Shared Pool service's Security tab in Cloud Run. It confirms Require authentication is active, blocking anonymous callers at the Cloud Run edge (note ingress defaults to all traffic in sandbox mode).",
+      "In single-project mode, both the Shared Pool and the Enterprise Spoke run under the same backend service account. On Cloud KMS it holds only public key viewer access, plus Vertex AI User on the project when live Gemini is enabled; passing a separate spoke project creates a dedicated spoke service account.",
+      "Be accurate about invoker IAM: Terraform grants Cloud Run invoker to the Hub Router, and deploy.sh also grants it to the deploying operator for testing, which is why the operator reached the pool's 401 check in Step 16. Revoke operator invoker access in production, and run get-iam-policy to inspect bindings since this tab doesn't list them.",
     ],
   },
   {
@@ -389,15 +397,15 @@ const STEPS = [
     phase: "UNIT & AEF CORE",
     title: "Step 18: Run Local Unit & AEF Core Checks",
     shot: path.join(RB_SHOTS, "step_18_evals_and_gates.png"),
-    cmd: "cd ~/blogs\npython3 -B -m unittest \\\n  tests/test_runnable_blog_examples.py\npython3 -B \\\n  scripts/run_agentic_eval_framework.py \\\n  --mode core",
+    cmd: "cd \"$(git rev-parse \\\n  --show-toplevel)\"\nT=test_runnable_blog_examples\npython3 -B -m unittest \\\n  \"tests/${T}.py\"\nE=run_agentic_eval_framework\npython3 -B \"scripts/${E}.py\" \\\n  --mode core",
     cards: [
       { h: "1. Starter Tests", b: "Checks ctx+jwt forwarding, OIDC verification, and non-root container configs (8/8)." },
       { h: "2. In-Process AEF", b: "Replays 24 trajectories x5 and 22 red-team probes on local reference policy code." },
       { h: "3. Live /health Note", b: "Only the shot's final /health curl is live (4 of 5 OWASP headers shown). Step 19 is live." },
     ],
     notes: [
-      "Switch to the repo root at ~/blogs and run the starter unit test suite plus the Agentic Evaluation Framework in core mode. Both checks run locally inside Cloud Shell and don't call your deployed Cloud Run services or a live model.",
-      "The unit tests cover context token forwarding, OIDC checks, and non-root Dockerfiles. Core mode replays 24 scripted trajectories five times and 22 red-team probes against the repository's reference policy code.",
+      "Switch to the repo root with git rev-parse and run the starter unit test suite plus the Agentic Evaluation Framework in core mode. Both checks run locally inside Cloud Shell and don't call your deployed Cloud Run services or a live model.",
+      "The unit tests cover context token forwarding, OIDC checks, and non-root Dockerfiles. Core mode replays 24 scripted trajectories five times and 22 red-team probes against the repository's reference policy code and an ephemeral local loopback server.",
       "The final block in the screenshot is a separate live curl against the Hub's health endpoint, showing four of the five OWASP response headers with permissions-policy omitted from that excerpt. Live end-to-end evaluations run next in Step 19.",
     ],
   },
@@ -407,14 +415,14 @@ const STEPS = [
     phase: "E1-E5 SCORECARD",
     title: "Step 19: Run Live E1-E5 Production Evals",
     shot: path.join(RB_SHOTS, "step_20_live_prod_eval_scorecard.png"),
-    cmd: "cd ~/blogs\npython3 -B \\\n  scripts/eval_live_deployment.py \\\n  --stack pattern-c-hybrid-psc \\\n  --require-prod-posture \\\n  --allow-sandbox-ingress \\\n  --with-llm-judge",
+    cmd: "cd \"$(git rev-parse \\\n  --show-toplevel)\"\nS=eval_live_deployment.py\npython3 -B \"scripts/$S\" \\\n  --stack \\\n  pattern-c-hybrid-psc \\\n  --require-prod-posture \\\n  --allow-sandbox-ingress \\\n  --with-llm-judge",
     cards: [
       { h: "1. E1-E2 Posture", b: "Requires Step 07 flags: checks OWASP 5/5, strict JWT spoof 403, HSM & PSC routing." },
       { h: "2. E3-E4 Scope", b: "E3 measures n=5 samples (shot predates thinkingLevel=LOW). E4 scans reply for SSN regex." },
       { h: "3. E5 LLM Judge", b: "Calls gemini-3.1-pro-preview (falls back to gemini-3.5-flash-lite if unavailable)." },
     ],
     notes: [
-      "Still from ~/blogs, let's run the live deployment evaluator with production posture and the LLM judge enabled. This requires all four hardened flags from Step 07, otherwise E1 fails and E5 is skipped.",
+      "Still from the repo root, let's run the live deployment evaluator with production posture and the LLM judge enabled. This requires all four hardened flags from Step 07 (plus an alert email if running as a service account), otherwise E1 fails and E5 is skipped.",
       "Keep the exact scope of each gate in mind. E3 collects five live samples, so p95 equals the slowest sample, and this December 14 screenshot predates the later switch to low thinking level. E4 runs an SSN regex check on the model reply rather than querying Cloud Run audit logs.",
       "E5 requests Gemini 3.1 Pro Preview as an orthogonal judge and falls back to Gemini 3.5 Flash Lite if that endpoint is unavailable. Notice we run this before teardown so your stack is still live.",
     ],
@@ -425,16 +433,16 @@ const STEPS = [
     phase: "SIGNING CUSTODY",
     title: "Step 20: Verify KMS HSM Key, IAM & Hub Posture",
     shot: path.join(LP_SHOTS, "p3_live_kms_signing_key_and_iam.png"),
-    cmd: "cd ~/blogs/examples/pattern-c-hybrid-psc\nKV=$(terraform -chdir=terraform \\\n  output -raw kms_signing_key_version)\ngcloud kms keys get-iam-policy \\\n  \"${KV%/cryptoKeyVersions/*}\"\n# Also: Console -> Monitoring -> Alerting",
+    cmd: "PATH=\"$HOME/.local/bin:$PATH\"\ncd \"$(git rev-parse \\\n  --show-toplevel)/examples\"\ncd pattern-c-hybrid-psc\nKV=$(terraform \\\n  -chdir=terraform output \\\n  -raw kms_signing_key_version)\nK=\"${KV%/cryptoKeyVersions/*}\"\ngcloud kms keys \\\n  get-iam-policy \"$K\"",
     cards: [
       { h: "1. FIPS 140-2 L3 HSM", b: "ctx-jwt-es256-hsm uses EC_SIGN_P256_SHA256, protection HSM, state ENABLED." },
-      { h: "2. Split Key IAM", b: "Hub SA holds signerVerifier; Pool & Spoke SA holds publicKeyViewer only." },
-      { h: "3. /health & Alerts", b: "Confirms strict_jwt=true, route_spoke_via_psc=true. Check 5xx alert in Console (not shown)." },
+      { h: "2. Split Key IAM", b: "On KMS, Hub SA holds signerVerifier; Pool & Spoke SA holds publicKeyViewer only." },
+      { h: "3. /health & Alerts", b: "strict_jwt_tenant_binding & route_spoke_via_psc = true. Check 5xx alert in Console." },
     ],
     notes: [
-      "Now let's verify asymmetric key custody and live Hub posture in one view. The screenshot shows our Cloud KMS key version using ECDSA P-256 SHA-256 at FIPS 140-2 Level 3 HSM protection, in the ENABLED state.",
-      "Under the key's IAM policy, only the Hub Router service account holds signerVerifier, while the backend service account used by Pool and Spoke holds publicKeyViewer alone. Neither backend can forge a tenant context token.",
-      "The Hub health block also confirms strict JWT binding, PSC routing, live Gemini, and sandbox-open Hub ingress. Open Console, Monitoring, and Alerting separately to verify your 5xx alert policy and email channel, since that screen isn't shown here.",
+      "Now let's verify asymmetric key custody and live Hub posture in one view. Prepending your local bin folder to PATH ensures terraform works even if you skipped Step 06; the formatted screenshot shows our Cloud KMS key version using ECDSA P-256 SHA-256 at FIPS 140-2 Level 3 HSM protection, in the ENABLED state.",
+      "Under the key's IAM policy, only the Hub Router service account holds signerVerifier, while the backend service account used by Pool and Spoke holds publicKeyViewer alone. Neither backend can forge a tenant context token; you can also run gcloud kms keys versions describe on KV to inspect version metadata.",
+      "The Hub health block also confirms strict JWT tenant binding, PSC routing, live Gemini, and sandbox-open Hub ingress. Open Console, Monitoring, and Alerting separately to verify your 5xx alert policy and email channel, since that screen isn't shown here.",
     ],
   },
   {
@@ -443,15 +451,15 @@ const STEPS = [
     phase: "CLEANUP & NEXT",
     title: "Step 21: Tear Down Stack & Next Steps",
     shot: path.join(RB_SHOTS, "step_19_destroy_and_troubleshoot.png"),
-    cmd: "cd ~/blogs/examples/pattern-c-hybrid-psc\n./destroy.sh\n# Add SPOKE_PROJECT_ID=... if used\n# Then destroy HSM key version!",
+    cmd: "PATH=\"$HOME/.local/bin:$PATH\"\ncd \"$(git rev-parse \\\n  --show-toplevel)/examples\"\ncd pattern-c-hybrid-psc\nKV=$(terraform \\\n  -chdir=terraform output \\\n  -raw kms_signing_key_version)\n./destroy.sh\ngcloud kms keys versions \\\n  describe \"$KV\"",
     cards: [
-      { h: "1. HSM Billing Note", b: "Runs terraform destroy -auto-approve. AR repo & KMS ring stay; destroy HSM key versions!" },
+      { h: "1. KMS & AR Cleanup", b: "Auto-schedules KMS v1 destruction (billed during 30d wait until DESTROYED). AR repo stays." },
       { h: "2. Common Fixes", b: "404 missing tenant -> seed tenant_routes. 403 -> JWT/IAM mismatch. PSC -> accept list." },
-      { h: "3. Next in Series", b: "Next: Pattern B (Dedicated Silo, upcoming) or the companion Decision Guide. (Shot: cat.)" },
+      { h: "3. Next in Series", b: "Next: Pattern B (Silo, upcoming) or Decision Guide. Shot shows destroy.sh via cat." },
     ],
     notes: [
-      "Last, once you've finished every check, we'll return to the starter folder and run destroy.sh to remove the Cloud Run services, PSC endpoint, service attachment, load balancer, VPCs, and Firestore database. Pass your spoke project ID too if you deployed across two projects.",
-      "Remember that destroy.sh runs with auto-approve, and it leaves behind the Artifact Registry repo plus the Cloud KMS key ring, key, and version. Schedule destruction of the HSM key version so HSM billing stops; the screenshot shows the script contents via cat rather than a live destroy run.",
+      "Last, once you've finished every check, we'll save the KMS key version path before clearing state, then run destroy.sh with auto-approve to remove the Cloud Run services, PSC endpoint, service attachment, load balancer, VPCs, and Firestore database. Pass your spoke project ID too if you deployed across two projects.",
+      "Terraform automatically schedules the KMS key version for destruction, which you confirm with the describe command right after. It stays billed during the default 30-day wait until it reaches DESTROYED, after which you can optionally delete the version, key, and key ring; also delete the cymbal-ge-examples Artifact Registry repo manually if unused. The screenshot shows an earlier cat of destroy.sh rather than a live destroy run.",
       "If you hit issues earlier, HTTP 404 means a missing tenant route, while HTTP 403 signals a JWT claim mismatch or IAM denial. From here, continue to Pattern B Dedicated Silo for strict sovereign isolation, or open the companion Decision Guide. Thanks for watching.",
     ],
   },
@@ -485,18 +493,18 @@ const DIVIDERS = {
     notes: [
       "Welcome to Gate three, our final verification and cleanup phase. You'll inspect the Shared Pool's IAM settings, run the local unit and evaluation suites, and execute the live E1 through E5 scorecard.",
       "Then you'll verify Cloud KMS HSM key custody and the Hub health posture to confirm only the Hub Router can sign tenant context tokens. Every check runs while the stack is still online.",
-      "Finally, Step 21 walks through teardown last so you don't delete resources early, including how to destroy the HSM key version to stop ongoing billing.",
+      "Finally, Step 21 walks through teardown last so you don't delete resources early, and verifies the HSM key version enters scheduled destruction for its 30-day wait window.",
     ],
   },
 };
 
-function addFooter(slide, slideNum, total, leftX = 0.30) {
+function addFooter(slide, slideNum, total, leftX = 0.30, rightEdge = 9.70) {
   slide.addText(CFG.footer, {
     x: leftX, y: 5.30, w: 7.40 - leftX, h: 0.24,
     fontFace: "Arial", fontSize: 8.5, color: MUTED, valign: "middle", margin: 0,
   });
   slide.addText(`${String(slideNum).padStart(2, "0")} / ${total}`, {
-    x: 8.55, y: 5.30, w: 1.15, h: 0.24, align: "right",
+    x: rightEdge - 1.15, y: 5.30, w: 1.15, h: 0.24, align: "right",
     fontFace: "Arial", fontSize: 8.5, bold: true, color: CFG.accent, valign: "middle", margin: 0,
   });
 }
@@ -570,14 +578,10 @@ for i, (rn, cn) in enumerate(zip(raw_notes, cleaned), 1):
     assert "multi-cloud red-team" not in cn, f"Slide {i} got fake red-team padding!"
     for pad in s360.PADDING_POOL:
         assert pad not in cn, f"Slide {i} got PADDING_POOL: {pad[:60]}"
-    if rn != cn:
-        print(f"  [note diff S{i:02d}] raw_len={len(rn)} clean_len={len(cn)}")
-        # Show first diff snippet
-        for a, b in zip(rn.split("\\n\\n"), cn.split("\\n\\n")):
-            if a != b:
-                print(f"    RAW: {a[:140]}")
-                print(f"    CLN: {b[:140]}")
-                break
+    rn_norm = re.sub(r"\\s+", " ", rn).strip()
+    cn_norm = re.sub(r"\\s+", " ", cn).strip()
+    if rn_norm != cn_norm:
+        raise AssertionError(f"Slide {i} speaker note words mutated by sync360!\\n  RAW: {rn_norm}\\n  CLN: {cn_norm}")
 
 s360.update_local_pptx(p, [])
 with zipfile.ZipFile(p, "r") as zf:
@@ -599,6 +603,18 @@ async function main() {
     seenShots.add(st.shot);
     if (st.title.includes("—") || st.cards.some((c) => c.h.includes("—") || c.b.includes("—"))) {
       throw new Error(`Em-dash found in Step ${st.stepNum}`);
+    }
+    // Enforce <= 31 chars/line so Courier New 10.5pt bold in w=2.96" (~33.8 chars)
+    // never soft-wraps in Google Slides or drops hyphens in PDF text extraction.
+    const cmdLines = st.cmd.split("\n");
+    const maxLines = st.cmdLinks ? 7 : 11;
+    if (cmdLines.length > maxLines) {
+      throw new Error(`Step ${st.stepNum} cmd has ${cmdLines.length} lines (max ${maxLines})`);
+    }
+    for (const ln of cmdLines) {
+      if (ln.length > 31) {
+        throw new Error(`Step ${st.stepNum} cmd line exceeds 31 chars (${ln.length}): ${ln}`);
+      }
     }
   }
 
@@ -643,7 +659,7 @@ async function main() {
     const gates = [
       "GATE 1 · Steps 01-08: Setup, Terraform & Hardened Deploy",
       "GATE 2 · Steps 09-16: PSC Bridge, Route Flip & Refusals",
-      "GATE 3 · Steps 17-21: Pool IAM, Evals, KMS & Teardown",
+      "GATE 3 · Steps 17-21: Backend IAM, Evals, KMS & Teardown",
     ];
     gates.forEach((txt, i) => {
       const y = 2.74 + i * 0.66;
@@ -657,7 +673,7 @@ async function main() {
       });
     });
 
-    addFooter(s, slideNum, total, 0.80);
+    addFooter(s, slideNum, total, 0.80, 9.20);
     s.addNotes([
       "Hi everyone, let's walk through the live implementation runbook for Pattern C, the Hybrid Bridge architecture on Google Cloud. It covers 21 ordered steps grouped into three clear gates, ending with clean teardown.",
       "You'll deploy two isolated VPCs linked by a one-way Private Service Connect internal load balancer, sign tenant context tokens with Cloud KMS HSM ES256, and flip a live tenant route in Firestore.",
@@ -696,10 +712,10 @@ async function main() {
     const keyCell = (text) => ({ text, options: { bold: true, color: CFG.accentDark, fill: { color: CFG.accentTint }, fontSize: 10.5 } });
     const rows = [
       [hdr("Layer", CFG.accentDark), hdr("Hub Router (Hub VPC)", CFG.accent), hdr("Shared Pool (Standard)", "0D9488"), hdr("Demo Spoke (Spoke VPC)", "0369A1")],
-      [keyCell("Compute"), "cymbal-ws4-hub-router-<id>\nGen2, Direct VPC Egress", "cymbal-ws4-pool-<id>\nGen2, no VPC attach", "cymbal-ws4-spoke-<id>\nGen2, concurrency=1"],
-      [keyCell("Network"), "10.10.0.0/20 subnet\n/32 PSC: 10.10.0.2", "Cloud Run HTTPS\n(IAM-authenticated)", "10.140.0.0/24 app, .2.0/24 proxy\n10.140.10.0/28 NAT (ACCEPT_MANUAL)"],
-      [keyCell("KMS & Auth"), "signerVerifier (ES256)\nMints ctx+jwt (300s)", "publicKeyViewer only\nVerifies ctx+jwt", "publicKeyViewer only\nInternal ILB (404 public)"],
-      [keyCell("Scope"), "Firestore CAS flip\n(Phase 4 of 6)", "Default retailstream\ntarget pre-promote", "1 shared demo spoke, HTTP\nto 10.10.0.2 (no DB sync)"],
+      [keyCell("Compute"), "cymbal-ws4-hub-router-<id>\nGen2, Direct VPC Egress", "cymbal-ws4-pool-<id>\nGen2, no VPC attach", "cymbal-ws4-spoke-<id>\nGen2, conc=1, no VPC egress"],
+      [keyCell("Network"), "10.10.0.0/20 · PSC /32\n(auto IP, typ. 10.10.0.2)", "HTTPS, IAM-auth\n(sandbox ingress: ALL)", "10.140.0.0/24 ILB, .2.0/24 proxy\n10.140.10.0/28 NAT (ACCEPT_MANUAL)"],
+      [keyCell("KMS & Auth"), "KMS signerVerifier (ES256)\nMints ctx+jwt (300s)", "KMS publicKeyViewer\n(+ aiplatform.user)", "KMS publicKeyViewer\nInternal ILB (404 public)"],
+      [keyCell("Scope"), "Firestore CAS flip\n(Phase 4 of 6)", "Default retailstream\ntarget pre-promote", "1 shared demo spoke, HTTP\nto PSC IP (no DB sync)"],
     ];
     s.addTable(rows, {
       x: 0.30, y: 0.88, w: 9.40,
@@ -715,15 +731,15 @@ async function main() {
       fill: { color: CFG.accentTint }, line: { color: CFG.accentBorder, width: 0.8 },
     });
     s.addText(
-      "Prod: 1 spoke/tenant, HTTPS FQDN + mTLS, /v1/admin/* RBAC, 6-phase migration. Starter aud: pattern-c://cymbal/backend.",
+      "Prod: 1 spoke/tenant, HTTPS FQDN + mTLS/JWT, /v1/admin/* RBAC, 6-phase sync. Starter aud: pattern-c://cymbal/backend.",
       { x: 0.46, y: 4.60, w: 9.08, h: 0.48, fontFace: "Arial", fontSize: 10.5, color: CFG.accentDark, valign: "middle", margin: 0 }
     );
 
     addFooter(s, slideNum, total, 0.30);
     s.addNotes([
       "Before running any command, let's review the three Cloud Run roles separately so we don't conflate the Hub Router with the Shared Pool. Only the Hub Router attaches to the Hub VPC and holds the Cloud KMS signerVerifier role.",
-      "Both the Shared Pool and the Enterprise Spoke hold publicKeyViewer only, so neither backend can mint tokens. The starter keeps both VPCs in one project by default with zero peering, using 10.10.0.0/20 on the Hub and a single /32 endpoint at 10.10.0.2.",
-      "Also note what this starter simplifies: it deploys one shared demo spoke, dials 10.10.0.2 over plain HTTP, lets any Hub invoker call the admin endpoints, and runs only the atomic route flip with no database migration or BYO-OAuth tool calls.",
+      "On Cloud KMS, both the Shared Pool and the Enterprise Spoke hold publicKeyViewer only (plus Vertex AI User when live Gemini is enabled), so neither backend can mint tokens. The starter keeps both VPCs in one project by default with zero peering, using 10.10.0.0/20 on the Hub and an auto-allocated /32 endpoint, typically 10.10.0.2.",
+      "Also note what this starter simplifies: Hub and Pool default to all-traffic IAM-authenticated ingress, the spoke has no VPC egress attachment (it's reached via a Serverless NEG behind the spoke ILB), it deploys one shared demo spoke over plain HTTP, any Hub invoker can call the admin endpoints, and it runs only the atomic route flip with no database migration or BYO-OAuth tool calls.",
     ].join("\n\n"));
     briefSlides.push({
       slideNumber: slideNum, slideClass: "table",
@@ -820,19 +836,19 @@ async function main() {
       x: 0.30, y: 1.80, w: 3.20, h: 3.35, rectRadius: 0.09,
       fill: { color: INK }, line: { color: CFG.accent, width: 1 },
     });
-    s.addText("OPERATOR COMMAND", {
-      x: 0.48, y: 1.98, w: 2.84, h: 0.26,
+    s.addText(st.cmdLabel || "OPERATOR COMMAND", {
+      x: 0.42, y: 1.96, w: 2.96, h: 0.24,
       fontFace: "Arial", fontSize: 10.5, bold: true, color: CFG.accentSoft, margin: 0,
     });
-    const cmdH = st.cmdLinks ? 1.38 : 2.00;
+    const cmdH = st.cmdLinks ? 1.40 : 2.12;
     s.addText(st.cmd, {
-      x: 0.48, y: 2.30, w: 2.84, h: cmdH,
+      x: 0.42, y: 2.24, w: 2.96, h: cmdH,
       fontFace: "Courier New", fontSize: 10.5, bold: true, color: "F8FAFC", valign: "middle", margin: 0,
     });
     if (st.cmdLinks) {
       st.cmdLinks.forEach((lk, li) => {
         s.addText(lk.label, {
-          x: 0.48, y: 3.74 + li * 0.30, w: 2.84, h: 0.28,
+          x: 0.42, y: 3.74 + li * 0.30, w: 2.96, h: 0.28,
           fontFace: "Arial", fontSize: 10.5, bold: true, color: CFG.accentSoft,
           underline: true, hyperlink: { url: lk.url }, valign: "middle", margin: 0,
         });
@@ -894,7 +910,7 @@ async function main() {
       salesPlay: "scale-ai-apps-and-agents",
       patternScope: "horizontal",
       engagementModes: ["customer-workshop", "architecture-review", "debugging-bug-fix"],
-      maturity: "GA",
+      maturity: "POC",
       dataFreshness: "2026-12-17",
       expectedSlideCount: total,
       screenshotSlides: shotSlides,
