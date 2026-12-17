@@ -779,11 +779,12 @@ try {
     def test_09_cross_deck_visual_and_structural_uniqueness(self) -> None:
         """Fail-closed enforcement of per-deck visual & structural uniqueness across all 4 Masters and 4 Runbooks.
 
-        Note: Pattern C's runbook intentionally adopts Pattern B's Dossier/Gate-Divider
-        step layout in Pattern C's Teal palette (#0F766E vs #6D28D9) at explicit user
-        request (2026-12-17), so we run full layout+palette+screenshot+count uniqueness
-        on [A, B, DG] and [A, C, DG], and assert distinct palette, zero duplicate
-        screenshots, and distinct slide counts on the [B, C] pair.
+        Note: Pattern C's and Decision Guide's runbooks intentionally adopt Pattern B's
+        Dossier/Gate-Divider step layout in distinct palettes (Pattern B #6D28D9,
+        Pattern C #0F766E, Decision Guide #B45309) at explicit user request (2026-12-17),
+        so we run full layout+palette+screenshot+count uniqueness on [A, B], [A, C], and
+        [A, DG], and assert distinct palette, zero duplicate screenshots, and distinct
+        slide counts across the [B, C, DG] shared-layout group.
         """
         uniq_bin = Path.home() / ".gemini/config/plugins/default-demo-slide-template/skills/default-demo-slide-template/scripts/audit_cross_deck_uniqueness.mjs"
         if not uniq_bin.is_file():
@@ -800,12 +801,13 @@ try {
         rb_d = str(ROOT_DIR / "slides/decision-guide-runbook.pptx")
         checks = (
             ("4 Master Decks", ["--require-distinct-slide-counts"], masters),
-            ("Runbooks (A, B, DG)", ["--require-distinct-slide-counts"], [rb_a, rb_b, rb_d]),
-            ("Runbooks (A, C, DG)", ["--require-distinct-slide-counts"], [rb_a, rb_c, rb_d]),
+            ("Runbooks (A, B)", ["--require-distinct-slide-counts"], [rb_a, rb_b]),
+            ("Runbooks (A, C)", ["--require-distinct-slide-counts"], [rb_a, rb_c]),
+            ("Runbooks (A, DG)", ["--require-distinct-slide-counts"], [rb_a, rb_d]),
             (
-                "Runbooks (B vs C shared-layout pair: palette, screenshots, slide count)",
+                "Runbooks (B, C, DG shared-layout group: palette, screenshots, slide count)",
                 ["--require-distinct-slide-counts", "--max-cover-iou", "1.01", "--max-interior-iou", "1.01", "--max-template-iou", "1.01"],
-                [rb_b, rb_c],
+                [rb_b, rb_c, rb_d],
             ),
         )
         for label, extra_flags, group in checks:

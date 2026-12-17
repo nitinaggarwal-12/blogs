@@ -2,12 +2,13 @@
   "slug": "decision-guide-agentic-triad",
   "partNumber": 4,
   "totalParts": 4,
+  "seriesLabel": "Companion guide",
   "title": "Choose a multi-tenant AI agent topology and scale with A2A",
   "permalink": "https://developers.googleblog.com/en/choose-multi-tenant-ai-agent-topology-and-scale-with-a2a/",
-  "metaDescription": "Map SaaS contracts to Pool, Hybrid, or Silo in two binary questions, enforce monotonic A2A locks, and federate keyless across clouds. Part 4 of 4.",
-  "summary": "Platform teams need an objective rule to map enterprise contracts across Pool, Hybrid, and Silo topologies plus a safe way for shared catalog agents to delegate to private specialist agents over A2A. Part 4 of 4 codifies a two-question binary selector, monotonic ctx+jwt and SPIFFE mTLS delegation, SHA-256-pinned Cloud Storage skills, and keyless cross-cloud federation with Zero-PII BigQuery OpenTelemetry attribution.",
+  "metaDescription": "Map SaaS contracts to Pool, Hybrid, or Silo across three governance axes, enforce monotonic A2A locks, and federate across clouds without static keys.",
+  "summary": "Platform teams need an objective rule to map enterprise contracts across Pool, Hybrid, and Silo topologies plus a safe way for shared catalog agents to delegate to private specialist agents over A2A. This companion guide codifies a three-axis topology decision model, A2A v0.3.0 discovery with signed ctx+jwt and SPIFFE mTLS delegation, Agent Registry SkillRevision (SKILL.md, Preview) governance, and keyless cross-cloud federation with Zero-PII BigQuery telemetry.",
   "authors": [
-    "Nitin Aggarwal, Cloud AI Architect"
+    "Nitin Aggarwal, Staff Technical Solutions Consultant"
   ],
   "productStack": [
     "Cloud",
@@ -15,10 +16,10 @@
   ],
   "developerFocus": "Solve",
   "contentType": "How-To",
-  "wordCount": 1521,
+  "wordCount": 1897,
   "companionRepoUrl": "https://github.com/GoogleCloudPlatform/generative-ai",
   "driveFolderId": "1gIAa4xFMSfQyFCeCAUgUS12PbUhiuCEr",
-  "driveFolderUrl": "https://drive.google.com/drive/folders/1gIAa4xFMSfQyFCeCAUgUS12PbUhiuCEr",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1gIAa4xFMSfQyFCeCAUgUS12PbUhiuCEr?resourcekey=0-EtclxYm0EYVFs2NsvS3uaQ",
   "googleDocId": "1zqqHRehXXPKnhEsDet5BcUALLZSpOaxbjeh-QQKxfLg",
   "googleDocUrl": "https://docs.google.com/document/d/1zqqHRehXXPKnhEsDet5BcUALLZSpOaxbjeh-QQKxfLg/edit?resourcekey=0-bE0qbpGHsCWEHkv2iHWvng",
   "assets": [
@@ -27,49 +28,49 @@
       "role": "hero",
       "dimensions": "1600x900",
       "driveFileId": "1AsYS3CcKRKo9PY1mLnjKCNFAfkK2sJJ1",
-      "alt": "Decision guide hero banner covering two-question topology selection, monotonic A2A locks, and keyless federation"
+      "alt": "Hero banner for the multi-tenant AI agent topology decision guide covering three-axis selection and A2A delegation."
     },
     {
       "path": "assets/social-card-1200x630.png",
       "role": "social",
       "dimensions": "1200x630",
       "driveFileId": "1sDeCJe9-QxDUoktgtevQ09gNu5EGV6sL",
-      "alt": "Social card for Choose a multi-tenant AI agent topology and scale with A2A, Part 4 of 4"
+      "alt": "Social card for Choose a multi-tenant AI agent topology and scale with A2A, Companion Guide."
     },
     {
       "path": "assets/decision-guide-selector-a2a-1600x900.png",
       "role": "inline",
       "dimensions": "1600x900",
       "driveFileId": "1zxW-ZQEljvKt-QcHYe-TuqmISXOoAsD_",
-      "alt": "Two-question binary topology selector linked to the multi-agent A2A delegation plane and multi-cloud federation gateway"
+      "alt": "Three-axis topology selector linked to the multi-agent A2A catalog plane and multi-cloud SaaS federation plane."
     },
     {
       "path": "assets/decision-guide-invariants-1600x900.png",
       "role": "inline",
       "dimensions": "1600x900",
       "driveFileId": "1JV3Sza5he6lqgUH2qtQAiIiXjBqNXaAc",
-      "alt": "Architecture pattern selector showing three universal platform invariants shared across Pattern A, Pattern B, and Pattern C"
+      "alt": "Pattern selector mapping tenant tiers across three governance axes to Patterns A, C, and B with three shared invariants."
     },
     {
       "path": "assets/decision-guide-a2a-before-after-1600x900.png",
       "role": "inline",
       "dimensions": "1600x900",
       "driveFileId": "1MZ2S_Ocsn782UX3nYDWYyK6vH6mdNSmJ",
-      "alt": "Google Cloud Console before and after showing manual connectors replaced by authenticated Cloud Run A2A services"
+      "alt": "Google Cloud Console comparison of the Integration Connectors wizard and four authenticated Cloud Run services."
     },
     {
       "path": "assets/decision-guide-agentic-triad-demo.mp4",
       "role": "video",
       "dimensions": "1280x720",
       "driveFileId": "1nrG33GnCU6RT9QQ1c6dkt3IvTg1EEVU9",
-      "alt": "Captioned A2A Agent Card and multi-cloud verification walkthrough for Part 4 decision guide"
+      "alt": "Illustrative captioned overview clip for the companion topology decision guide (replace with live capture before intake)."
     },
     {
       "path": "assets/decision-guide-agentic-triad-demo.srt",
       "role": "captions",
       "dimensions": "srt",
       "driveFileId": "1IAvRyYWTvyvRVxiDsYdN-k8yJuS1UtxU",
-      "alt": "SRT captions for Part 4 decision guide and multi-agent A2A walkthrough video"
+      "alt": "SRT captions for the companion topology decision guide and multi-agent A2A overview clip."
     }
   ]
 }

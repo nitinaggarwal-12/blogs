@@ -4,8 +4,8 @@
   "wsKey": "DECISION_GUIDE",
   "videoType": "slide_deck_delivery",
   "chromeVersion": "v2-clean-exec",
-  "title": "Part 4 · Executive Decision Guide & Multi-Agent A2A Catalog · Digital Twin Slide Presentation",
-  "subtitle": "15-Slide Amber Studio Deck · 3-Axis Selector, Monotonic A2A Funnel, Shared Responsibility & 30/30 Multi-Cloud Proofs",
+  "title": "Companion Guide · Topology Decision Guide & Multi-Agent A2A Catalog · Digital Twin Slide Presentation",
+  "subtitle": "15-Slide Amber Studio Deck · 3-Axis Selector, A2A Delegation, Shared Responsibility & Verification Matrix",
   "audience": "external",
   "externalReady": true,
   "ready": true,
@@ -29,15 +29,15 @@
   "audioSampleRateHz": 48000,
   "videoCodec": "h264",
   "audioCodec": "aac",
-  "fileSizeBytes": 7982965,
-  "durationSec": 130.38,
+  "fileSizeBytes": 7765917,
+  "durationSec": 124,
   "slidesCount": 15,
-  "videoSha256": "c934329e08d0d3ed4744c4be64fc6e5abb9f6c1485baf306e40c74fb96ded3c6",
-  "posterSha256": "2e7c42f874dd717e86979083962ccb9ff46fd02b87192083da45671aa570ae8e",
+  "videoSha256": "d40b97e2096957c2d3769450e1ad40d4be44935b65f16b90715e4e1dd5c17235",
+  "posterSha256": "71c67160b397689db3044533c1e213fbf103bbebccf14e07b1214207526549f5",
   "containerChapterCount": 15,
   "mp4ArtistTag": "AI Digital Twin · Google Cloud",
   "mp4CommentTag": "Narrated Slide Deck Delivery composited with AI-Generated Pure Omni 1.2 Digital Twin (ge-demos v2-clean-exec side-by-side layout  not a live screen capture)",
-  "generatedAt": "2026-12-13T17:15:51.916Z",
+  "generatedAt": "2026-12-17T20:54:09.075Z",
   "chapters": [
     {
       "chapterNum": 1,
@@ -45,13 +45,13 @@
       "title": "Topology Decision Guide & Multi-Agent A2A Catalog",
       "surface": "Slide 1 of 15 · Editorial Cover",
       "phaseBadge": "SLIDE 1/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 1 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 1 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_01.png",
       "script": "Hi everyone! Let's bring the series together with our 3-axis selector, multi-agent A2A catalog, and keyless cloud federation.",
       "metrics": [
-        "3-Axis Isolation Selector (A/C/B)",
-        "80% Shared Reusable Governance Core",
-        "30 / 30 Multi-Cloud SaaS Flows PASS"
+        "3-Axis Selector (A / C1 / C2 / B)",
+        "Shared Core Agent Contract",
+        "30 / 30 AgentCore MCP (Lambda Peer)"
       ],
       "startSec": 0,
       "endSec": 9.458,
@@ -63,13 +63,13 @@
       "title": "Why Ad-Hoc Tier Picking & Naive A2A Break Scale",
       "surface": "Slide 2 of 15 · Scale & Agent Risks",
       "phaseBadge": "SLIDE 2/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 2 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 2 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_02.png",
       "script": "Without objective gates, teams over-silo accounts, escalate sub-agent privileges, and scatter static third-party cloud keys.",
       "metrics": [
         "Failure 1: Subjective Over-Siloing",
         "Failure 2: Confused-Deputy A2A Hops",
-        "Fix: 3 Axes + Monotonic Delegation"
+        "Fix: 3 Axes + Scoped Delegation"
       ],
       "startSec": 9.458,
       "endSec": 18.083,
@@ -81,13 +81,13 @@
       "title": "The Three-Axis Isolation Selector (A1 · A2 · A3)",
       "surface": "Slide 3 of 15 · Decision Framework",
       "phaseBadge": "SLIDE 3/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 3 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 3 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_03.png",
       "script": "Here's the three-axis formula: score physical silo, data custody, and dedicated compute to pick Pattern A, C1, C2, or B.",
       "metrics": [
-        "A1: Physical Silo -> Pattern B",
-        "A2: Data Custody -> Pattern C1/C2",
-        "A3: Reserved Compute -> Pattern C2"
+        "A1: Full Project Silo -> Pattern B",
+        "A2: Data/PSC Custody -> Pattern C1",
+        "A3: Dedicated Compute/PT -> C2"
       ],
       "startSec": 18.083,
       "endSec": 27.583,
@@ -95,17 +95,17 @@
     },
     {
       "chapterNum": 4,
-      "shortTitle": "Live A2A Triad Proof",
-      "title": "Live Proof: Manual Connectors to Authenticated A2A Triad",
+      "shortTitle": "Console Services Proof",
+      "title": "Console Proof: Connectors Wizard vs. Authenticated Cloud Run",
       "surface": "Slide 4 of 15 · Early Live Proof",
       "phaseBadge": "SLIDE 4/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 4 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 4 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_04.png",
       "script": "Here's live Google Cloud Console proof replacing manual connectors with 4 authenticated Cloud Run A2A and MCP services.",
       "metrics": [
-        "BEFORE: Manual Point-to-Point Sprawl",
-        "AFTER: 3-Service Cloud Run A2A Triad",
-        "Cloud KMS HSM ES256 Every Hop"
+        "BEFORE: Integration Connectors Wizard",
+        "AFTER: 4 Auth-Required Run Services",
+        "Starter: 3-Service KMS ES256 Triad"
       ],
       "startSec": 27.583,
       "endSec": 35.125,
@@ -114,16 +114,16 @@
     {
       "chapterNum": 5,
       "shortTitle": "Selector & A2A Map",
-      "title": "Part 4A: Three-Axis Selector & Multi-Agent A2A Topology",
-      "surface": "Slide 5 of 15 · Decision & A2A Map",
+      "title": "Three-Axis Selector & Multi-Agent A2A Topology",
+      "surface": "Slide 5 of 15 · L400 Design Map",
       "phaseBadge": "SLIDE 5/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 5 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 5 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_05.png",
       "script": "3 isolation axes route every contract to Pool, Hybrid, or Silo while sharing one A2A catalog and federation gateway.",
       "metrics": [
         "Tenant ∩ User ∩ Agent Preserved",
         "Shared + Private Specialist Catalog",
-        "Governed Egress Across 10 Clouds"
+        "Governed Egress Agent Gateway"
       ],
       "startSec": 35.125,
       "endSec": 43.917,
@@ -132,16 +132,16 @@
     {
       "chapterNum": 6,
       "shortTitle": "Quick-Ref Matrix",
-      "title": "Part 4B: What & When to Use Across Patterns A, B, C & A2A",
+      "title": "Quick-Reference Matrix: Patterns A, C1, C2, B & A2A",
       "surface": "Slide 6 of 15 · Executive Matrix",
       "phaseBadge": "SLIDE 6/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 6 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 6 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_06.png",
       "script": "Here's your 1-page decision matrix: start commercial deals in Pattern A, graduate live to Hybrid, and stamp Silos for regulators.",
       "metrics": [
-        "Commercial -> Pattern A Pool",
-        "Mid-Market Upgrade -> Pattern C",
-        "Regulated Enclave -> Pattern B Silo"
+        "Commercial -> Pattern A (Part 2)",
+        "Hybrid -> Pattern C1/C2 (Part 3)",
+        "Regulated -> Pattern B (Part 4)"
       ],
       "startSec": 43.917,
       "endSec": 51.292,
@@ -150,38 +150,38 @@
     {
       "chapterNum": 7,
       "shortTitle": "Monotonic Attenuation",
-      "title": "Monotonic A2A Delegation & Cloud KMS HSM Signed Handoffs",
+      "title": "Monotonic A2A Delegation & KMS-Signed Handoffs",
       "surface": "Slide 7 of 15 · No Confused Deputy",
       "phaseBadge": "SLIDE 7/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 7 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 7 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_07.png",
-      "script": "Monotonic attenuation guarantees scopes only shrink across hops, and our MCP gateway verifies HSM signatures with public keys only.",
+      "script": "In our target design, scopes shrink per hop, and the starter MCP gateway verifies KMS signatures with public keys only.",
       "metrics": [
-        "Hop 1: Broad Triage ctx+jwt (HSM)",
-        "Hop 2: Narrowed Specialist Sub-Scope",
-        "Hop 3: MCP Gateway publicKeyViewer"
+        "Target: Scopes Shrink Per Hop",
+        "Starter: Shared KMS ES256 Signer",
+        "MCP Gateway: publicKeyViewer Only"
       ],
       "startSec": 51.292,
-      "endSec": 59.083,
-      "durationSec": 7.792
+      "endSec": 58.875,
+      "durationSec": 7.583
     },
     {
       "chapterNum": 8,
       "shortTitle": "A2A & Registry Skills",
-      "title": "Agent Registry & Immutable SkillRevisions (SKILL.md Pinning)",
+      "title": "Agent Registry & Immutable SkillRevisions (SKILL.md)",
       "surface": "Slide 8 of 15 · A2A & Registry",
       "phaseBadge": "SLIDE 8/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 8 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 8 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_08.png",
-      "script": "We're re-verifying context tokens and SPIFFE certificates on every A2A hop while loading versioned Agent Registry skills with zero rebuilds.",
+      "script": "In our target design, every A2A hop checks context tokens and loads pinned Agent Registry skills with zero rebuilds.",
       "metrics": [
-        "Spec-Valid /.well-known/agent-card.json",
-        "Immutable SkillRevision SHA Pinning",
-        "-94% Unentitled MCP Tool Pruning"
+        "A2A v0.3.0 /.well-known/agent-card.json",
+        "Pinned SkillRevision (Preview, v1alpha)",
+        "scanningConfig: ENABLED_BLOCKING"
       ],
-      "startSec": 59.083,
-      "endSec": 68.167,
-      "durationSec": 9.083
+      "startSec": 58.875,
+      "endSec": 66.667,
+      "durationSec": 7.792
     },
     {
       "chapterNum": 9,
@@ -189,16 +189,16 @@
       "title": "Agent-Scoped Memory, Keyless OIDC STS & Four-Engine RBAC",
       "surface": "Slide 9 of 15 · Cross-Cutting Controls",
       "phaseBadge": "SLIDE 9/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 9 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 9 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_09.png",
       "script": "Memory Bank scopes by agent ID, keyless OIDC tokens federate to AWS without static secrets, and 4 databases enforce RBAC.",
       "metrics": [
         "4-Key Memory Bank (incl. agent_id)",
-        "Keyless OIDC STS to AWS & SaaS",
-        "AlloyDB, BQ, Spanner & GCS RBAC"
+        "Target: Keyless OIDC STS + 3LO",
+        "AlloyDB/SQL, Spanner, Firestore & BQ"
       ],
-      "startSec": 68.167,
-      "endSec": 77.958,
+      "startSec": 66.667,
+      "endSec": 76.458,
       "durationSec": 9.792
     },
     {
@@ -207,71 +207,71 @@
       "title": "Shared Responsibility Across Multi-Agent & Cross-Cloud Hops",
       "surface": "Slide 10 of 15 · 3-Actor Ownership",
       "phaseBadge": "SLIDE 10/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 10 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 10 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_10.png",
-      "script": "Multi-agent systems split ownership cleanly across three groups: platform control planes, specialist authors, and tenant admins.",
+      "script": "Multi-agent systems split ownership cleanly across three groups: SaaS platform teams, specialist authors, and tenant admins.",
       "metrics": [
-        "Platform: KMS HSM, Registry & Egress",
-        "Specialists: Pinned Skills & Narrowing",
+        "SaaS Platform: KMS, Registry & Egress",
+        "Specialists: Pinned Skills & Scopes",
         "Tenant Admin: IdP, Consent & Budgets"
       ],
-      "startSec": 77.958,
-      "endSec": 87.292,
-      "durationSec": 9.333
+      "startSec": 76.458,
+      "endSec": 83.958,
+      "durationSec": 7.5
     },
     {
       "chapterNum": 11,
       "shortTitle": "Pattern Invariants",
-      "title": "Architecture Pattern Selector & Universal Invariants",
+      "title": "Architecture Pattern Selector & Shared Invariants",
       "surface": "Slide 11 of 15 · Selector & Invariants",
       "phaseBadge": "SLIDE 11/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 11 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 11 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_11.png",
-      "script": "Across every tier, 3 invariants never fork: governed gateways to Model Garden, 80 percent shared code, and Zero-PII FinOps.",
+      "script": "Across every tier, three invariants stay shared: governed gateways, one core orchestrator contract, and zero-PII FinOps.",
       "metrics": [
-        "Governed Gateways to Model Garden",
-        "80% Shared Runtime Codebase",
+        "Governed Ingress & Egress Gateways",
+        "Shared Core Orchestrator Contract",
         "Zero-PII FinOps Telemetry Ledger"
       ],
-      "startSec": 87.292,
-      "endSec": 96.583,
-      "durationSec": 9.292
+      "startSec": 83.958,
+      "endSec": 93.083,
+      "durationSec": 9.125
     },
     {
       "chapterNum": 12,
-      "shortTitle": "FinOps & ThoughtSpot",
-      "title": "Live Proof: Zero-PII BigQuery OTel Ledger & ThoughtSpot BI",
-      "surface": "Slide 12 of 15 · Live Telemetry & BI",
+      "shortTitle": "BQ Schema & Sample BI",
+      "title": "BigQuery 9-Column Ledger Schema & Sample ThoughtSpot BI",
+      "surface": "Slide 12 of 15 · Schema & Sample UI",
       "phaseBadge": "SLIDE 12/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 12 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 12 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_12.png",
-      "script": "You'll see our live BigQuery zero-PII chargeback ledger on the left, paired with governed ThoughtSpot BI on the right.",
+      "script": "Here's our live BigQuery nine-column ledger schema on the left, paired with a sample ThoughtSpot BI view on the right.",
       "metrics": [
-        "Left: BigQuery Zero-PII SHA-256 Ledger",
-        "Right: ThoughtSpot 3LO Single-Domain",
-        "0 Plaintext Emails · 100% Attribution"
+        "Left: 9 Required BQ Columns (LIVE)",
+        "Right: Sample ThoughtSpot UI (Trial)",
+        "0 Raw Prompt or Email Columns"
       ],
-      "startSec": 96.583,
-      "endSec": 104.917,
-      "durationSec": 8.333
+      "startSec": 93.083,
+      "endSec": 100.583,
+      "durationSec": 7.5
     },
     {
       "chapterNum": 13,
-      "shortTitle": "30/30 Multi-Cloud Suite",
-      "title": "30/30 Multi-Cloud 10-SaaS Verification & Live Triad Evals",
-      "surface": "Slide 13 of 15 · Multi-Cloud Verification",
+      "shortTitle": "Verification Matrix",
+      "title": "Verification Matrix: Live Triad Evals vs. 10-Target MCP",
+      "surface": "Slide 13 of 15 · Live vs. Simulated",
       "phaseBadge": "SLIDE 13/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 13 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 13 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_13.png",
-      "script": "Each specialist publishes a spec-valid A2A Agent Card with securitySchemes, and our suite passes all 30 multi-cloud SaaS flows.",
+      "script": "Here's our verification split: live Triad E1 to E5 evals, plus 30 simulated AgentCore MCP fixture flows.",
       "metrics": [
-        "30 / 30 Multi-Cloud Flows PASS",
-        "10 Enterprise SaaS & Data Clouds",
-        "Live Triad E1-E5 PROD_EVAL_PASS"
+        "Triad E1-E5 PASS (n=5, Dec 2026)",
+        "30 / 30 AgentCore MCP (Lambda Peer)",
+        "Jira & ThoughtSpot: UI Views Only"
       ],
-      "startSec": 104.917,
-      "endSec": 111.958,
-      "durationSec": 7.042
+      "startSec": 100.583,
+      "endSec": 108.125,
+      "durationSec": 7.542
     },
     {
       "chapterNum": 14,
@@ -279,17 +279,17 @@
       "title": "A2A Latency Budgets, Skill Pinning & When One Agent Wins",
       "surface": "Slide 14 of 15 · Engineering Limits",
       "phaseBadge": "SLIDE 14/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 14 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 14 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_14.png",
-      "script": "It's smart to cap synchronous A2A at 2 hops, always pin skill hashes, and keep simple workflows inside 1 governed agent.",
+      "script": "It's smart to cap synchronous A2A at three hops, pin skill revisions, and keep simple workflows inside one agent.",
       "metrics": [
-        "Cap Synchronous A2A Depth <= 3 Hops",
-        "Pin Immutable SkillRevision Hashes",
-        "<=5 Tools -> Keep 1 Governed Agent"
+        "Cap Sync A2A <= 3 Hops (Heuristic)",
+        "Pin SkillRevisions + ENABLED_BLOCKING",
+        "<= 5 Tools -> Keep 1 Agent"
       ],
-      "startSec": 111.958,
-      "endSec": 121.417,
-      "durationSec": 9.458
+      "startSec": 108.125,
+      "endSec": 115.042,
+      "durationSec": 6.917
     },
     {
       "chapterNum": 15,
@@ -297,16 +297,16 @@
       "title": "Classify Your Portfolio & Ship Your First Governed A2A Triad",
       "surface": "Slide 15 of 15 · Next Steps",
       "phaseBadge": "SLIDE 15/15",
-      "displayUrl": "Part 4 Architecture Deck · Slide 15 of 15",
+      "displayUrl": "Companion Architecture Deck · Slide 15 of 15",
       "thumbnailUrl": "/slides/previews/decision-guide-deck/slide_15.png",
       "script": "Within 2 weeks, you'll classify your customer portfolio and ship a governed multi-agent Triad live. Thanks for watching.",
       "metrics": [
-        "Days 1-3: Score Roster on 3 Axes",
+        "Days 1-3: Score on 3 Axes",
         "Days 4-7: Deploy HSM A2A Triad",
-        "Days 8-14: Pin Skills & Canary Gate"
+        "Days 8-14: Verify & E1-E5 Gate"
       ],
-      "startSec": 121.417,
-      "endSec": 130.375,
+      "startSec": 115.042,
+      "endSec": 124,
       "durationSec": 8.958
     }
   ]

@@ -143,7 +143,7 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
         self.assertIsNone(re.search(r"\bGKE\b", ws4), "WS4 must have ZERO GKE references")
 
         ws5 = (ROOT_DIR / "diagrams/decision-guide-selector.drawio").read_text(encoding="utf-8")
-        self.assertIn("Up to 90% Cached Input", ws5)
+        self.assertIn("Prefix Cache: 90%–95% cached (2k–6k min)", ws5)
         self.assertNotIn("89.1%", ws5)
 
         atlas_json = (ROOT_DIR / "data/slide_diagrams_atlas.json").read_text(encoding="utf-8")

@@ -989,10 +989,10 @@ def _read_png_dimensions(path: Path) -> Tuple[int, int]:
 
 def _load_verified_provenance_map() -> Dict[str, Dict[str, Any]]:
     out: Dict[str, Dict[str, Any]] = {}
-    prov_paths = (
+    prov_paths = [
         ROOT_DIR / "screenshots" / "verified-cloud-console" / "screenshot_provenance.json",
-        ROOT_DIR / "screenshots" / "verified-runbooks" / "pattern-c-live-proofs" / "screenshot_provenance.json",
-    )
+        *sorted((ROOT_DIR / "screenshots" / "verified-runbooks").glob("*/screenshot_provenance.json")),
+    ]
     for prov_path in prov_paths:
         if not prov_path.is_file():
             continue
@@ -1001,7 +1001,9 @@ def _load_verified_provenance_map() -> Dict[str, Dict[str, Any]]:
             for entry in doc.get("entries", []):
                 rf = str(entry.get("relFile") or "").strip()
                 if rf:
-                    out[Path(rf).name] = entry
+                    rel_key = (prov_path.parent / rf).relative_to(ROOT_DIR).as_posix()
+                    out[rel_key] = entry
+                    out.setdefault(Path(rf).name, entry)
         except Exception:
             pass
     return out
@@ -1182,7 +1184,7 @@ def _enrich_screenshots(raw_shots: List[Dict[str, str]], host_origin: str = "") 
         full_url = f"{host_origin}{url_path}" if host_origin else url_path
         fname = Path(rel_path).name
         vmeta = VERIFIED_CONSOLE_META.get(fname, {})
-        prov = prov_map.get(fname, {})
+        prov = prov_map.get(rel_path) or prov_map.get(fname, {})
         meta: Dict[str, Any] = {}
 
         meta_pair_id = str(vmeta.get("pairId") or "")

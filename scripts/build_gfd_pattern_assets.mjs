@@ -693,13 +693,13 @@ async function buildDecisionGuide(browser) {
   fs.mkdirSync(outDir, { recursive: true });
 
   const heroSpec = {
-    partBadge: "PART 4 OF 4  ·  DECISION GUIDE & MULTI-AGENT A2A CATALOG",
+    partBadge: "COMPANION GUIDE  ·  DECISION GUIDE & MULTI-AGENT A2A CATALOG",
     title: "Choose a multi-tenant AI agent topology and scale with A2A",
-    subtitle: "Map customer contracts across Pool, Hybrid, and Silo in two binary questions, delegate safely over A2A, and federate keyless across clouds.",
+    subtitle: "Map customer contracts across Pool, Hybrid, and Silo with three governance axes, govern A2A delegation, and design keyless cross-cloud federation.",
     pills: [
-      { kicker: "Binary Selector", label: "2 Questions (A / C / B)", color: "#1A73E8" },
-      { kicker: "Multi-Agent Lock", label: "Monotonic A2A + SPIFFE", color: "#7C3AED" },
-      { kicker: "Cross-Cloud", label: "Keyless OIDC + Zero-PII OTel", color: "#059669" },
+      { kicker: "Three-Axis Selector", label: "A1 / A2 / A3 (A, C1, C2, B)", color: "#1A73E8" },
+      { kicker: "Multi-Agent Lock", label: "A2A v0.3 + SPIFFE (Design)", color: "#7C3AED" },
+      { kicker: "Cross-Cloud", label: "OIDC STS + Zero-PII Telemetry", color: "#059669" },
     ],
     accent: "#1A73E8",
   };
@@ -720,11 +720,10 @@ async function buildDecisionGuide(browser) {
     path.join(REPO_ROOT, "diagrams/decision-guide-a2a.svg"),
     path.join(outDir, "decision-guide-selector-a2a-1600x900.png"),
     [
+      [" (90%–95% cached)", " (shared prefix)"],
       [" (up to 90% off)", " (shared prefix)"],
       ["Dedicated GCP project", "Dedicated Cloud project"],
-      ["GCP via /28 PSC", "Google Cloud via /28 PSC"],
-      ["Private GCS skill.yaml", "Private Cloud Storage skill.yaml"],
-      ["Loads SKILL.md + GCS skill.yaml", "Loads SKILL.md + Cloud Storage skill.yaml"],
+      ["GCP via /28 PSC", "Google Cloud via /32→/28 NAT PSC"],
     ]
   );
 
@@ -733,10 +732,9 @@ async function buildDecisionGuide(browser) {
     path.join(REPO_ROOT, "diagrams/decision-guide-selector.svg"),
     path.join(outDir, "decision-guide-invariants-1600x900.png"),
     [
-      ["Prefix Cache: 90% off cached (&gt;=4k)", "Shared Gemini prefix cache (&gt;=4k)"],
-      ["Prefix Cache: 90% off cached (>=4k)", "Shared Gemini prefix cache (>=4k)"],
-      ["Prefix Cache: Up to 90% Cached Input (&gt;=4k)", "Shared Gemini prefix cache (&gt;=4k)"],
-      ["Prefix Cache: Up to 90% Cached Input (>=4k)", "Shared Gemini prefix cache (>=4k)"],
+      ["Prefix Cache: 90%–95% cached (2k–6k min)", "Shared Gemini prefix cache (2k–6k min)"],
+      ["Prefix Cache: 90% off cached (&gt;=4k)", "Shared Gemini prefix cache (2k–6k min)"],
+      ["Prefix Cache: Up to 90% Cached Input (&gt;=4k)", "Shared Gemini prefix cache (2k–6k min)"],
       ["Dedicated GCP Project Silo?", "Dedicated Cloud Project Silo?"],
       ["Dedicated GCP Project, VPC-SC", "Dedicated Cloud Project, VPC-SC"],
     ]
@@ -746,19 +744,25 @@ async function buildDecisionGuide(browser) {
   await renderBeforeAfterProofPng(browser, {
     beforeImg: path.join(VERIFIED_DIR, "decision_guide_before_connectors_baseline.png"),
     afterImg: path.join(VERIFIED_DIR, "decision_guide_after_a2a_gateway_federation.png"),
-    title: "Multi-Agent Federation: Manual Point-to-Point Setup vs. Cloud Run A2A Hub",
-    badgeText: "LIVE CLOUD RUN A2A PROOF",
-    beforePill: "BEFORE  ·  Manual Point-to-Point Connector Setup",
-    afterPill: "AFTER  ·  4 Authenticated Cloud Run A2A & MCP OBO Services",
-    beforeCaption: "Point-to-point connections fragment credentials without centralized A2A identity checks.",
-    afterCaption: "All four Cloud Run Gen2 services enforce Require authentication with scoped 3LO OAuth tokens.",
-    footer: "Unified A2A orchestrator, private specialist Agent Cards, and MCP 3LO gateway on Google Cloud",
+    title: "Console Comparison: Per-Connection Wizard vs. Authenticated Cloud Run Hub",
+    badgeText: "SANDBOX CONSOLE VIEW",
+    beforePill: "BEFORE  ·  Integration Connectors Wizard (Step 1)",
+    afterPill: "AFTER  ·  4 Authenticated Cloud Run Services (us-west1)",
+    beforeCaption: "Blank per-connection setup wizard (supports OAuth/SA), prior to centralizing A2A delegation.",
+    afterCaption: "Four sandbox services with Require authentication (Ingress: All; restrict in production).",
+    footer: "Cymbal GE Hub sandbox view (separate from the 3-service runnable starter in us-central1)",
     outPath: path.join(outDir, "decision-guide-a2a-before-after-1600x900.png"),
-    cropFilterBefore: "crop=1700:956:490:165",
-    cropFilterAfter: "crop=2240:1260:540:135",
+    cropFilterBefore: "crop=2100:1181:300:140",
+    cropFilterAfter: "crop=2400:1350:420:135",
     beforeClass: "red",
     afterClass: "green",
   });
+
+  if (process.argv.includes("--pngs-only")) {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    console.log("✅ Built 5 Decision Guide GfD PNG assets (--pngs-only) in", outDir);
+    return;
+  }
 
   await buildCrispTerminalDemoMp4(browser, {
     outMp4: path.join(outDir, "decision-guide-agentic-triad-demo.mp4"),

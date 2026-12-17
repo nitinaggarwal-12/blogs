@@ -1,15 +1,15 @@
 1
 00:00:00,000 --> 00:00:06,000
-Three governance axes (Silo, Data/PSC, Compute/GSU) route each account to Pattern A, C1, C2, or B while sharing one A2A plane.
+Three governance axes (Silo, Data/PSC, Compute/PT) route each account to Pattern A, C1, C2, or B while sharing one A2A plane.
 
 2
 00:00:06,000 --> 00:00:12,000
-Specialist agents publish spec-valid A2A securitySchemes (zero tenant names leaked pre-auth) while Agent Registry + Egress PEP enforce HTTP 403.
+Specialist agents publish A2A v0.3.0 securitySchemes with zero tenant names pre-auth while gateway policies enforce HTTP 403.
 
 3
 00:00:12,000 --> 00:00:19,000
-Automated verification validates A2A discovery, authorized 3LO execution, cross-tenant HTTP 403 denial, skill hashes, and Zero-PII telemetry.
+Illustrative overview: starter verify.sh checks A2A card discovery, signed ctx+jwt HTTP 200, cross-tenant HTTP 403, and BigQuery rows.
 
 4
 00:00:19,000 --> 00:00:26,000
-Authenticated Cloud Run Gen2 services replace manual point-to-point connections across multi-agent and cross-cloud hops.
+Four authenticated Cloud Run services in the sandbox illustrate Require authentication alongside the per-connection wizard.

@@ -92,9 +92,9 @@ DOC_SPECS: List[Dict[str, Any]] = [
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
         "tab1_title": "1. Blog",
         "docx_rel": "docs/word/decision-guide-agentic-triad.docx",
-        "series_badge": "Part 4 of 4 • Capstone Guide",
+        "series_badge": "Companion • Decision Guide",
         "slides_id": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
-        "slides_label": "12 Slides",
+        "slides_label": "15 Slides",
     },
     {
         "key": "ALL",
@@ -833,7 +833,11 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
     bytes_by_name: Dict[str, bytes] = {}
     sha12_to_bytes: Dict[str, bytes] = {}
     extra_proof_dir = ROOT_DIR / "screenshots" / "verified-runbooks" / "pattern-c-live-proofs" / "shots"
-    for p in sorted(list(vdir.glob("*.png")) + (list(extra_proof_dir.glob("*.png")) if extra_proof_dir.is_dir() else [])):
+    dg_bq_shot = ROOT_DIR / "screenshots" / "verified-runbooks" / "decision-guide-agentic-triad" / "shots" / "step_15_bq_finops_schema.png"
+    extra_files = list(extra_proof_dir.glob("*.png")) if extra_proof_dir.is_dir() else []
+    if dg_bq_shot.is_file():
+        extra_files.append(dg_bq_shot)
+    for p in sorted(list(vdir.glob("*.png")) + extra_files):
         if p.is_file():
             raw = p.read_bytes()
             bytes_by_name[p.name] = raw
@@ -885,8 +889,8 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
                             target_bytes = fbytes
                             break
             # 3. Full semantic fallback across verified GCP Console, Cloud Shell & Commercial SaaS captures (zero reliance on SHA-256 prose!)
-            # Never overwrite architecture diagram figures (Figure 1A/1B/1C/2) with a screenshot via broad substring match.
-            is_arch_fig = bool(re.match(r"^figure\s+[12][a-c]?:", immediate_cap))
+            # Never overwrite architecture diagram figures (Figure 1/1A/1B/1C/2/3) with a screenshot via broad substring match.
+            is_arch_fig = bool(re.match(r"^figure\s+[123][a-c]?:", immediate_cap))
             if target_bytes is None and not is_arch_fig:
                 # Prefer immediate caption + docPr first, then wider surrounding context
                 for sem in (immediate_cap + " " + docpr_text, near_after + " " + docpr_text, ctx):
@@ -910,8 +914,10 @@ def restore_lossless_verified_proof_pngs_in_docx(docx_path: Path) -> int:
                         target_bytes = bytes_by_name.get("exec_pattern_b_kms_cmek_silo.png")
                     elif ("ws4 runnable deployment proof" in sem) or ("cymbal-patc-spoke-psc-686975" in sem) or ("connected forwarding rules 1" in sem) or ("connected forwarding rules: 1" in sem):
                         target_bytes = bytes_by_name.get("exec_pattern_c_psc_service_attachment.png")
-                    elif ("ws5 runnable deployment proof" in sem) or ("cymbal_triad_finops_2590db" in sem) or ("otel_finops_chargeback" in sem):
+                    elif "cymbal_triad_finops_2590db" in sem:
                         target_bytes = bytes_by_name.get("exec_decision_guide_bigquery_finops_ledger.png")
+                    elif ("ws5 runnable deployment proof" in sem) or ("otel_finops_chargeback" in sem):
+                        target_bytes = bytes_by_name.get("step_15_bq_finops_schema.png") or bytes_by_name.get("exec_decision_guide_bigquery_finops_ledger.png")
                     # WS1 Model Armor
                     elif "ge-ws1-before-unprotected-baseline" in sem or ("ws1-ba-01 before" in sem) or ("ws1 before" in sem and ("model armor" in sem or "unprotected" in sem or "no violations detected" in sem)):
                         target_bytes = bytes_by_name.get("pattern_a_before_model_armor_unprotected.png")

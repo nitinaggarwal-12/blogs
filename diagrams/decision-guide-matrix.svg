@@ -71,10 +71,10 @@
   </defs>
   <rect width="1600" height="885" fill="#FFFFFF"/>
   <rect data-node-id="hdr_bar" x="42" y="38" width="1516" height="40" rx="10" fill="#164DA7"/>
-  <text x="60" y="63" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Google Cloud Multi-Tenant AI (ISV / SaaS) · Part 4B: Quick-Reference Matrix (What &amp; When to Use)</text>
-  <text x="1542" y="62" text-anchor="end" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#D9E6FA">Executive Decision &amp; Component Guide · Companion Summary Table to Part 4A (Topology, A2A Catalog &amp; Federation)</text>
+  <text x="60" y="63" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Google Cloud Multi-Tenant AI (ISV / SaaS) · Companion: Quick-Reference Matrix (What &amp; When to Use)</text>
+  <text x="1542" y="62" text-anchor="end" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="9.5" fill="#D9E6FA">Executive Decision &amp; Component Guide · Companion Summary Table to Selector (Topology, A2A Catalog &amp; Federation)</text>
   <rect data-node-id="z_t1" x="42" y="96" width="1516" height="256" rx="10" fill="#FCFDFF" stroke="#6C9AD3" stroke-width="1.3" stroke-dasharray="6,4"/>
-  <text x="53" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#164DA7">1. DEPLOYMENT TOPOLOGY PATTERNS (3-AXIS SELECTOR · A1 SILO · A2 DATA/PSC · A3 COMPUTE/GSU)</text>
+  <text x="53" y="114" text-anchor="start" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="10.0" font-weight="700" fill="#164DA7">1. DEPLOYMENT TOPOLOGY PATTERNS (3-AXIS SELECTOR · A1 SILO · A2 DATA/PSC · A3 COMPUTE/PT)</text>
   <rect x="1326" y="102" width="206" height="18" rx="9" fill="#E8F0FD" stroke="#78A7E4" stroke-width="0.9"/>
   <text x="1429" y="114.2" text-anchor="middle" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="700" fill="#0E4998">Zero Code Rewrites Across A / B / C</text>
   <rect data-node-id="z_t2" x="42" y="368" width="854" height="344" rx="10" fill="#FFFFFF" stroke="#A8B2C0" stroke-width="1.3" stroke-dasharray="6,4"/>
@@ -97,15 +97,15 @@
   <line x1="56" y1="156" x2="1544" y2="156" stroke="#E2E8F0" stroke-width="0.8"/>
   <rect x="57" y="157" width="210" height="44" fill="#E7F4EA"/>
   <text x="63" y="175.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">Pattern A · Governed Pool</text>
-  <text x="63" y="186.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">(Part 1)</text>
+  <text x="63" y="186.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">(Part 2)</text>
   <text x="275" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = NO · A2 = NO</text>
   <text x="275" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A3 = NO (Regional Pool)</text>
   <line x1="268" y1="156" x2="268" y2="202" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="441" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">API Ingress (opt. CTA) + Egress GW, AI GW (Apigee/LiteLLM) -&gt; Model Garden,</text>
-  <text x="441" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Brain &amp; Hands, Firestore (opt. Managed), MCP &amp; DBs</text>
+  <text x="441" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Brain &amp; Hands, Sessions / Firestore, MCP &amp; DBs</text>
   <line x1="434" y1="156" x2="434" y2="202" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="797" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Shared-role PG RLS (PERMISSIVE + RESTRICTIVE), Spanner DEFINER views, BQ views/RAP,</text>
-  <text x="797" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">GCS CAB, app-layer AEAD + shared KMS DEKs</text>
+  <text x="797" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">GCS CAB, AEAD (per-tenant DEKs, shared KMS KEK)</text>
   <line x1="790" y1="156" x2="790" y2="202" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="1195" y="175.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Standard &amp; commercial SaaS tiers optimizing density, unit economics, and</text>
   <text x="1195" y="185.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">single-fleet CI/CD; no regulatory ban on shared compute or DB</text>
@@ -118,13 +118,13 @@
   <text x="275" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = NO · A2 = YES</text>
   <text x="275" y="231.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A3 = NO (Data Spoke)</text>
   <line x1="268" y1="202" x2="268" y2="248" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="441" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Shared Hub compute, Sessions &amp; Memory bridging over unidirectional /28 PSC to</text>
+  <text x="441" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Shared Hub compute, Sessions &amp; Memory bridging over unidirectional /32→/28 NAT PSC to</text>
   <text x="441" y="231.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">dedicated customer data spokes</text>
   <line x1="434" y1="202" x2="434" y2="248" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="797" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Compute-plane Hub Firestore sessions + Memory Bank (Ctrl 1–2, 3A; opt. Spoke 3B CMEK),</text>
+  <text x="797" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Compute-plane Hub Sessions/Firestore + Memory Bank (Ctrl 1–2, 3A; opt. Spoke 3B CMEK),</text>
   <text x="797" y="231.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Spoke AlloyDB CMEK + forced PG RLS, ACCEPT_MANUAL /28 NAT, CAS flip</text>
   <line x1="790" y1="202" x2="790" y2="248" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="1195" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Enterprise tenants needing dedicated CMEK databases, regional data pinning, or</text>
+  <text x="1195" y="221.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Enterprise tenants needing dedicated CMEK databases or</text>
   <text x="1195" y="231.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">private MCP servers without duplicating the compute fleet</text>
   <line x1="1188" y1="202" x2="1188" y2="248" stroke="#E2E8F0" stroke-width="0.8"/>
   <rect x="56.5" y="248" width="1487" height="46" fill="#FFFFFF"/>
@@ -133,33 +133,33 @@
   <text x="63" y="267.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">Pattern C2 · Tier Hybrid</text>
   <text x="63" y="278.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">(Part 3B)</text>
   <text x="275" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = NO · A3 = YES</text>
-  <text x="275" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(Compute / GSU)</text>
+  <text x="275" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(Compute / PT)</text>
   <line x1="268" y1="248" x2="268" y2="294" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="441" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Unified shared Control Plane routing Enterprise tenants to dedicated</text>
   <text x="441" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">single-tenant Silo projects (1/tenant) &amp; Standard to Pool</text>
   <line x1="434" y1="248" x2="434" y2="294" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="797" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Dedicated Silo project per Enterprise tenant (FIPS 140-2 L3 HSM CMEK, GSU, IAM PAB,</text>
-  <text x="797" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">PG/BQ RLS) beside shared Pool project; dynamic route_epoch tier router</text>
+  <text x="797" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Dedicated Silo project per Enterprise tenant (FIPS 140-2 L3 HSM CMEK, PT, IAM PAB,</text>
+  <text x="797" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">PG RLS / BQ RAP) beside shared Pool project; dynamic route_epoch tier router</text>
   <line x1="790" y1="248" x2="790" y2="294" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="1195" y="267.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Bimodal SaaS portfolios serving self-serve Standard &amp; high-SLA Enterprise</text>
-  <text x="1195" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">accounts requiring dedicated compute/GSU under one shared control plane</text>
+  <text x="1195" y="277.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">accounts requiring dedicated compute/PT under one shared control plane</text>
   <line x1="1188" y1="248" x2="1188" y2="294" stroke="#E2E8F0" stroke-width="0.8"/>
   <rect x="56.5" y="294" width="1487" height="46" fill="#F8FAFC"/>
   <line x1="56" y1="294" x2="1544" y2="294" stroke="#E2E8F0" stroke-width="0.8"/>
   <rect x="57" y="295" width="210" height="44" fill="#FCE8E7"/>
   <text x="63" y="313.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#942020">Pattern B · Sovereign Silo</text>
-  <text x="63" y="324.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#942020">(Part 2)</text>
+  <text x="63" y="324.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#942020">(Part 4)</text>
   <text x="275" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">A1 = YES</text>
   <text x="275" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(Full Project Silo)</text>
   <line x1="268" y1="294" x2="268" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="441" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Full single-tenant GCP project cloning Control / Brain / Vault / Data inside a</text>
+  <text x="441" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Full single-tenant Google Cloud project cloning Control / Brain / Vault / Data inside a</text>
   <text x="441" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">VPC-SC enclave (opt. Zero-Shared ALB)</text>
   <line x1="434" y1="294" x2="434" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="797" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">VPC-SC API perimeter + deny 0.0.0.0/0 firewall, FIPS 140-2 L3 Cloud HSM (&lt;=30s KMS</text>
-  <text x="797" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">heartbeat -&gt; HTTP 423), Confidential GKE (SEV-SNP) + COS gVisor, regional GSU / Gemma 3</text>
+  <text x="797" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">heartbeat -&gt; HTTP 423), Confidential GKE (SEV-SNP) + COS gVisor, regional PT / Gemma 3 &amp; 4</text>
   <line x1="790" y1="294" x2="790" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="1195" y="313.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Strict banking (EU DORA / OCC), healthcare (HIPAA / GxP), or defense</text>
-  <text x="1195" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">regulators forbidding shared projects/kernels or mandating HSM kill-switch</text>
+  <text x="1195" y="323.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">regulators forbidding shared projects/control planes or mandating HSM kill-switch</text>
   <line x1="1188" y1="294" x2="1188" y2="340" stroke="#E2E8F0" stroke-width="0.8"/>
   <rect data-node-id="tbl_a2a" x="56" y="398" width="826" height="299" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
   <rect x="56" y="398" width="826" height="29" rx="6" fill="#164DA7"/>
@@ -191,10 +191,10 @@
   <text x="63" y="491.1" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">Shared Catalog</text>
   <text x="63" y="501.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#0E4998">Agents (A2A)</text>
   <text x="231" y="491.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Vendor-authored stateless specialist agents (e.g.,</text>
-  <text x="231" y="501.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">CloudOps Triage); can delegate to Private Agents</text>
+  <text x="231" y="501.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">SRE Diagnostic Agent); can delegate to Private Agents</text>
   <line x1="224" y1="472" x2="224" y2="517" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="481" y="491.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Scoped to caller tenant_id;</text>
-  <text x="481" y="501.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">before_model_callback tool pruning</text>
+  <text x="481" y="501.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">before_agent_callback tool pruning</text>
   <line x1="474" y1="472" x2="474" y2="517" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="693" y="491.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Reusable domain capabilities served</text>
   <text x="693" y="501.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">across many tenants without code forks</text>
@@ -218,7 +218,7 @@
   <rect x="57" y="563" width="166" height="43" fill="#E7F4EA"/>
   <text x="63" y="581.1" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">Multi-Agent State</text>
   <text x="63" y="591.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1B632E">(Sidecar · ↔)</text>
-  <text x="231" y="581.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Externalized Firestore turn checkpoints &amp; Memory Bank</text>
+  <text x="231" y="581.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Externalized Sessions/Firestore checkpoints &amp; Memory Bank</text>
   <text x="231" y="591.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">recall shared by both agent pools</text>
   <line x1="224" y1="562" x2="224" y2="607" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="481" y="581.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Composite {tenant}:{user}:{sess} + 4-key</text>
@@ -250,10 +250,10 @@
   <text x="231" y="681.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">outbound Egress Agent Gateway PEP</text>
   <line x1="224" y1="652" x2="224" y2="697" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="481" y="671.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Monotonic privilege drop + SPIFFE mTLS; Model</text>
-  <text x="481" y="681.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Armor, DLP &amp; outbound DPoP</text>
+  <text x="481" y="681.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Armor &amp; SDP (DPoP at ingress)</text>
   <line x1="474" y1="652" x2="474" y2="697" stroke="#E2E8F0" stroke-width="0.8"/>
-  <text x="693" y="671.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">All outbound model, MCP &amp; cross-org A2A</text>
-  <text x="693" y="681.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">calls (single governed choke point)</text>
+  <text x="693" y="671.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Outbound MCP &amp; cross-org A2A</text>
+  <text x="693" y="681.4" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">(models via AI GW -&gt; Model Garden)</text>
   <line x1="686" y1="652" x2="686" y2="697" stroke="#E2E8F0" stroke-width="0.8"/>
   <rect data-node-id="tbl_fed" x="926" y="398" width="618" height="221" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
   <rect x="926" y="398" width="618" height="29" rx="6" fill="#164DA7"/>
@@ -292,9 +292,9 @@
   <rect x="927" y="556" width="146" height="62" fill="#F1F5F9"/>
   <text x="933" y="583.6" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1E293B">Cross-Cloud &amp;</text>
   <text x="933" y="594.3" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="700" fill="#1E293B">Data Spokes</text>
-  <text x="1081" y="578.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">GCP: /28 PSC · AWS / Azure /</text>
-  <text x="1081" y="588.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">On-Prem: Interconnect + Workload</text>
-  <text x="1081" y="598.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Id.</text>
+  <text x="1081" y="578.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Google Cloud: /32→/28 NAT PSC</text>
+  <text x="1081" y="588.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">AWS / Azure / On-Prem:</text>
+  <text x="1081" y="598.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Interconnect + Workload Id.</text>
   <line x1="1074" y1="555" x2="1074" y2="619" stroke="#E2E8F0" stroke-width="0.8"/>
   <text x="1247" y="578.8" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">Querying lakehouses or MCP gateways outside the host VPC with zero</text>
   <text x="1247" y="588.9" font-family="Google Sans, Arial, Helvetica, sans-serif" font-size="8.1" font-weight="400" fill="#1E293B">static cloud keys, preserving identical A2A JSON cards &amp; MCP</text>

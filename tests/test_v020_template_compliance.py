@@ -90,9 +90,14 @@ class TestV020TemplateCompliance(unittest.TestCase):
             body = raw[fm_end + 4 :] if fm_end > 0 else raw
             body_before_e2e = body.split("<!-- E2E_FLOW_START -->", 1)[0]
 
-            # Ordered v0.2.0 narrative landmarks
+            # Ordered v0.2.0 narrative landmarks (Decision Guide is the Companion Guide per Medium series order)
+            h1_landmark = (
+                "# Building Multi-Tenant AI Agents on Google Cloud, Companion Guide:"
+                if rel.endswith("decision-guide-agentic-triad.md")
+                else f"# Building Multi-Tenant AI Agents on Google Cloud, Part {idx}:"
+            )
             landmarks = [
-                f"# Building Multi-Tenant AI Agents on Google Cloud, Part {idx}:",
+                h1_landmark,
                 "**Series:**",
                 "**Contributors:** Google Cloud Forward Deployed Engineering & AI Architecture Team",
                 "## Use Case",
@@ -1143,6 +1148,12 @@ class TestV020TemplateCompliance(unittest.TestCase):
                     "psc://",
                     "egress_psc_target",
                     "q_silo",
+                    "Question 1",
+                    "Q1 = NO",
+                    "outbound DPoP",
+                    "shared KMS DEKs",
+                    "mcp:ledger_read",
+                    "finvault-billing-audit",
                 ):
                     self.assertNotIn(bad, joined_slides, f"slides/{deck_name} regressed with {bad!r}")
 

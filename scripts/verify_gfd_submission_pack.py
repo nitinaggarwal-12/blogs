@@ -245,11 +245,11 @@ def verify_blog_draft(pack_dir: Path, manifest: dict[str, Any]) -> tuple[list[st
     elif total_words > 1550:
         warnings.append(f"Word count {total_words} is above 1,500 ideal sweet spot (still under 2,000 hard cap).")
 
-    # Series framing check (Part N of M within first 250 words)
+    # Series framing check (Part N of M or explicit seriesLabel within first 250 words)
     part_num = manifest.get("partNumber")
     total_parts = manifest.get("totalParts", 4)
     lead_250 = " ".join(no_code.split()[:250])
-    expected_series = f"Part {part_num} of {total_parts}"
+    expected_series = str(manifest.get("seriesLabel") or f"Part {part_num} of {total_parts}")
     if expected_series.lower() not in lead_250.lower():
         errors.append(f"Missing series framing '{expected_series}' within the first 250 words.")
 
