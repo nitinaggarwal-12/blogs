@@ -3,9 +3,18 @@
 # runs `scripts/eval_live_deployment.py` directly against the live canary URL,
 # and promotes 100% traffic ONLY if all live security, isolation, SLO & LLM-Judge gates PASS.
 #
-# Usage:
+# Usage (replace <SUFFIX> with your deployed orchestrator_service_name suffix):
 #   gcloud builds submit --config=examples/cloudbuild-canary-eval.yaml \
-#     --substitutions=_STACK=decision-guide-agentic-triad,_SERVICE=cymbal-p4-a2a-orch-aa3a4d,_REGION=us-central1,_AR_REPO=cymbal-ge-examples
+#     --substitutions=_STACK=decision-guide-agentic-triad,_SERVICE=cymbal-p4-a2a-orch-<SUFFIX>,_REGION=us-central1,_AR_REPO=cymbal-ge-examples
+#
+# Note (sandbox vs. strict-JWT limitation):
+#   Passing --url without local Terraform state skips terraform-output discovery
+#   (tenant_caller_service_accounts, specialist_url, and E4 BigQuery checks), so
+#   this template targets STRICT_JWT_TENANT_BINDING=0 stacks as written. For
+#   STRICT_JWT_TENANT_BINDING=1 production canaries, initialize remote GCS Terraform
+#   state (with terraform installed), grant the Cloud Build SA token-creator on the
+#   test tenant caller SAs (and --audiences on SA identity tokens), and add
+#   --require-prod-posture.
 
 substitutions:
   _STACK: decision-guide-agentic-triad

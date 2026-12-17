@@ -216,7 +216,24 @@ class TestRunnableBlogExamples(unittest.TestCase):
         card = m.build_a2a_agent_card("https://spec.example.run.app")
         self.assertEqual(card["protocolVersion"], "0.3.0")
         self.assertEqual(card["name"], "cymbal-enterprise-specialist")
-        self.assertTrue(card["capabilities"]["extendedAgentCard"])
+        # A2A v0.3.0 puts supportsAuthenticatedExtendedCard at top level (not capabilities.extendedAgentCard, which is v1.0)
+        self.assertTrue(card["supportsAuthenticatedExtendedCard"])
+        self.assertNotIn("extendedAgentCard", card["capabilities"])
+        for req_field in (
+            "capabilities",
+            "defaultInputModes",
+            "defaultOutputModes",
+            "description",
+            "name",
+            "protocolVersion",
+            "skills",
+            "url",
+            "version",
+        ):
+            self.assertIn(req_field, card, f"A2A v0.3.0 AgentCard missing required field {req_field}")
+        for req_skill_field in ("id", "name", "description", "tags"):
+            self.assertIn(req_skill_field, card["skills"][0])
+        self.assertNotIn("revision", card["skills"][0])
         self.assertIn("googleOidc", card["securitySchemes"])
         self.assertIn("tenantContextJwt", card["securitySchemes"])
         self.assertNotIn("authentication", card)
@@ -397,6 +414,123 @@ class TestRunnableBlogExamples(unittest.TestCase):
         eval_p = ROOT_DIR / "scripts/eval_live_deployment.py"
         self.assertTrue(eval_p.is_file())
         ast.parse(eval_p.read_text(encoding="utf-8"))
+
+        # Lock Decision Guide starter hardening fixes (ALIGN_DELTA, thinkingLevel, proxy-headers, no blog-05-triad)
+        dg_tf = (EXAMPLES_DIR / "decision-guide-agentic-triad/terraform/main.tf").read_text(encoding="utf-8")
+        self.assertIn('per_series_aligner   = "ALIGN_DELTA"', dg_tf)
+        self.assertIn('cross_series_reducer = "REDUCE_SUM"', dg_tf)
+        self.assertIn("var.bq_location", dg_tf)
+        self.assertIn("EXPECTED_OIDC_AUDIENCE", dg_tf)
+        dg_main = (EXAMPLES_DIR / "decision-guide-agentic-triad/app/main.py").read_text(encoding="utf-8")
+        self.assertIn('"thinkingLevel": "LOW"', dg_main)
+        self.assertNotIn("thinkingBudget", dg_main)
+        self.assertIn('"/v1/card"', dg_main)
+        self.assertIn('email_verified") is True', dg_main)
+        dg_df = (EXAMPLES_DIR / "decision-guide-agentic-triad/app/Dockerfile").read_text(encoding="utf-8")
+        self.assertIn("--proxy-headers", dg_df)
+        dg_deploy = (EXAMPLES_DIR / "decision-guide-agentic-triad/deploy.sh").read_text(encoding="utf-8")
+        self.assertNotIn("blog-05-triad", dg_deploy)
+        self.assertNotIn("cymbal-(ws5|p4)-", dg_deploy)
+
+    def test_09_interactive_prompt_helper_and_tfvars_resolution(self) -> None:
+        """Verify all 5 starters source _lib/prompt.sh, fail closed non-interactively, prompt on TTY, and resolve TF_VARS_FILE."""
+        import os
+        import pty
+        import select
+        import tempfile
+
+        helper = EXAMPLES_DIR / "_lib/prompt.sh"
+        self.assertTrue(helper.is_file())
+        proc = subprocess.run(["bash", "-n", str(helper)], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        for bad in FORBIDDEN_HARDCODED_STRINGS:
+            self.assertNotIn(bad, helper.read_text(encoding="utf-8"))
+
+        for stack in EXPECTED_STACKS:
+            for sh_name in ("deploy.sh", "verify.sh", "destroy.sh"):
+                txt = (EXAMPLES_DIR / stack / sh_name).read_text(encoding="utf-8")
+                self.assertIn("_lib/prompt.sh", txt, f"{stack}/{sh_name} must source shared prompt.sh")
+                self.assertIn("cymbal_ensure_gcloud_account", txt, f"{stack}/{sh_name} must ensure gcloud account")
+            readme = (EXAMPLES_DIR / stack / "README.md").read_text(encoding="utf-8")
+            for ln in readme.splitlines():
+                if "cloudshell_git_repo=" in ln:
+                    self.assertIn("&show=terminal", ln, f"{stack}/README.md Cloud Shell link missing &show=terminal")
+                    self.assertNotIn("https://gstatic.com/", ln, f"{stack}/README.md should use www.gstatic.com")
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            fake_bin = td_p / "bin"
+            fake_bin.mkdir()
+            fake_gcloud = fake_bin / "gcloud"
+            fake_gcloud.write_text(
+                "#!/usr/bin/env bash\n"
+                'case "$*" in\n'
+                '  "config get-value account") echo "${FAKE_ACCT:-tester@example.com}" ;;\n'
+                '  "config get-value project") echo "${FAKE_PROJ:-(unset)}" ;;\n'
+                '  "projects list"*) printf "alpha-sandbox-101\\nbeta-sandbox-202\\n" ;;\n'
+                '  "billing projects describe"*) echo "True" ;;\n'
+                '  "config set project"*) exit 0 ;;\n'
+                '  *) exit 0 ;;\n'
+                "esac\n",
+                encoding="utf-8",
+            )
+            fake_gcloud.chmod(0o755)
+            env = {"PATH": f"{fake_bin}:/usr/bin:/bin", "HOME": td}
+
+            # 1. Non-interactive fails closed when PROJECT_ID is unset
+            r_ni = subprocess.run(
+                ["bash", "-c", f'set -euo pipefail; source "{helper}"; cymbal_ensure_gcloud_account; cymbal_ensure_project_id'],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(r_ni.returncode, 0)
+            self.assertIn("No active GCP project found", r_ni.stderr)
+
+            # 2. TF_VARS_FILE resolves both terraform/prod.tfvars and prod.tfvars to absolute path
+            tf_dir = td_p / "stack/terraform"
+            tf_dir.mkdir(parents=True)
+            tfv = tf_dir / "prod.tfvars"
+            tfv.write_text('kms_protection_level = "HSM"\n', encoding="utf-8")
+            for rel_in in ("terraform/prod.tfvars", "prod.tfvars"):
+                r_tf = subprocess.run(
+                    ["bash", "-c", f'set -euo pipefail; source "{helper}"; TF_VARS_FILE="{rel_in}"; cymbal_resolve_tfvars_file "{td_p}/stack"; echo "$TF_VARS_FILE"'],
+                    cwd=str(td_p / "stack"),
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(r_tf.returncode, 0, r_tf.stderr)
+                self.assertEqual(r_tf.stdout.strip(), str(tfv.resolve()))
+
+            # 3. Interactive PTY: picks project #2, default region, empty spoke, mode 2 (Hardened), default email, confirms Y
+            master, slave = pty.openpty()
+            cmd = (
+                f'set -euo pipefail; source "{helper}"; '
+                "cymbal_ensure_gcloud_account; cymbal_ensure_project_id; cymbal_check_billing; "
+                "cymbal_prompt_deploy_options 1 1 1; cymbal_confirm_deploy; "
+                'echo "RESULT:$PROJECT_ID|$REGION|$SPOKE_PROJECT_ID|$STRICT_JWT_TENANT_BINDING|$KMS_PROTECTION_LEVEL|$ENABLE_LIVE_GEMINI|$ENABLE_MONITORING_ALERTS|$ALERT_NOTIFICATION_EMAIL"'
+            )
+            p = subprocess.Popen(["bash", "-c", cmd], stdin=slave, stdout=slave, stderr=slave, env=env, close_fds=True)
+            os.close(slave)
+            os.write(master, b"2\n\n\n2\n\nY\n")
+            out_chunks: list[bytes] = []
+            while True:
+                rlist, _, _ = select.select([master], [], [], 5.0)
+                if not rlist:
+                    break
+                try:
+                    chunk = os.read(master, 4096)
+                except OSError:
+                    break
+                if not chunk:
+                    break
+                out_chunks.append(chunk)
+            os.close(master)
+            rc = p.wait(timeout=10)
+            out_txt = b"".join(out_chunks).decode("utf-8", errors="replace")
+            self.assertEqual(rc, 0, out_txt)
+            self.assertIn("RESULT:beta-sandbox-202|us-central1||1|HSM|1|1|tester@example.com", out_txt)
 
 
 if __name__ == "__main__":

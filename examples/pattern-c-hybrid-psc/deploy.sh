@@ -3,40 +3,21 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
-SPOKE_PROJECT_ID="${SPOKE_PROJECT_ID:-}"
-REGION="${REGION:-us-central1}"
-AR_REPO="${AR_REPO:-cymbal-ge-examples}"
-ENABLE_LIVE_GEMINI="${ENABLE_LIVE_GEMINI:-0}"
-ENABLE_MONITORING_ALERTS="${ENABLE_MONITORING_ALERTS:-0}"
-ALERT_NOTIFICATION_EMAIL="${ALERT_NOTIFICATION_EMAIL:-}"
-STRICT_JWT_TENANT_BINDING="${STRICT_JWT_TENANT_BINDING:-0}"
-KMS_PROTECTION_LEVEL="${KMS_PROTECTION_LEVEL:-SOFTWARE}"
-TF_STATE_BUCKET="${TF_STATE_BUCKET:-}"
-TF_VARS_FILE="${TF_VARS_FILE:-}"
-
-if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
-  echo 'ERROR: No active GCP project found. Run: gcloud config set project "YOUR_PROJECT_ID"' >&2
-  exit 1
-fi
-
-ACTIVE_ACCOUNT="$(gcloud config get-value account 2>/dev/null || true)"
-if [[ -z "${ACTIVE_ACCOUNT}" || "${ACTIVE_ACCOUNT}" == "(unset)" ]]; then
-  echo "ERROR: No active gcloud account found. Run: gcloud auth login" >&2
-  exit 1
-fi
-
-BILLING_STATE="$(gcloud beta billing projects describe "${PROJECT_ID}" --format='value(billingEnabled)' 2>/dev/null || true)"
-if [[ "${BILLING_STATE}" == "False" ]]; then
-  echo "ERROR: Billing is disabled on project '${PROJECT_ID}'. Link a billing account before deploying." >&2
-  exit 1
-fi
+# shellcheck source=../_lib/prompt.sh
+source "${SCRIPT_DIR}/../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
+cymbal_ensure_project_id
+cymbal_check_billing
+cymbal_prompt_deploy_options 1 1 1
+cymbal_resolve_tfvars_file "${SCRIPT_DIR}"
 
 echo "==> [Part 3 / Pattern C] Deploying Pattern C Dynamic Hybrid Hub-and-Spoke + Private Service Connect + KMS ES256"
 echo "    Hub Project   : ${PROJECT_ID}"
 echo "    Spoke Project : ${SPOKE_PROJECT_ID:-${PROJECT_ID} (single-project mode)}"
 echo "    Region        : ${REGION}"
 echo "    Account       : ${ACTIVE_ACCOUNT}"
+echo "    Mode          : strict_jwt=${STRICT_JWT_TENANT_BINDING} kms=${KMS_PROTECTION_LEVEL} gemini=${ENABLE_LIVE_GEMINI} alerts=${ENABLE_MONITORING_ALERTS}"
+cymbal_confirm_deploy
 
 echo "==> [1/4] Enabling required APIs (Compute/PSC, Cloud KMS, Firestore, Cloud Run, Artifact Registry, Cloud Build)..."
 API_LIST=(
@@ -166,11 +147,6 @@ terraform -chdir="${SCRIPT_DIR}/terraform" apply "${TF_APPLY_ARGS[@]}"
 
 HUB_URL="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_router_url)"
 
-if [[ "${ACTIVE_ACCOUNT}" == *"gserviceaccount.com" ]]; then
-  CALLER_MEMBER="serviceAccount:${ACTIVE_ACCOUNT}"
-else
-  CALLER_MEMBER="user:${ACTIVE_ACCOUNT}"
-fi
 for svc in $(gcloud run services list --project="${PROJECT_ID}" --region="${REGION}" --format="value(metadata.name)" 2>/dev/null | grep -E '^cymbal-ws4-' || true); do
   gcloud run services add-iam-policy-binding "${svc}" \
     --project="${PROJECT_ID}" --region="${REGION}" \

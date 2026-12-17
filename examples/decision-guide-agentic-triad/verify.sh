@@ -8,7 +8,10 @@ if [[ "${VERIFY_USE_ENV:-0}" != "1" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
+# shellcheck source=../_lib/prompt.sh
+source "${SCRIPT_DIR}/../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
+cymbal_ensure_project_id
 
 ORCH_URL="${ORCH_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw orchestrator_url)}"
 SPEC_URL="${SPEC_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw specialist_url)}"
@@ -38,8 +41,16 @@ for _url in "${ORCH_URL}" "${SPEC_URL}"; do
   done
 done
 
-echo "==> [TEST 1 — SPEC-VALID A2A AGENT CARD] Discovering Specialist at ${SPEC_URL}/.well-known/agent-card.json (zero tenant names leaked):"
-curl -sS -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" "${SPEC_URL}/.well-known/agent-card.json" | jq .
+echo "==> [TEST 1 — A2A v0.3.0 AGENT CARD] Discovering Specialist at ${SPEC_URL}/.well-known/agent-card.json (zero tenant names leaked):"
+CARD_CODE="$(curl -sS -o /tmp/part4_card.json -w "%{http_code}" -H "X-Serverless-Authorization: Bearer ${ID_TOKEN}" -H "Authorization: Bearer ${ID_TOKEN}" "${SPEC_URL}/.well-known/agent-card.json")"
+cat /tmp/part4_card.json | jq .
+[[ "${CARD_CODE}" == "200" ]] || { echo "FAIL: Expected HTTP 200 on AgentCard, got ${CARD_CODE}" >&2; exit 1; }
+jq -e '.protocolVersion == "0.3.0" and .supportsAuthenticatedExtendedCard == true and ((.capabilities.extendedAgentCard // null) == null)' /tmp/part4_card.json >/dev/null \
+  || { echo "FAIL: AgentCard is not valid A2A v0.3.0 (expected top-level supportsAuthenticatedExtendedCard=true)" >&2; exit 1; }
+if grep -qiE 'finvault|retailstream|globex' /tmp/part4_card.json; then
+  echo "FAIL: Discovery AgentCard leaked a tenant name!" >&2
+  exit 1
+fi
 
 echo ""
 echo "==> [TEST 2 — AUTHORIZED A2A -> MCP DELEGATION] FinVault invoking finvault-wire-ledger via verified OIDC + signed ctx+jwt (expect HTTP 200):"

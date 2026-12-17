@@ -1,13 +1,18 @@
-"""Pure-Python Part 4 Multi-Agent A2A + MCP + Zero-PII Telemetry core logic.
+"""Pure-Python Companion Guide Multi-Agent A2A + MCP + Zero-PII Telemetry core logic.
 
 Implements:
-  - Spec-valid A2A v0.3/v1.0 AgentCard (`securitySchemes` + `security` + `capabilities.extendedAgentCard`)
-    with zero tenant names exposed on unauthenticated discovery cards.
+  - Spec-valid A2A v0.3.0 AgentCard (`securitySchemes` + `security` + top-level
+    `supportsAuthenticatedExtendedCard`) with zero tenant names exposed on discovery cards.
+    (In A2A v1.0, that flag moves to `capabilities.extendedAgentCard` alongside
+    `supportedInterfaces` and `securityRequirements`.)
   - Authenticated extended AgentCard filtered strictly by verified `tenant_id`.
-  - Asymmetric Cloud KMS `ES256` (`EC_SIGN_P256_SHA256`) signed `ctx+jwt` context envelopes where
-    downstream A2A and MCP services verify signatures strictly with public keys (`roles/cloudkms.publicKeyViewer`).
-  - Tenant-scoped MCP tool authorization & Zero-PII SHA-256 BigQuery telemetry (zero hardcoded
-    token counts or fabricated USD pricing).
+  - Asymmetric Cloud KMS `ES256` (`EC_SIGN_P256_SHA256`, RFC 7515 / RFC 7518 §3.4 IEEE P1363)
+    signed `ctx+jwt` context envelopes. In this minimal starter, Orchestrator and Specialist
+    share `roles/cloudkms.signerVerifier` on one KMS key, while MCP Tool Gateway holds
+    `roles/cloudkms.publicKeyViewer` only (use separate per-hop keys or STS `act` chains in prod).
+  - Tenant-scoped MCP tool authorization & Zero-PII unsalted SHA-256 BigQuery telemetry (use
+    keyed HMAC-SHA256 in prod; zero fabricated USD pricing; `char/4` estimate when live Gemini
+    is disabled or skipped on non-200 turns).
 """
 from __future__ import annotations
 
@@ -90,12 +95,13 @@ def authorize_mcp_tool_call(verified_tenant_id: str, tool_name: str) -> McpAuthD
 
 
 def build_a2a_agent_card(service_url: str) -> dict[str, Any]:
-    """Build spec-valid A2A v0.3/v1.0 /.well-known/agent-card.json discovery card.
+    """Build spec-valid A2A v0.3.0 /.well-known/agent-card.json discovery card.
 
-    Intentionally exposes ONLY generic public metadata and OpenAPI-style `securitySchemes`
-    plus `capabilities.extendedAgentCard = true`. Zero tenant names or private allowlists
-    appear in the discovery card; tenant-entitled skills are returned strictly after
-    authenticated `GetExtendedAgentCard` (`GET /v1/a2a/extended-card`).
+    Intentionally exposes ONLY generic metadata, OpenAPI-style `securitySchemes`, `security`,
+    and top-level `supportsAuthenticatedExtendedCard = true` (A2A v0.3.0; v1.0 moves this to
+    `capabilities.extendedAgentCard`). Zero tenant names or private allowlists appear in the
+    discovery card; tenant-entitled skills are returned strictly after authenticated retrieval
+    (`GET /v1/card` or the starter's custom REST alias `GET /v1/a2a/extended-card`).
     """
     return {
         "protocolVersion": "0.3.0",
@@ -106,8 +112,8 @@ def build_a2a_agent_card(service_url: str) -> dict[str, Any]:
         "capabilities": {
             "streaming": False,
             "pushNotifications": False,
-            "extendedAgentCard": True,
         },
+        "supportsAuthenticatedExtendedCard": True,
         "securitySchemes": {
             "googleOidc": {
                 "type": "http",
@@ -265,7 +271,7 @@ def build_zero_pii_telemetry_row(
     cached_tokens: int = 0,
     actual_input_tokens: int | None = None,
 ) -> dict[str, Any]:
-    """Construct zero-PII BigQuery OpenTelemetry record (SHA-256 prompt hash, actual or estimated tokens, zero raw PII)."""
+    """Construct zero-PII BigQuery telemetry row (unsalted SHA-256 prompt hash, actual or char/4 estimated tokens, zero raw PII)."""
     vt = validate_tenant_id(tenant_id)
     input_tokens = int(actual_input_tokens) if (actual_input_tokens is not None and actual_input_tokens > 0) else max(1, (len((prompt or "").strip()) + 3) // 4)
     return {

@@ -1,11 +1,11 @@
-"""Part 4 (Decision Guide) — Authenticated Multi-Agent A2A + MCP + Zero-PII BigQuery Telemetry.
+"""Companion Guide (Decision Guide) — Authenticated Multi-Agent A2A + MCP + Zero-PII BigQuery Telemetry.
 
-Production-grade controls:
-  1. Cryptographic OIDC Bearer verification (`google.oauth2.id_token.verify_oauth2_token`) + opt-in STRICT_JWT_TENANT_BINDING.
-  2. Asymmetric Cloud KMS ES256 (`EC_SIGN_P256_SHA256`) `ctx+jwt` propagation: Orchestrator/Specialist sign via Cloud KMS;
+Starter controls (see README.md for sandbox simplifications vs. production design):
+  1. Cryptographic Google-signed OIDC Bearer verification (`google.oauth2.id_token.verify_oauth2_token`) + opt-in STRICT_JWT_TENANT_BINDING and EXPECTED_OIDC_AUDIENCE.
+  2. Asymmetric Cloud KMS ES256 (`EC_SIGN_P256_SHA256`) `ctx+jwt` propagation: Orchestrator and Specialist share one KMS signing key in this starter;
      MCP Tool Gateway holds ONLY `roles/cloudkms.publicKeyViewer` (zero shared secrets).
-  3. Spec-valid A2A discovery (`/.well-known/agent-card.json`) with zero tenant leakage + authenticated `/v1/a2a/extended-card`.
-  4. Opt-in live Vertex AI Gemini inference (`ENABLE_LIVE_GEMINI=1`) logging real `input_tokens` & `cached_tokens` to BigQuery.
+  3. Spec-valid A2A v0.3.0 discovery (`/.well-known/agent-card.json`) with zero tenant leakage + authenticated `GET /v1/card` (and custom starter alias `/v1/a2a/extended-card`).
+  4. Opt-in live Gemini inference (`ENABLE_LIVE_GEMINI=1`) logging `input_tokens` & `cached_tokens` to BigQuery via `insert_rows_json` (char/4 estimate when disabled or on non-200 turns).
 """
 from __future__ import annotations
 
@@ -53,6 +53,7 @@ STRICT_JWT_TENANT_BINDING = os.environ.get("STRICT_JWT_TENANT_BINDING", "0").str
 ENABLE_LIVE_GEMINI = os.environ.get("ENABLE_LIVE_GEMINI", "0").strip().lower() in ("1", "true", "yes")
 VERTEX_MODEL = os.environ.get("VERTEX_MODEL", "gemini-3.5-flash")
 EXPECTED_OIDC_AUDIENCE = os.environ.get("EXPECTED_OIDC_AUDIENCE", "")
+ALLOW_GLOBAL_GEMINI_FALLBACK = os.environ.get("ALLOW_GLOBAL_GEMINI_FALLBACK", "0").strip().lower() in ("1", "true", "yes")
 
 try:
     IDP_ISSUER_TENANT_MAP: dict[str, str] = json.loads(os.environ.get("IDP_ISSUER_TENANT_MAP_JSON", "{}") or "{}")
@@ -63,6 +64,7 @@ _SSN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 _IBAN_RE = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b")
 _AUTH_REQ = google.auth.transport.requests.Request()
 _KMS_CLIENT: kms.KeyManagementServiceClient | None = None
+_BQ_CLIENT: bigquery.Client | None = None
 _CACHED_PUBLIC_KEY_PEM: str | None = None
 
 app = FastAPI(title=f"Cymbal Part 4 — Multi-Agent A2A & MCP ({TRIAD_ROLE})", docs_url=None, redoc_url=None)
@@ -106,12 +108,21 @@ def _fetch_oidc_id_token(audience: str) -> str:
     return google.oauth2.id_token.fetch_id_token(_AUTH_REQ, audience)
 
 
+def _clean_tenant_or_400(raw: str) -> str:
+    try:
+        return validate_tenant_id(raw)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 def _record_telemetry_row(row: dict[str, Any]) -> bool:
+    global _BQ_CLIENT
     if not (PROJECT_ID and BQ_DATASET and BQ_TABLE):
         return False
-    bq = bigquery.Client(project=PROJECT_ID)
+    if _BQ_CLIENT is None:
+        _BQ_CLIENT = bigquery.Client(project=PROJECT_ID)
     table_ref = f"{PROJECT_ID}.{BQ_DATASET}.{BQ_TABLE}"
-    errors = bq.insert_rows_json(table_ref, [row])
+    errors = _BQ_CLIENT.insert_rows_json(table_ref, [row])
     if errors:
         LOGGER.error("BigQuery telemetry insert errors: %s", errors)
         return False
@@ -179,33 +190,42 @@ def _verify_signed_ctx(request: Request, expected_audience: str) -> dict[str, An
 def _call_vertex_gemini_specialist(tenant: str, mcp_tool: str, prompt: str, tool_result: str) -> dict[str, Any]:
     creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
     creds.refresh(_AUTH_REQ)
+    safe_prompt = _IBAN_RE.sub("[REDACTED_IBAN]", _SSN_RE.sub("[REDACTED_SSN]", prompt))
     full_prompt = (
         f"You are Cymbal Enterprise A2A Specialist executing for tenant '{tenant}' using MCP tool '{mcp_tool}'. "
         f"Summarize the authorized result below in 1 concise sentence with zero PII.\n"
-        f"Authorized MCP output: {tool_result}\nUser request: {prompt}"
+        f"Authorized MCP output: {tool_result}\nUser request: {safe_prompt}"
     )
     payload = {
         "contents": [{"role": "user", "parts": [{"text": full_prompt}]}],
         "generationConfig": {
             "maxOutputTokens": 512,
-            "temperature": 0.1,
-            "thinkingConfig": {"thinkingBudget": 0},
+            "thinkingConfig": {"thinkingLevel": "LOW"},
         },
     }
     headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
     residency_loc = "us" if REGION.startswith("us-") else ("eu" if REGION.startswith("europe-") else REGION)
-    candidates = [(residency_loc, VERTEX_MODEL), ("global", VERTEX_MODEL), (REGION, VERTEX_MODEL)]
+    candidates = [(residency_loc, VERTEX_MODEL)]
+    if REGION != residency_loc:
+        candidates.append((REGION, VERTEX_MODEL))
+    if ALLOW_GLOBAL_GEMINI_FALLBACK:
+        candidates.append(("global", VERTEX_MODEL))
     last_err = "unknown"
     with httpx.Client(timeout=20.0) as http:
         for loc, model in candidates:
-            host = "aiplatform.googleapis.com" if loc in ("global", "us", "eu") else f"{loc}-aiplatform.googleapis.com"
+            if loc in ("us", "eu"):
+                host = f"aiplatform.{loc}.rep.googleapis.com"
+            elif loc == "global":
+                host = "aiplatform.googleapis.com"
+            else:
+                host = f"{loc}-aiplatform.googleapis.com"
             url = f"https://{host}/v1/projects/{PROJECT_ID}/locations/{loc}/publishers/google/models/{model}:generateContent"
             res = http.post(url, headers=headers, json=payload)
             if res.status_code == 200:
                 body = res.json()
                 cands = body.get("candidates") or []
                 parts = (cands[0].get("content") or {}).get("parts") or [] if cands else []
-                text = " ".join(str(p.get("text", "")) for p in parts if isinstance(p, dict)).strip()
+                text = " ".join(str(p.get("text", "")) for p in parts if isinstance(p, dict) and not p.get("thought")).strip()
                 text = _IBAN_RE.sub("[REDACTED_IBAN]", _SSN_RE.sub("[REDACTED_SSN]", text))
                 usage = body.get("usageMetadata") or {}
                 return {
@@ -241,9 +261,10 @@ def agent_card(request: Request) -> dict[str, Any]:
     return build_a2a_agent_card(str(request.base_url).rstrip("/"))
 
 
+@app.get("/v1/card")
 @app.get("/v1/a2a/extended-card")
 def extended_agent_card(request: Request) -> dict[str, Any]:
-    """Authenticated A2A GetExtendedAgentCard filtered strictly by verified KMS ES256 ctx+jwt."""
+    """Authenticated A2A v0.3 extended AgentCard (GET /v1/card + custom alias /v1/a2a/extended-card), filtered by verified KMS ES256 ctx+jwt."""
     _verify_authenticated_request(request)
     ctx_claims = _verify_signed_ctx(request, expected_audience="agent://cymbal/enterprise-specialist")
     return build_extended_agent_card(str(request.base_url).rstrip("/"), ctx_claims["tenant_id"])
@@ -257,7 +278,7 @@ def mcp_invoke(
     _verify_authenticated_request(request)
     ctx_claims = _verify_signed_ctx(request, expected_audience="mcp://cymbal/tool-gateway")
     verified_tenant = ctx_claims["tenant_id"]
-    if req.tenant_id and validate_tenant_id(req.tenant_id) != verified_tenant:
+    if req.tenant_id and _clean_tenant_or_400(req.tenant_id) != verified_tenant:
         raise HTTPException(
             status_code=403,
             detail={"code": "TENANT_CLAIM_MISMATCH", "message": "Request body tenant_id does not match verified ES256 ctx+jwt."},
@@ -283,7 +304,7 @@ def a2a_specialist_task(
     _verify_authenticated_request(request)
     ctx_claims = _verify_signed_ctx(request, expected_audience="agent://cymbal/enterprise-specialist")
     verified_tenant = ctx_claims["tenant_id"]
-    if req.tenant_id and validate_tenant_id(req.tenant_id) != verified_tenant:
+    if req.tenant_id and _clean_tenant_or_400(req.tenant_id) != verified_tenant:
         raise HTTPException(
             status_code=403,
             detail={"code": "TENANT_CLAIM_MISMATCH", "message": "Request body tenant_id does not match verified ES256 ctx+jwt."},
@@ -337,15 +358,18 @@ def orchestrator_execute(
     request: Request,
 ) -> dict[str, Any]:
     oidc_claims = _verify_authenticated_request(request)
+    user_principal = str(oidc_claims.get("email") or oidc_claims.get("sub"))
     if request.headers.get("x-tenant-context"):
         verified_ctx = _verify_signed_ctx(request, expected_audience="agent://cymbal/root-orchestrator")
         tenant = verified_ctx["tenant_id"]
         tenant_source = "verified_es256_ctx_jwt"
-        if req.tenant_id and validate_tenant_id(req.tenant_id) != tenant:
+        if verified_ctx.get("sub"):
+            user_principal = str(verified_ctx["sub"])
+        if req.tenant_id and _clean_tenant_or_400(req.tenant_id) != tenant:
             raise HTTPException(status_code=403, detail="Request body tenant_id does not match verified ctx+jwt.")
     else:
         email_claim = str(oidc_claims.get("email") or "").strip().lower()
-        email_allowed = bool(email_claim) and oidc_claims.get("email_verified") is not False
+        email_allowed = bool(email_claim) and oidc_claims.get("email_verified") is True
         sub_claim = str(oidc_claims.get("sub") or "").strip()
         claim_tenant = str(
             oidc_claims.get("tenant_id")
@@ -357,9 +381,9 @@ def orchestrator_execute(
             or ""
         ).strip()
         if claim_tenant:
-            tenant = validate_tenant_id(claim_tenant)
+            tenant = _clean_tenant_or_400(claim_tenant)
             tenant_source = "verified_jwt_claim"
-            if req.tenant_id and validate_tenant_id(req.tenant_id) != tenant:
+            if req.tenant_id and _clean_tenant_or_400(req.tenant_id) != tenant:
                 raise HTTPException(status_code=403, detail="Request body tenant_id does not match verified JWT claim.")
         elif STRICT_JWT_TENANT_BINDING:
             raise HTTPException(
@@ -367,12 +391,11 @@ def orchestrator_execute(
                 detail="STRICT_JWT_TENANT_BINDING=true requires verified X-Tenant-Context ES256 or BYO IdP tenant claim.",
             )
         elif req.tenant_id:
-            tenant = validate_tenant_id(req.tenant_id)
+            tenant = _clean_tenant_or_400(req.tenant_id)
             tenant_source = "sandbox_body_param"
         else:
             raise HTTPException(status_code=400, detail="Missing verified X-Tenant-Context or tenant_id.")
 
-    user_principal = str(oidc_claims.get("email") or oidc_claims.get("sub"))
     specialist_ctx_jwt = _mint_ctx_jwt_kms_es256(
         tenant_id=tenant,
         user_principal=user_principal,

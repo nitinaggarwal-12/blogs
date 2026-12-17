@@ -1,8 +1,8 @@
 # Part 3 (Pattern C): Runnable Hybrid Hub-and-Spoke & Live PSC Route Flip
 
 <!-- PRE-PUBLIC-RELEASE: replace cloudshell_git_repo targets with GoogleCloudPlatform/generative-ai at GA -->
-**Public Mirror (Zero-Auth 1-Click):** [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/nitinaggarwal-12/blogs&cloudshell_working_dir=examples/pattern-c-hybrid-psc)  
-**Internal Org (`cloud-ai-fde`, run `gh auth login` once if prompted):** [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/pattern-c-hybrid-psc)
+**Public Mirror (Zero-Auth 1-Click):** [![Open in Cloud Shell](https://www.gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/nitinaggarwal-12/blogs&cloudshell_working_dir=examples/pattern-c-hybrid-psc&show=terminal)  
+**Internal Org (`cloud-ai-fde`, run `gh auth login` once if prompted):** [![Open in Cloud Shell](https://www.gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/cloud-ai-fde/ge-blogs&cloudshell_working_dir=examples/pattern-c-hybrid-psc&show=terminal)
 
 Self-contained, **zero-modification** deployment for [Part 3: Pattern C, The Hybrid Bridge Architecture](../../blogs/pattern-c-hybrid-psc.md).
 
@@ -14,10 +14,10 @@ Self-contained, **zero-modification** deployment for [Part 3: Pattern C, The Hyb
 
 ## Quickstart (Zero Code Edits)
 
-```bash
-gcloud config set project "YOUR_PROJECT_ID"
+When run in an interactive terminal, `./deploy.sh` prompts for any missing values (login, GCP project ID, region, optional spoke project, Sandbox vs. Hardened mode, and alert email). Pass env vars or `NON_INTERACTIVE=1` for scripted/CI runs.
 
-# Sandbox defaults: STRICT_JWT_TENANT_BINDING=0, KMS_PROTECTION_LEVEL=SOFTWARE, ENABLE_LIVE_GEMINI=0, SPOKE_PROJECT_ID=""
+```bash
+# Interactive (prompts for missing project, region, spoke project, and Sandbox vs. Hardened mode):
 ./deploy.sh
 
 # Hardened / live-eval opt-in (matches the Part 3 refusal and HSM signing-key checks):

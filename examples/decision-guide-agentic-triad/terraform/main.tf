@@ -151,7 +151,7 @@ resource "time_sleep" "wait_for_kms_iam" {
 # 2. Zero-PII BigQuery FinOps & OTel Chargeback Dataset + Table
 resource "google_bigquery_dataset" "finops_dataset" {
   dataset_id                 = "cymbal_triad_finops_${local.suffix}"
-  location                   = "US"
+  location                   = var.bq_location
   description                = "Zero-PII per-tenant token chargeback and A2A/MCP audit ledger"
   delete_contents_on_destroy = true
   depends_on                 = [google_project_service.required]
@@ -343,6 +343,10 @@ resource "google_cloud_run_v2_service" "a2a_orchestrator" {
         value = var.strict_jwt_tenant_binding ? "1" : "0"
       }
       env {
+        name  = "EXPECTED_OIDC_AUDIENCE"
+        value = var.expected_oidc_audience
+      }
+      env {
         name  = "IDP_ISSUER_TENANT_MAP_JSON"
         value = local.effective_idp_tenant_map_json
       }
@@ -406,8 +410,9 @@ resource "google_monitoring_alert_policy" "triad_5xx_alert" {
       comparison      = "COMPARISON_GT"
       threshold_value = 1
       aggregations {
-        alignment_period   = "60s"
-        per_series_aligner = "ALIGN_RATE"
+        alignment_period     = "60s"
+        per_series_aligner   = "ALIGN_DELTA"
+        cross_series_reducer = "REDUCE_SUM"
       }
     }
   }

@@ -3,37 +3,20 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
-REGION="${REGION:-us-central1}"
-AR_REPO="${AR_REPO:-cymbal-ge-examples}"
-ENABLE_LIVE_GEMINI="${ENABLE_LIVE_GEMINI:-0}"
-ENABLE_MONITORING_ALERTS="${ENABLE_MONITORING_ALERTS:-0}"
-ALERT_NOTIFICATION_EMAIL="${ALERT_NOTIFICATION_EMAIL:-}"
-STRICT_JWT_TENANT_BINDING="${STRICT_JWT_TENANT_BINDING:-0}"
-TF_STATE_BUCKET="${TF_STATE_BUCKET:-}"
-TF_VARS_FILE="${TF_VARS_FILE:-}"
+# shellcheck source=../_lib/prompt.sh
+source "${SCRIPT_DIR}/../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
+cymbal_ensure_project_id
+cymbal_check_billing
+cymbal_prompt_deploy_options 0 0 1
+cymbal_resolve_tfvars_file "${SCRIPT_DIR}"
 
-if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
-  echo "ERROR: No active GCP project found. Run: gcloud config set project <YOUR_PROJECT_ID>" >&2
-  exit 1
-fi
-
-ACTIVE_ACCOUNT="$(gcloud config get-value account 2>/dev/null || true)"
-if [[ -z "${ACTIVE_ACCOUNT}" || "${ACTIVE_ACCOUNT}" == "(unset)" ]]; then
-  echo "ERROR: No active gcloud account found. Run: gcloud auth login" >&2
-  exit 1
-fi
-
-BILLING_STATE="$(gcloud beta billing projects describe "${PROJECT_ID}" --format='value(billingEnabled)' 2>/dev/null || true)"
-if [[ "${BILLING_STATE}" == "False" ]]; then
-  echo "ERROR: Billing is disabled on project '${PROJECT_ID}'. Link a billing account before deploying." >&2
-  exit 1
-fi
-
-echo "==> [Part 1 / Pattern A] Deploying Pattern A High-Density Pooled Architecture"
+echo "==> [Part 2 / Pattern A] Deploying Pattern A High-Density Pooled Architecture"
 echo "    Project : ${PROJECT_ID}"
 echo "    Region  : ${REGION}"
 echo "    Account : ${ACTIVE_ACCOUNT}"
+echo "    Mode    : strict_jwt=${STRICT_JWT_TENANT_BINDING} gemini=${ENABLE_LIVE_GEMINI} alerts=${ENABLE_MONITORING_ALERTS}"
+cymbal_confirm_deploy
 
 echo "==> [1/5] Enabling required APIs (BigQuery, Firestore, Cloud Run, Artifact Registry, Cloud Build)..."
 API_LIST=(

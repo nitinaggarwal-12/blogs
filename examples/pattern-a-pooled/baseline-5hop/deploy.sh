@@ -3,18 +3,18 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
-REGION="${REGION:-us-central1}"
-AR_REPO="${AR_REPO:-cymbal-ge-examples}"
+# shellcheck source=../../_lib/prompt.sh
+source "${SCRIPT_DIR}/../../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
+cymbal_ensure_project_id
+cymbal_check_billing
+cymbal_prompt_deploy_options 0 0 0
 
-if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
-  echo "ERROR: No active GCP project found. Run: gcloud config set project <YOUR_PROJECT_ID>" >&2
-  exit 1
-fi
-
-echo "==> [Blog 1 / WS1] Deploying 5-Hop Governance Baseline"
+echo "==> [Part 2 / Baseline] Deploying 5-Hop Governance Baseline"
 echo "    Project : ${PROJECT_ID}"
 echo "    Region  : ${REGION}"
+echo "    Account : ${ACTIVE_ACCOUNT}"
+cymbal_confirm_deploy
 
 echo "==> [1/4] Enabling bootstrap APIs (Artifact Registry, Cloud Build, Cloud Run, Model Armor, KMS, Vertex AI)..."
 gcloud services enable \

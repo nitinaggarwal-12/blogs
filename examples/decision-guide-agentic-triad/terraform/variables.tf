@@ -4,9 +4,15 @@ variable "project_id" {
 }
 
 variable "region" {
-  description = "GCP region for the 3 Agentic Triad Cloud Run services, Cloud KMS ES256 key, and BigQuery FinOps ledger."
+  description = "GCP region for the 3 Agentic Triad Cloud Run services and Cloud KMS ES256 key (set bq_location separately for the BigQuery dataset)."
   type        = string
   default     = "us-central1"
+}
+
+variable "bq_location" {
+  description = "BigQuery dataset location for the Zero-PII telemetry ledger (defaults to US multi-region; set to EU or a matching region such as europe-west1 for regional residency)."
+  type        = string
+  default     = "US"
 }
 
 variable "image_uri" {
@@ -26,7 +32,7 @@ variable "kms_protection_level" {
 }
 
 variable "cloud_run_ingress" {
-  description = "Cloud Run ingress policy for Orchestrator (INGRESS_TRAFFIC_ALL for Cloud Shell sandbox; INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER in production)."
+  description = "Cloud Run ingress policy applied to all 3 Triad services (INGRESS_TRAFFIC_ALL for Cloud Shell sandbox). Note: INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER also permits external ALBs, and restricting Specialist/MCP ingress requires adding VPC egress (ALL_TRAFFIC + Private Google Access) or an internal ALB/PSC on calling services."
   type        = string
   default     = "INGRESS_TRAFFIC_ALL"
 
@@ -42,8 +48,14 @@ variable "strict_jwt_tenant_binding" {
   default     = false
 }
 
+variable "expected_oidc_audience" {
+  description = "Optional expected OIDC `aud` claim enforced by a2a_orchestrator (e.g., Orchestrator URL or custom ingress domain). Leave empty in sandbox mode so user-credential `gcloud auth print-identity-token` works in verify.sh."
+  type        = string
+  default     = ""
+}
+
 variable "idp_issuer_tenant_map_json" {
-  description = "Optional JSON map of verified IdP issuer or hd domain -> tenant_id."
+  description = "Optional JSON map of verified Google-signed OIDC email, sub, iss, or hd domain -> tenant_id (external IdPs such as Entra ID or Okta require Identity Platform / custom JWKS verification at ingress)."
   type        = string
   default     = "{}"
 }

@@ -1,12 +1,25 @@
-# Production Hardening Profile for Part 4 (Decision Guide — Agentic Triad A2A + MCP + FinOps)
-# Usage:
+# Production Hardening Profile for Companion Guide (Decision Guide — Agentic Triad A2A + MCP + FinOps)
+# Usage (from examples/decision-guide-agentic-triad):
 #   cp terraform/prod.tfvars.example terraform/prod.tfvars
-#   TF_STATE_BUCKET=<your-tf-state-bucket> TF_VARS_FILE=terraform/prod.tfvars ./deploy.sh
+#   TF_STATE_BUCKET=<your-tf-state-bucket> TF_VARS_FILE=prod.tfvars ./deploy.sh
+#
+# IMPORTANT: Before switching cloud_run_ingress off INGRESS_TRAFFIC_ALL, attach Direct VPC
+# egress (ALL_TRAFFIC + Private Google Access) or an internal ALB/PSC on Orchestrator and
+# Specialist; otherwise service-to-service *.run.app calls are blocked (and note
+# INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER also permits external ALBs; use
+# INGRESS_TRAFFIC_INTERNAL_ONLY for Specialist and MCP Gateway once split).
 
-kms_protection_level       = "HSM"
-cloud_run_ingress          = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
-strict_jwt_tenant_binding  = true
-idp_issuer_tenant_map_json = "{\"https://accounts.google.com/finvault.example.com\":\"finvault\",\"https://login.microsoftonline.com/retailstream-tenant-guid/v2.0\":\"retailstream\"}"
+kms_protection_level             = "HSM"
+bq_location                      = "US" # Set to "EU" or your region (e.g. "us-central1") for strict residency
+cloud_run_ingress                = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+strict_jwt_tenant_binding        = true
+provision_demo_tenant_identities = false
+# Set to your Orchestrator URL or custom ingress domain (service-account / IdP tokens only):
+# expected_oidc_audience         = "https://api.cymbal.example.com"
+# Maps verified Google-signed OIDC `hd` domain, `email`, or `sub` -> tenant_id
+# (app/main.py uses google.oauth2.id_token.verify_oauth2_token; terminate external
+# Entra ID / Okta issuers via Identity Platform or an ingress gateway JWKS check first):
+idp_issuer_tenant_map_json = "{\"finvault.example.com\":\"finvault\",\"retailstream.example.com\":\"retailstream\"}"
 enable_live_gemini         = true
 vertex_model               = "gemini-3.5-flash"
 enable_monitoring_alerts   = true

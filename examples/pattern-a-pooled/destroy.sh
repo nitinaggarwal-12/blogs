@@ -1,16 +1,29 @@
 #!/usr/bin/env bash
-# Clean teardown for Blog 2 (WS2 — Pattern A Pooled)
+# Clean teardown for Part 2 (Pattern A Pooled)
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
-export GOOGLE_OAUTH_ACCESS_TOKEN="${GOOGLE_OAUTH_ACCESS_TOKEN:-$(gcloud auth print-access-token 2>/dev/null || true)}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
+# shellcheck source=../_lib/prompt.sh
+source "${SCRIPT_DIR}/../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
+cymbal_ensure_project_id
 REGION="${REGION:-us-central1}"
+TF_VARS_FILE="${TF_VARS_FILE:-}"
+cymbal_resolve_tfvars_file "${SCRIPT_DIR}"
+cymbal_confirm_destroy
+export GOOGLE_OAUTH_ACCESS_TOKEN="${GOOGLE_OAUTH_ACCESS_TOKEN:-$(gcloud auth print-access-token 2>/dev/null || true)}"
 
-echo "==> Destroying Blog 2 (WS2) Terraform resources in project ${PROJECT_ID}..."
-terraform -chdir="${SCRIPT_DIR}/terraform" destroy -auto-approve -input=false \
-  -var="project_id=${PROJECT_ID}" \
-  -var="region=${REGION}" \
+TF_DESTROY_ARGS=(
+  -auto-approve
+  -input=false
+  -var="project_id=${PROJECT_ID}"
+  -var="region=${REGION}"
   -var="image_uri=placeholder"
-echo "✅ Blog 2 (WS2) teardown complete."
+)
+[[ -n "${TF_VARS_FILE}" ]] && TF_DESTROY_ARGS+=(-var-file="${TF_VARS_FILE}")
+
+echo "==> Destroying Part 2 (Pattern A) Terraform resources in project ${PROJECT_ID}..."
+terraform -chdir="${SCRIPT_DIR}/terraform" destroy "${TF_DESTROY_ARGS[@]}"
+echo "✅ Part 2 (Pattern A) Terraform teardown complete."
+echo "   Note: Shared Artifact Registry repo '${AR_REPO:-cymbal-ge-examples}' and enabled APIs are kept; delete the repo manually if unused."

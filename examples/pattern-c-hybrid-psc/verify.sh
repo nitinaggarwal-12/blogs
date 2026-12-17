@@ -10,6 +10,9 @@ if [[ "${VERIFY_USE_ENV:-0}" != "1" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../_lib/prompt.sh
+source "${SCRIPT_DIR}/../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
 HUB_URL="${HUB_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_router_url)}"
 PSC_ATTACHMENT="${PSC_ATTACHMENT:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw psc_service_attachment)}"
 PSC_IP="${PSC_IP:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw hub_psc_consumer_ip)}"

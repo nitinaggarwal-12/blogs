@@ -8,7 +8,10 @@ if [[ "${VERIFY_USE_ENV:-0}" != "1" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
+# shellcheck source=../_lib/prompt.sh
+source "${SCRIPT_DIR}/../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
+cymbal_ensure_project_id
 REGION="${REGION:-us-central1}"
 
 SERVICE_URL="${SERVICE_URL:-$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw service_url)}"

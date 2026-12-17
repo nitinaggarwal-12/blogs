@@ -1,40 +1,22 @@
 #!/usr/bin/env bash
-# Zero-modification 1-command deployment for Part 4 (Decision Guide — Agentic Triad A2A + KMS ES256 + MCP + Zero-PII FinOps)
+# Zero-modification 1-interactive-command deployment for Companion Guide (Decision Guide — Agentic Triad A2A + KMS ES256 + MCP + Zero-PII FinOps)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null || true)}"
-REGION="${REGION:-us-central1}"
-AR_REPO="${AR_REPO:-cymbal-ge-examples}"
-ENABLE_LIVE_GEMINI="${ENABLE_LIVE_GEMINI:-0}"
-ENABLE_MONITORING_ALERTS="${ENABLE_MONITORING_ALERTS:-0}"
-ALERT_NOTIFICATION_EMAIL="${ALERT_NOTIFICATION_EMAIL:-}"
-STRICT_JWT_TENANT_BINDING="${STRICT_JWT_TENANT_BINDING:-0}"
-KMS_PROTECTION_LEVEL="${KMS_PROTECTION_LEVEL:-SOFTWARE}"
-TF_STATE_BUCKET="${TF_STATE_BUCKET:-}"
-TF_VARS_FILE="${TF_VARS_FILE:-}"
+# shellcheck source=../_lib/prompt.sh
+source "${SCRIPT_DIR}/../_lib/prompt.sh"
+cymbal_ensure_gcloud_account
+cymbal_ensure_project_id
+cymbal_check_billing
+cymbal_prompt_deploy_options 1 0 1
+cymbal_resolve_tfvars_file "${SCRIPT_DIR}"
 
-if [[ -z "${PROJECT_ID}" || "${PROJECT_ID}" == "(unset)" ]]; then
-  echo "ERROR: No active GCP project found. Run: gcloud config set project <YOUR_PROJECT_ID>" >&2
-  exit 1
-fi
-
-ACTIVE_ACCOUNT="$(gcloud config get-value account 2>/dev/null || true)"
-if [[ -z "${ACTIVE_ACCOUNT}" || "${ACTIVE_ACCOUNT}" == "(unset)" ]]; then
-  echo "ERROR: No active gcloud account found. Run: gcloud auth login" >&2
-  exit 1
-fi
-
-BILLING_STATE="$(gcloud beta billing projects describe "${PROJECT_ID}" --format='value(billingEnabled)' 2>/dev/null || true)"
-if [[ "${BILLING_STATE}" == "False" ]]; then
-  echo "ERROR: Billing is disabled on project '${PROJECT_ID}'. Link a billing account before deploying." >&2
-  exit 1
-fi
-
-echo "==> [Part 4 / Decision Guide] Deploying Agentic Triad (A2A Orchestrator -> Specialist -> MCP Gateway + KMS ES256 + BQ FinOps)"
+echo "==> [Companion / Decision Guide] Deploying Agentic Triad (A2A Orchestrator -> Specialist -> MCP Gateway + KMS ES256 + BQ FinOps)"
 echo "    Project : ${PROJECT_ID}"
 echo "    Region  : ${REGION}"
 echo "    Account : ${ACTIVE_ACCOUNT}"
+echo "    Mode    : strict_jwt=${STRICT_JWT_TENANT_BINDING} kms=${KMS_PROTECTION_LEVEL} gemini=${ENABLE_LIVE_GEMINI} alerts=${ENABLE_MONITORING_ALERTS}"
+cymbal_confirm_deploy
 
 echo "==> [1/4] Enabling required APIs (Cloud Run, Cloud KMS, BigQuery, Artifact Registry, Cloud Build, IAM)..."
 API_LIST=(
@@ -63,7 +45,7 @@ if ! gcloud artifacts repositories describe "${AR_REPO}" --location="${REGION}" 
 fi
 
 IMAGE_TAG="$(date +%Y%m%d%H%M%S)"
-IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/blog-05-triad:${IMAGE_TAG}"
+IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/decision-guide-agentic-triad:${IMAGE_TAG}"
 
 echo "==> [3/4] Building Agentic Triad container image: ${IMAGE_URI}"
 if ! gcloud builds submit "${SCRIPT_DIR}/app" --tag="${IMAGE_URI}" --project="${PROJECT_ID}" --quiet; then
@@ -150,17 +132,17 @@ terraform -chdir="${SCRIPT_DIR}/terraform" init "${TF_INIT_FLAGS[@]}"
 terraform -chdir="${SCRIPT_DIR}/terraform" apply "${TF_APPLY_ARGS[@]}"
 
 ORCH_URL="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw orchestrator_url)"
+ORCH_SVC="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw orchestrator_service_name)"
 SPEC_URL="$(terraform -chdir="${SCRIPT_DIR}/terraform" output -raw specialist_url)"
+SPEC_SVC="cymbal-p4-a2a-spec-${ORCH_SVC##*-}"
 
-if [[ "${ACTIVE_ACCOUNT}" == *"gserviceaccount.com" ]]; then
-  CALLER_MEMBER="serviceAccount:${ACTIVE_ACCOUNT}"
-else
-  CALLER_MEMBER="user:${ACTIVE_ACCOUNT}"
-fi
-for svc in $(gcloud run services list --project="${PROJECT_ID}" --region="${REGION}" --format="value(metadata.name)" 2>/dev/null | grep -E '^cymbal-(ws5|p4)-' || true); do
+# Grant the deploying operator run.invoker on Orchestrator and Specialist only (needed by
+# verify.sh / eval_live_deployment.py to fetch the Specialist AgentCard); MCP Gateway stays
+# restricted to Specialist SA. Revoke operator invoker on Specialist in production.
+for svc in "${ORCH_SVC}" "${SPEC_SVC}"; do
   gcloud run services add-iam-policy-binding "${svc}" \
     --project="${PROJECT_ID}" --region="${REGION}" \
-    --member="${CALLER_MEMBER}" --role="roles/run.invoker" --quiet >/dev/null 2>&1 || true
+    --member="${CALLER_MEMBER}" --role="roles/run.invoker" --quiet >/dev/null
 done
 
 echo "==> Waiting for Cloud Run IAM propagation on Orchestrator & Specialist /health..."
@@ -176,4 +158,4 @@ if [[ -n "${ID_TOKEN}" ]]; then
 fi
 
 echo ""
-echo "✅ Part 4 (Decision Guide — Agentic Triad + Cloud KMS ES256) deployed! Run ./verify.sh (or python3 -B ../../scripts/eval_live_deployment.py --stack decision-guide-agentic-triad) to verify live."
+echo "✅ Companion Guide (Decision Guide — Agentic Triad + Cloud KMS ES256) deployed! (If STRICT_JWT_TENANT_BINDING=1 was just enabled, IAM propagation typically takes ~2 min, up to 7 min.) Run ./verify.sh (or python3 -B ../../scripts/eval_live_deployment.py --stack decision-guide-agentic-triad) to verify live."
