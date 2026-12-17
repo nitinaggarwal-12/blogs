@@ -382,7 +382,7 @@
             "completeness": 97.0,
             "faithfulness": 96.0,
             "relevancy": 97.0,
-            "summary": "Both .drawio XML artifacts compile cleanly with zero geometry errors or warnings. pattern-a-5hop-governance-baseline contains 56 labeled vertices, 23 orthogonal edges, and 18 embedded GCP SVG icons; pattern-a-5hop-process-swimlane contains 45 labeled vertices and 12 sequence edges mirroring the 6-step cryptographic excha"
+            "summary": "Both .drawio XML artifacts compile cleanly with zero geometry errors or warnings. pattern-a-5hop-baseline contains 56 labeled vertices, 23 orthogonal edges, and 18 embedded GCP SVG icons; pattern-a-5hop-flow contains 45 labeled vertices and 12 sequence edges mirroring the 6-step cryptographic excha"
           },
           "slides": {
             "verdict": "PASS",
@@ -971,7 +971,7 @@
             "completeness": 95.0,
             "faithfulness": 95.0,
             "relevancy": 95.0,
-            "summary": "Both .drawio XML artifacts compile cleanly with zero geometry errors or warnings. pattern-b-sovereign-silo has 54 labeled vertices, 19 orthogonal edges, and 22 embedded GCP SVG icons; pattern-b-cmek-killswitch-swimlane cleanly models the 5-actor revocation sequence."
+            "summary": "Both .drawio XML artifacts compile cleanly with zero geometry errors or warnings. pattern-b-sovereign-silo has 54 labeled vertices, 19 orthogonal edges, and 22 embedded GCP SVG icons; pattern-b-cmek-killswitch cleanly models the 5-actor revocation sequence."
           },
           "slides": {
             "verdict": "PASS",
@@ -1063,7 +1063,7 @@
             "completeness": 97.0,
             "faithfulness": 97.0,
             "relevancy": 97.0,
-            "summary": "Both SVG architecture diagrams (pattern-b-sovereign-silo and pattern-b-cmek-killswitch-swimlane) accurately depict the 1:1 dedicated project topology and the 5-actor temporal sequence for CMEK revocation (<60s SLA / 41.2s verified)."
+            "summary": "Both SVG architecture diagrams (pattern-b-sovereign-silo and pattern-b-cmek-killswitch) accurately depict the 1:1 dedicated project topology and the 5-actor temporal sequence for CMEK revocation (<60s SLA / 41.2s verified)."
           },
           "drawio": {
             "verdict": "PASS",
@@ -1258,7 +1258,7 @@
             "completeness": 96.0,
             "faithfulness": 96.0,
             "relevancy": 96.0,
-            "summary": "Both logical diagrams (pattern-c-hybrid-psc and pattern-c-live-tier-promotion-swimlane) clearly depict the 8-step Hub-to-Spoke PSC routing topology and the 5-actor zero-downtime live tier graduation state machine (SHADOW_SYNC, CMEK Re-Key + SHA-256 Parity, and 0ms Atomic CAS Pointer Flip)."
+            "summary": "Both logical diagrams (pattern-c-hybrid-psc and pattern-c-tier-promotion) clearly depict the 8-step Hub-to-Spoke PSC routing topology and the 5-actor zero-downtime live tier graduation state machine (SHADOW_SYNC, CMEK Re-Key + SHA-256 Parity, and 0ms Atomic CAS Pointer Flip)."
           },
           "drawio": {
             "verdict": "PASS",
@@ -1267,7 +1267,7 @@
             "completeness": 95.0,
             "faithfulness": 96.0,
             "relevancy": 96.0,
-            "summary": "Both compiled .drawio XML artifacts validate cleanly with zero geometry errors or warnings. pattern-c-hybrid-psc contains 54 labeled vertices, 24 orthogonal edges, and 17 embedded GCP SVG icons matching the Control, Compute, and Data plane descriptions; pattern-c-live-tier-promotion-swimlane cleanly maps all 5 actors ("
+            "summary": "Both compiled .drawio XML artifacts validate cleanly with zero geometry errors or warnings. pattern-c-hybrid-psc contains 54 labeled vertices, 24 orthogonal edges, and 17 embedded GCP SVG icons matching the Control, Compute, and Data plane descriptions; pattern-c-tier-promotion cleanly maps all 5 actors ("
           },
           "slides": {
             "verdict": "PASS",
@@ -1358,7 +1358,7 @@
             "completeness": 97.0,
             "faithfulness": 97.0,
             "relevancy": 98.0,
-            "summary": "Both SVG architecture diagrams (`pattern-c-hybrid-psc` and `pattern-c-live-tier-promotion-swimlane`) cleanly illustrate the 8-step logical flows for Pattern C Hub-and-Spoke PSC routing and the 5-actor (`ADMIN`, `ROUTER`, `MIGRATOR`, `POOL`, `SPOKE`) zero-downtime live tier graduation state machine."
+            "summary": "Both SVG architecture diagrams (`pattern-c-hybrid-psc` and `pattern-c-tier-promotion`) cleanly illustrate the 8-step logical flows for Pattern C Hub-and-Spoke PSC routing and the 5-actor (`ADMIN`, `ROUTER`, `MIGRATOR`, `POOL`, `SPOKE`) zero-downtime live tier graduation state machine."
           },
           "drawio": {
             "verdict": "PASS",
@@ -1367,7 +1367,7 @@
             "completeness": 96.0,
             "faithfulness": 97.0,
             "relevancy": 97.0,
-            "summary": "Both `.drawio` XML files compile cleanly with 0 geometry errors or warnings. `pattern-c-hybrid-psc` contains 54 labeled vertices, 24 orthogonal edges, and 17 embedded GCP SVG icons matching the Control, Compute, and Data planes in the blog prose. `pattern-c-live-tier-promotion-swimlane` contains 44 labeled vertices and"
+            "summary": "Both `.drawio` XML files compile cleanly with 0 geometry errors or warnings. `pattern-c-hybrid-psc` contains 54 labeled vertices, 24 orthogonal edges, and 17 embedded GCP SVG icons matching the Control, Compute, and Data planes in the blog prose. `pattern-c-tier-promotion` contains 44 labeled vertices and"
           },
           "slides": {
             "verdict": "PASS",
@@ -1607,7 +1607,7 @@
           "Comprehensive multi-cloud proof bridging Google Cloud OIDC keylessly to AWS STS, AWS Bedrock AgentCore MCP Gateway, and 10 commercial SaaS platforms (30/30 flows verified) backed by genuine Before/After console captures."
         ],
         "remaining_gaps_or_VERIFY_flags": [
-          "Minor cross-artifact metric rounding: `decision-guide-dynamic-skill-delegation-swimlane` and Slide 6 cite `89.1%` 32k prefix cache token savings, whereas `blogContent` prose states `~85%` turn token savings (both valid within the 90% cached-token discount envelope, depending on output ratio).",
+          "Minor cross-artifact metric rounding: `decision-guide-skills` and Slide 6 cite `89.1%` 32k prefix cache token savings, whereas `blogContent` prose states `~85%` turn token savings (both valid within the 90% cached-token discount envelope, depending on output ratio).",
           "Minor naming variance: Lean visual deck file is named `decision-guide-agentic-triad-12slide-master-deck.pptx` while containing 9 compiled slides, and Figure 3 `.drawio` header displays live project IDs (`cymbal-ge-hub-2026 / cymbal-ge-silo-2026`) whereas the prose caption aliases them as `cymbal-pooled-saas-prod / cymbal-finvault-silo-prod`."
         ]
       }
@@ -1652,7 +1652,7 @@
             "completeness": 97.0,
             "faithfulness": 96.0,
             "relevancy": 98.0,
-            "summary": "All three SVG architecture diagrams (decision-guide-pattern-selector, decision-guide-dynamic-skill-delegation-swimlane, saas10-multicloud-a2a-mcp-bridge) map cleanly to the capstone decision framework, 5-actor A2A/GCS skill delegation trace, and Google Cloud-to-AWS AgentCore multi-cloud federation topology."
+            "summary": "All three SVG architecture diagrams (decision-guide-selector, decision-guide-skills, saas-mcp-bridge) map cleanly to the capstone decision framework, 5-actor A2A/GCS skill delegation trace, and Google Cloud-to-AWS AgentCore multi-cloud federation topology."
           },
           "drawio": {
             "verdict": "PASS",
@@ -1661,7 +1661,7 @@
             "completeness": 96.0,
             "faithfulness": 96.0,
             "relevancy": 96.0,
-            "summary": "All three .drawio XML artifacts compile cleanly with zero geometry errors or warnings across 106 total labeled vertices and 39 edges. Minor cosmetic note: project labels in saas10-multicloud-a2a-mcp-bridge use the live sandbox project IDs (cymbal-ge-hub-2026 / cymbal-ge-silo-2026) whereas blog prose also references the"
+            "summary": "All three .drawio XML artifacts compile cleanly with zero geometry errors or warnings across 106 total labeled vertices and 39 edges. Minor cosmetic note: project labels in saas-mcp-bridge use the live sandbox project IDs (cymbal-ge-hub-2026 / cymbal-ge-silo-2026) whereas blog prose also references the"
           },
           "slides": {
             "verdict": "PASS",

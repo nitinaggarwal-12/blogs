@@ -651,7 +651,7 @@ class TestUniversalCrossSurfaceGates(unittest.TestCase):
         import xml.etree.ElementTree as ET
 
         nda_pptx_allowlist = {
-            "multi-tenant-ai-master-deck.pptx",
+            "master-deck.pptx",
             "ws1-executive-solution-deck.pptx",
             "ws1-reference-architecture-editable-slides.pptx",
             "pattern-a-pooled-editable-slides.pptx",

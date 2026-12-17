@@ -434,7 +434,7 @@
   window.getCurrentAtlasDiagramId = function getCurrentAtlasDiagramId() {
     const filtered = filterAtlasItemsList();
     const cur = filtered[activeSlideIndex] || filtered[0];
-    return cur ? cur.diagramId : 's00-compendium-master-cover';
+    return cur ? cur.diagramId : 'compendium-cover';
   };
 
   function renderDiagramsAtlasGrid() {
@@ -1067,7 +1067,7 @@
     if (!cardEl) return;
     const selEl = document.getElementById(`picker-select-${canvasId}`);
     const modeEl = document.getElementById(`picker-mode-${canvasId}`);
-    const chosenId = explicitDiagramId || (selEl ? selEl.value : 'pattern-a-5hop-governance-baseline');
+    const chosenId = explicitDiagramId || (selEl ? selEl.value : 'pattern-a-5hop-baseline');
     const chosenMode = explicitMode || (modeEl ? modeEl.value : 'static');
     const item = getDiagramById(chosenId);
     if (!item) return;

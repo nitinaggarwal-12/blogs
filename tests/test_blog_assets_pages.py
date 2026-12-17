@@ -347,12 +347,12 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
 
     def test_03_canonical_soft_delete_and_restore_preserves_disk_baseline(self) -> None:
         csrf = self._extract_csrf("pattern-a-pooled")
-        canon_file = ROOT_DIR / "diagrams" / "pattern-a-5hop-governance-baseline.drawio"
+        canon_file = ROOT_DIR / "diagrams" / "pattern-a-5hop-baseline.drawio"
         self.assertTrue(canon_file.is_file())
 
         st_del, del_out = self._post_json(
             "/api/blog-diagrams/delete",
-            {"slug": "pattern-a-pooled", "id": "pattern-a-5hop-governance-baseline"},
+            {"slug": "pattern-a-pooled", "id": "pattern-a-5hop-baseline"},
             csrf=csrf,
             origin=self._base,
         )
@@ -363,7 +363,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
 
         st_res, res_out = self._post_json(
             "/api/blog-diagrams/restore",
-            {"slug": "pattern-a-pooled", "id": "pattern-a-5hop-governance-baseline"},
+            {"slug": "pattern-a-pooled", "id": "pattern-a-5hop-baseline"},
             csrf=csrf,
             origin=self._base,
         )
@@ -470,7 +470,7 @@ class TestBlogAssetsPagesAndCrud(unittest.TestCase):
         )
 
         # 1. Both 1erUlsPY... and 1K7Xrzuh... (WS1-5: All Patterns) must be targeted for every Bare-Min 12 diagram
-        targets = _resolve_target_slides("pattern-a-5hop-governance-baseline")
+        targets = _resolve_target_slides("pattern-a-5hop-baseline")
         self.assertIn((BARE_MIN_12_PRES_ID, 1), targets)
         for sec_id in SECONDARY_BARE_MIN_12_PRES_IDS:
             self.assertIn((sec_id, 1), targets)

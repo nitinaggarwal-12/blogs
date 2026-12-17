@@ -64,10 +64,10 @@ class TestV020TemplateCompliance(unittest.TestCase):
     )
 
     SERIES_SLIDE_DECKS = (
-        "slides/pattern-a-pooled-11slide-master-deck.pptx",
-        "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx",
-        "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx",
-        "slides/decision-guide-agentic-triad-15slide-master-deck.pptx",
+        "slides/pattern-a-deck.pptx",
+        "slides/pattern-b-deck.pptx",
+        "slides/pattern-c-deck-old.pptx",
+        "slides/decision-guide-deck.pptx",
     )
 
     def test_01_ws1_to_ws5_customer_blogs_v020_section_flow_and_redlines(self) -> None:
@@ -159,7 +159,9 @@ class TestV020TemplateCompliance(unittest.TestCase):
             self.assertIn("tab=t.0", str(dentry.get("googleDocsDocxUrl") or ""), f"{key} docx URL missing tab=t.0")
             self.assertIn("tab=t.0", str(dentry.get("googleDocsPdfUrl") or ""), f"{key} pdf URL missing tab=t.0")
 
-        self.assertIn("11-Slide", str((manifest.get("slides") or {}).get("PATTERN_A", {}).get("title") or ""))
+        pat_a_slide = (manifest.get("slides") or {}).get("PATTERN_A", {})
+        self.assertEqual(pat_a_slide.get("title"), "Pattern A: Pooled - Deck")
+        self.assertEqual(pat_a_slide.get("slideCount"), 11)
         self.assertNotIn("GEAP", str((manifest.get("verifiedProofs") or {}).get("folderName") or ""))
 
         for rel in self.SERIES_DOCX:
@@ -431,18 +433,18 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
     def test_06_all_12_inline_diagrams_e2e_flows_portal_and_deck_json_v020_clean(self) -> None:
         all_12_ids = (
-            "pattern-a-5hop-governance-baseline",
+            "pattern-a-5hop-baseline",
             "pattern-a-pooled",
             "pattern-b-sovereign-silo",
             "pattern-c-hybrid-psc",
-            "decision-guide-pattern-selector",
-            "pattern-a-5hop-process-swimlane",
-            "pattern-a-cow-prefork-swimlane",
-            "pattern-a-session-sandbox-swimlane",
-            "pattern-b-cmek-killswitch-swimlane",
-            "pattern-c-live-tier-promotion-swimlane",
-            "decision-guide-dynamic-skill-delegation-swimlane",
-            "saas10-multicloud-a2a-mcp-bridge",
+            "decision-guide-selector",
+            "pattern-a-5hop-flow",
+            "pattern-a-cow-prefork",
+            "pattern-a-session-sandbox",
+            "pattern-b-cmek-killswitch",
+            "pattern-c-tier-promotion",
+            "decision-guide-skills",
+            "saas-mcp-bridge",
         )
         diag_ban_re = re.compile(
             r"(?:\bGEAP\b|Gemini\s+Enterprise\s+Agent\s+Platform|\bVertex\b|\bWorkstream\b|\bWS[1-5]\b|"
@@ -556,10 +558,10 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
         e2e_md = (ROOT_DIR / "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md").read_text(encoding="utf-8")
         for req_e2e in (
-            "pattern-a-pooled-11slide-master-deck.pptx",
-            "pattern-b-sovereign-silo-13slide-master-deck.pptx",
-            "pattern-c-hybrid-psc-14slide-master-deck.pptx",
-            "decision-guide-agentic-triad-15slide-master-deck.pptx",
+            "pattern-a-deck.pptx",
+            "pattern-b-deck.pptx",
+            "pattern-c-deck-old.pptx",
+            "decision-guide-deck.pptx",
             "terminology-bible.md",
         ):
             self.assertIn(req_e2e, e2e_md, f"END-TO-END guide missing {req_e2e!r}")
@@ -706,8 +708,8 @@ class TestV020TemplateCompliance(unittest.TestCase):
         e2e_raw = (ROOT_DIR / "diagrams/diagram_e2e_flows.json").read_text(encoding="utf-8")
         for banned_e2e in ("Sovereign Agent Engine", "60-second", "cryptoKeyDecrypter", "immediately renders"):
             self.assertNotIn(banned_e2e, e2e_raw)
-        self.assertNotIn("Vertex AI Agent Engine", (ROOT_DIR / "diagrams/pattern-b-sovereign-silos-architecture.drawio").read_text(encoding="utf-8"))
-        pb_v7_txt = (ROOT_DIR / "diagrams/pattern-b-sovereign-silo-v7-topology.drawio").read_text(encoding="utf-8")
+        self.assertNotIn("Vertex AI Agent Engine", (ROOT_DIR / "diagrams/pattern-b-silo-arch.drawio").read_text(encoding="utf-8"))
+        pb_v7_txt = (ROOT_DIR / "diagrams/pattern-b-topology.drawio").read_text(encoding="utf-8")
         self.assertIn("TDX/H100", pb_v7_txt)
         self.assertNotIn("AMD EPYC SEV-SNP encrypts model weights", pb_v7_txt)
 
@@ -721,7 +723,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
         self.assertNotIn("x-cloud-trace-context", ex_py, "Spoofable x-cloud-trace-context auth bypass regressed in starter app/main.py")
 
         # Pattern B 13-Slide Master Deck: TDX H100 GPU attribution (S02 + S06), Blue/Green active proof (S04/S10), regional KMS non-replication DR (S12)
-        with zipfile.ZipFile(ROOT_DIR / "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx", "r") as zf:
+        with zipfile.ZipFile(ROOT_DIR / "slides/pattern-b-deck.pptx", "r") as zf:
             s2_xml = zf.read("ppt/slides/slide2.xml").decode("utf-8")
             s6_xml = zf.read("ppt/slides/slide6.xml").decode("utf-8")
             self.assertIn("Intel TDX", s2_xml)
@@ -807,7 +809,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
 
         # 3. Part 1 strictly sequential Figure 1..5 order (redundant 5-hop baseline Figure 2 dropped) and concise Figure 2 caption
         pa_md = (ROOT_DIR / "blogs/pattern-a-pooled.md").read_text(encoding="utf-8")
-        self.assertNotIn("pattern-a-5hop-governance-baseline", pa_md, "Part 1 blog must not embed the dropped redundant 5-hop baseline diagram alongside Figure 1")
+        self.assertNotIn("pattern-a-5hop-baseline", pa_md, "Part 1 blog must not embed the dropped redundant 5-hop baseline diagram alongside Figure 1")
         figs = re.findall(r"^\*(Figure\s+\d+):", pa_md, re.M)
         self.assertEqual(figs, ["Figure 1", "Figure 2", "Figure 3", "Figure 4", "Figure 5"])
         fig2_cap = re.search(r"^\*Figure 2:([^\n]+)\*$", pa_md, re.M)
@@ -815,7 +817,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
         self.assertLessEqual(len(fig2_cap.group(1)), 340, "Figure 2 caption must stay concise (<= 3 lines, not a 9-line wall)")
 
         # 4. Zero retired Valkey or ARD strings inside Figure 2 and Figure 6 diagrams + compendium mirrors
-        for base in ("pattern-a-5hop-governance-baseline", "pattern-a-5hop-process-swimlane"):
+        for base in ("pattern-a-5hop-baseline", "pattern-a-5hop-flow"):
             for ddir in (ROOT_DIR / "diagrams", ROOT_DIR / "diagrams/compendium/drawio"):
                 for ext in (".drawio", ".svg"):
                     dtxt = (ddir / f"{base}{ext}").read_text(encoding="utf-8")
@@ -1056,7 +1058,7 @@ class TestV020TemplateCompliance(unittest.TestCase):
         ):
             self.assertNotIn(bad_p3, p3_md, f"blogs/pattern-c-hybrid-psc.md regressed with {bad_p3!r}")
         for req_p3 in (
-            "pattern-c-tenant-journey-v7.svg",
+            "pattern-c-tenant-journey.svg",
             "Gemini platform Sessions",
             "Gemini platform Memory Bank",
             "PSC for Google APIs",
@@ -1104,22 +1106,22 @@ class TestV020TemplateCompliance(unittest.TestCase):
         self.assertIn("SkillRevision", p4_md)
 
         for svg_name in (
-            "pattern-a-pooled-v7-topology.svg",
-            "pattern-b-sovereign-silo-v7-topology.svg",
-            "pattern-c1-layer-hybrid-v7-topology.svg",
-            "pattern-c2-tier-hybrid-v7-topology.svg",
-            "decision-guide-a2a-v7-topology.svg",
-            "decision-guide-quick-ref-matrix-v7-topology.svg",
+            "pattern-a-topology.svg",
+            "pattern-b-topology.svg",
+            "pattern-c1-topology.svg",
+            "pattern-c2-topology.svg",
+            "decision-guide-a2a.svg",
+            "decision-guide-matrix.svg",
         ):
             stxt = (ROOT_DIR / "diagrams" / svg_name).read_text(encoding="utf-8")
             for bad in ("ADK 2.0", "CAB (ABAC)", "ABAC/CAB", "BQ lookup RAP", "/.well-known/agent.json", "skill.yaml", "Question 1", "Q1 = NO"):
                 self.assertNotIn(bad, stxt, f"diagrams/{svg_name} regressed with {bad!r}")
 
         for deck_name in (
-            "pattern-a-pooled-11slide-master-deck.pptx",
-            "pattern-b-sovereign-silo-13slide-master-deck.pptx",
-            "pattern-c-hybrid-psc-14slide-master-deck.pptx",
-            "decision-guide-agentic-triad-15slide-master-deck.pptx",
+            "pattern-a-deck.pptx",
+            "pattern-b-deck.pptx",
+            "pattern-c-deck-old.pptx",
+            "decision-guide-deck.pptx",
         ):
             with zipfile.ZipFile(ROOT_DIR / "slides" / deck_name) as zf:
                 joined_slides = "\n".join(

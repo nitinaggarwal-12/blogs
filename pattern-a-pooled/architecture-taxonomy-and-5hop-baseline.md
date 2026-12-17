@@ -20,7 +20,7 @@ B2B SaaS providers (such as **Cymbal SaaS Platform**) and large multi-brand ente
 | **Model & FinOps Efficiency** | Shared **Prompt Prefix Caching (`ContextCacheConfig`)** (90% cached-prefix discount / 89.1% net input savings) + Memorystore for Redis token bulkheads | Dedicated Provisioned Throughput (PT) endpoints per project; zero noisy neighbors | Pooled caching for Standard + Provisioned Throughput (GSU)/Model Garden (Gemini 2.5 Flash / Gemini 2.5 Pro Provisioned Throughput) for Enterprise |
 | **Target Customer Segment** | High-volume Standard B2B SaaS tiers (e.g., *RetailStream Corp*) | Regulated FinTech, Healthcare, Public Sector (e.g., *FinVault Bank*) | Multi-tiered SaaS serving SMB to Fortune 500 with live tier upgrades |
 
-> **Macro-to-Micro (`L1 → L4`) Decomposition (Aligned with the [11-Slide Pattern A Unified Master Deck](../slides/pattern-a-pooled-11slide-master-deck.pptx))**:
+> **Macro-to-Micro (`L1 → L4`) Decomposition (Aligned with the [11-Slide Pattern A Unified Master Deck](../slides/pattern-a-deck.pptx))**:
 > - **`L1 Logical View` (Slide 5 — 3 Logical Security Layers)**: Layer 1 Edge Identity & Ingress PEP (Hop 1) → Layer 2 Agent Runtime, Registry & Safety Guardrails (Hops 2, 3 & 4) → Layer 3 Data Persistence, CMEK & FinOps OTel (Hop 5).
 > - **`L2 Physical View` (Slide 6 / Blueprint 1A — 4 Physical Network Perimeters (VPC-SC))**: Blue Perimeter 1 (Routing Hub), Green Perimeter 2 (Central Governance & Security Hub), Yellow Perimeter 3 (Pattern A Pooled Shared Runtime Spoke), and Red Perimeter 4 (Pattern B Sovereign Silo & Pattern C Hybrid PSC Spoke).
 > - **`L3 Process View` (Slide 7 / Blueprint 1B)**: Synchronous 5-Hop execution lifecycle merged with fail-closed circuit breakers (`<5 s` targeted Memorystore for Redis `SCAN + UNLINK`) and `SET NX PX 5000` single-flight cache stampede recovery.
@@ -33,14 +33,14 @@ B2B SaaS providers (such as **Cymbal SaaS Platform**) and large multi-brand ente
 ### 2.0 Google Cloud Architecture Center Reference Blueprints (1800x970 Widescreen)
 
 #### Blueprint 1A: Gemini Enterprise Multi-Tenant Agentic AI Taxonomy (Pattern A, Pattern B & Pattern C)
-> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-5hop-governance-baseline.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-governance-baseline.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-governance-baseline.drawio)
+> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-5hop-baseline.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-baseline.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-baseline.drawio)
 
-![Gemini Enterprise Multi-Tenant Agentic AI Taxonomy: Pooled (Pattern A), Sovereign Silos (Pattern B) & Dynamic Hybrid (Pattern C)](../diagrams/pattern-a-5hop-governance-baseline.drawio.png)
+![Gemini Enterprise Multi-Tenant Agentic AI Taxonomy: Pooled (Pattern A), Sovereign Silos (Pattern B) & Dynamic Hybrid (Pattern C)](../diagrams/pattern-a-5hop-baseline.drawio.png)
 
 #### Blueprint 1B: Cloud Architecture Center 5-Hop Cryptographic Context Chain Baseline
-> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-5hop-process-swimlane.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-process-swimlane.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-process-swimlane.drawio)
+> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-5hop-flow.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-flow.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-flow.drawio)
 
-![Cloud Architecture Center 5-Hop Cryptographic Context Chain Baseline](../diagrams/pattern-a-5hop-process-swimlane.drawio.png)
+![Cloud Architecture Center 5-Hop Cryptographic Context Chain Baseline](../diagrams/pattern-a-5hop-flow.drawio.png)
 
 ---
 

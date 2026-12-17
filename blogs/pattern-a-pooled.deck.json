@@ -268,7 +268,7 @@
   ],
   "diagrams": [
     {
-      "id": "pattern-a-pooled-5hop-architecture",
+      "id": "pattern-a-5hop-arch",
       "figure": "Figure 1",
       "title": "Pattern A: High-Density Pooled Multi-Tenant Architecture & 5-Hop Runtime Governance",
       "talkingPoints": [
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "id": "pattern-a-breach-defense-sequence",
+      "id": "pattern-a-breach-defense",
       "figure": "Figure 2",
       "title": "Pattern A: 10-Point Cross-Tenant Breach Simulation & Cryptographic Defense Matrix",
       "talkingPoints": [
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "id": "pattern-a-demo-env-and-3p-auth-sandbox-topology",
+      "id": "pattern-a-demo-setup",
       "figure": "Figure 3",
       "title": "Pattern A Demo Environment & Multi-IdP 2LO/3LO Auth Sandbox Topology",
       "talkingPoints": [
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "id": "pattern-a-terraform-starter-resource-graph",
+      "id": "pattern-a-terraform",
       "figure": "Figure 4",
       "title": "Pattern A 1-Click Terraform Starter: WAF → Cloud Run Gen2 → Redis / CMEK → BigQuery OTel",
       "talkingPoints": [

@@ -539,7 +539,7 @@ class TestPortalSecurityP0(unittest.TestCase):
             self.assertEqual(body_m.get("code"), "CSRF_INVALID")
 
         # B-04: /drawio live HTTP route serves 200 with injected CSRF token and bans wildcard postMessage
-        req_dr = urllib.request.Request(f"{self.base_url}/drawio?id=pattern-a-5hop-governance-baseline", method="GET")
+        req_dr = urllib.request.Request(f"{self.base_url}/drawio?id=pattern-a-5hop-baseline", method="GET")
         with urllib.request.urlopen(req_dr, timeout=5) as dr_resp:
             self.assertEqual(dr_resp.status, 200)
             dr_html = dr_resp.read().decode("utf-8")

@@ -534,7 +534,7 @@
                 }
               }
               if (cleanHref === 'diagrams/pattern-a-l1-logical-security-taxonomy.drawio' && /^&#128208;|^📐/u.test(String(label || '').trim())) {
-                cleanHref = 'diagrams/pattern-a-5hop-governance-baseline.drawio';
+                cleanHref = 'diagrams/pattern-a-5hop-baseline.drawio';
               } else {
                 const c4StubMatch = cleanHref.match(/^diagrams\/(ws[1-5]-l[134]-[a-z0-9-]+)\.(?:drawio|svg)$/i);
                 if (c4StubMatch) {
@@ -1074,18 +1074,18 @@
 
     const BARE_MIN_12_DECK_ID = '1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk';
     const BARE_MIN_12_SLIDE_MAP = {
-      'pattern-a-5hop-governance-baseline': 1,
-      'pattern-a-5hop-process-swimlane': 2,
+      'pattern-a-5hop-baseline': 1,
+      'pattern-a-5hop-flow': 2,
       'pattern-a-pooled': 3,
-      'pattern-a-cow-prefork-swimlane': 4,
-      'pattern-a-session-sandbox-swimlane': 5,
+      'pattern-a-cow-prefork': 4,
+      'pattern-a-session-sandbox': 5,
       'pattern-b-sovereign-silo': 6,
-      'pattern-b-cmek-killswitch-swimlane': 7,
+      'pattern-b-cmek-killswitch': 7,
       'pattern-c-hybrid-psc': 8,
-      'pattern-c-live-tier-promotion-swimlane': 9,
-      'decision-guide-pattern-selector': 10,
-      'saas10-multicloud-a2a-mcp-bridge': 11,
-      'decision-guide-dynamic-skill-delegation-swimlane': 12
+      'pattern-c-tier-promotion': 9,
+      'decision-guide-selector': 10,
+      'saas-mcp-bridge': 11,
+      'decision-guide-skills': 12
     };
 
     function findDiagramMetaById(diagId) {
@@ -1824,7 +1824,7 @@
           googleSlidesPdfUrl: 'https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/export/pdf?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ',
           runbookSlidesId: '1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4',
           runbookSlidesEditUrl: 'https://docs.google.com/presentation/d/1piL3lTsyaAZWIQWDvj1t70vJCJGE6P73tvuYXt-lEk4/edit',
-          runbookSlideCount: 23
+          runbookSlideCount: 26
         },
         DECISION_GUIDE: {
           slideCount: 15,
@@ -2656,7 +2656,7 @@
       const cardEl = document.querySelector(`[data-card-id="${cardId}"]`) || document.getElementById(cardId);
       if (!cardEl) return;
       const cardTitle = inferCardTitle(cardEl);
-      const diagId = cardEl.getAttribute('data-diag-id') || (cardId === 'hub-diag-section' ? ((GUIDED_WORKSTREAMS[activeHubWsKey]?.diagrams?.[activeHubDiagIdx]?.id) || 'pattern-a-5hop-governance-baseline') : '');
+      const diagId = cardEl.getAttribute('data-diag-id') || (cardId === 'hub-diag-section' ? ((GUIDED_WORKSTREAMS[activeHubWsKey]?.diagrams?.[activeHubDiagIdx]?.id) || 'pattern-a-5hop-baseline') : '');
       const editableBody = getEditableTargetForCard(cardEl);
 
       if (action === 'EDIT') {

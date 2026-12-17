@@ -20,14 +20,14 @@ To preserve SaaS gross margins (compute overhead) across thousands of customers 
 ## 2. End-to-End Solution Architecture: The 5-Hop Cryptographic Context Chain
 
 ### 2.1 Pattern A High-Density Pooled Architecture Blueprint
-> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-pooled-5hop-architecture.drawio.png) • [Vector SVG](../diagrams/pattern-a-pooled-5hop-architecture.svg) • [Editable Draw.io XML](../diagrams/pattern-a-pooled-5hop-architecture.drawio)
+> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-5hop-arch.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-arch.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-arch.drawio)
 
-![Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance](../diagrams/pattern-a-pooled-5hop-architecture.drawio.png)
+![Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance](../diagrams/pattern-a-5hop-arch.drawio.png)
 
 ### 2.2 Pattern A 10-Point Cross-Tenant Breach Defense & Guardrail Verification Matrix
-> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-breach-defense-sequence.drawio.png) • [Vector SVG](../diagrams/pattern-a-breach-defense-sequence.svg) • [Editable Draw.io XML](../diagrams/pattern-a-breach-defense-sequence.drawio)
+> **Artifacts**: [2x Retina PNG](../diagrams/pattern-a-breach-defense.drawio.png) • [Vector SVG](../diagrams/pattern-a-breach-defense.svg) • [Editable Draw.io XML](../diagrams/pattern-a-breach-defense.drawio)
 
-![Pattern A: 10-Point Cross-Tenant Breach Defense & Guardrail Verification Matrix](../diagrams/pattern-a-breach-defense-sequence.drawio.png)
+![Pattern A: 10-Point Cross-Tenant Breach Defense & Guardrail Verification Matrix](../diagrams/pattern-a-breach-defense.drawio.png)
 
 ```mermaid
 flowchart LR

@@ -9,8 +9,8 @@ target_audience: "Enterprise SaaS Architects, Cloud Networking & Security Engine
 reading_time: "16 min read"
 tags: ["Gemini platform", "B2B SaaS", "Pattern C Hybrid", "Private Service Connect", "VPC Service Controls", "BYO-OAuth", "Live Tier Promotion", "ADK", "Agent Sandboxes", "Memory Bank", "Auth Manager", "AlloyDB", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
-diagrams: ["pattern-c-tenant-journey-v7", "pattern-c1-layer-hybrid-v7-topology", "pattern-c2-tier-hybrid-v7-topology", "pattern-c-live-tier-promotion-swimlane"]
-editable_slides: "slides/pattern-c-hybrid-psc-16slide-master-deck.pptx"
+diagrams: ["pattern-c-tenant-journey", "pattern-c1-topology", "pattern-c2-topology", "pattern-c-tier-promotion"]
+editable_slides: "slides/pattern-c-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 3: Pattern C, The Hybrid Bridge Architecture
@@ -60,15 +60,15 @@ Across both axes, the four conceptual roles stay cleanly separated:
 
 Figure 1A shows how a B2B SaaS business adopts **Pattern C** as an extension of **Pattern A** (including upgrade, optional move-back, direct onboarding, and what an Enterprise spoke actually holds). Figure 1B details **Pattern C1 (Layer-Decoupled Hybrid)** with the Day-1 Shared Pool alongside a two-path PSC Enterprise Spoke, and Figure 1C contrasts **Pattern C2 (Tier-Based Hybrid Bridge)** for contracts that also isolate compute:
 
-![Figure 1A: Pattern C Tenant Journey and Tier Mobility showing Hybrid as an extension of Pattern A Pooled](../diagrams/pattern-c-tenant-journey-v7.svg)
+![Figure 1A: Pattern C Tenant Journey and Tier Mobility showing Hybrid as an extension of Pattern A Pooled](../diagrams/pattern-c-tenant-journey.svg)
 
 *Figure 1A: Tenant journey and tier mobility (design blueprint). Pattern C extends Pattern A rather than replacing it on day one: most tenants onboard onto the shared pool and later upgrade to Hybrid (or move back as workload or contract terms change), migrate directly to Pattern B, or onboard directly onto Hybrid or Silo. The bottom strip summarizes what an Enterprise spoke holds and how a tenant moves without changing its SaaS URL.*
 
-![Figure 1B: Pattern C1 Layer-Decoupled Hybrid Bridge Topology with Day-1 Shared Pool and Two-Path PSC Spoke](../diagrams/pattern-c1-layer-hybrid-v7-topology.svg)
+![Figure 1B: Pattern C1 Layer-Decoupled Hybrid Bridge Topology with Day-1 Shared Pool and Two-Path PSC Spoke](../diagrams/pattern-c1-topology.svg)
 
 *Figure 1B: Pattern C1 Layer-Decoupled Hybrid (design blueprint). Upstream Front End and ISV callers reach the API Ingress Gateway (DPoP verified strictly here; BYO IdP invoked as a sidecar) and inline SaaS Service Endpoint (configured out-of-band by the Admin Control Plane). The shared Hub hosts the stateless runtime, sandboxes, AI Gateway to Model Garden, and default Sessions and Memory Bank, serving both the Day-1 Shared Pool (top right) and Enterprise Spokes (bottom right) over Path A (PSC Published Services: Hub `/32` endpoint + Cloud DNS FQDN to Spoke `ServiceAttachment` and `/28` producer NAT) and Path B (PSC for Google APIs `vpc-sc` bundle + Spoke VPC-SC Ingress rules, including optional Control 3B spoke CMEK state).*
 
-![Figure 1C: Pattern C2 Tier-Based Hybrid Bridge Topology](../diagrams/pattern-c2-tier-hybrid-v7-topology.svg)
+![Figure 1C: Pattern C2 Tier-Based Hybrid Bridge Topology](../diagrams/pattern-c2-topology.svg)
 
 *Figure 1C: Pattern C2 Tier-Based Hybrid Bridge (design blueprint). One unified front door and inline SaaS Service Endpoint route Standard tenants to a shared high-density pooled project and Enterprise tenants over one-way PSC (Hub `/32` endpoint + Cloud DNS FQDN to Spoke `/28` producer NAT) into dedicated single-tenant spoke projects with isolated compute, CMEK state, and reserved Provisioned Throughput (PT) across Model Garden.*
 
@@ -337,7 +337,7 @@ Figure 2 traces the **production design blueprint** for promoting **RetailStream
 > [!NOTE]
 > **Live starter vs. reference simulation:** In the companion repository, [examples/pattern-c-hybrid-psc](../examples/pattern-c-hybrid-psc/README.md) executes **Phase 4 (the atomic Firestore CAS route flip)** live over a real PSC bridge (with one demo spoke provisioned at deploy time and no tenant database to copy). Separately, `execute_zero_downtime_tier_upgrade` in [pattern_c_hybrid_router_and_migrator.py](../pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py) is an **in-memory illustrative reference** that copies rows in Python and emits fixed simulated metrics (`replication_lag_ms: 0`, `dropped_sessions: 0`); Phases 2, 3, 5, and 6 below are the production design blueprint, not live-executed in the starter.
 
-![Figure 2: Pattern C Six-Phase Live Tier Promotion Sequence Swimlane (Design Blueprint)](../diagrams/pattern-c-live-tier-promotion-swimlane.svg)
+![Figure 2: Pattern C Six-Phase Live Tier Promotion Sequence Swimlane (Design Blueprint)](../diagrams/pattern-c-tier-promotion.svg)
 
 *Figure 2: Six-phase live tier promotion swimlane (design blueprint; starter executes Phase 4 CAS flip only). Separates Path A AlloyDB/`pgvector` version-checked backfill and watermarked `T0` `SHA-256` parity from optional Path B Control 3B Gemini platform Memory Bank migration (pause `GenerateMemories`, then `ListMemories` -> `CreateMemory`), adds Memorystore cache invalidation and `route_epoch` fencing on the CAS flip, and drains `epoch N` for `>= max(turn timeout, ctx+jwt TTL)` (e.g., `>300s`) with a read-only soak window before purging the pool.*
 
@@ -432,8 +432,8 @@ STRICT_JWT_TENANT_BINDING=1 KMS_PROTECTION_LEVEL=HSM ./deploy.sh
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Download Part 3 Master Deck (16 slides, `.pptx`)](../slides/pattern-c-hybrid-psc-16slide-master-deck.pptx)
-  - [Figure 1A Tenant Journey & Tier Mobility (`.drawio`)](../diagrams/pattern-c-tenant-journey-v7.drawio) · [Figure 1B Pattern C1 Layer Hybrid (`.drawio`)](../diagrams/pattern-c1-layer-hybrid-v7-topology.drawio) · [Figure 1C Pattern C2 Tier Hybrid (`.drawio`)](../diagrams/pattern-c2-tier-hybrid-v7-topology.drawio) · [Figure 2 Live Tier Promotion Swimlane (`.drawio`)](../diagrams/pattern-c-live-tier-promotion-swimlane.drawio)
+  - [Download Part 3 Master Deck (16 slides, `.pptx`)](../slides/pattern-c-deck.pptx)
+  - [Figure 1A Tenant Journey & Tier Mobility (`.drawio`)](../diagrams/pattern-c-tenant-journey.drawio) · [Figure 1B Pattern C1 Layer Hybrid (`.drawio`)](../diagrams/pattern-c1-topology.drawio) · [Figure 1C Pattern C2 Tier Hybrid (`.drawio`)](../diagrams/pattern-c2-topology.drawio) · [Figure 2 Live Tier Promotion Swimlane (`.drawio`)](../diagrams/pattern-c-tier-promotion.drawio)
 - **Companion Code, Reference SQL & Downloadable Word Guide:**
   - [Runnable Hybrid PSC Starter (`examples/pattern-c-hybrid-psc`)](../examples/pattern-c-hybrid-psc/README.md) · [Spoke AlloyDB RLS DDL (`hybrid_spoke_rbac_rls.sql`)](../pattern-c-hybrid-psc/solution-implementation/hybrid_spoke_rbac_rls.sql) · [Terraform Hybrid PSC Blueprint](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/README.md) · [Hub WIF & Spoke Memory Bank CEL (`wif_and_memory_cel.tf`)](../pattern-c-hybrid-psc/terraform-hybrid-psc-blueprint/wif_and_memory_cel.tf)
   - [In-Memory Router & Migration Reference (`pattern_c_hybrid_router_and_migrator.py`)](../pattern-c-hybrid-psc/solution-implementation/pattern_c_hybrid_router_and_migrator.py) · [In-Memory Migration Test Suite (`run_tier_migration_suite.py`)](../pattern-c-hybrid-psc/zero-downtime-tier-upgrade-suite/run_tier_migration_suite.py)

@@ -21,7 +21,7 @@
   "posterUrl": "/recordings/pattern-b-sovereign-silo/slide_deck_delivery_poster.jpg",
   "captionsUrl": "/recordings/pattern-b-sovereign-silo/slide_captions.vtt",
   "googleSlidesUrl": "https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit",
-  "pptxUrl": "/slides/pattern-b-sovereign-silo-13slide-master-deck.pptx",
+  "pptxUrl": "/slides/pattern-b-deck.pptx",
   "downloadFilename": "pattern-b-sovereign-silo_slide_deck_delivery.mp4",
   "width": 1920,
   "height": 1080,
@@ -46,7 +46,7 @@
       "surface": "Slide 1 of 13 · Security Masthead",
       "phaseBadge": "SLIDE 1/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 1 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_01.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_01.png",
       "script": "Hi everyone! Let's explore how Pattern B gives regulated tenants dedicated sovereign silos without forking your agent codebase.",
       "metrics": [
         "0 Shared Compute, VPC & Vector",
@@ -64,7 +64,7 @@
       "surface": "Slide 2 of 13 · Regulatory Drivers",
       "phaseBadge": "SLIDE 2/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 2 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_02.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_02.png",
       "script": "When banking or healthcare audits disqualify shared pools, Pattern B stamps five hard physical controls with Terraform.",
       "metrics": [
         "OCC, EU DORA & Sovereign Defense",
@@ -82,7 +82,7 @@
       "surface": "Slide 3 of 13 · Multi-Enclave Topology",
       "phaseBadge": "SLIDE 3/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 3 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_03.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_03.png",
       "script": "Each regulated tenant runs inside its own VPC-SC project, and strict contracts can bypass the thin global dispatcher.",
       "metrics": [
         "Dedicated Single-Tenant GCP Project",
@@ -100,7 +100,7 @@
       "surface": "Slide 4 of 13 · Early Live Proof",
       "phaseBadge": "SLIDE 4/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 4 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_04.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_04.png",
       "script": "Here's live BigQuery Studio proof: an active key decrypts FinVault's vault, while a disabled key fails closed immediately.",
       "metrics": [
         "ACTIVE: CMEK Enabled -> HTTP 200",
@@ -118,7 +118,7 @@
       "surface": "Slide 5 of 13 · Perimeter Containment",
       "phaseBadge": "SLIDE 5/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 5 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_05.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_05.png",
       "script": "Org-level IAM boundaries lock credentials to one project, while regional Private Service Connect seals egress with zero internet access.",
       "metrics": [
         "Layer 1: Org-Level IAM PAB Lock",
@@ -136,7 +136,7 @@
       "surface": "Slide 6 of 13 · Hardware TEE",
       "phaseBadge": "SLIDE 6/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 6 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_06.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_06.png",
       "script": "We're running the Brain on SEV-SNP nodes, paired with air-gapped Gemma 3 on TDX H100 or single-region Gemini.",
       "metrics": [
         "Brain & Hands: AMD SEV-SNP CPU",
@@ -154,7 +154,7 @@
       "surface": "Slide 7 of 13 · Cryptographic Halt",
       "phaseBadge": "SLIDE 7/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 7 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_07.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_07.png",
       "script": "Because storage engines cache keys asynchronously, our 30-second heartbeat and Memorystore purge halt turns in 41.2 seconds.",
       "metrics": [
         "<=30s Active Cloud KMS Probe",
@@ -172,7 +172,7 @@
       "surface": "Slide 8 of 13 · Plane Ownership",
       "phaseBadge": "SLIDE 8/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 8 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_08.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_08.png",
       "script": "Here's the full plane ownership view: ingress calls BYO identity as a sidecar, with zero shared compute or data.",
       "metrics": [
         "Sidecar BYO IdP Verification",
@@ -190,7 +190,7 @@
       "surface": "Slide 9 of 13 · Ownership Matrix",
       "phaseBadge": "SLIDE 9/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 9 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_09.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_09.png",
       "script": "Here's the ownership split: your team runs Terraform and probes, while the customer's CISO holds unilateral HSM key control.",
       "metrics": [
         "SRE: Terraform, Probes & Signed Code",
@@ -208,7 +208,7 @@
       "surface": "Slide 10 of 13 · Live HSM Proof",
       "phaseBadge": "SLIDE 10/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 10 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_10.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_10.png",
       "script": "You'll see the live Cloud KMS keyring on the left, and our runnable starter toggling HTTP 423 on the right.",
       "metrics": [
         "FIPS 140-2 Level 3 HSM Keyring",
@@ -226,7 +226,7 @@
       "surface": "Slide 11 of 13 · Defense in Depth",
       "phaseBadge": "SLIDE 11/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 11 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_11.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_11.png",
       "script": "Inside the silo, paired AlloyDB policies block unauthorized writes, and all six sovereign security checks pass cleanly in CI.",
       "metrics": [
         "AS PERMISSIVE + AS RESTRICTIVE",
@@ -244,7 +244,7 @@
       "surface": "Slide 12 of 13 · Limits & DR",
       "phaseBadge": "SLIDE 12/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 12 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_12.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_12.png",
       "script": "It's important not to over-silo: watch VPC-SC quotas, pair standby DR keyrings, and use Pattern C for data-only isolation.",
       "metrics": [
         "Regional KMS Never Replicates",
@@ -262,7 +262,7 @@
       "surface": "Slide 13 of 13 · Next Steps",
       "phaseBadge": "SLIDE 13/13",
       "displayUrl": "Part 2 Architecture Deck · Slide 13 of 13",
-      "thumbnailUrl": "/slides/previews/pattern-b-sovereign-silo-13slide-master-deck/slide_13.png",
+      "thumbnailUrl": "/slides/previews/pattern-b-deck/slide_13.png",
       "script": "In two weeks, you'll stamp a sovereign enclave and run a live CISO kill-switch drill. Thanks for watching.",
       "metrics": [
         "Deploy HSM + Strict JWT Starter",

@@ -396,7 +396,7 @@ function buildBlogCatalog() {
           primaryUrl: (() => {
             try {
               const atlas = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data/slide_diagrams_atlas.json"), "utf8"));
-              const item = (atlas.items || []).find(i => (i.diagramId || i.id) === "pattern-a-pooled-v7-topology");
+              const item = (atlas.items || []).find(i => (i.diagramId || i.id) === "pattern-a-topology");
               const rawUrl = item?.drawioStandaloneHashUrl || item?.assets?.drawioStandaloneHashUrl || item?.drawioViewerUrl;
               if (rawUrl) return rawUrl.replace("edit=_blank&", "");
             } catch {}
@@ -701,7 +701,7 @@ function buildBlogCatalog() {
           surface: "Draw.io Live Viewer · Google Cloud Shell",
           phaseBadge: "STEP 1 · INSTALL",
           primaryUrl: getAtlasDiagramUrl(
-            "pattern-b-sovereign-silo-v7-topology",
+            "pattern-b-topology",
             `https://console.cloud.google.com/run/detail/us-central1/cymbal-ws3-silo-${patbSuffix}/security?project=${GCP_HUB_PROJECT}`
           ),
           secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
@@ -998,7 +998,7 @@ function buildBlogCatalog() {
           surface: "Draw.io Live Viewer · Google Cloud Shell",
           phaseBadge: "STEP 1 · INSTALL",
           primaryUrl: getAtlasDiagramUrl(
-            "pattern-c2-tier-hybrid-v7-topology",
+            "pattern-c2-topology",
             `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`
           ),
           secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,
@@ -1297,7 +1297,7 @@ function buildBlogCatalog() {
           surface: "Draw.io Live Viewer · Google Cloud Shell",
           phaseBadge: "STEP 1 · INSTALL",
           primaryUrl: getAtlasDiagramUrl(
-            "decision-guide-a2a-v7-topology",
+            "decision-guide-a2a",
             `https://console.cloud.google.com/run/services?project=${GCP_HUB_PROJECT}`
           ),
           secondaryUrl: `https://shell.cloud.google.com/?project=${GCP_HUB_PROJECT}&show=terminal`,

@@ -262,7 +262,7 @@
   ],
   "diagrams": [
     {
-      "id": "pattern-c-hybrid-psc-and-migration",
+      "id": "pattern-c-migration",
       "figure": "Figure 1",
       "title": "Pattern C: Dynamic Hybrid Hub-and-Spoke, Private Service Connect & Live Tier Migration",
       "talkingPoints": [
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "id": "pattern-c-hub-and-spoke-demo-env-setup-topology",
+      "id": "pattern-c-demo-setup",
       "figure": "Figure 2",
       "title": "Pattern C Demo Environment: Central Ingress Hub, Shared Pool & PSC ServiceAttachment Spokes",
       "talkingPoints": [
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "id": "pattern-c-zero-downtime-tier-upgrade-sequence",
+      "id": "pattern-c-upgrade-seq",
       "figure": "Figure 3",
       "title": "Zero-Downtime Tier Upgrade Sequence: SHADOW_SYNC → ATOMIC_CUTOVER → DRAIN_AND_VERIFY (4/4 PASS)",
       "talkingPoints": [
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
+      "id": "pattern-c-terraform",
       "figure": "Figure 4",
       "title": "Pattern C Terraform PSC Resource Graph: Hub VPC → Consumer Endpoint → Spoke ServiceAttachment",
       "talkingPoints": [

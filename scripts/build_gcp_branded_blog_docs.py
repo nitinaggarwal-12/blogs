@@ -43,12 +43,12 @@ DOC_SPECS: List[Dict[str, Any]] = [
     {
         "key": "PATTERN_A",
         "doc_id": "15YASIZEeZ4i9X0KnooxjDcPIDoGnfuyWf-50UR51SM0",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 1: Foundations & Pattern A Pooled Architecture (v0.2.0)",
-        "manifest_title": "Part 1 — Foundations & Pattern A: The Pooled Architecture (v0.2.0)",
+        "drive_title": "Pattern A: Pooled - Blog",
+        "manifest_title": "Pattern A: Pooled - Blog",
         "md_rel": "blogs/pattern-a-pooled.md",
         "internal_guide_rel": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
-        "tab1_title": "1. Customer-Facing Blog",
+        "tab1_title": "1. Blog",
         "docx_rel": "docs/word/pattern-a-pooled.docx",
         "series_badge": "Part 1 of 4 • Foundations & Pattern A (Pooled)",
         "slides_id": "1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ",
@@ -57,12 +57,12 @@ DOC_SPECS: List[Dict[str, Any]] = [
     {
         "key": "PATTERN_B",
         "doc_id": "1l34-lgyjuF9KtqWmshOUzdxXSEoLBkovwmPtdpPSPM0",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 2: Pattern B Dedicated Silo Architecture (v0.2.0)",
-        "manifest_title": "Part 2 — Pattern B: Dedicated Silo Architecture (v0.2.0)",
+        "drive_title": "Pattern B: Dedicated Silo - Blog",
+        "manifest_title": "Pattern B: Dedicated Silo - Blog",
         "md_rel": "blogs/pattern-b-sovereign-silo.md",
         "internal_guide_rel": "docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
-        "tab1_title": "1. Customer-Facing Blog",
+        "tab1_title": "1. Blog",
         "docx_rel": "docs/word/pattern-b-sovereign-silo.docx",
         "series_badge": "Part 2 of 4 • Pattern B (Silos)",
         "slides_id": "1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac",
@@ -71,12 +71,12 @@ DOC_SPECS: List[Dict[str, Any]] = [
     {
         "key": "PATTERN_C",
         "doc_id": "1T-2w2EYTgIJx195EmXvwt5Qg0UiK90ZsjoXcNbrMl0I",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 3: Pattern C Hybrid Bridge Architecture (v0.2.0)",
-        "manifest_title": "Part 3 — Pattern C: Hybrid Hub-and-Spoke & Live Tiering (v0.2.0)",
+        "drive_title": "Pattern C: Hybrid Bridge - Blog",
+        "manifest_title": "Pattern C: Hybrid Bridge - Blog",
         "md_rel": "blogs/pattern-c-hybrid-psc.md",
         "internal_guide_rel": "docs/internal-guides/pattern-c-hybrid-psc-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
-        "tab1_title": "1. Customer-Facing Blog",
+        "tab1_title": "1. Blog",
         "docx_rel": "docs/word/pattern-c-hybrid-psc.docx",
         "series_badge": "Part 3 of 4 • Pattern C (Hybrid)",
         "slides_id": "1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c",
@@ -85,12 +85,12 @@ DOC_SPECS: List[Dict[str, Any]] = [
     {
         "key": "DECISION_GUIDE",
         "doc_id": "1ate8K63qHrYP6OUQ7qO0H6Quq8S5g3TnLbDhbaAZ_SU",
-        "drive_title": "[Clean Customer-Facing Blog] Building Multi-Tenant AI Agents on Google Cloud, Part 4: Decision Guide & Multi-Agent Catalog (v0.2.0)",
-        "manifest_title": "Part 4 — Topology Decision Guide & Multi-Agent Catalog (v0.2.0)",
+        "drive_title": "Decision Guide - Blog",
+        "manifest_title": "Decision Guide - Blog",
         "md_rel": "blogs/decision-guide-agentic-triad.md",
         "internal_guide_rel": "docs/internal-guides/decision-guide-agentic-triad-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
-        "tab1_title": "1. Customer-Facing Blog",
+        "tab1_title": "1. Blog",
         "docx_rel": "docs/word/decision-guide-agentic-triad.docx",
         "series_badge": "Part 4 of 4 • Capstone Guide",
         "slides_id": "1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A",
@@ -99,12 +99,12 @@ DOC_SPECS: List[Dict[str, Any]] = [
     {
         "key": "ALL",
         "doc_id": "150urLMKde_4W3_UbLItqbq_SB6Rf8eV8pjj7Tv8JiZM",
-        "drive_title": "[Clean Customer-Facing Compendium] Building Multi-Tenant AI Agents on Google Cloud, Parts 1–4 (v0.2.0)",
-        "manifest_title": "ALL Parts 1–4 End-to-End Architecture & Verification Compendium (26 Slides • 12 Approved Diagrams)",
+        "drive_title": "Multi-Tenant AI - Compendium (Doc)",
+        "manifest_title": "Multi-Tenant AI - Compendium (Doc)",
         "md_rel": "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md",
         "internal_guide_rel": "docs/internal-guides/pattern-a-pooled-internal-guide.md",
         "terminology_rel": "docs/internal-guides/terminology-bible.md",
-        "tab1_title": "1. Customer-Facing Compendium",
+        "tab1_title": "1. Compendium",
         "docx_rel": "docs/word/multi-tenant-ai-architecture-guide.docx",
         "series_badge": "Master Compendium • Parts 1–4",
         "slides_id": "111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc",
@@ -113,10 +113,10 @@ DOC_SPECS: List[Dict[str, Any]] = [
     {
         "key": "ATLAS",
         "doc_id": "1FwxBGLefb0NIyG8i6QytRr8ugXyJf-sdY5lTLSA6EQY",
-        "drive_title": "ATLAS — Multi-Cloud Console & Commercial SaaS Visual Verification Atlas (v0.2.0)",
-        "manifest_title": "ATLAS — 10-SaaS Multi-Cloud Verified Visual Verification & Red-Team Atlas (19/19 Verified Retina UI Proofs • 9/9 Pairs)",
+        "drive_title": "Multi-Tenant AI - SaaS Atlas (Doc)",
+        "manifest_title": "Multi-Tenant AI - SaaS Atlas (Doc)",
         "md_rel": "blogs/saas-10-visual-verification-and-redteam-atlas.md",
-        "tab1_title": "1. Visual Verification Atlas",
+        "tab1_title": "1. SaaS Atlas",
         "docx_rel": "docs/word/saas-10-visual-verification-and-redteam-atlas.docx",
         "series_badge": "Companion Visual Atlas • 19/19 Live Verified Retina Proofs (13 GCP + 6 SaaS)",
         "slides_id": "1opxya9JlD9pwRsyOZYw0aS4hiLT7PzuntwR2Y9E9qXs",
@@ -188,18 +188,18 @@ def build_curated_master_compendium_markdown() -> str:
     sec0_text = sec0_match.group(1).strip() if sec0_match else ""
 
     approved_gallery = [
-        ("pattern-a-5hop-governance-baseline.drawio.png", "Slide 01/12 (Part 1 Figure 1) · Shared Multi-Tenant Agent Platform Architecture"),
-        ("pattern-a-5hop-process-swimlane.drawio.png", "Slide 02/12 (Part 1 Figure 2) · Cryptographic Request & Token Exchange Swimlane"),
+        ("pattern-a-5hop-baseline.drawio.png", "Slide 01/12 (Part 1 Figure 1) · Shared Multi-Tenant Agent Platform Architecture"),
+        ("pattern-a-5hop-flow.drawio.png", "Slide 02/12 (Part 1 Figure 2) · Cryptographic Request & Token Exchange Swimlane"),
         ("pattern-a-pooled.drawio.png", "Slide 03/12 (Part 2 Figure 1) · Pattern A: Pooled Multi-Tenant Architecture"),
-        ("pattern-a-cow-prefork-swimlane.drawio.png", "Slide 04/12 (Part 2 Figure 2) · Pattern A Mode A: Stateless CoW Pre-Fork & 1-Turn Heap Wipe"),
-        ("pattern-a-session-sandbox-swimlane.drawio.png", "Slide 05/12 (Part 2 Figure 3) · Pattern A Mode B: Session-Sticky Sandbox & Tenant Latch"),
+        ("pattern-a-cow-prefork.drawio.png", "Slide 04/12 (Part 2 Figure 2) · Pattern A Mode A: Stateless CoW Pre-Fork & 1-Turn Heap Wipe"),
+        ("pattern-a-session-sandbox.drawio.png", "Slide 05/12 (Part 2 Figure 3) · Pattern A Mode B: Session-Sticky Sandbox & Tenant Latch"),
         ("pattern-b-sovereign-silo.drawio.png", "Slide 06/12 (Part 3 Figure 1) · Pattern B: Dedicated Sovereign Silos (VPC-SC, IAM PAB, CMEK & Gemma 3)"),
-        ("pattern-b-cmek-killswitch-swimlane.drawio.png", "Slide 07/12 (Part 3 Figure 2) · Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement"),
+        ("pattern-b-cmek-killswitch.drawio.png", "Slide 07/12 (Part 3 Figure 2) · Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement"),
         ("pattern-c-hybrid-psc.drawio.png", "Slide 08/12 (Part 4 Figure 1) · Pattern C: Hybrid Bridge & Cross-Project /28 PSC"),
-        ("pattern-c-live-tier-promotion-swimlane.drawio.png", "Slide 09/12 (Part 4 Figure 2) · Pattern C 3-Phase Zero-Downtime Live Tier Promotion (SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY)"),
-        ("decision-guide-pattern-selector.drawio.png", "Slide 10/12 (Part 5 Figure 1) · Architecture Pattern Selector & Multi-Agent Catalog"),
-        ("saas10-multicloud-a2a-mcp-bridge.drawio.png", "Slide 11/12 (Part 5 Figure 3) · Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS"),
-        ("decision-guide-dynamic-skill-delegation-swimlane.drawio.png", "Slide 12/12 (Part 5 Figure 2) · Shared + Private Agents, Dynamic GCS Skills & Zero-PII OTel"),
+        ("pattern-c-tier-promotion.drawio.png", "Slide 09/12 (Part 4 Figure 2) · Pattern C 3-Phase Zero-Downtime Live Tier Promotion (SHADOW_SYNC -> ATOMIC_CUTOVER -> DRAIN_AND_VERIFY)"),
+        ("decision-guide-selector.drawio.png", "Slide 10/12 (Part 5 Figure 1) · Architecture Pattern Selector & Multi-Agent Catalog"),
+        ("saas-mcp-bridge.drawio.png", "Slide 11/12 (Part 5 Figure 3) · Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS"),
+        ("decision-guide-skills.drawio.png", "Slide 12/12 (Part 5 Figure 2) · Shared + Private Agents, Dynamic GCS Skills & Zero-PII OTel"),
     ]
 
     gallery_lines = [
@@ -1157,13 +1157,13 @@ def sync_single_doc(
         stage_suffix="tab1",
     )
 
-    # 2. Populate Tab 2 ("2. Internal Architecture & Implementation Guide") and Tab 3 ("3. Terminology Bible") when configured
+    # 2. Populate Tab 2 ("2. Internal Guide") and Tab 3 ("3. Glossary") when configured
     synced_tabs = ["t.0"]
     ig_rel = spec.get("internal_guide_rel")
     if ig_rel and (ROOT_DIR / ig_rel).is_file():
         ig_path = ROOT_DIR / ig_rel
         _, ig_body = parse_frontmatter(ig_path.read_text(encoding="utf-8"))
-        tab2_id = _ensure_doc_tab(doc_id, "2. Internal Architecture & Implementation Guide")
+        tab2_id = _ensure_doc_tab(doc_id, "2. Internal Guide")
         _import_markdown_into_tab(
             key=key,
             doc_id=doc_id,
@@ -1179,7 +1179,7 @@ def sync_single_doc(
     if term_rel and (ROOT_DIR / term_rel).is_file():
         term_path = ROOT_DIR / term_rel
         _, term_body = parse_frontmatter(term_path.read_text(encoding="utf-8"))
-        tab3_id = _ensure_doc_tab(doc_id, "3. Terminology Bible")
+        tab3_id = _ensure_doc_tab(doc_id, "3. Glossary")
         _import_markdown_into_tab(
             key=key,
             doc_id=doc_id,

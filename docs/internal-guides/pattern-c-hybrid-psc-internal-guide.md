@@ -28,7 +28,7 @@ Part 3 (**Pattern C: Hybrid Bridge / Governed Hub-and-Spoke**) on **Cymbal Cloud
 
 ## 2. Architecture Walkthrough Across the Four Planes
 
-![Pattern C1 Layer-Decoupled Hybrid Bridge Topology](../../diagrams/pattern-c1-layer-hybrid-v7-topology.svg)
+![Pattern C1 Layer-Decoupled Hybrid Bridge Topology](../../diagrams/pattern-c1-topology.svg)
 
 ### A. Shared Hub Ingress, SaaS Service Endpoint & Out-of-Band Admin Control Plane
 - Upstream callers (Front End, GKE services, or existing ISV apps) call the **API Ingress Gateway** (Cloud Run + IAP; Apigee optional), which invokes **Customer BYO IdP Federation** (Cloud Identity Platform / issuer-bound JWKS) as a sidecar and verifies RFC 9449 **DPoP strictly at Ingress**.

@@ -58,7 +58,7 @@
 
             <!-- Right: Format Switcher + Maximize + Consolidated Decks & Links Dropdown -->
             <div style="display:flex; align-items:center; gap:5px; flex-wrap:nowrap; flex-shrink:0;">
-              <select id="atlas-format-select" onchange="setAtlasCardViewMode(window.getCurrentAtlasDiagramId ? window.getCurrentAtlasDiagramId() : 's00-compendium-master-cover', this.value, 'atlas')" aria-label="Select Slide Diagram Format" style="width:auto; max-width:210px; padding:4px 8px; font-size:11.5px; font-weight:700; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#0f172a;">
+              <select id="atlas-format-select" onchange="setAtlasCardViewMode(window.getCurrentAtlasDiagramId ? window.getCurrentAtlasDiagramId() : 'compendium-cover', this.value, 'atlas')" aria-label="Select Slide Diagram Format" style="width:auto; max-width:210px; padding:4px 8px; font-size:11.5px; font-weight:700; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#0f172a;">
                 <option value="static">🖼️ Static Slide (Deck 1 • 2-Way)</option>
                 <option value="animated">🎬 Animated Flow (Deck 2 • GIF)</option>
                 <option value="inline-drawio">✏️ Draw.io 2-Way Inline Editor</option>
@@ -96,7 +96,7 @@
               <a id="atlas-2way-modal-slides1-link" href="https://docs.google.com/presentation/d/1erUlsPYIcS7-8GntHaj96nsKLZMJuaIesMPkidQgmTk/edit#slide=id.p1" target="_blank" rel="noopener noreferrer" class="sim-btn" style="text-decoration:none; font-size:11px; padding:4px 9px; font-weight:700;">📊 Approved 12-Slide Deck ↗</a>
               <a id="atlas-2way-modal-slides2-link" href="https://docs.google.com/presentation/d/111n5JgAss6hr1OjdWNrVSGtflqASC4DecN-M5Bh4OBc/edit#slide=id.p1" target="_blank" rel="noopener noreferrer" class="sim-btn" style="text-decoration:none; font-size:11px; padding:4px 9px; font-weight:700;">📐 Master 25-Slide Deck ↗</a>
               <button type="button" class="sim-btn" id="atlas-2way-modal-maximize-btn" onclick="toggleAtlas2WayModalMaximize()" style="font-size:11px; padding:4px 9px; font-weight:700;" title="Maximize or Restore Studio Window">⛶ Maximize</button>
-              <a id="atlas-2way-modal-fulltab-link" href="/drawio/s00-compendium-master-cover?compSlide=1&amp;mode=edit" target="_blank" rel="noopener noreferrer" class="sim-btn" style="text-decoration:none; font-size:11px; padding:4px 9px;">↗ New Tab</a>
+              <a id="atlas-2way-modal-fulltab-link" href="/drawio/compendium-cover?compSlide=1&amp;mode=edit" target="_blank" rel="noopener noreferrer" class="sim-btn" style="text-decoration:none; font-size:11px; padding:4px 9px;">↗ New Tab</a>
               <button type="button" class="sim-btn" onclick="closeAtlas2WayStudioModal()" style="background:#fff1f2; color:#be123c; border-color:#fda4af; font-weight:700; padding:4px 9px; font-size:11px;">✕ Close</button>
             </div>
           </div>

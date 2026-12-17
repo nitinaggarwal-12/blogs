@@ -8,17 +8,17 @@ target_audience: "CISOs, Enterprise Architects, Platform Security Leads, and Mul
 reading_time: "12 min read"
 tags: ["10-SaaS Visual Atlas", "Multi-Cloud Federation", "AWS Bedrock AgentCore", "Google Cloud Run Gen2", "Before & After Console Proofs", "Zero-Trust 5-Hop", "Red-Team Verification"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
-diagrams: ["saas10-multicloud-a2a-mcp-bridge"]
-editable_slides: "slides/saas-10-visual-verification-atlas-17slide-deck.pptx"
+diagrams: ["saas-mcp-bridge"]
+editable_slides: "slides/saas-atlas-deck.pptx"
 status: "PUBLISH_READY"
 ---
 
 This standalone **Visual Verification Atlas** consolidates all **live console captures** (**9 complete BEFORE → AFTER resolution pairs** + Cloud KMS keyring control plane across Google Cloud Console `cymbal-hub-prod` / `cymbal-silo-prod`, Atlassian Jira Cloud, and ThoughtSpot Cloud — every image verified from live Google Cloud Console and commercial SaaS sessions) alongside the approved **Multi-Cloud Federation Architecture diagram (`Slide 11/12`)** so each core architectural guide (`WS1–WS5`) stays laser-focused while CISOs and architects have one authoritative evidence gallery.
 
 > **Approved Multi-Cloud Bridge & Companion Atlas Assets:**
-> - **Approved Compendium Architecture Deck (Multi-Cloud Bridge = Slide 11):** [Download `.pptx`](../slides/multi-tenant-ai-architecture-compendium.pptx) • [Draw.io Source (`.drawio`)](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio)
+> - **Approved Compendium Architecture Deck (Multi-Cloud Bridge = Slide 11):** [Download `.pptx`](../slides/compendium-deck.pptx) • [Draw.io Source (`.drawio`)](../diagrams/saas-mcp-bridge.drawio)
 > - **Word Visual Atlas (`20` Verified Figures: 1 Multi-Cloud Bridge + 19 Live GCP Console & Commercial SaaS Console Proofs):** [Download `.docx`](../docs/word/saas-10-visual-verification-and-redteam-atlas.docx)
-> - **Editable Slides Visual Atlas (`17` Native Slides — Cover + 16 Evidence Slides):** [Download `.pptx`](../slides/saas-10-visual-verification-atlas-17slide-deck.pptx)
+> - **Editable Slides Visual Atlas (`17` Native Slides — Cover + 16 Evidence Slides):** [Download `.pptx`](../slides/saas-atlas-deck.pptx)
 > - **Live Verification Receipts:** [`docs/cloud_console_verification_receipt.json`](../docs/cloud_console_verification_receipt.json) • [`docs/cloudrun_to_aws_10_saas_live_receipt.json`](../docs/cloudrun_to_aws_10_saas_live_receipt.json)
 
 ---
@@ -27,7 +27,7 @@ This standalone **Visual Verification Atlas** consolidates all **live console ca
 
 Every cross-cloud MCP verification trace below executes from the **Google Cloud 5-Hop ADK Runtime** (`cymbal-verification-sandbox` `#248990048888` backend harness; clean customer demo console projects `cymbal-hub-prod` `#252968359259` & `cymbal-silo-prod` `#495457819919` for all 13 live GCP Console screenshots) using keyless OIDC STS federation (`0` static AWS keys) through **AWS Bedrock AgentCore MCP Gateway** (`cymbal-a2a-mcp-gateway-suyxm3caof`, AWS Account `393036065405`, `us-east-1`), writing immutable audit proofs into Amazon S3. All console screenshots below are captured directly from live Google Cloud Console and commercial SaaS tenants.
 
-![Figure 1 (Approved Slide 11/12) — WS5 - PART 5 - Multi-Cloud Federation: Google Cloud Plane ↔ AWS & 10 SaaS](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg)
+![Figure 1 (Approved Slide 11/12) — WS5 - PART 5 - Multi-Cloud Federation: Google Cloud Plane ↔ AWS & 10 SaaS](../diagrams/saas-mcp-bridge.svg)
 
 *Figure 1 (Approved Slide 11/12). Multi-Cloud Federation topology bridging the Google Cloud 5-Hop Control & Runtime Plane (`cymbal-hub-prod` / `cymbal-silo-prod`) with AWS Bedrock AgentCore MCP Gateway (`cymbal-a2a-mcp-gateway-suyxm3caof`), all 10 third-party SaaS targets (`READY`), and immutable Amazon S3 cryptographic audit ledgers.*
 

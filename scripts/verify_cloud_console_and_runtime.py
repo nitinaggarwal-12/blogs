@@ -178,17 +178,17 @@ def verify_terraform_hcl_blueprints() -> dict:
         {
             "id": "2.6-terraform-starter",
             "path": ROOT_DIR / "pattern-a-pooled" / "2.6-terraform-starter",
-            "diagram_id": "pattern-a-terraform-starter-resource-graph",
+            "diagram_id": "pattern-a-terraform",
         },
         {
             "id": "3.6-terraform-silo-blueprint",
             "path": ROOT_DIR / "pattern-b-sovereign-silo" / "3.6-terraform-silo-blueprint",
-            "diagram_id": "pattern-b-terraform-silo-blueprint-resource-graph",
+            "diagram_id": "pattern-b-terraform",
         },
         {
             "id": "4.6-terraform-hybrid-psc-blueprint",
             "path": ROOT_DIR / "pattern-c-hybrid-psc" / "4.6-terraform-hybrid-psc-blueprint",
-            "diagram_id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
+            "diagram_id": "pattern-c-terraform",
         },
     ]
 

@@ -62,20 +62,20 @@ def _find_node_and_chrome() -> tuple[str | None, str | None]:
 
 class TestWs1ToWs5DiagramHarness(unittest.TestCase):
     PRIMARY_IDS = (
-        "pattern-a-5hop-governance-baseline",
+        "pattern-a-5hop-baseline",
         "pattern-a-pooled",
         "pattern-b-sovereign-silo",
         "pattern-c-hybrid-psc",
-        "decision-guide-pattern-selector",
+        "decision-guide-selector",
     )
     SECONDARY_IDS = (
-        "pattern-a-5hop-process-swimlane",
-        "pattern-a-cow-prefork-swimlane",
-        "pattern-a-session-sandbox-swimlane",
-        "pattern-b-cmek-killswitch-swimlane",
-        "pattern-c-live-tier-promotion-swimlane",
-        "decision-guide-dynamic-skill-delegation-swimlane",
-        "saas10-multicloud-a2a-mcp-bridge",
+        "pattern-a-5hop-flow",
+        "pattern-a-cow-prefork",
+        "pattern-a-session-sandbox",
+        "pattern-b-cmek-killswitch",
+        "pattern-c-tier-promotion",
+        "decision-guide-skills",
+        "saas-mcp-bridge",
     )
     BANNED_EMOJIS = (
         "\U0001f6e1", "\U0001f310", "\U0001f916", "\u2699", "\U0001f512", "\U0001f4e6",
@@ -124,7 +124,7 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
             self.assertNotIn("gemini 3.8", dtxt.lower(), f"Stale Gemini 3.8 in {did}.drawio")
             self.assertNotIn("4-state hybrid", dtxt.lower(), f"Stale 4-State Hybrid in {did}.drawio")
 
-        ws1 = (ROOT_DIR / "diagrams/pattern-a-5hop-governance-baseline.drawio").read_text(encoding="utf-8")
+        ws1 = (ROOT_DIR / "diagrams/pattern-a-5hop-baseline.drawio").read_text(encoding="utf-8")
         self.assertLess(ws1.index("Hop 5A"), ws1.index("Hop 5C"), "WS1 must keep ascending COGS 5A -> 5C -> 5B")
         self.assertLess(ws1.index("Hop 5C"), ws1.index("Hop 5B"), "WS1 must keep ascending COGS 5A -> 5C -> 5B")
 
@@ -142,7 +142,7 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
         ws4 = (ROOT_DIR / "diagrams/pattern-c-hybrid-psc.drawio").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"\bGKE\b", ws4), "WS4 must have ZERO GKE references")
 
-        ws5 = (ROOT_DIR / "diagrams/decision-guide-pattern-selector.drawio").read_text(encoding="utf-8")
+        ws5 = (ROOT_DIR / "diagrams/decision-guide-selector.drawio").read_text(encoding="utf-8")
         self.assertIn("Up to 90% Cached Input", ws5)
         self.assertNotIn("89.1%", ws5)
 
@@ -153,7 +153,7 @@ class TestWs1ToWs5DiagramHarness(unittest.TestCase):
         self.assertGreaterEqual(len(atlas_obj.get("items", [])), 12)
 
         import zipfile
-        bm12_p = ROOT_DIR / "slides/multi-tenant-ai-architecture-compendium.pptx"
+        bm12_p = ROOT_DIR / "slides/compendium-deck.pptx"
         with zipfile.ZipFile(bm12_p) as zf:
             for snum in (1, 3, 7, 9, 11):
                 sxml = zf.read(f"ppt/slides/slide{snum}.xml").decode("utf-8", "ignore")
@@ -237,9 +237,9 @@ const puppeteer = require({json.dumps(str(pptr_dir))});
         import verify_live_gslides_icon_parity as icon_parity
         import zipfile
 
-        drawio_icons = icon_parity.extract_drawio_pic_icons(ROOT_DIR / "diagrams/pattern-a-5hop-governance-baseline.drawio")
+        drawio_icons = icon_parity.extract_drawio_pic_icons(ROOT_DIR / "diagrams/pattern-a-5hop-baseline.drawio")
         self.assertEqual(len(drawio_icons), 18)
-        with zipfile.ZipFile(ROOT_DIR / "slides/multi-tenant-ai-architecture-compendium.pptx") as zf:
+        with zipfile.ZipFile(ROOT_DIR / "slides/compendium-deck.pptx") as zf:
             good_xml = zf.read("ppt/slides/slide1.xml").decode("utf-8", "ignore")
         pairs, good_errs = icon_parity.audit_slide_xml_icons(good_xml, drawio_icons)
         self.assertEqual(good_errs, [], f"Clean WS1 slide failed icon audit: {good_errs}")

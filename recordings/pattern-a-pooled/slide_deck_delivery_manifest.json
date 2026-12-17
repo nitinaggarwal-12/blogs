@@ -21,7 +21,7 @@
   "posterUrl": "/recordings/pattern-a-pooled/slide_deck_delivery_poster.jpg",
   "captionsUrl": "/recordings/pattern-a-pooled/slide_captions.vtt",
   "googleSlidesUrl": "https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit",
-  "pptxUrl": "/slides/pattern-a-pooled-11slide-master-deck.pptx",
+  "pptxUrl": "/slides/pattern-a-deck.pptx",
   "downloadFilename": "pattern-a-pooled_slide_deck_delivery.mp4",
   "width": 1920,
   "height": 1080,
@@ -46,7 +46,7 @@
       "surface": "Slide 1 of 11 · Executive Cover",
       "phaseBadge": "SLIDE 1/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 1 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_01.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_01.png",
       "script": "Hi everyone! Let's see how Pattern A runs competing tenants safely on one shared Google Cloud stack.",
       "metrics": [
         "1,000+ Tenants / Shared Project",
@@ -64,7 +64,7 @@
       "surface": "Slide 2 of 11 · Early Live Proof",
       "phaseBadge": "SLIDE 2/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 2 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_02.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_02.png",
       "script": "Before any diagrams, watch live BigQuery Studio drop seven mixed customer rows straight down to FinVault's two rows.",
       "metrics": [
         "BEFORE: 7 Mixed Rows (4 Tenants)",
@@ -82,7 +82,7 @@
       "surface": "Slide 3 of 11 · Threat Surface",
       "phaseBadge": "SLIDE 3/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 3 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_03.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_03.png",
       "script": "With naive web pools, shared memory, scratch disks, and database connections open up five real blast surfaces.",
       "metrics": [
         "Naive Web Pooling (concurrency = 80)",
@@ -100,7 +100,7 @@
       "surface": "Slide 4 of 11 · Hero Topology",
       "phaseBadge": "SLIDE 4/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 4 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_04.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_04.png",
       "script": "Tracing one turn left to right, tenants bring their own identity provider while egress policies govern every target.",
       "metrics": [
         "Customer BYO IdP + API Ingress",
@@ -118,7 +118,7 @@
       "surface": "Slide 5 of 11 · Compute Isolation",
       "phaseBadge": "SLIDE 5/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 5 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_05.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_05.png",
       "script": "Stateless turns fork fresh workers and exit right away, while stateful sessions latch one gVisor pod that's never recycled.",
       "metrics": [
         "~3.2ms CoW Fork + exit(0) Reclaim",
@@ -136,7 +136,7 @@
       "surface": "Slide 6 of 11 · Identity & Vault",
       "phaseBadge": "SLIDE 6/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 6 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_06.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_06.png",
       "script": "Ingress verifies sign-in, Brain and Hands hold zero secrets, and the Vault brokers every short-lived token.",
       "metrics": [
         "0 Secrets in Brain & Hands RAM",
@@ -154,7 +154,7 @@
       "surface": "Slide 7 of 11 · Data Isolation",
       "phaseBadge": "SLIDE 7/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 7 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_07.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_07.png",
       "script": "Down in the data kernel, forced row-level security blocks injected queries across AlloyDB, Cloud SQL, Spanner, and BigQuery.",
       "metrics": [
         "Txn-Local set_config(..., true)",
@@ -172,7 +172,7 @@
       "surface": "Slide 8 of 11 · Plane Ownership",
       "phaseBadge": "SLIDE 8/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 8 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_08.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_08.png",
       "script": "Here's the clean ownership split, with shared governance in the control plane, ephemeral compute, and tenant-partitioned data.",
       "metrics": [
         "Control: Shared Governance & Vault",
@@ -190,7 +190,7 @@
       "surface": "Slide 9 of 11 · Multi-Cloud & CI",
       "phaseBadge": "SLIDE 9/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 9 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_09.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_09.png",
       "script": "Outside Google Cloud, Databricks Unity Catalog filters six mixed rows down to FinVault's two without any app WHERE clause.",
       "metrics": [
         "Databricks: 6 Mixed -> 2 FinVault",
@@ -208,7 +208,7 @@
       "surface": "Slide 10 of 11 · Limits & Economics",
       "phaseBadge": "SLIDE 10/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 10 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_10.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_10.png",
       "script": "Pooling cuts cached input costs up to ninety percent, though it's not meant for customer HSM keys or dedicated silos.",
       "metrics": [
         "Up to 90% Cached Input Savings",
@@ -226,7 +226,7 @@
       "surface": "Slide 11 of 11 · Next Steps",
       "phaseBadge": "SLIDE 11/11",
       "displayUrl": "Part 1 Architecture Deck · Slide 11 of 11",
-      "thumbnailUrl": "/slides/previews/pattern-a-pooled-11slide-master-deck/slide_11.png",
+      "thumbnailUrl": "/slides/previews/pattern-a-deck/slide_11.png",
       "script": "You'll validate everything in two weeks, from federated login to live breach tests and FinOps chargeback. Thanks for watching.",
       "metrics": [
         "Days 1-3: Ingress & Strict JWT",

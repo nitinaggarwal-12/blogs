@@ -116,7 +116,7 @@ function makeTargetEcoTiles(baseY) {
  * ============================================================================ */
 export function buildWs1Spec() {
   return {
-    id: 'pattern-a-5hop-governance-baseline',
+    id: 'pattern-a-5hop-baseline',
     diagramName: 'WS1 - 5-Hop Governance Baseline',
     title: 'WS1 - PART 1 - Shared 5-Hop Multi-Tenant Agent Platform Architecture',
     zones: [
@@ -1379,7 +1379,7 @@ export function buildWs4Spec() {
  * ============================================================================ */
 export function buildWs5Spec() {
   return {
-    id: 'decision-guide-pattern-selector',
+    id: 'decision-guide-selector',
     diagramName: 'Part 4 - Architecture Pattern Selector',
     title: 'PART 4 · Architecture Pattern Selector: Pool (A) vs. Hybrid (C) vs. Silo (B)',
     zones: [

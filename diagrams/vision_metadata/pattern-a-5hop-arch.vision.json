@@ -1,13 +1,13 @@
 {
   "id": "VIS-WS2-PATTERN-A-POOLED-5HOP-ARCHITECTURE",
-  "blueprintId": "pattern-a-pooled-5hop-architecture",
+  "blueprintId": "pattern-a-5hop-arch",
   "title": "Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance",
   "subtitle": "Milestone 1 (Weeks 1–4) • Live Verified in cymbal-build-sandbox (cymbal-pooled-saas-prod) • 90% Cache Savings",
   "badge": "WORKSTREAM 2.1 • PATTERN A BLUEPRINT",
-  "sourceImage": "diagrams/pattern-a-pooled-5hop-architecture.drawio.png",
-  "drawioFile": "diagrams/pattern-a-pooled-5hop-architecture.drawio",
-  "drawioXmlFile": "diagrams/pattern-a-pooled-5hop-architecture.drawio",
-  "drawioRenderedPng": "diagrams/pattern-a-pooled-5hop-architecture.drawio.png",
+  "sourceImage": "diagrams/pattern-a-5hop-arch.drawio.png",
+  "drawioFile": "diagrams/pattern-a-5hop-arch.drawio",
+  "drawioXmlFile": "diagrams/pattern-a-5hop-arch.drawio",
+  "drawioRenderedPng": "diagrams/pattern-a-5hop-arch.drawio.png",
   "summary": "PromptCanvas Vision Decompiled 1:1 Editable Draw.io Architecture (Google Cloud Architecture Center Hub-and-Spoke) for Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance (60 vertices, 20 deterministic orthogonal edges, 58 addressable objects).",
   "extractedZones": [
     "Outer Google Cloud Frame (#1a73e8)",

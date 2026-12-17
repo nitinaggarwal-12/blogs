@@ -1,13 +1,13 @@
 {
   "id": "VIS-WS2-PATTERN-A-BREACH-DEFENSE-SEQUENCE",
-  "blueprintId": "pattern-a-breach-defense-sequence",
+  "blueprintId": "pattern-a-breach-defense",
   "title": "Pattern A: 10-Point Cross-Tenant Breach Simulation & Cryptographic Defense Matrix",
   "subtitle": "Workstream 2.2 & 2.5 (run_breach_simulations.py) • 10/10 Adversarial Vectors Neutralized in cymbal-build-sandbox",
   "badge": "WORKSTREAM 2.5 • BREACH SUITE BLUEPRINT",
-  "sourceImage": "diagrams/pattern-a-breach-defense-sequence.drawio.png",
-  "drawioFile": "diagrams/pattern-a-breach-defense-sequence.drawio",
-  "drawioXmlFile": "diagrams/pattern-a-breach-defense-sequence.drawio",
-  "drawioRenderedPng": "diagrams/pattern-a-breach-defense-sequence.drawio.png",
+  "sourceImage": "diagrams/pattern-a-breach-defense.drawio.png",
+  "drawioFile": "diagrams/pattern-a-breach-defense.drawio",
+  "drawioXmlFile": "diagrams/pattern-a-breach-defense.drawio",
+  "drawioRenderedPng": "diagrams/pattern-a-breach-defense.drawio.png",
   "summary": "PromptCanvas Vision Decompiled 1:1 Editable Draw.io Architecture (Google Cloud Architecture Center Hub-and-Spoke) for Pattern A: 10-Point Cross-Tenant Breach Simulation & Cryptographic Defense Matrix (56 vertices, 23 deterministic orthogonal edges, 54 addressable objects).",
   "extractedZones": [
     "Outer Google Cloud Frame (#1a73e8)",

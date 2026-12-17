@@ -34,32 +34,32 @@
       "decks": {
         "WS1": {
           "title": "Part 1 — Multi-Tenant Reference Architecture & Disaggregated Brain",
-          "file": "slides/pattern-a-pooled-11slide-master-deck.pptx",
+          "file": "slides/pattern-a-deck.pptx",
           "slides": 12
         },
         "WS2": {
           "title": "Part 2 — Pattern A: Shared Multi-Tenant Pool",
-          "file": "slides/pattern-a-pooled-11slide-master-deck.pptx",
+          "file": "slides/pattern-a-deck.pptx",
           "slides": 12
         },
         "WS3": {
           "title": "Part 3 — Pattern B: Dedicated Sovereign Silo Vaults",
-          "file": "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx",
+          "file": "slides/pattern-b-deck.pptx",
           "slides": 9
         },
         "WS4": {
           "title": "Part 4 — Pattern C: Hybrid PSC Router & Zero-Downtime Upgrade",
-          "file": "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx",
+          "file": "slides/pattern-c-deck-old.pptx",
           "slides": 11
         },
         "WS5": {
           "title": "Part 5 — Topology Decision Guide & Multi-Agent Catalog",
-          "file": "slides/decision-guide-agentic-triad-15slide-master-deck.pptx",
+          "file": "slides/decision-guide-deck.pptx",
           "slides": 11
         },
         "ALL": {
           "title": "Master Synthesis — End-to-End Multi-Tenancy & Disaggregated Brain Guide",
-          "file": "slides/multi-tenant-ai-master-deck.pptx",
+          "file": "slides/master-deck.pptx",
           "slides": 25
         }
       },
@@ -95,7 +95,7 @@
         },
         "ALL": {
           "title": "Master Program Deck",
-          "file": "slides/multi-tenant-ai-master-deck.pptx",
+          "file": "slides/master-deck.pptx",
           "slides": 25
         }
       },
@@ -151,17 +151,17 @@
       },
       "BARE_MIN_12": {
         "title": "Bare-Minimum 12-Slide Architecture & Pattern Summary",
-        "file": "slides/multi-tenant-ai-architecture-compendium.pptx",
+        "file": "slides/compendium-deck.pptx",
         "slides": 12
       },
       "SAAS_ATLAS_16": {
         "title": "10-SaaS Commercial Visual Verification Atlas",
-        "file": "slides/saas-10-visual-verification-atlas-17slide-deck.pptx",
+        "file": "slides/saas-atlas-deck.pptx",
         "slides": 16
       },
       "ATLAS": {
         "title": "10-SaaS Multi-Cloud Visual Verification Atlas (19 Retina Captures • 9/9 Pairs)",
-        "file": "slides/saas-10-visual-verification-atlas-17slide-deck.pptx",
+        "file": "slides/saas-atlas-deck.pptx",
         "slides": 17
       }
     },

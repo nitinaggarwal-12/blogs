@@ -192,7 +192,7 @@ export const DECKS: DeckSpec[] = [
     fileName: 'ws1-reference-architecture-editable-slides.pptx',
     blogFile: 'blogs/pattern-a-pooled.md',
     deckJsonFile: 'blogs/pattern-a-pooled.deck.json',
-    diagramIds: ['pattern-a-multi-tenant-taxonomy-overview', 'pattern-a-cloud-arch-center-5hop-baseline'],
+    diagramIds: ['pattern-a-taxonomy', 'pattern-a-5hop-cac'],
     sourceDocs: [
       'pattern-a-pooled/architecture-taxonomy-and-5hop-baseline.md',
       'pattern-a-pooled/cloud-architecture-center-doc-update-pr.md',
@@ -206,10 +206,10 @@ export const DECKS: DeckSpec[] = [
     blogFile: 'blogs/pattern-a-pooled.md',
     deckJsonFile: 'blogs/pattern-a-pooled.deck.json',
     diagramIds: [
-      'pattern-a-pooled-5hop-architecture',
-      'pattern-a-breach-defense-sequence',
-      'pattern-a-demo-env-and-3p-auth-sandbox-topology',
-      'pattern-a-terraform-starter-resource-graph',
+      'pattern-a-5hop-arch',
+      'pattern-a-breach-defense',
+      'pattern-a-demo-setup',
+      'pattern-a-terraform',
     ],
     sourceDocs: [
       'blogs/pattern-a-pooled.md',
@@ -224,9 +224,9 @@ export const DECKS: DeckSpec[] = [
     blogFile: 'blogs/pattern-b-sovereign-silo.md',
     deckJsonFile: 'blogs/pattern-b-sovereign-silo.deck.json',
     diagramIds: [
-      'pattern-b-sovereign-silos-architecture',
-      'pattern-b-multi-project-silo-and-cmek-setup-topology',
-      'pattern-b-terraform-silo-blueprint-resource-graph',
+      'pattern-b-silo-arch',
+      'pattern-b-demo-setup',
+      'pattern-b-terraform',
     ],
     sourceDocs: [
       'blogs/pattern-b-sovereign-silo.md',
@@ -241,10 +241,10 @@ export const DECKS: DeckSpec[] = [
     blogFile: 'blogs/pattern-c-hybrid-psc.md',
     deckJsonFile: 'blogs/pattern-c-hybrid-psc.deck.json',
     diagramIds: [
-      'pattern-c-hybrid-psc-and-migration',
-      'pattern-c-hub-and-spoke-demo-env-setup-topology',
-      'pattern-c-zero-downtime-tier-upgrade-sequence',
-      'pattern-c-terraform-hybrid-psc-blueprint-resource-graph',
+      'pattern-c-migration',
+      'pattern-c-demo-setup',
+      'pattern-c-upgrade-seq',
+      'pattern-c-terraform',
     ],
     sourceDocs: [
       'blogs/pattern-c-hybrid-psc.md',
@@ -258,7 +258,7 @@ export const DECKS: DeckSpec[] = [
     fileName: 'ws5-wrap-up-editable-slides.pptx',
     blogFile: 'blogs/decision-guide-agentic-triad.md',
     deckJsonFile: 'blogs/decision-guide-agentic-triad.deck.json',
-    diagramIds: ['decision-guide-tree-and-agentic-triad'],
+    diagramIds: ['decision-guide-tree'],
     sourceDocs: [
       'blogs/decision-guide-agentic-triad.md',
       'decision-guide-agentic-triad/5.1 + 5.2-capstone-backlog-and-ga-roadmap.md',
@@ -266,7 +266,7 @@ export const DECKS: DeckSpec[] = [
   },
 ];
 
-const COMBINED_FILE = 'multi-tenant-ai-master-deck.pptx';
+const COMBINED_FILE = 'master-deck.pptx';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Pptx = any;
@@ -8408,7 +8408,7 @@ async function buildWorkstreamDeck(spec: DeckSpec, manifest: ManifestItem[]) {
       slideCount++;
     }
 
-    // Slide 8: L2 Technical Diagram 1 — Figure 1 (pattern-a-multi-tenant-taxonomy-overview)
+    // Slide 8: L2 Technical Diagram 1 — Figure 1 (pattern-a-taxonomy)
     const rDiag = await appendGoogleBrandedDiagramSlides(
       pptx,
       xmlPrimary,
@@ -8425,7 +8425,7 @@ async function buildWorkstreamDeck(spec: DeckSpec, manifest: ManifestItem[]) {
     totalEdges += rDiag.edgeCount;
     slideCount += rDiag.slides;
 
-    // Slide 9: L2 Technical Diagram 2 — Figure 2 (pattern-a-cloud-arch-center-5hop-baseline)
+    // Slide 9: L2 Technical Diagram 2 — Figure 2 (pattern-a-5hop-cac)
     const secondaryId = spec.diagramIds[1];
     const mSecondary = manifest.find((x) => x.id === secondaryId);
     if (mSecondary) {
@@ -8738,7 +8738,7 @@ function postProcessPptxArrowheadsForGoogleSlides(targetPptxPath?: string) {
     'doc-mt-04-editable-slides.pptx': 'DOC-MT-04',
     'ws5-wrap-up-editable-slides.pptx': 'WS5',
     'doc-mt-05-editable-slides.pptx': 'DOC-MT-05',
-    'multi-tenant-ai-master-deck.pptx': 'ALL',
+    'master-deck.pptx': 'ALL',
     'doc-mt-06-editable-slides.pptx': 'DOC-MT-06',
     'doc-ref-07-editable-slides.pptx': 'DOC-REF-07',
     'doc-ref-08-editable-slides.pptx': 'DOC-REF-08',

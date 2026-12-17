@@ -941,8 +941,8 @@
             "cardCount": 3,
             "cardIds": [
               "pattern-a-pooled",
-              "pattern-a-cow-prefork-swimlane",
-              "pattern-a-session-sandbox-swimlane"
+              "pattern-a-cow-prefork",
+              "pattern-a-session-sandbox"
             ],
             "hasEditDrawio": true,
             "hasSlidesLink": true,

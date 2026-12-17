@@ -169,7 +169,7 @@ async function main() {
 
     // 3. Dedicated `/drawio/<id>` Hybrid, Edit & Animated GIF runtime verification
     for (const drawioRt of [
-      '/drawio/s00-compendium-master-cover?compSlide=1&mode=edit',
+      '/drawio/compendium-cover?compSlide=1&mode=edit',
       '/drawio/pattern-b-sovereign-silo?mode=hybrid',
       '/drawio/pattern-b-sovereign-silo?mode=anim',
     ]) {
@@ -202,7 +202,7 @@ async function main() {
 
     // 3A. Verify deep-link & non-negative Ext #01/29..29/29 badges on extended diagram sharing core slideNumber=30
     ctx = 'atlas:ext-deeplink-ws4-swimlane';
-    await page.goto(`${BASE_URL}/?tab=diagrams&diagram=pattern-c-live-tier-promotion-swimlane`, { waitUntil: 'networkidle2', timeout: 25000 });
+    await page.goto(`${BASE_URL}/?tab=diagrams&diagram=pattern-c-tier-promotion`, { waitUntil: 'networkidle2', timeout: 25000 });
     await new Promise((r) => setTimeout(r, 250));
     const atlasExtCheck = await page.evaluate(() => {
       const stage = document.getElementById('atlas-single-slide-stage');
@@ -215,7 +215,7 @@ async function main() {
         badOpts: badOpts.slice(0, 5),
       };
     });
-    if (atlasExtCheck.diagramId !== 'pattern-c-live-tier-promotion-swimlane' || atlasExtCheck.badOpts.length > 0) {
+    if (atlasExtCheck.diagramId !== 'pattern-c-tier-promotion' || atlasExtCheck.badOpts.length > 0) {
       failures.push(`Atlas extended diagram deep-link / badge invariant failed: ${JSON.stringify(atlasExtCheck)}`);
     }
 

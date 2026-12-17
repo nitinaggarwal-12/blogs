@@ -3007,45 +3007,45 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         if path == "/drawio-editor":
             qs = parse_qs(parsed.query)
-            diag_id = (qs.get("id") or ["pattern-a-5hop-governance-baseline"])[0].strip()
+            diag_id = (qs.get("id") or ["pattern-a-5hop-baseline"])[0].strip()
             is_inline = (qs.get("inline") or ["0"])[0].strip() == "1"
             engine_mode = (qs.get("engine") or ["native"])[0].strip()
             if engine_mode not in ("cloud", "native"):
                 engine_mode = "cloud"
-            safe_id = "".join(ch for ch in diag_id if ch.isalnum() or ch in ("-", "_")) or "pattern-a-5hop-governance-baseline"
+            safe_id = "".join(ch for ch in diag_id if ch.isalnum() or ch in ("-", "_")) or "pattern-a-5hop-baseline"
             initial_zoom = "0.56" if is_inline else "0.65"
             inspector_w = "260px" if is_inline else "320px"
             select_html = "" if is_inline else f"""
       <select id="studio-diag-select" class="studio-select" onchange="switchStudioDiagram(this.value)">
         <optgroup label="Approved 16:9 Unified Diagrams (Parts 1–4 &amp; 10-SaaS)">
-          <option value="pattern-a-5hop-governance-baseline">Slide 01 • Pattern A: 5-Hop Governance Baseline (16:9)</option>
-          <option value="pattern-a-5hop-process-swimlane">Slide 02 • Pattern A: 5-Hop Sequence Swimlane (16:9)</option>
+          <option value="pattern-a-5hop-baseline">Slide 01 • Pattern A: 5-Hop Governance Baseline (16:9)</option>
+          <option value="pattern-a-5hop-flow">Slide 02 • Pattern A: 5-Hop Sequence Swimlane (16:9)</option>
           <option value="pattern-a-pooled">Slide 03 • Pattern A: Pooled Platform Plane Ownership (16:9)</option>
-          <option value="pattern-a-cow-prefork-swimlane">Slide 04 • Pattern A: Mode A Stateless CoW Pre-Fork (16:9)</option>
-          <option value="pattern-a-session-sandbox-swimlane">Slide 05 • Pattern A: Mode B Stateful Session WarmPool (16:9)</option>
+          <option value="pattern-a-cow-prefork">Slide 04 • Pattern A: Mode A Stateless CoW Pre-Fork (16:9)</option>
+          <option value="pattern-a-session-sandbox">Slide 05 • Pattern A: Mode B Stateful Session WarmPool (16:9)</option>
           <option value="pattern-b-sovereign-silo">Slide 06 • Pattern B: Sovereign Silo Plane Ownership (16:9)</option>
-          <option value="pattern-b-cmek-killswitch-swimlane">Slide 07 • Pattern B: CMEK Kill-Switch Swimlane (16:9)</option>
+          <option value="pattern-b-cmek-killswitch">Slide 07 • Pattern B: CMEK Kill-Switch Swimlane (16:9)</option>
           <option value="pattern-c-hybrid-psc">Slide 08 • Pattern C: Governed Hybrid PSC (16:9)</option>
-          <option value="pattern-c-live-tier-promotion-swimlane">Slide 09 • Pattern C: Live Tier Promotion (16:9)</option>
-          <option value="decision-guide-pattern-selector">Slide 10 • Decision Guide: Architecture Pattern Selector (16:9)</option>
-          <option value="saas10-multicloud-a2a-mcp-bridge">Slide 11 • Decision Guide: Multi-Cloud AWS &amp; 10-SaaS Bridge (16:9)</option>
-          <option value="decision-guide-dynamic-skill-delegation-swimlane">Slide 12 • Decision Guide: Shared+Private Agents &amp; Dynamic Skills (16:9)</option>
+          <option value="pattern-c-tier-promotion">Slide 09 • Pattern C: Live Tier Promotion (16:9)</option>
+          <option value="decision-guide-selector">Slide 10 • Decision Guide: Architecture Pattern Selector (16:9)</option>
+          <option value="saas-mcp-bridge">Slide 11 • Decision Guide: Multi-Cloud AWS &amp; 10-SaaS Bridge (16:9)</option>
+          <option value="decision-guide-skills">Slide 12 • Decision Guide: Shared+Private Agents &amp; Dynamic Skills (16:9)</option>
         </optgroup>
         <optgroup label="Official #78 Full Technical Blueprints (1200x1410)">
-        <option value="pattern-a-multi-tenant-taxonomy-overview">1. Pattern A: Multi-Tenant Taxonomy (Pattern A, B &amp; C)</option>
-        <option value="pattern-a-cloud-arch-center-5hop-baseline">2. Pattern A: 5-Hop Cryptographic Context Chain</option>
-        <option value="pattern-a-pooled-5hop-architecture">3. Pattern A: Pooled Shared Runtime Architecture</option>
-        <option value="pattern-a-breach-defense-sequence">4. Pattern A: 10-Point Breach Defense Matrix</option>
-        <option value="pattern-a-demo-env-and-3p-auth-sandbox-topology">5. Pattern A: 3P Auth &amp; Sandbox Topology</option>
-        <option value="pattern-a-terraform-starter-resource-graph">6. Pattern A: Terraform Resource DAG</option>
-        <option value="pattern-b-sovereign-silos-architecture">7. Pattern B: Sovereign Silos &amp; Gemma 3</option>
-        <option value="pattern-b-multi-project-silo-and-cmek-setup-topology">8. Pattern B: 4-Stage Silo &amp; CMEK Pipeline</option>
-        <option value="pattern-b-terraform-silo-blueprint-resource-graph">9. Pattern B: Terraform Silo DAG</option>
-        <option value="pattern-c-hybrid-psc-and-migration">10. Pattern C: Hybrid Hub, Pool &amp; PSC Spokes</option>
-        <option value="pattern-c-hub-and-spoke-demo-env-setup-topology">11. Pattern C: Cross-Project PSC Network</option>
-        <option value="pattern-c-zero-downtime-tier-upgrade-sequence">12. Pattern C: Zero-Downtime Upgrade Sequence</option>
-        <option value="pattern-c-terraform-hybrid-psc-blueprint-resource-graph">13. Pattern C: Dual-Provider Terraform PSC DAG</option>
-        <option value="decision-guide-tree-and-agentic-triad">14. Decision Guide: Executive Decision Tree &amp; Agentic Triad</option>
+        <option value="pattern-a-taxonomy">1. Pattern A: Multi-Tenant Taxonomy (Pattern A, B &amp; C)</option>
+        <option value="pattern-a-5hop-cac">2. Pattern A: 5-Hop Cryptographic Context Chain</option>
+        <option value="pattern-a-5hop-arch">3. Pattern A: Pooled Shared Runtime Architecture</option>
+        <option value="pattern-a-breach-defense">4. Pattern A: 10-Point Breach Defense Matrix</option>
+        <option value="pattern-a-demo-setup">5. Pattern A: 3P Auth &amp; Sandbox Topology</option>
+        <option value="pattern-a-terraform">6. Pattern A: Terraform Resource DAG</option>
+        <option value="pattern-b-silo-arch">7. Pattern B: Sovereign Silos &amp; Gemma 3</option>
+        <option value="pattern-b-demo-setup">8. Pattern B: 4-Stage Silo &amp; CMEK Pipeline</option>
+        <option value="pattern-b-terraform">9. Pattern B: Terraform Silo DAG</option>
+        <option value="pattern-c-migration">10. Pattern C: Hybrid Hub, Pool &amp; PSC Spokes</option>
+        <option value="pattern-c-demo-setup">11. Pattern C: Cross-Project PSC Network</option>
+        <option value="pattern-c-upgrade-seq">12. Pattern C: Zero-Downtime Upgrade Sequence</option>
+        <option value="pattern-c-terraform">13. Pattern C: Dual-Provider Terraform PSC DAG</option>
+        <option value="decision-guide-tree">14. Decision Guide: Executive Decision Tree &amp; Agentic Triad</option>
         </optgroup>
       </select>"""
             back_btn_html = '<button type="button" id="btn-exit-inline" class="studio-btn" style="background:#dc2626;border-color:#b91c1c;color:#ffffff;" onclick="exitInlineStudio()">&#10005; Exit Inline</button>' if is_inline else '<a id="studio-back-link" class="studio-btn" href="/">&#8592; Back to Portal</a>'
@@ -3118,9 +3118,9 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             "core-cymbal-agent/governance": "core-cymbal-agent/governance/hop1_edge_identity_pep.py",
             "core-cymbal-agent/agents": "core-cymbal-agent/agents/shared_diagnostic_agent.py",
             "core-cymbal-agent/mcp_servers": "core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py",
-            "diagrams": "diagrams/pattern-a-5hop-governance-baseline.drawio",
+            "diagrams": "diagrams/pattern-a-5hop-baseline.drawio",
             "diagrams/vision_metadata": "diagrams/diagram_e2e_flows.json",
-            "scripts/blueprints_ext": "diagrams/pattern-b-terraform-silo-blueprint-resource-graph.drawio",
+            "scripts/blueprints_ext": "diagrams/pattern-b-terraform.drawio",
             "slides": "slides/cloud_viewer_manifest.json",
             "pattern-a-pooled/solution-implementation": "pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py",
             "pattern-a-pooled/terraform-starter": "pattern-a-pooled/terraform-starter/main.tf",

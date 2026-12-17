@@ -24,15 +24,15 @@ Part 4 (`Decision Guide`) unifies **Pattern A (Pool)**, **Pattern C1/C2 (Hybrid 
 
 ## 2. Architecture Walkthrough Across the Four Planes
 
-![Architecture Pattern Selector & Agentic Triad](../../diagrams/decision-guide-pattern-selector.svg)
+![Architecture Pattern Selector & Agentic Triad](../../diagrams/decision-guide-selector.svg)
 
 ### A. 3-Axis Topology Decision Model (`pattern-comparison-and-decision-guide.md`)
 - Evaluates three independent axes: **Axis 1 (Project & Control-Plane Sovereignty)** -> **Pattern B (Dedicated Sovereign Silo)**; **Axis 2 (Dedicated CMEK Data / Private PSC Spoke)** -> **Pattern C1 (Layer-Decoupled Hybrid)**; **Axis 3 (Dedicated Compute / GSU / Noisy-Neighbor SLA under Shared Control Plane)** -> **Pattern C2 (Tier-Based Hybrid)**; otherwise -> **Pattern A (Governed Pool)** in the contracted region, holding the 80% 5-Hop governance core constant.
 
-### B. A2A Sub-Agent Delegation & Agent Registry Skills (`decision-guide-dynamic-skill-delegation-swimlane.svg`)
+### B. A2A Sub-Agent Delegation & Agent Registry Skills (`decision-guide-skills.svg`)
 - Shared Diagnostic Agent delegates specialized compliance steps over `A2A` (`securitySchemes` + `GetExtendedAgentCard`, zero `allowed_tenants` in discovery cards) carrying the caller's signed `ctx+jwt`; Private Agent resolves scanned `SkillRevision` (`SKILL.md`) packages from **Agent Registry** (or SHA-256-pinned app runbooks from GCS) and executes scripts inside **Agent Sandboxes**.
 
-### C. Keyless Multi-Cloud Credential Brokerage (`saas10-multicloud-a2a-mcp-bridge.svg`)
+### C. Keyless Multi-Cloud Credential Brokerage (`saas-mcp-bridge.svg`)
 - Auth Manager & Broker exchange verified workload tokens for short-lived federated credentials without storing static AWS keys or cross-tenant OAuth tokens in container memory.
 
 ### D. Zero-PII BigQuery FinOps OTel & Feature-Flagged GA Sunset (`capstone-backlog-and-ga-roadmap.md`)

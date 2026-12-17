@@ -27,9 +27,9 @@
 
 ## 2. Executive Decision Tree for Architects & FDEs
 
-> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/decision-guide-tree-and-agentic-triad.drawio.png) • [Vector SVG](../diagrams/decision-guide-tree-and-agentic-triad.svg) • [Editable Draw.io XML](../diagrams/decision-guide-tree-and-agentic-triad.drawio)
+> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/decision-guide-tree.drawio.png) • [Vector SVG](../diagrams/decision-guide-tree.svg) • [Editable Draw.io XML](../diagrams/decision-guide-tree.drawio)
 
-![Executive Topology Decision Tree & The Multi-Tenant Agentic Triad](../diagrams/decision-guide-tree-and-agentic-triad.drawio.png)
+![Executive Topology Decision Tree & The Multi-Tenant Agentic Triad](../diagrams/decision-guide-tree.drawio.png)
 
 ```mermaid
 flowchart TD

@@ -268,7 +268,7 @@
   ],
   "diagrams": [
     {
-      "id": "pattern-b-sovereign-silos-architecture",
+      "id": "pattern-b-silo-arch",
       "figure": "Figure 1",
       "title": "Pattern B: Dedicated Silo Architecture (VPC-SC, IAM PAB, CMEK & Air-Gapped Gemma 3 on GKE)",
       "talkingPoints": [
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "id": "pattern-b-multi-project-silo-and-cmek-setup-topology",
+      "id": "pattern-b-demo-setup",
       "figure": "Figure 2",
       "title": "Pattern B Provisioning Topology: Org → Per-Tenant Silo Projects, VPC-SC, IAM PAB & CMEK",
       "talkingPoints": [
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "id": "pattern-b-terraform-silo-blueprint-resource-graph",
+      "id": "pattern-b-terraform",
       "figure": "Figure 3",
       "title": "Pattern B Terraform Resource Graph: KMS CMEK → VPC-SC Perimeter → Sovereign VPC → Private GKE",
       "talkingPoints": [

@@ -153,7 +153,7 @@
     "modules": [
       {
         "module": "2.6-terraform-starter",
-        "diagram_id": "pattern-a-terraform-starter-resource-graph",
+        "diagram_id": "pattern-a-terraform",
         "declared_variables": [
           "project_id",
           "region",
@@ -180,7 +180,7 @@
       },
       {
         "module": "3.6-terraform-silo-blueprint",
-        "diagram_id": "pattern-b-terraform-silo-blueprint-resource-graph",
+        "diagram_id": "pattern-b-terraform",
         "declared_variables": [
           "tenant_id",
           "tenant_silo_project_id",
@@ -209,7 +209,7 @@
       },
       {
         "module": "4.6-terraform-hybrid-psc-blueprint",
-        "diagram_id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
+        "diagram_id": "pattern-c-terraform",
         "declared_variables": [
           "hub_project_id",
           "enterprise_spoke_project_id",
@@ -283,7 +283,7 @@
     "template_format": "Official Google Cloud Architecture Center Template (#78) \u2022 Rule 53G 3-Layout Engine (hub-2-spoke 56v/23e, pooled-shared-plane 60v/20e, decision-tree-3-outcome 46v/19e)",
     "diagrams": [
       {
-        "id": "pattern-a-multi-tenant-taxonomy-overview",
+        "id": "pattern-a-taxonomy",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -294,7 +294,7 @@
         "certified": true
       },
       {
-        "id": "pattern-a-cloud-arch-center-5hop-baseline",
+        "id": "pattern-a-5hop-cac",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -305,7 +305,7 @@
         "certified": true
       },
       {
-        "id": "pattern-a-pooled-5hop-architecture",
+        "id": "pattern-a-5hop-arch",
         "layout": "pooled-shared-plane",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -316,7 +316,7 @@
         "certified": true
       },
       {
-        "id": "pattern-a-breach-defense-sequence",
+        "id": "pattern-a-breach-defense",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -327,7 +327,7 @@
         "certified": true
       },
       {
-        "id": "pattern-b-sovereign-silos-architecture",
+        "id": "pattern-b-silo-arch",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -338,7 +338,7 @@
         "certified": true
       },
       {
-        "id": "pattern-c-hybrid-psc-and-migration",
+        "id": "pattern-c-migration",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -349,7 +349,7 @@
         "certified": true
       },
       {
-        "id": "decision-guide-tree-and-agentic-triad",
+        "id": "decision-guide-tree",
         "layout": "decision-tree-3-outcome",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 16,
@@ -360,7 +360,7 @@
         "certified": true
       },
       {
-        "id": "pattern-a-demo-env-and-3p-auth-sandbox-topology",
+        "id": "pattern-a-demo-setup",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -371,7 +371,7 @@
         "certified": true
       },
       {
-        "id": "pattern-a-terraform-starter-resource-graph",
+        "id": "pattern-a-terraform",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -382,7 +382,7 @@
         "certified": true
       },
       {
-        "id": "pattern-b-multi-project-silo-and-cmek-setup-topology",
+        "id": "pattern-b-demo-setup",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -393,7 +393,7 @@
         "certified": true
       },
       {
-        "id": "pattern-b-terraform-silo-blueprint-resource-graph",
+        "id": "pattern-b-terraform",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -404,7 +404,7 @@
         "certified": true
       },
       {
-        "id": "pattern-c-hub-and-spoke-demo-env-setup-topology",
+        "id": "pattern-c-demo-setup",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -415,7 +415,7 @@
         "certified": true
       },
       {
-        "id": "pattern-c-zero-downtime-tier-upgrade-sequence",
+        "id": "pattern-c-upgrade-seq",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,
@@ -426,7 +426,7 @@
         "certified": true
       },
       {
-        "id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
+        "id": "pattern-c-terraform",
         "layout": "hub-2-spoke",
         "format": "Google Cloud Architecture Center Hub-and-Spoke (multi-tenant-agentic-ai-system.svg)",
         "card_count": 18,

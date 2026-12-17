@@ -282,7 +282,7 @@ class TestAgenticEvalFrameworkMeta(unittest.TestCase):
             ws1.write_text(
                 ws1.read_text(encoding="utf-8").replace(
                     "../diagrams/pattern-a-pooled.svg",
-                    "../diagrams/pattern-a-multi-tenant-taxonomy-overview.drawio.png",
+                    "../diagrams/pattern-a-taxonomy.drawio.png",
                 ) + "\n$$C_{total} = \\text{legacy}$$\nZone 1 — Blue container\n",
                 encoding="utf-8",
             )
@@ -310,7 +310,7 @@ class TestAgenticEvalFrameworkMeta(unittest.TestCase):
             with zipfile.ZipFile(poisoned, "w") as zf:
                 zf.writestr(
                     "word/document.xml",
-                    "<w:document><w:body><w:p><w:r><w:t>Zone 1 — Blue container $$C = \\text{legacy}$$ pattern-a-multi-tenant-taxonomy-overview</w:t></w:r></w:p></w:body></w:document>",
+                    "<w:document><w:body><w:p><w:r><w:t>Zone 1 — Blue container $$C = \\text{legacy}$$ pattern-a-taxonomy</w:t></w:r></w:p></w:body></w:document>",
                 )
             ok2, tot2, errs2 = aef.validate_docx_rebuilt_v2_content(td)
             self.assertEqual(tot2, 1)

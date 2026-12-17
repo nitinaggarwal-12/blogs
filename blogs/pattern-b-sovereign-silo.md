@@ -9,8 +9,8 @@ target_audience: "Regulated Enterprise Architects, CISOs, Financial Services & L
 reading_time: "13 min read"
 tags: ["Gemini", "Pattern B Dedicated Silo", "VPC Service Controls", "IAM PAB", "Cloud HSM CMEK", "Confidential GKE", "Gemma 3", "21 CFR Part 11", "EU DORA", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
-diagrams: ["pattern-b-sovereign-silo", "pattern-b-sovereign-silo-v7-topology", "pattern-b-cmek-killswitch-swimlane"]
-editable_slides: "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx"
+diagrams: ["pattern-b-sovereign-silo", "pattern-b-topology", "pattern-b-cmek-killswitch"]
+editable_slides: "slides/pattern-b-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 2: Pattern B, Dedicated Sovereign Silos
@@ -50,7 +50,7 @@ Figure 1 shows how the **six core subsystems** from Part 1 stamp into a dedicate
 
 *Figure 1: Dedicated Silo architecture placing the dedicated Front End upstream of the Silo API Ingress Gateway (which invokes Customer BYO IdP Federation as a sidecar), enclosing single-tenant Confidential GKE orchestrators, Agent Sandboxes, AI Gateway to Model Garden / air-gapped Gemma 3, Auth Manager Vault (2LO Cloud STS workload identity + IAM PAB + 3LO), dedicated Memory Bank, and 4-engine Cloud HSM CMEK storage inside a VPC Service Controls and IAM Principal Access Boundary enclave.*
 
-![Figure 1B: Pattern B Sovereign Silo Multi-Enclave Topology (Thin Dispatcher vs. Zero-Shared Sovereignty Mode)](../diagrams/pattern-b-sovereign-silo-v7-topology.svg)
+![Figure 1B: Pattern B Sovereign Silo Multi-Enclave Topology (Thin Dispatcher vs. Zero-Shared Sovereignty Mode)](../diagrams/pattern-b-topology.svg)
 
 *Figure 1B: Sovereign Silo multi-enclave topology showing an optional thin global SaaS dispatcher routing mTLS requests via Private Service Connect into isolated per-tenant VPC-SC projects (with Zero-Shared Sovereignty Mode bypassing the dispatcher completely for strict EU DORA / defense mandates).*
 
@@ -239,7 +239,7 @@ CREATE POLICY silo_docket_delete_rbac_policy ON regulatory_examination_dockets
 
 Figure 2 traces the sovereign execution and CISO revocation lifecycle across all five enclave boundaries:
 
-![Figure 2: Sovereign Silo Cloud HSM CMEK Revocation and Air-Gapped GKE Sequence](../diagrams/pattern-b-cmek-killswitch-swimlane.svg)
+![Figure 2: Sovereign Silo Cloud HSM CMEK Revocation and Air-Gapped GKE Sequence](../diagrams/pattern-b-cmek-killswitch.svg)
 
 *Figure 2: Sequence swimlane tracing CISO Cloud HSM key disablement, KMS DEK unwrap denial and Cloud Audit Log emission, 30-second KMS liveness heartbeat failure, sub-5-second Memorystore cache unlink, 41.2-second enclave halt (`HTTP 423`), and Security Command Center audit attestation.*
 
@@ -295,8 +295,8 @@ cd examples/pattern-b-sovereign-silo
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Download `.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx)
-  - [Figure 1 Pattern B Silo (`.drawio`)](../diagrams/pattern-b-sovereign-silo.drawio) · [Figure 1B Sovereign Silo Multi-Enclave Topology (`.drawio`)](../diagrams/pattern-b-sovereign-silo-v7-topology.drawio) · [Figure 2 CMEK Revocation Swimlane (`.drawio`)](../diagrams/pattern-b-cmek-killswitch-swimlane.drawio)
+  - [Download `.pptx`](../slides/pattern-b-deck.pptx)
+  - [Figure 1 Pattern B Silo (`.drawio`)](../diagrams/pattern-b-sovereign-silo.drawio) · [Figure 1B Sovereign Silo Multi-Enclave Topology (`.drawio`)](../diagrams/pattern-b-topology.drawio) · [Figure 2 CMEK Revocation Swimlane (`.drawio`)](../diagrams/pattern-b-cmek-killswitch.drawio)
 - **Implementation Guide, Security Suite & Downloadable Word Guide:**
   - [Part 2 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-b-sovereign-silo-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
   - [Pattern B Silo Runtime (`pattern_b_siloed_service.py`)](../pattern-b-sovereign-silo/solution-implementation/pattern_b_siloed_service.py) · [Intra-Tenant AlloyDB RLS DDL (`silo_intra_tenant_rbac_rls.sql`)](../pattern-b-sovereign-silo/solution-implementation/silo_intra_tenant_rbac_rls.sql) · [Air-Gapped Gemma 3 Manifest (`gke_gemma3_airgapped_manifest.yaml`)](../pattern-b-sovereign-silo/solution-implementation/gke_gemma3_airgapped_manifest.yaml) · [Revocation Test Suite (`run_silo_security_tests.py`)](../pattern-b-sovereign-silo/exfiltration-and-cmek-revocation-tests/run_silo_security_tests.py) · [Silo WIF & Memory Bank CEL (`wif_and_memory_cel.tf`)](../pattern-b-sovereign-silo/terraform-silo-blueprint/wif_and_memory_cel.tf)

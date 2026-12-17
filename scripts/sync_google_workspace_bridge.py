@@ -707,13 +707,13 @@ def export_google_file_pdf_bytes(file_id: str, mode: str = "slides") -> bytes:
 
 
 WORKSTREAM_DECK_SPECS = [
-    ("PATTERN_A", "Part 1 · Pattern A: Foundations & High-Density Pooled Architecture (11-Slide Unified Master Deck)", "slides/pattern-a-pooled-11slide-master-deck.pptx", "blogs/pattern-a-pooled.md"),
-    ("PATTERN_B", "Part 2 · Pattern B: Dedicated Sovereign Silo Architecture (13-Slide Unified Master Deck)", "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx", "blogs/pattern-b-sovereign-silo.md"),
-    ("PATTERN_C", "Part 3 · Pattern C: Hybrid Hub-and-Spoke & Dynamic Tiering (14-Slide Unified Master Deck)", "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx", "blogs/pattern-c-hybrid-psc.md"),
-    ("DECISION_GUIDE", "Part 4 · Executive Decision Guide & Multi-Agent A2A Triad (15-Slide Unified Master Deck)", "slides/decision-guide-agentic-triad-15slide-master-deck.pptx", "blogs/decision-guide-agentic-triad.md"),
-    ("COMPENDIUM", "Multi-Tenant AI Agents on Google Cloud — Architecture Compendium Deck", "slides/multi-tenant-ai-architecture-compendium.pptx", ""),
-    ("ALL", "Multi-Tenant AI Agents on Google Cloud — Master Program Deck", "slides/multi-tenant-ai-master-deck.pptx", "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md"),
-    ("ATLAS", "10-SaaS Multi-Cloud Visual Verification Atlas (17-Slide Editable Deck)", "slides/saas-10-visual-verification-atlas-17slide-deck.pptx", "blogs/saas-10-visual-verification-and-redteam-atlas.md"),
+    ("PATTERN_A", "Pattern A: Pooled - Deck", "slides/pattern-a-deck.pptx", "blogs/pattern-a-pooled.md"),
+    ("PATTERN_B", "Pattern B: Dedicated Silo - Deck", "slides/pattern-b-deck.pptx", "blogs/pattern-b-sovereign-silo.md"),
+    ("PATTERN_C", "[Old] Pattern C - Deck (14-slide)", "slides/pattern-c-deck-old.pptx", "blogs/pattern-c-hybrid-psc.md"),
+    ("DECISION_GUIDE", "Decision Guide - Deck", "slides/decision-guide-deck.pptx", "blogs/decision-guide-agentic-triad.md"),
+    ("COMPENDIUM", "Multi-Tenant AI - Compendium (Deck)", "slides/compendium-deck.pptx", ""),
+    ("ALL", "Multi-Tenant AI - Master Deck", "slides/master-deck.pptx", "docs/MULTI-TENANT-AI-ARCHITECTURE-GUIDE.md"),
+    ("ATLAS", "Multi-Tenant AI - SaaS Atlas (Deck)", "slides/saas-atlas-deck.pptx", "blogs/saas-10-visual-verification-and-redteam-atlas.md"),
 ]
 
 

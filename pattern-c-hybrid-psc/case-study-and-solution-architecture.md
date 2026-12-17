@@ -17,9 +17,9 @@ Most high-growth B2B SaaS platforms serve both SMB/Mid-Market customers (**Stand
 
 ## 2. Tiered Hybrid & Private Service Connect (PSC) Bridge Architecture
 
-> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/pattern-c-hybrid-psc-and-migration.drawio.png) • [Vector SVG](../diagrams/pattern-c-hybrid-psc-and-migration.svg) • [Editable Draw.io XML](../diagrams/pattern-c-hybrid-psc-and-migration.drawio)
+> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/pattern-c-migration.drawio.png) • [Vector SVG](../diagrams/pattern-c-migration.svg) • [Editable Draw.io XML](../diagrams/pattern-c-migration.drawio)
 
-![Pattern C: Dynamic Hybrid Hub-and-Spoke, Private Service Connect (PSC) Bridge & Live Tier Migration](../diagrams/pattern-c-hybrid-psc-and-migration.drawio.png)
+![Pattern C: Dynamic Hybrid Hub-and-Spoke, Private Service Connect (PSC) Bridge & Live Tier Migration](../diagrams/pattern-c-migration.drawio.png)
 
 ```mermaid
 flowchart TB

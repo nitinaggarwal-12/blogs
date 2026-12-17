@@ -822,7 +822,7 @@ def _write_manual_testing_playbook(playbook_path: Path, receipt: dict) -> None:
             "",
             "> Every `BEFORE -> AFTER` execution trace below traverses the **Google Cloud 5-Hop ADK Control Plane** (`ramp-portal-dev` / `bbar-138hf0`) via keyless OIDC federation to **AWS Bedrock AgentCore MCP Gateway** (`cymbal-a2a-mcp-gateway-suyxm3caof`) and immutable Amazon S3 audit ledgers (`?format=json`).",
             "",
-            "![Figure 1 (Approved Slide 11/12) — WS5 - PART 5 - Multi-Cloud Federation: Google Cloud Plane ↔ AWS & 10 SaaS](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg)",
+            "![Figure 1 (Approved Slide 11/12) — WS5 - PART 5 - Multi-Cloud Federation: Google Cloud Plane ↔ AWS & 10 SaaS](../diagrams/saas-mcp-bridge.svg)",
             "",
             "*Figure 1. Multi-Cloud Federation topology bridging the Google Cloud 5-Hop Control & Runtime Plane with AWS Bedrock AgentCore MCP Gateway, all 10 third-party SaaS targets, and immutable Amazon S3 cryptographic audit ledgers.*",
             "",

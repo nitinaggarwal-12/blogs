@@ -6,7 +6,7 @@
   "diagrams": [
     {
       "index": 1,
-      "id": "pattern-a-multi-tenant-taxonomy-overview",
+      "id": "pattern-a-taxonomy",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture Taxonomy (Section 1.1)",
       "badge": "PART 1.1 BLUEPRINT",
@@ -199,7 +199,7 @@
     },
     {
       "index": 2,
-      "id": "pattern-a-cloud-arch-center-5hop-baseline",
+      "id": "pattern-a-5hop-cac",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Official Cloud Architecture Center 5-Hop Governance Baseline (Section 1.3)",
       "badge": "PART 1.3 DOC PR BLUEPRINT",
@@ -392,7 +392,7 @@
     },
     {
       "index": 3,
-      "id": "pattern-a-pooled-5hop-architecture",
+      "id": "pattern-a-5hop-arch",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: High-Density Pooled Multi-Tenant Architecture (Section 2.1)",
       "badge": "PART 2.1 \u2022 PATTERN A BLUEPRINT",
@@ -585,7 +585,7 @@
     },
     {
       "index": 4,
-      "id": "pattern-a-demo-env-and-3p-auth-sandbox-topology",
+      "id": "pattern-a-demo-setup",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: Multi-IdP Federation & 2LO/3LO MCP Auth Sandbox (Section 2.2)",
       "badge": "PART 2.2 \u2022 DEMO ENV & 3P AUTH SANDBOX",
@@ -778,7 +778,7 @@
     },
     {
       "index": 5,
-      "id": "pattern-a-breach-defense-sequence",
+      "id": "pattern-a-breach-defense",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: 10-Point Cross-Tenant Breach Simulation & Defense Matrix (Section 2.5)",
       "badge": "PART 2.5 \u2022 BREACH SUITE BLUEPRINT",
@@ -971,7 +971,7 @@
     },
     {
       "index": 6,
-      "id": "pattern-a-terraform-starter-resource-graph",
+      "id": "pattern-a-terraform",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Pattern A: 1-Click Terraform Starter Resource Graph (Section 2.6)",
       "badge": "PART 2.6 \u2022 TERRAFORM STARTER RESOURCE GRAPH",
@@ -1164,7 +1164,7 @@
     },
     {
       "index": 7,
-      "id": "pattern-b-sovereign-silos-architecture",
+      "id": "pattern-b-silo-arch",
       "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Pattern B: Zero-Trust Sovereign Silos Architecture (Section 3.1)",
       "badge": "PART 3.1 \u2022 PATTERN B BLUEPRINT",
@@ -1357,7 +1357,7 @@
     },
     {
       "index": 8,
-      "id": "pattern-b-multi-project-silo-and-cmek-setup-topology",
+      "id": "pattern-b-demo-setup",
       "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Pattern B: Automated Multi-Project Silo & CMEK Provisioning Pipeline (Section 3.2)",
       "badge": "PART 3.2 \u2022 MULTI-PROJECT SILO & CMEK SETUP",
@@ -1550,7 +1550,7 @@
     },
     {
       "index": 9,
-      "id": "pattern-b-terraform-silo-blueprint-resource-graph",
+      "id": "pattern-b-terraform",
       "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Pattern B: 1-Click Terraform Sovereign Silo Blueprint Graph (Section 3.6)",
       "badge": "PART 3.6 \u2022 TERRAFORM SILO BLUEPRINT RESOURCE GRAPH",
@@ -1743,7 +1743,7 @@
     },
     {
       "index": 10,
-      "id": "pattern-c-hybrid-psc-and-migration",
+      "id": "pattern-c-migration",
       "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Dynamic Hybrid Hub-and-Spoke, PSC & Live Tier Migration (Section 4.1)",
       "badge": "PART 4.1 \u2022 PATTERN C BLUEPRINT",
@@ -1936,7 +1936,7 @@
     },
     {
       "index": 11,
-      "id": "pattern-c-hub-and-spoke-demo-env-setup-topology",
+      "id": "pattern-c-demo-setup",
       "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Hub-and-Spoke Demo Environment & PSC ServiceAttachment Topology (Section 4.2)",
       "badge": "PART 4.2 \u2022 HUB-AND-SPOKE DEMO ENV SETUP",
@@ -2129,7 +2129,7 @@
     },
     {
       "index": 12,
-      "id": "pattern-c-zero-downtime-tier-upgrade-sequence",
+      "id": "pattern-c-upgrade-seq",
       "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Zero-Downtime Live Tier Upgrade Sequence (Section 4.5)",
       "badge": "PART 4.5 \u2022 ZERO-DOWNTIME TIER UPGRADE SUITE",
@@ -2322,7 +2322,7 @@
     },
     {
       "index": 13,
-      "id": "pattern-c-terraform-hybrid-psc-blueprint-resource-graph",
+      "id": "pattern-c-terraform",
       "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Pattern C: Dual-Provider Terraform Hybrid PSC Blueprint Graph (Section 4.6)",
       "badge": "PART 4.6 \u2022 TERRAFORM HYBRID PSC RESOURCE GRAPH",
@@ -2515,7 +2515,7 @@
     },
     {
       "index": 14,
-      "id": "decision-guide-tree-and-agentic-triad",
+      "id": "decision-guide-tree",
       "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Executive Topology Decision Guide & The Multi-Tenant Agentic Triad (Section 5.1\u20135.2)",
       "badge": "PART 5.1 & 5.2 \u2022 CAPSTONE BLUEPRINT",
@@ -2708,7 +2708,7 @@
     },
     {
       "index": 15,
-      "id": "pattern-a-5hop-governance-baseline",
+      "id": "pattern-a-5hop-baseline",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "PART 1 \u2022 FIGURE 1 (EXEC OVERVIEW)",
@@ -3031,7 +3031,7 @@
           "hopName": "MCDA Rubric",
           "route": "WS5 Tier Classifier",
           "protocolAndMechanism": "Computes Pattern A/B/C weights across 12 compliance and cost criteria.",
-          "codeAndResource": "decision-guide-tree-and-agentic-triad",
+          "codeAndResource": "decision-guide-tree",
           "verifiedOutcome": "Deterministic tier placement"
         },
         {
@@ -3287,7 +3287,7 @@
     },
     {
       "index": 18,
-      "id": "pattern-a-5hop-process-swimlane",
+      "id": "pattern-a-5hop-flow",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 6 (5-ACTOR UML)",
@@ -3673,7 +3673,7 @@
     },
     {
       "index": 20,
-      "id": "pattern-a-c4-l4-wire-protocol-transformation",
+      "id": "pattern-a-wire-l4",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 1 \u2022 Multi-Tenant Reference Architecture & 5-Hop Baseline",
       "badge": "WS1 \u2022 FIGURE 8 (HOP 1 WIRE SPEC)",
@@ -4646,7 +4646,7 @@
     },
     {
       "index": 34,
-      "id": "pattern-a-pooled-v7-topology",
+      "id": "pattern-a-topology",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Figure 2 (Unified Pattern A E2E Topology v7)",
       "badge": "PART 2 \u2022 FIGURE 2 (E2E TOPOLOGY v7)",
@@ -4852,7 +4852,7 @@
     },
     {
       "index": 25,
-      "id": "pattern-a-cow-prefork-swimlane",
+      "id": "pattern-a-cow-prefork",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 2 \u2022 SLIDE 04 (MODE A: STATELESS)",
@@ -5051,7 +5051,7 @@
     },
     {
       "index": 26,
-      "id": "pattern-a-session-sandbox-swimlane",
+      "id": "pattern-a-session-sandbox",
       "workstream": "PATTERN_A",
       "workstreamLabel": "Part 2 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 2 \u2022 SLIDE 05 (MODE B: STATEFUL)",
@@ -5451,7 +5451,7 @@
     },
     {
       "index": 28,
-      "id": "pattern-b-cmek-killswitch-swimlane",
+      "id": "pattern-b-cmek-killswitch",
       "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 3 \u2022 SLIDE 07 (WS3 CMEK KILL-SWITCH)",
@@ -5849,7 +5849,7 @@
     },
     {
       "index": 30,
-      "id": "pattern-c-live-tier-promotion-swimlane",
+      "id": "pattern-c-tier-promotion",
       "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 4 \u2022 SLIDE 09 (WS4 LIVE TIER PROMOTION)",
@@ -6049,7 +6049,7 @@
     },
     {
       "index": 31,
-      "id": "decision-guide-pattern-selector",
+      "id": "decision-guide-selector",
       "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 5 \u2022 SLIDE 10 (DECISION TREE)",
@@ -6245,7 +6245,7 @@
     },
     {
       "index": 32,
-      "id": "saas10-multicloud-a2a-mcp-bridge",
+      "id": "saas-mcp-bridge",
       "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 5 \u2022 SLIDE 11 (10-SAAS MULTI-CLOUD)",
@@ -6446,7 +6446,7 @@
     },
     {
       "index": 33,
-      "id": "decision-guide-dynamic-skill-delegation-swimlane",
+      "id": "decision-guide-skills",
       "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Approved 16:9 Unified Blueprint",
       "badge": "PART 5 \u2022 SLIDE 12 (WS5 DYNAMIC SKILLS)",
@@ -6644,7 +6644,7 @@
     },
     {
       "index": 35,
-      "id": "pattern-b-sovereign-silo-v7-topology",
+      "id": "pattern-b-topology",
       "workstream": "PATTERN_B",
       "workstreamLabel": "Part 3 \u2022 Figure 2 (Pattern B Sovereign Silo Topology v7)",
       "badge": "PART 3 \u2022 FIGURE 2 (SOVEREIGN SILO v7)",
@@ -6846,7 +6846,7 @@
     },
     {
       "index": 36,
-      "id": "pattern-c1-layer-hybrid-v7-topology",
+      "id": "pattern-c1-topology",
       "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4A \u2022 Figure 2A (Pattern C1 Layer-Decoupled Hybrid v7)",
       "badge": "PART 4A \u2022 FIGURE 2A (PATTERN C1 HYBRID v7)",
@@ -7049,7 +7049,7 @@
     },
     {
       "index": 37,
-      "id": "pattern-c2-tier-hybrid-v7-topology",
+      "id": "pattern-c2-topology",
       "workstream": "PATTERN_C",
       "workstreamLabel": "Part 4B \u2022 Figure 2B (Pattern C2 Tier-Based Hybrid Bridge v7)",
       "badge": "PART 4B \u2022 FIGURE 2B (PATTERN C2 TIER BRIDGE v7)",
@@ -7253,7 +7253,7 @@
     },
     {
       "index": 38,
-      "id": "decision-guide-a2a-v7-topology",
+      "id": "decision-guide-a2a",
       "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5 \u2022 Figure 2A (Binary Selector & A2A Catalog v7)",
       "badge": "PART 5 \u2022 FIGURE 2A (SELECTOR & A2A CATALOG v7)",
@@ -7455,7 +7455,7 @@
     },
     {
       "index": 39,
-      "id": "decision-guide-quick-ref-matrix-v7-topology",
+      "id": "decision-guide-matrix",
       "workstream": "DECISION_GUIDE",
       "workstreamLabel": "Part 5B \u2022 Figure 2B (Executive Quick-Reference Matrix v7)",
       "badge": "PART 5B \u2022 FIGURE 2B (QUICK-REFERENCE MATRIX v7)",

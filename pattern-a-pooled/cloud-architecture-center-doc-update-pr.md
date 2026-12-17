@@ -61,9 +61,9 @@ The existing Cloud Architecture Center article models **intra-enterprise multi-t
 
 *(To be inserted immediately following the Architecture Diagram section in the Cloud Architecture Center article)*
 
-> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/pattern-a-5hop-governance-baseline.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-governance-baseline.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-governance-baseline.drawio)
+> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/pattern-a-5hop-baseline.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-baseline.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-baseline.drawio)
 
-![Cloud Architecture Center Expansion: The 5-Hop Cryptographic Context Chain for Autonomous AI Agents](../diagrams/pattern-a-5hop-governance-baseline.drawio.png)
+![Cloud Architecture Center Expansion: The 5-Hop Cryptographic Context Chain for Autonomous AI Agents](../diagrams/pattern-a-5hop-baseline.drawio.png)
 
 ### Why legacy SaaS multi-tenancy breaks for autonomous AI agents
 

@@ -49,18 +49,18 @@ SECONDARY_BARE_MIN_12_PRES_IDS: List[str] = [
 ]
 
 BARE_MIN_12_SLIDE_MAP: Dict[str, int] = {
-    "pattern-a-5hop-governance-baseline": 1,
-    "pattern-a-5hop-process-swimlane": 2,
+    "pattern-a-5hop-baseline": 1,
+    "pattern-a-5hop-flow": 2,
     "pattern-a-pooled": 3,
-    "pattern-a-cow-prefork-swimlane": 4,
-    "pattern-a-session-sandbox-swimlane": 5,
+    "pattern-a-cow-prefork": 4,
+    "pattern-a-session-sandbox": 5,
     "pattern-b-sovereign-silo": 6,
-    "pattern-b-cmek-killswitch-swimlane": 7,
+    "pattern-b-cmek-killswitch": 7,
     "pattern-c-hybrid-psc": 8,
-    "pattern-c-live-tier-promotion-swimlane": 9,
-    "decision-guide-pattern-selector": 10,
-    "saas10-multicloud-a2a-mcp-bridge": 11,
-    "decision-guide-dynamic-skill-delegation-swimlane": 12,
+    "pattern-c-tier-promotion": 9,
+    "decision-guide-selector": 10,
+    "saas-mcp-bridge": 11,
+    "decision-guide-skills": 12,
 }
 
 EMU_PER_PX = 7620.0  # 12,192,000 EMU / 1600 px; 6,858,000 EMU / 900 px

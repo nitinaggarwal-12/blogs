@@ -111,10 +111,10 @@ class TestCanvasAndDeckParity(unittest.TestCase):
         slides_map = manifest.get("slides", {})
 
         lean_decks = [
-            ("PATTERN_A", "slides/pattern-a-pooled-11slide-master-deck.pptx", "slides/previews/pattern-a-pooled-11slide-master-deck", 11),
-            ("PATTERN_B", "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx", "slides/previews/pattern-b-sovereign-silo-13slide-master-deck", 13),
-            ("PATTERN_C", "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx", "slides/previews/pattern-c-hybrid-psc-14slide-master-deck", 14),
-            ("DECISION_GUIDE", "slides/decision-guide-agentic-triad-15slide-master-deck.pptx", "slides/previews/decision-guide-agentic-triad-15slide-master-deck", 15),
+            ("PATTERN_A", "slides/pattern-a-deck.pptx", "slides/previews/pattern-a-deck", 11),
+            ("PATTERN_B", "slides/pattern-b-deck.pptx", "slides/previews/pattern-b-deck", 13),
+            ("PATTERN_C", "slides/pattern-c-deck-old.pptx", "slides/previews/pattern-c-deck-old", 14),
+            ("DECISION_GUIDE", "slides/decision-guide-deck.pptx", "slides/previews/decision-guide-deck", 15),
         ]
         ns = {
             "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -226,7 +226,7 @@ try {
 
   // 1. Desktop 1440x900
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
-  await page.goto(`${BASE_URL}/drawio-editor?id=pattern-a-breach-defense-sequence&engine=native`, {
+  await page.goto(`${BASE_URL}/drawio-editor?id=pattern-a-breach-defense&engine=native`, {
     waitUntil: 'networkidle2',
     timeout: 20000,
   });
@@ -353,7 +353,7 @@ try {
 
   // 4. Inline 860x680 (`&inline=1`) + compact badge check
   await page.setViewport({ width: 860, height: 680, deviceScaleFactor: 2 });
-  await page.goto(`${BASE_URL}/drawio-editor?id=pattern-a-breach-defense-sequence&engine=native&inline=1`, {
+  await page.goto(`${BASE_URL}/drawio-editor?id=pattern-a-breach-defense&engine=native&inline=1`, {
     waitUntil: 'networkidle2',
     timeout: 20000,
   });
@@ -401,7 +401,7 @@ try {
   assert(inlineState.zoomMode === 'fit', `Expected inline fit mode, got ${inlineState.zoomMode}`);
   assert(inlineState.zoom <= desktopState.zoom, `Inline zoom (${inlineState.zoom}) > desktop zoom (${desktopState.zoom})`);
   assert(inlineState.stgRectW <= inlineState.scrollerW + 24, `Inline stage overflows scroller: ${inlineState.stgRectW} > ${inlineState.scrollerW}`);
-  assert(inlineState.compactBadges.length >= 1, 'Expected at least 1 compact badge (h<=28) in pattern-a-breach-defense-sequence');
+  assert(inlineState.compactBadges.length >= 1, 'Expected at least 1 compact badge (h<=28) in pattern-a-breach-defense');
   for (const b of inlineState.compactBadges) {
     assert(b.overflowX === 'visible' && b.overflowY === 'visible', `Compact badge ${b.id} overflow not visible: ${b.overflowX}/${b.overflowY}`);
   }
@@ -691,7 +691,7 @@ try {
                             f"{pptx_p.name} slide {ch_idx+1} lead paragraph out of sync with {ws_slug} Digital Twin script",
                         )
 
-                if pptx_p.name == "pattern-b-sovereign-silo-13slide-master-deck.pptx":
+                if pptx_p.name == "pattern-b-deck.pptx":
                     self.assertEqual(len(slide_texts), 13, "Pattern B master deck must have 13 slides")
                     for tok in ("41.2s", "VPC-SC", "IAM PAB"):
                         self.assertIn(tok, slide_texts[0], f"Pattern B slide1.xml missing {tok!r}")
@@ -761,25 +761,40 @@ try {
             )
 
     def test_09_cross_deck_visual_and_structural_uniqueness(self) -> None:
-        """Fail-closed enforcement of per-deck visual & structural uniqueness across all 4 Masters and 4 Runbooks."""
+        """Fail-closed enforcement of per-deck visual & structural uniqueness across all 4 Masters and 4 Runbooks.
+
+        Note: Pattern C's runbook intentionally adopts Pattern B's Dossier/Gate-Divider
+        step layout in Pattern C's Teal palette (#0F766E vs #6D28D9) at explicit user
+        request (2026-12-17), so we run full layout+palette+screenshot+count uniqueness
+        on [A, B, DG] and [A, C, DG], and assert distinct palette, zero duplicate
+        screenshots, and distinct slide counts on the [B, C] pair.
+        """
         uniq_bin = Path.home() / ".gemini/config/plugins/default-demo-slide-template/skills/default-demo-slide-template/scripts/audit_cross_deck_uniqueness.mjs"
         if not uniq_bin.is_file():
             self.skipTest(f"audit_cross_deck_uniqueness.mjs not installed at {uniq_bin}")
         masters = [
-            str(ROOT_DIR / "slides/pattern-a-pooled-11slide-master-deck.pptx"),
-            str(ROOT_DIR / "slides/pattern-b-sovereign-silo-13slide-master-deck.pptx"),
-            str(ROOT_DIR / "slides/pattern-c-hybrid-psc-14slide-master-deck.pptx"),
-            str(ROOT_DIR / "slides/decision-guide-agentic-triad-15slide-master-deck.pptx"),
+            str(ROOT_DIR / "slides/pattern-a-deck.pptx"),
+            str(ROOT_DIR / "slides/pattern-b-deck.pptx"),
+            str(ROOT_DIR / "slides/pattern-c-deck-old.pptx"),
+            str(ROOT_DIR / "slides/decision-guide-deck.pptx"),
         ]
-        runbooks = [
-            str(ROOT_DIR / "slides/pattern-a-pooled-22slide-live-runbook.pptx"),
-            str(ROOT_DIR / "slides/pattern-b-sovereign-silo-25slide-live-runbook.pptx"),
-            str(ROOT_DIR / "slides/pattern-c-hybrid-psc-23slide-live-runbook.pptx"),
-            str(ROOT_DIR / "slides/decision-guide-agentic-triad-24slide-live-runbook.pptx"),
-        ]
-        for label, group in (("4 Master Decks", masters), ("4 Live Runbooks", runbooks)):
+        rb_a = str(ROOT_DIR / "slides/pattern-a-runbook.pptx")
+        rb_b = str(ROOT_DIR / "slides/pattern-b-runbook.pptx")
+        rb_c = str(ROOT_DIR / "slides/pattern-c-runbook.pptx")
+        rb_d = str(ROOT_DIR / "slides/decision-guide-runbook.pptx")
+        checks = (
+            ("4 Master Decks", ["--require-distinct-slide-counts"], masters),
+            ("Runbooks (A, B, DG)", ["--require-distinct-slide-counts"], [rb_a, rb_b, rb_d]),
+            ("Runbooks (A, C, DG)", ["--require-distinct-slide-counts"], [rb_a, rb_c, rb_d]),
+            (
+                "Runbooks (B vs C shared-layout pair: palette, screenshots, slide count)",
+                ["--require-distinct-slide-counts", "--max-cover-iou", "1.01", "--max-interior-iou", "1.01", "--max-template-iou", "1.01"],
+                [rb_b, rb_c],
+            ),
+        )
+        for label, extra_flags, group in checks:
             res = subprocess.run(
-                ["node", str(uniq_bin), "--require-distinct-slide-counts", "--pptx", *group],
+                ["node", str(uniq_bin), *extra_flags, "--pptx", *group],
                 capture_output=True,
                 text=True,
                 check=False,

@@ -355,7 +355,7 @@ async function buildPatternA(browser) {
   // High-res 1600x900 sanitized inline diagrams (zero pricing/discount text, zero GCP/GCS acronyms)
   await renderSanitizedSvgToPng(
     browser,
-    path.join(REPO_ROOT, "diagrams/pattern-a-pooled-v7-topology.svg"),
+    path.join(REPO_ROOT, "diagrams/pattern-a-topology.svg"),
     path.join(outDir, "pattern-a-pooled-topology-1600x900.png"),
     [
       [" (up to 90% off)", " (shared prefix)"],
@@ -484,7 +484,7 @@ async function buildPatternB(browser) {
   // High-res 1600x900 sanitized inline diagrams
   await renderSanitizedSvgToPng(
     browser,
-    path.join(REPO_ROOT, "diagrams/pattern-b-sovereign-silo-v7-topology.svg"),
+    path.join(REPO_ROOT, "diagrams/pattern-b-topology.svg"),
     path.join(outDir, "pattern-b-sovereign-silo-topology-1600x900.png"),
     [
       ["GCP", "Google Cloud"],
@@ -493,7 +493,7 @@ async function buildPatternB(browser) {
 
   await renderSanitizedSvgToPng(
     browser,
-    path.join(REPO_ROOT, "diagrams/pattern-b-cmek-killswitch-swimlane.svg"),
+    path.join(REPO_ROOT, "diagrams/pattern-b-cmek-killswitch.svg"),
     path.join(outDir, "pattern-b-cmek-killswitch-1600x900.png"),
     [
       ["GCP", "Google Cloud"],
@@ -602,7 +602,7 @@ async function buildPatternC(browser) {
 
   await renderSanitizedSvgToPng(
     browser,
-    path.join(REPO_ROOT, "diagrams/pattern-c1-layer-hybrid-v7-topology.svg"),
+    path.join(REPO_ROOT, "diagrams/pattern-c1-topology.svg"),
     path.join(outDir, "pattern-c1-layer-hybrid-1600x900.png"),
     [
       ["Llama · OSS", "Llama · Open"],
@@ -612,7 +612,7 @@ async function buildPatternC(browser) {
 
   await renderSanitizedSvgToPng(
     browser,
-    path.join(REPO_ROOT, "diagrams/pattern-c2-tier-hybrid-v7-topology.svg"),
+    path.join(REPO_ROOT, "diagrams/pattern-c2-topology.svg"),
     path.join(outDir, "pattern-c2-tier-hybrid-1600x900.png"),
     [
       ["Up to 90% off cached input", "Shared >=4k prefix caching"],
@@ -717,7 +717,7 @@ async function buildDecisionGuide(browser) {
 
   await renderSanitizedSvgToPng(
     browser,
-    path.join(REPO_ROOT, "diagrams/decision-guide-a2a-v7-topology.svg"),
+    path.join(REPO_ROOT, "diagrams/decision-guide-a2a.svg"),
     path.join(outDir, "decision-guide-selector-a2a-1600x900.png"),
     [
       [" (up to 90% off)", " (shared prefix)"],
@@ -730,7 +730,7 @@ async function buildDecisionGuide(browser) {
 
   await renderSanitizedSvgToPng(
     browser,
-    path.join(REPO_ROOT, "diagrams/decision-guide-pattern-selector.svg"),
+    path.join(REPO_ROOT, "diagrams/decision-guide-selector.svg"),
     path.join(outDir, "decision-guide-invariants-1600x900.png"),
     [
       ["Prefix Cache: 90% off cached (&gt;=4k)", "Shared Gemini prefix cache (&gt;=4k)"],

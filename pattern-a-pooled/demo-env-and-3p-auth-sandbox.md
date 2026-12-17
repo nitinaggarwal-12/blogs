@@ -7,9 +7,9 @@
 
 ## 1. Prerequisites & Project Bootstrap
 
-> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/pattern-a-pooled-5hop-architecture.drawio.png) • [Vector SVG](../diagrams/pattern-a-pooled-5hop-architecture.svg) • [Editable Draw.io XML](../diagrams/pattern-a-pooled-5hop-architecture.drawio)
+> **Reference Architecture Blueprint**: [2x Retina PNG](../diagrams/pattern-a-5hop-arch.drawio.png) • [Vector SVG](../diagrams/pattern-a-5hop-arch.svg) • [Editable Draw.io XML](../diagrams/pattern-a-5hop-arch.drawio)
 
-![Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance](../diagrams/pattern-a-pooled-5hop-architecture.drawio.png)
+![Pattern A: High-Density Pooled Multi-Tenant Architecture & Shared Runtime Governance](../diagrams/pattern-a-5hop-arch.drawio.png)
 
 ```bash
 export PROJECT_ID="cymbal-pooled-saas-prod"

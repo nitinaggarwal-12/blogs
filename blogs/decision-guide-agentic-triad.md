@@ -9,8 +9,8 @@ target_audience: "CTOs, CISOs, VP Engineering, Principal Cloud Architects, and M
 reading_time: "14 min read"
 tags: ["Gemini", "Decision Guide", "A2A Delegation", "Dynamic Runtime Skills", "ADK", "Agent Sandboxes", "Memory Bank", "Auth Manager", "Multi-Cloud Federation", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
-diagrams: ["decision-guide-pattern-selector", "decision-guide-a2a-v7-topology", "decision-guide-quick-ref-matrix-v7-topology", "decision-guide-dynamic-skill-delegation-swimlane", "saas10-multicloud-a2a-mcp-bridge"]
-editable_slides: "slides/decision-guide-agentic-triad-15slide-master-deck.pptx"
+diagrams: ["decision-guide-selector", "decision-guide-a2a", "decision-guide-matrix", "decision-guide-skills", "saas-mcp-bridge"]
+editable_slides: "slides/decision-guide-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 4: Topology Decision Guide & Multi-Agent Catalog
@@ -46,7 +46,7 @@ Scaling from one agent to a multi-agent catalog makes the **Disaggregated Brain*
 
 Figure 1 codifies the **Three-Axis Topology Decision Model** that maps any customer's compliance and SLA contract to **Pattern A (Governed Pool)**, **Pattern C1 (Layer-Decoupled Hybrid)**, **Pattern C2 (Tier-Based Hybrid)**, or **Pattern B (Dedicated Sovereign Silo)** while holding 80% of the **Disaggregated Brain** core constant:
 
-![Figure 1: Multi-Tenant Architecture Pattern Selector across Pool, Hybrid Bridge, and Dedicated Silo](../diagrams/decision-guide-pattern-selector.svg)
+![Figure 1: Multi-Tenant Architecture Pattern Selector across Pool, Hybrid Bridge, and Dedicated Silo](../diagrams/decision-guide-selector.svg)
 
 *Figure 1: Three-axis governance selector mapping project sovereignty, data/network CMEK isolation, and dedicated compute/capacity SLAs deterministically across Pattern A (Governed Pool), Pattern C1/C2 (Hybrid Bridge), and Pattern B (Dedicated Sovereign Silo) over one shared architecture.*
 
@@ -59,11 +59,11 @@ Evaluate three independent axes in order (avoiding the trap of conflating region
 
 Figure 1B maps this three-axis selection flow directly onto the Multi-Agent Catalog (`Shared + Private A2A` via **Agent Registry**) and Multi-Cloud SaaS Federation plane, followed by the companion **Quick-Reference Matrix** (Figure 1C) comparing every pattern and subsystem side by side:
 
-![Figure 1B: Decision Selector, Multi-Agent A2A Catalog & Multi-Cloud Federation Topology](../diagrams/decision-guide-a2a-v7-topology.svg)
+![Figure 1B: Decision Selector, Multi-Agent A2A Catalog & Multi-Cloud Federation Topology](../diagrams/decision-guide-a2a.svg)
 
 *Figure 1B: End-to-end Part 4 topology uniting the three-axis topology selector (top) with the multi-agent A2A delegation plane and governed multi-cloud SaaS federation plane (bottom).*
 
-![Figure 1C: Part 4B Quick-Reference Matrix: What and When to Use Across Patterns A, B, C, A2A, and Multi-Cloud Federation](../diagrams/decision-guide-quick-ref-matrix-v7-topology.svg)
+![Figure 1C: Part 4B Quick-Reference Matrix: What and When to Use Across Patterns A, B, C, A2A, and Multi-Cloud Federation](../diagrams/decision-guide-matrix.svg)
 
 *Figure 1C: Quick-reference executive decision matrix comparing Pattern A, Pattern C1/C2, Pattern B, every multi-agent A2A plane component, and every multi-cloud federation transport.*
 
@@ -130,7 +130,7 @@ A compliant specialist agent publishes a spec-valid `A2A` (`v0.3` / `v1.0`) Agen
 
 Figure 2 traces how Cymbal combines shared catalog agents, tenant-restricted private agents, and versioned **Agent Registry Standalone Skills (`SKILL.md`)** on **Cloud Run** (**The Brain**) and [Agent Sandboxes in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox) (**The Hands**):
 
-![Figure 2: Shared and Private Agent A2A Delegation, Agent Registry Skills, and OpenTelemetry Flow](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.svg)
+![Figure 2: Shared and Private Agent A2A Delegation, Agent Registry Skills, and OpenTelemetry Flow](../diagrams/decision-guide-skills.svg)
 
 *Figure 2: Sequence swimlane tracing Shared SRE Diagnostic Agent to Private Regulatory Compliance Agent A2A delegation, Agent Registry entitlement checks, versioned SKILL.md revision resolution, shared prefix cache hit, and Zero-PII BigQuery OpenTelemetry attribution.*
 
@@ -170,7 +170,7 @@ Multi-agent delegation requires careful memory scoping so a specialist sub-agent
 
 Figure 3 illustrates how the **Agent-to-Anywhere Egress Agent Gateway** (**Model Armor**, **Cloud DLP**, **Agent Registry** CEL, and **Memorystore for Redis** bulkheads) governs cross-cloud MCP calls from Google Cloud to external SaaS and lakehouse estates:
 
-![Figure 3: Keyless Multi-Cloud Federation Bridge Between Google Cloud Agent Plane and Enterprise SaaS Targets](../diagrams/saas10-multicloud-a2a-mcp-bridge.svg)
+![Figure 3: Keyless Multi-Cloud Federation Bridge Between Google Cloud Agent Plane and Enterprise SaaS Targets](../diagrams/saas-mcp-bridge.svg)
 
 *Figure 3: Multi-cloud federation architecture linking the Google Cloud control and stateless runtime plane via keyless OIDC STS federation and outbound Cloud DLP / Model Armor guardrails to AWS Bedrock AgentCore MCP targets and immutable S3 audit ledgers.*
 
@@ -280,8 +280,8 @@ cd examples/decision-guide-agentic-triad
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Download `.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx)
-  - [Figure 1 Pattern Selector (`.drawio`)](../diagrams/decision-guide-pattern-selector.drawio) · [Figure 1B A2A Topology (`.drawio`)](../diagrams/decision-guide-a2a-v7-topology.drawio) · [Figure 1C Quick-Reference Matrix (`.drawio`)](../diagrams/decision-guide-quick-ref-matrix-v7-topology.drawio) · [Figure 2 A2A & Dynamic Skills Swimlane (`.drawio`)](../diagrams/decision-guide-dynamic-skill-delegation-swimlane.drawio) · [Figure 3 Multi-Cloud Federation Bridge (`.drawio`)](../diagrams/saas10-multicloud-a2a-mcp-bridge.drawio)
+  - [Download `.pptx`](../slides/decision-guide-deck.pptx)
+  - [Figure 1 Pattern Selector (`.drawio`)](../diagrams/decision-guide-selector.drawio) · [Figure 1B A2A Topology (`.drawio`)](../diagrams/decision-guide-a2a.drawio) · [Figure 1C Quick-Reference Matrix (`.drawio`)](../diagrams/decision-guide-matrix.drawio) · [Figure 2 A2A & Dynamic Skills Swimlane (`.drawio`)](../diagrams/decision-guide-skills.drawio) · [Figure 3 Multi-Cloud Federation Bridge (`.drawio`)](../diagrams/saas-mcp-bridge.drawio)
 - **Implementation Guide, Multi-Agent Codebase & Downloadable Word Guide:**
   - [Part 4 Internal Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/decision-guide-agentic-triad-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
   - [Shared Diagnostic Agent (`shared_diagnostic_agent.py`)](../core-cymbal-agent/agents/shared_diagnostic_agent.py) · [FinVault Private Compliance Agent (`finvault_compliance_agent.py`)](../core-cymbal-agent/agents/finvault_compliance_agent.py) · [2LO/3LO MCP Hub (`cymbal_mcp_hub.py`)](../core-cymbal-agent/mcp_servers/cymbal_mcp_hub.py)

@@ -93,13 +93,13 @@
   };
 
   const FALLBACK_DIAGRAM_PREVIEWS = {
-    architecture: '/diagrams/pattern-a-5hop-governance-baseline.svg',
-    concept: '/diagrams/pattern-a-multi-tenant-taxonomy-overview.svg',
-    cloudarch: '/diagrams/pattern-a-cloud-arch-center-5hop-baseline.svg',
-    security: '/diagrams/pattern-a-c4-l1-logical-security-taxonomy.svg',
-    sequence: '/diagrams/pattern-a-5hop-process-swimlane.svg',
-    wire: '/diagrams/pattern-a-c4-l4-wire-protocol-transformation.svg',
-    async: '/diagrams/pattern-a-async-memorystore-prefix-cache-pipeline.svg',
+    architecture: '/diagrams/pattern-a-5hop-baseline.svg',
+    concept: '/diagrams/pattern-a-taxonomy.svg',
+    cloudarch: '/diagrams/pattern-a-5hop-cac.svg',
+    security: '/diagrams/pattern-a-security-l1.svg',
+    sequence: '/diagrams/pattern-a-5hop-flow.svg',
+    wire: '/diagrams/pattern-a-wire-l4.svg',
+    async: '/diagrams/pattern-a-cache-pipeline.svg',
   };
 
   const state = {

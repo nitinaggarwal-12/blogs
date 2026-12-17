@@ -24,7 +24,7 @@ DECK_BY_WS = {d["key"]: d for d in SLIDES["decks"]}
 APPROVED_12_DIAGRAMS = [
     {
         "slide": 1,
-        "id": "pattern-a-5hop-governance-baseline",
+        "id": "pattern-a-5hop-baseline",
         "ws": "WS1",
         "deliverable": "1.1 / 1.3",
         "title": "Shared 5-Hop Multi-Tenant Agent Platform Architecture",
@@ -42,7 +42,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 2,
-        "id": "pattern-a-5hop-process-swimlane",
+        "id": "pattern-a-5hop-flow",
         "ws": "WS1",
         "deliverable": "1.3",
         "title": "5-Hop Cryptographic Request & Token Exchange Swimlane",
@@ -80,7 +80,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 4,
-        "id": "pattern-a-cow-prefork-swimlane",
+        "id": "pattern-a-cow-prefork",
         "ws": "WS2",
         "deliverable": "2.3 / 2.5",
         "title": "Pattern A Mode A — Stateless CoW Pre-Fork & 1-Turn Heap Wipe",
@@ -98,7 +98,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 5,
-        "id": "pattern-a-session-sandbox-swimlane",
+        "id": "pattern-a-session-sandbox",
         "ws": "WS2",
         "deliverable": "2.3 / 2.5",
         "title": "Pattern A Mode B — Session-Sticky Sandbox & Tenant Latch",
@@ -134,7 +134,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 7,
-        "id": "pattern-b-cmek-killswitch-swimlane",
+        "id": "pattern-b-cmek-killswitch",
         "ws": "WS3",
         "deliverable": "3.5",
         "title": "Pattern B CMEK Kill-Switch & Immediate HTTP 423 Enforcement",
@@ -170,7 +170,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 9,
-        "id": "pattern-c-live-tier-promotion-swimlane",
+        "id": "pattern-c-tier-promotion",
         "ws": "WS4",
         "deliverable": "4.5",
         "title": "Pattern C 3-Phase Zero-Downtime Tier Promotion & Cutover",
@@ -188,7 +188,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 10,
-        "id": "decision-guide-pattern-selector",
+        "id": "decision-guide-selector",
         "ws": "WS5",
         "deliverable": "5.1 / 5.2",
         "title": "Executive Architecture Pattern Selector & Multi-Tenant Agentic Triad",
@@ -206,7 +206,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 11,
-        "id": "saas10-multicloud-a2a-mcp-bridge",
+        "id": "saas-mcp-bridge",
         "ws": "WS5",
         "deliverable": "Multi-Cloud",
         "title": "Multi-Cloud Federation: Google Cloud Plane <-> AWS Bedrock AgentCore & 10 SaaS",
@@ -224,7 +224,7 @@ APPROVED_12_DIAGRAMS = [
     },
     {
         "slide": 12,
-        "id": "decision-guide-dynamic-skill-delegation-swimlane",
+        "id": "decision-guide-skills",
         "ws": "WS5",
         "deliverable": "5.2",
         "title": "Shared + Private Agents, Dynamic GCS Skills & Zero-PII FinOps OTel",
@@ -505,11 +505,11 @@ def build_appendices() -> str:
 
 | Part | Lean Visual Deck (`.pptx` & Google Slides) | Executive Narrative Deck (`.pptx` & Google Slides) | Companion Customer Blog & Internal Guide |
 | :--- | :--- | :--- | :--- |
-| **Part 1 (`WS1`)** | **12 Slides** · [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA)) | **13 Slides** · [`ws1-executive-architecture-11slide-deck.pptx`](../slides/ws1-executive-architecture-11slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit)) | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) • [`pattern-a-pooled-internal-guide.md`](internal-guides/pattern-a-pooled-internal-guide.md) |
-| **Part 2 (`WS2`)** | **12 Slides (Unified Master)** · [`pattern-a-pooled-11slide-master-deck.pptx`](../slides/pattern-a-pooled-11slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)) | **20 Slides (Live Implementation Runbook)** · [Google Slides ↗](https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit) *(replaces archived 13-slide exec fork)* | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) • [`pattern-a-pooled-internal-guide.md`](internal-guides/pattern-a-pooled-internal-guide.md) |
-| **Part 3 (`WS3`)** | **9 Slides** · [`pattern-b-sovereign-silo-13slide-master-deck.pptx`](../slides/pattern-b-sovereign-silo-13slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)) | **12 Slides** · [`ws3-executive-architecture-10slide-deck.pptx`](../slides/ws3-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit)) | [`pattern-b-sovereign-silo.md`](../blogs/pattern-b-sovereign-silo.md) • [`pattern-b-sovereign-silo-internal-guide.md`](internal-guides/pattern-b-sovereign-silo-internal-guide.md) |
-| **Part 4 (`WS4`)** | **11 Slides** · [`pattern-c-hybrid-psc-14slide-master-deck.pptx`](../slides/pattern-c-hybrid-psc-14slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ)) | **12 Slides** · [`ws4-executive-architecture-10slide-deck.pptx`](../slides/ws4-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit)) | [`pattern-c-hybrid-psc.md`](../blogs/pattern-c-hybrid-psc.md) • [`pattern-c-hybrid-psc-internal-guide.md`](internal-guides/pattern-c-hybrid-psc-internal-guide.md) |
-| **Part 5 (`WS5`)** | **11 Slides** · [`decision-guide-agentic-triad-15slide-master-deck.pptx`](../slides/decision-guide-agentic-triad-15slide-master-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit)) | **12 Slides** · [`ws5-executive-architecture-10slide-deck.pptx`](../slides/ws5-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit)) | [`decision-guide-agentic-triad.md`](../blogs/decision-guide-agentic-triad.md) • [`decision-guide-agentic-triad-internal-guide.md`](internal-guides/decision-guide-agentic-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md) |
+| **Part 1 (`WS1`)** | **12 Slides** · [`pattern-a-deck.pptx`](../slides/pattern-a-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1kch_MwNoA4kDtISsepvzSn05erfki9II8oa1dU6I20w/edit?resourcekey=0-77zXQOQhM63BNHXHkhxpjA)) | **13 Slides** · [`ws1-executive-architecture-11slide-deck.pptx`](../slides/ws1-executive-architecture-11slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1LCkwWaFLio7kg_qb4_c91s7W4RkUCsLBPnHT2TFJrcg/edit)) | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) • [`pattern-a-pooled-internal-guide.md`](internal-guides/pattern-a-pooled-internal-guide.md) |
+| **Part 2 (`WS2`)** | **12 Slides (Unified Master)** · [`pattern-a-deck.pptx`](../slides/pattern-a-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1iDisKsFsqbgxX5lFh3KHd4vI7fWQlRDf8iph74kJdRQ/edit)) | **20 Slides (Live Implementation Runbook)** · [Google Slides ↗](https://docs.google.com/presentation/d/1i8a7l_quhPrwWAnEFVoTIvdFeCKaGUryd7ILgIav06s/edit) *(replaces archived 13-slide exec fork)* | [`pattern-a-pooled.md`](../blogs/pattern-a-pooled.md) • [`pattern-a-pooled-internal-guide.md`](internal-guides/pattern-a-pooled-internal-guide.md) |
+| **Part 3 (`WS3`)** | **9 Slides** · [`pattern-b-deck.pptx`](../slides/pattern-b-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1UKBJ1JNisUi0LRDyz7JXl_bJ4BJBWK1gaREdw5SDtac/edit)) | **12 Slides** · [`ws3-executive-architecture-10slide-deck.pptx`](../slides/ws3-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1rV6ZQzB9-lPIlZUJZZ7Pm4xDUeri0647vpLyigEWm0A/edit)) | [`pattern-b-sovereign-silo.md`](../blogs/pattern-b-sovereign-silo.md) • [`pattern-b-sovereign-silo-internal-guide.md`](internal-guides/pattern-b-sovereign-silo-internal-guide.md) |
+| **Part 4 (`WS4`)** | **11 Slides** · [`pattern-c-deck-old.pptx`](../slides/pattern-c-deck-old.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1pMbcBaIa3XajlphcWjif_4ylrmGoNBiCOqqUEJhz46c/edit?resourcekey=0-nfE6x8lGqVjWoF7MRHA2IQ)) | **12 Slides** · [`ws4-executive-architecture-10slide-deck.pptx`](../slides/ws4-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1ju5AEtNrAuhR8RojxN8pc71Vp9vse7PeTV0w7hP8G0s/edit)) | [`pattern-c-hybrid-psc.md`](../blogs/pattern-c-hybrid-psc.md) • [`pattern-c-hybrid-psc-internal-guide.md`](internal-guides/pattern-c-hybrid-psc-internal-guide.md) |
+| **Part 5 (`WS5`)** | **11 Slides** · [`decision-guide-deck.pptx`](../slides/decision-guide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/1zg6g3ZuASSc68bw04ec9UOPFCBuRkpGq9l6x3A7gy8A/edit)) | **12 Slides** · [`ws5-executive-architecture-10slide-deck.pptx`](../slides/ws5-executive-architecture-10slide-deck.pptx) ([Google Slides ↗](https://docs.google.com/presentation/d/19kKSq2SBo6-RqF-lkOnqdRnuJjUWYaXMBf_3Eg5GkCA/edit)) | [`decision-guide-agentic-triad.md`](../blogs/decision-guide-agentic-triad.md) • [`decision-guide-agentic-triad-internal-guide.md`](internal-guides/decision-guide-agentic-triad-internal-guide.md) • [`terminology-bible.md`](internal-guides/terminology-bible.md) |
 
 ### B.2 Tier-2 3-Act Blueprint & Master Synthesis Decks
 

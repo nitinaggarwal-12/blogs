@@ -9,8 +9,8 @@ target_audience: "B2B SaaS CTOs, Platform Architects, Security Engineers, and AI
 reading_time: "15 min read"
 tags: ["Gemini", "Pattern A Pooled", "Reference Architecture", "ADK", "Agent Sandboxes", "Memory Bank", "Auth Manager", "AlloyDB", "Model Armor", "Cloud DLP", "Cloud Architecture Center"]
 canonical_architecture: "https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system"
-diagrams: ["pattern-a-pooled", "pattern-a-pooled-v7-topology", "pattern-a-cow-prefork-swimlane", "pattern-a-session-sandbox-swimlane", "pattern-a-5hop-process-swimlane"]
-editable_slides: "slides/pattern-a-pooled-11slide-master-deck.pptx"
+diagrams: ["pattern-a-pooled", "pattern-a-topology", "pattern-a-cow-prefork", "pattern-a-session-sandbox", "pattern-a-5hop-flow"]
+editable_slides: "slides/pattern-a-deck.pptx"
 ---
 
 # Building Multi-Tenant AI Agents on Google Cloud, Part 1: Foundations and Pattern A, The Pooled Architecture
@@ -130,7 +130,7 @@ Most multi-tenant breaches happen when an application validates tenant identity 
 
 To reduce repeated STS exchange latency on multi-step tool chains without bypassing per-tenant scoping, **The Vault** caches brokered tokens strictly by `(tenant, agent, scope)` with automatic pre-expiry refresh. Agent suspension or tenant offboarding immediately revokes cached credentials and disables **Cloud KMS** decryption access across replicas. Downstream gates also check tenant active status against a shared revocation store (**Cloud Firestore** or **Memorystore for Redis**), failing closed immediately even before a short-lived context token expires.
 
-![Figure 2: End-to-End Pattern A Pooled Request, Control Plane & 4-Target Egress Topology (v7)](../diagrams/pattern-a-pooled-v7-topology.svg)
+![Figure 2: End-to-End Pattern A Pooled Request, Control Plane & 4-Target Egress Topology (v7)](../diagrams/pattern-a-topology.svg)
 
 *Figure 2: End-to-end Pattern A request and trust topology tracing API Ingress, BYO IdP sidecar, SaaS Service Endpoint (Authz PDP) + out-of-band Admin Control Plane, Disaggregated Brain & Hands, Auth Manager Vault, and governed Egress / AI Gateway across all four target classes.*
 
@@ -157,11 +157,11 @@ A common misconception is that load-balancer session affinity (sticky routing) o
 
 Figures 3 and 4 illustrate the two complementary isolation patterns Cymbal uses to keep shared compute fast and clean across stateless and stateful workloads:
 
-![Figure 3: Stateless Per-Turn Copy-on-Write Pre-Fork and Sandbox Execution Flow](../diagrams/pattern-a-cow-prefork-swimlane.svg)
+![Figure 3: Stateless Per-Turn Copy-on-Write Pre-Fork and Sandbox Execution Flow](../diagrams/pattern-a-cow-prefork.svg)
 
 *Figure 3: Stateless turn execution flow pairing lightweight orchestration with one-turn Copy-on-Write worker exit (preloading pure read-only imports only and initializing gRPC/TLS/DB clients strictly `post_fork()`, reclaiming process RAM on `sys.exit(0)`, and explicitly unlinking a per-turn `TMPDIR` or using a private mount namespace, since exiting a process alone does not remove shared `/tmp` files) and out-of-process gVisor sandbox execution.*
 
-![Figure 4: Per-Session Warm-Pool Sandbox Claim and Irreversible Tenant Latch Flow](../diagrams/pattern-a-session-sandbox-swimlane.svg)
+![Figure 4: Per-Session Warm-Pool Sandbox Claim and Irreversible Tenant Latch Flow](../diagrams/pattern-a-session-sandbox.svg)
 
 *Figure 4: Stateful multi-turn session sandbox flow claiming a generic, zero-credential pre-warmed gVisor sandbox, latching it irreversibly to Priya's verified tenant and session (`HTTP 403` on any foreign caller), and destroying the sandbox on session close without recycling it to the pool.*
 
@@ -388,7 +388,7 @@ Because every backend database checks the verified context envelope independentl
 
 Figure 5 traces Priya's complete request and token exchange across all six independent security checkpoints in chronological order. Because every gate re-verifies the signed context envelope independently outside the model, this layered design helps prevent a single prompt injection, confused tool call, or container restart from crossing tenant, user, or agent boundaries:
 
-![Figure 5: End-to-End 5-Hop Cryptographic Request and Token Exchange Sequence](../diagrams/pattern-a-5hop-process-swimlane.svg)
+![Figure 5: End-to-End 5-Hop Cryptographic Request and Token Exchange Sequence](../diagrams/pattern-a-5hop-flow.svg)
 
 *Figure 5: Sequence swimlane tracing caller OIDC and DPoP authentication, Cloud KMS context-token signing, Agent Registry pruning, Memorystore bulkheads, Model Armor and Cloud DLP screening, forced row-level security, and Zero-PII BigQuery OpenTelemetry emission.*
 
@@ -455,8 +455,8 @@ cd examples/pattern-a-pooled
 ## What's next
 
 - **Companion Presentations & Editable Diagrams:**
-  - [Part 1 · Pattern A Unified 11-Slide Master Deck (`.pptx`)](../slides/pattern-a-pooled-11slide-master-deck.pptx)
-  - [Figure 1 Pattern A Platform (`.drawio`)](../diagrams/pattern-a-pooled.drawio) · [Figure 2 Pattern A E2E Topology v7 (`.drawio`)](../diagrams/pattern-a-pooled-v7-topology.drawio) · [Figure 3 Stateless CoW Pre-Fork (`.drawio`)](../diagrams/pattern-a-cow-prefork-swimlane.drawio) · [Figure 4 Per-Session gVisor Sandbox (`.drawio`)](../diagrams/pattern-a-session-sandbox-swimlane.drawio) · [Figure 5 5-Hop Request Sequence (`.drawio`)](../diagrams/pattern-a-5hop-process-swimlane.drawio)
+  - [Part 1 · Pattern A Unified 11-Slide Master Deck (`.pptx`)](../slides/pattern-a-deck.pptx)
+  - [Figure 1 Pattern A Platform (`.drawio`)](../diagrams/pattern-a-pooled.drawio) · [Figure 2 Pattern A E2E Topology v7 (`.drawio`)](../diagrams/pattern-a-topology.drawio) · [Figure 3 Stateless CoW Pre-Fork (`.drawio`)](../diagrams/pattern-a-cow-prefork.drawio) · [Figure 4 Per-Session gVisor Sandbox (`.drawio`)](../diagrams/pattern-a-session-sandbox.drawio) · [Figure 5 5-Hop Request Sequence (`.drawio`)](../diagrams/pattern-a-5hop-flow.drawio)
 - **Implementation Guide, Breach Suite & Offline Document:**
   - [Part 1 Architecture & Implementation Guide (`Tab 2`)](../docs/internal-guides/pattern-a-pooled-internal-guide.md) · [Terminology Bible (`Tab 3`)](../docs/internal-guides/terminology-bible.md)
   - [Shared 5-Hop Pipeline (`runtime_pipeline.py`)](../core-cymbal-agent/runtime_pipeline.py) · [Pattern A Runtime (`pattern_a_pooled_service.py`)](../pattern-a-pooled/solution-implementation/pattern_a_pooled_service.py) · [AlloyDB RLS DDL (`pooled_gateway_and_rls.sql`)](../pattern-a-pooled/solution-implementation/pooled_gateway_and_rls.sql) · [10-Point Breach Suite (`run_breach_simulations.py`)](../pattern-a-pooled/breach-simulation-suite/run_breach_simulations.py) · [Terraform Starter](../pattern-a-pooled/terraform-starter/README.md) · [WIF & Memory Bank CEL (`wif_and_memory_cel.tf`)](../pattern-a-pooled/terraform-starter/wif_and_memory_cel.tf)

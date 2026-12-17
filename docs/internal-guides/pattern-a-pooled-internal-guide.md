@@ -33,7 +33,7 @@ The Pattern A implementation delivers five core engineering components:
 
 ![Figure 1: Pattern A Pooled Multi-Tenant Platform Architecture](../../diagrams/pattern-a-pooled.svg)
 
-![Figure 2: End-to-End Pattern A Pooled Request, Control Plane & 4-Target Egress Topology (v7)](../../diagrams/pattern-a-pooled-v7-topology.svg)
+![Figure 2: End-to-End Pattern A Pooled Request, Control Plane & 4-Target Egress Topology (v7)](../../diagrams/pattern-a-topology.svg)
 
 ### A. Ingress & Control Plane (`hop1_edge_identity_pep.py`, `hop2_registry_pdp_callbacks.py`)
 - **Header Hygiene, API Ingress & Optional CTA Gateway:** Cloud Armor Priority `1,000` drops unauthenticated `X-Tenant-ID` smuggling at the L7 edge; the **API Ingress Gateway (Cloud Run / Apigee; optional IAP + Identity Platform)** invokes Customer BYO IdP Federation (`1:1` OIDC/SAML issuer lock) as a sidecar, verifies `cnf.jkt` DPoP proofs, and routes to the inline **SaaS Service Endpoint (Authz PDP)** (reading cached config populated out-of-band by the **Admin Control Plane**) to mint a short-lived Cloud KMS `ECDSA P-256` `ctx+jwt` token (RFC 7515 IEEE P1363 64-byte `ES256` signature). A Google-managed **Client-to-Agent (CTA) Agent Gateway** (Model Armor + semantic policies) supports agents deployed in **Agent Runtime**, while **Cloud Run** uses a **Regional Application Load Balancer as an Agent Gateway (Preview)**.
@@ -139,7 +139,7 @@ The foundational multi-tenant taxonomy (**Pattern A: Governed Pool**, **Pattern 
 
 ## 2. Architecture Walkthrough Across the Four Planes
 
-![Shared 5-Hop Multi-Tenant Agent Platform Architecture](../../diagrams/pattern-a-5hop-governance-baseline.svg)
+![Shared 5-Hop Multi-Tenant Agent Platform Architecture](../../diagrams/pattern-a-5hop-baseline.svg)
 
 ### A. Ingress & Control Plane (`hop1_edge_identity_pep.py`, `hop2_registry_pdp_callbacks.py`)
 - **Customer BYO IdP Federation (`1:1` Issuer Lock via Cloud Identity Platform):** External SaaS tenants federate corporate OIDC/SAML (`finvault` Okta/Workspace, `retailstream` Entra ID) with zero per-employee GCP IAM or Workforce Identity seats.
